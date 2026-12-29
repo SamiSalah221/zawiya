@@ -1,5 +1,6 @@
 package com.samisalah.zawiya.ui
 
+import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.t
@@ -10,6 +11,9 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.fonts.Font
+import android.graphics.fonts.FontFamily
+import android.graphics.fonts.FontStyle
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.view.Gravity
@@ -44,11 +48,24 @@ const val CORAL = 0xFFF0705A.toInt()
 const val FILL = ViewGroup.LayoutParams.MATCH_PARENT
 const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 
-private fun face(name: String): Typeface = try { Typeface.createFromAsset(App.app.assets, "fonts/$name.ttf") } catch (e: Exception) { Typeface.DEFAULT }
-val TEXT: Typeface by lazy { face("text") }
-val MEDIUM: Typeface by lazy { face("medium") }
-val BOLD: Typeface by lazy { face("bold") }
-val ARABIC: Typeface by lazy { face("amiri") }
+private fun file(name: String): Typeface = try { Typeface.createFromAsset(App.app.assets, "fonts/$name.ttf") } catch (e: Exception) { Typeface.DEFAULT }
+
+/**
+ * Each script in a hand that belongs with the lettering: Amiri for Arabic titles, a clear face for its small text, Nastaliq for Urdu.
+ * Numbers and Latin letters always come from [latin], so a clock looks the same in every language.
+ */
+private fun script(name: String, latin: String, weight: Int): Typeface = try {
+    fun family(n: String, w: Int) = FontFamily.Builder(Font.Builder(App.app.assets, "fonts/$n.ttf").setWeight(w).build()).build()
+    val own = if (name == "ar-title") 700 else 400
+    Typeface.create(Typeface.CustomFallbackBuilder(family(name, own)).addCustomFallback(family(latin, weight)).setStyle(FontStyle(weight, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build(), weight, false)
+} catch (e: Exception) { file(latin) }
+
+private val faces = HashMap<String, Typeface>()
+private fun face(latin: String, weight: Int): Typeface = faces.getOrPut("${Words.lang.id} $latin") { when (Words.lang) { Lang.AR -> script(if (latin == "text") "ar-text" else "ar-title", latin, weight); Lang.UR -> script("ur", latin, weight); else -> file(latin) } }
+val TEXT: Typeface get() = face("text", 400)
+val MEDIUM: Typeface get() = face("medium", 600)
+val BOLD: Typeface get() = face("bold", 700)
+val ARABIC: Typeface by lazy { file("amiri") }
 
 fun Context.dp(v: Number): Int = (v.toFloat() * resources.displayMetrics.density + .5f).toInt()
 
@@ -68,13 +85,13 @@ fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight
 }
 
 fun Context.label(s: CharSequence, size: Float, color: Int, face: Typeface = TEXT, f: TextView.() -> Unit = {}): TextView =
-    TextView(this).apply { text = tr(s); textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, 1.15f); f()
+    TextView(this).apply { text = tr(s); textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, if (Words.lang == Lang.UR) 1f else 1.15f); f()
         // English that isn’t translated yet still starts on the right in Arabic and Urdu
         if (RTL && textDirection == View.TEXT_DIRECTION_FIRST_STRONG) textDirection = View.TEXT_DIRECTION_RTL
         if (RTL && textAlignment == View.TEXT_ALIGNMENT_GRAVITY && gravity and Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK == Gravity.START) textAlignment = View.TEXT_ALIGNMENT_VIEW_START }
 
 fun Context.title(s: CharSequence, ink: Ink, size: Float = 28f) =
-    label(s, size, ink.text, BOLD) { setLineSpacing(0f, if (RTL) 1.1f else 1.02f); if (!RTL) letterSpacing = -.02f; isAccessibilityHeading = true }
+    label(s, size, ink.text, BOLD) { setLineSpacing(0f, if (RTL) 1f else 1.02f); if (!RTL) letterSpacing = -.02f; isAccessibilityHeading = true }
 
 /** Quran, hadith and dua, set large enough to read with every mark. */
 fun Context.arabic(s: CharSequence, color: Int, size: Float = 25f, center: Boolean = false) = label(s, size, color, ARABIC) {
