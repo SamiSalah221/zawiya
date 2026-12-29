@@ -1015,9 +1015,6 @@ Dicho
 Once
 Una vez
 
-{0} times
-{0} veces
-
 Three times after Fajr and Maghrib. Once after the others.
 Tres veces después del Fajr y del Maghrib. Una vez después de las demás.
 
@@ -1155,9 +1152,6 @@ El mismo que tu teléfono
 
 Your day
 Tu día
-
-Sleep, travel, reminders
-Sueño, viajes, recordatorios
 
 Apps it asks about
 Apps por las que pregunta
@@ -1447,15 +1441,6 @@ Añadir otra
 Iqamah
 Iqamah
 
-Without a timetable, iqamah is the adhan plus the minutes below.
-Sin un horario cargado, la iqamah es el adhan más los minutos de abajo.
-
-Your timetable covers through {0}. After that it’s the adhan plus the minutes below.
-Tu horario llega hasta el {0}. Después, la iqamah es el adhan más los minutos de abajo.
-
-minutes from {0} adhan to iqamah
-minutos del adhan del {0} a la iqamah
-
 Load a timetable file
 Cargar un archivo de horarios
 
@@ -1497,9 +1482,6 @@ La hora de dormir se cuenta hacia atrás desde que te levantas para el Fajr.
 
 Small things from his day, offered in open time. You can always say not today.
 Cosas pequeñas del día del Profeta, para tu tiempo libre. Siempre puedes decir que hoy no.
-
-Shorter prayers, and joining them. On its own, it follows how far you are from your masjid.
-Oraciones más cortas, y juntarlas. En automático, depende de lo lejos que estés de tu mezquita.
 
 On its own
 Automático
@@ -1975,9 +1957,6 @@ Rezar de viaje
 Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.
 El Dhuhr, el Asr y el Isha son de dos rakat. El Fajr sigue siendo de dos y el Maghrib de tres. Si vas de camino, junta el Dhuhr con el Asr, o el Maghrib con el Isha, en el tiempo de cualquiera de los dos. Mientras estaba instalado en un lugar, el Profeta (la paz sea con él) rezaba cada uno a su hora.
 
-Scholars differ on how long a stay still counts as travel. Ask yours.
-Los sabios difieren sobre cuánto puede durar una estancia y seguir contando como viaje. Pregunta a los tuyos.
-
 I’m not travelling
 No estoy viajando
 
@@ -2125,9 +2104,6 @@ Toca cuando lo tengas
 That day isn’t here yet.
 Ese día todavía no llega.
 
-{0}{1}Optional, always.
-{0}{1}Siempre opcional.
-
 Source for this one: {0}
 Fuente: {0}
 
@@ -2171,7 +2147,7 @@ Now, until {0}
 Ahora, hasta las {0}
 
 {0} to {1}
-De {0} a {1}
+{0} a {1}
 
 . You went
 . Fuiste
@@ -2277,9 +2253,6 @@ Iqamah en {0}
 
 Iqamah was {0}
 La iqamah ya fue ({0})
-
-Adhan {0} {1}. Iqamah is at {2}{3}.
-Adhan {0} {1}. Iqamah: {2}{3}
 
 Going to the masjid
 Voy a la mezquita
@@ -2640,9 +2613,6 @@ Para saber que llegaste a la mezquita, y para adaptarse cuando viajas. No se env
 
 Internet
 Internet
-
-To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.
-Para buscar versiones nuevas en GitHub, leer los enlaces de calendario que añadas y llegar a tus propias luces si las conectas.
 
 Look inside
 Mira por dentro
@@ -3412,9 +3382,6 @@ Ya lo repasé
 Everything comes around in
 Todo se repasa cada
 
-{0} days
-{0} días
-
 Three kinds of revising
 Tres tipos de repaso
 
@@ -3886,9 +3853,6 @@ Te bastan contra todo.
 Ubayy ibn Ka’b, one of the best reciters among the companions
 Ubay ibn Kaab, uno de los mejores recitadores entre los compañeros
 
-Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He asked what had brought it. It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
-Ubay ibn Kaab tenía un lugar donde secaba sus dátiles, y cada vez había menos. Una noche se quedó vigilando, y apareció una criatura parecida a un muchacho a punto de hacerse hombre. Lo saludó, y él le devolvió el saludo. Le preguntó: “¿Qué eres, yinn o humano?”. Dijo: “Yinn”. Le dijo: “Dame la mano”, y su mano era la pata de un perro, con pelo de perro. Le preguntó qué lo había traído. Dijo: “Supimos que te gusta dar caridad, así que vinimos por algo de tu comida”. Le preguntó: “¿Qué nos protege de ustedes?”. Dijo: “Esta aleya de la sura al-Baqara: ‘Allah, no hay más dios que Él, el Viviente, el que todo lo sostiene’. Quien la dice al anochecer queda protegido de nosotros hasta la mañana, y quien la dice por la mañana queda protegido de nosotros hasta el anochecer”. Por la mañana fue a ver al Mensajero de Allah (la paz sea con él) y se lo contó, y él dijo: “El malvado dijo la verdad”.
-
 As-Sunan al-Kubra of an-Nasa’i 10730
 As-Sunan al-Kubra de an-Nasai 10730
 
@@ -4180,9 +4144,6 @@ Sunan Abi Dawud 3898
 Sunan Ibn Majah 3518
 Sunan Ibn Mayah 3518
 
-Nothing that stings will harm you that night.
-Nada que pique te hará daño esa noche.
-
 The Prophet ﷺ said: “Whoever says when evening comes, three times, I seek refuge in the perfect words of Allah from the evil of what He created, no sting will harm him that night.” Suhayl said: Our family learned it and used to say it every night. A girl among them was stung, and she felt no pain from it.
 El Profeta (la paz sea con él) dijo: “A quien diga al llegar el anochecer, tres veces, ‘Me refugio en las palabras perfectas de Allah del mal de lo que Él creó’, ninguna picadura le hará daño esa noche”. Suhail dijo: Nuestra familia lo aprendió y lo decía todas las noches. A una muchacha de la casa la picaron, y no sintió ningún dolor.
 
@@ -4279,14 +4240,8 @@ Abu ad-Darda dijo: A quien diga por la mañana y al anochecer “Allah me basta.
 Sunan Abi Dawud 5081, in its book of Manners
 Sunan Abi Dawud 5081, en su libro de los Modales
 
-Mawdu, rejected
-Mawdu, inventado
-
 Allah is enough for you in whatever worries you.
 Allah te basta en lo que te preocupa.
-
-These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
-Son palabras de un compañero, no del Profeta. Los editores de Zad al-Maad aceptan la cadena que llega hasta él. Al-Albani rechazó esta redacción. Las palabras del dhikr son del Corán, 9:129.
 
 Abu Malik al-Ash’ari
 Abu Malik al-Ashari
@@ -4453,9 +4408,6 @@ No hay problema en él
 Nothing stands between you and Paradise but death.
 Entre tú y el Paraíso solo queda la muerte.
 
-Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
-Ibn al-Yawzi lo puso en su lista de relatos inventados, y sabios posteriores no estuvieron de acuerdo con él.
-
 Uqbah ibn Amir
 Uqba ibn Amir
 
@@ -4491,9 +4443,6 @@ Sunan an-Nasai 1303
 
 Ibn Hajar called its chain strong in Bulugh al-Maram
 Ibn Hayar dijo que su cadena es fuerte, en Bulugh al-Maram
-
-His parting advice to someone he told, by Allah, I love you.
-Su consejo a alguien a quien le dijo: por Allah, te quiero.
 
 Scholars differ on its place. Ibn Taymiyyah and Ibn Uthaymin put it just before the salam. Ibn Baz preferred that too, and saw no harm in saying it after.
 Los sabios difieren sobre su lugar. Ibn Taymiyya e Ibn Uzaymin lo ponen justo antes del salam. Ibn Baz también prefería eso, y no veía problema en decirlo después.
@@ -4537,9 +4486,6 @@ Solo estas dos oraciones lo tienen. Algunos relatos añaden “Él da la vida y 
 Umarah ibn Shabib as-Saba’i
 Umara ibn Shabib as-Sabai
 
-The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes ten good deeds for him and wipes away ten bad ones, and it is worth freeing ten believing slaves.”
-El Mensajero de Allah (la paz sea con él) dijo: “A quien diga después del Maghrib, diez veces, ‘No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, Él da la vida y da la muerte, y Él tiene poder sobre todas las cosas’, Allah le envía guardianes que lo protegen de Shaytán hasta la mañana. Allah le escribe diez buenas obras que hacen merecer el Paraíso y le borra diez malas obras que llevan a la perdición, y le vale como liberar a diez esclavos creyentes”.
-
 Jami at-Tirmidhi 3534, in its book of Supplications
 Yami at-Tirmidhi 3534, en su libro de las Súplicas
 
@@ -4563,9 +4509,6 @@ Sunan Abi Dawud 5056
 
 Jami at-Tirmidhi 3402
 Yami at-Tirmidhi 3402
-
-What he did every night of his life.
-Lo que hacía cada noche de su vida.
 
 Abu Hurayrah said: The Messenger of Allah ﷺ put me in charge of guarding the charity of Ramadan. Someone came and began scooping up the food. I caught him and said, “By Allah, I’ll take you to the Messenger of Allah.” He said he was in need, with a family to feed, so I let him go. In the morning the Prophet ﷺ asked, “Abu Hurayrah, what did your prisoner do last night?” I told him, and he said, “He lied to you, and he’ll be back.” It happened again, and the Prophet ﷺ said the same. The third time I said, “This is the last of three times you’ve said you won’t come back.” He said, “Let me go, and I’ll teach you words Allah will benefit you with. When you go to your bed, recite Ayat al-Kursi to the end of the verse. A guard from Allah will stay with you, and no shaytan will come near you until morning.” So I let him go. In the morning I told the Prophet ﷺ, and he said: “He told you the truth, though he is a liar. Do you know who you’ve been talking to for three nights, Abu Hurayrah?” I said no. He said: “That was a shaytan.”
 Abu Huraira dijo: El Mensajero de Allah (la paz sea con él) me encargó cuidar la caridad de Ramadán. Alguien vino y empezó a llevarse comida a puñados. Lo atrapé y le dije: “Por Allah, te llevaré ante el Mensajero de Allah”. Dijo que pasaba necesidad y tenía una familia que alimentar, así que lo dejé ir. Por la mañana el Profeta (la paz sea con él) preguntó: “Abu Huraira, ¿qué hizo anoche tu prisionero?”. Se lo conté, y dijo: “Te mintió, y volverá”. Volvió a pasar, y el Profeta (la paz sea con él) dijo lo mismo. La tercera vez le dije: “Esta es la última de las tres veces que has dicho que no volverías”. Dijo: “Déjame ir, y te enseñaré unas palabras con las que Allah te beneficiará. Cuando te acuestes, recita Ayat al-Kursi hasta el final de la aleya. Un guardián de Allah se quedará contigo, y ningún shaytán se te acercará hasta la mañana”. Así que lo dejé ir. Por la mañana se lo conté al Profeta (la paz sea con él), y dijo: “Te dijo la verdad, aunque es un mentiroso. ¿Sabes con quién has estado hablando estas tres noches, Abu Huraira?”. Dije que no. Dijo: “Era un shaytán”.
@@ -5257,9 +5200,6 @@ Desde el Asr hasta después de la puesta del sol
 Then early sleep, for Fajr
 Y a dormir temprano, para el Fajr
 
-Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times.
-Junta las palmas, recita las tres, sopla en ellas y pásalas por tu cuerpo, primero la cabeza y el rostro. Luego hazlo todo otra vez, hasta tres veces.
-
 On your right side, with wudu. Make these the last thing you say.
 Sobre el lado derecho, con wudu. Que sean lo último que dices.
 
@@ -5830,3 +5770,1841 @@ después del Isha
 after your bedtime
 después de tu hora de dormir
 
+Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He said, “Is this how the jinn are made?” It said, “The jinn know there is no man among them stronger than me.” He said, “What brought you?” It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
+Ubay ibn Kaab tenía un lugar donde secaba sus dátiles, y cada vez había menos. Una noche se quedó vigilando, y apareció una criatura parecida a un muchacho a punto de hacerse hombre. Lo saludó, y él le devolvió el saludo. Le preguntó: “¿Qué eres, yinn o humano?”. Dijo: “Yinn”. Le dijo: “Dame la mano”, y su mano era la pata de un perro, con pelo de perro. Le dijo: “¿Así están hechos los yinn?”. Dijo: “Los yinn saben que no hay entre ellos un hombre más fuerte que yo”. Le dijo: “¿Qué te trajo?”. Dijo: “Supimos que te gusta dar caridad, así que vinimos por algo de tu comida”. Le preguntó: “¿Qué nos protege de ustedes?”. Dijo: “Esta aleya de la sura al-Baqara: ‘Allah, no hay más dios que Él, el Viviente, el que todo lo sostiene’. Quien la dice al anochecer queda protegido de nosotros hasta la mañana, y quien la dice por la mañana queda protegido de nosotros hasta el anochecer”. Por la mañana fue a ver al Mensajero de Allah (la paz sea con él) y se lo contó, y él dijo: “El malvado dijo la verdad”.
+
+It would not have harmed you, he told a man stung in the night.
+No te habría hecho daño, le dijo el Profeta a un hombre al que picaron de noche.
+
+Mawdu, made up
+Mawdu, inventado
+
+These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani judged this wording to be made up. The words of the dhikr are from the Quran, 9:129.
+Son palabras de un compañero, no del Profeta. Los editores de Zad al-Maad aceptan la cadena que llega hasta él. Al-Albani consideró inventada esta redacción. Las palabras del dhikr son del Corán, 9:129.
+
+Ibn al-Jawzi listed it among the made up reports, and later scholars disagreed with him.
+Ibn al-Yawzi lo puso entre los relatos inventados, y sabios posteriores no estuvieron de acuerdo con él.
+
+His advice to someone he told, by Allah, I love you.
+Su consejo a alguien a quien le dijo: por Allah, te quiero.
+
+The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes for him ten good deeds that make His reward due, wipes away ten bad deeds that would ruin him, and it is worth freeing ten believing slaves.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien diga después del Maghrib, diez veces, ‘No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, Él da la vida y da la muerte, y Él tiene poder sobre todas las cosas’, Allah le envía guardianes que lo protegen de Shaytán hasta la mañana. Allah le escribe diez buenas obras que hacen merecer Su recompensa, le borra diez malas obras que lo llevarían a la perdición, y le vale como liberar a diez esclavos creyentes”.
+
+What he did every night.
+Lo que hacía cada noche.
+
+The Arabic is the whole report. The English leaves out what he and his prisoner said the second time.
+El árabe es el relato completo. La traducción no incluye lo que él y su prisionero se dijeron la segunda vez.
+
+Bring your palms together, blow into them and recite all three into them, then wipe over your body, head and face first. Then do it all again, three times.
+Junta las palmas, sopla en ellas y recita las tres en ellas, y luego pásalas por tu cuerpo, primero la cabeza y el rostro. Después hazlo todo otra vez, hasta tres veces.
+
+When one of you enters the masjid, let him pray two rakat before he sits.
+Cuando uno de ustedes entre en la mezquita, que rece dos rakat antes de sentarse.
+
+Palestine
+Palestina
+
+{0}, until {1}
+{0}, hasta las {1}
+
+{0} and {1}
+{0} y {1}
+
+until {0}
+hasta el {0}
+
+With {0}
+Con el {0}
+
+“Dua between the adhan and the iqamah is not turned away.”
+“La dua entre el adhan y la iqamah no es rechazada”.
+
+“When someone makes dua for his brother who isn’t there, the angel given this task says: Ameen, and the same for you.”
+“Cuando alguien hace dua por su hermano que no está presente, el ángel encargado de ello dice: Amín, y para ti lo mismo”.
+
+The Messenger of Allah ﷺ said: “Two phrases are light on the tongue, heavy in the scale, and dear to the Most Merciful: Glory be to Allah, and praise be to Him. Glory be to Allah, the Most Great.”
+El Mensajero de Allah (la paz sea con él) dijo: “Dos frases son ligeras en la lengua, pesadas en la balanza y amadas por el Más Misericordioso: ‘Gloria a Allah y alabado sea. Gloria a Allah, el Inmenso’”.
+
+Sahih al-Bukhari 6682, in its book of Oaths and Vows
+Sahih al-Bujari 6682, en su libro de los Juramentos y las Promesas
+
+Sahih Muslim 2694
+Sahih Muslim 2694
+
+Jami at-Tirmidhi 3467
+Yami at-Tirmidhi 3467
+
+Sunan Ibn Majah 3806
+Sunan Ibn Mayah 3806
+
+Light on the tongue, heavy in the scale, and dear to the Most Merciful.
+Ligeras en la lengua, pesadas en la balanza y amadas por el Más Misericordioso.
+
+Al-Bukhari also has it at 6406, with the two phrases the other way around.
+Al-Bujari también lo tiene en el 6406, con las dos frases en el orden contrario.
+
+Abu Musa al-Ash’ari, whose name was Abdullah ibn Qays
+Abu Musa al-Ashari, que se llamaba Abdullah ibn Qays
+
+We were on a journey with the Prophet ﷺ, and whenever we climbed we said Allahu akbar. The Prophet ﷺ said: “People, go easy on yourselves. You aren’t calling someone deaf or absent. You are calling One who hears and sees.” Then he came up to me while I was saying to myself, There is no power and no strength except through Allah. He said: “Abdullah ibn Qays, say, There is no power and no strength except through Allah, for it is one of the treasures of Paradise.” Or he said: “Shall I tell you of a phrase that is one of the treasures of Paradise? There is no power and no strength except through Allah.”
+Íbamos de viaje con el Profeta (la paz sea con él), y cada vez que subíamos decíamos Allahu akbar. El Profeta (la paz sea con él) dijo: “Gente, sean suaves con ustedes mismos. No están llamando a alguien sordo ni ausente. Están llamando a Quien oye y ve”. Luego se acercó a mí mientras yo decía en voz baja: “No hay fuerza ni poder sino con Allah”. Dijo: “Abdullah ibn Qays, di: ‘No hay fuerza ni poder sino con Allah’, porque es uno de los tesoros del Paraíso”. O dijo: “¿Te muestro una frase que es uno de los tesoros del Paraíso? ‘No hay fuerza ni poder sino con Allah’”.
+
+Sahih al-Bukhari 6384, in its book of Supplications
+Sahih al-Bujari 6384, en su libro de las Súplicas
+
+Sahih Muslim 2704
+Sahih Muslim 2704
+
+Sunan Ibn Majah 3825
+Sunan Ibn Mayah 3825
+
+It is one of the treasures of Paradise.
+Es uno de los tesoros del Paraíso.
+
+Zayd ibn Kharijah
+Zayd ibn Jariya
+
+Musa ibn Talhah said: I asked Zayd ibn Kharijah, and he said: I asked the Messenger of Allah ﷺ, and he said: “Send blessings on me, try hard in dua, and say: O Allah, send blessings on Muhammad and on the family of Muhammad.”
+Musa ibn Talha dijo: Le pregunté a Zayd ibn Jariya, y dijo: Le pregunté al Mensajero de Allah (la paz sea con él), y dijo: “Pidan bendiciones por mí, esfuércense en la dua y digan: ‘Oh, Allah, concede Tus bendiciones a Muhammad y a la familia de Muhammad’”.
+
+Sunan an-Nasa’i 1292, in its book of Forgetfulness in Prayer
+Sunan an-Nasai 1292, en su libro del Olvido en la Oración
+
+The Messenger of Allah ﷺ said: “Whoever sends one blessing on me, Allah sends ten on him.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien pida una bendición por mí, Allah lo bendice diez veces”.
+
+Sahih Muslim 408, in its book of Prayer
+Sahih Muslim 408, en su libro de la Oración
+
+Sunan Abi Dawud 1530
+Sunan Abi Dawud 1530
+
+Sunan an-Nasa’i 1296
+Sunan an-Nasai 1296
+
+For each one, Allah sends ten blessings on you.
+Por cada una, Allah te bendice diez veces.
+
+Samurah ibn Jundub
+Samura ibn Yundub
+
+The Messenger of Allah ﷺ said: “The words most loved by Allah are four: Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the greatest. It doesn’t matter which of them you begin with. And don’t name your boy Yasar, Rabah, Najih or Aflah. You would ask, Is he there? He wouldn’t be, and someone would say, No.” They are only four, so don’t pass on more than that from me.
+El Mensajero de Allah (la paz sea con él) dijo: “Las palabras más amadas por Allah son cuatro: ‘Gloria a Allah’, ‘Toda alabanza es para Allah’, ‘No hay más dios que Allah’ y ‘Allah es el más grande’. No importa por cuál de ellas empieces. Y no le pongas a tu muchacho Yasar, Rabah, Nayih ni Aflah. Preguntarías: ‘¿Está ahí?’. Él no estaría, y alguien diría: ‘No’”. Son solo cuatro, así que no transmitan de mí más que eso.
+
+Sahih Muslim 2137, in its book of Manners
+Sahih Muslim 2137, en su libro de los Modales
+
+The words most loved by Allah.
+Las palabras más amadas por Allah.
+
+The second half is about names, which mean ease, profit, success and doing well. It’s here because it’s the same report.
+La segunda mitad es sobre nombres que significan facilidad, ganancia, éxito y prosperidad. Está aquí porque es el mismo relato.
+
+The Messenger of Allah ﷺ said: “To say Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the greatest, is dearer to me than everything the sun rises over.”
+El Mensajero de Allah (la paz sea con él) dijo: “Decir ‘Gloria a Allah’, ‘Toda alabanza es para Allah’, ‘No hay más dios que Allah’ y ‘Allah es el más grande’ me es más querido que todo aquello sobre lo que sale el sol”.
+
+Sahih Muslim 2695, in its book of Remembrance and Supplication
+Sahih Muslim 2695, en su libro del Recuerdo y la Súplica
+
+Dearer to him than everything the sun rises over.
+Más querido para él que todo aquello sobre lo que sale el sol.
+
+Glory and praise
+Gloria y alabanza
+
+The report says a hundred times in a day.
+El relato dice cien veces en un día.
+
+Two light phrases
+Dos frases ligeras
+
+Glory be to Allah, and praise be to Him. Glory be to Allah, the Most Great.
+Gloria a Allah y alabado sea. Gloria a Allah, el Inmenso.
+
+The report doesn’t name a number. Say it as much as you like.
+El relato no da un número. Dilo cuanto quieras.
+
+A treasure of Paradise
+Un tesoro del Paraíso
+
+There is no power and no strength except through Allah.
+No hay fuerza ni poder sino con Allah.
+
+He said he did this a hundred times a day.
+El Profeta dijo que hacía esto cien veces al día.
+
+O Allah, send blessings on Muhammad and on the family of Muhammad.
+Oh, Allah, concede Tus bendiciones a Muhammad y a la familia de Muhammad.
+
+The four most loved phrases
+Las cuatro frases más amadas
+
+Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the greatest.
+Gloria a Allah, toda alabanza es para Allah, no hay más dios que Allah, y Allah es el más grande.
+
+This came {0} late. {1} came in at {2}.
+Esto llegó {0} tarde. El {1} entró a las {2}.
+
+every day
+todos los días
+
+every weekday
+de lunes a viernes
+
+the dawn prayer (Fajr)
+la oración del alba (Fajr)
+
+the midday prayer (Dhuhr)
+la oración del mediodía (Dhuhr)
+
+the afternoon prayer (Asr)
+la oración de la tarde (Asr)
+
+the sunset prayer (Maghrib)
+la oración de la puesta del sol (Maghrib)
+
+the night prayer (Isha)
+la oración de la noche (Isha)
+
+Hi [name],
+Hola, [nombre]:
+
+Dear Professor [last name],
+Estimado/a profesor/a [apellido]:
+
+This is [your name]. I wanted to ask about something small on my shifts: {0}, {1}, {2}.
+Soy [tu nombre]. Quería consultarle algo pequeño sobre mis turnos: {0} ({1}, de {2}).
+
+My name is [your name], and I’m in your class. This is about {0}, on {1}, {2}.
+Me llamo [tu nombre] y estoy en su clase. Le escribo por {0}, el {1}, de {2}.
+
+My name is [your name], and I’m in {0}, {1}, {2}.
+Me llamo [tu nombre] y estoy en {0} ({1}, de {2}).
+
+I’m Muslim, and I pray five times a day, each prayer within its own time.
+Soy de religión musulmana y rezo cinco veces al día, cada oración dentro de su propio horario.
+
+Would it be alright if I stepped out quietly for about {0} minutes that day?
+¿Le parecería bien que saliera discretamente unos {0} minutos ese día?
+
+Would it be alright if I stepped out quietly for about {0} minutes on those days?
+¿Le parecería bien que saliera discretamente unos {0} minutos esos días?
+
+Any time from {0} works, so it can wait for a good moment.
+Me sirve cualquier momento de {0}, así que puedo esperar al más oportuno.
+
+I’ll make sure everything is covered before I step away.
+Me aseguraré de que todo quede cubierto antes de ausentarme.
+
+I’ll keep up with anything I miss.
+Me pondré al día con todo lo que me pierda.
+
+Thank you for your time,
+Gracias por su tiempo,
+
+[your name]
+[tu nombre]
+
+A small request about my shifts
+Una pequeña petición sobre mis turnos
+
+A small request about {0}
+Una pequeña petición sobre {0}
+
+On {0}, the time for {1} falls during it.
+El {0}, la hora de {1} cae dentro de ese horario.
+
+On {0}, the time for {1} falls during my shift.
+El {0}, la hora de {1} cae durante mi turno.
+
+On {0}, the time for {1} falls during class.
+El {0}, la hora de {1} cae durante la clase.
+
+From {0} to {1}, on {2}, the time for {3} falls during my shift.
+Del {0} al {1}, en {2}, la hora de {3} cae durante mi turno.
+
+From {0} to {1}, on {2}, the time for {3} falls during class.
+Del {0} al {1}, en {2}, la hora de {3} cae durante la clase.
+
+The days are {0}.
+Los días son: {0}.
+
+I’m Muslim, and on Fridays there’s a weekly prayer at the mosque, at {0}.
+Soy de religión musulmana, y los viernes hay una oración semanal en la mezquita, a las {0}.
+
+On Fridays there’s also the weekly prayer at the mosque, at {0}.
+Los viernes está además la oración semanal en la mezquita, a las {0}.
+
+To be there on time I’d need to leave at {0}, about {1} minutes early.
+Para llegar a tiempo tendría que salir a las {0}, unos {1} minutos antes.
+
+I’d be back at about {0}, around {1} minutes after my shift starts.
+Volvería hacia las {0}, unos {1} minutos después de que empiece mi turno.
+
+I’d be back at about {0}, around {1} minutes after class starts.
+Volvería hacia las {0}, unos {1} minutos después de que empiece la clase.
+
+With the way there and back, I’d be away from about {0}.
+Con la ida y la vuelta, estaría fuera más o menos de {0}.
+
+It falls at the same time as my shift.
+Cae a la misma hora que mi turno.
+
+It falls at the same time as class.
+Cae a la misma hora que la clase.
+
+It’s from {0} to {1}.
+Es del {0} al {1}.
+
+Could I take that as my break on those days?
+¿Podría tomarlo como mi descanso esos días?
+
+Is there a way to move those hours?
+¿Habría alguna forma de mover esas horas?
+
+Is there another section, or a way for me to make up those days?
+¿Hay otra sección, o alguna forma de que yo recupere esos días?
+
+Would that be alright?
+¿Le parecería bien?
+
+There’s time to get to Jumu’ah.
+Hay tiempo para llegar a Yumu’ah.
+
+The {0} fits, the {1} doesn’t.
+La jutba de {0} cabe, la de {1} no.
+
+The {0} fits, the {1} don’t.
+La jutba de {0} cabe, las de {1} no.
+
+The {0} fit, the {1} doesn’t.
+Las jutbas de {0} caben, la de {1} no.
+
+The {0} fit, the {1} don’t.
+Las jutbas de {0} caben, las de {1} no.
+
+Together with {0}, it leaves no time for Jumu’ah.
+Junto con {0}, no deja tiempo para Yumu’ah.
+
+It leaves no time for Jumu’ah, at {0}.
+No deja tiempo para Yumu’ah, a las {0}.
+
+It leaves no time for any Jumu’ah at your masjid.
+No deja tiempo para ningún Yumu’ah en tu mezquita.
+
+{0} has room before it starts.
+Hay tiempo para el {0} antes de que empiece.
+
+{0} has room right after it ends.
+Hay tiempo para el {0} justo después de que termine.
+
+{0} always has room, before it on some days and after it on others.
+Siempre hay tiempo para el {0}, unos días antes y otros después.
+
+The whole time for {0} falls inside it.
+Todo el tiempo del {0} queda dentro.
+
+The whole time for {0} falls inside it and {1}.
+Entre esto y {1} ocupan todo el tiempo del {0}.
+
+{0} only has room after the middle of the night.
+Solo hay tiempo para el {0} pasada la mitad de la noche.
+
+Only {0} min for {1}, between it and {2}.
+Solo {0} min para el {1}, entre esto y {2}.
+
+Only {0} to {1} min for {2}, between it and {3}.
+Solo de {0} a {1} min para el {2}, entre esto y {3}.
+
+{0} only fits before {1}.
+El {0} solo cabe antes de {1}.
+
+{0} only fits after {1}.
+El {0} solo cabe después de {1}.
+
+Only {0} min for {1} before it starts.
+Solo {0} min para el {1} antes de que empiece.
+
+Only {0} to {1} min for {2} before it starts.
+Solo de {0} a {1} min para el {2} antes de que empiece.
+
+Only {0} min for {1} after it ends.
+Solo {0} min para el {1} después de que termine.
+
+Only {0} to {1} min for {2} after it ends.
+Solo de {0} a {1} min para el {2} después de que termine.
+
+On {0}.
+El {0}.
+
+Every Friday, {0} to {1}.
+Cada viernes, del {0} al {1}.
+
+Every time, {0} to {1}.
+Todas las veces, del {0} al {1}.
+
+From {0} to {1}, on {2}.
+Del {0} al {1}, en {2}.
+
+From {0} to {1} and {2} to {3}, on {4}.
+Del {0} al {1} y del {2} al {3}, en {4}.
+
+Between {0} and {1}, on {2}.
+Entre el {0} y el {1}, en {2}.
+
+{0} Only on {1}.
+{0} Solo {1}.
+
+If you pray Dhuhr that day, there’s room before it.
+Si ese día rezas el Dhuhr, hay tiempo antes.
+
+If you pray Dhuhr that day, there’s room right after it.
+Si ese día rezas el Dhuhr, hay tiempo justo después.
+
+The {0} is the closest, and {1} is what’s in its way.
+La jutba de {0} es la más cercana, y lo que se interpone es {1}.
+
+Head there right after it ends, for the {0}.
+Ve justo cuando termine, a la jutba de {0}.
+
+Go to the {0}, and you’re back before it starts.
+Ve a la jutba de {0}, y vuelves antes de que empiece.
+
+For the {0}, leave at {1}. That’s {2} min early.
+Para la jutba de {0}, sal a las {1}. Son {2} min antes.
+
+Go to the {0}. You’d be about {1} min late.
+Ve a la jutba de {0}. Llegarías unos {1} min tarde.
+
+Going to the {0} would mean missing most of it.
+Ir a la jutba de {0} sería perderte la mayor parte.
+
+Go to the {0}. You’d be away from about {1}.
+Ve a la jutba de {0}. Estarías fuera más o menos de {1}.
+
+Scholars differ on leaving Isha until that late, so ask yours.
+Los sabios difieren sobre dejar el Isha para tan tarde, así que pregunta a los tuyos.
+
+Have your wudu ready, and pray between the two.
+Ten tu wudu listo, y reza entre las dos cosas.
+
+Have your wudu ready, and pray as soon as it comes in.
+Ten tu wudu listo, y reza en cuanto entre su tiempo.
+
+Pray before you go in to {0}. It comes in by {1}.
+Reza antes de entrar a {0}. Para las {1} ya ha entrado su tiempo.
+
+Pray right after it ends, before anything else.
+Reza justo cuando termine, antes de cualquier otra cosa.
+
+Pray right after {0}.
+Reza justo después de {0}.
+
+The middle of the night is {0}.
+La mitad de la noche es a las {0}.
+
+Its time is over at {0}.
+Su tiempo termina a las {0}.
+
+Step out for about {0} minutes once it comes in, at {1}.
+Sal unos {0} minutos en cuanto entre su tiempo, a las {1}.
+
+Step out for about {0} minutes once it comes in. That’s {1} at the earliest and {2} at the latest.
+Sal unos {0} minutos en cuanto entre su tiempo. Es a las {1} como muy pronto y a las {2} como muy tarde.
+
+Step out for about {0} minutes, some time from {1}.
+Sal unos {0} minutos, en algún momento de {1}.
+
+Step out for about {0} minutes. Any time from {1} works on all of those days.
+Sal unos {0} minutos. Cualquier momento de {1} sirve en todos esos días.
+
+Stepping out of one of them is enough.
+Basta con salir de una sola.
+
+# of shift
+# turno | # turnos
+
+# of class
+# clase | # clases
+
+{0}, 1 needs a plan.
+{0}, 1 necesita un plan.
+
+{0}, {1} need a plan.
+{0}, {1} necesitan un plan.
+
+{0}, 1 needs a plan and {1} more to know about.
+{0}, 1 necesita un plan y {1} más para tener en cuenta.
+
+{0}, {1} need a plan and {2} more to know about.
+{0}, {1} necesitan un plan y {2} más para tener en cuenta.
+
+{0}, 1 to know about.
+{0}, 1 para tener en cuenta.
+
+{0}, {1} to know about.
+{0}, {1} para tener en cuenta.
+
+{0}, with room on every day that could be checked.
+{0}, con tiempo para rezar todos los días que se pudieron revisar.
+
+{0}, and every prayer has room.
+{0}, y hay tiempo para todas las oraciones.
+
+Every weekday
+Lunes a viernes
+
+Small
+Pequeño
+
+Medium
+Mediano
+
+Large
+Grande
+
+Largest
+Muy grande
+
+Diyanet
+Diyanet
+
+Before iqamah
+Antes de la iqamah
+
+The dua and the countdown. Never makes a sound
+La dua y la cuenta atrás. Nunca hace ruido
+
+Adhan for Fajr
+Adhan del Fajr
+
+{0} iqamah at {1}
+Iqamah del {0}: {1}
+
+You’re at {0}
+Estás en {0}
+
+Two rakat before you sit.
+Dos rakat antes de sentarte.
+
+On your way out
+Al salir
+
+Khutbah is at {0}
+Jutba: {0}
+
+{0} iqamah is about {1}
+Iqamah del {0}: aprox. {1}
+
+{0} iqamah is at {1}
+Iqamah del {0}: {1}
+
+A good time to be on your way.
+Buen momento para ponerte en camino.
+
+Switched off in your phone’s settings
+Desactivado en los ajustes de tu teléfono
+
+Set to be silent in your phone’s settings
+En silencio en los ajustes de tu teléfono
+
+Phone stays closed for {0} at most
+El teléfono sigue cerrado {0} como máximo
+
+Phone closes at {0}, for {1} at most
+El teléfono se cierra a las {0}, {1} como máximo
+
+Phone opens once you’ve prayed
+El teléfono se abre cuando hayas rezado
+
+Your phone closes for {0} at most.
+Tu teléfono se cierra {0} como máximo.
+
+Dhikr through the day
+Dhikr a lo largo del día
+
+From Friday’s khutbah
+De la jutba del viernes
+
+What stayed with you is on your day.
+Lo que se quedó contigo está en tu día.
+
+Couldn’t reach your masjid’s times. The last ones stay.
+No se pudieron consultar los horarios de tu mezquita. Se quedan los últimos.
+
+These are the newest.
+Estos son los más recientes.
+
+{0} moved at your masjid
+El {0} cambió de hora en tu mezquita
+
+Iqamah is {0} instead of {1}, from {2}.
+Iqamah: {0} en vez de {1}. Empieza: {2}.
+
+today
+hoy
+
+yesterday
+ayer
+
+tomorrow
+mañana
+
+New iqamah times from tomorrow
+Nuevos horarios de iqamah desde mañana
+
+That didn’t have a masjid’s times in it. Look for a link with masjid_id in it.
+Ahí no había horarios de una mezquita. Busca un enlace que tenga masjid_id.
+
+That site gets its times from Masjidal, but doesn’t show its number. Open the masjid in the Athan+ app, share its times, and paste that link.
+Ese sitio toma sus horarios de Masjidal, pero no muestra su número. Abre la mezquita en la app Athan+, comparte sus horarios y pega ese enlace.
+
+Couldn’t open that. Check the link and your internet.
+No se pudo abrir. Revisa el enlace y tu conexión a internet.
+
+Quiet from Zawiya
+Silencio de Zawiya
+
+Still waiting
+Oración que te espera
+
+Its time has passed. Pray it when you can.
+Su tiempo ya pasó. Rézalo cuando puedas.
+
+Once you’ve prayed, tap it on your day.
+Cuando hayas rezado, márcalo en tu día.
+
+When the prayer lock goes off
+Cuando se apaga el bloqueo de oración
+
+The prayer lock is off
+El bloqueo de oración está desactivado
+
+The prayer lock has stopped
+El bloqueo de oración se detuvo
+
+Nothing closes at prayer time until it’s back on. Tap to fix it.
+Nada se cierra a la hora de la oración hasta que vuelva a estar activado. Toca para arreglarlo.
+
+It’s on in your phone’s settings but isn’t running. Tap to see what helps.
+Está activado en los ajustes de tu teléfono, pero no funciona. Toca para ver qué ayuda.
+
+Jerusalem
+Jerusalén
+
+Tap to count, and hold to take one back.
+Toca para contar, y mantén pulsado para quitar uno.
+
+Reading size
+Tamaño de lectura
+
+How large the Arabic and its meaning are
+El tamaño del árabe y de su significado
+
+Sleep, travel, suggestions
+Sueño, viajes, sugerencias
+
+Adhan and reminders
+Adhan y recordatorios
+
+Its sound, and a word before iqamah
+Su sonido, y un aviso antes de la iqamah
+
+How the phone closes
+Cómo se cierra el teléfono
+
+Test the adhan and the lock
+Probar el adhan y el bloqueo
+
+Your whole term
+Todo tu semestre
+
+Check my semester
+Revisar mi semestre
+
+Where classes meet the prayers, before they do
+Dónde las clases se cruzan con las oraciones, antes de que pase
+
+Iqamah times
+Horarios de iqamah
+
+Shorter prayers, and joining them if your school does. On its own, it follows how far you are from your masjid.
+Oraciones más cortas, y juntarlas si tu escuela de fiqh lo hace. En automático, depende de lo lejos que estés de tu mezquita.
+
+What you hear, and when.
+Lo que oyes, y cuándo.
+
+And see when the last ones really came
+Y mira cuándo llegaron de verdad los últimos
+
+time here
+tiempo aquí
+
+Closed until you’ve prayed
+Cerrado hasta que hayas rezado
+
+Opens by itself after {0}
+Se abre por sí solo después de {0}
+
+Only a reminder
+Solo un recordatorio
+
+Turn strict mode off first, then make this easier.
+Primero desactiva el modo estricto, y después haz esto más suave.
+
+It starts with the next prayer.
+Empieza con la próxima oración.
+
+When it’s time to pray. Calls and the emergency exit work in all of them.
+Cuando es hora de rezar. Las llamadas y la salida de emergencia funcionan en todos los modos.
+
+Full
+Completo
+
+It stays closed until you’ve prayed
+Sigue cerrado hasta que hayas rezado
+
+Gentle
+Suave
+
+It closes when it’s time, and opens by itself after a while
+Se cierra cuando es la hora, y se abre por sí solo después de un rato
+
+Only remind me
+Solo recordármelo
+
+It never closes for prayer. You get a notification
+Nunca se cierra para la oración. Recibes una notificación
+
+Strict mode is on, so this can only get stricter.
+El modo estricto está activado, así que esto solo puede hacerse más estricto.
+
+Strict mode is on, so it stays full.
+El modo estricto está activado, así que se queda en completo.
+
+Opens by itself after
+Se abre por sí solo después de
+
+It counts from when you first see the closed screen, and it always opens when that prayer’s time ends. It won’t close again for the same prayer. A quiet notification says it’s still waiting.
+Cuenta desde que ves la pantalla cerrada por primera vez, y siempre se abre cuando termina el tiempo de esa oración. No vuelve a cerrarse por la misma oración. Una notificación silenciosa te dice que todavía te espera.
+
+If you say you’re going to the masjid, it closes before iqamah for that long at most.
+Si dices que vas a la mezquita, se cierra antes de la iqamah durante ese tiempo como máximo.
+
+What you say when you’ve prayed
+Lo que dices cuando ya rezaste
+
+And when GPS can’t tell that you’re at the masjid. You hold it for three seconds either way.
+Y cuando el GPS no puede saber que estás en la mezquita. En los dos casos mantienes pulsado tres segundos.
+
+Swearing by Allah
+Jurar por Allah
+
+I have prayed {0}
+He rezado el {0}
+
+Plain words
+Palabras sencillas
+
+Scholars warn against swearing by Allah often, and the plain words are enough.
+Los sabios advierten contra jurar por Allah con frecuencia, y las palabras sencillas bastan.
+
+Close the phone for 10 seconds, and hear the adhan
+Cerrar el teléfono 10 segundos, y oír el adhan
+
+Type my city
+Escribir mi ciudad
+
+No location and no internet needed
+Sin ubicación y sin internet
+
+A new term is on your calendar
+Hay un semestre nuevo en tu calendario
+
+See where its classes meet the prayers
+Mira dónde sus clases se cruzan con las oraciones
+
+Check
+Revisar
+
+The adhan for {0} didn’t come
+El adhan del {0} no llegó
+
+The adhan for {0} came {1} late
+El adhan del {0} llegó {1} tarde
+
+See what’s holding it back
+Mira qué lo está frenando
+
+Scholars differ on how long a stay still counts as travel, and the Hanafi school keeps every prayer in its own time on the road too. Ask yours.
+Los sabios difieren sobre cuánto puede durar una estancia y seguir contando como viaje, y la escuela hanafí mantiene cada oración en su propio tiempo también de viaje. Pregunta a los tuyos.
+
+Most scholars hold that it’s a confirmed sunnah, and the Hanafi school holds that it’s required.
+La mayoría de los sabios sostiene que es una sunnah confirmada, y la escuela hanafí sostiene que es obligatorio.
+
+Optional, always.
+Siempre opcional.
+
+The dua list
+La lista de dua
+
+People to make dua for, between the adhan and the iqamah
+Personas por las que hacer dua, entre el adhan y la iqamah
+
+The people you make dua for. They come up a few at a time between the adhan and the iqamah, on your day and on the closed phone.
+Las personas por las que haces dua. Aparecen unas pocas cada vez entre el adhan y la iqamah, en tu día y en el teléfono cerrado.
+
+Add someone
+Añadir a alguien
+
+Add someone else
+Añadir a alguien más
+
+Past
+Ya pasaron
+
+Their day has gone by. Tap one to bring it back.
+Su día ya pasó. Toca a alguien para traerlo de vuelta.
+
+This stays on your phone, and in a copy you save. No notification ever says a name.
+Esto se queda en tu teléfono, y en la copia que guardes. Ninguna notificación dice nunca un nombre.
+
+Their name
+Su nombre
+
+What for? You can leave this empty
+¿Por qué motivo? Puedes dejarlo vacío
+
+Someone to make dua for
+Alguien por quien hacer dua
+
+Until when?
+¿Hasta cuándo?
+
+Always
+Siempre
+
+A week
+Una semana
+
+A month
+Un mes
+
+Pick a day
+Elegir un día
+
+Add to the list
+Añadir a la lista
+
+Write a name
+Escribe un nombre
+
+{0} is on your dua list. They’ll come up between the adhan and the iqamah.
+{0} está en tu lista de dua. Aparecerá entre el adhan y la iqamah.
+
+Take off the list
+Quitar de la lista
+
+{0} is off the list.
+{0} ya no está en la lista.
+
+Make dua for
+Haz dua por
+
+Followed live. Checked {0}
+En vivo. Última revisión: {0}
+
+Set by you
+Puestas por ti
+
+From your timetable, until {0}
+De tu horario, hasta el {0}
+
+Set each prayer, or follow your masjid
+Pon la de cada oración, o sigue a tu mezquita
+
+today at {0}
+hoy a las {0}
+
+yesterday at {0}
+ayer a las {0}
+
+Every masjid sets its own, and moves them through the year.
+Cada mezquita pone las suyas, y las mueve a lo largo del año.
+
+Jumu’ah today
+Hoy es Yumu’ah
+
+About {0} after the adhan
+Aprox. {0} después del adhan
+
+{0} after the adhan
+{0} después del adhan
+
+Posted as {0}, but the adhan has reached it
+Publicada como {0}, pero el adhan ya la alcanzó
+
+Set, until they move it
+Fija, hasta que la muevan
+
+. Set by you
+. Puesta por ti
+
+Coming up
+Lo que viene
+
+What your masjid has posted so far. It can still change.
+Lo que tu mezquita ha publicado hasta ahora. Todavía puede cambiar.
+
+Followed live
+En vivo
+
+From the times {0} posts on Masjidal. Zawiya looks twice a day, and keeps the last ones for when there’s no internet. Checked {1}.
+De los horarios que {0} publica en Masjidal. Zawiya mira dos veces al día, y guarda los últimos para cuando no hay internet. Última revisión: {1}.
+
+Check now
+Revisar ahora
+
+Tell me when one moves
+Avisarme cuando una cambie
+
+The evening before, or right away if it’s sudden
+La noche anterior, o enseguida si es de repente
+
+Stop following it
+Dejar de seguirla
+
+Stop following your masjid?
+¿Dejar de seguir a tu mezquita?
+
+The times it posted go away, and you set each prayer yourself.
+Los horarios que publicó desaparecen, y tú pones la hora de cada oración.
+
+Follow your masjid
+Seguir a tu mezquita
+
+If it posts its times on Masjidal or Athan+, Zawiya can keep up with them by itself. Paste its website, or the link to its times.
+Si publica sus horarios en Masjidal o Athan+, Zawiya puede seguirlos por su cuenta. Pega su sitio web, o el enlace a sus horarios.
+
+Find it
+Buscarla
+
+Paste a link first
+Primero pega un enlace
+
+Not found
+No se encontró
+
+If it isn’t there, tap a prayer above and set it once. You’d change it here when they do.
+Si no está ahí, toca una oración arriba y pon su hora una vez. La cambiarías aquí cuando ellos lo hagan.
+
+This masjid
+Esta mezquita
+
+This is my masjid
+Esta es mi mezquita
+
+Following it.
+Ya la sigues.
+
+It isn’t
+No es esta
+
+{0} iqamah
+Iqamah del {0}
+
+As my masjid posts it
+Como la publica mi mezquita
+
+Not set
+Sin poner
+
+At a set time
+A una hora fija
+
+After the adhan
+Después del adhan
+
+It stays at this time until you change it here.
+Se queda a esta hora hasta que la cambies aquí.
+
+minutes after the adhan
+minutos después del adhan
+
+It moves with the adhan every day.
+Se mueve con el adhan cada día.
+
+What stayed with you from the khutbah?
+¿Qué se quedó contigo de la jutba?
+
+Write a line
+Escribir una línea
+
+Not this week
+Esta semana no
+
+That’s fine. It won’t ask again this week.
+No pasa nada. No volverá a preguntar esta semana.
+
+Did it
+Lo hice
+
+May Allah accept it.
+Que Allah lo acepte.
+
+Not yet
+Todavía no
+
+That’s alright. It’s kept with the others.
+Está bien. Queda guardado con los demás.
+
+What stayed with you
+Lo que se quedó contigo
+
+One line from each khutbah. Midweek it comes back once, in your own words.
+Una línea de cada jutba. A mitad de semana vuelve una vez, con tus propias palabras.
+
+Write one for {0}
+Escribir una para el {0}
+
+Remind me midweek
+Recordármelo a mitad de semana
+
+One quiet notification on Tuesday evening. Your words aren’t in it
+Una notificación silenciosa el martes al anochecer. Tus palabras no aparecen en ella
+
+It asks on your day after Jumu’ah, and never twice in a week.
+Pregunta en tu día después de Yumu’ah, y nunca dos veces en una semana.
+
+It isn’t asking now, because Friday extras are off under Add-ons.
+Ahora no pregunta, porque los extras del viernes están desactivados en Extras.
+
+One line is enough
+Basta con una línea
+
+Write a line first
+Primero escribe una línea
+
+Kept. It comes back to you midweek.
+Guardada. Vuelve a ti a mitad de semana.
+
+Removed.
+Se quitó.
+
+Adhan at {0}. Iqamah is at {1}{2}.
+Adhan: {0}. Iqamah: {1}{2}.
+
+Adhan was {0}. Iqamah is at {1}{2}.
+El adhan fue a las {0}. Iqamah: {1}{2}.
+
+I’m at the masjid
+Estoy en la mezquita
+
+It opens by itself at {0}.
+Se abre por sí solo a las {0}.
+
+This is a test
+Esto es una prueba
+
+When it’s time to pray, your phone closes like this. Nothing here counts.
+Cuando es hora de rezar, tu teléfono se cierra así. Aquí nada cuenta.
+
+Opens in {0}
+Se abre en {0}
+
+# of second
+# segundo | # segundos
+
+Open it now
+Abrirlo ahora
+
+Your phone opens once you’ve prayed.
+Tu teléfono se abre cuando hayas rezado.
+
+Only hold this once it’s true.
+Mantén pulsado solo cuando sea verdad.
+
+I have prayed {0} and {1} together
+He rezado el {0} y el {1} juntos
+
+When you reach a masjid you saved around a prayer’s time, Zawiya notices by itself. You don’t have to say you’re going.
+Cuando llegas a una mezquita que guardaste, alrededor de la hora de una oración, Zawiya lo nota sola. No tienes que decir que vas.
+
+So Zawiya knows where it is
+Para que Zawiya sepa dónde está
+
+It can’t look for you yet. It needs the prayer lock switched on, and location allowed all the time.
+Todavía no puede saber cuándo llegas. Necesita el bloqueo de oración activado y la ubicación permitida todo el tiempo.
+
+See what’s missing
+Ver qué falta
+
+Let your phone go quiet by itself?
+¿Dejar que tu teléfono se silencie solo?
+
+It turns on Do Not Disturb when you arrive. When you leave, the sound comes back the way it was.
+Activa No molestar cuando llegas. Cuando te vas, el sonido vuelve a como estaba.
+
+Yes, go quiet there
+Sí, en silencio allí
+
+Silence my phone
+Silenciar mi teléfono
+
+Do Not Disturb when you arrive, and the sound back when you leave
+No molestar cuando llegas, y el sonido de vuelta cuando te vas
+
+The duas
+Las duas
+
+For going in and for going out
+Para entrar y para salir
+
+Countdown to iqamah
+Cuenta atrás para la iqamah
+
+On your day, and in a notification
+En tu día, y en una notificación
+
+Allow Do Not Disturb
+Permitir No molestar
+
+Android hasn’t let Zawiya use it yet
+Android todavía no deja que Zawiya lo use
+
+If your phone can’t tell that you left, the sound still comes back by itself, after 90 minutes at the most. It’s two hours for Jumu’ah, and two and a half for Isha in Ramadan.
+Si tu teléfono no puede saber que te fuiste, el sonido vuelve por sí solo de todos modos, después de 90 minutos como máximo. Son dos horas para Yumu’ah, y dos y media para el Isha en Ramadán.
+
+Who can still ring is up to your phone’s own Do Not Disturb settings. If you change the sound yourself while you’re there, Zawiya leaves it alone.
+Quién puede hacer sonar el teléfono depende de sus propios ajustes de No molestar. Si cambias tú el sonido mientras estás allí, Zawiya no lo toca.
+
+What it reminds you of
+Lo que te recuerda
+
+Before you sit
+Antes de sentarte
+
+Scholars differ on praying these two rakat at some times, like while the khutbah is being given. Ask yours.
+Los sabios difieren sobre rezar estas dos rakat en algunos momentos, como mientras se da la jutba. Pregunta a los tuyos.
+
+How often it looks
+Cada cuánto mira
+
+Around a prayer it looks at where you are every 5 minutes, and less often when you’re far away. It starts 45 minutes before iqamah and stops 30 minutes after. On Friday it starts an hour before the khutbah. The rest of the day it’s once an hour, the same as always. None of it is sent anywhere.
+Alrededor de una oración mira dónde estás cada 5 minutos, y con menos frecuencia cuando estás lejos. Empieza 45 minutos antes de la iqamah y para 30 minutos después. El viernes empieza una hora antes de la jutba. El resto del día es una vez por hora, como siempre. Nada de esto se envía a ninguna parte.
+
+If your home is right next to the masjid, your phone can’t always tell one from the other.
+Si tu casa está justo al lado de la mezquita, tu teléfono no siempre puede distinguir una de la otra.
+
+One switch in your phone’s settings
+Un interruptor en los ajustes de tu teléfono
+
+Android only lets an app use Do Not Disturb once you say so. On the next page, find Zawiya and switch it on, then come back.
+Android solo deja que una app use No molestar cuando tú lo dices. En la página siguiente, busca Zawiya y actívala, y luego vuelve.
+
+Open that page
+Abrir esa página
+
+Your phone doesn’t have that page.
+Tu teléfono no tiene esa página.
+
+Your phone’s clock isn’t on {0}’s time, so prayer times will look off until it is.
+El reloj de tu teléfono no está en la hora de {0}, así que los horarios de oración no cuadrarán hasta que lo esté.
+
+Change the city
+Cambiar la ciudad
+
+Goes quiet, the duas, a countdown
+Silencio, las duas, una cuenta atrás
+
+The duas, and a countdown to iqamah
+Las duas, y una cuenta atrás para la iqamah
+
+Where you are
+Dónde estás
+
+Prayer times follow your phone. If you’d rather not use location, type your city.
+Los horarios de oración siguen a tu teléfono. Si prefieres no usar la ubicación, escribe tu ciudad.
+
+You picked this one, so it holds until you follow your phone again.
+Esta la elegiste tú, así que se mantiene hasta que vuelvas a seguir a tu teléfono.
+
+Follow where I am
+Seguir donde estoy
+
+Uses your phone’s location again
+Usa otra vez la ubicación de tu teléfono
+
+Couldn’t find you. Try again by a window.
+No se pudo saber dónde estás. Prueba otra vez junto a una ventana.
+
+Prayer times follow you again.
+Los horarios de oración te siguen otra vez.
+
+Type a city
+Escribe una ciudad
+
+Getting the list ready
+Preparando la lista
+
+Nothing by that name. Try another spelling, or the closest bigger town.
+No hay nada con ese nombre. Prueba a escribirlo de otra forma, o la ciudad más grande que tengas cerca.
+
+Any town of about 5,000 people or more. The list is inside Zawiya, so nothing is sent anywhere.
+Cualquier localidad de unas 5000 personas o más. La lista está dentro de Zawiya, así que no se envía nada a ninguna parte.
+
+Couldn’t open the list of cities.
+No se pudo abrir la lista de ciudades.
+
+Set to {0}. Your phone’s clock is on another time, so prayer times will look off until it changes.
+Puesto en {0}. El reloj de tu teléfono está en otra hora, así que los horarios de oración no cuadrarán hasta que cambie.
+
+Set to {0}. Check the times against a masjid there.
+Puesto en {0}. Compara los horarios con los de una mezquita de allí.
+
+{0} won’t call this time. The lock and the prayer stay the same.
+El {0} no sonará esta vez. El bloqueo y la oración siguen igual.
+
+{0} will call.
+El {0} sonará.
+
+{0} is next, at {1}
+Sigue el {0}, a las {1}
+
+This one won’t call. The phone still closes for the prayer, as usual.
+Este no sonará. El teléfono se cierra para la oración, como siempre.
+
+Not a good time for a sound? Skip only this one. The phone still closes for the prayer, as usual.
+¿No es buen momento para un sonido? Salta solo este. El teléfono se cierra para la oración, como siempre.
+
+Let it call
+Dejar que suene
+
+Skip this adhan
+Saltar este adhan
+
+Let this adhan call
+Dejar que suene este adhan
+
+It’s set to stay silent
+Está puesto para no sonar
+
+Only its sound, and only this once. The lock and the prayer stay the same
+Solo su sonido, y solo esta vez. El bloqueo y la oración siguen igual
+
+Its own sound for Fajr
+Un sonido propio para el Fajr
+
+A different adhan for the early one
+Un adhan distinto para el más temprano
+
+Fajr’s sound
+Sonido del Fajr
+
+Add your masjid, and Zawiya can tell you before its iqamah.
+Añade tu mezquita, y Zawiya puede avisarte antes de su iqamah.
+
+Not when you’re already there, when you’ve prayed, or when you said you’re praying at home. When iqamah comes right after the adhan, as at Maghrib, the adhan tells you.
+No cuando ya estás allí, cuando ya rezaste o cuando dijiste que rezas en casa. Cuando la iqamah viene justo después del adhan, como en el Maghrib, el adhan te avisa.
+
+The khutbah starts in
+La jutba empieza en
+
+{0} iqamah in
+Iqamah del {0} en
+
+Pray two rakat before you sit. {0}
+Reza dos rakat antes de sentarte. {0}
+
+I’m here for {0}
+Vine para el {0}
+
+Your phone opens, and it’s logged after iqamah
+Tu teléfono se abre, y queda anotado después de la iqamah
+
+Your phone is quiet. The sound comes back when you leave, or at {0} at the latest.
+Tu teléfono está en silencio. El sonido vuelve cuando te vayas, o a las {0} como muy tarde.
+
+Bring the sound back now
+Recuperar el sonido ahora
+
+One line from each khutbah, back again midweek
+Una línea de cada jutba, que vuelve a mitad de semana
+
+One short dhikr at a time, without a sound. Never near a prayer or during a class
+Un dhikr corto cada vez, sin sonido. Nunca cerca de una oración ni durante una clase
+
+One every
+Uno cada
+
+See which ones
+Ver cuáles
+
+The first one comes around {0}.
+El primero llega hacia las {0}.
+
+The first one comes tomorrow.
+El primero llega mañana.
+
+The ones that come around, each with its source. None of them is tied to a time or a place.
+Los que van apareciendo, cada uno con su fuente. Ninguno está ligado a una hora ni a un lugar.
+
+Open source
+Código abierto
+
+To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.
+Para buscar versiones nuevas en GitHub, leer los horarios de iqamah de tu mezquita y los enlaces de calendario que añadas, y llegar a tus propias luces si las conectas.
+
+The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.
+Las ciudades que puedes buscar vienen de GeoNames, geonames.org, con licencia CC BY 4.0.
+
+For every dua, hadith and ayah in Zawiya, and on the closed phone.
+Para cada dua, hadiz y aleya en Zawiya, y en el teléfono cerrado.
+
+The Arabic
+El árabe
+
+Its meaning
+Su significado
+
+Your phone’s own text size still counts on top of this.
+El tamaño de texto de tu teléfono se suma a este.
+
+Resting. Double tap when you’re done.
+En reposo. Toca dos veces cuando termines.
+
+Quiet until you pick it up.
+En silencio hasta que lo levantes.
+
+Pick it up when you’ve prayed.
+Levántalo cuando hayas rezado.
+
+Did you pray {0}?
+¿Rezaste el {0}?
+
+Still resting
+Sigue en reposo
+
+Set it back down whenever you’re ready, and it carries on.
+Vuelve a apoyarlo cuando quieras, y continúa.
+
+Stop resting
+Terminar el reposo
+
+Phone’s down
+Dejo el teléfono
+
+Goes quiet until you pick it up
+Queda en silencio hasta que lo levantes
+
+Zawiya couldn’t read your calendars just now. Try again in a minute.
+Zawiya no pudo leer tus calendarios ahora. Prueba otra vez en un minuto.
+
+Going through every day of it.
+Repasando cada uno de sus días.
+
+Your semester
+Tu semestre
+
+Every class or shift ahead, held up against every prayer.
+Cada clase o turno que viene, comparado con cada oración.
+
+First Zawiya needs to know where you pray.
+Primero Zawiya necesita saber dónde rezas.
+
+Nothing repeats in these dates.
+Nada se repite en estas fechas.
+
+Checked {0} to {1}. Change the dates
+Revisado del {0} al {1}. Cambiar las fechas
+
+Needs a plan
+Hace falta un plan
+
+Just once
+Una sola vez
+
+{0} with room for every prayer
+{0} con tiempo para todas las oraciones
+
+Tap to fold them away
+Toca para ocultarlas
+
+Tap to see them
+Toca para verlas
+
+Add your Jumu’ah times
+Añadir tus horarios de Yumu’ah
+
+Then Fridays are checked too
+Así también se revisan los viernes
+
+Type a class in
+Escribir una clase
+
+Good for trying out a schedule before you sign up
+Bueno para probar un horario antes de inscribirte
+
+Check Jumu’ah
+Revisar Yumu’ah
+
+Turn it off if you pray Dhuhr on Fridays
+Desactívalo si los viernes rezas el Dhuhr
+
+{0} left out. Bring back
+{0} sin revisar. Traer de vuelta
+
+There are {0} when the sun doesn’t rise or set where you are. Ask your masjid how they pray on those.
+Hay {0} en que el sol no sale o no se pone donde estás. Pregunta en tu mezquita cómo rezan entonces.
+
+You’re away from home, so this goes by {0}. If your phone is on another time zone, look again when you’re back.
+Estás lejos de casa, así que esto se guía por {0}. Si tu teléfono está en otra zona horaria, vuelve a mirar cuando regreses.
+
+Prayer times months ahead are worked out from the sun, so your masjid’s can be a few minutes off from these.
+Los horarios de oración de los próximos meses se calculan por el sol, así que los de tu mezquita pueden variar unos minutos.
+
+Bring in your classes first
+Primero trae tus clases
+
+Most schools give a calendar link, and so do many jobs. Once it’s in, Zawiya goes through every class and every prayer until the term ends, clock changes too.
+La mayoría de las escuelas dan un enlace de calendario, y muchos trabajos también. Cuando esté puesto, Zawiya repasa cada clase y cada oración hasta que termine el semestre, cambios de hora incluidos.
+
+Add a calendar
+Añadir un calendario
+
+From your phone, or a link
+De tu teléfono, o un enlace
+
+That one isn’t in these dates.
+Esa no está en estas fechas.
+
+Every prayer has room.
+Hay tiempo para todas las oraciones.
+
+Write to my manager
+Escribir a mi jefe
+
+Write to the professor
+Escribir al profesor
+
+A short email, ready for you to change
+Un correo corto, listo para que lo cambies
+
+Write to a professor instead
+Mejor escribir a un profesor
+
+Write to a manager instead
+Mejor escribir a un jefe
+
+It hasn’t started yet, so another section might sit better with the prayers.
+Todavía no ha empezado, así que otra sección podría encajar mejor con las oraciones.
+
+Many campuses have a Jumu’ah of their own, closer and at other times. The Muslim students there will know.
+Muchos campus tienen su propio Yumu’ah, más cerca y a otras horas. Los estudiantes musulmanes de allí lo sabrán.
+
+Zawiya doesn’t suggest joining two prayers for this. Scholars differ on it, so ask yours.
+Zawiya no sugiere juntar dos oraciones por esto. Los sabios difieren, así que pregunta a los tuyos.
+
+The rest of its prayers
+El resto de sus oraciones
+
+The clocks change on {0}, and prayer times jump with them.
+El cambio de hora es el {0}, y los horarios de oración saltan con él.
+
+Leave it out of this check
+Dejarla fuera de esta revisión
+
+Left out. It’s still on your day.
+Queda fuera. Sigue en tu día.
+
+Through the term
+A lo largo del semestre
+
+Your shift, week by week
+Tu turno, semana a semana
+
+Your class, week by week
+Tu clase, semana a semana
+
+The time for {0}
+El tiempo del {0}
+
+Weeks when all of it is covered
+Semanas en que queda cubierto del todo
+
+Change anything you like. Zawiya never sends it, you do.
+Cambia lo que quieras. Zawiya nunca lo envía, lo envías tú.
+
+There’s nothing to ask about this one anymore.
+Ya no hay nada que pedir sobre esta.
+
+Subject
+Asunto
+
+The email
+El correo
+
+The parts in brackets are yours to fill in.
+Las partes entre corchetes las completas tú.
+
+Open in my email app
+Abrir en mi app de correo
+
+Copy it
+Copiarlo
+
+Without the subject
+Sin el asunto
+
+Start over
+Empezar de nuevo
+
+No email app could open that. You can copy it instead.
+Ninguna app de correo pudo abrirlo. En su lugar, puedes copiarlo.
+
+It’s only for this check, and doesn’t go on your day.
+Es solo para esta revisión, y no va en tu día.
+
+A shift
+Un turno
+
+A class
+Una clase
+
+Starts
+Empieza
+
+Ends
+Termina
+
+It ends the next day.
+Termina al día siguiente.
+
+First day
+Primer día
+
+Last day
+Último día
+
+Check it
+Revisarla
+
+The last day is before the first one.
+El último día es antes que el primero.
+
+Which dates?
+¿Qué fechas?
+
+The term you’re thinking about, from its first day to its last.
+El semestre en el que piensas, desde su primer día hasta el último.
+
+Check these
+Revisar estas
+
+That’s longer than a school year. Pick a closer last day.
+Eso es más largo que un año escolar. Elige un último día más cercano.
+
+The next {0} weeks
+Las próximas {0} semanas
+
+A picture of {0}. {1} comes in at {2} at the start and at {3} by the end.
+Un gráfico de {0}. El {1} entra a las {2} al principio y a las {3} al final.
+
+# of week
+# semana | # semanas
+
+All of its time is covered in {0}.
+Todo su tiempo queda cubierto en {0}.
+
+Prayer stand
+Soporte de oración
+
+Set your phone in it and pray. It goes dark and quiet, and when you pick it up, it asks if you prayed.
+Pon tu teléfono en él y reza. Se queda oscuro y en silencio, y cuando lo levantas, te pregunta si rezaste.
+
+A stand this phone hasn’t met
+Un soporte que este teléfono no conoce
+
+If it’s the one at home, or you just got it, use it here too. It keeps working for everyone else.
+Si es el de casa, o lo acabas de conseguir, úsalo también aquí. Sigue funcionando para todos los demás.
+
+Use it with this phone
+Usarlo con este teléfono
+
+Your phone knows this stand now.
+Tu teléfono ya conoce este soporte.
+
+Not mine
+No es mío
+
+Use a stand
+Usar un soporte
+
+A real one, or any spot where you put your phone down to pray
+Uno de verdad, o cualquier lugar donde dejas el teléfono para rezar
+
+Try it now
+Probarlo ahora
+
+Tap, then set your phone down
+Toca, y luego deja el teléfono en su sitio
+
+When a prayer’s time is in, it’s for that prayer. Any other time it only rests, for reading Quran, dinner or sleep.
+Cuando ha entrado el tiempo de una oración, es para esa oración. En cualquier otro momento solo descansa, para leer el Corán, cenar o dormir.
+
+Quiet
+Silencio
+
+While it rests, only calls and alarms make a sound.
+Mientras descansa, solo suenan las llamadas y las alarmas.
+
+Let it silence your phone
+Dejar que silencie tu teléfono
+
+Find Zāwiya on the next page and switch it on. Calls and alarms still ring
+Busca Zāwiya en la página siguiente y actívala. Las llamadas y las alarmas siguen sonando
+
+The sticker
+La etiqueta
+
+A small round NFC sticker in the back of the stand starts it by itself. It has to be written once.
+Una pequeña etiqueta NFC redonda detrás del soporte lo inicia por sí sola. Hay que escribirla una vez.
+
+Without a sticker
+Sin etiqueta
+
+Tap “Phone’s down” on the closed screen, or “Try it now” here. The rest is the same.
+Toca “Dejo el teléfono” en la pantalla cerrada, o “Probarlo ahora” aquí. Lo demás es igual.
+
+Get a stand
+Conseguir un soporte
+
+Print one or get one
+Imprime uno o consigue uno
+
+The files are free, on GitHub
+Los archivos son gratis, en GitHub
+
+This phone can’t read stickers, and it doesn’t need one.
+Este teléfono no puede leer etiquetas, y no le hace falta.
+
+Turn on NFC
+Activar NFC
+
+Your phone needs it to read the sticker
+Tu teléfono lo necesita para leer la etiqueta
+
+Let stickers open Zawiya
+Dejar que las etiquetas abran Zawiya
+
+Your phone was told not to
+A tu teléfono se le dijo que no
+
+Write the sticker
+Escribir la etiqueta
+
+Write another sticker
+Escribir otra etiqueta
+
+Lock the sticker
+Bloquear la etiqueta
+
+So nobody can write over it. This can’t be undone
+Para que nadie pueda escribir encima. No se puede deshacer
+
+Lock it for good?
+¿Bloquearla para siempre?
+
+Nobody can write on this sticker again, not even you. It keeps working as your stand. Most people don’t need this.
+Nadie podrá volver a escribir en esta etiqueta, ni siquiera tú. Sigue funcionando como tu soporte. La mayoría de la gente no necesita esto.
+
+Lock it for good
+Bloquearla para siempre
+
+Hold your phone to the sticker
+Acerca tu teléfono a la etiqueta
+
+Lay its back against the sticker and slide it slowly until you feel it. On most phones the spot is near the top.
+Apoya la parte de atrás en la etiqueta y deslízalo despacio hasta que lo sientas vibrar. En la mayoría de los teléfonos el punto está cerca de la parte de arriba.
+
+The sticker is ready. Put it in the stand and set your phone on it.
+La etiqueta está lista. Ponla en el soporte y deja tu teléfono sobre ella.
+
+This one is already your stand.
+Esta ya es de tu soporte.
+
+This was someone’s stand already, so it stays as it is, and it works with your phone too.
+Esta ya era del soporte de alguien, así que se queda como está, y también funciona con tu teléfono.
+
+It’s locked for good. It still works as your stand.
+Quedó bloqueada para siempre. Sigue funcionando como tu soporte.
+
+Almost. Lift your phone off, then hold it there once more.
+Casi. Levanta el teléfono, y luego acércalo una vez más.
+
+It moved away too soon. Hold it there until you feel it.
+Se separó demasiado pronto. Mantenlo ahí hasta que lo sientas vibrar.
+
+That didn’t write well. Hold it there once more.
+No se escribió bien. Acércalo una vez más.
+
+Write over it?
+¿Escribir encima?
+
+There’s something else on this sticker. It’s gone once you write over it.
+Hay otra cosa en esta etiqueta. Se pierde cuando escribas encima.
+
+Write over it
+Escribir encima
+
+This sticker is locked, so nothing can be written on it. Try another one.
+Esta etiqueta está bloqueada, así que no se puede escribir nada en ella. Prueba con otra.
+
+This sticker is too small. One that says NTAG213, or a bigger number, works.
+Esta etiqueta es demasiado pequeña. Sirve una que diga NTAG213, o un número mayor.
+
+Your phone can’t write on this one. Look for a sticker that says NTAG213.
+Tu teléfono no puede escribir en esta. Busca una etiqueta que diga NTAG213.
+
+This kind can’t be locked. It works fine without it.
+Este tipo no se puede bloquear. Funciona bien sin eso.
+
+That isn’t your stand’s sticker, so nothing was locked.
+Esa no es la etiqueta de tu soporte, así que no se bloqueó nada.
+
+They come up between the adhan and the iqamah
+Aparece entre el adhan y la iqamah
+
+So you know they work before you need them.
+Para que sepas que funcionan antes de necesitarlos.
+
+Play the adhan now
+Hacer sonar el adhan ahora
+
+A real notification, marked as a test
+Una notificación real, marcada como prueba
+
+Close the phone for {0} seconds
+Cerrar el teléfono {0} segundos
+
+The real closed screen. It opens by itself
+La pantalla cerrada de verdad. Se abre sola
+
+What they need
+Lo que necesitan
+
+Everything is in place.
+Todo está en su lugar.
+
+Fix what’s marked, and they’ll come on time.
+Arregla lo marcado, y llegarán a tiempo.
+
+When the adhan really came
+Cuándo llegó de verdad el adhan
+
+Nothing yet. From the next one on, this shows whether it came on time.
+Nada todavía. Desde el próximo, esto muestra si llegó a tiempo.
+
+Didn’t come
+No llegó
+
+On time
+A tiempo
+
+{0} late
+{0} tarde
+
+When the phone is off or fast asleep, an adhan can come late or not at all. Leaving Zawiya out of battery saving helps the most.
+Cuando el teléfono está apagado o en reposo profundo, un adhan puede llegar tarde o no llegar. Dejar a Zawiya fuera del ahorro de batería es lo que más ayuda.
+
+Notifications are off
+Las notificaciones están desactivadas
+
+The adhan comes as a notification, so nothing can sound yet.
+El adhan llega como notificación, así que todavía no puede sonar nada.
+
+Zawiya sounds like this when a prayer comes in.
+Así suena Zawiya cuando entra una oración.
+
+Sent, but its sound is off. Look at the list below.
+Enviado, pero su sonido está desactivado. Mira la lista de abajo.
+
+Sent. Your phone is on silent, so it made no sound.
+Enviado. Tu teléfono está en silencio, así que no sonó.
+
+Sent. If you didn’t hear it, look at the list below.
+Enviado. Si no lo oíste, mira la lista de abajo.
+
+It has to be on before it can close the phone, even for a test.
+Tiene que estar activado antes de poder cerrar el teléfono, incluso para una prueba.
+
+Open the settings
+Abrir los ajustes
+
+The prayer lock
+El bloqueo de oración
+
+Notifications
+Notificaciones
+
+Allowed
+Permitido
+
+Off, and you chose only a reminder
+Desactivado, y elegiste solo un recordatorio
+
+The adhan’s sound
+El sonido del adhan
+
+The adhan is turned off, under Adhan and reminders
+El adhan está desactivado, en Adhan y recordatorios
+
+Alarms on the minute
+Alarmas exactas
+
+Your phone may hold the adhan back for a while
+Tu teléfono puede retrasar el adhan un rato
+
+Battery saving
+Ahorro de batería
+
+Zawiya is left alone
+No afecta a Zawiya
+
+Allowed all the time
+Permitida todo el tiempo
+
+Fix
+Arreglar
+
+It’s on in your phone’s settings but isn’t running. Switch it off there, then on again
+Está activado en los ajustes de tu teléfono, pero no funciona. Desactívalo allí, y luego actívalo otra vez
+
+Widget colors
+Colores del widget
+
+Both of Zawiya’s widgets follow this.
+Los dos widgets de Zawiya siguen esto.
+
+Night
+Noche
+
+See through
+Transparente
+
+Like the phone
+Como el teléfono
+
+Dark blue and gold, all day.
+Azul oscuro y dorado, todo el día.
+
+Your wallpaper shows behind it, dimmed so the times still read.
+Tu fondo de pantalla se ve detrás, atenuado para que los horarios se lean bien.
+
+Light by day and dark by night, when your phone changes.
+Claro de día y oscuro de noche, cuando cambia tu teléfono.
+
+Set your phone down to pray, and it goes quiet
+Deja tu teléfono para rezar, y se queda en silencio

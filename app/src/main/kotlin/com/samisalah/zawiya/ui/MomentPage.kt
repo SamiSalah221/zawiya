@@ -6,6 +6,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.HeartTexts
 import com.samisalah.zawiya.core.Moments
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
@@ -35,6 +36,6 @@ internal class MomentPage(private val a: MainActivity) {
     /** All of them, in the order they come around. */
     fun all(): Unit = with(a) {
         head("Dhikr through the day", "The ones that come around, each with its source. None of them is tied to a time or a place.")
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); HeartTexts.all.forEachIndexed { i, y -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(y.name, y.en, ink) { open("dhikr ${y.id}") }) } }, 20)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); HeartTexts.all.forEachIndexed { i, y -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(y.name, if (Say.meaning(y.en)) y.en else y.ar, ink) { open("dhikr ${y.id}") }) } }, 20)
     }
 }

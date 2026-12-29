@@ -75,6 +75,11 @@ object Words {
     const val COUNT = "# of "
 }
 
+/** One o'clock is singular in Spanish, "y" becomes "e" before an i, and "p. m." already ends with a period. */
+private fun spanish(s: String) = s.replace(ONE, "$1a 1:").replace(AND, " e ").replace("m..", "m.")
+private val ONE = Regex("""\b([Ll])as 1:""")
+private val AND = Regex(""" y (?=[Ii])""")
+
 /** A phrase in the person's language. {0}, {1} are filled from [a], and those are looked up too. */
 fun t(s: String, vararg a: Any?): String {
     val f = Words.find(s)
@@ -87,8 +92,7 @@ fun t(s: String, vararg a: Any?): String {
             // something filled in that already ended its sentence
             if (i < f.length && f[i] in ".۔" && (b.lastOrNull { it != '\u2069' } ?: ' ') in ".۔؟?!") i++ } else b.append(f[i++])
     }
-    // one o'clock is singular in Spanish, and "p. m." already ends with a period
-    return if (Words.lang == Lang.ES) b.toString().replace("a las 1:", "a la 1:").replace("m..", "m.") else b.toString()
+    return if (Words.lang == Lang.ES) spanish(b.toString()) else b.toString()
 }
 
 /** Keeps a name in Latin letters from turning the Arabic or Urdu sentence around it. */

@@ -1,5 +1,7 @@
-Suggestions: send an idea, a problem or a mistake in a text, and vote on what comes next.
-New versions now come from GitHub.
-After Fajr and Maghrib the adhkar are longer: the ten, and each of the three surahs three times.
-Days without prayer, for a period or after birth.
-Prayer times start from your own country's method, and setting up asks you to check them.
+Arabic, Turkish, Spanish and Urdu, next to English.
+Iqamah times that follow your masjid when it moves them, and a reminder before iqamah.
+At the masjid: the dua for going in, a countdown, and silence if you want it.
+A gentle lock, plain words in place of the oath, and a test for the adhan and the lock.
+Check a whole semester against the prayers, with an email to your professor.
+The dua list, one line from the khutbah, dhikr through the day, and a prayer stand you can print.
+A bigger widget with all five prayers, and larger Arabic.

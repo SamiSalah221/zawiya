@@ -53,6 +53,7 @@ object Semesters {
     /** Away from home, the term is still at home, so it goes by the masjid's place and not the phone's. */
     private fun slots(d: LocalDate): List<Slot> {
         val p = App.prefs; val m = p.masajid.firstOrNull()
+        if (if (p.away && m != null) Timetable.sunless(d, m.lat, m.lng) else Timetable.sunless(d, p.lat, p.lng)) return emptyList()
         val all = if (p.away && m != null) Engine.timetable().day(d, Engine.zone, m.lat, m.lng, true, p.method, p.laterAsr, p.gaps, p.jumuahAt) else Engine.slots(d)
         return if (p.semesterJumuah) all else all.map { if (it.jumuah) it.copy(jumuah = false, iqamahs = emptyList()) else it }
     }

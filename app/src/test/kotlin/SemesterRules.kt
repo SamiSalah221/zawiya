@@ -10,7 +10,7 @@ private class Term0(val z: ZoneId, val lat: Double, val lng: Double, val from: S
     fun week(t: String, days: String, s: String, e: String, first: String = from, last: String = to, off: List<String> = emptyList()): Term0 {
         var d = LocalDate.parse(first); while (!d.isAfter(LocalDate.parse(last))) { if ("MTWRFSU"[d.dayOfWeek.value - 1] in days && d.toString() !in off) one(t, d, s, e); d = d.plusDays(1) }; return this
     }
-    val days by lazy { Semester.days(a, b) { Timetable.NONE.day(it, z, lat, lng, khutbahs.isNotEmpty(), method, false, Timetable.GAPS, khutbahs.map(LocalTime::parse)) } }
+    val days by lazy { Semester.days(a, b) { if (Timetable.sunless(it, lat, lng)) emptyList() else Timetable.NONE.day(it, z, lat, lng, khutbahs.isNotEmpty(), method, false, Timetable.GAPS, khutbahs.map(LocalTime::parse)) } }
     fun check(out: Set<String> = emptySet()) = Semester.check(events, days, a, b, z, go, out)
 }
 private const val PLAN = "PLAN"; private const val TIGHT = "TIGHT"
@@ -108,7 +108,7 @@ fun semesterRules() {
     run {
         val x = Term0(phx, 33.45, -112.07, "2026-12-01", "2026-12-20"); x.one("Final exam", d("12-10"), "16:30", "19:00"); x.one("Dentist", d("12-09"), "09:00", "10:00"); val r = x.check(); slow(x, r, "once")
         eq(r.classes.size to r.once.map { it.course.title }, 0 to listOf("Final exam"), "only the one that needs a look"); eq(r.once[0].findings[0].let { it.whenever to it.how.substringBefore(", some") }, "On Dec 10." to "Step out for about 10 minutes", "one day")
-        val o = Term0(osl, 59.91, 10.75, "2026-06-01", "2026-06-30", Method.MWL).week("Kitchen shift", "FS", "20:00", "04:00").week("Rowing", "MW", "21:00", "23:00"); val q = o.check(); slow(o, q, "Oslo"); eq(q.missing, 0, "times all June"); eq(q.of("Rowing").fit, Semester.Fit.FINE, "a long evening")
+        val o = Term0(osl, 59.91, 10.75, "2026-06-01", "2026-06-30", Method.MWL).week("Kitchen shift", "FS", "20:00", "04:00").week("Rowing", "MW", "20:00", "22:00"); val q = o.check(); slow(o, q, "Oslo"); eq(q.missing, 0, "times all June"); eq(q.of("Rowing").fit, Semester.Fit.FINE, "a long evening")
         eq(q.of("Kitchen shift").findings.filter { it.fit == Semester.Fit.PLAN }.map { it.prayer }.toSet(), setOf(Prayer.MAGHRIB, Prayer.ISHA, Prayer.FAJR), "a short night inside one shift")
         val t = Term0(osl, 69.65, 18.95, "2026-05-01", "2026-06-30", Method.MWL).week("Rowing", "MW", "21:00", "23:00").check(); check(t.missing > 30 && "could be checked" in t.summary) { "the sun doesn't set, and it says so: ${t.missing}, ${t.summary}" }
         val m = Term0(osl, 69.65, 18.95, "2026-12-01", "2026-12-20", Method.MOON).week("Rowing", "MW", "21:00", "23:00").check(); eq(m.classes.size, 1, "or rise")

@@ -12,6 +12,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Kind
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
@@ -62,7 +63,7 @@ class AskActivity : Activity() {
     private fun what() {
         val l = Engine.live
         when (mode) {
-            SCROLLING -> head("This looks like scrolling", t("You said {0}. What is it really?", l?.kind?.label?.let { t(it).lowercase() } ?: "something else"))
+            SCROLLING -> head("This looks like scrolling", t("You said {0}. What is it really?", l?.kind?.label?.let { t(it).lowercase(Words.lang.locale) } ?: "something else"))
             AGAIN -> head("Still at it?", t("That’s {0} of {1}.", Reports.dur(l?.secs ?: 0), doing(l?.kind, l?.who)))
             else -> head("What are you doing?", null)
         }
@@ -95,7 +96,7 @@ class AskActivity : Activity() {
     private fun doing(k: Kind?, who: String?): String = when {
         k == Kind.TEXT && who != null -> t("texting {0}", who)
         k == null -> "time here"
-        else -> t(k.label).lowercase()
+        else -> t(k.label).lowercase(Words.lang.locale)
     }
 
     private fun who() {

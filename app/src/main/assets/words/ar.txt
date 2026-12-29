@@ -1015,9 +1015,6 @@ Said
 Once
 مرة واحدة
 
-{0} times
-المرات: {0}
-
 Three times after Fajr and Maghrib. Once after the others.
 ثلاث مرات بعد الفجر والمغرب، ومرة بعد غيرهما.
 
@@ -1046,7 +1043,7 @@ What scholars said
 ما قاله العلماء
 
 Good to know
-فائدة
+للعلم
 
 The people it came through
 الإسناد
@@ -1155,9 +1152,6 @@ The same as your phone
 
 Your day
 يومك
-
-Sleep, travel, reminders
-النوم والسفر والتذكيرات
 
 Apps it asks about
 تطبيقات تسألك زاوية عنها
@@ -1447,15 +1441,6 @@ Add another
 Iqamah
 الإقامة
 
-Without a timetable, iqamah is the adhan plus the minutes below.
-بدون جدول للمسجد، تكون الإقامة بعد الأذان بالدقائق المكتوبة أدناه.
-
-Your timetable covers through {0}. After that it’s the adhan plus the minutes below.
-جدول مسجدك يغطي حتى {0}. وبعده تكون الإقامة بعد الأذان بالدقائق المكتوبة أدناه.
-
-minutes from {0} adhan to iqamah
-الدقائق من أذان {0} إلى الإقامة
-
 Load a timetable file
 حمّل ملف الجدول
 
@@ -1497,9 +1482,6 @@ Bedtime is counted back from getting up for Fajr.
 
 Small things from his day, offered in open time. You can always say not today.
 أعمال صغيرة من الهدي النبوي، تُعرض عليك في أوقات الفراغ. ولك دائمًا أن تقول: ليس اليوم.
-
-Shorter prayers, and joining them. On its own, it follows how far you are from your masjid.
-قصر الصلاة وجمعها. وفي «تلقائيًا» يُعرف سفرك من بُعدك عن مسجدك.
 
 On its own
 تلقائيًا
@@ -1975,9 +1957,6 @@ Praying on the road
 Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.
 الظهر والعصر والعشاء ركعتان ركعتان، ويبقى الفجر ركعتين والمغرب ثلاثًا. وإن كنت في الطريق، فاجمع الظهر مع العصر، أو المغرب مع العشاء، في وقت أي منهما. أما إذا نزلت بمكان واستقررت فيه، فقد كان النبي صلى الله عليه وسلم يصلي كل صلاة في وقتها.
 
-Scholars differ on how long a stay still counts as travel. Ask yours.
-اختلف العلماء في مدة الإقامة التي يبقى حكمها حكم السفر. اسأل عالمًا تثق به.
-
 I’m not travelling
 لست مسافرًا
 
@@ -2124,9 +2103,6 @@ Tap when you have it
 
 That day isn’t here yet.
 لم يأتِ هذا اليوم بعد.
-
-{0}{1}Optional, always.
-{0}{1}اختياري دائمًا.
 
 Source for this one: {0}
 المصدر: {0}
@@ -2277,9 +2253,6 @@ Iqamah in {0}
 
 Iqamah was {0}
 كانت الإقامة {0}
-
-Adhan {0} {1}. Iqamah is at {2}{3}.
-الأذان {0} {1}، والإقامة {2}{3}.
 
 Going to the masjid
 سأذهب إلى المسجد
@@ -2640,9 +2613,6 @@ To know you reached the masjid, and to follow you when you travel. It isn’t se
 
 Internet
 الإنترنت
-
-To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.
-للبحث عن إصدارات جديدة على GitHub، وقراءة روابط التقاويم التي تضيفها، والوصول إلى أضوائك إن ربطتها.
 
 Look inside
 من الداخل
@@ -3412,9 +3382,6 @@ I revised it
 Everything comes around in
 مدة المرور على المحفوظ كله، بالأيام
 
-{0} days
-{0}
-
 Three kinds of revising
 ثلاثة أنواع من المراجعة
 
@@ -4126,9 +4093,6 @@ Sunan Abi Dawud 3898
 Sunan Ibn Majah 3518
 سنن ابن ماجه 3518
 
-Nothing that stings will harm you that night.
-«أَمَا لَوْ قُلْتَ حِينَ أَمْسَيْتَ أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ لَمْ تَضُرُّكَ»
-
 Jami at-Tirmidhi 3604, in its book of Supplications
 جامع الترمذي 3604، كتاب الدعوات
 
@@ -4207,14 +4171,8 @@ Abu ad-Darda, in his own words
 Sunan Abi Dawud 5081, in its book of Manners
 سنن أبي داود 5081، كتاب الأدب
 
-Mawdu, rejected
-موضوع
-
 Allah is enough for you in whatever worries you.
 «كَفَاهُ اللَّهُ مَا أَهَمَّهُ»
-
-These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
-هذا من كلام الصحابي، لا من كلام النبي صلى الله عليه وسلم. وقبل محققو زاد المعاد إسناده إليه، وحكم الألباني على هذا اللفظ بالوضع. وألفاظ الذكر من القرآن 9:129.
 
 Abu Malik al-Ash’ari
 أبو مالك الأشعري رضي الله عنه
@@ -4351,9 +4309,6 @@ No harm in it
 Nothing stands between you and Paradise but death.
 «لَمْ يَمْنَعْهُ مِنْ دُخُولِ الْجَنَّةِ إِلَّا أَنْ يَمُوتَ»
 
-Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
-أورده ابن الجوزي في الموضوعات، وخالفه في ذلك علماء بعده.
-
 Uqbah ibn Amir
 عقبة بن عامر رضي الله عنه
 
@@ -4383,9 +4338,6 @@ Sunan an-Nasa’i 1303
 
 Ibn Hajar called its chain strong in Bulugh al-Maram
 قوّى ابن حجر إسناده في بلوغ المرام
-
-His parting advice to someone he told, by Allah, I love you.
-«يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ»
 
 Scholars differ on its place. Ibn Taymiyyah and Ibn Uthaymin put it just before the salam. Ibn Baz preferred that too, and saw no harm in saying it after.
 اختلف العلماء في موضعه. فجعله ابن تيمية وابن عثيمين قبيل السلام. واختار ذلك ابن باز أيضًا، ولم ير بأسًا بقوله بعد السلام.
@@ -4440,9 +4392,6 @@ Sunan Abi Dawud 5056
 
 Jami at-Tirmidhi 3402
 جامع الترمذي 3402
-
-What he did every night of his life.
-«كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ»
 
 Sahih al-Bukhari 2311, in its book of Representation
 صحيح البخاري 2311، كتاب الوكالة
@@ -4894,9 +4843,6 @@ From Asr until after sunset
 Then early sleep, for Fajr
 ثم النوم مبكرًا، للفجر
 
-Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times.
-اجمع كفيك وانفث فيهما واقرأ السور الثلاث، ثم امسح بهما ما استطعت من جسدك، وابدأ بالرأس والوجه. افعل ذلك كله ثلاث مرات.
-
 On your right side, with wudu. Make these the last thing you say.
 على جنبك الأيمن، وأنت على وضوء. واجعل هذه الكلمات آخر ما تقول.
 
@@ -5286,102 +5232,1796 @@ Jami at-Tirmidhi 3553, shorter
 
 # Below: small words and patterns the code looks up one at a time. tools/words.py doesn't list them (single lower case words, core/Words.kt, patterns with no letters), but without them English or a Latin comma shows inside Arabic sentences.
 
-at
-الساعة
-
-was
-كان الساعة
-
-this
-هذا
-
-already
-من قبل
-
-calls
-المكالمات
-
-memorized
-محفوظ
-
 today
 اليوم
 
-quran
-القرآن
+It would not have harmed you, he told a man stung in the night.
+«أَمَا لَوْ قُلْتَ حِينَ أَمْسَيْتَ أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ لَمْ تَضُرُّكَ»
 
-maps
-الخرائط
+Mawdu, made up
+موضوع
 
-adhkar
-الأذكار
+These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani judged this wording to be made up. The words of the dhikr are from the Quran, 9:129.
+هذا من كلام الصحابي، لا من كلام النبي صلى الله عليه وسلم. وقبل محققو زاد المعاد إسناده إليه، وحكم الألباني على هذا اللفظ بالوضع. وألفاظ الذكر من القرآن 9:129.
 
-clock
-الساعة
+Ibn al-Jawzi listed it among the made up reports, and later scholars disagreed with him.
+أورده ابن الجوزي في الموضوعات، وخالفه في ذلك علماء بعده.
 
-doom scrolling
-تصفح بلا هدف
+His advice to someone he told, by Allah, I love you.
+«يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ»
 
-texting someone
-مراسلة شخص
+What he did every night.
+«كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ»
 
-work or study
-عمل أو دراسة
+The Arabic is the whole report. The English leaves out what he and his prisoner said the second time.
+النص هنا كامل بكل ألفاظه.
 
-posting for a project
-نشر لمشروع
+Bring your palms together, blow into them and recite all three into them, then wipe over your body, head and face first. Then do it all again, three times.
+اجمع كفيك وانفث فيهما واقرأ فيهما السور الثلاث، ثم امسح بهما ما استطعت من جسدك، وابدأ بالرأس والوجه. افعل ذلك كله ثلاث مرات.
 
-looking something up
-بحث عن شيء
+Palestine
+فلسطين
 
-morning adhkar
-أذكار الصباح
+{0}, until {1}
+{0}، حتى {1}
 
-quran reading
-ورد القرآن
+{0} and {1}
+{0} و{1}
 
-hifz, new memorization
-الحفظ الجديد من القرآن
+until {0}
+حتى {0}
 
-duha
-الضحى
+With {0}
+مع {0}
 
-qaylulah, a short midday rest
-القيلولة
+Sahih al-Bukhari 6682, in its book of Oaths and Vows
+صحيح البخاري 6682، كتاب الأيمان والنذور
 
-dua and dhikr
-الدعاء والذكر
+Sahih Muslim 2694
+صحيح مسلم 2694
 
-murajaah, revise what you know
-مراجعة المحفوظ
+Jami at-Tirmidhi 3467
+جامع الترمذي 3467
 
-family time
-وقت العائلة
+Sunan Ibn Majah 3806
+سنن ابن ماجه 3806
 
-bedtime adhkar
-أذكار النوم
+Light on the tongue, heavy in the scale, and dear to the Most Merciful.
+«خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ»
 
-{0} feet
-{0} قدم
+Al-Bukhari also has it at 6406, with the two phrases the other way around.
+وهو عند البخاري أيضًا برقم 6406، والكلمتان فيه بترتيب معكوس.
 
-{0} miles
-{0} ميل
+Abu Musa al-Ash’ari, whose name was Abdullah ibn Qays
+أبو موسى الأشعري رضي الله عنه، واسمه عبد الله بن قيس
 
-{0} m
-{0} متر
+Sahih al-Bukhari 6384, in its book of Supplications
+صحيح البخاري 6384، كتاب الدعوات
 
-{0} km
-{0} كم
+Sahih Muslim 2704
+صحيح مسلم 2704
 
-{0}, {1}
-{0}، {1}
+Sunan Ibn Majah 3825
+سنن ابن ماجه 3825
 
-, {0}
-، {0}
+It is one of the treasures of Paradise.
+«كَنْزٌ مِنْ كُنُوزِ الْجَنَّةِ»
 
-{0}, {1}{2}
-{0}، {1}{2}
+Zayd ibn Kharijah
+زيد بن خارجة رضي الله عنه
 
-{0}, {1}. {2}
-{0}، {1}. {2}
+Sunan an-Nasa’i 1292, in its book of Forgetfulness in Prayer
+سنن النسائي 1292، كتاب السهو
 
+Sahih Muslim 408, in its book of Prayer
+صحيح مسلم 408، كتاب الصلاة
+
+Sunan Abi Dawud 1530
+سنن أبي داود 1530
+
+Sunan an-Nasa’i 1296
+سنن النسائي 1296
+
+For each one, Allah sends ten blessings on you.
+«مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»
+
+Samurah ibn Jundub
+سمرة بن جندب رضي الله عنه
+
+Sahih Muslim 2137, in its book of Manners
+صحيح مسلم 2137، كتاب الآداب
+
+The words most loved by Allah.
+«أَحَبُّ الْكَلَامِ إِلَى اللَّهِ أَرْبَعٌ»
+
+The second half is about names, which mean ease, profit, success and doing well. It’s here because it’s the same report.
+النصف الثاني في الأسماء، ومعانيها اليسر والربح والنجاح والفلاح. وهو هنا لأنه من الحديث نفسه.
+
+Sahih Muslim 2695, in its book of Remembrance and Supplication
+صحيح مسلم 2695، كتاب الذكر والدعاء
+
+Dearer to him than everything the sun rises over.
+«أَحَبُّ إِلَيَّ مِمَّا طَلَعَتْ عَلَيْهِ الشَّمْسُ»
+
+Glory and praise
+سبحان الله وبحمده
+
+The report says a hundred times in a day.
+في الحديث: مئة مرة في اليوم.
+
+Two light phrases
+كلمتان خفيفتان
+
+The report doesn’t name a number. Say it as much as you like.
+لم يذكر الحديث عددًا. قلها ما شئت.
+
+A treasure of Paradise
+كنز من كنوز الجنة
+
+He said he did this a hundred times a day.
+أخبر النبي صلى الله عليه وسلم أنه يفعل ذلك مئة مرة في اليوم.
+
+The four most loved phrases
+أحب الكلام إلى الله
+
+This came {0} late. {1} came in at {2}.
+تأخر هذا الأذان {0}. وقد دخل وقت {1} الساعة {2}.
+
+every day
+كل يوم
+
+every weekday
+من الاثنين إلى الجمعة
+
+the dawn prayer (Fajr)
+صلاة الفجر
+
+the midday prayer (Dhuhr)
+صلاة الظهر
+
+the afternoon prayer (Asr)
+صلاة العصر
+
+the sunset prayer (Maghrib)
+صلاة المغرب
+
+the night prayer (Isha)
+صلاة العشاء
+
+Hi [name],
+مرحبًا [الاسم]،
+
+Dear Professor [last name],
+حضرة الأستاذ [اسم العائلة]،
+
+This is [your name]. I wanted to ask about something small on my shifts: {0}, {1}, {2}.
+أنا [اسمك]، وأودّ أن أسأل عن أمر صغير يخص نوباتي: {0}، {1}، {2}.
+
+My name is [your name], and I’m in your class. This is about {0}, on {1}, {2}.
+اسمي [اسمك]، وأحضر درسكم. والأمر يخص {0}، يوم {1}، {2}.
+
+My name is [your name], and I’m in {0}, {1}, {2}.
+اسمي [اسمك]، وأحضر {0}، {1}، {2}.
+
+I’m Muslim, and I pray five times a day, each prayer within its own time.
+ديني الإسلام، وأصلي خمس مرات في اليوم، كل صلاة في وقتها.
+
+Would it be alright if I stepped out quietly for about {0} minutes that day?
+هل تسمحون لي بالخروج بهدوء لمدة {0} د تقريبًا في ذلك اليوم؟
+
+Would it be alright if I stepped out quietly for about {0} minutes on those days?
+هل تسمحون لي بالخروج بهدوء لمدة {0} د تقريبًا في تلك الأيام؟
+
+Any time from {0} works, so it can wait for a good moment.
+وأي وقت {0} مناسب، فيمكن أن ينتظر ذلك لحظة ملائمة.
+
+I’ll make sure everything is covered before I step away.
+وسأتأكد من أن العمل مغطّى قبل أن أخرج.
+
+I’ll keep up with anything I miss.
+وسأتابع كل ما يفوتني.
+
+Thank you for your time,
+شكرًا جزيلًا على وقتكم،
+
+[your name]
+[اسمك]
+
+A small request about my shifts
+طلب صغير بخصوص نوباتي
+
+A small request about {0}
+طلب صغير بخصوص {0}
+
+On {0}, the time for {1} falls during it.
+في يوم {0}، يقع وقت {1} في أثناء ذلك.
+
+On {0}, the time for {1} falls during my shift.
+في يوم {0}، يقع وقت {1} أثناء نوبتي.
+
+On {0}, the time for {1} falls during class.
+في يوم {0}، يقع وقت {1} أثناء الدرس.
+
+From {0} to {1}, on {2}, the time for {3} falls during my shift.
+من {0} إلى {1}، في {2}، يقع وقت {3} أثناء نوبتي.
+
+From {0} to {1}, on {2}, the time for {3} falls during class.
+من {0} إلى {1}، في {2}، يقع وقت {3} أثناء الدرس.
+
+The days are {0}.
+والأيام هي {0}.
+
+I’m Muslim, and on Fridays there’s a weekly prayer at the mosque, at {0}.
+ديني الإسلام، وفي يوم الجمعة صلاة أسبوعية في المسجد، الساعة {0}.
+
+On Fridays there’s also the weekly prayer at the mosque, at {0}.
+وفي يوم الجمعة أيضًا الصلاة الأسبوعية في المسجد، الساعة {0}.
+
+To be there on time I’d need to leave at {0}, about {1} minutes early.
+ولأصل في وقتها أحتاج إلى الخروج الساعة {0}، أي قبل النهاية بنحو {1} د.
+
+I’d be back at about {0}, around {1} minutes after my shift starts.
+وأعود نحو الساعة {0}، أي بعد بداية نوبتي بنحو {1} د.
+
+I’d be back at about {0}, around {1} minutes after class starts.
+وأعود نحو الساعة {0}، أي بعد بداية الدرس بنحو {1} د.
+
+With the way there and back, I’d be away from about {0}.
+ومع الذهاب والعودة، أغيب {0} تقريبًا.
+
+It falls at the same time as my shift.
+وهي في وقت نوبتي نفسه.
+
+It falls at the same time as class.
+وهي في وقت الدرس نفسه.
+
+It’s from {0} to {1}.
+وذلك من {0} إلى {1}.
+
+Could I take that as my break on those days?
+فهل يمكن أن يكون ذلك وقت استراحتي في تلك الأيام؟
+
+Is there a way to move those hours?
+فهل يمكن نقل تلك الساعات؟
+
+Is there another section, or a way for me to make up those days?
+فهل توجد شعبة أخرى، أو طريقة أعوّض بها تلك الأيام؟
+
+Would that be alright?
+فهل يناسبكم ذلك؟
+
+There’s time to get to Jumu’ah.
+هناك وقت لإدراك الجمعة.
+
+The {0} fits, the {1} doesn’t.
+يتسع الوقت لخطبة {0}، ولا يتسع لخطبة {1}.
+
+The {0} fits, the {1} don’t.
+يتسع الوقت لخطبة {0}، ولا يتسع لخطبة {1}.
+
+The {0} fit, the {1} doesn’t.
+يتسع الوقت لخطبة {0}، ولا يتسع لخطبة {1}.
+
+The {0} fit, the {1} don’t.
+يتسع الوقت لخطبة {0}، ولا يتسع لخطبة {1}.
+
+Together with {0}, it leaves no time for Jumu’ah.
+مع {0}، لا يبقى وقت للجمعة.
+
+It leaves no time for Jumu’ah, at {0}.
+لا يبقى وقت للجمعة، وهي الساعة {0}.
+
+It leaves no time for any Jumu’ah at your masjid.
+لا يبقى وقت لأي خطبة في مسجدك.
+
+{0} has room before it starts.
+لصلاة {0} متسع قبل البداية.
+
+{0} has room right after it ends.
+لصلاة {0} متسع بعد النهاية مباشرة.
+
+{0} always has room, before it on some days and after it on others.
+لصلاة {0} متسع دائمًا، قبل البداية في بعض الأيام وبعد النهاية في غيرها.
+
+The whole time for {0} falls inside it.
+يقع وقت {0} كله في هذه المدة.
+
+The whole time for {0} falls inside it and {1}.
+مع {1}، لا يبقى شيء من وقت {0}.
+
+{0} only has room after the middle of the night.
+لا متسع لصلاة {0} إلا بعد نصف الليل.
+
+Only {0} min for {1}, between it and {2}.
+{0} د فقط لصلاة {1}، بين هذا و{2}.
+
+Only {0} to {1} min for {2}, between it and {3}.
+من {0} إلى {1} د فقط لصلاة {2}، بين هذا و{3}.
+
+{0} only fits before {1}.
+لا متسع لصلاة {0} إلا قبل {1}.
+
+{0} only fits after {1}.
+لا متسع لصلاة {0} إلا بعد {1}.
+
+Only {0} min for {1} before it starts.
+{0} د فقط لصلاة {1} قبل البداية.
+
+Only {0} to {1} min for {2} before it starts.
+من {0} إلى {1} د فقط لصلاة {2} قبل البداية.
+
+Only {0} min for {1} after it ends.
+{0} د فقط لصلاة {1} بعد النهاية.
+
+Only {0} to {1} min for {2} after it ends.
+من {0} إلى {1} د فقط لصلاة {2} بعد النهاية.
+
+On {0}.
+يوم {0}.
+
+Every Friday, {0} to {1}.
+كل جمعة، من {0} إلى {1}.
+
+Every time, {0} to {1}.
+في كل مرة، من {0} إلى {1}.
+
+From {0} to {1}, on {2}.
+من {0} إلى {1}، في {2}.
+
+From {0} to {1} and {2} to {3}, on {4}.
+من {0} إلى {1}، ومن {2} إلى {3}، في {4}.
+
+Between {0} and {1}, on {2}.
+بين {0} و{1}، في {2}.
+
+{0} Only on {1}.
+{0} {1} فقط.
+
+If you pray Dhuhr that day, there’s room before it.
+وإن صليت الظهر ذلك اليوم، فقبل البداية متسع.
+
+If you pray Dhuhr that day, there’s room right after it.
+وإن صليت الظهر ذلك اليوم، فبعد النهاية مباشرة متسع.
+
+The {0} is the closest, and {1} is what’s in its way.
+الأقرب خطبة {0}، ويمنع منها {1}.
+
+Head there right after it ends, for the {0}.
+انطلق بعد النهاية مباشرة إلى خطبة {0}.
+
+Go to the {0}, and you’re back before it starts.
+اذهب إلى خطبة {0}، وتعود قبل البداية.
+
+For the {0}, leave at {1}. That’s {2} min early.
+لخطبة {0}، اخرج الساعة {1}. أي قبل النهاية بـ {2} د.
+
+Go to the {0}. You’d be about {1} min late.
+اذهب إلى خطبة {0}. وتتأخر نحو {1} د.
+
+Going to the {0} would mean missing most of it.
+إن ذهبت إلى خطبة {0} فاتك معظم هذا الموعد.
+
+Go to the {0}. You’d be away from about {1}.
+اذهب إلى خطبة {0}. وتغيب {1} تقريبًا.
+
+Scholars differ on leaving Isha until that late, so ask yours.
+اختلف العلماء في تأخير العشاء إلى ذلك الوقت، فاسأل عالمًا تثق به.
+
+Have your wudu ready, and pray between the two.
+كن على وضوء، وصلِّ بين الموعدين.
+
+Have your wudu ready, and pray as soon as it comes in.
+كن على وضوء، وصلِّ فور دخول الوقت.
+
+Pray before you go in to {0}. It comes in by {1}.
+صلِّ قبل أن تدخل إلى {0}. ويكون وقتها قد دخل بحلول الساعة {1}.
+
+Pray right after it ends, before anything else.
+صلِّ بعد النهاية مباشرة، قبل أي شيء آخر.
+
+Pray right after {0}.
+صلِّ بعد {0} مباشرة.
+
+The middle of the night is {0}.
+نصف الليل الساعة {0}.
+
+Its time is over at {0}.
+ينتهي وقتها الساعة {0}.
+
+Step out for about {0} minutes once it comes in, at {1}.
+استأذن نحو {0} د بعد دخول الوقت، الساعة {1}.
+
+Step out for about {0} minutes once it comes in. That’s {1} at the earliest and {2} at the latest.
+استأذن نحو {0} د بعد دخول الوقت. وأبكر ما يكون {1}، وآخر ما يكون {2}.
+
+Step out for about {0} minutes, some time from {1}.
+استأذن نحو {0} د، في أي وقت {1}.
+
+Step out for about {0} minutes. Any time from {1} works on all of those days.
+استأذن نحو {0} د. وأي وقت {1} يناسب تلك الأيام كلها.
+
+Stepping out of one of them is enough.
+يكفي أن تستأذن من واحد منها.
+
+# of shift
+نوبة واحدة | نوبتان | # نوبات | # نوبة
+
+# of class
+درس واحد | درسان | # دروس | # درسًا
+
+{0}, 1 needs a plan.
+{0}. بحاجة إلى ترتيب: 1.
+
+{0}, {1} need a plan.
+{0}. بحاجة إلى ترتيب: {1}.
+
+{0}, 1 needs a plan and {1} more to know about.
+{0}. بحاجة إلى ترتيب: 1، وللعلم: {1}.
+
+{0}, {1} need a plan and {2} more to know about.
+{0}. بحاجة إلى ترتيب: {1}، وللعلم: {2}.
+
+{0}, 1 to know about.
+{0}. للعلم: 1.
+
+{0}, {1} to know about.
+{0}. للعلم: {1}.
+
+{0}, with room on every day that could be checked.
+{0}، ولكل صلاة متسع في كل يوم أمكن فحصه.
+
+{0}, and every prayer has room.
+{0}، ولكل صلاة متسع.
+
+Every weekday
+من الاثنين إلى الجمعة
+
+Small
+صغير
+
+Medium
+متوسط
+
+Large
+كبير
+
+Largest
+الأكبر
+
+Diyanet
+تركيا (ديانت)
+
+Before iqamah
+قبل الإقامة
+
+The dua and the countdown. Never makes a sound
+الدعاء والعدّ التنازلي. بلا صوت أبدًا
+
+Adhan for Fajr
+أذان الفجر
+
+{0} iqamah at {1}
+إقامة {0} الساعة {1}
+
+You’re at {0}
+أنت في {0}
+
+Two rakat before you sit.
+ركعتان قبل أن تجلس.
+
+On your way out
+عند خروجك
+
+Khutbah is at {0}
+الخطبة الساعة {0}
+
+{0} iqamah is about {1}
+إقامة {0} نحو الساعة {1}
+
+{0} iqamah is at {1}
+إقامة {0} الساعة {1}
+
+A good time to be on your way.
+وقت مناسب لتنطلق.
+
+Switched off in your phone’s settings
+متوقف في إعدادات هاتفك
+
+Set to be silent in your phone’s settings
+صامت في إعدادات هاتفك
+
+Phone stays closed for {0} at most
+يبقى الهاتف مقفلًا {0} على الأكثر
+
+Phone closes at {0}, for {1} at most
+يُقفل الهاتف الساعة {0}، لمدة {1} على الأكثر
+
+Phone opens once you’ve prayed
+يُفتح الهاتف بعد أن تصلي
+
+Your phone closes for {0} at most.
+يُقفل هاتفك {0} على الأكثر.
+
+Dhikr through the day
+ذكر على مدار اليوم
+
+From Friday’s khutbah
+من خطبة الجمعة
+
+What stayed with you is on your day.
+ما بقي معك منها موجود في يومك.
+
+Couldn’t reach your masjid’s times. The last ones stay.
+تعذّر الوصول إلى أوقات مسجدك. وتبقى آخر الأوقات كما هي.
+
+These are the newest.
+هذه أحدث الأوقات.
+
+{0} moved at your masjid
+تغيّرت إقامة {0} في مسجدك
+
+Iqamah is {0} instead of {1}, from {2}.
+الإقامة {0} بدل {1}، والبداية {2}.
+
+yesterday
+أمس
+
+tomorrow
+غدًا
+
+New iqamah times from tomorrow
+أوقات إقامة جديدة من الغد
+
+That didn’t have a masjid’s times in it. Look for a link with masjid_id in it.
+لا توجد أوقات مسجد في هذا الرابط. ابحث عن رابط فيه masjid_id.
+
+That site gets its times from Masjidal, but doesn’t show its number. Open the masjid in the Athan+ app, share its times, and paste that link.
+هذا الموقع يأخذ أوقاته من Masjidal، لكنه لا يعرض رقمه. افتح المسجد في تطبيق Athan+، وشارك أوقاته، ثم الصق ذلك الرابط.
+
+Couldn’t open that. Check the link and your internet.
+تعذّر فتحه. تحقق من الرابط ومن اتصالك بالإنترنت.
+
+Quiet from Zawiya
+هدوء من زاوية
+
+Still waiting
+ما زالت تنتظرك
+
+Its time has passed. Pray it when you can.
+خرج وقتها. صلّها متى استطعت.
+
+Once you’ve prayed, tap it on your day.
+بعد أن تصلي، علّم عليها في يومك.
+
+When the prayer lock goes off
+عند توقف قفل الصلاة
+
+The prayer lock is off
+قفل الصلاة متوقف
+
+The prayer lock has stopped
+تعطّل قفل الصلاة
+
+Nothing closes at prayer time until it’s back on. Tap to fix it.
+لا يُقفل شيء وقت الصلاة حتى تشغّله من جديد. اضغط لإصلاحه.
+
+It’s on in your phone’s settings but isn’t running. Tap to see what helps.
+هو مشغّل في إعدادات هاتفك لكنه لا يعمل. اضغط لترى ما يساعد.
+
+Jerusalem
+القدس
+
+Tap to count, and hold to take one back.
+اضغط للعدّ، واضغط مطولًا لتنقص واحدة.
+
+Reading size
+حجم الخط
+
+How large the Arabic and its meaning are
+للأدعية والأحاديث والآيات
+
+Sleep, travel, suggestions
+النوم والسفر والاقتراحات
+
+Adhan and reminders
+الأذان والتذكيرات
+
+Its sound, and a word before iqamah
+صوته، وتنبيه قبل الإقامة
+
+How the phone closes
+كيف يُقفل الهاتف
+
+Test the adhan and the lock
+جرّب الأذان والقفل
+
+Your whole term
+فصلك الدراسي كله
+
+Check my semester
+افحص فصلي الدراسي
+
+Where classes meet the prayers, before they do
+أين تلتقي الدروس والصلوات، قبل أن يحدث ذلك
+
+Iqamah times
+أوقات الإقامة
+
+Shorter prayers, and joining them if your school does. On its own, it follows how far you are from your masjid.
+قصر الصلاة، وجمعها إن كان مذهبك يجيزه. وفي «تلقائيًا» يُعرف سفرك من بُعدك عن مسجدك.
+
+What you hear, and when.
+ماذا تسمع، ومتى.
+
+And see when the last ones really came
+وانظر متى جاء الأذان فعلًا في المرات الأخيرة
+
+time here
+هذا التطبيق
+
+Closed until you’ve prayed
+مقفل حتى تصلي
+
+Opens by itself after {0}
+يُفتح تلقائيًا بعد {0}
+
+Only a reminder
+تذكير فقط
+
+Turn strict mode off first, then make this easier.
+أوقف الوضع الصارم أولًا، ثم خفّف هذا.
+
+It starts with the next prayer.
+يبدأ من الصلاة القادمة.
+
+When it’s time to pray. Calls and the emergency exit work in all of them.
+حين يحين وقت الصلاة. وتبقى المكالمات وخروج الطوارئ متاحة في كل الأحوال.
+
+Full
+كامل
+
+It stays closed until you’ve prayed
+يبقى مقفلًا حتى تصلي
+
+Gentle
+لطيف
+
+It closes when it’s time, and opens by itself after a while
+يُقفل حين يحين الوقت، ويُفتح تلقائيًا بعد مدة
+
+Only remind me
+ذكّرني فقط
+
+It never closes for prayer. You get a notification
+لا يُقفل للصلاة أبدًا. ويصلك إشعار
+
+Strict mode is on, so this can only get stricter.
+الوضع الصارم يعمل، فلا يمكن هنا إلا التشديد.
+
+Strict mode is on, so it stays full.
+الوضع الصارم يعمل، فيبقى القفل كاملًا.
+
+Opens by itself after
+يُفتح تلقائيًا بعد
+
+It counts from when you first see the closed screen, and it always opens when that prayer’s time ends. It won’t close again for the same prayer. A quiet notification says it’s still waiting.
+تُحسب المدة منذ أول مرة ترى فيها الشاشة المقفلة، ويُفتح الهاتف دائمًا حين ينتهي وقت تلك الصلاة. ولا يُقفل مرة أخرى للصلاة نفسها. ويذكّرك إشعار هادئ بأنها ما زالت تنتظرك.
+
+If you say you’re going to the masjid, it closes before iqamah for that long at most.
+إن قلت إنك ذاهب إلى المسجد، يُقفل الهاتف قبل الإقامة لهذه المدة على الأكثر.
+
+What you say when you’ve prayed
+ما تقوله بعد أن تصلي
+
+And when GPS can’t tell that you’re at the masjid. You hold it for three seconds either way.
+وكذلك حين لا يستطيع GPS تأكيد أنك في المسجد. وفي الحالتين تضغط ثلاث ثوانٍ.
+
+Swearing by Allah
+بالحلف بالله
+
+I have prayed {0}
+صليت {0}
+
+Plain words
+بلا حلف
+
+Scholars warn against swearing by Allah often, and the plain words are enough.
+حذّر العلماء من كثرة الحلف بالله، ويكفي أن تقولها بلا حلف.
+
+Close the phone for 10 seconds, and hear the adhan
+أقفل الهاتف 10 ثوانٍ، واسمع الأذان
+
+Type my city
+اكتب مدينتي
+
+No location and no internet needed
+بلا حاجة إلى الموقع ولا الإنترنت
+
+A new term is on your calendar
+في تقويمك فصل دراسي جديد
+
+See where its classes meet the prayers
+انظر أين تلتقي دروسه والصلوات
+
+Check
+افحص
+
+The adhan for {0} didn’t come
+لم يأتِ أذان {0}
+
+The adhan for {0} came {1} late
+تأخر أذان {0} {1}
+
+See what’s holding it back
+انظر ما الذي يؤخره
+
+Scholars differ on how long a stay still counts as travel, and the Hanafi school keeps every prayer in its own time on the road too. Ask yours.
+اختلف العلماء في مدة الإقامة التي يبقى حكمها حكم السفر، والحنفية يصلون كل صلاة في وقتها حتى في السفر. اسأل عالمًا تثق به.
+
+Most scholars hold that it’s a confirmed sunnah, and the Hanafi school holds that it’s required.
+أكثر العلماء على أنه سنّة مؤكدة، والحنفية على أنه واجب.
+
+Optional, always.
+اختياري دائمًا.
+
+The dua list
+قائمة الدعاء
+
+People to make dua for, between the adhan and the iqamah
+مَن تدعو لهم بين الأذان والإقامة
+
+The people you make dua for. They come up a few at a time between the adhan and the iqamah, on your day and on the closed phone.
+مَن تدعو لهم. يظهر بعضهم في كل مرة بين الأذان والإقامة، في يومك وعلى الهاتف المقفل.
+
+Add someone
+أضف شخصًا
+
+Add someone else
+أضف شخصًا آخر
+
+Past
+أسماء سابقة
+
+Their day has gone by. Tap one to bring it back.
+مضى اليوم الذي حددته. اضغط على اسم لإعادته.
+
+This stays on your phone, and in a copy you save. No notification ever says a name.
+يبقى هذا على هاتفك، وفي أي نسخة تحفظها. ولا يذكر أي إشعار اسمًا.
+
+Their name
+الاسم
+
+What for? You can leave this empty
+بمَ تدعو؟ يمكنك تركه فارغًا
+
+Someone to make dua for
+شخص تدعو له
+
+Until when?
+حتى متى؟
+
+Always
+دائمًا
+
+A week
+أسبوع
+
+A month
+شهر
+
+Pick a day
+اختر يومًا
+
+Add to the list
+أضف إلى القائمة
+
+Write a name
+اكتب اسمًا
+
+{0} is on your dua list. They’ll come up between the adhan and the iqamah.
+{0} في قائمة دعائك الآن. ويظهر الاسم بين الأذان والإقامة.
+
+Take off the list
+إزالة من القائمة
+
+{0} is off the list.
+أُزيل من القائمة: {0}.
+
+Make dua for
+لا تنسَ في دعائك
+
+Followed live. Checked {0}
+متابعة مباشرة. آخر فحص {0}
+
+Set by you
+حددتها أنت
+
+From your timetable, until {0}
+من جدول مسجدك، حتى {0}
+
+Set each prayer, or follow your masjid
+حدّد كل صلاة، أو تابع مسجدك
+
+today at {0}
+اليوم الساعة {0}
+
+yesterday at {0}
+أمس الساعة {0}
+
+Every masjid sets its own, and moves them through the year.
+لكل مسجد أوقاته، وتتغير على مدار السنة.
+
+Jumu’ah today
+الجمعة اليوم
+
+About {0} after the adhan
+بعد الأذان بنحو {0}
+
+{0} after the adhan
+بعد الأذان بمقدار {0}
+
+Posted as {0}, but the adhan has reached it
+الوقت المعلن {0}، لكن الأذان وصل إليه
+
+Set, until they move it
+ثابتة، حتى يغيّرها المسجد
+
+. Set by you
+. حددتها أنت
+
+Coming up
+التغييرات القادمة
+
+What your masjid has posted so far. It can still change.
+ما أعلنه مسجدك حتى الآن. وقد يتغير.
+
+Followed live
+متابعة مباشرة
+
+From the times {0} posts on Masjidal. Zawiya looks twice a day, and keeps the last ones for when there’s no internet. Checked {1}.
+من الأوقات التي ينشرها {0} على Masjidal. تبحث زاوية مرتين في اليوم، وتحتفظ بآخر الأوقات لحين انقطاع الإنترنت. آخر فحص {1}.
+
+Check now
+افحص الآن
+
+Tell me when one moves
+أخبرني حين تتغير إقامة
+
+The evening before, or right away if it’s sudden
+في مساء اليوم السابق، أو فورًا إن كان التغيير مفاجئًا
+
+Stop following it
+أوقف المتابعة
+
+Stop following your masjid?
+إيقاف متابعة مسجدك؟
+
+The times it posted go away, and you set each prayer yourself.
+تذهب الأوقات التي نشرها، وتحدد كل صلاة بنفسك.
+
+Follow your masjid
+تابع مسجدك
+
+If it posts its times on Masjidal or Athan+, Zawiya can keep up with them by itself. Paste its website, or the link to its times.
+إن كان ينشر أوقاته على Masjidal أو Athan+، فيمكن لزاوية أن تتابعها وحدها. الصق موقعه، أو رابط أوقاته.
+
+Find it
+ابحث عنه
+
+Paste a link first
+الصق رابطًا أولًا
+
+Not found
+لم نجده
+
+If it isn’t there, tap a prayer above and set it once. You’d change it here when they do.
+إن لم يكن هناك، فاضغط على صلاة بالأعلى وحددها مرة واحدة. وغيّرها هنا حين يغيّرها المسجد.
+
+This masjid
+هذا المسجد
+
+This is my masjid
+هذا مسجدي
+
+Following it.
+تجري متابعته الآن.
+
+It isn’t
+ليس مسجدي
+
+{0} iqamah
+إقامة {0}
+
+As my masjid posts it
+كما يعلنها مسجدي
+
+Not set
+غير محددة
+
+At a set time
+في وقت ثابت
+
+After the adhan
+بعد الأذان
+
+It stays at this time until you change it here.
+تبقى في هذا الوقت حتى تغيّرها هنا.
+
+minutes after the adhan
+الدقائق بعد الأذان
+
+It moves with the adhan every day.
+تتحرك مع الأذان كل يوم.
+
+What stayed with you from the khutbah?
+ماذا بقي معك من الخطبة؟
+
+Write a line
+اكتب سطرًا
+
+Not this week
+ليس هذا الأسبوع
+
+That’s fine. It won’t ask again this week.
+لا بأس. لن يعود السؤال هذا الأسبوع.
+
+Did it
+عملت به
+
+May Allah accept it.
+تقبّل الله منك.
+
+Not yet
+ليس بعد
+
+That’s alright. It’s kept with the others.
+لا بأس. هو محفوظ مع غيره.
+
+What stayed with you
+ما بقي معك
+
+One line from each khutbah. Midweek it comes back once, in your own words.
+سطر من كل خطبة. ويعود إليك مرة واحدة وسط الأسبوع، بكلماتك أنت.
+
+Write one for {0}
+اكتب سطرًا ليوم {0}
+
+Remind me midweek
+ذكّرني وسط الأسبوع
+
+One quiet notification on Tuesday evening. Your words aren’t in it
+إشعار هادئ واحد مساء الثلاثاء. ولا تظهر فيه كلماتك
+
+It asks on your day after Jumu’ah, and never twice in a week.
+يظهر السؤال في يومك بعد الجمعة، ولا يتكرر في الأسبوع أبدًا.
+
+It isn’t asking now, because Friday extras are off under Add-ons.
+السؤال لا يظهر الآن، لأن «إضافات الجمعة» متوقفة في صفحة الإضافات.
+
+One line is enough
+يكفي سطر واحد
+
+Write a line first
+اكتب سطرًا أولًا
+
+Kept. It comes back to you midweek.
+حُفظ. ويعود إليك وسط الأسبوع.
+
+Removed.
+أُزيل.
+
+Adhan at {0}. Iqamah is at {1}{2}.
+الأذان الساعة {0}، والإقامة {1}{2}.
+
+Adhan was {0}. Iqamah is at {1}{2}.
+كان الأذان الساعة {0}، والإقامة {1}{2}.
+
+I’m at the masjid
+أنا في المسجد
+
+It opens by itself at {0}.
+يُفتح تلقائيًا الساعة {0}.
+
+This is a test
+هذه تجربة
+
+When it’s time to pray, your phone closes like this. Nothing here counts.
+حين يحين وقت الصلاة، يُقفل هاتفك هكذا. ولا يُحسب شيء هنا.
+
+Opens in {0}
+يُفتح بعد {0}
+
+# of second
+ثانية واحدة | ثانيتين | # ثوانٍ | # ثانية
+
+Open it now
+افتحه الآن
+
+Your phone opens once you’ve prayed.
+يُفتح هاتفك بعد أن تصلي.
+
+Only hold this once it’s true.
+لا تضغط مطولًا إلا بعد أن تصلي حقًّا.
+
+I have prayed {0} and {1} together
+صليت {0} و{1} جمعًا
+
+When you reach a masjid you saved around a prayer’s time, Zawiya notices by itself. You don’t have to say you’re going.
+حين تصل قرب وقت الصلاة إلى مسجد حفظته، تعرف زاوية ذلك وحدها. ولا حاجة إلى أن تقول إنك ذاهب.
+
+So Zawiya knows where it is
+لتعرف زاوية أين هو
+
+It can’t look for you yet. It needs the prayer lock switched on, and location allowed all the time.
+لا تستطيع زاوية أن تعرف وصولك بعد. يجب تشغيل قفل الصلاة، والسماح بالموقع طوال الوقت.
+
+See what’s missing
+انظر ما ينقص
+
+Let your phone go quiet by itself?
+أتريد أن يصمت هاتفك هناك وحده؟
+
+It turns on Do Not Disturb when you arrive. When you leave, the sound comes back the way it was.
+يُشغَّل وضع «عدم الإزعاج» حين تصل. وحين تخرج يعود الصوت كما كان.
+
+Yes, go quiet there
+نعم، ليصمت هناك
+
+Silence my phone
+إسكات هاتفي
+
+Do Not Disturb when you arrive, and the sound back when you leave
+«عدم الإزعاج» حين تصل، وعودة الصوت حين تخرج
+
+The duas
+الأدعية
+
+For going in and for going out
+للدخول وللخروج
+
+Countdown to iqamah
+عدّ تنازلي للإقامة
+
+On your day, and in a notification
+في يومك، وفي إشعار
+
+Allow Do Not Disturb
+اسمح بوضع «عدم الإزعاج»
+
+Android hasn’t let Zawiya use it yet
+لم يسمح أندرويد لزاوية باستخدامه بعد
+
+If your phone can’t tell that you left, the sound still comes back by itself, after 90 minutes at the most. It’s two hours for Jumu’ah, and two and a half for Isha in Ramadan.
+إن لم يعرف هاتفك أنك خرجت، يعود الصوت وحده بعد 90 دقيقة على الأكثر. وبعد ساعتين للجمعة، وساعتين ونصف للعشاء في رمضان.
+
+Who can still ring is up to your phone’s own Do Not Disturb settings. If you change the sound yourself while you’re there, Zawiya leaves it alone.
+إعدادات «عدم الإزعاج» في هاتفك هي التي تحدد من يمكنه الاتصال بصوت. وإن غيّرت الصوت بنفسك وأنت هناك، تركته زاوية كما هو.
+
+What it reminds you of
+ما تذكّرك به زاوية
+
+Before you sit
+قبل أن تجلس
+
+Scholars differ on praying these two rakat at some times, like while the khutbah is being given. Ask yours.
+اختلف العلماء في صلاة هاتين الركعتين في بعض الأوقات، كأثناء الخطبة. اسأل عالمًا تثق به.
+
+How often it looks
+كم مرة تتحقق زاوية
+
+Around a prayer it looks at where you are every 5 minutes, and less often when you’re far away. It starts 45 minutes before iqamah and stops 30 minutes after. On Friday it starts an hour before the khutbah. The rest of the day it’s once an hour, the same as always. None of it is sent anywhere.
+قرب الصلاة تتحقق زاوية من مكانك كل 5 دقائق، وأقل من ذلك إن كنت بعيدًا. تبدأ قبل الإقامة بـ 45 دقيقة، وتتوقف بعدها بـ 30 دقيقة. ويوم الجمعة تبدأ قبل الخطبة بساعة. وفي بقية اليوم مرة كل ساعة، كالمعتاد. ولا يُرسل شيء من ذلك إلى أي مكان.
+
+If your home is right next to the masjid, your phone can’t always tell one from the other.
+إن كان بيتك بجوار المسجد مباشرة، فقد لا يميّز هاتفك بينهما دائمًا.
+
+One switch in your phone’s settings
+مفتاح واحد في إعدادات هاتفك
+
+Android only lets an app use Do Not Disturb once you say so. On the next page, find Zawiya and switch it on, then come back.
+لا يسمح أندرويد لأي تطبيق باستخدام «عدم الإزعاج» إلا بإذنك. في الصفحة التالية، ابحث عن Zāwiya وشغّلها، ثم ارجع.
+
+Open that page
+افتح تلك الصفحة
+
+Your phone doesn’t have that page.
+هذه الصفحة غير موجودة في هاتفك.
+
+Your phone’s clock isn’t on {0}’s time, so prayer times will look off until it is.
+ساعة هاتفك ليست على توقيت {0}، فستبدو أوقات الصلاة غير صحيحة حتى تضبطها عليه.
+
+Change the city
+غيّر المدينة
+
+Goes quiet, the duas, a countdown
+صمت، وأدعية، وعدّ تنازلي
+
+The duas, and a countdown to iqamah
+الأدعية، وعدّ تنازلي للإقامة
+
+Where you are
+مكانك
+
+Prayer times follow your phone. If you’d rather not use location, type your city.
+أوقات الصلاة تتبع هاتفك. وإن كنت لا تريد استخدام الموقع، فاكتب مدينتك.
+
+You picked this one, so it holds until you follow your phone again.
+اخترت هذه المدينة بنفسك، فتبقى حتى تعود إلى مكان هاتفك.
+
+Follow where I am
+اتبع مكاني
+
+Uses your phone’s location again
+يستخدم موقع هاتفك من جديد
+
+Couldn’t find you. Try again by a window.
+تعذّر تحديد موقعك. حاول مرة أخرى قرب نافذة.
+
+Prayer times follow you again.
+عادت أوقات الصلاة تتبع مكانك.
+
+Type a city
+اكتب مدينة
+
+Getting the list ready
+يجري تجهيز القائمة
+
+Nothing by that name. Try another spelling, or the closest bigger town.
+لا شيء بهذا الاسم. جرّب كتابته بشكل آخر، أو اكتب أقرب مدينة أكبر.
+
+Any town of about 5,000 people or more. The list is inside Zawiya, so nothing is sent anywhere.
+كل بلدة فيها نحو 5000 شخص أو أكثر. والقائمة داخل زاوية، فلا يُرسل شيء إلى أي مكان.
+
+Couldn’t open the list of cities.
+تعذّر فتح قائمة المدن.
+
+Set to {0}. Your phone’s clock is on another time, so prayer times will look off until it changes.
+ضُبطت على {0}. ساعة هاتفك على توقيت آخر، فستبدو أوقات الصلاة غير صحيحة حتى يتغير.
+
+Set to {0}. Check the times against a masjid there.
+ضُبطت على {0}. قارن الأوقات بأوقات مسجد هناك.
+
+{0} won’t call this time. The lock and the prayer stay the same.
+لن يُسمع أذان {0} هذه المرة. ويبقى القفل والصلاة كما هما.
+
+{0} will call.
+سيُسمع أذان {0}.
+
+{0} is next, at {1}
+الأذان القادم {0}، الساعة {1}
+
+This one won’t call. The phone still closes for the prayer, as usual.
+لن يُسمع هذا الأذان. ويُقفل الهاتف للصلاة كالمعتاد.
+
+Not a good time for a sound? Skip only this one. The phone still closes for the prayer, as usual.
+لست في مكان يناسبه الصوت؟ تخطَّ هذا الأذان وحده. ويُقفل الهاتف للصلاة كالمعتاد.
+
+Let it call
+دعه يُسمع
+
+Skip this adhan
+تخطَّ هذا الأذان
+
+Let this adhan call
+دع هذا الأذان يُسمع
+
+It’s set to stay silent
+هو الآن صامت
+
+Only its sound, and only this once. The lock and the prayer stay the same
+صوته فقط، وهذه المرة فقط. ويبقى القفل والصلاة كما هما
+
+Its own sound for Fajr
+صوت خاص لأذان الفجر
+
+A different adhan for the early one
+أذان مختلف للصلاة المبكرة
+
+Fajr’s sound
+صوت أذان الفجر
+
+Add your masjid, and Zawiya can tell you before its iqamah.
+أضف مسجدك، فتستطيع زاوية أن تنبهك قبل إقامته.
+
+Not when you’re already there, when you’ve prayed, or when you said you’re praying at home. When iqamah comes right after the adhan, as at Maghrib, the adhan tells you.
+لا يأتي التنبيه إن كنت هناك، أو كنت قد صليت، أو قلت إنك ستصلي في البيت. وإذا كانت الإقامة بعد الأذان مباشرة، كما في المغرب، فالأذان نفسه ينبهك.
+
+The khutbah starts in
+تبدأ الخطبة بعد
+
+{0} iqamah in
+إقامة {0} بعد
+
+Pray two rakat before you sit. {0}
+صلِّ ركعتين قبل أن تجلس. {0}
+
+I’m here for {0}
+أنا هنا لصلاة {0}
+
+Your phone opens, and it’s logged after iqamah
+يُفتح هاتفك، وتُسجَّل الصلاة بعد الإقامة
+
+Your phone is quiet. The sound comes back when you leave, or at {0} at the latest.
+هاتفك صامت. ويعود الصوت حين تخرج، أو الساعة {0} على الأكثر.
+
+Bring the sound back now
+أعد الصوت الآن
+
+One line from each khutbah, back again midweek
+سطر من كل خطبة، يعود إليك وسط الأسبوع
+
+One short dhikr at a time, without a sound. Never near a prayer or during a class
+ذكر قصير واحد في كل مرة، بلا صوت. ولا يأتي قرب صلاة ولا أثناء درس
+
+One every
+واحد كل
+
+See which ones
+انظر ما هي
+
+The first one comes around {0}.
+يأتي الأول نحو الساعة {0}.
+
+The first one comes tomorrow.
+يأتي الأول غدًا.
+
+The ones that come around, each with its source. None of them is tied to a time or a place.
+الأذكار التي تأتيك، كل ذكر بمصدره. وليس أي منها مقيدًا بوقت أو مكان.
+
+Open source
+مفتوحة المصدر
+
+To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.
+للبحث عن إصدارات جديدة على GitHub، وقراءة أوقات الإقامة في مسجدك وروابط التقاويم التي تضيفها، والوصول إلى أضوائك إن ربطتها.
+
+The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.
+المدن التي تبحث فيها من GeoNames، geonames.org، بترخيص CC BY 4.0.
+
+For every dua, hadith and ayah in Zawiya, and on the closed phone.
+لكل دعاء وحديث وآية في زاوية، وعلى الهاتف المقفل.
+
+The Arabic
+النص العربي
+
+Its meaning
+معناه
+
+Your phone’s own text size still counts on top of this.
+ويُضاف إلى هذا حجم الخط في إعدادات هاتفك.
+
+Resting. Double tap when you’re done.
+الهاتف ساكن. اضغط مرتين حين تنتهي.
+
+Quiet until you pick it up.
+هادئ حتى ترفعه.
+
+Pick it up when you’ve prayed.
+ارفعه بعد أن تصلي.
+
+Did you pray {0}?
+هل صليت {0}؟
+
+Still resting
+ما زال ساكنًا
+
+Set it back down whenever you’re ready, and it carries on.
+أعده إلى مكانه متى شئت، فيكمل سكونه.
+
+Stop resting
+إنهاء السكون
+
+Phone’s down
+وضعت الهاتف
+
+Goes quiet until you pick it up
+يهدأ حتى ترفعه
+
+Zawiya couldn’t read your calendars just now. Try again in a minute.
+لم تستطع زاوية قراءة تقاويمك الآن. حاول مرة أخرى بعد دقيقة.
+
+Going through every day of it.
+نمرّ على كل يوم فيه.
+
+Your semester
+فصلك الدراسي
+
+Every class or shift ahead, held up against every prayer.
+كل درس أو نوبة عمل قادمة، ومعها أوقات الصلوات.
+
+First Zawiya needs to know where you pray.
+تحتاج زاوية أولًا إلى أن تعرف أين تصلي.
+
+Nothing repeats in these dates.
+لا شيء يتكرر في هذه المدة.
+
+Checked {0} to {1}. Change the dates
+فُحصت المدة من {0} إلى {1}. غيّر التواريخ
+
+Needs a plan
+بحاجة إلى ترتيب
+
+Just once
+مرة واحدة فقط
+
+{0} with room for every prayer
+{0} مع متسع لكل صلاة
+
+Tap to fold them away
+اضغط لإخفائها
+
+Tap to see them
+اضغط لتراها
+
+Add your Jumu’ah times
+أضف أوقات الجمعة عندك
+
+Then Fridays are checked too
+فتُفحص أيام الجمعة أيضًا
+
+Type a class in
+اكتب درسًا
+
+Good for trying out a schedule before you sign up
+مفيد لتجربة جدول قبل أن تسجّل فيه
+
+Check Jumu’ah
+افحص الجمعة
+
+Turn it off if you pray Dhuhr on Fridays
+أوقفه إن كنت تصلي الظهر يوم الجمعة
+
+{0} left out. Bring back
+خارج الفحص: {0}. أعدها
+
+There are {0} when the sun doesn’t rise or set where you are. Ask your masjid how they pray on those.
+في {0} لا تشرق الشمس أو لا تغرب حيث أنت. اسأل مسجدك كيف يصلون حينها.
+
+You’re away from home, so this goes by {0}. If your phone is on another time zone, look again when you’re back.
+أنت بعيد عن بيتك، فالحساب هنا على {0}. وإن كان هاتفك على توقيت آخر، فانظر مرة أخرى حين تعود.
+
+Prayer times months ahead are worked out from the sun, so your masjid’s can be a few minutes off from these.
+أوقات الصلاة للأشهر القادمة محسوبة من الشمس، فقد تختلف عنها أوقات مسجدك بضع دقائق.
+
+Bring in your classes first
+أضف دروسك أولًا
+
+Most schools give a calendar link, and so do many jobs. Once it’s in, Zawiya goes through every class and every prayer until the term ends, clock changes too.
+تعطي معظم المدارس والجامعات رابط تقويم، وكذلك كثير من أماكن العمل. وبعد إضافته تمر زاوية على كل درس وكل صلاة حتى نهاية الفصل، وتحسب تغيير الساعة أيضًا.
+
+Add a calendar
+أضف تقويمًا
+
+From your phone, or a link
+من هاتفك، أو من رابط
+
+That one isn’t in these dates.
+هذا ليس ضمن هذه التواريخ.
+
+Every prayer has room.
+لكل صلاة متسع.
+
+Write to my manager
+اكتب إلى مديري
+
+Write to the professor
+اكتب إلى الأستاذ
+
+A short email, ready for you to change
+رسالة قصيرة جاهزة، تغيّر فيها ما تشاء
+
+Write to a professor instead
+اكتب إلى أستاذ بدلًا من ذلك
+
+Write to a manager instead
+اكتب إلى مدير بدلًا من ذلك
+
+It hasn’t started yet, so another section might sit better with the prayers.
+لم يبدأ بعد، فقد تكون شعبة أخرى أنسب للصلوات.
+
+Many campuses have a Jumu’ah of their own, closer and at other times. The Muslim students there will know.
+في كثير من الجامعات جمعة خاصة بها، أقرب وفي أوقات أخرى. والطلاب المسلمون هناك يعرفون عنها.
+
+Zawiya doesn’t suggest joining two prayers for this. Scholars differ on it, so ask yours.
+لا تقترح زاوية جمع صلاتين لأجل هذا. فقد اختلف فيه العلماء، فاسأل عالمًا تثق به.
+
+The rest of its prayers
+بقية الصلوات
+
+The clocks change on {0}, and prayer times jump with them.
+تتغير الساعة يوم {0}، وتقفز معها أوقات الصلاة.
+
+Leave it out of this check
+أخرجه من هذا الفحص
+
+Left out. It’s still on your day.
+خرج من الفحص. وما زال في يومك.
+
+Through the term
+على مدار الفصل
+
+Your shift, week by week
+نوبتك، أسبوعًا بعد أسبوع
+
+Your class, week by week
+درسك، أسبوعًا بعد أسبوع
+
+The time for {0}
+وقت {0}
+
+Weeks when all of it is covered
+أسابيع لا يبقى فيها شيء من الوقت
+
+Change anything you like. Zawiya never sends it, you do.
+غيّر ما تشاء. زاوية لا ترسلها أبدًا، أنت من يرسلها.
+
+There’s nothing to ask about this one anymore.
+لم يعد في هذا ما يحتاج إلى طلب.
+
+Subject
+الموضوع
+
+The email
+الرسالة
+
+The parts in brackets are yours to fill in.
+ما بين الأقواس تكمله أنت.
+
+Open in my email app
+افتحها في تطبيق البريد
+
+Copy it
+انسخها
+
+Without the subject
+بدون الموضوع
+
+Start over
+ابدأ من جديد
+
+No email app could open that. You can copy it instead.
+لم يستطع أي تطبيق بريد فتحها. يمكنك نسخها بدلًا من ذلك.
+
+It’s only for this check, and doesn’t go on your day.
+هو لهذا الفحص فقط، ولا يدخل في يومك.
+
+A shift
+نوبة
+
+A class
+درس
+
+Starts
+البداية
+
+Ends
+النهاية
+
+It ends the next day.
+ينتهي في اليوم التالي.
+
+First day
+أول يوم
+
+Last day
+آخر يوم
+
+Check it
+افحصه
+
+The last day is before the first one.
+آخر يوم يأتي قبل أول يوم.
+
+Which dates?
+أي تواريخ؟
+
+The term you’re thinking about, from its first day to its last.
+الفصل الذي تفكر فيه، من أول يوم إلى آخر يوم.
+
+Check these
+افحص هذه
+
+That’s longer than a school year. Pick a closer last day.
+هذا أطول من سنة دراسية. اختر لآخر يوم تاريخًا أقرب.
+
+The next {0} weeks
+الأسابيع الـ{0} القادمة
+
+A picture of {0}. {1} comes in at {2} at the start and at {3} by the end.
+صورة تمثّل {0}. يدخل وقت {1} الساعة {2} في البداية، والساعة {3} في النهاية.
+
+# of week
+أسبوع واحد | أسبوعين | # أسابيع | # أسبوعًا
+
+All of its time is covered in {0}.
+ولا يبقى شيء من وقتها في {0}.
+
+Prayer stand
+حامل الهاتف للصلاة
+
+Set your phone in it and pray. It goes dark and quiet, and when you pick it up, it asks if you prayed.
+ضع هاتفك فيه وصلِّ. تظلم شاشته ويهدأ، وحين ترفعه يسألك هل صليت.
+
+A stand this phone hasn’t met
+حامل لا يعرفه هذا الهاتف
+
+If it’s the one at home, or you just got it, use it here too. It keeps working for everyone else.
+إن كان هو الذي في البيت، أو كان جديدًا عندك، فاستخدمه هنا أيضًا. ويبقى يعمل لغيرك.
+
+Use it with this phone
+استخدمه مع هذا الهاتف
+
+Your phone knows this stand now.
+صار هاتفك يعرف هذا الحامل.
+
+Not mine
+ليس لي
+
+Use a stand
+استخدم حاملًا
+
+A real one, or any spot where you put your phone down to pray
+حامل حقيقي، أو أي مكان تضع فيه هاتفك لتصلي
+
+Try it now
+جرّبه الآن
+
+Tap, then set your phone down
+اضغط، ثم ضع هاتفك
+
+When a prayer’s time is in, it’s for that prayer. Any other time it only rests, for reading Quran, dinner or sleep.
+إن كان وقت صلاة قد دخل، فهو لتلك الصلاة. وفي غير ذلك يسكن الهاتف فقط، لقراءة القرآن أو العَشاء أو النوم.
+
+Quiet
+الهدوء
+
+While it rests, only calls and alarms make a sound.
+ما دام ساكنًا، لا صوت إلا للمكالمات والمنبهات.
+
+Let it silence your phone
+اسمح له بإسكات هاتفك
+
+Find Zāwiya on the next page and switch it on. Calls and alarms still ring
+ابحث عن Zāwiya في الصفحة التالية وشغّلها. وتبقى المكالمات والمنبهات مسموعة
+
+The sticker
+الملصق
+
+A small round NFC sticker in the back of the stand starts it by itself. It has to be written once.
+ملصق NFC صغير مستدير في ظهر الحامل يشغّله وحده. ويحتاج إلى الكتابة عليه مرة واحدة.
+
+Without a sticker
+بدون ملصق
+
+Tap “Phone’s down” on the closed screen, or “Try it now” here. The rest is the same.
+اضغط «وضعت الهاتف» على الشاشة المقفلة، أو «جرّبه الآن» هنا. والباقي كما هو.
+
+Get a stand
+احصل على حامل
+
+Print one or get one
+اطبع حاملًا أو اطلب واحدًا
+
+The files are free, on GitHub
+الملفات مجانية، على GitHub
+
+This phone can’t read stickers, and it doesn’t need one.
+هذا الهاتف لا يقرأ الملصقات، ولا يحتاج إليها.
+
+Turn on NFC
+شغّل NFC
+
+Your phone needs it to read the sticker
+يحتاج إليه هاتفك لقراءة الملصق
+
+Let stickers open Zawiya
+اسمح للملصقات بفتح زاوية
+
+Your phone was told not to
+هاتفك مضبوط على ألا يسمح بذلك
+
+Write the sticker
+اكتب على الملصق
+
+Write another sticker
+اكتب على ملصق آخر
+
+Lock the sticker
+اقفل الملصق
+
+So nobody can write over it. This can’t be undone
+حتى لا يكتب عليه أحد. ولا يمكن التراجع عن هذا
+
+Lock it for good?
+قفله نهائيًا؟
+
+Nobody can write on this sticker again, not even you. It keeps working as your stand. Most people don’t need this.
+لن يستطيع أحد أن يكتب على هذا الملصق مرة أخرى، ولا أنت. ويبقى يعمل مع حاملك. ومعظم الناس لا يحتاجون إلى هذا.
+
+Lock it for good
+اقفله نهائيًا
+
+Hold your phone to the sticker
+قرّب هاتفك من الملصق
+
+Lay its back against the sticker and slide it slowly until you feel it. On most phones the spot is near the top.
+ضع ظهر الهاتف على الملصق وحرّكه ببطء حتى تحسّ باهتزازه. وفي معظم الهواتف يكون الموضع قرب الأعلى.
+
+The sticker is ready. Put it in the stand and set your phone on it.
+الملصق جاهز. ضعه في الحامل، ثم ضع هاتفك عليه.
+
+This one is already your stand.
+هذا ملصق حاملك بالفعل.
+
+This was someone’s stand already, so it stays as it is, and it works with your phone too.
+كان هذا لحامل شخص آخر، فيبقى كما هو، ويعمل مع هاتفك أيضًا.
+
+It’s locked for good. It still works as your stand.
+قُفل نهائيًا. ويبقى يعمل مع حاملك.
+
+Almost. Lift your phone off, then hold it there once more.
+بقي القليل. ارفع هاتفك، ثم قرّبه منه مرة أخرى.
+
+It moved away too soon. Hold it there until you feel it.
+ابتعد الهاتف قبل الأوان. أبقه هناك حتى تحسّ باهتزازه.
+
+That didn’t write well. Hold it there once more.
+لم تنجح الكتابة. قرّبه منه مرة أخرى.
+
+Write over it?
+الكتابة فوق ما عليه؟
+
+There’s something else on this sticker. It’s gone once you write over it.
+على هذا الملصق شيء آخر. ويذهب حين تكتب فوقه.
+
+Write over it
+اكتب فوقه
+
+This sticker is locked, so nothing can be written on it. Try another one.
+هذا الملصق مقفل، فلا يمكن الكتابة عليه. جرّب غيره.
+
+This sticker is too small. One that says NTAG213, or a bigger number, works.
+سعة هذا الملصق صغيرة. يناسبك ما كُتب عليه NTAG213، أو رقم أكبر.
+
+Your phone can’t write on this one. Look for a sticker that says NTAG213.
+لا يستطيع هاتفك الكتابة على هذا. ابحث عن ملصق مكتوب عليه NTAG213.
+
+This kind can’t be locked. It works fine without it.
+هذا النوع لا يمكن قفله. ويعمل جيدًا بدون قفل.
+
+That isn’t your stand’s sticker, so nothing was locked.
+هذا ليس ملصق حاملك، فلم يُقفل شيء.
+
+They come up between the adhan and the iqamah
+تظهر أسماؤهم بين الأذان والإقامة
+
+So you know they work before you need them.
+لتعرف أنهما يعملان قبل أن تحتاج إليهما.
+
+Play the adhan now
+شغّل الأذان الآن
+
+A real notification, marked as a test
+إشعار حقيقي، مكتوب عليه أنه تجربة
+
+Close the phone for {0} seconds
+أقفل الهاتف لمدة {0} ث
+
+The real closed screen. It opens by itself
+الشاشة المقفلة الحقيقية. وتُفتح تلقائيًا
+
+What they need
+ما يحتاجان إليه
+
+Everything is in place.
+كل شيء في مكانه.
+
+Fix what’s marked, and they’ll come on time.
+أصلح ما عليه علامة، فيأتيان في وقتهما.
+
+When the adhan really came
+متى جاء الأذان فعلًا
+
+Nothing yet. From the next one on, this shows whether it came on time.
+لا شيء بعد. ومن الأذان القادم يظهر هنا هل جاء في وقته.
+
+Didn’t come
+لم يأتِ
+
+On time
+في وقته
+
+{0} late
+تأخر {0}
+
+When the phone is off or fast asleep, an adhan can come late or not at all. Leaving Zawiya out of battery saving helps the most.
+حين يكون الهاتف مغلقًا أو في سكون عميق، قد يتأخر الأذان أو لا يأتي. وأكثر ما ينفع أن تستثني زاوية من توفير البطارية.
+
+Notifications are off
+الإشعارات متوقفة
+
+The adhan comes as a notification, so nothing can sound yet.
+يأتي الأذان على شكل إشعار، فلن يُسمع شيء الآن.
+
+Zawiya sounds like this when a prayer comes in.
+هكذا تسمع زاوية حين يدخل وقت صلاة.
+
+Sent, but its sound is off. Look at the list below.
+أُرسل، لكن صوته متوقف. انظر إلى القائمة بالأسفل.
+
+Sent. Your phone is on silent, so it made no sound.
+أُرسل. هاتفك صامت، فلم يصدر صوت.
+
+Sent. If you didn’t hear it, look at the list below.
+أُرسل. إن لم تسمعه، فانظر إلى القائمة بالأسفل.
+
+It has to be on before it can close the phone, even for a test.
+يجب تشغيله أولًا ليستطيع إقفال الهاتف، حتى للتجربة.
+
+Open the settings
+افتح الإعدادات
+
+The prayer lock
+قفل الصلاة
+
+Notifications
+الإشعارات
+
+Allowed
+مسموح
+
+Off, and you chose only a reminder
+متوقف، وقد اخترت التذكير فقط
+
+The adhan’s sound
+صوت الأذان
+
+The adhan is turned off, under Adhan and reminders
+الأذان متوقف، في «الأذان والتذكيرات»
+
+Alarms on the minute
+المنبهات الدقيقة
+
+Your phone may hold the adhan back for a while
+قد يؤخر هاتفك الأذان بعض الوقت
+
+Battery saving
+توفير البطارية
+
+Zawiya is left alone
+زاوية مستثناة منه
+
+Allowed all the time
+مسموح طوال الوقت
+
+Fix
+إصلاح
+
+It’s on in your phone’s settings but isn’t running. Switch it off there, then on again
+هو مشغّل في إعدادات هاتفك لكنه لا يعمل. أوقفه هناك، ثم شغّله من جديد
+
+Widget colors
+ألوان التطبيق المصغّر
+
+Both of Zawiya’s widgets follow this.
+يتبع هذا كلا تطبيقي زاوية المصغّرين.
+
+Night
+ليلي
+
+See through
+شفاف
+
+Like the phone
+مثل الهاتف
+
+Dark blue and gold, all day.
+أزرق داكن وذهبي، طوال اليوم.
+
+Your wallpaper shows behind it, dimmed so the times still read.
+تظهر خلفية شاشتك من ورائه، مخففة لتبقى الأوقات مقروءة.
+
+Light by day and dark by night, when your phone changes.
+فاتح في النهار وداكن في الليل، حين يتغير هاتفك.
+
+Set your phone down to pray, and it goes quiet
+ضع هاتفك لتصلي، فيهدأ

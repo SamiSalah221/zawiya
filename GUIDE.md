@@ -7,6 +7,8 @@ The day built around the five prayers, a phone that closes when it should, and t
 1. Open **Finish setting up** and go down the list. Nothing locks until the prayer lock is on in Accessibility. If that switch is greyed out, open Settings, Apps, Zawiya, tap the three dots, and choose **Allow restricted settings**.
 2. **Check your prayer times** against your masjid's, and pick your Asr. Nothing closes until Zawiya knows where you are.
 3. **Add your masjid.** At your next visit, open Apps, Masjid and prayer times, tap it, and choose **I'm there now**. It saves the exact spot, which works better than the map.
+4. **Pick your language** under Apps, Language. Zawiya starts in your phone's own when it knows it: English, Arabic, Turkish, Spanish or Urdu.
+5. **Test it.** Apps, Adhan and reminders, Test the adhan and the lock. It plays a real adhan, closes the phone for ten seconds, and shows what could hold either one back.
 
 ## Updating
 
@@ -54,7 +56,45 @@ You can tie a class to a place too: tap it on your day, then "Close the phone un
 
 ## Reminders
 
-Apps, Your day. A heads up 10 minutes before each adhan except Fajr, the adhan itself, and when to leave for class. You can change the sound to any adhan saved on your phone.
+Apps, Adhan and reminders. A heads up 10 minutes before each adhan except Fajr, the adhan itself, one before iqamah, and when to leave for class. You can change the sound to any adhan saved on your phone, and give Fajr its own.
+
+**Skip this adhan** silences only the next one. The phone still closes for the prayer.
+
+If an adhan comes late or not at all, Zawiya says so and shows what held it back. Most of the time it's the phone saving battery.
+
+## Iqamah times
+
+Apps, Masjid and prayer times, Iqamah times. Every masjid sets its own, and most of them move through the year.
+
+- **If your masjid posts its times on Masjidal or Athan+,** Zawiya follows them. It looks twice a day, keeps the last ones for when there's no internet, and tells you the evening before one moves. Paste your masjid's website or the link to its times and tap **Find it**.
+- **If it doesn't,** tap a prayer and set it once: a time that stays, like Dhuhr at 1:00, or minutes after the adhan, like Maghrib.
+- What you set yourself always wins.
+
+## At the masjid
+
+When you reach a masjid you saved around a prayer's time, the dua for going in comes up with a countdown to iqamah. When you leave, the dua for going out. Turn on **Silence my phone** and it goes quiet when you arrive, then puts the sound back when you leave, or after 90 minutes at the most. It's all under Apps, Masjid and prayer times, At the masjid.
+
+## The prayer stand
+
+Zawiya, Add-ons, Prayer stand. Set your phone down when you pray. It goes dark and quiet, and when you pick it up it asks if you prayed.
+
+It works with any spot in your home. Tap **Phone's down** on the closed screen, and that's it. With [a printed stand](stand) and a small NFC sticker in its back, setting the phone in it is enough. Write the sticker once from the same page. One stand works for everyone in the house.
+
+## Your semester
+
+Apps, Calendars, Check my semester. Zawiya holds every class or shift until the end of the term up against every prayer, clock changes too. For each one that's tight, it says which weeks, how long you'd need, and when to step out. Type a class in to try a schedule before you sign up for it.
+
+**Write to the professor** gives you a short email to finish and send yourself. The parts in brackets are yours.
+
+Prayer times months ahead are worked out from the sun, so your masjid's can be a few minutes off.
+
+## The dua list, and what stayed with you
+
+All three are under Zawiya, Add-ons.
+
+- **The dua list.** Keep the names of people who asked for your dua, always or until a date. They come up a few at a time between the adhan and the iqamah. No notification ever says a name.
+- **What stayed with you.** After Jumu'ah, your day asks for one line from the khutbah. It comes back once, on Tuesday evening.
+- **Dhikr through the day.** One short dhikr at a time, as often as you choose, without a sound. Never near a prayer or during a class.
 
 ## Adhkar
 
@@ -74,10 +114,20 @@ If it began or ended during a prayer's time, ask someone you trust whether to ma
 
 ## When the phone closes
 
-1. **Prayer.** It asks masjid or home. For the masjid, it closes 40 minutes before iqamah and opens when you arrive. At home, it closes at the adhan and opens when you swear you've prayed.
+1. **Prayer.** It asks masjid or home. For the masjid, it closes 40 minutes before iqamah and opens when you arrive. At home, it closes at the adhan and opens when you say you've prayed.
 2. **A lock-in,** until you arrive or it's over.
 3. **Focus,** when you closed it yourself to work on one thing.
 4. **Doom scrolling,** when you said that's what it was.
+
+How it closes for prayer is up to you, under Apps, How the phone closes:
+
+| | What it does |
+|---|---|
+| **Full** | Stays closed until you've prayed |
+| **Gentle** | Closes when it's time, and opens by itself after as long as you pick |
+| **Only remind me** | Never closes for prayer |
+
+You also pick what you say when you've prayed. It starts with swearing by Allah. The plain words are enough too, and scholars warn against swearing by Him often.
 
 | When | What happens |
 |---|---|
@@ -139,9 +189,15 @@ Follow the steps at the top of `home-assistant/zawiya.yaml`, then paste the webh
 
 It stays on this phone. **Apps, Your data** saves a copy as a plain file. It holds everything, including calendar links, so keep it somewhere private. The lights address isn't in it.
 
-Zawiya uses the internet for new versions, the calendar links you paste, and your own Home Assistant. [PRIVACY.md](PRIVACY.md) has the whole list.
+Zawiya uses the internet for new versions, your masjid's iqamah times, the calendar links you paste, and your own Home Assistant. [PRIVACY.md](PRIVACY.md) has the whole list.
+
+## Reading size, and widgets
+
+Apps, Reading size makes the Arabic and its meaning larger, everywhere and on the closed phone. Your phone's own text size counts on top of it.
+
+There are two widgets: the next prayer, and all five with their iqamah and the Hijri date. Hold your home screen, tap Widgets, and look for Zawiya. Widgets use your phone's own letters, because Android doesn't let an app bring its own there.
 
 ## Good to know
 
-- A masjid's own timetable is used until it runs out. After that, iqamah is the adhan plus the minutes you set. You can load a new file under Apps, Masjid and prayer times, or [add your masjid for everyone](CONTRIBUTING.md#add-your-masjid).
+- A masjid's live times come first, then its timetable until it runs out. After that, each iqamah stays where it was last posted, and Zawiya says "about" next to it. You can load a new file under Apps, Masjid and prayer times, or [add your masjid for everyone](CONTRIBUTING.md#add-your-masjid).
 - No scholar has reviewed the texts yet. [docs/TEXTS.md](docs/TEXTS.md) keeps track.

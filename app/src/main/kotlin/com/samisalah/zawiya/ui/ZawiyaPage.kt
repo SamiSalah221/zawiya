@@ -31,6 +31,7 @@ import com.samisalah.zawiya.core.Prophetic
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
@@ -101,7 +102,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))
             sh.friday && App.prefs.fridayOn && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
             quran != null -> quran
-            owed != null -> Step(t("Yesterday’s {0}", t(owed.title).replaceFirstChar { it.lowercase() }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
+            owed != null -> Step(t("Yesterday’s {0}", t(owed.title).replaceFirstChar { it.lowercase(Words.lang.locale) }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
             else -> null
         }
     }

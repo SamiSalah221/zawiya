@@ -30,6 +30,7 @@ import com.samisalah.zawiya.core.Sunnah
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.Why
+import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Calendars
 import com.samisalah.zawiya.guard.Calls
@@ -319,7 +320,7 @@ internal class DayPage(private val a: MainActivity) {
             Block.ROUTINE -> when {
                 e.item != null && !(gone && e.item !in kept && e.title == "Wind down") -> { { tick(e.item in kept, if (e.title == "Wind down") "Bedtime adhkar" else e.title, t, l, text = { room(e.item!!) }) { keep(e.item!!) } } }
                 gone && e.title != "Sleep" -> null
-                e.title == "Sleep" -> { { line(t("Asleep, then {0}", t(e.note).replaceFirstChar { it.lowercase() }), t, l) { alarm(shape.nextWake, if (shape.kind.fastsNext) "Suhoor" else "Fajr") } } }
+                e.title == "Sleep" -> { { line(t("Asleep, then {0}", t(e.note).replaceFirstChar { it.lowercase(Words.lang.locale) }), t, l) { alarm(shape.nextWake, if (shape.kind.fastsNext) "Suhoor" else "Fajr") } } }
                 e.trip != null || e.place.isNotEmpty() -> { { line(e.title, t, l) } }
                 "Eid" in e.title || "Suhoor" in e.title || "Iftar" in e.title || "Taraweeh" in e.title -> { { line(e.title, t, l) { food(e.title, e.note) } } }
                 else -> { { line(e.title, t, l) } }

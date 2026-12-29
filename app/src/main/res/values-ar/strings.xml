@@ -2,7 +2,9 @@
 <resources>
     <string name="service_summary">يُقفل الهاتف وقت الصلاة حتى تصلي</string>
     <string name="service_description">تعرف زاوية أي تطبيق مفتوح، لتقفل الهاتف وقت الصلاة وتسألك ماذا تفعل في التطبيقات التي تشغلك. وإذا شغّلت إغلاق ريلز أو شورتس أو مواقع بعينها، فإنها تبحث عن هذه أيضًا وتقرأ شريط العنوان في متصفحك. ولا تحتفظ بأي من ذلك. ولا تقرأ رسائلك ولا تحفظها أبدًا. وفي الوضع الصارم تنتبه أيضًا لصفحات زاوية في الإعدادات، لتمنعك من إيقافها أو حذفها.</string>
-    <string name="widget_about">الصلاة القادمة، وما قبلها في يومك</string>
     <string name="widget_name">الصلاة القادمة</string>
     <string name="bring_in">أضف إلى زاوية</string>
+    <string name="widget_about">صلاة هذا الوقت، والعدّ التنازلي للتي بعدها</string>
+    <string name="widget_five">الصلوات الخمس</string>
+    <string name="widget_five_about">صلوات اليوم الخمس بأوقاتها، وما صليته منها</string>
 </resources>

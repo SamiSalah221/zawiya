@@ -102,7 +102,7 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun version() = a.version()
     private fun installed(p: String) = try { a.packageManager.getApplicationInfo(p, 0); true } catch (e: Exception) { false }
-    private fun dayAnd(t: Long): String = Engine.date(t).let { val n = Engine.date(); if (it == n) "today" else if (it == n.plusDays(1)) "tomorrow" else if (it == n.minusDays(1)) "yesterday" else Say.short(it) } + t(" at {0}", Engine.hm(t))
+    private fun dayAnd(t: Long): String = Engine.date(t).let { val n = Engine.date(); if (it == n) t("today") else if (it == n.plusDays(1)) t("tomorrow") else if (it == n.minusDays(1)) t("yesterday") else Say.short(it) } + t(" at {0}", Engine.hm(t))
 
     // ---- which app is which ----
 

@@ -120,14 +120,20 @@ class Timetable(val rows: Map<LocalDate, Row>, val jumuah: List<LocalTime>) {
 
         /** Used on days no timetable covers. */
         private fun calc(d: LocalDate, lat: Double, lng: Double, m: Method, laterAsr: Boolean): PrayerTimes {
-            val p = if (m == Method.MOON) com.batoulapps.adhan.CalculationMethod.MOON_SIGHTING_COMMITTEE.parameters else if (m.ishaMin > 0) CalculationParameters(m.fajr, m.ishaMin) else CalculationParameters(m.fajr, m.isha)
+            val p = if (m == Method.MOON && lat > -55) com.batoulapps.adhan.CalculationMethod.MOON_SIGHTING_COMMITTEE.parameters else if (m.ishaMin > 0) CalculationParameters(m.fajr, m.ishaMin) else CalculationParameters(m.fajr, m.isha)
             if (m == Method.TURKEY) p.methodAdjustments = com.batoulapps.adhan.PrayerAdjustments(0, -7, 5, 4, 7, 0)
             p.madhab = if (laterAsr) Madhab.HANAFI else Madhab.SHAFI
+            // far from the equator the summer night is too short for the angles, and halving it would put Isha right on Fajr
+            if (kotlin.math.abs(lat) > 48) p.highLatitudeRule = com.batoulapps.adhan.HighLatitudeRule.SEVENTH_OF_THE_NIGHT
             fun at(y: Double) = PrayerTimes(Coordinates(y, lng), DateComponents(d.year, d.monthValue, d.dayOfMonth), p)
             // where the sun doesn't rise or set for weeks, the day goes by the nearest place where it does. Scholars name a few ways, and this is one of them
-            @Suppress("SENSELESS_COMPARISON") fun whole(x: PrayerTimes) = x.fajr != null && x.sunrise != null && x.dhuhr != null && x.asr != null && x.maghrib != null && x.isha != null
             return at(lat).let { if (whole(it)) it else at(if (lat > 0) 65.0 else -65.0) }
         }
+
+        @Suppress("SENSELESS_COMPARISON") private fun whole(x: PrayerTimes) = x.fajr != null && x.sunrise != null && x.dhuhr != null && x.asr != null && x.maghrib != null && x.isha != null
+
+        /** Whether the sun stays up, or down, all through [d]. Then the times are borrowed from a place closer in, and only a masjid there can say how they pray. */
+        fun sunless(d: LocalDate, lat: Double, lng: Double): Boolean = kotlin.math.abs(lat) > 60 && !whole(PrayerTimes(Coordinates(lat, lng), DateComponents(d.year, d.monthValue, d.dayOfMonth), CalculationParameters(18.0, 17.0)))
 
         /** Where a masjid posts its times, from its "# live:" line. */
         fun live(csv: String): String = csv.lineSequence().firstOrNull { it.startsWith("# live:") }?.substringAfter(':')?.trim().orEmpty()

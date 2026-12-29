@@ -11,7 +11,21 @@ Zawiya is driven by the people who use it. I decide what goes in and I put out t
 - **Review.** If you studied hadith or fiqh, please look at [docs/ADHKAR.md](docs/ADHKAR.md). Every text is there in full with its sources. Your name goes in [docs/TEXTS.md](docs/TEXTS.md) if you want it there.
 - **A phone I do not have.** Tell me what works and what breaks on a Samsung, a Xiaomi, anything that is not a Pixel.
 
+## Fix a translation
+
+Every phrase in the app is in one plain file per language, in [`app/src/main/assets/words`](app/src/main/assets/words): `ar.txt`, `tr.txt`, `es.txt` and `ur.txt`. Each one holds the English line, the translation under it, then an empty line.
+
+1. Open your language's file here and look for the words you saw in the app.
+2. Tap the pencil, change the line under the English, and propose it. GitHub makes the copy for you.
+3. Leave `{0}` and `{1}` in. The app puts a prayer, a time or a name there.
+
+If that sounds like a lot, send me the line from the app (Apps, Suggestions) and I'll put it in. The hadith and the duas matter most, so if you can only read one part, read those. The words may come from anyone, but if a line changes what a hadith means, say where you checked it.
+
+`python3 tools/words.py` shows what a language is missing, and `--check` makes sure nothing broke. For a language that isn't here yet, open an issue first.
+
 ## Add your masjid
+
+If your masjid posts its times on Masjidal or Athan+, you don't need any of this. Open Apps, Masjid and prayer times, Iqamah times, and paste its website.
 
 Zawiya knows the iqamah times of any masjid that has a file in [`app/src/main/assets/masajid`](app/src/main/assets/masajid). Anyone who saves that masjid in the app gets them.
 
@@ -28,7 +42,8 @@ Make sure the masjid is fine with it. A test checks that every file reads right 
 
 What a change needs:
 
-- **Rules go in `core/`,** which is plain Kotlin with no Android in it, and they get a test in `CoreTest.kt`. Screens get a test in `PhoneTest.kt`, which also saves a picture of each one.
+- **Rules go in `core/`,** which is plain Kotlin with no Android in it, and they get a test next to the ones in `CoreTest.kt`. Screens get a test like the ones in `PhoneTest.kt`, which also saves a picture of each one.
+- **Words go through `t()`,** or one of the building blocks in `ui/Ui.kt`, so they can be translated. Write them in English and leave the other languages to `tools/words.py`.
 - **No new libraries** in the app, no analytics, and nothing that sends anything about a person anywhere.
 - **Words are plain.** Say what it does in the fewest words a tired person would understand.
 - **Anything about the deen needs its source,** in Arabic and in English, with who graded it. If scholars differ, the app says so and does not pick a side.
@@ -39,7 +54,7 @@ What a change needs:
 ./gradlew :app:testDebugUnitTest    # everything, pictures in app/build/shots
 ```
 
-The adhkar in `core/Adhkar.kt` are made by a script, so change [`tools/adhkar.py`](tools/README.md) and not the file it writes.
+The adhkar in `core/Adhkar.kt`, the short ones in `core/HeartTexts.kt` and the city list are made by scripts, so change [the script](tools/README.md) and not the file it writes.
 
 ## How versions go out
 

@@ -2,7 +2,7 @@
 
 <h1 align="center">Zawiya زاوية</h1>
 
-<p align="center"><b>The day, built around the five prayers.</b><br>Free, open source, no ads, no account. For Android 13 and up.</p>
+<p align="center"><b>The day, built around the five prayers.</b><br>Free, open source, no ads, no account. For Android 13 and up.<br>English · العربية · Türkçe · Español · اردو</p>
 
 <p align="center"><a href="https://github.com/SamiSalah221/zawiya/releases/latest/download/Zawiya.apk"><b>Download Zawiya.apk</b></a> · <a href="GUIDE.md">Guide</a> · <a href="https://github.com/SamiSalah221/zawiya/issues/new/choose">Suggest something</a> · <a href="docs/ROADMAP.md">What's next</a></p>
 
@@ -14,12 +14,16 @@ It started as an app for one phone, mine. Now it belongs to whoever wants it.
 
 ## What it does
 
-- **Closes the phone at prayer time.** It asks if you are going to the masjid or praying at home. If you say masjid, it opens when you get there. If you say home, it opens when you swear by Allah that you prayed.
+- **Closes the phone at prayer time.** It asks if you are going to the masjid or praying at home. If you say masjid, it opens when you get there. If you say home, it opens when you say you prayed. It can also close gently and open by itself after a while, or only remind you.
+- **Knows your masjid.** It follows the iqamah times your masjid posts and tells you when one moves. When you get there, the dua for going in comes up with a countdown, and the phone goes silent if you want it to.
 - **Plans the day around prayer.** Your calendars, classes and tasks fill the space between the prayers, and a class that lands on an iqamah moves the prayer to just before or just after.
 - **Adhkar with a counter on each one,** for after every prayer (longer after Fajr and Maghrib), morning, evening, before sleep and more. Tap the gold line on any of them for the whole hadith, who told it, and what scholars said about it. The ones scholars differ on sit apart and say so.
+- **Checks a whole semester before you sign up for it.** Every class against every prayer, week by week, with a way through for the tight ones and an email to your professor for you to finish.
+- **A list of people to make dua for,** who come back between the adhan and the iqamah. And one line from each khutbah, so it stays with you past Friday.
+- **Rests while you pray.** Set the phone down, or in [the stand](stand) you can print yourself, and it stays dark and quiet until you pick it up.
 - **Asks what you are doing** when you open a scrolling app, and shows you at night where the time went.
 - **Days without prayer,** for a period or after birth. Nothing closes, and nothing counts as missed.
-- Quran pace and revision, qibla, travel, Ramadan, make ups, lock ins for the gym, a home screen widget, and lights through Home Assistant.
+- Quran pace and revision, qibla, travel, Ramadan, make ups, lock ins for the gym, two home screen widgets, and lights through Home Assistant.
 
 Calls, maps, your Quran and the clock always open. There is an emergency exit too.
 
@@ -34,9 +38,9 @@ After that it looks here for new versions and can put them in by itself.
 
 ## Where it stands
 
-This is early. It has more than 12,000 checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most.
+This is early. It has a lot of checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16, and most of 0.5.0 is newer than that. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most. The Arabic, Turkish, Spanish and Urdu have not been read by a native speaker either, so expect lines that sound off, and [tell me or fix them](CONTRIBUTING.md#fix-a-translation).
 
-It asks for strong permissions, and you should know why before you give them. [PRIVACY.md](PRIVACY.md) says what each one is for and everything the app touches. The short version: nothing about you leaves your phone.
+It asks for strong permissions, and you should know why before you give them. [PRIVACY.md](PRIVACY.md) says what each one is for and everything the app touches. The short version: no account, no server of mine, and nothing about you leaves your phone unless you connect it to something yourself.
 
 ## Help build it
 
