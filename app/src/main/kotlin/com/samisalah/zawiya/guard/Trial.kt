@@ -49,7 +49,7 @@ object Trial {
             val lock = Shown(example(), SystemClock.elapsedRealtime()); val v = LockView(s, host).apply { update(lock, null, 0L) }
             val lp = WindowManager.LayoutParams(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, PixelFormat.OPAQUE)
-            lp.fitInsetsTypes = 0; lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; lp.title = "Zawiya test"
+            lp.fitInsetsTypes = 0; lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS; lp.title = "zawiya-test"
             // the ways down are set before it goes up
             began = lock.began; main.postDelayed(down, Trying.SECS * 1000L)
             step = object : Runnable { override fun run() { look(false); if (on) { try { v.update(lock, null, 0L) } catch (e: Exception) { end() }; main.postDelayed(this, 250) } } }.also { main.postDelayed(it, 250) }

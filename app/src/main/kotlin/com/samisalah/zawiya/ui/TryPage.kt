@@ -32,8 +32,8 @@ internal class TryPage(private val a: MainActivity) {
         page.put(button("Play the adhan now", ink, true, "A real notification, marked as a test") { play() }, 22)
         page.put(button(t("Close the phone for {0} seconds", Trying.SECS), ink, false, "The real closed screen. It opens by itself") { close() }, 12)
 
-        section("What they need", if (needs().all { it.ok }) "Everything is in place." else "Fix what’s marked, and they’ll come on time.")
-        box { needs().forEachIndexed { i, n -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row(n)) } }
+        val all = needs(); section("What they need", if (all.all { it.ok }) "Everything is in place." else "Fix what’s marked, and they’ll come on time.")
+        box { all.forEachIndexed { i, n -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row(n)) } }
 
         section("When the adhan really came"); val log = Calls.log().takeLast(6).reversed()
         if (log.isEmpty()) page.put(small("Nothing yet. From the next one on, this shows whether it came on time.", ink), 6)

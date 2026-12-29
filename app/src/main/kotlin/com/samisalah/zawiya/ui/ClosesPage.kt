@@ -48,7 +48,7 @@ internal class ClosesPage(private val a: MainActivity) {
         if (on == Style.GENTLE) {
             section("Opens by itself after")
             page.put(pills(Closes.MINUTES, Closes.minutes(p.gentleMin), { t("{0} min", it) }) { set(Style.GENTLE, it) }, 10)
-            page.put(small("It counts from when you see the closed screen, and never goes past the end of that prayer’s time. After that it won’t close again for the same prayer, and nothing is written down for you. A quiet note says it’s still waiting.", ink), 10)
+            page.put(small("It counts from when you first see the closed screen, and it always opens when that prayer’s time ends. It won’t close again for the same prayer. A quiet notification says it’s still waiting.", ink), 10)
             page.put(small("If you say you’re going to the masjid, it closes before iqamah for that long at most.", ink), 8)
         }
         if (on != Style.REMIND) {
