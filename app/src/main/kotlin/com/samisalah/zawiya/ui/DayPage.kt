@@ -35,6 +35,7 @@ import com.samisalah.zawiya.guard.Calendars
 import com.samisalah.zawiya.guard.Calls
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.Semesters
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -136,6 +137,7 @@ internal class DayPage(private val a: MainActivity) {
         if (Engine.resting) { n++; notice(R.drawable.ic_moon, POINTS[6].second, "Not praying these days", "Nothing closes for prayer, and nothing is owed", "I’m praying again") { Engine.setRest(false); a.draw(true) } }
         val todo = a.todo()
         if (todo.isNotEmpty()) { n++; notice(R.drawable.ic_gear, Night.gold, if (todo.any { it.must }) "Finish setting up" else "Make it yours", t("{0} left", Reports.plural(todo.size, "thing")), "Open") { a.open("setup") } }
+        if (Semesters.offer(a, today)) { n++; notice(R.drawable.ic_calendar, POINTS[3].second, "A new term is on your calendar", "See where its classes meet the prayers", "Check") { a.open("semester") } }
         if (Engine.travelling) { n++; notice(R.drawable.ic_plane, POINTS[1].second, "You’re travelling", "Four rakat become two, and you can join prayers", "How") { travel() } }
         Engine.risk(d)?.let { r -> n++; notice(R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) } }
         if (n < 3 && plan.move.isNotEmpty()) { n++; val over = plan.dueMin - plan.freeMin; notice(R.drawable.ic_calendar, POINTS[4].second, t("Today is over by {0}", Reports.dur(over * 60)), t("Moving {0} makes it fit", plan.move.joinToString(t(" and ")) { it.title }), "Move") {

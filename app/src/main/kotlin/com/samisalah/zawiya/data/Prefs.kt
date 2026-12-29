@@ -13,6 +13,7 @@ import com.samisalah.zawiya.core.Method
 import com.samisalah.zawiya.core.Rules
 import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Sizes
+import com.samisalah.zawiya.core.Semester
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Timetable
 import com.samisalah.zawiya.core.Words
@@ -337,6 +338,20 @@ class Prefs(ctx: Context) {
     var iqamahMin: Int get() = p.getInt("iqamahMin", 10); set(v) = p.edit().putInt("iqamahMin", v).apply()
     /** The city he picked by hand, as [City.pack] writes it. Empty while Zawiya follows where he is. */
     var place: String get() = p.getString("place", "") ?: ""; set(v) = p.edit().putString("place", v).apply()
+    // the semester check
+    /** Classes and shifts typed in by hand. They're only for the check, so trying out a schedule doesn't change the day. */
+    var classes: List<Semester.Typed>
+        get() = arr("classes") { o -> Semester.Typed(o.getString("id"), o.getString("title"), o.getJSONArray("days").let { a -> (0 until a.length()).map(a::getInt).toSet() }, o.getInt("start"), o.getInt("end"), LocalDate.parse(o.getString("first")), LocalDate.parse(o.getString("last")), o.optBoolean("work")) }
+        set(v) = put("classes", v) { JSONObject().put("id", it.id).put("title", it.title).put("days", JSONArray(it.days.sorted())).put("start", it.start).put("end", it.end).put("first", it.first.toString()).put("last", it.last.toString()).put("work", it.work) }
+    /** "2027-01-11 2027-05-07", or empty for the next 18 weeks. */
+    var semesterRange: String get() = p.getString("semesterRange", "") ?: ""; set(v) = p.edit().putString("semesterRange", v).apply()
+    /** Off for anyone who prays Dhuhr on Fridays. */
+    var semesterJumuah: Boolean get() = flag("semesterJumuah", true); set(v) = set("semesterJumuah", v)
+    /** Things on his calendar he left out of the check. */
+    var semesterOut: Set<String> get() = set("semesterOut"); set(v) = p.edit().putStringSet("semesterOut", v).apply()
+    /** Classes seen before, so a new term stands out, and the day it did. */
+    var semesterKnown: Set<String> get() = set("semesterKnown"); set(v) = p.edit().putStringSet("semesterKnown", v).apply()
+    var semesterOffer: String get() = p.getString("semesterOffer", "") ?: ""; set(v) = p.edit().putString("semesterOffer", v).apply()
 
     companion object {
         private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")

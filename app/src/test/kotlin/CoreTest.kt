@@ -374,6 +374,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     glanceRules(File(args[0]))
     standRules()
     masjidRules(File(args[0]).absoluteFile.parentFile.parentFile)
+    semesterRules()
 
     println("$n checks passed")
 }
