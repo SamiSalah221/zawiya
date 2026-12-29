@@ -27,7 +27,7 @@ internal class IqamahPage(private val a: MainActivity) {
 
     /** One line for the masjid's own page. */
     fun line(): String = when {
-        MasjidTimes.id() != null -> t("Followed live. Checked {0}", ago())
+        MasjidTimes.id() != null -> if (App.prefs.liveAt == 0L) "Followed live" else t("Followed live. Checked {0}", ago())
         App.prefs.iqamahMine.any { it != null } -> t("Set by you")
         Engine.timetable().lastDay != null -> t("From your timetable, until {0}", Say.short(Engine.timetable().lastDay!!))
         else -> t("Set each prayer, or follow your masjid")

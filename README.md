@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://github.com/SamiSalah221/zawiya/releases/latest/download/Zawiya.apk"><b>Download Zawiya.apk</b></a> · <a href="GUIDE.md">Guide</a> · <a href="https://github.com/SamiSalah221/zawiya/issues/new/choose">Suggest something</a> · <a href="docs/ROADMAP.md">What's next</a></p>
 
-![The day, the corner, prayer time, adhkar, a counter, the source behind a dhikr, days without prayer, suggestions](docs/screens.png)
+![The day, prayer time, at the masjid, iqamah times, a semester check, the source behind a dhikr, the day in Arabic, prayer time in Urdu](docs/screens.png)
 
 I wanted a phone that would not open anything until I had prayed. So I built that first, and then the rest of the day grew around it: the masjid, the classes, the Quran, the adhkar, the hours that go to scrolling. Prayer holds still and everything else moves around it.
 

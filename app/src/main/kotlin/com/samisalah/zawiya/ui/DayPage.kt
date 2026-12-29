@@ -226,7 +226,7 @@ internal class DayPage(private val a: MainActivity) {
         a.each = {
             val n = App.now(); val (what, at) = iq?.let { x -> x.iqamahs.firstOrNull { it > n }?.let { (if (x.jumuah) "Khutbah" else "Iqamah") to it } } ?: (next.label to next.adhan)
             val left = ((at - n) / 1000).toInt()
-            if (left <= 0) a.draw(true) else t.text = t("{0} in {1}", what, if (left < 60) "under a minute" else Reports.dur(left))
+            if (n >= at) a.draw(true) else t.text = t("{0} in {1}", what, if (left < 60) "under a minute" else Reports.dur(left))
         }
     }
 
@@ -242,7 +242,7 @@ internal class DayPage(private val a: MainActivity) {
             r.plan == Plan.LATER -> "Joining it with the next one"
             x.jumuah && r.iqamah == null && x.iqamahs.isNotEmpty() -> x.iqamahs.joinToString(t(" or ")) { Engine.hm(it) }
             r.plan == Plan.HOME || x.iqamahs.isEmpty() -> if (moved.isNotEmpty()) moved else if (live && now > x.adhan && now < x.ends) t("Until {0}", Engine.hm(x.ends)) else "At home"
-            else -> (if (x.estimated) t("Iqamah about ") else t("Iqamah ")) + Engine.hm(r.iqamah ?: x.iqamahs[0]) + if (moved.isNotEmpty()) t(". {0}", t("Pray {0}", moved.replaceFirstChar { it.lowercase() })) else ""
+            else -> (if (x.estimated) t("Iqamah about ") else t("Iqamah ")) + Engine.hm(r.iqamah ?: x.iqamahs[0]) + if (moved.isNotEmpty()) t(". {0}", t("Pray {0}", moved.replaceFirstChar { it.lowercase(Words.lang.locale) }).replaceFirstChar { it.uppercase(Words.lang.locale) }) else ""
         }
     }
 
