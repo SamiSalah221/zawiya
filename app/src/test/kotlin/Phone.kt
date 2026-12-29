@@ -70,7 +70,7 @@ abstract class Phone {
     protected val ICC = Masjid("ICC Tempe", 33.4240604, -111.9369396, 120)
 
     @Before fun setUp() {
-        TimeZone.setDefault(TimeZone.getTimeZone("America/Phoenix"))
+        TimeZone.setDefault(TimeZone.getTimeZone("America/Phoenix")); com.samisalah.zawiya.guard.MasjidTimes.fetch = { error("no internet in tests") }
         App.prefs.startedAt = t("2026-12-29T00:00"); App.prefs.masajid = listOf(ICC); App.prefs.method = Method.MASJID
         Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget()
         at("2026-12-29T14:00")
