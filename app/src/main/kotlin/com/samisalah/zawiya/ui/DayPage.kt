@@ -151,7 +151,7 @@ internal class DayPage(private val a: MainActivity) {
         put(a.title("Praying on the road", Night, 22f), 18)
         put(a.body("Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.", Night), 8)
         put(a.col { saying(Texts.shorten, Night) }, 20); put(a.col { saying(Texts.join, Night) }, 20); put(a.col { saying(Texts.journey, Night) }, 20)
-        put(a.small("Scholars differ on how long a stay still counts as travel. Ask yours.", Night), 16)
+        put(a.small("Scholars differ on how long a stay still counts as travel, and the Hanafi school keeps every prayer in its own time on the road too. Ask yours.", Night), 16)
         put(a.button("I’m not travelling", Night, false, "Until you’re home again") { App.prefs.travel = "off"; s.close(); Engine.timesChanged(); GuardService.poke(); a.draw(true) }, 20)
         put(a.button("Close", Night, true) { s.close() }, 10)
     }
@@ -291,7 +291,7 @@ internal class DayPage(private val a: MainActivity) {
         "taraweeh" to "Standing its nights", "witr" to "Ending with witr", "night" to "The last third", "s-jumuah" to "The best day", "home2" to "Coming home")
     private fun about(x: Sunnah) = s.show {
         val y: Saying? = Texts.behind.flatMap { it.second }.firstOrNull { it.first == (say[x.id] ?: when { x.why == "Day of Arafah" -> "Arafah"; "Ashura" in x.why -> "Ashura"; "white" in x.why -> "The white days"; else -> "Mondays and Thursdays" }) }?.second
-        put(a.title(x.title, Night, 22f), 18); put(a.body(t("{0}{1}Optional, always.", x.sub, if (x.sub.isNotEmpty()) ". " else ""), Night), 6)
+        put(a.title(x.title, Night, 22f), 18); put(a.body(t("{0}{1}{2}", x.sub, if (x.sub.isNotEmpty()) ". " else "", t(if (x.id == "witr") "Most scholars hold it’s a stressed sunnah, and the Hanafi school holds that it’s a must." else "Optional, always.")), Night), 6)
         if (y != null) put(a.col { saying(y, Night) }, 20)
         put(a.small(t("Source for this one: {0}", Say.cite(x.cite)), Night), 14)
         if (x.id == "night" || x.id == "fast") put(a.button(t("Set an alarm for {0}", Engine.hm(if (x.id == "night") shape.lastThird else shape.slots[0].adhan - 50 * MIN)), Night, false) { s.close(); alarm(if (x.id == "night") shape.lastThird else shape.slots[0].adhan - 50 * MIN, x.title) }, 18)

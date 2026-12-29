@@ -58,12 +58,12 @@ internal class MorePages(private val a: MainActivity) {
         head("About Zawiya", t("The day built around the five prayers. {0}.", version()))
         page.put(card(ink) {
             listOf("Free, all of it" to "Nothing to buy, now or later, and no ads.", "Yours alone" to "No account, and nothing about you is collected. What you put in stays on this phone.",
-                "Open" to "Anyone can read how it works, change it, or make their own from it.").forEachIndexed { i, (t, w) -> put(label(t, 18f, ink.text, BOLD), if (i == 0) 0 else 18); put(label(w, 15.5f, ink.soft), 3) }
+                "Open source" to "Anyone can read how it works, change it, or make their own from it.").forEachIndexed { i, (t, w) -> put(label(t, 18f, ink.text, BOLD), if (i == 0) 0 else 18); put(label(w, 15.5f, ink.soft), 3) }
         }, 22)
         section("Why it asks for so much")
         page.put(card(ink) {
             listOf("Accessibility" to "To see which app is open, so it can close the phone at prayer time. It never reads or saves your messages.", "Location, all the time" to "To know you reached the masjid, and to follow you when you travel. It isn’t sent anywhere.",
-                "Internet" to "To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.").forEachIndexed { i, (t, w) -> put(label(t, 16.5f, ink.text, MEDIUM), if (i == 0) 0 else 16); put(label(w, 15f, ink.soft), 3) }
+                "Internet" to "To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.").forEachIndexed { i, (t, w) -> put(label(t, 16.5f, ink.text, MEDIUM), if (i == 0) 0 else 16); put(label(w, 15f, ink.soft), 3) }
         }, 12)
         section("Look inside")
         page.put(card(ink) {

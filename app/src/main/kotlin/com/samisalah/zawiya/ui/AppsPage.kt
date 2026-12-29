@@ -43,7 +43,6 @@ internal class AppsPage(private val a: MainActivity) {
     val more = MorePages(a)
     private val closes = ClosesPage(a)
     private val iqamah = IqamahPage(a)
-    private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
     private val semester = SemesterPage(a)
     private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
     private fun LinearLayout.line() = put(a.rule(ink), 0, FILL, a.dp(1))
@@ -217,7 +216,7 @@ internal class AppsPage(private val a: MainActivity) {
         val p = App.prefs; head("Your day")
         section("Sleep", "Bedtime is counted back from getting up for Fajr."); page.put(pills(listOf(6f, 6.5f, 7f, 7.5f, 8f), p.sleepHours, { if (it % 1f == 0f) t("{0} h", it.toInt()) else t("{0} h", it) }) { p.sleepHours = it; again() }, 10)
         section("Suggestions", "Small things from his day, offered in open time. You can always say not today."); page.put(pills(listOf(0, 1, 2, 3), p.suggestMax, { if (it == 0) "None" else "$it" }) { p.suggestMax = it; draw(true) }, 10)
-        section("Travel", "Shorter prayers, and joining them. On its own, it follows how far you are from your masjid."); page.put(pills(listOf("auto", "on", "off"), p.travel, { when (it) { "auto" -> "On its own"; "on" -> "Travelling"; else -> "Never" } }) { p.travel = it; again() }, 10)
+        section("Travel", "Shorter prayers, and joining them if your school does. On its own, it follows how far you are from your masjid."); page.put(pills(listOf("auto", "on", "off"), p.travel, { when (it) { "auto" -> "On its own"; "on" -> "Travelling"; else -> "Never" } }) { p.travel = it; again() }, 10)
     }
 
     // ---- adhan and reminders ----

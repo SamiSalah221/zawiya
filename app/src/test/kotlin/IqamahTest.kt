@@ -25,7 +25,7 @@ class IqamahTest : Phone() {
         assertEquals("the masjid that ships with its number is followed", "wLVOJlAJ", MasjidTimes.id()); MasjidTimes.keep("wLVOJlAJ", posted())
         assertEquals("4:00", Engine.bare(Engine.slots(today)[2].iqamahs[0])); assertEquals("a khutbah the feed leaves out stays", 3, Engine.slots(LocalDate.parse("2027-01-01"))[1].iqamahs.size)
         MasjidTimes.keep("wLVOJlAJ", posted("16:20", "2026-12-29")); assertEquals("what's posted now wins over the copy in the app", "4:20", Engine.bare(Engine.slots(today)[2].iqamahs[0]))
-        val a = main(MainActivity.APPS, "iqamah"); shot(a, "95_iqamah", 1.7f); assertTrue(a.shows("Stays at 4:20 PM until they move it")); assertTrue(a.shows("7 minutes after the adhan")); assertTrue(a.shows("Isha 7:15 PM")); assertTrue(main(MainActivity.APPS, "masjid").shows("Followed live"))
+        val a = main(MainActivity.APPS, "iqamah"); shot(a, "95_iqamah", 1.7f); assertTrue(a.shows("Set, until they move it")); assertTrue(a.shows("7 minutes after the adhan")); assertTrue(a.shows("Isha 7:15 PM")); assertTrue(main(MainActivity.APPS, "masjid").shows("Followed live"))
         App.app.speak(Lang.AR); shot(main(MainActivity.APPS, "iqamah"), "95_iqamah_ar", 1.7f); App.app.speak(Lang.EN)
         a.press("Stop following it"); a.press("Stop following it"); assertNull(MasjidTimes.id()); assertEquals("back to the copy that came with the app", "4:00", Engine.bare(Engine.slots(today)[2].iqamahs[0])); shot(main(MainActivity.APPS, "iqamah"), "95_iqamah_find", 1.7f)
     }

@@ -208,8 +208,8 @@ internal fun Context.masjidCard(ink: Ink, gate: Gate? = null, done: () -> Unit):
                 if (v.at - now > 3 * MIN) put(label(t("Pray two rakat before you sit. {0}", Say.cite(Arrive.two.cite)), 14.5f, ink.text), 10)
             } else put(col { leaving() }, 14)
         }
-        if (AtMasjid.quiet) { put(small(t("Your phone is quiet. The sound comes back when you leave, or at {0} at the latest.", Engine.hm(v.until)), ink), 12); put(link("Bring the sound back now", ink) { AtMasjid.loud(context); done() }, 0, WRAP) }
         val s = when (gate) { is Gate.Ask -> gate.slot; is Gate.PrayHome -> gate.slot; else -> null }
         if (s != null && s.key == v.key) put(button(t("I’m here for {0}", name), ink, true, "Your phone opens, and it’s logged after iqamah") { AtMasjid.praying(v); done() }, 14)
+        if (AtMasjid.quiet) { put(small(t("Your phone is quiet. The sound comes back when you leave, or at {0} at the latest.", Engine.hm(v.until)), ink), 12); put(link("Bring the sound back now", ink) { AtMasjid.loud(context); done() }, 0, WRAP) }
     }
 }

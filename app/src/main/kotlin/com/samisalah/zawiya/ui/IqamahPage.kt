@@ -9,6 +9,7 @@ import com.samisalah.zawiya.core.IqRule
 import com.samisalah.zawiya.core.Iqamah
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Say
+import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
@@ -46,10 +47,10 @@ internal class IqamahPage(private val a: MainActivity) {
                 val r = mine ?: tt.rows[today]?.let { how(i) } ?: tt.rules?.get(i)
                 put(item(x.label, (when {
                     sl.jumuah -> t("Jumu’ah today")
-                    r == null -> t("About {0} minutes after the adhan", p.gaps[i])
-                    r.at == null -> t("{0} minutes after the adhan", r.after)
+                    r == null -> t("About {0} after the adhan", Reports.plural(p.gaps[i], "minute"))
+                    r.at == null -> t("{0} after the adhan", Reports.plural(r.after, "minute"))
                     iq != null && Engine.date(iq) == today && Instant.ofEpochMilli(iq).atZone(Engine.zone).toLocalTime() != r.at -> t("Posted as {0}, but the adhan has reached it", Say.clock(r.at))
-                    else -> t("Stays at {0} until they move it", Say.clock(r.at))
+                    else -> t("Set, until they move it")
                 }) + if (mine != null) t(". Set by you") else "", ink, null, row {
                     put(label((if (sl.estimated) t("about ") else "") + if (iq == null) "" else Engine.hm(iq), 17f, ink.gold, MEDIUM), 0, WRAP); put(icon(R.drawable.ic_next, ink.soft, 18), 6, WRAP)
                 }) { set(x) })
