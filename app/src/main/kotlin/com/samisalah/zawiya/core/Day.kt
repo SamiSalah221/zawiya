@@ -305,7 +305,12 @@ object Planner {
             return s + m * MIN
         }
         // a meal slides up to two hours when something else has its time
-        fun meal(t: String, s: Long, m: Int) { (0..24).map { s + it * 5 * MIN }.firstOrNull { clear(Entry(Block.ROUTINE, t, it, it + m * MIN)) }?.let { routine(t, it, m) } }
+        fun meal(t: String, s: Long, m: Int, least: Int = m) {
+            fun fits(at: Long, n: Int) = clear(Entry(Block.ROUTINE, t, at, at + n * MIN))
+            // better a shorter one on time than a long one late
+            val n = if (fits(s, m) || !fits(s, least)) m else least
+            (0..24).map { s + it * 5 * MIN }.firstOrNull { fits(it, n) }?.let { routine(t, it, n) }
+        }
         val fast = k.fasting || k.ramadan
         if (fast) { routine("Up for suhoor", d.wake, 10); routine("Suhoor", d.wake + 10 * MIN, 30); val c = d.wake + 40 * MIN; if (c < fajr.s) out += Entry(Block.ROUTINE, "Make wudu", c, minOf(fajr.s, c + 15 * MIN)) }
         else if (d.wake < fajr.s) out += Entry(Block.ROUTINE, "Get up and make wudu", d.wake, fajr.s)
@@ -318,8 +323,8 @@ object Planner {
             meal("Breakfast", maxOf(c + 60 * MIN, d.at(8, 30)), 30)
             meal("Lunch", pr[1].e, 30)
         } else if (k.ramadan) routine("Midday rest", pr[1].e, 40, "Nights are long this month")
-        meal(if (fast) "Iftar and dinner" else "Dinner", pr[3].e, if (fast) 45 else 30)
         if (k.ramadan) routine("Taraweeh", pr[4].e, DayShape.TARAWEEH)
+        meal(if (fast) "Iftar and dinner" else "Dinner", pr[3].e, if (fast) 45 else 30, 30)
         for (t in p.trips.filter { it.want == null }) place(t, d, out)?.let { out += it }
         out += Entry(Block.ROUTINE, "Wind down", d.bed - 30 * MIN, d.bed, "Bedtime adhkar, then sleep", item = "adhkar-pm".takeIf { it in has })
         out += Entry(Block.ROUTINE, "Sleep", d.bed, d.nextWake, if (k.fastsNext) "Up for suhoor" else "Up for Fajr")
