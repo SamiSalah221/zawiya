@@ -108,8 +108,9 @@ fun standRules() {
 
     // ---- which prayer it's for ----
     val tt = Timetable.parse(java.io.File("app/src/main/assets/masajid/icc-tempe.csv").let { if (it.exists()) it else java.io.File("src/main/assets/masajid/icc-tempe.csv") }.readText())
-    fun gate(x: String, recs: Map<String, Rec> = emptyMap(), near: Boolean = true) = LocalDate.parse(x.take(10)).let { d -> GateKeeper.evaluate(t(x), (-1L..1L).flatMap { tt.day(d.plusDays(it), Z, LAT, LNG, near) }, recs, Rules(), t("${d}T06:30")).gate }
-    fun meant(x: String, recs: Map<String, Rec> = emptyMap(), near: Boolean = true, excused: Boolean = false) = Rests.meant(gate(x, recs, near), t(x), excused)
+    fun slots(x: String, near: Boolean) = LocalDate.parse(x.take(10)).let { d -> (-1L..1L).flatMap { tt.day(d.plusDays(it), Z, LAT, LNG, near) } }
+    fun gate(x: String, recs: Map<String, Rec> = emptyMap(), near: Boolean = true) = GateKeeper.evaluate(t(x), slots(x, near), recs, Rules(), t("${x.take(10)}T06:30")).gate
+    fun meant(x: String, recs: Map<String, Rec> = emptyMap(), near: Boolean = true, excused: Boolean = false, g: Gate = gate(x, recs, near)) = Rests.meant(g, t(x), slots(x, near), recs, excused)
     val d = "2026-12-29"; val prayed = mapOf("$d/dhuhr" to Rec(doneAt = 1, how = "home"))
     meant("${d}T15:12", prayed).let { eq(it.slot?.key, "$d/asr", "Asr just came in"); eq(it.home, true, "and he's praying it here"); eq(it.late, false, "in its time") }
     meant("${d}T15:12").let { eq(it.slot?.key, "$d/dhuhr", "Dhuhr is still waiting when Asr comes in, so it's Dhuhr"); eq(it.late, true, "after its time"); eq(it.home, false, "where doesn't matter anymore") }
@@ -119,6 +120,12 @@ fun standRules() {
     val three = prayed + ("$d/asr" to Rec(doneAt = 1, how = "home"))
     eq(gate("${d}T16:57", three) is Gate.Ask, true, "Maghrib is asked about early"); eq(meant("${d}T16:57", three).slot, null, "but nobody prays it before its adhan"); eq(Rests.start(t("${d}T16:57"), meant("${d}T16:57", three), false, t("${d}T17:29")).until, t("${d}T17:29"), "so it rests until then")
     eq(meant("${d}T14:00", prayed).slot, null, "between prayers"); eq(meant("${d}T15:12", prayed, near = false).slot?.key, "$d/asr", "no masjid, same prayer"); eq(meant("${d}T15:12", prayed, excused = true).slot, null, "days without prayer have no question"); eq(meant("${d}T15:12", excused = true).late, false, "not about an old one either")
+    // a phone that only reminds, or that opened by itself, is never closed, and the question still comes
+    val free = Gate.Open(null)
+    meant("${d}T15:12", g = free).let { eq(it.slot?.key, "$d/asr", "nothing is closed, and it's Asr"); eq(it.home to it.late, false to false, "without touching a plan") }; eq(meant("${d}T16:00").slot?.key to meant("${d}T16:00", g = free).slot?.key, "$d/dhuhr" to "$d/asr", "it doesn't dig up old ones there, since nobody was asked about them")
+    eq(meant("${d}T15:12", three, g = free).slot, null, "already prayed"); eq(meant("${d}T10:00", g = free).slot, null, "after sunrise no prayer is open"); eq(meant("2026-12-30T02:00", g = free).slot?.key, "$d/isha", "Isha after midnight"); eq(meant("${d}T15:12", g = free, excused = true).slot, null, "nor on days without prayer")
+    eq(meant("${d}T15:50", prayed + ("$d/asr" to Rec(Plan.MASJID, t("${d}T16:00"), arrivedAt = t("${d}T15:40")))).slot, null, "at the masjid it only rests"); eq(meant("${d}T13:00", mapOf("$d/dhuhr" to Rec(Plan.LATER)), near = false).slot, null, "Dhuhr waiting to be joined with Asr")
+    eq(Rests.meant(free, t("${d}T15:12"), emptyList(), emptyMap()).slot, null, "before Zawiya knows where it is")
     meant("2027-01-01T12:35").let { eq(it.slot?.jumuah, true, "Friday"); eq(it.home, false, "the khutbah he might still go to stays"); eq(Rests.start(at, it, false, null).needs, 4 * MIN, "at home it's Dhuhr, four rakat") }
     eq(Rests.start(at, Rests.Meant(null), false, null).until, at + Rest.NIGHT, "no times known, and it still ends"); eq(Rests.start(at, Rests.Meant(null), false, at - 5).until, at + Rest.NIGHT, "a prayer that's gone doesn't end it")
 

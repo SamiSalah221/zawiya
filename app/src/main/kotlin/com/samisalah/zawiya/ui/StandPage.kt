@@ -33,7 +33,7 @@ internal class StandPage(private val a: MainActivity) {
         head("Prayer stand", "Set your phone in it and pray. It goes dark and quiet, and when you pick it up, it asks if you prayed.")
         Stand.stranger?.let { id -> page.put(card(ink) {
             put(label("A stand this phone hasn’t met", 18f, ink.text, BOLD)); put(small("If it’s the one at home, or you just got it, use it here too. It keeps working for everyone else.", ink), 4)
-            put(button("Use it with this phone", ink, true) { p.stands = p.stands + id; p.standOn = true; Stand.stranger = null; Stand.wait(); draw(true); s.say("Your phone knows this stand now.") }, 14)
+            put(button("Use it with this phone", ink, true) { p.stands = p.stands + id; p.standOn = true; Stand.stranger = null; Stand.pause(); draw(true); s.say("Your phone knows this stand now.") }, 14)
             put(link("Not mine", ink) { Stand.stranger = null; draw(true) }, 4)
         }, 20) }
         page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); put(switch("Use a stand", "A real one, or any spot where you put your phone down to pray", p.standOn) { p.standOn = it; if (!it) { rest(); Stand.stop() }; draw(true) }) }, 20)
@@ -78,7 +78,7 @@ internal class StandPage(private val a: MainActivity) {
     }
 
     private fun begin(d: Doing) { said = ""; doing = d; a.draw(true); Stickers.listen(a, ::found) }
-    private fun rest() { if (doing == Doing.NOTHING) return; doing = Doing.NOTHING; words = null; Stand.wait(); Stickers.stop(a) }
+    private fun rest() { if (doing == Doing.NOTHING) return; doing = Doing.NOTHING; words = null; Stand.pause(); Stickers.stop(a) }
 
     /** A sticker is against the phone. Runs off the main thread. */
     private fun found(tag: Tag) {

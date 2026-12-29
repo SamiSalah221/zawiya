@@ -124,18 +124,18 @@ object Rests {
     fun needs(p: Prayer, road: Boolean): Long = when { road -> Road.rakat(p); p == Prayer.FAJR -> 2; p == Prayer.MAGHRIB -> 3; else -> 4 } * MIN
 
     /**
-     * The prayer that's waiting now, as long as its adhan has been. [excused] is on days without prayer.
-     * Friday's plan isn't touched before the answer, since the khutbah can't be picked again after.
+     * The prayer the phone is closed for, as long as its adhan has been. When it isn't closed, because it only reminds, or opened by
+     * itself, or it isn't time to leave for the masjid yet, it's the prayer whose time it is, and his plan is left alone.
+     * [excused] is on days without prayer. Friday's plan isn't touched before the answer, since the khutbah can't be picked again after.
      */
-    fun meant(g: Gate, now: Long, excused: Boolean = false): Meant {
+    fun meant(g: Gate, now: Long, slots: List<Slot>, recs: Map<String, Rec>, excused: Boolean = false): Meant {
         if (excused) return Meant(null)
         return when (g) {
             is Gate.Ask -> open(g.slot, now)
             is Gate.GoToMasjid -> open(g.slot, now)
             is Gate.PrayHome -> Meant(g.slot)
             is Gate.PrayLate -> Meant(g.slot, late = true)
-            // he said the masjid and it's not time to leave yet: it asks, and leaves the plan alone
-            is Gate.Open -> Meant(g.heading?.takeIf { it.adhan <= now })
+            is Gate.Open -> Meant(slots.firstOrNull { s -> now >= s.adhan && now < s.ends && recs[s.key].let { it == null || it.doneAt == null && it.arrivedAt == null && it.plan != Plan.LATER } })
         }
     }
     private fun open(s: Slot, now: Long) = if (now < s.adhan) Meant(null) else Meant(s, home = !s.jumuah)

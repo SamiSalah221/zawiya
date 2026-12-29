@@ -44,6 +44,7 @@ class StandTest : Phone() {
 
     private fun intent(link: String, action: String = NfcAdapter.ACTION_NDEF_DISCOVERED) = Intent(App.app, StandActivity::class.java).setAction(action).setData(Uri.parse(link))
     private fun sticker(link: String = Sticker.link(id), action: String = NfcAdapter.ACTION_NDEF_DISCOVERED): StandActivity = Robolectric.buildActivity(StandActivity::class.java, intent(link, action)).create().get().also { assertTrue("it closes at once", it.isFinishing) }
+    private fun asr() = App.store.prayers("2026-12-29")["2026-12-29/asr"]
     private fun resting(): RestActivity = Robolectric.buildActivity(RestActivity::class.java, Intent(App.app, RestActivity::class.java)).setup().get()
     /** Lies still long enough to rest. */
     private fun settles() { val d = Stand.rest!!.down; for (i in 0..16) { App.fixedNow = d + i * 200L; Stand.felt(false) }; assertEquals(Rest.Phase.RESTING, Stand.rest?.phase) }

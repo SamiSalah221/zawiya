@@ -84,6 +84,7 @@ class RestView(c: Context, private val changed: () -> Unit) : FrameLayout(c) {
     private fun asks(r: Rest) = lit(r) { ink ->
         val s = Stand.slot(r); val name = s?.prayer?.label ?: ""; val next = s?.let { Road.with(it.prayer) }
         put(context.title(t("Did you pray {0}?", name), ink, 30f).apply { gravity = Gravity.CENTER; accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE }, 26)
+        // the same words and the same hold as the closed phone
         put(context.body("You’re swearing by Allah, so only hold this once it’s true.", ink).apply { gravity = Gravity.CENTER }, 10)
         put(HoldButton(context, ink, t("Wallahi, I have prayed {0}", name)) { answer { Stand.yes(false) } }, 26)
         if (Engine.travelling && !r.late && next != null) put(HoldButton(context, ink, t("Wallahi, {0} and {1} together", name, next.label)) { answer { Stand.yes(true) } }, 10)

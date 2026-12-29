@@ -68,8 +68,10 @@ object Stand {
         if (r != null) set(r.again(t))
         else {
             if (sticker && t - ended in 0 until Rest.AFTER) return false
-            val m = Rests.meant(Engine.gate(t), t, Engine.resting)
-            hand.forget(); set(Rests.start(t, m, Engine.travelling, Engine.around(t).map { it.adhan }.filter { it > t }.minOrNull()))
+            // until Zawiya knows where the phone is, no prayer times are its own
+            val slots = if (App.prefs.placed) Engine.around(t) else emptyList()
+            val m = Rests.meant(Engine.gate(t), t, slots, App.store.prayers(Engine.date(t).minusDays(1).toString()), Engine.resting)
+            hand.forget(); set(Rests.start(t, m, Engine.travelling, slots.map { it.adhan }.filter { it > t }.minOrNull()))
         }
         show(c); return true
     }
@@ -78,7 +80,7 @@ object Stand {
     private fun show(c: Context) { shown = App.now(); try { c.startActivity(Intent(c, RestActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)) } catch (e: Exception) { } }
 
     /** He's holding the phone to the sticker to write it, so reading it means nothing for a moment. */
-    fun wait() { ended = App.now() }
+    fun pause() { ended = App.now() }
 
     // ---- picking it up ----
 
