@@ -89,6 +89,13 @@
             android:taskAffinity=""
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".ui.AfterActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="" />
+
         <!-- What the stand's sticker opens. The permission belongs to the phone's own NFC service, so no other app can open it and pretend. -->
         <activity
             android:name=".ui.StandActivity"

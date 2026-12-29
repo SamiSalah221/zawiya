@@ -7608,3 +7608,33 @@ Telefonun değiştikçe, gündüz açık, gece koyu.
 
 Set your phone down to pray, and it goes quiet
 Telefonunu namaz için bırak, sessize geçsin
+
+Adhkar after prayer
+Namazdan sonra zikirler
+
+Never makes a sound
+Hiç ses çıkarmaz
+
+Adhkar after {0}
+{0} namazından sonraki zikirler
+
+Read them now
+Şimdi oku
+
+After you pray
+Namazını kılınca
+
+Adhkar are off under Apps, so nothing comes up.
+Zikirler Uygulamalar bölümünde kapalı, bu yüzden bir şey çıkmaz.
+
+Bring up the adhkar
+Zikirleri önüme getir
+
+At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah
+Evde, namazını kıldığını söyler söylemez. Camide, kametten bir süre sonra
+
+How long after iqamah
+Kametten ne kadar sonra
+
+At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
+Camide hiç ses çıkarmaz. Bildirimlerinde durur, telefonu eline alınca da ekrana gelir. Cuma günü, hutbeden sonraki namazın bitmesini bekler.

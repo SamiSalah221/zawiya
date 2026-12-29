@@ -264,7 +264,7 @@ internal class DayPage(private val a: MainActivity) {
             if (begun && r.how != "missed" && App.now() > x.ends) Sheets.Row("I missed it", "No shame in writing it down", R.drawable.ic_pen, POINTS[5].second) { set("missed", "Written down. Make it up when you can.") } else null,
             if (r.doneAt != null) Sheets.Row("I haven’t prayed it yet", "Takes the log off", R.drawable.ic_broom, POINTS[6].second) { set(null, "Taken off.") } else null,
             a.masjidPage.skipRow(x),
-            if (App.prefs.adhkar == "zawiya") Sheets.Row("Adhkar after it", if (x.prayer.id == "fajr" || x.prayer.id == "maghrib") "Longer after this one" else "About 5 minutes", R.drawable.ic_adhkar, POINTS[0].second) { a.open("adhkar after") } else null,
+            if (App.prefs.adhkar == "zawiya") Sheets.Row("Adhkar after it", if (x.prayer.id == "fajr" || x.prayer.id == "maghrib") "Longer after this one" else "About 5 minutes", R.drawable.ic_adhkar, POINTS[0].second) { a.open("adhkar after ${x.prayer.id}") } else null,
             if (Engine.makeUpsOn()) Sheets.Row(t("I prayed one make up {0} too", name), t("{0} left", left(x)), R.drawable.ic_add, POINTS[7].second) { Engine.madeUp(x.prayer); a.draw(true); s.say(t("One less. {0} left.", left(x)), "Undo") { Engine.giveBack(x.prayer); a.draw(true) } } else null))
     }
 

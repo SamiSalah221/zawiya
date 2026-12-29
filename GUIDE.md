@@ -98,7 +98,10 @@ All three are under Zawiya, Add-ons.
 
 ## Adhkar
 
-Zawiya, Adhkar. Each dhikr has its own counter, and each surah counts by itself. Tap anywhere on a card to count, and hold it to take one back. Your place is kept for the day, and the ones after salah start over with each prayer. After Fajr and Maghrib they are longer: the ten, and each of the three surahs three times.
+Zawiya, Adhkar. Each dhikr has its own counter, and each surah counts by itself. Tap anywhere on a card to count, and hold it to take one back. Your place is kept for the day, and the ones after salah start over with each prayer.
+
+**They come up by themselves once you've prayed.** At home, that's the moment you say so. At the masjid, it's 12 minutes after iqamah: a silent notification, and the screen itself when you pick up the phone. It asks once for each prayer, never during a call, and never over your maps or your Quran at the masjid. On Friday it waits for the prayer after the khutbah. Change the minutes or turn it off under Apps, Adhan and reminders.
+ After Fajr and Maghrib they are longer: the ten, and each of the three surahs three times.
 
 Tap the gold line on a card for the whole source: who told it, the full hadith in Arabic and English, every book that has it, what scholars said about it, and the people it came through.
 

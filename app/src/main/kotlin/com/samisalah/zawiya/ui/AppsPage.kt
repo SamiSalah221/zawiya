@@ -232,7 +232,7 @@ internal class AppsPage(private val a: MainActivity) {
             put(switch("Leaving and starting", "When it’s time to go to class, or begin something", p.nudges) { p.nudges = it; Beat.schedule(this@with) }); line()
             if (p.unloadAt != 0L) put(switch("Send each prayer to Unload", "A quiet notification your email forwarder can pick up", p.unloadNotes) { p.unloadNotes = it })
         }
-        masjidPage.calls()
+        masjidPage.calls(); masjidPage.after()
     }
 
     // ---- what stays closed ----

@@ -1,5 +1,9 @@
 # What changed
 
+## 0.5.1, December 29, 2026
+
+- **The adhkar come up once you've prayed.** At home, the moment you say you prayed. At the masjid, 12 minutes after iqamah, silently, and on the screen when you pick up the phone. You can make it 10, 15 or 20 minutes, or turn it off, under Apps, Adhan and reminders. It opens your own adhkar app if you chose one.
+
 ## 0.5.0, December 29, 2026
 
 **At the masjid**

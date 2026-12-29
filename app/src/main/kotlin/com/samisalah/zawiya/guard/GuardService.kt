@@ -207,10 +207,13 @@ class GuardService : AccessibilityService(), LockView.Host {
             if (free) { hide(); if (App.prefs.strict) guardSettings() } else show(lock)
             return
         }
+        // the adhkar go up under the closed screen before it comes down, so whatever was open doesn't show in between
+        if (view != null && !exiting && AfterPrayer.show(this, app, allowed(), inCall())) { main.postDelayed({ check() }, 350); return }
         hide()
         if (App.prefs.strict && guardSettings()) return
         Stand.follow(this)
         if (exiting && app in App.prefs.feeds) { home(); toast("Scrolling apps stay closed during an exit."); return }
+        if (!exiting && AfterPrayer.show(this, app, allowed(), inCall())) return
         doing(now)
     }
 

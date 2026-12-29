@@ -7025,3 +7025,33 @@ Light by day and dark by night, when your phone changes.
 
 Set your phone down to pray, and it goes quiet
 ضع هاتفك لتصلي، فيهدأ
+
+Adhkar after prayer
+أذكار ما بعد الصلاة
+
+Never makes a sound
+بلا صوت أبدًا
+
+Adhkar after {0}
+أذكار ما بعد {0}
+
+Read them now
+اقرأها الآن
+
+After you pray
+بعد أن تصلي
+
+Adhkar are off under Apps, so nothing comes up.
+الأذكار متوقفة في صفحة التطبيقات، فلن يظهر شيء.
+
+Bring up the adhkar
+أظهر لي الأذكار
+
+At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah
+في البيت حين تقول إنك صليت، وفي المسجد بعد الإقامة بمدة
+
+How long after iqamah
+كم بعد الإقامة
+
+At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
+في المسجد لا تُصدر صوتًا أبدًا. تجدها في الإشعارات، وتظهر على الشاشة حين تمسك هاتفك. ويوم الجمعة تنتظر حتى تنتهي الصلاة التي بعد الخطبة.

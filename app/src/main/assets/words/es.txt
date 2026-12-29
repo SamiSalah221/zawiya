@@ -7608,3 +7608,33 @@ Claro de día y oscuro de noche, cuando cambia tu teléfono.
 
 Set your phone down to pray, and it goes quiet
 Deja tu teléfono para rezar, y se queda en silencio
+
+Adhkar after prayer
+Adhkar después de la oración
+
+Never makes a sound
+Nunca hace ruido
+
+Adhkar after {0}
+Adhkar después del {0}
+
+Read them now
+Leerlos ahora
+
+After you pray
+Después de rezar
+
+Adhkar are off under Apps, so nothing comes up.
+Los adhkar están desactivados en Apps, así que no aparece nada.
+
+Bring up the adhkar
+Mostrarme los adhkar
+
+At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah
+En casa, en cuanto digas que has rezado. En la mezquita, un rato después de la iqamah
+
+How long after iqamah
+Cuánto después de la iqamah
+
+At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
+En la mezquita nunca hace ruido. Está en tus notificaciones, y en la pantalla cuando tomas el teléfono. El viernes espera a que termine la oración que sigue a la jutba.

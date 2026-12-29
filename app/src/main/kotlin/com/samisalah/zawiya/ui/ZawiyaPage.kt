@@ -33,6 +33,7 @@ import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.guard.AfterPrayer
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
 import java.text.NumberFormat
@@ -96,7 +97,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
         fun adhkar(id: String, t: String, sub: String) = Step(t, sub, R.drawable.ic_adhkar) { a.open("adhkar $id") }
         val quran = if (read < goal) Step(t("{0} of Quran", Reports.plural(goal - read, "page")), (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else t("From page {0}", it) }, R.drawable.ic_quran) { a.open("quran") } else null
         val owed = App.store.kept(d.minusDays(1).toString()).let { k -> App.prefs.minimums.firstOrNull { App.prefs.minimumsFrom.isNotEmpty() && App.prefs.minimumsFrom <= d.minusDays(1).toString() && !it.friday && it.id !in Engine.off() && it.id !in k } }
+        val after = if (mine) AfterPrayer.waiting(now)?.slot?.prayer else null
         return when {
+            after != null -> adhkar("after ${after.id}", t("Adhkar after {0}", after.label), if (AfterPrayer.long(after.id)) "Longer than after the other prayers" else "About 5 minutes")
             Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", t("A few minutes, then bed by {0}", Engine.hm(sh.bed))) else if (App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
             now in x[0].adhan until sh.duha.s && mine && "adhkar-am" !in kept -> adhkar("morning", "Morning adhkar", t("He stayed until sunrise, {0}", Engine.hm(sh.sunrise)))
             now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))

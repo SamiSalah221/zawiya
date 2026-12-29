@@ -13,6 +13,7 @@ import android.widget.Chronometer
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Following
 import com.samisalah.zawiya.core.Arrive
 import com.samisalah.zawiya.core.Adhans
 import com.samisalah.zawiya.core.Cities
@@ -166,6 +167,20 @@ internal class MasjidPage(private val a: MainActivity) {
         if (!p.adhanOn || x.key != coming()?.key) return null
         val off = !Adhans.sounds(x, p.skipAdhan)
         return Sheets.Row(if (off) "Let this adhan call" else "Skip this adhan", if (off) "It’s set to stay silent" else "Only its sound, and only this once. The lock and the prayer stay the same", R.drawable.ic_adhan, c(1)) { skip(x, !off) }
+    }
+
+    /** The adhkar that come up once a prayer is done. */
+    fun after(): Unit = with(a) {
+        section("After you pray")
+        if (p.adhkar == "none") { page.put(small("Adhkar are off under Apps, so nothing comes up.", ink), 4); return@with }
+        fun set(f: () -> Unit) { f(); Beat.schedule(this); draw(true) }
+        box {
+            put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn) { on -> set { p.afterOn = on } })
+        }
+        if (!p.afterOn) return@with
+        page.put(label("How long after iqamah", 16f, ink.text, MEDIUM), 16)
+        page.put(pills(Following.WAITS, p.afterMin, { t("{0} min", it) }) { set { p.afterMin = it } }, 10)
+        page.put(small("At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.", ink), 10)
     }
 
     fun calls(): Unit = with(a) {

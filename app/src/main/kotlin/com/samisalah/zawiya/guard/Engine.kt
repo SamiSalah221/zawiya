@@ -226,12 +226,13 @@ object Engine {
         App.store.putPrayer(s.key, rec(s).copy(doneAt = App.now(), how = how)); logged(s.key, how)
         val next = Road.with(s.prayer)
         if (both && next != null) slots(s.date).first { it.prayer == next }.let { App.store.putPrayer(it.key, rec(it).copy(doneAt = App.now(), how = how)); logged(it.key, how) }
+        AfterPrayer.run(App.app)
     }
 
     /** Fixes how a prayer was logged. Null means it hasn't been prayed. */
     fun fix(s: Slot, how: String?) {
         App.store.putPrayer(s.key, rec(s).copy(doneAt = if (how == null) null else App.now(), how = how, arrivedAt = null))
-        if (how != null && how != "missed") logged(s.key, how) else Beat.schedule(App.app)
+        if (how != null && how != "missed") { logged(s.key, how); AfterPrayer.run(App.app) } else { Beat.schedule(App.app); AfterPrayer.clear(App.app) }
         GuardService.poke()
     }
 

@@ -21,6 +21,7 @@ import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Suggest
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.guard.AfterPrayer
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
 import java.time.LocalDate
@@ -36,6 +37,7 @@ internal class AdhkarPage(private val a: MainActivity) {
     private val opened = HashSet<String>()
 
     fun all(): Unit = with(a) {
+        which = null
         head("Adhkar", "Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.")
         if (App.prefs.adhkar == "own") Apps.mine(this, Apps.Tool.ADHKAR)?.let { p -> page.put(button(t("Open {0}", appName(this, p)), ink, true, "Your own adhkar app") { Apps.intent(this, Apps.Tool.ADHKAR)?.let(::startActivity) }, 18) }
         val kept = App.store.kept(today.toString()).keys; val icons = listOf(R.drawable.ic_prayers, R.drawable.ic_day, R.drawable.ic_day, R.drawable.ic_moon, R.drawable.ic_clock, R.drawable.ic_maps, R.drawable.ic_heart, R.drawable.ic_adhkar); val order = listOf(0, 1, 4, 7, 3, 2, 5, 6)
@@ -48,7 +50,9 @@ internal class AdhkarPage(private val a: MainActivity) {
         page.put(link("Use your own adhkar app, or none", ink) { go(MainActivity.APPS) }, 12, WRAP)
     }
 
-    fun room(id: String): Boolean { set(Adhkar.sets.firstOrNull { it.id == id } ?: return false); return true }
+    /** "after" is for the prayer whose time it is, and "after asr" for that one. */
+    fun room(id: String): Boolean { which = Prayer.entries.firstOrNull { it.id == id.substringAfter(' ', "") }; set(Adhkar.sets.firstOrNull { it.id == id.substringBefore(' ') } ?: return false); return true }
+    private var which: Prayer? = null
 
     /** One on its own, from Dhikr through the day, with everything behind it under it. */
     fun one(id: String): Boolean = with(a) {
@@ -60,7 +64,7 @@ internal class AdhkarPage(private val a: MainActivity) {
     // ---- counting ----
 
     /** The prayer whose time it is, so the ones after salah start over with each prayer. */
-    private fun prayer(): Prayer = Engine.around(App.now()).lastOrNull { it.adhan <= App.now() }?.prayer ?: Prayer.ISHA
+    private fun prayer(): Prayer = which ?: Engine.around(App.now()).lastOrNull { it.adhan <= App.now() }?.prayer ?: Prayer.ISHA
     private fun key(x: DhikrSet, y: Dhikr) = "${x.id}${if (x.id == "after") "-${prayer().id}" else ""} ${y.id}"
     private fun said(x: DhikrSet, y: Dhikr) = App.prefs.said(today.toString(), key(x, y))
     /** Fajr and Maghrib have more after them than the other three. */
@@ -71,7 +75,7 @@ internal class AdhkarPage(private val a: MainActivity) {
     private fun now(x: DhikrSet) = x.all.filter { it.at.isEmpty() || prayer().id in it.at }
 
     private fun set(x: DhikrSet): Unit = with(a) {
-        val after = x.id == "after"
+        val after = x.id == "after"; if (after) AfterPrayer.read()
         head(if (after) t("After {0}", prayer().label) else x.title, t("{0}. Tap to count, and hold to take one back.", if (!after) x.about else if (ends) "Longer than after the other prayers" else "About 5 minutes"))
         val day = today.toString(); val mine = now(x); val cards = LinkedHashMap<Dhikr, View>()
         val bar = Bar(this, 0f); val how = label("", 14f, ink.soft, MEDIUM); page.put(bar, 16, FILL, dp(6)); page.put(how, 8)

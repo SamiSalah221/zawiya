@@ -353,8 +353,16 @@ class Prefs(ctx: Context) {
     var semesterKnown: Set<String> get() = set("semesterKnown"); set(v) = p.edit().putStringSet("semesterKnown", v).apply()
     var semesterOffer: String get() = p.getString("semesterOffer", "") ?: ""; set(v) = p.edit().putString("semesterOffer", v).apply()
 
+    // the adhkar after a prayer
+    var afterOn: Boolean get() = flag("afterOn", true); set(v) = set("afterOn", v)
+    /** Minutes after iqamah, for a prayer at the masjid. */
+    var afterMin: Int get() = p.getInt("afterMin", com.samisalah.zawiya.core.Following.WAIT); set(v) = p.edit().putInt("afterMin", v).apply()
+    /** When he was last asked, and when he last opened them. */
+    var afterShown: Long get() = p.getLong("afterShown", 0L); set(v) = p.edit().putLong("afterShown", v).apply()
+    var afterRead: Long get() = p.getLong("afterRead", 0L); set(v) = p.edit().putLong("afterRead", v).apply()
+
     companion object {
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
+        private val PRIVATE = setOf("afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",
