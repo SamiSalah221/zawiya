@@ -51,7 +51,7 @@ object Notes {
         NotificationChannel(REPORT, t("Day report"), NotificationManager.IMPORTANCE_DEFAULT),
         NotificationChannel(UPDATE, t("Updates"), NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
         NotificationChannel(LOG, t("Prayer log for Unload"), NotificationManager.IMPORTANCE_LOW),
-    ))
+    ) + Heart.channels())
 
     private fun open(c: Context, tab: String, room: String? = null): PendingIntent = PendingIntent.getActivity(
         c, (tab + room.orEmpty()).hashCode(), Intent(c, MainActivity::class.java).putExtra("tab", tab).putExtra("room", room).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -130,6 +130,7 @@ object Beat {
         if (App.prefs.nudges) nudge(now).map { it.s }.filter { it > now }.minOrNull()?.let(times::add)
         for (t in listOf(App.prefs.focusUntil, App.prefs.scrollUntil)) if (t > now) times += t
         times += windAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
+        times += Heart.times(now)
         // keeps the hidden apps right even if the lock service was switched off
         if (Owner.active(c)) times += now + 15 * MIN
         // network time and the phone's own clock can differ, and alarms use the phone's clock
@@ -193,6 +194,7 @@ object Beat {
         if (App.prefs.wuduOn && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }
         if (now >= windAt(now) && now < windAt(now) + 60 * MIN && App.prefs.once("$day wind")) Notes.wind(c, Engine.hm(windAt(now) + 30 * MIN))
         if (now >= reportAt(now) && App.prefs.once("$day report")) Notes.report(c)
+        Heart.run(c, now)
 
         // If the lock service is off, feeds stay hidden until it's back on.
         if (Owner.active(c)) Owner.feeds(c, Engine.lock(now) != null || (App.prefs.strict && !GuardService.running))

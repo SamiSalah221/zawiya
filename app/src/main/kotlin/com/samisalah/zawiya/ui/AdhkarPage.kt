@@ -15,6 +15,7 @@ import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Adhkar
 import com.samisalah.zawiya.core.Dhikr
 import com.samisalah.zawiya.core.DhikrSet
+import com.samisalah.zawiya.core.HeartTexts
 import com.samisalah.zawiya.core.Level
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Suggest
@@ -41,11 +42,19 @@ internal class AdhkarPage(private val a: MainActivity) {
             pad(dp(18), dp(4), dp(18), dp(4))
             Adhkar.sets.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val done = x.item != null && x.item in kept; val n = now(x).count { full(x, it) }; val of = now(x).size
                 put(item(x.title, if (done) "Said today" else if (n in 1 until of) t("{0} of {1} so far", n, of) else x.about, ink, DoorIcon(this@with, if (done) R.drawable.ic_check else icons[i % icons.size], c(order[i % 8]), if (order[i % 8] in setOf(2, 6)) WHITE else INK, 46)) { open("adhkar ${x.id}") }) }
+            put(rule(ink), 0, FILL, dp(1)); put(duas.item(46))
         }, 20)
         page.put(link("Use your own adhkar app, or none", ink) { go(MainActivity.APPS) }, 12, WRAP)
     }
 
     fun room(id: String): Boolean { set(Adhkar.sets.firstOrNull { it.id == id } ?: return false); return true }
+
+    /** One on its own, from Dhikr through the day, with everything behind it under it. */
+    fun one(id: String): Boolean = with(a) {
+        val y = HeartTexts.all.firstOrNull { it.id == id } ?: return@with false
+        head("Dhikr through the day", "Tap to count, and hold to take one back.")
+        page.put(card(DhikrSet("moments", "Dhikr through the day", "", null, HeartTexts.all, emptyList()), y) { }, 20); page.put(col { behind(y) }, 8); true
+    }
 
     // ---- counting ----
 
@@ -102,7 +111,7 @@ internal class AdhkarPage(private val a: MainActivity) {
         val tip = y.tip.ifEmpty { if (x.id == "after" && y.ends > 0) (if (ends) "Three times after Fajr and Maghrib. Once after the others." else "") else if (y.at.isEmpty() || y in x.all) "" else t("After {0}.", y.at.joinToString(t(" and ")) { at(it) }) }
         if (tip.isNotEmpty()) put(label(tip, 14.5f, ink.gold, MEDIUM), 8)
         if (y.choices.isNotEmpty()) put(pills(y.choices, times(x, y), { if (it == 1) "Once" else t("{0} times", it) }) { App.prefs.setTimes(y.id, it); a.draw(true) }, 12)
-        val o = Adhkar.sources.getValue(y.src[0]); val book = o.at.substringBefore(",")
+        val o = HeartTexts.source(y.src[0]); val book = o.at.substringBefore(",")
         // a surah is the Quran, so its report is only about when to say it
         val top = if (quran(y)) Say.cite(y.cite) else o.level.title; val under = if (!quran(y)) Say.cite(y.cite) else if (o.level == Level.BUKHARI || o.level == Level.MUSLIM) book else t("{0}, {1}", Say.cite(book), t(o.level.title).lowercase())
         put(row {
@@ -126,9 +135,14 @@ internal class AdhkarPage(private val a: MainActivity) {
     private fun LinearLayout.part(t: String, f: LinearLayout.() -> Unit) { put(a.label(t, 15f, ink.gold, BOLD), 22); f() }
 
     private fun source(y: Dhikr) = s.show { with(a) {
-        put(title(y.name, ink, 22f), 18)
+        put(title(y.name, ink, 22f), 18); behind(y)
+        put(button("Close", ink, true) { s.close() }, 20)
+        put(link("Something wrong here? Tell us", ink) { s.close(); a.suggest(Suggest.Kind.TEXT, t("{0}, {1}: ", y.name, y.cite)) }, 8, WRAP)
+    } }
+
+    private fun LinearLayout.behind(y: Dhikr) { with(a) {
         if (quran(y)) put(label(t("{0}. The words are the Quran. This is the report about saying them at this time.", Say.cite(y.cite)), 15f, ink.soft), 6)
-        y.src.map { Adhkar.sources.getValue(it) }.forEachIndexed { i, o ->
+        y.src.map(HeartTexts::source).forEachIndexed { i, o ->
             if (i > 0) put(rule(ink), 26, FILL, dp(1))
             put(label(o.level.title, 19f, if (o.level == Level.DIFFER) CORAL else ink.gold, BOLD), if (i == 0) 10 else 22); put(label(o.level.about, 15f, ink.soft), 4)
             if (o.promise.isNotEmpty()) part("What it’s worth") { put(label(o.promise, 16f, ink.text, MEDIUM), 5) }
@@ -140,8 +154,6 @@ internal class AdhkarPage(private val a: MainActivity) {
             if (o.chain.isNotEmpty()) part("The people it came through") { put(small("From the one who wrote it down, back to the one who heard it.", ink), 5); put(arabic(o.chain, ink.soft, 19f), 8) }
         }
         put(rule(ink), 26, FILL, dp(1)); put(small("Sahih means authentic. Hasan means good, a step below, and scholars act on it. Daif means weak. The English is Zawiya’s own, for the meaning.", ink), 14)
-        put(button("Close", ink, true) { s.close() }, 20)
-        put(link("Something wrong here? Tell us", ink) { s.close(); a.suggest(Suggest.Kind.TEXT, t("{0}, {1}: ", y.name, y.cite)) }, 8, WRAP)
     } }
 }
 
