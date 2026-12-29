@@ -76,7 +76,7 @@ internal class TryPage(private val a: MainActivity) {
             if (Closing.reminds && !lock.ok) Need("lock", lock.title, "Off, and you chose only a reminder", true) { } else if (lock.ok && !GuardService.running) Need("lock", lock.title, STOPPED, false) { access() } else lock,
             // the settings page, since Android only asks twice
             if (notes.ok) notes else Need("notes", notes.title, notes.sub, false) { a.leave(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) },
-            Need("sound", "The adhan’s sound", if (!App.prefs.adhanOn) "The adhan is turned off, under Your day" else quiet ?: "On", App.prefs.adhanOn && quiet == null) {
+            Need("sound", "The adhan’s sound", if (!App.prefs.adhanOn) "The adhan is turned off, under Adhan and reminders" else quiet ?: "On", App.prefs.adhanOn && quiet == null) {
                 if (!App.prefs.adhanOn) a.open("day") else a.leave(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName).putExtra(Settings.EXTRA_CHANNEL_ID, Notes.ADHAN)) },
             a.getSystemService(AlarmManager::class.java).canScheduleExactAlarms().let { ok -> Need("alarms", "Alarms on the minute", if (ok) "Allowed" else "Your phone may hold the adhan back for a while", ok) { a.leave(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}"))) } },
             same("battery", "Battery saving", "Zawiya is left alone"),

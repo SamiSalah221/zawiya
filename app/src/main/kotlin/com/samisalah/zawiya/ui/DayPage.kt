@@ -291,7 +291,7 @@ internal class DayPage(private val a: MainActivity) {
         "taraweeh" to "Standing its nights", "witr" to "Ending with witr", "night" to "The last third", "s-jumuah" to "The best day", "home2" to "Coming home")
     private fun about(x: Sunnah) = s.show {
         val y: Saying? = Texts.behind.flatMap { it.second }.firstOrNull { it.first == (say[x.id] ?: when { x.why == "Day of Arafah" -> "Arafah"; "Ashura" in x.why -> "Ashura"; "white" in x.why -> "The white days"; else -> "Mondays and Thursdays" }) }?.second
-        put(a.title(x.title, Night, 22f), 18); put(a.body(t("{0}{1}{2}", x.sub, if (x.sub.isNotEmpty()) ". " else "", t(if (x.id == "witr") "Most scholars hold it’s a stressed sunnah, and the Hanafi school holds that it’s a must." else "Optional, always.")), Night), 6)
+        put(a.title(x.title, Night, 22f), 18); put(a.body(t("{0}{1}{2}", x.sub, if (x.sub.isNotEmpty()) ". " else "", t(if (x.id == "witr") "Most scholars hold that it’s a confirmed sunnah, and the Hanafi school holds that it’s required." else "Optional, always.")), Night), 6)
         if (y != null) put(a.col { saying(y, Night) }, 20)
         put(a.small(t("Source for this one: {0}", Say.cite(x.cite)), Night), 14)
         if (x.id == "night" || x.id == "fast") put(a.button(t("Set an alarm for {0}", Engine.hm(if (x.id == "night") shape.lastThird else shape.slots[0].adhan - 50 * MIN)), Night, false) { s.close(); alarm(if (x.id == "night") shape.lastThird else shape.slots[0].adhan - 50 * MIN, x.title) }, 18)
