@@ -41,6 +41,7 @@ internal class AppsPage(private val a: MainActivity) {
     private val s get() = a.sheets
     private fun c(i: Int) = POINTS[i].second
     val more = MorePages(a)
+    private val iqamah = IqamahPage(a)
     private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
     private fun LinearLayout.line() = put(a.rule(ink), 0, FILL, a.dp(1))
 
@@ -89,7 +90,7 @@ internal class AppsPage(private val a: MainActivity) {
     }
 
     fun room(name: String): Boolean {
-        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); else -> return false }
+        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "iqamah" -> iqamah.draw(); else -> return false }
         return true
     }
 
@@ -188,9 +189,8 @@ internal class AppsPage(private val a: MainActivity) {
         if (p.masajid.isEmpty()) page.put(small("Add the one you pray at. Zawiya knows you’ve arrived by its location.", ink), 14)
         p.masajid.forEachIndexed { i, m -> page.put(item(m.name, if (i == 0) "Your main one" else "Opens the phone too", ink, DoorIcon(this, R.drawable.ic_prayers, c(if (i == 0) 4 else 0), INK, 46)) { places.masjid(m) }, if (i == 0) 16 else 2) }
         page.put(button(if (p.masajid.isEmpty()) "Add my masjid" else "Add another", ink, p.masajid.isEmpty()) { places.masjid(null) }, 12)
-        section("Iqamah"); val last = Engine.timetable().lastDay
-        page.put(small(if (last == null) "Without a timetable, iqamah is the adhan plus the minutes below." else t("Your timetable covers through {0}. After that it’s the adhan plus the minutes below.", Say.full(last)), ink), 4)
-        page.put(card(ink) { pad(dp(18), dp(6), dp(12), dp(6)); Prayer.entries.forEachIndexed { i, x -> if (i > 0) line(); put(row { minimumHeight = dp(62); put(label(x.label, 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun by(n: Int) { p.gaps = p.gaps.toMutableList().also { it[i] = (it[i] + n).coerceIn(0, 90) }; again() }; put(stepper(t("minutes from {0} adhan to iqamah", x.label), t("{0} min", p.gaps[i]), ink, { by(-1) }) { by(1) }, 8, WRAP) }) } }, 12)
+        val last = Engine.timetable().lastDay
+        page.put(item("Iqamah times", iqamah.line(), ink, DoorIcon(this, R.drawable.ic_clock, c(3), INK, 46)) { open("iqamah") }, 12)
         page.put(link("Load a timetable file", ink) { file(11, "*/*") }, 6, WRAP)
         section("Jumu’ah", if (p.jumuahAt.isEmpty() && last != null) "From your timetable." else "When the khutbah starts.")
         p.jumuahAt.forEachIndexed { i, t -> page.put(row { put(label(Say.clock(t), 17f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun to(x: LocalTime?) { p.jumuahAt = p.jumuahAt.toMutableList().also { if (x == null) it.removeAt(i) else it[i] = x }.sorted(); again() }; put(stepper("khutbah time", "", ink, { to(t.minusMinutes(5)) }) { to(t.plusMinutes(5)) }, 8, WRAP); put(link("Remove", ink) { to(null) }, 12, WRAP) }, 8) }

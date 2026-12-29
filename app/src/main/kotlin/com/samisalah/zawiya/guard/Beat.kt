@@ -37,6 +37,7 @@ object Notes {
     private const val ID_DAY = 7
     private const val ID_BEFORE = 8
     private const val ID_UPDATE = 9
+    private const val ID_IQAMAH = 30
     private const val UPDATE = "update"
 
     private fun nm(c: Context) = c.getSystemService(NotificationManager::class.java)
@@ -52,8 +53,8 @@ object Notes {
         NotificationChannel(LOG, t("Prayer log for Unload"), NotificationManager.IMPORTANCE_LOW),
     ))
 
-    private fun open(c: Context, tab: String): PendingIntent = PendingIntent.getActivity(
-        c, tab.hashCode(), Intent(c, MainActivity::class.java).putExtra("tab", tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+    private fun open(c: Context, tab: String, room: String? = null): PendingIntent = PendingIntent.getActivity(
+        c, (tab + room.orEmpty()).hashCode(), Intent(c, MainActivity::class.java).putExtra("tab", tab).putExtra("room", room).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun act(c: Context, what: String): PendingIntent = PendingIntent.getBroadcast(
@@ -69,6 +70,9 @@ object Notes {
 
     fun adhan(c: Context, title: String, text: String) =
         nm(c).notify(ID_ADHAN, base(c, ADHAN).setContentTitle(t(title)).setContentText(t(text)).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
+
+    /** An iqamah that moved. [n] keeps two prayers from covering each other. */
+    fun iqamah(c: Context, title: String, text: String, n: Int) { nm(c).notify(ID_IQAMAH + n, base(c, BEFORE).setContentTitle(t(title)).setContentText(t(text)).setStyle(Notification.BigTextStyle().bigText(t(text))).setContentIntent(open(c, "settings", "iqamah")).build()) }
 
     fun before(c: Context, title: String, text: String) =
         nm(c).notify(ID_BEFORE, base(c, BEFORE).setContentTitle(t(title)).setContentText(t(text)).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
@@ -183,7 +187,7 @@ object Beat {
         if (App.prefs.nudges && Engine.lock(now) == null) nudge(now).filter { now >= it.s - MIN && now < it.s + 5 * MIN }.forEach { e ->
             if (App.prefs.once("$day nudge ${e.kind} ${e.title}")) Notes.day(c, e.title, if (e.kind == Block.TASK) t("This is its time, {0} minutes.", (e.e - e.s) / MIN) else if (e.kind == Block.EVENT) t("Starts at {0}.", Engine.hm(e.s)) else t("So you’re there by {0}.", Engine.hm(e.e)), e.task?.id)
         }
-        Calendars.refresh()
+        Calendars.refresh(); MasjidTimes.check(); MasjidTimes.tell(c)
         Updates.check(c); Updates.glance(c)
         NextWidget.update(c)
         if (App.prefs.wuduOn && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }

@@ -62,13 +62,15 @@ enum class Method(val id: String, val label: String, val fajr: Double, val isha:
     }
 }
 
-class Timetable(private val rows: Map<LocalDate, Row>, private val jumuah: List<LocalTime>) {
+class Timetable(val rows: Map<LocalDate, Row>, val jumuah: List<LocalTime>) {
     val lastDay: LocalDate? = rows.keys.maxOrNull()
+    /** How this masjid sets each prayer, going by its last days. Used past the end of it. */
+    val rules: List<IqRule>? by lazy { Iqamah.learn(rows) }
 
     /** Times for a day. [lat]/[lng] are used for days (or places) the timetable doesn't cover. */
     fun day(date: LocalDate, zone: ZoneId, lat: Double, lng: Double, nearMasjid: Boolean, method: Method = Method.MASJID, laterAsr: Boolean = false,
-        /** Minutes from adhan to iqamah, for days without a timetable. */ gaps: List<Int> = GAPS, /** Jumu'ah times, when the timetable has none. */ jumuahAt: List<LocalTime> = emptyList()): List<Slot> {
-        val jumuah = jumuah.ifEmpty { jumuahAt }
+        /** Minutes from adhan to iqamah, for days without a timetable. */ gaps: List<Int> = GAPS, /** Jumu'ah times set by hand. They come before the timetable's. */ jumuahAt: List<LocalTime> = emptyList(), /** Rules set by hand, one for each prayer, null where there's none. */ mine: List<IqRule?> = emptyList()): List<Slot> {
+        val jumuah = jumuahAt.ifEmpty { jumuah }
         val row = if (nearMasjid) rows[date] else null
         val a: List<Long>
         val sunrise: Long
@@ -83,17 +85,19 @@ class Timetable(private val rows: Map<LocalDate, Row>, private val jumuah: List<
         val nextFajr = date.plusDays(1).let { d ->
             (if (nearMasjid) rows[d] else null)?.let { at(d, it.adhan[0], zone) } ?: calc(d, lat, lng, method, laterAsr).fajr.time
         }
+        val ends = listOf(sunrise, a[2], a[3], a[4], nextFajr); val odd = HashSet<Int>()
         val iq: List<List<Long>> = when {
             !nearMasjid -> List(5) { emptyList() }
-            row != null -> row.iqamah.map { listOf(at(date, it, zone)) }
-            else -> a.mapIndexed { i, t -> listOf(roundTo5(t + gaps[i] * MIN, i)) }
+            // the newest thing the masjid said, unless the adhan has caught up with it
+            row != null -> row.iqamah.mapIndexed { i, t -> at(date, t, zone).let { x -> if (x >= a[i] + Iqamah.LEAST * MIN || i == 3 && x >= a[i]) x else { odd += i; Iqamah.step(a[i], i) } }.let(::listOf) }
+            else -> a.mapIndexed { i, t -> val r = mine.getOrNull(i) ?: rules?.get(i)
+                if (r == null) listOf(roundTo5(t + gaps[i] * MIN, i)) else Iqamah.on(r, i, t, ends[i], date, zone).let { (x, off) -> if (off) odd += i; listOf(x) } }
         }
-        val ends = listOf(sunrise, a[2], a[3], a[4], nextFajr)
         val friday = nearMasjid && date.dayOfWeek == DayOfWeek.FRIDAY && jumuah.isNotEmpty()
         return Prayer.entries.mapIndexed { i, p ->
             val jum = friday && p == Prayer.DHUHR
             Slot(date, p, a[i], if (jum) jumuah.map { at(date, it, zone) } else iq[i], ends[i], jum,
-                estimated = nearMasjid && row == null && !jum)
+                estimated = nearMasjid && !jum && (i in odd || row == null && mine.getOrNull(i) == null))
         }
     }
 
@@ -112,6 +116,9 @@ class Timetable(private val rows: Map<LocalDate, Row>, private val jumuah: List<
             p.madhab = if (laterAsr) Madhab.HANAFI else Madhab.SHAFI
             return PrayerTimes(Coordinates(lat, lng), DateComponents(d.year, d.monthValue, d.dayOfMonth), p)
         }
+
+        /** Where a masjid posts its times, from its "# live:" line. */
+        fun live(csv: String): String = csv.lineSequence().firstOrNull { it.startsWith("# live:") }?.substringAfter(':')?.trim().orEmpty()
 
         /** Which masjid a timetable belongs to, from its "# name:" and "# at:" lines. */
         fun place(csv: String): Triple<String, Double, Double>? {
