@@ -18,12 +18,11 @@
     <!-- So Zawiya can put in a newer version of itself. It only ever installs itself. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
-    <!-- Looks for new versions on GitHub, fetches the calendar links you paste, and tells your own Home Assistant when you've prayed. Nothing else. -->
+    <!-- Looks for new versions on GitHub, reads your masjid's iqamah times and the calendar links you paste, and tells your own Home Assistant when you've prayed. Nothing else. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <!-- The prayer stand: reading and writing its sticker, and silence while the phone rests in it. Phones without NFC do without the sticker. -->
     <uses-permission android:name="android.permission.NFC" />
-    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
 
