@@ -63,9 +63,9 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             put(ScrollView(ctx).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; addView(content) }, 0, FILL, 0, 1f)
             put(dock, 6)
             put(ctx.label("Emergency exit", 15f, WHITE, MEDIUM) { gravity = Gravity.CENTER; minHeight = ctx.dp(52); isClickable = true; isFocusable = true; tag = "exit"; setOnClickListener { choosing = true; redraw() } })
-            setPaddingRelative(0, 0, 0, barBottom)
+            pad(0, 0, 0, barBottom)
         }, LayoutParams(FILL, FILL))
-        content.setPaddingRelative(ctx.dp(24), ctx.dp(18), ctx.dp(24), ctx.dp(8))
+        content.pad(ctx.dp(24), ctx.dp(18), ctx.dp(24), ctx.dp(8))
     }
 
     private fun bars(): Pair<Int, Int> = try {
@@ -138,7 +138,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     /** The apps that open while everything else is closed. */
     private fun tools() {
-        dock.removeAllViews(); dock.setPaddingRelative(context.dp(12), 0, context.dp(12), 0)
+        dock.removeAllViews(); dock.pad(context.dp(12), 0, context.dp(12), 0)
         val all = Apps.dock().map { t -> Triple(t.label, t.icon) { tool(t) } }
         for ((n, i, f) in all) dock.put(context.col {
             gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(72)

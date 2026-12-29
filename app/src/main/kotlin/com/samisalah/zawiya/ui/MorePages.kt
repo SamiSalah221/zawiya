@@ -45,7 +45,7 @@ internal class MorePages(private val a: MainActivity) {
         head("Language", "Zawiya is written in English, and people who speak the others put it into them.")
         val now = App.app.picked
         page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
+            pad(dp(18), dp(4), dp(18), dp(4))
             fun one(l: Lang?, name: String, sub: String) = put(item(name, sub, ink, null, row { put(TickView(this@with, ink.gold, ink.edge, now == l, true).apply { isClickable = false; isFocusable = false }, 0, dp(44), dp(44)) }) { if (now != l) { App.app.pick(l); recreate() } })
             one(null, "The same as your phone", "")
             Lang.entries.forEach { put(rule(ink), 0, FILL, dp(1)); one(it, it.label, if (it.checked) "" else "Not checked by a native speaker yet") }
@@ -67,7 +67,7 @@ internal class MorePages(private val a: MainActivity) {
         }, 12)
         section("Look inside")
         page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
+            pad(dp(18), dp(4), dp(18), dp(4))
             fun go(t: String, sub: String, icon: Int, i: Int, url: String) = put(item(t, sub, ink, DoorIcon(this@with, icon, POINTS[i].second, INK, 46)) { web(url) })
             go("The code", "On GitHub, for anyone to check", R.drawable.ic_library, 1, Update.HOME); put(rule(ink), 0, FILL, dp(1))
             go("What’s reviewed", "Where the texts came from, and what a scholar has checked", R.drawable.ic_check, 3, "${Update.HOME}/blob/main/docs/TEXTS.md"); put(rule(ink), 0, FILL, dp(1))

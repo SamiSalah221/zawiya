@@ -26,7 +26,7 @@ class AskActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         page = col()
-        page.setPaddingRelative(dp(24), dp(40), dp(24), dp(24))
+        page.pad(dp(24), dp(40), dp(24), dp(24))
         setContentView(ScrollView(this).apply {
             setBackgroundColor(ink.bg); isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR; addView(page)
             setOnApplyWindowInsetsListener { v, i ->

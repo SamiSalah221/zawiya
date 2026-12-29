@@ -91,7 +91,7 @@ internal class Places(private val a: MainActivity) {
             put(small("Save where it is, pick your days, and Zawiya finds a time that’s clear of every prayer and class.", ink), 4)
         }, 24)
         for (w in all) page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
+            pad(dp(18), dp(6), dp(18), dp(6))
             put(item(w.title, t("{0}. {1}{2}", when_(w), spots[w.spot]?.name ?: "Place removed", if (w.closes) "" else t(". Phone stays open")), ink, DoorIcon(a, R.drawable.ic_maps, if (w.on) c(4) else ink.line, if (w.on) INK else ink.soft, 46)) { lockIn(w) })
         }, 12)
         page.put(button("Add one", ink, true) { lockIn(null) }, 20)

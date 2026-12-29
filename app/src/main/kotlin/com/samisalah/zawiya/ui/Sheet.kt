@@ -34,7 +34,7 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         close(false); hush()
         val box = a.col {
             background = GradientDrawable().apply { setColor(Night.bg); val r = a.dp(28).toFloat(); cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }
-            setPaddingRelative(a.dp(22), a.dp(10), a.dp(22), bottom + a.dp(18)); isClickable = true
+            pad(a.dp(22), a.dp(10), a.dp(22), bottom + a.dp(18)); isClickable = true
             put(View(a).apply { background = a.box(Night.edge, 0, 3) }, 0, a.dp(40), a.dp(4)).let { (it.layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL }
             build()
         }
@@ -84,9 +84,9 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
     fun say(text: String, act: String? = null, f: (() -> Unit)? = null) {
         hush()
         val v = a.row {
-            background = a.box(WHITE, 0, 18); setPaddingRelative(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
+            background = a.box(WHITE, 0, 18); pad(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
             put(a.label(text, 15f, INK, MEDIUM), 0, 0, WRAP, 1f)
-            if (act != null) put(a.label(act, 15f, 0xFF1F5F8C.toInt(), BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); setPaddingRelative(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
+            if (act != null) put(a.label(act, 15f, 0xFF1F5F8C.toInt(), BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + a.dp(100)) }); note = v

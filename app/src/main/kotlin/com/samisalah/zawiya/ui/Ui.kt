@@ -32,6 +32,8 @@ class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: I
 val Day = Ink(0xFFE3EDF4.toInt(), WHITE, INK, 0xFF3D4B5C.toInt(), 0x260F1B2D, 0xFF5C6B7E.toInt(), INK, WHITE, 0xFF1F5F8C.toInt())
 /** Right to left, for Arabic and Urdu. */
 val RTL: Boolean get() = Words.lang.rtl
+/** Padding from the side a line starts on. Android’s own can settle on left before a view knows which way it reads. */
+fun View.pad(start: Int, top: Int, end: Int, bottom: Int) = if (RTL) setPadding(end, top, start, bottom) else setPadding(start, top, end, bottom)
 /** The same words in the person’s language, when there’s a translation. */
 fun tr(s: CharSequence): CharSequence = if (s is String) Words.find(s) else s
 
@@ -51,7 +53,7 @@ val ARABIC: Typeface by lazy { face("amiri") }
 fun Context.dp(v: Number): Int = (v.toFloat() * resources.displayMetrics.density + .5f).toInt()
 
 fun Context.col(pad: Int = 0, f: LinearLayout.() -> Unit = {}): LinearLayout = LinearLayout(this).apply {
-    orientation = LinearLayout.VERTICAL; dp(pad).let { setPaddingRelative(it, it, it, it) }; f()
+    orientation = LinearLayout.VERTICAL; dp(pad).let { pad(it, it, it, it) }; f()
 }
 
 fun Context.row(f: LinearLayout.() -> Unit = {}): LinearLayout = LinearLayout(this).apply {
@@ -92,7 +94,7 @@ fun Context.box(fill: Int, stroke: Int = 0, r: Int = 18): GradientDrawable = Gra
 fun Context.button(s: CharSequence, ink: Ink, strong: Boolean, sub: CharSequence? = null, tap: () -> Unit): View = col {
     val fg = if (strong) ink.onAccent else ink.text
     minimumHeight = dp(58); gravity = Gravity.CENTER
-    setPaddingRelative(dp(22), dp(11), dp(22), dp(11))
+    pad(dp(22), dp(11), dp(22), dp(11))
     background = RippleDrawable(ColorStateList.valueOf(0x33808080), box(if (strong) ink.accent else Color.TRANSPARENT, if (strong) 0 else ink.edge, 30), box(Color.WHITE, 0, 30))
     put(label(s, 17f, fg, MEDIUM) { gravity = Gravity.CENTER })
     if (sub != null) put(label(sub, 13.5f, if (strong) (fg and 0x00FFFFFF) or 0xD9000000.toInt() else ink.soft) { gravity = Gravity.CENTER }, 2)
@@ -112,7 +114,7 @@ fun Context.rule(ink: Ink): View = View(this).apply { setBackgroundColor(ink.lin
 
 /** A row that goes somewhere. [end] sits on the right, a chevron when there's nothing else. */
 fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Night, icon: View? = null, end: View? = null, tap: (() -> Unit)? = null): View = row {
-    minimumHeight = dp(64); setPaddingRelative(0, dp(9), 0, dp(9))
+    minimumHeight = dp(64); pad(0, dp(9), 0, dp(9))
     if (icon != null) put(icon, 0, WRAP)
     put(col {
         put(label(title, 16f, ink.text, MEDIUM)); if (!sub.isNullOrEmpty()) put(label(sub, 14f, ink.soft), 1)
@@ -158,7 +160,7 @@ fun <T> Context.pills(all: List<T>, now: T, name: (T) -> String, ink: Ink = Nigh
     all.forEachIndexed { i, v ->
         val t = tr(name(v)).toString()
         put(label(t, 15f, if (v == now) ink.onAccent else ink.text, MEDIUM) {
-            gravity = Gravity.CENTER; height = dp(48); isClickable = true; isFocusable = true; isSelected = v == now; setPaddingRelative(dp(5), 0, dp(5), 0)
+            gravity = Gravity.CENTER; height = dp(48); isClickable = true; isFocusable = true; isSelected = v == now; pad(dp(5), 0, dp(5), 0)
             if (t.length > 14) { maxLines = 2; textSize = 14f; setLineSpacing(0f, .95f) } else { maxLines = 1; setAutoSizeTextTypeUniformWithConfiguration(11, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP) }
             background = box(if (v == now) ink.accent else Color.TRANSPARENT, if (v == now) 0 else mix(ink.bg, ink.edge, .6f), 24)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); set(v) }
@@ -177,7 +179,7 @@ fun Context.stepper(what: String, value: String, ink: Ink, less: (() -> Unit)?, 
 
 fun Context.field(v: String, hint: String, ink: Ink = Night, lines: Int = 1) = android.widget.EditText(this).apply {
     setText(v); setHint(tr(hint)); textSize = 17f; typeface = TEXT; isSingleLine = lines == 1; if (lines > 1) { minLines = lines; gravity = Gravity.TOP }
-    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, .75f)); background = box(ink.panel, ink.edge, 14); setPaddingRelative(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
+    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, .75f)); background = box(ink.panel, ink.edge, 14); pad(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
     inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or if (lines > 1) android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
 }
 

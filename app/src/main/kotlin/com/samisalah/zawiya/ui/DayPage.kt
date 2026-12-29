@@ -78,7 +78,7 @@ internal class DayPage(private val a: MainActivity) {
     /** Before Zawiya knows where this is, any prayer time would be wrong, so it asks first and shows none. */
     private fun welcome(): Unit = with(a) {
         page.put(col {
-            setPaddingRelative(dp(22), dp(26), dp(22), dp(10))
+            pad(dp(22), dp(26), dp(22), dp(10))
             put(KhattView(a, "zawiya", Night.gold, 84, 220), 0, WRAP)
             put(title("Where are you?", Night, 30f), 26)
             put(body("Zawiya builds the day around the prayers, so it starts with where you pray. This stays on your phone, and nothing closes until it knows.", Night), 10)
@@ -96,18 +96,18 @@ internal class DayPage(private val a: MainActivity) {
         val by = Calendars.events(a, from, to).groupBy { Engine.date(it.s) }
         fun go(x: LocalDate) { day = x.takeIf { it != today }; draw(); if (day == null) jump() }
         page.put(row {
-            setPaddingRelative(dp(8), dp(6), dp(8), 0)
+            pad(dp(8), dp(6), dp(8), 0)
             fun arrow(icon: Int, what: String, to: LocalDate) = put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t(what); background = press(); setOnClickListener { go(to) }; put(icon(icon, Night.soft, 20), 0, dp(20), dp(20)) }, 0, dp(48), dp(44))
             arrow(R.drawable.ic_back, "Week before", d.minusDays(7))
             put(label(t("{0}, {1}", Say.long(d), shape.kind.hijri?.label ?: ""), 14f, Night.soft) { gravity = Gravity.CENTER }, 0, 0, WRAP, 1f)
             arrow(R.drawable.ic_next, "Week after", d.plusDays(7))
         })
         page.put(row {
-            setPaddingRelative(dp(10), dp(2), dp(10), dp(12))
+            pad(dp(10), dp(2), dp(10), dp(12))
             for (i in 0L..6L) {
                 val x = mon.plusDays(i); val on = x == d; val n = by[x]?.count { it.solid } ?: 0; val due = by[x]?.any { it.due } == true
                 put(col {
-                    gravity = Gravity.CENTER; minimumHeight = dp(62); setPaddingRelative(0, dp(7), 0, dp(7)); if (on) background = box(Night.gold, 0, 16) else if (x == today) background = box(Color.TRANSPARENT, Night.edge, 16)
+                    gravity = Gravity.CENTER; minimumHeight = dp(62); pad(0, dp(7), 0, dp(7)); if (on) background = box(Night.gold, 0, 16) else if (x == today) background = box(Color.TRANSPARENT, Night.edge, 16)
                     isClickable = true; isFocusable = true; isSelected = on
                     contentDescription = Say.long(x) + (if (n > 0) t(", {0}", Reports.plural(n, "event")) else "") + if (due) t(", something due") else ""
                     setOnClickListener { go(x) }
@@ -123,9 +123,9 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun notice(icon: Int, color: Int, t: String, sub: String, act: String, tap: () -> Unit) = with(a) {
         page.put(row {
-            setPaddingRelative(dp(16), dp(8), dp(14), dp(8)); put(DoorIcon(a, icon, color, INK, 40), 0, WRAP)
+            pad(dp(16), dp(8), dp(14), dp(8)); put(DoorIcon(a, icon, color, INK, 40), 0, WRAP)
             put(col { put(label(t, 15.5f, WHITE, MEDIUM)); if (sub.isNotEmpty()) put(label(sub, 13.5f, Night.soft), 1) }, 12, 0, WRAP, 1f)
-            put(label(act, 14.5f, INK, MEDIUM) { gravity = Gravity.CENTER; minHeight = dp(44); background = box(Night.gold, 0, 22); setPaddingRelative(dp(16), 0, dp(16), 0); isClickable = true; isFocusable = true; contentDescription = t("{0}: {1}", act, t); setOnClickListener { tap() } }, 10, WRAP)
+            put(label(act, 14.5f, INK, MEDIUM) { gravity = Gravity.CENTER; minHeight = dp(44); background = box(Night.gold, 0, 22); pad(dp(16), 0, dp(16), 0); isClickable = true; isFocusable = true; contentDescription = t("{0}: {1}", act, t); setOnClickListener { tap() } }, 10, WRAP)
         })
     }
 
@@ -154,7 +154,7 @@ internal class DayPage(private val a: MainActivity) {
     private fun wind(today: LocalDate): Unit = with(a) {
         val own = App.prefs.adhkar == "own"
         page.put(col {
-            setPaddingRelative(dp(18), dp(8), dp(18), dp(14))
+            pad(dp(18), dp(8), dp(18), dp(14))
             put(label("The day is closing", 20f, WHITE, BOLD)); put(label(t("In bed by {0}, up at {1}. He slept early, for the end of the night.", Engine.hm(shape.bed), Engine.hm(shape.nextWake)), 14.5f, Night.soft), 3)
             put(row {
                 if (App.prefs.adhkar != "none") put(button("Bedtime adhkar", Night, true) { if (own) com.samisalah.zawiya.guard.Apps.intent(a, com.samisalah.zawiya.guard.Apps.Tool.ADHKAR)?.let(::startActivity) ?: open("adhkar sleep") else open("adhkar sleep") }, 0, 0, WRAP, 1f)
@@ -171,10 +171,10 @@ internal class DayPage(private val a: MainActivity) {
         k.hijri?.let(Islamic::special)?.let { lines += it to Night.gold }
         val all = Engine.events(shape)
         all.filter { it.allDay }.forEach { lines += it.title to WHITE }
-        if (lines.isNotEmpty()) page.put(col { setPaddingRelative(dp(18), dp(4), dp(18), dp(10)); lines.forEachIndexed { i, (t, c) -> put(label(t, 15.5f, c, MEDIUM), if (i == 0) 0 else 4) } })
+        if (lines.isNotEmpty()) page.put(col { pad(dp(18), dp(4), dp(18), dp(10)); lines.forEachIndexed { i, (t, c) -> put(label(t, 15.5f, c, MEDIUM), if (i == 0) 0 else 4) } })
         val due = all.filter { it.due && Engine.date(it.s) == d }
         if (due.isNotEmpty()) page.put(col {
-            setPaddingRelative(dp(18), dp(4), dp(18), dp(12)); put(label("Due today", 14f, Night.soft, MEDIUM))
+            pad(dp(18), dp(4), dp(18), dp(12)); put(label("Due today", 14f, Night.soft, MEDIUM))
             due.forEach { e -> put(row {
                 minimumHeight = dp(44); val whole = java.time.Instant.ofEpochMilli(e.s).atZone(Engine.zone).toLocalTime() == java.time.LocalTime.MIDNIGHT
                 put(View(a).apply { background = box(CORAL, 0, 4) }, 0, dp(8), dp(8)); put(label(e.title, 15.5f, WHITE), 12, 0, WRAP, 1f); if (!whole) put(label(Engine.hm(e.s), 14.5f, Night.soft), 10, WRAP)
@@ -194,7 +194,7 @@ internal class DayPage(private val a: MainActivity) {
         val laid = if (d.isBefore(Engine.currentDay(now))) 1f else if (!live) 0f else ((now - sp.s).toFloat() / (sp.e - sp.s)).coerceIn(0f, 1f)
         val slot = shape.slots.firstOrNull { it.prayer.id == b.id }
         val v = col {
-            background = BandTiles(a, l.bg, l.tile, laid); setPaddingRelative(dp(104), dp(15), dp(18), dp(16)); minimumHeight = dp(136)
+            background = BandTiles(a, l.bg, l.tile, laid); pad(dp(104), dp(15), dp(18), dp(16)); minimumHeight = dp(136)
             if (slot != null) prayer(slot, l) else put(col { put(label(t("Morning {0}", Engine.bare(shape.sunrise)), 19f, l.fg, BOLD)); put(label("Sunrise", 14f, l.soft), 1) })
             if (cur) { val t = label("", 29f, l.fg, BOLD) { setLineSpacing(0f, .98f) }; put(t, 10); count(t) }
             val rows = ArrayList<Pair<Long, () -> View>>()
@@ -204,7 +204,7 @@ internal class DayPage(private val a: MainActivity) {
             val sunnahs = App.prefs.sunnahOn && !(Engine.resting && !d.isBefore(Engine.currentDay(now)))
             if (sunnahs) Prophetic.rows(shape, App.prefs.fridayOn, App.prefs.backHome == d.toString()).filter { it.band == b && it.id !in shown && (it.id != "s-sit" || App.prefs.adhkar != "none") }.forEach { x -> rows += x.at to { sunnah(x, l) } }
             if (d.isEqual(Engine.currentDay(now)) || !live) plan.suggestions.filter { shape.band(it.s) == b && !(Engine.resting && it.item.id == "duha") }.forEach { g -> rows += g.s to { suggestion(g, l) } }
-            if (sunnahs && b == Band.MORNING) Prophetic.rests(shape).forEach { (t, s) -> rows += t to { label(s, 13.5f, l.soft) { setPaddingRelative(0, dp(2), 0, dp(2)) } } }
+            if (sunnahs && b == Band.MORNING) Prophetic.rests(shape).forEach { (t, s) -> rows += t to { label(s, 13.5f, l.soft) { pad(0, dp(2), 0, dp(2)) } } }
             rows.sortedBy { it.first }.forEachIndexed { i, (_, f) -> put(f(), if (i == 0) 11 else 8) }
             val line = if (sunnahs) Prophetic.line(b, shape) else ""
             if (line.isNotEmpty()) { put(View(a).apply { setBackgroundColor(l.line) }, 12, FILL, dp(1)); put(label(line, 14.5f, l.fg), 8) }
@@ -332,7 +332,7 @@ internal class DayPage(private val a: MainActivity) {
     private fun due(t: Task): String = when (val n = t.daysLeft(d)) { null -> ""; 0L -> t(", due today"); 1L -> t(", due tomorrow"); else -> if (n < 0) t(", was due {0}", Say.short(t.due!!)) else if (n < 7) t(", due {0}", Say.weekday(t.due!!.dayOfWeek)) else t(", due {0}", Say.short(t.due!!)) }
 
     private fun task(t: Task, sub: String, e: Entry?, l: Look?): View = with(a) { row {
-        background = box(if (l == null) Night.panel else WHITE, 0, 16); setPaddingRelative(dp(16), dp(8), dp(4), dp(8)); isClickable = true; isFocusable = true; contentDescription = t("{0}. {1}", t.title, sub); setOnClickListener { tasks.open(e, t) }
+        background = box(if (l == null) Night.panel else WHITE, 0, 16); pad(dp(16), dp(8), dp(4), dp(8)); isClickable = true; isFocusable = true; contentDescription = t("{0}. {1}", t.title, sub); setOnClickListener { tasks.open(e, t) }
         val fg = if (l == null) WHITE else INK
         put(col { put(label(t.title, 16f, fg, MEDIUM)); put(label(sub, 14f, if (t.doing) (if (l == null) Night.gold else 0xFFB5452A.toInt()) else if (l == null) Night.soft else 0xFF3D4B5C.toInt(), if (t.doing) MEDIUM else TEXT), 1) }, 0, 0, WRAP, 1f)
         put(TickView(a, if (l == null) Night.gold else INK, if (l == null) Night.edge else 0xFF3D4B5C.toInt(), false, true).apply { contentDescription = t("Done: {0}", t.title); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); tasks.tick(t) } }, 4, dp(52), dp(52))
@@ -340,7 +340,7 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun event(e: Entry, l: Look, gone: Boolean, on: Boolean): View = with(a) { col {
         val night = l.bg == Night.bg
-        background = box(if (night) 0xFF39427C.toInt() else INK, 0, 16); setPaddingRelative(dp(16), dp(11), dp(16), dp(12)); alpha = if (gone) .62f else 1f; isClickable = true; isFocusable = true
+        background = box(if (night) 0xFF39427C.toInt() else INK, 0, 16); pad(dp(16), dp(11), dp(16), dp(12)); alpha = if (gone) .62f else 1f; isClickable = true; isFocusable = true
         setOnClickListener { if (e.trip != null) trip(e) else tasks.event(e) }
         val went = e.trip?.let { App.store.went(d.toString())[it] }
         put(label(e.title, 16f, WHITE, BOLD))
@@ -367,7 +367,7 @@ internal class DayPage(private val a: MainActivity) {
     }
 
     private fun suggestion(g: Suggestion, l: Look): View = with(a) { col {
-        background = box(Color.TRANSPARENT, l.line, 16); setPaddingRelative(dp(14), dp(10), dp(14), dp(6))
+        background = box(Color.TRANSPARENT, l.line, 16); pad(dp(14), dp(10), dp(14), dp(6))
         put(label(g.item.title, 15.5f, l.fg, MEDIUM)); put(label(t("{0}, {1}. {2}", Engine.hm(g.s), Reports.dur(((g.e - g.s) / 1000).toInt()), more(g)), 13.5f, l.soft), 1)
         put(row { put(link("Add it", l.let { Ink(it.bg, it.bg, it.fg, it.soft, it.line, it.line, it.fg, it.bg, it.fg) }) { App.store.addToDay(d.toString(), g.item.id, g.item.title, g.s, g.e); draw(true) }, 0, WRAP); put(link("Not today", Ink(l.bg, l.bg, l.soft, l.soft, l.line, l.line, l.fg, l.bg, l.fg)) { App.store.close(d.toString(), g.item.id); draw(true) }, 24, WRAP) }, 2)
     } }
@@ -375,7 +375,7 @@ internal class DayPage(private val a: MainActivity) {
     // ---- under the day ----
 
     private fun after(today: LocalDate): Unit = with(a) {
-        val box = col { setPaddingRelative(dp(20), dp(8), dp(20), dp(8)) }
+        val box = col { pad(dp(20), dp(8), dp(20), dp(8)) }
         val on = plan.entries.mapNotNull { it.task?.id }.toSet()
         val wait = (if (live) plan.waiting else emptyList()).filter { it.id !in on }.distinctBy { it.id }
         fun h(t: String, sub: String = "") { box.put(label(t, 18f, WHITE, BOLD), 24); if (sub.isNotEmpty()) box.put(label(sub, 14f, Night.soft), 3) }

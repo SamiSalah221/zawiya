@@ -38,7 +38,7 @@ internal class AdhkarPage(private val a: MainActivity) {
         if (App.prefs.adhkar == "own") Apps.mine(this, Apps.Tool.ADHKAR)?.let { p -> page.put(button(t("Open {0}", appName(this, p)), ink, true, "Your own adhkar app") { Apps.intent(this, Apps.Tool.ADHKAR)?.let(::startActivity) }, 18) }
         val kept = App.store.kept(today.toString()).keys; val icons = listOf(R.drawable.ic_prayers, R.drawable.ic_day, R.drawable.ic_day, R.drawable.ic_moon, R.drawable.ic_clock, R.drawable.ic_maps, R.drawable.ic_heart, R.drawable.ic_adhkar); val order = listOf(0, 1, 4, 7, 3, 2, 5, 6)
         page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
+            pad(dp(18), dp(4), dp(18), dp(4))
             Adhkar.sets.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val done = x.item != null && x.item in kept; val n = now(x).count { full(x, it) }; val of = now(x).size
                 put(item(x.title, if (done) "Said today" else if (n in 1 until of) t("{0} of {1} so far", n, of) else x.about, ink, DoorIcon(this@with, if (done) R.drawable.ic_check else icons[i % icons.size], c(order[i % 8]), if (order[i % 8] in setOf(2, 6)) WHITE else INK, 46)) { open("adhkar ${x.id}") }) }
         }, 20)

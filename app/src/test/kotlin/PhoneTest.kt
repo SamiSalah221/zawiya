@@ -456,7 +456,7 @@ class PhoneTest : Phone() {
         for (l in Lang.entries.drop(1)) {
             App.app.speak(l); assertEquals(l, Words.lang); at("2026-12-29T14:00"); Engine.timesChanged()
             val a = main(); assertEquals(if (l.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR, find(a.window.decorView) { it is android.widget.ScrollView }!!.layoutDirection)
-            println("RTL ${l.id} flag=${App.app.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_SUPPORTS_RTL} target=${App.app.applicationInfo.targetSdkVersion}"); find(a.window.decorView) { it.background is com.samisalah.zawiya.ui.BandTiles }?.let { println("BAND ${it.layoutDirection} ${it.paddingLeft} ${it.paddingRight} ${it.paddingStart} ${it.isPaddingRelative}") }
+            find(a.window.decorView) { it.background is com.samisalah.zawiya.ui.BandTiles }!!.let { v -> assertTrue("the arches have room on their side", (if (l.rtl) v.paddingRight > v.paddingLeft * 3 else v.paddingLeft > v.paddingRight * 3)) }
             shot(a, "${l.id}_day", 2f); shot(main(MainActivity.ZAWIYA), "${l.id}_zawiya", 1.6f); shot(main(MainActivity.PHONE), "${l.id}_phone"); shot(main(MainActivity.APPS), "${l.id}_apps", 2f)
             shot(main(MainActivity.ZAWIYA, "adhkar after"), "${l.id}_adhkar", 1.6f); shot(main(MainActivity.APPS, "masjid"), "${l.id}_masjid", 1.6f); shot(main(MainActivity.APPS, "language"), "${l.id}_language")
             at("2026-12-29T15:12"); lockShot("${l.id}_lock"); App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:25"); lockShot("${l.id}_oath"); App.store.putPrayer("2026-12-29/asr", Rec())

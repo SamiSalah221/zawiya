@@ -65,7 +65,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         })
         step()?.let { (t, sub, icon, go) ->
             page.put(row {
-                background = box(ink.panel, 0, 22); setPaddingRelative(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
+                background = box(ink.panel, 0, 22); pad(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
                 put(DoorIcon(this@with, icon, ink.gold, INK, 48), 0, WRAP)
                 put(col { put(label("For now", 13.5f, ink.gold, MEDIUM)); put(label(t, 18f, ink.text, BOLD), 1); if (sub.isNotEmpty()) put(label(sub, 14.5f, ink.soft), 1) }, 14, 0, WRAP, 1f)
                 put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20))
@@ -129,7 +129,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             arrow(R.drawable.ic_back, "Day before", d.isAfter(first), d.minusDays(1)); arrow(R.drawable.ic_next, "Day after", d.isBefore(today), d.plusDays(1))
         }, 14)
         page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
+            pad(dp(18), dp(4), dp(18), dp(4))
             Engine.slots(d).forEachIndexed { i, x ->
                 if (i > 0) put(rule(ink), 0, FILL, dp(1))
                 put(item(t("{0} {1}", x.label, Engine.hm(x.adhan)), dayPage.state(x), ink, KhattView(this@with, if (x.jumuah) "jumuah" else x.prayer.id, if (x.adhan <= now) ink.gold else ink.edge, 38, 58, true)) { dayPage.prayerSheet(x) })
@@ -250,13 +250,13 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val now = all.filter { !it.friday || d.dayOfWeek.value == 5 }
         if (all.isEmpty()) page.put(body("None yet. Add one that’s small enough for your worst day.", ink), 22)
         for (m in now) page.put(card(ink) {
-            setPaddingRelative(dp(8), dp(10), dp(16), dp(16)); val (n, dots) = Engine.consistency(m.id, d); val lived = dots.count { it != null }
+            pad(dp(8), dp(10), dp(16), dp(16)); val (n, dots) = Engine.consistency(m.id, d); val lived = dots.count { it != null }
             put(row {
                 put(TickView(this@with, ink.gold, ink.edge, m.id in kept).apply { contentDescription = t(m.title); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONFIRM); Engine.keep(d, m.id, if (m.id in kept) null else "done"); draw(true) } }, 0, dp(48), dp(48))
                 put(col { put(label(m.title, 17f, ink.text, MEDIUM)); put(small(t("{0}, {1} min", m.seg?.label ?: "Any time", m.minutes), ink), 1) }, 4, 0, WRAP, 1f)
                 put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Change {0}", m.title); background = press(); setOnClickListener { change(m) }; put(icon(R.drawable.ic_gear, ink.soft, 20), 0, dp(20), dp(20)) }, 4, dp(48), dp(48))
             })
-            put(DotsView(this@with, dots).apply { contentDescription = t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")); setPaddingRelative(dp(8), 0, 0, 0) }, 8, FILL, dp(12)); put(small(t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")), ink).apply { setPaddingRelative(dp(8), 0, 0, 0) }, 6)
+            put(DotsView(this@with, dots).apply { contentDescription = t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")); pad(dp(8), 0, 0, 0) }, 8, FILL, dp(12)); put(small(t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")), ink).apply { pad(dp(8), 0, 0, 0) }, 6)
         }, 12)
         val later = all.filter { it.friday && d.dayOfWeek.value != 5 }; if (later.isNotEmpty()) page.put(small(t("On Fridays: {0}.", later.joinToString(t(" and ")) { it.title }), ink), 14)
         page.put(button("Add one from his day", ink, true) { pick() }, 22); page.put(button("Add my own", ink, false) { own() }, 10)
@@ -289,7 +289,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private fun library(): Unit = with(a) {
         head("Library", "What your day is built on, in Arabic and English, with where each one is from.")
         val icons = mapOf("The prayers" to R.drawable.ic_prayers, "The morning" to R.drawable.ic_day, "The evening and night" to R.drawable.ic_moon, "Quran" to R.drawable.ic_quran, "Friday" to R.drawable.ic_zawiya, "Ramadan" to R.drawable.ic_moon, "Fasting" to R.drawable.ic_heart, "Food" to R.drawable.ic_heart, "Travel" to R.drawable.ic_plane)
-        page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); Texts.behind.forEachIndexed { i, (t, l) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val k = listOf(0, 4, 7, 3, 1, 5, 6, 2)[i % 8]; put(item(t, "${l.take(2).joinToString(t(", ")) { it.first }}${if (l.size > 2) t(", and {0} more", l.size - 2) else ""}", ink, DoorIcon(this@with, icons[t] ?: R.drawable.ic_library, c(k), if (k == 2 || k == 6) WHITE else INK, 46)) { open("library $t") }) } }, 20)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); Texts.behind.forEachIndexed { i, (t, l) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val k = listOf(0, 4, 7, 3, 1, 5, 6, 2)[i % 8]; put(item(t, "${l.take(2).joinToString(t(", ")) { it.first }}${if (l.size > 2) t(", and {0} more", l.size - 2) else ""}", ink, DoorIcon(this@with, icons[t] ?: R.drawable.ic_library, c(k), if (k == 2 || k == 6) WHITE else INK, 46)) { open("library $t") }) } }, 20)
         page.put(small("Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.", ink), 14)
     }
 
@@ -308,7 +308,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         head("Look back", "Only on this phone.")
         page.put(col { saying(Texts.account, ink) }, 20)
         page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
+            pad(dp(18), dp(6), dp(18), dp(6))
             fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM), 12, WRAP) }) }
             if (excused) n("Prayers", "Not these days", true) else n("Prayers", t("{0} of 5{1}", pr.size, pr.count { it.value.how == "mosque" }.let { if (it > 0) t(", {0} at the masjid", it) else "" }), true)
             if (mins.isNotEmpty()) n("Habits", t("{0} of {1}", mins.count { it.id in kept }, mins.size))
@@ -341,7 +341,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     private fun addons(): Unit = with(a) {
         val p = App.prefs; head("Add-ons", "Extras you can turn on or leave off. The day works without any of them.")
-        fun box(f: LinearLayout.() -> Unit) = page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); f() }, 14)
+        fun box(f: LinearLayout.() -> Unit) = page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); f() }, 14)
         section("Places and focus", top = 26)
         box {
             put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }); put(rule(ink), 0, FILL, dp(1))
@@ -353,7 +353,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { p.fridayOn = it }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { p.ramadanOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with) }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { p.wuduOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) })
-            if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); setPaddingRelative(0, 0, 0, dp(14)) })
+            if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); pad(0, 0, 0, dp(14)) })
             put(rule(ink), 0, FILL, dp(1)); put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { p.makeUps = it; draw(true) })
             if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
         }
@@ -367,7 +367,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             if (p.restOn) {
                 put(rule(ink), 0, FILL, dp(1))
                 put(switch("I’m not praying these days", if (Engine.resting) t("Since {0}. Turn it off when you’re praying again", Say.short(Engine.date(p.restFrom))) else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting) { Engine.setRest(it); draw(true) })
-                put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { setPaddingRelative(0, dp(4), 0, dp(14)) })
+                put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { pad(0, dp(4), 0, dp(14)) })
             }
         }
         section("At home"); box { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) }
@@ -383,7 +383,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         page.put(label(whole.number(total), 46f, ink.text, BOLD), 20); page.put(label(t("left. {0}", if (done.values.sum() == 0) "None yet today" else t("{0} today", done.values.sum())), 16f, ink.soft))
         val days = (29 downTo 0).map { App.store.qada(today.minusDays(it.toLong()).toString()).values.sum() }; val per = days.sum() / 30.0
         if (total > 0) page.put(small(if (per < .5) t("With one after each prayer, you’d finish around {0}.", Say.month(today.plusDays((left.values.max()).toLong()))) else t("At your pace, {0} a day, you’d finish around {1}.", String.format(Locale.US, "%.0f", per), Say.month(today.plusDays((total / per).toLong()))), ink), 6)
-        page.put(card(ink) { setPaddingRelative(dp(18), dp(6), dp(12), dp(6)); left.entries.forEachIndexed { i, (x, n) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(66)
+        page.put(card(ink) { pad(dp(18), dp(6), dp(12), dp(6)); left.entries.forEachIndexed { i, (x, n) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(66)
             put(col { put(label(x.label, 17f, ink.text, MEDIUM)); put(small(t("{0} left", whole.number(n)), ink), 1) }, 0, 0, WRAP, 1f)
             put(stepper(t("{0} make ups prayed today", x.label), "${done[x.id] ?: 0}", ink, if ((done[x.id] ?: 0) > 0) ({ Engine.giveBack(x); draw(true) }) else null, if (n > 0) ({ Engine.madeUp(x); draw(true) }) else null), 8, WRAP) }) } }, 20)
         page.put(small("The number between the buttons is how many you made up today.", ink), 8)

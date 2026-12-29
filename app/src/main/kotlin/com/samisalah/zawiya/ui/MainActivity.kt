@@ -88,7 +88,7 @@ class MainActivity : Activity() {
             val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
             // with the keyboard up, everything sits above it and the bar steps aside
             frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0) View.GONE else View.VISIBLE
-            sheets.bottom = if (k > 0) 0 else s.bottom; bar.setPaddingRelative(0, 0, 0, s.bottom)
+            sheets.bottom = if (k > 0) 0 else s.bottom; bar.pad(0, 0, 0, s.bottom)
             (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }
             scroll.requestLayout(); i
         }
@@ -147,9 +147,9 @@ class MainActivity : Activity() {
     /** [keep] stays at the same place on the page, for small changes. */
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
-        page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.setPaddingRelative(0, 0, 0, dp(36))
+        page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
         val room = rooms.lastOrNull()
-        if (room != null || tab != DAY) page.setPaddingRelative(dp(22), dp(18), dp(22), dp(48))
+        if (room != null || tab != DAY) page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
             room != null -> if (!zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }
             tab == ZAWIYA -> zawiya.draw()
