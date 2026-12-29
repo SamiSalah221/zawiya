@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Dua
+import com.samisalah.zawiya.core.City
 import com.samisalah.zawiya.core.Item
 import com.samisalah.zawiya.core.Kept
 import com.samisalah.zawiya.core.Library
@@ -14,6 +15,7 @@ import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Sizes
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Timetable
+import com.samisalah.zawiya.core.Words
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -91,7 +93,7 @@ class Prefs(ctx: Context) {
 
     // how prayer times and the day are worked out
     /** Until one is picked, it goes by the country the phone is in. */
-    var method: Method get() = p.getString("method", null)?.let(Method::of) ?: Method.near(App.country); set(v) = p.edit().putString("method", v.id).apply()
+    var method: Method get() = p.getString("method", null)?.let(Method::of) ?: Method.near(City.of(place)?.cc ?: App.country, Words.lang.id); set(v) = p.edit().putString("method", v.id).apply()
     var laterAsr: Boolean get() = flag("laterAsr", false); set(v) = set("laterAsr", v)
     /** Minutes from adhan to iqamah, for days no timetable covers. */
     var gaps: List<Int> get() = p.getString("gaps", null)?.split(',')?.map { it.toInt() } ?: Timetable.GAPS; set(v) = p.edit().putString("gaps", v.joinToString(",")).apply()
@@ -316,8 +318,28 @@ class Prefs(ctx: Context) {
     var quietFor: Set<String> get() = set("quietFor"); set(v) = p.edit().putStringSet("quietFor", v).apply()
     var quietRule: String get() = p.getString("quietRule", "") ?: ""; set(v) = p.edit().putString("quietRule", v).apply()
 
+    // at the masjid, the adhan's sound, and a city picked by hand
+    /** What happens on reaching a masjid he saved. Going quiet waits for him to turn it on, since Android asks about it. */
+    var quietOn: Boolean get() = flag("quietOn", false); set(v) = set("quietOn", v)
+    var duasOn: Boolean get() = flag("duasOn", true); set(v) = set("duasOn", v)
+    var countOn: Boolean get() = flag("countOn", true); set(v) = set("countOn", v)
+    /** The suggestion to go quiet is made once. */
+    var quietAsked: Boolean get() = flag("quietAsked", false); set(v) = set("quietAsked", v)
+    /** The visit going on or the last one, whether the last look had him inside, and what the phone was before it went quiet. See core/Arrive.kt. */
+    var visit: String get() = p.getString("visit", "") ?: ""; set(v) = p.edit().putString("visit", v).apply()
+    var atIn: Boolean get() = flag("atIn", false); set(v) = set("atIn", v)
+    /** Written to storage before anything goes quiet, so it's there even if the phone dies a moment later. */
+    var quiet: String get() = p.getString("quiet", "") ?: ""; set(v) { p.edit().putString("quiet", v).commit() }
+    var fajrOwn: Boolean get() = flag("fajrOwn", false); set(v) = set("fajrOwn", v)
+    /** The one adhan he asked not to hear, like "2026-12-29/asr". */
+    var skipAdhan: String get() = p.getString("skipAdhan", "") ?: ""; set(v) = p.edit().putString("skipAdhan", v).apply()
+    /** Minutes of warning before iqamah. 0 is none. */
+    var iqamahMin: Int get() = p.getInt("iqamahMin", 10); set(v) = p.edit().putInt("iqamahMin", v).apply()
+    /** The city he picked by hand, as [City.pack] writes it. Empty while Zawiya follows where he is. */
+    var place: String get() = p.getString("place", "") ?: ""; set(v) = p.edit().putString("place", v).apply()
+
     companion object {
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule")
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

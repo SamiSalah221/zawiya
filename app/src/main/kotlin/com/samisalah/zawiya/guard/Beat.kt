@@ -12,6 +12,7 @@ import android.content.Intent
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Block
+import com.samisalah.zawiya.core.Adhans
 import com.samisalah.zawiya.core.Entry
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.MIN
@@ -51,7 +52,7 @@ object Notes {
         NotificationChannel(REPORT, t("Day report"), NotificationManager.IMPORTANCE_DEFAULT),
         NotificationChannel(UPDATE, t("Updates"), NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
         NotificationChannel(LOG, t("Prayer log for Unload"), NotificationManager.IMPORTANCE_LOW),
-    ) + Heart.channels())
+    ) + Heart.channels() + MasjidNotes.channels())
 
     private fun open(c: Context, tab: String, room: String? = null): PendingIntent = PendingIntent.getActivity(
         c, (tab + room.orEmpty()).hashCode(), Intent(c, MainActivity::class.java).putExtra("tab", tab).putExtra("room", room).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -68,8 +69,8 @@ object Notes {
         nm(c).notify(ID_PRAYER, base(c, PRAYER).setContentTitle(t(title)).setContentText(t(text))
             .setCategory(Notification.CATEGORY_ALARM).setContentIntent(open(c, "today")).build())
 
-    fun adhan(c: Context, title: String, text: String) =
-        nm(c).notify(ID_ADHAN, base(c, ADHAN).setContentTitle(t(title)).setContentText(t(text)).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
+    fun adhan(c: Context, title: String, text: String, ch: String = ADHAN) =
+        nm(c).notify(ID_ADHAN, base(c, ch).setContentTitle(t(title)).setContentText(t(text)).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
 
     /** An iqamah that moved. [n] keeps two prayers from covering each other. */
     fun iqamah(c: Context, title: String, text: String, n: Int) { nm(c).notify(ID_IQAMAH + n, base(c, BEFORE).setContentTitle(t(title)).setContentText(t(text)).setStyle(Notification.BigTextStyle().bigText(t(text))).setContentIntent(open(c, "settings", "iqamah")).build()) }
@@ -134,6 +135,7 @@ object Beat {
         Stand.ends?.let { if (it > now) times += it }
         times += windAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
         times += Heart.times(now)
+        times += AtMasjid.times(c, now)
         // keeps the hidden apps right even if the lock service was switched off
         if (Owner.active(c)) times += now + 15 * MIN
         // network time and the phone's own clock can differ, and alarms use the phone's clock
@@ -183,9 +185,10 @@ object Beat {
         }
         Closing.beat(c, now); Calls.look(now)
         val calls = App.prefs.placed && !Engine.resting
-        if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") }?.let {
-            Notes.adhan(c, it.label, Calls.came(c, it, now, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first()))))
+        if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") && Adhans.sounds(it, App.prefs.skipAdhan) }?.let {
+            Notes.adhan(c, it.label, Calls.came(c, it, now, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first()))), if (App.prefs.fajrOwn && it.prayer.id == "fajr") MasjidNotes.FAJR else Notes.ADHAN)
         }
+        AtMasjid.beat(c, now)
         // Fajr is left out, since he may be asleep
         if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
             if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")

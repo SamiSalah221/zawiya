@@ -25,6 +25,7 @@ import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Closing
+import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.Due
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Heart
@@ -95,7 +96,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             l is Lock.Away -> "away ${l.due.key} ${stuck()}"
             l is Trial.Shown -> "trial"
             else -> gateKey((l as Lock.Prayer).gate) + Heart.key()
-        }
+        } + AtMasjid.mark()
         if (k != key) { key = k; crown.removeAllViews(); content.removeAllViews(); live = {}; build(); tools() }
         live()
     }
@@ -132,6 +133,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
                 is Gate.Open -> Unit
             }.also { byItself() }
         }
+        if (!choosing && reason == null && picking == null) context.masjidCard(ink, ((l as? Lock.Prayer)?.gate)) { host.changed() }?.let { content.addView(it, 0) }
     }
 
     private fun name(g: Gate): String = when (g) { is Gate.Ask -> g.slot; is Gate.GoToMasjid -> g.slot; is Gate.PrayHome -> g.slot; is Gate.PrayLate -> g.slot; is Gate.Open -> null }?.prayer?.id ?: "isha"

@@ -70,7 +70,8 @@ internal class AppsPage(private val a: MainActivity) {
         box {
             put(item("Masjid and prayer times", p.masajid.firstOrNull()?.name ?: "No masjid saved yet", ink, DoorIcon(this@with, R.drawable.ic_prayers, c(0), INK, 46)) { open("masjid") }); line()
             put(item("Language", App.app.picked?.label ?: "The same as your phone", ink, DoorIcon(this@with, R.drawable.ic_language, c(1), INK, 46)) { open("language") }); line()
-            put(item("Your day", "Sleep, travel, reminders", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 46)) { open("day") }); line()
+            put(item("Your day", "Sleep, travel, suggestions", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 46)) { open("day") }); line()
+            put(item("Adhan and reminders", "Its sound, and a word before iqamah", ink, DoorIcon(this@with, R.drawable.ic_adhan, c(1), INK, 46)) { open("adhan") }); line()
             put(item("Apps it asks about", t("{0} for scrolling, {1} for texting", p.feeds.count(::installed), p.chats.count(::installed)), ink, DoorIcon(this@with, R.drawable.ic_phone, c(3), INK, 46)) { open("ask") }); line()
             put(item("What stays closed", listOfNotNull(if (p.reelsOff) "Reels and Shorts" else null, if (p.sites.isEmpty()) null else Reports.plural(p.sites.size, "site"), if (p.gazeOn) "lowering your gaze" else null).joinToString(t(", ")) { t(it) }.ifEmpty { "Nothing extra yet" }, ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 46)) { open("closed") }); line()
             put(item("How the phone closes", closes.now(), ink, DoorIcon(this@with, R.drawable.ic_lock, c(1), INK, 46)) { open("closes") }); line()
@@ -93,7 +94,7 @@ internal class AppsPage(private val a: MainActivity) {
     }
 
     fun room(name: String): Boolean {
-        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); "reading" -> ReadingPage(a).draw(); "iqamah" -> iqamah.draw(); else -> return false }
+        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); "reading" -> ReadingPage(a).draw(); "iqamah" -> iqamah.draw(); "adhan" -> adhan(); "at-masjid" -> a.masjidPage.room(); else -> return false }
         return true
     }
 
@@ -193,6 +194,7 @@ internal class AppsPage(private val a: MainActivity) {
         if (p.masajid.isEmpty()) page.put(small("Add the one you pray at. Zawiya knows you’ve arrived by its location.", ink), 14)
         p.masajid.forEachIndexed { i, m -> page.put(item(m.name, if (i == 0) "Your main one" else "Opens the phone too", ink, DoorIcon(this, R.drawable.ic_prayers, c(if (i == 0) 4 else 0), INK, 46)) { places.masjid(m) }, if (i == 0) 16 else 2) }
         page.put(button(if (p.masajid.isEmpty()) "Add my masjid" else "Add another", ink, p.masajid.isEmpty()) { places.masjid(null) }, 12)
+        masjidPage.links()
         val last = Engine.timetable().lastDay
         page.put(item("Iqamah times", iqamah.line(), ink, DoorIcon(this, R.drawable.ic_clock, c(3), INK, 46)) { open("iqamah") }, 12)
         page.put(link("Load a timetable file", ink) { file(11, "*/*") }, 6, WRAP)
@@ -212,6 +214,12 @@ internal class AppsPage(private val a: MainActivity) {
         section("Sleep", "Bedtime is counted back from getting up for Fajr."); page.put(pills(listOf(6f, 6.5f, 7f, 7.5f, 8f), p.sleepHours, { if (it % 1f == 0f) t("{0} h", it.toInt()) else t("{0} h", it) }) { p.sleepHours = it; again() }, 10)
         section("Suggestions", "Small things from his day, offered in open time. You can always say not today."); page.put(pills(listOf(0, 1, 2, 3), p.suggestMax, { if (it == 0) "None" else "$it" }) { p.suggestMax = it; draw(true) }, 10)
         section("Travel", "Shorter prayers, and joining them. On its own, it follows how far you are from your masjid."); page.put(pills(listOf("auto", "on", "off"), p.travel, { when (it) { "auto" -> "On its own"; "on" -> "Travelling"; else -> "Never" } }) { p.travel = it; again() }, 10)
+    }
+
+    // ---- adhan and reminders ----
+
+    private fun adhan(): Unit = with(a) {
+        val p = App.prefs; head("Adhan and reminders", "What you hear, and when."); masjidPage.next()
         section("Before the adhan", "Time to finish up and make wudu. Not for Fajr, when you may be asleep."); page.put(pills(listOf(0, 5, 10, 20), p.before, { if (it == 0) "None" else t("{0} min", it) }) { p.before = it; Beat.schedule(this); draw(true) }, 10)
         section("Reminders")
         box {
@@ -221,6 +229,7 @@ internal class AppsPage(private val a: MainActivity) {
             put(switch("Leaving and starting", "When it’s time to go to class, or begin something", p.nudges) { p.nudges = it; Beat.schedule(this@with) }); line()
             if (p.unloadAt != 0L) put(switch("Send each prayer to Unload", "A quiet notification your email forwarder can pick up", p.unloadNotes) { p.unloadNotes = it })
         }
+        masjidPage.calls()
     }
 
     // ---- what stays closed ----

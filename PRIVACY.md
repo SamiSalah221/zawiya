@@ -7,7 +7,8 @@ Nothing about you leaves your phone unless you connect it to something yourself.
 | Permission | What it is for | What it does not do |
 |---|---|---|
 | Accessibility | Sees which app is open, so it can close the phone at prayer time and ask what you are doing in scrolling apps. If you turn on closing Reels, Shorts or websites, it also checks for those and reads your browser's address bar. In strict mode it looks for its own pages in Settings | It never reads or saves your messages, your passwords or what you type |
-| Location, all the time | Knows when you reach the masjid or a place you saved, and follows you when you travel so prayer times stay right | It is never sent anywhere |
+| Location, all the time | Knows when you reach the masjid or a place you saved, and follows you when you travel so prayer times stay right. It looks about once an hour, and about every 5 minutes around a prayer if you saved a masjid. You can type your city instead | It is never sent anywhere |
+| Do Not Disturb | Only if you turn on going quiet at the masjid. It silences the phone when you arrive and puts the sound back when you leave | It does not read your notifications or change who you let through |
 | Calendar | Puts your classes and meetings on your day | It only reads. It never changes your calendar |
 | Notifications and exact alarms | The adhan, reminders and the night's report | |
 | Ignoring battery saving | Some phones stop apps to save power, and then the adhan and the lock come late | |

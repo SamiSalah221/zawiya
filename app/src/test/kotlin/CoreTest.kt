@@ -373,6 +373,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     lockRules(tt)
     glanceRules(File(args[0]))
     standRules()
+    masjidRules(File(args[0]).absoluteFile.parentFile.parentFile)
 
     println("$n checks passed")
 }

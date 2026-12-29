@@ -68,6 +68,7 @@ class MainActivity : Activity() {
     internal val duas = DuaPage(this)
     internal val khutbah = KhutbahPage(this)
     internal val moments = MomentPage(this)
+    internal val masjidPage = MasjidPage(this)
     internal val dayPage = DayPage(this)
     private val zawiya = ZawiyaPage(this)
     private val phone = PhonePage(this)
@@ -300,7 +301,7 @@ class MainActivity : Activity() {
     /** Learns where the phone is, for someone who hasn't added a masjid. */
     internal fun locate() {
         if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION); return }
-        sheets.say("Finding you"); here { l -> if (isDestroyed) return@here; if (l == null) sheets.say("Couldn’t find you. Try again by a window, or add your masjid.") else { App.prefs.lat = l.latitude; App.prefs.lng = l.longitude; Engine.timesChanged(); Beat.schedule(this); GuardService.poke(); draw(true); sheets.say("Got it. Check the times against your masjid’s.") } }
+        sheets.say("Finding you"); here { l -> if (isDestroyed) return@here; if (l == null) sheets.say("Couldn’t find you. Try again by a window, or add your masjid.") else { App.prefs.place = ""; App.prefs.lat = l.latitude; App.prefs.lng = l.longitude; Engine.timesChanged(); Beat.schedule(this); GuardService.poke(); draw(true); sheets.say("Got it. Check the times against your masjid’s.") } }
     }
 
     /** Where the phone is right now, if it can tell well enough. */

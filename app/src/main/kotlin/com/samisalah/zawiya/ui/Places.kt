@@ -16,6 +16,7 @@ import com.samisalah.zawiya.data.Masjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.Where
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -173,7 +174,7 @@ internal class Places(private val a: MainActivity) {
     private fun saved(all: List<Masjid>) {
         val first = App.prefs.masajid.isEmpty(); App.prefs.masajid = all; if (first) App.prefs.away = false
         all.firstOrNull()?.let { if (!App.prefs.away) { App.prefs.lat = it.lat; App.prefs.lng = it.lng } }
-        Engine.timesChanged(); Beat.schedule(a); GuardService.moved(); a.draw(true)
+        Where.hold(); Engine.timesChanged(); Beat.schedule(a); GuardService.moved(); a.draw(true)
     }
 
     /** How far, for the qibla and the travel card. */

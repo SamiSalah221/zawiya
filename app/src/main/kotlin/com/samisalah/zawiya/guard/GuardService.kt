@@ -350,6 +350,7 @@ class GuardService : AccessibilityService(), LockView.Host {
 
     private fun located(l: Location) {
         if (l.accuracy > 200f) return
+        AtMasjid.seen(this, l, false)
         val out = FloatArray(1)
         val away = (Engine.lock() as? Lock.Away)?.due
         if (away != null) {
@@ -373,11 +374,15 @@ class GuardService : AccessibilityService(), LockView.Host {
     @SuppressLint("MissingPermission")
     private fun updatePlace() {
         if (!mayLocate()) return
+        // he typed his city and has no masjid to arrive at, so there's nothing to look for
+        if (App.prefs.place.isNotEmpty() && App.prefs.masajid.isEmpty()) return
         val p = LocationManager.FUSED_PROVIDER
         if (!location.hasProvider(p)) return
         runCatching {
             location.getCurrentLocation(p, null, mainExecutor) { l ->
                 if (l == null) return@getCurrentLocation
+                // a city he picked by hand holds, and only the masjid is looked for
+                if (App.prefs.place.isNotEmpty()) { AtMasjid.seen(this, l, true); check(); return@getCurrentLocation }
                 val out = FloatArray(1)
                 val d = App.prefs.masajid.minOfOrNull { m -> Location.distanceBetween(l.latitude, l.longitude, m.lat, m.lng, out); out[0] } ?: Float.MAX_VALUE
                 if (App.prefs.away && d <= AWAY_M) App.prefs.backHome = Engine.currentDay().toString()
@@ -385,6 +390,7 @@ class GuardService : AccessibilityService(), LockView.Host {
                 if (d > AWAY_M) { App.prefs.lat = l.latitude; App.prefs.lng = l.longitude }
                 else App.prefs.masajid.first().let { App.prefs.lat = it.lat; App.prefs.lng = it.lng; if (App.prefs.travel == "off") App.prefs.travel = "auto" }
                 Beat.schedule(this) // the next adhan, and the widgets, go by the new place
+                AtMasjid.seen(this, l, true)
                 check()
             }
         }
@@ -395,6 +401,8 @@ class GuardService : AccessibilityService(), LockView.Host {
         val running: Boolean get() = me != null
         /** The ten second test. False when the lock isn't running, so nothing could show it. */
         fun trial(): Boolean = me?.let(Trial::start) ?: false
+        /** When it last looked at where he is. */
+        val looked: Long get() = me?.placedAt ?: 0L
         /** Looks at where he is again, after a masjid was added or moved. */
         fun moved() { me?.placedAt = 0L; poke() }
         fun poke() { me?.let { s -> s.main.post { s.updatePlaceSometimes(); s.check() } } }
@@ -419,7 +427,7 @@ class GuardService : AccessibilityService(), LockView.Host {
     private var placedAt = 0L
     private fun updatePlaceSometimes() {
         val now = App.now()
-        if (now - placedAt < 60 * 60_000) return
+        if (now - placedAt < AtMasjid.pace(now)) return
         placedAt = now
         updatePlace()
     }
