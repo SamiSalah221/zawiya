@@ -24,10 +24,12 @@ import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
+import com.samisalah.zawiya.guard.Closing
 import com.samisalah.zawiya.guard.Due
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Heart
 import com.samisalah.zawiya.guard.Lock
+import com.samisalah.zawiya.guard.Trial
 
 /** The closed phone. Drawn by GuardService over everything else. No typing: a keyboard can't appear above it. */
 @SuppressLint("ViewConstructor")
@@ -63,7 +65,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             put(crown)
             put(ScrollView(ctx).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; addView(content) }, 0, FILL, 0, 1f)
             put(dock, 6)
-            put(ctx.label("Emergency exit", 15f, WHITE, MEDIUM) { gravity = Gravity.CENTER; minHeight = ctx.dp(52); isClickable = true; isFocusable = true; tag = "exit"; setOnClickListener { choosing = true; redraw() } })
+            put(ctx.label("Emergency exit", 15f, WHITE, MEDIUM) { gravity = Gravity.CENTER; minHeight = ctx.dp(52); isClickable = true; isFocusable = true; tag = "exit"; setOnClickListener { if (lock is Trial.Shown) host.changed() else { choosing = true; redraw() } } })
             pad(0, 0, 0, barBottom)
         }, LayoutParams(FILL, FILL))
         content.pad(ctx.dp(24), ctx.dp(18), ctx.dp(24), ctx.dp(8))
@@ -90,6 +92,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             l is Lock.Scroll -> "scroll ${l.until}"
             l is Lock.Focus -> "focus ${l.until}"
             l is Lock.Away -> "away ${l.due.key} ${stuck()}"
+            l is Trial.Shown -> "trial"
             else -> gateKey((l as Lock.Prayer).gate) + Heart.key()
         }
         if (k != key) { key = k; crown.removeAllViews(); content.removeAllViews(); live = {}; build(); tools() }
@@ -111,7 +114,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun build() {
         val l = lock
-        paint(when { l is Lock.Prayer && !choosing && reason == null && picking == null -> sky(name(l.gate)).ink(); else -> Night })
+        paint(when { l is Lock.Prayer && !choosing && reason == null && picking == null -> sky(name(l.gate)).ink(); l is Trial.Shown -> sky(l.slot.prayer.id).ink(); else -> Night })
         when {
             reason != null -> waiting()
             choosing -> whyLeave()
@@ -119,13 +122,14 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             l is Lock.Scroll -> scroll(l.until)
             l is Lock.Focus -> focus(l)
             l is Lock.Away -> away(l.due)
+            l is Trial.Shown -> trial()
             else -> when (val g = (l as Lock.Prayer).gate) {
                 is Gate.Ask -> ask(g.slot)
                 is Gate.GoToMasjid -> go(g)
                 is Gate.PrayHome -> pray(g.slot, g.oathFrom, false)
                 is Gate.PrayLate -> pray(g.slot, 0L, true)
                 is Gate.Open -> Unit
-            }
+            }.also { byItself() }
         }
     }
 
@@ -149,6 +153,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     }
 
     private fun tool(t: Apps.Tool) {
+        if (lock is Trial.Shown) return host.changed()
         if (Apps.mine(context, t) == null && Apps.candidates(context, t).isNotEmpty()) { picking = t; redraw() }
         else host.openAllowed(t, (lock as? Lock.Away)?.due?.spot)
     }
@@ -195,7 +200,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             content.put(context.body(if (now < s.adhan) t("Adhan at {0}. Iqamah is at {1}{2}.", Engine.hm(s.adhan), about, Engine.hm(iq)) else t("Adhan was {0}. Iqamah is at {1}{2}.", Engine.hm(s.adhan), about, Engine.hm(iq)), ink, 17f), 6)
             act(context.button("Going to the masjid", ink, true, closes(iq - lead)) { Engine.plan(s, Plan.MASJID, iq); host.changed() }, 20)
         }
-        act(context.button(if (s.jumuah) "Praying Dhuhr at home" else "Praying at home", ink, false, if (now < s.adhan) "Phone closes at the adhan until you’ve prayed" else "Phone stays closed until you’ve prayed") {
+        act(context.button(if (s.jumuah) "Praying Dhuhr at home" else "Praying at home", ink, false, if (Closing.gentle) Closing.home(s) else if (now < s.adhan) "Phone closes at the adhan until you’ve prayed" else "Phone stays closed until you’ve prayed") {
             Engine.plan(s, Plan.HOME); host.changed()
         }, 10)
         dua(); saying(Texts.onTime)
@@ -206,7 +211,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun saying(s: Saying) { content.put(context.arabic(s.ar, ink.text, 24f), 20); content.put(context.label(if (Say.meaning(s.en)) t("{0} {1}", s.en, Say.cite(s.cite)) else Say.cite(s.cite), 14f, ink.soft), 2) }
 
-    private fun closes(at: Long) = if (at <= App.now()) "Phone stays closed until you get there" else t("Phone closes at {0} until you get there", Engine.hm(at))
+    private fun closes(at: Long) = if (Closing.gentle) Closing.going(at) else if (at <= App.now()) "Phone stays closed until you get there" else t("Phone closes at {0} until you get there", Engine.hm(at))
 
     private fun go(g: Gate.GoToMasjid) {
         val s = g.slot
@@ -222,11 +227,32 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         act(context.button("Directions", ink, true) { tool(Apps.Tool.MAPS) }, 16)
         if (stuck()) {
             content.put(context.body("GPS can’t confirm you’re there. If you are, hold this.", ink), 18)
-            act(HoldButton(context, ink, "Wallahi, I’m at the masjid") { Engine.arrived(s); host.changed() }, 10)
+            act(HoldButton(context, ink, oath("Wallahi, I’m at the masjid", "I’m at the masjid")) { Engine.arrived(s); host.changed() }, 10)
         }
         wudu()
         content.put(context.link("I’m praying at home instead", ink) { Engine.plan(s, Plan.HOME); host.changed() }, 6)
         dua(); if (s.prayer == com.samisalah.zawiya.core.Prayer.FAJR) saying(Texts.light)
+    }
+
+    /** He chose whether to swear by Allah or to say it plainly. */
+    private fun oath(wallahi: String, plain: String) = if (App.prefs.wallahi) wallahi else plain
+
+    /** The gentle way: when the phone opens without an answer. */
+    private fun byItself() {
+        if (Closing.opensAt() == null) return
+        val v = context.label("", 15.5f, ink.gold, MEDIUM); content.addView(v, minOf(2, content.childCount)); val was = live
+        live = { was(); Closing.opensAt()?.let { v.text = t("It opens by itself at {0}.", Engine.hm(it)) } }
+    }
+
+    /** The ten second test. Nothing on it logs a prayer, and every button opens the phone. */
+    private fun trial() {
+        val l = lock as Trial.Shown; val h = head(l.slot, "")
+        content.put(context.title("This is a test", ink, 30f))
+        content.put(context.body("When it’s time to pray, your phone closes like this. Nothing here counts.", ink, 17f), 6)
+        val clock = context.label("", 60f, ink.gold, BOLD); content.put(clock, 14)
+        live = { val n = (lock as? Trial.Shown)?.left ?: 0; h.line = t("Opens in {0}", Reports.plural(n, "second")); clock.text = "$n" }
+        act(context.button("Open it now", ink, true) { host.changed() }, 16)
+        saying(Texts.onTime)
     }
 
     private fun away(m: Float): String {
@@ -241,14 +267,15 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         content.put(context.body(when {
             late -> "Pray it now, then carry on with your day."
             road && s.prayer != com.samisalah.zawiya.core.Prayer.FAJR && Road.rakat(s.prayer) == 2 -> "You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed."
+            Closing.gentle -> "Your phone opens once you’ve prayed."
             else -> "Your phone stays closed until you’ve prayed."
         }, ink, 17f), 6)
         wudu()
         if (App.now() < from) content.put(context.body(t("You can confirm from {0}.", Engine.hm(from)), ink), 18)
         else {
-            content.put(context.body("You’re swearing by Allah, so only hold this once it’s true.", ink), 16)
-            act(HoldButton(context, ink, t("Wallahi, I have prayed {0}", name)) { Engine.swore(s, late); host.changed() }, 10)
-            if (road && !late && next != null) act(HoldButton(context, ink, t("Wallahi, {0} and {1} together", name, next.label)) { Engine.swore(s, false, true); host.changed() }, 10)
+            content.put(context.body(oath("You’re swearing by Allah, so only hold this once it’s true.", "Only hold this once it’s true."), ink), 16)
+            act(HoldButton(context, ink, if (App.prefs.wallahi) t("Wallahi, I have prayed {0}", name) else t("I have prayed {0}", name)) { Engine.swore(s, late); host.changed() }, 10)
+            if (road && !late && next != null) act(HoldButton(context, ink, if (App.prefs.wallahi) t("Wallahi, {0} and {1} together", name, next.label) else t("I have prayed {0} and {1} together", name, next.label)) { Engine.swore(s, false, true); host.changed() }, 10)
         }
         if (road && !late && next != null && rec(s) != Plan.LATER)
             content.put(context.link(t("I’ll join it with {0}", next.label), ink) { Engine.plan(s, Plan.LATER); host.changed() }, 6)

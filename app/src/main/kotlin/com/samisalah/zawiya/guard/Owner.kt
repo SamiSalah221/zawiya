@@ -72,6 +72,7 @@ class RecoverReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         App.prefs.exitUntil = App.now() + 60 * 60_000L
         App.prefs.scrollUntil = 0L
+        Trial.end()
         Engine.release()
         GuardService.poke()
     }

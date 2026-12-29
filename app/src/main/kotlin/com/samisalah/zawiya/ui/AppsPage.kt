@@ -41,6 +41,7 @@ internal class AppsPage(private val a: MainActivity) {
     private val s get() = a.sheets
     private fun c(i: Int) = POINTS[i].second
     val more = MorePages(a)
+    private val closes = ClosesPage(a)
     private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
     private fun LinearLayout.line() = put(a.rule(ink), 0, FILL, a.dp(1))
 
@@ -70,6 +71,7 @@ internal class AppsPage(private val a: MainActivity) {
             put(item("Your day", "Sleep, travel, reminders", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 46)) { open("day") }); line()
             put(item("Apps it asks about", t("{0} for scrolling, {1} for texting", p.feeds.count(::installed), p.chats.count(::installed)), ink, DoorIcon(this@with, R.drawable.ic_phone, c(3), INK, 46)) { open("ask") }); line()
             put(item("What stays closed", listOfNotNull(if (p.reelsOff) "Reels and Shorts" else null, if (p.sites.isEmpty()) null else Reports.plural(p.sites.size, "site"), if (p.gazeOn) "lowering your gaze" else null).joinToString(t(", ")) { t(it) }.ifEmpty { "Nothing extra yet" }, ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 46)) { open("closed") }); line()
+            put(item("How the phone closes", closes.now(), ink, DoorIcon(this@with, R.drawable.ic_lock, c(1), INK, 46)) { open("closes") }); line()
             put(item("Strict mode", if (p.strict) "On" else "Off", ink, DoorIcon(this@with, R.drawable.ic_shut, c(6), WHITE, 46)) { open("strict") })
         }
         section("Your things")
@@ -89,7 +91,7 @@ internal class AppsPage(private val a: MainActivity) {
     }
 
     fun room(name: String): Boolean {
-        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); else -> return false }
+        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); else -> return false }
         return true
     }
 
@@ -130,6 +132,7 @@ internal class AppsPage(private val a: MainActivity) {
         val all = todo(); head("Set up", if (all.isEmpty()) "All done." else if (all.any { it.must }) "The first ones make the lock work. The rest make it yours." else "None of these are needed. They make it yours.")
         all.forEachIndexed { i, t -> page.put(button(t.title, ink, i == 0, t.sub, t.tap), if (i == 0) 22 else 12) }
         if (all.isEmpty()) page.put(button("Back to my day", ink, true) { go(MainActivity.DAY) }, 22)
+        page.put(link("Test the adhan and the lock", ink) { open("try") }, 14, WRAP)
     }
 
     // ---- calendars ----
@@ -213,6 +216,7 @@ internal class AppsPage(private val a: MainActivity) {
         box {
             put(switch("The adhan", "A notification when each prayer comes in", p.adhanOn) { p.adhanOn = it; Beat.schedule(this@with) }); line()
             put(item("Its sound", "Pick any adhan saved on this phone", ink) { leave(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName).putExtra(Settings.EXTRA_CHANNEL_ID, Notes.ADHAN)) }); line()
+            put(item("Test the adhan and the lock", "And see when the last ones really came", ink) { open("try") }); line()
             put(switch("Leaving and starting", "When it’s time to go to class, or begin something", p.nudges) { p.nudges = it; Beat.schedule(this@with) }); line()
             if (p.unloadAt != 0L) put(switch("Send each prayer to Unload", "A quiet notification your email forwarder can pick up", p.unloadNotes) { p.unloadNotes = it })
         }

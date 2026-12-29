@@ -32,6 +32,7 @@ import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.Why
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Calendars
+import com.samisalah.zawiya.guard.Calls
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
 import java.time.DayOfWeek
@@ -138,6 +139,7 @@ internal class DayPage(private val a: MainActivity) {
         Engine.risk(d)?.let { r -> n++; notice(R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) } }
         if (n < 3 && plan.move.isNotEmpty()) { n++; val over = plan.dueMin - plan.freeMin; notice(R.drawable.ic_calendar, POINTS[4].second, t("Today is over by {0}", Reports.dur(over * 60)), t("Moving {0} makes it fit", plan.move.joinToString(t(" and ")) { it.title }), "Move") {
             val was = plan.move; was.forEach { App.store.putTask(it.copy(due = today.plusDays(1))) }; a.draw(true); s.say("Moved to tomorrow.", "Undo") { was.forEach(App.store::putTask); a.draw(true) } } }
+        if (n < 3) Calls.notice(now)?.let { c -> n++; notice(R.drawable.ic_clock, POINTS[4].second, if (c.sent == null) t("The adhan for {0} didn’t come", c.label) else t("The adhan for {0} came {1} late", c.label, Reports.plural(c.late, "minute")), "See what’s holding it back", "Look") { Calls.seen(); a.open("try") } }
         val stale = Engine.stale()
         if (n < 3 && stale.isNotEmpty()) { n++; notice(R.drawable.ic_broom, POINTS[6].second, if (stale.size == 1) t("“{0}” looks stale", stale[0].task.title) else t("{0} things look finished or copied", stale.size), if (stale.size == 1) stale[0].reason else "Clean them out so the day is real", "Look") { a.open("clean") } }
     }

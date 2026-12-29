@@ -85,6 +85,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         audio = getSystemService(AudioManager::class.java)
         location = getSystemService(LocationManager::class.java)
         me = this
+        Trial.end(); Closing.on()
         registerReceiver(screen, IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_USER_PRESENT)
         }, Context.RECEIVER_NOT_EXPORTED)
@@ -98,6 +99,7 @@ class GuardService : AccessibilityService(), LockView.Host {
 
     override fun onDestroy() {
         if (me === this) me = null
+        Trial.end()
         main.removeCallbacksAndMessages(null)
         runCatching { unregisterReceiver(screen) }
         runCatching { audio.removeOnModeChangedListener(modes) }
@@ -109,9 +111,11 @@ class GuardService : AccessibilityService(), LockView.Host {
 
     // ---- the loop ----
 
+    /** Times in a row it couldn't tell whether the phone should be closed. After a few seconds of that it opens. */
+    private var failed = 0
     private val tick = object : Runnable {
         override fun run() {
-            try { count(); check(); if (view == null) Updates.glance(this@GuardService) } catch (e: Exception) { Log.e("Zawiya", "tick", e) }
+            try { count(); check(); failed = 0; if (view == null) Updates.glance(this@GuardService) } catch (e: Exception) { Log.e("Zawiya", "tick", e); if (++failed >= 5) hide() }
             main.postDelayed(this, if (view != null) 1000L else 3000L)
         }
     }
@@ -124,7 +128,7 @@ class GuardService : AccessibilityService(), LockView.Host {
                 val cls = e.className?.toString() ?: ""
                 if (pkg == "com.android.systemui") {
                     // Holding the power button: get out of the way so the emergency option is reachable.
-                    if (cls.contains("GlobalActions")) { graceUntil = App.now() + 10_000; hide() }
+                    if (cls.contains("GlobalActions")) { graceUntil = App.now() + 10_000; hide(); Trial.end() }
                     return
                 }
                 if (pkg == keyboard() || pkg == "android") return
@@ -185,6 +189,7 @@ class GuardService : AccessibilityService(), LockView.Host {
     private fun usable() = power.isInteractive && !keyguard.isKeyguardLocked
 
     fun check() {
+        Trial.look(!usable() || inCall())
         if (!usable()) { hide(); listen(false); return }
         val now = App.now()
         val lock = Engine.lock(now)
@@ -285,6 +290,7 @@ class GuardService : AccessibilityService(), LockView.Host {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun show(lock: Lock) {
+        Closing.shown(lock)
         val v = view ?: LockView(this, this).also {
             val lp = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
@@ -384,6 +390,8 @@ class GuardService : AccessibilityService(), LockView.Host {
     companion object {
         private var me: GuardService? = null
         val running: Boolean get() = me != null
+        /** The ten second test. False when the lock isn't running, so nothing could show it. */
+        fun trial(): Boolean = me?.let(Trial::start) ?: false
         /** Looks at where he is again, after a masjid was added or moved. */
         fun moved() { me?.placedAt = 0L; poke() }
         fun poke() { me?.let { s -> s.main.post { s.updatePlaceSometimes(); s.check() } } }
