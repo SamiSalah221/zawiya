@@ -132,14 +132,14 @@ internal class Places(private val a: MainActivity) {
             val box = a.col(); put(box)
             fun fill() { box.removeAllViews(); with(box) {
                 fun head(x: String) = put(a.label(x, 15f, ink.soft, MEDIUM), 18)
-                t("Which days?")
+                head("Which days?")
                 put(a.pills(listOf(false, true), w.date != null, { if (it) "One time" else "Every week" }) { one -> w = if (one) w.copy(date = Engine.currentDay().toString()) else w.copy(date = null); fill() }, 8)
                 if (w.date == null) put(a.row { for (d in 1..7) put(a.label(Say.weekday(DayOfWeek.of(d), TextStyle.NARROW), 15f, if (d in w.days) ink.onAccent else ink.text, MEDIUM) {
                     gravity = android.view.Gravity.CENTER; minHeight = a.dp(46); isClickable = true; isFocusable = true; isSelected = d in w.days; contentDescription = Say.weekday(DayOfWeek.of(d))
                     background = a.box(if (d in w.days) ink.accent else 0, if (d in w.days) 0 else mix(ink.bg, ink.edge, .6f), 23); setOnClickListener { w = w.copy(days = if (d in w.days) w.days - d else w.days + d); fill() }
                 }, if (d == 1) 0 else 6, 0, WRAP, 1f) }, 10)
                 else put(a.row { put(a.body(Say.long(LocalDate.parse(w.date)), ink), 0, 0, WRAP, 1f); put(a.stepper("days from now", "", ink, if (LocalDate.parse(w.date).isAfter(Engine.currentDay())) ({ w = w.copy(date = LocalDate.parse(w.date).minusDays(1).toString()); fill() }) else null) { w = w.copy(date = LocalDate.parse(w.date).plusDays(1).toString()); fill() }, 8, WRAP) }, 10)
-                t("What time?")
+                head("What time?")
                 put(a.pills(listOf(false, true), w.at != null, { if (it) "A set time" else "Zawiya finds it" }) { set -> w = w.copy(at = if (set) 17 * 60 else null); fill() }, 8)
                 if (w.at == null) put(a.pills(listOf(0, 1, 2, 3), w.part, { listOf("Any", "Morning", "Afternoon", "Evening")[it] }) { w = w.copy(part = it); fill() }, 10)
                 else put(a.row { put(a.body("Prayer moves it if they meet", ink), 0, 0, WRAP, 1f); put(a.stepper("time", clock(w.at!!), ink, { w = w.copy(at = (w.at!! - 15).coerceAtLeast(0)); fill() }) { w = w.copy(at = (w.at!! + 15).coerceAtMost(23 * 60 + 45)); fill() }, 8, WRAP) }, 10)
