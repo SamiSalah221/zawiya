@@ -39,11 +39,12 @@ import java.io.File
 internal fun seen(v: View): List<View> = if (v.visibility != View.VISIBLE) emptyList() else listOf(v) + if (v is ViewGroup) (0 until v.childCount).flatMap { seen(v.getChildAt(it)) } else emptyList()
 
 /** Words that don't fit where they were put: shortened with dots, wider than their place, or missing part of their height. */
-internal fun cut(v: View): List<String> = seen(v).filterIsInstance<TextView>().filter { x ->
-    val l = x.layout; if (l == null || x.text.isEmpty()) return@filter false
+internal fun cut(v: View): List<String> = seen(v).filterIsInstance<TextView>().mapNotNull { x ->
+    val l = x.layout; if (l == null || x.text.isEmpty()) return@mapNotNull null
     val w = x.width - x.totalPaddingLeft - x.totalPaddingRight; val h = x.height - x.extendedPaddingTop - x.extendedPaddingBottom
-    l.lineCount > x.maxLines || l.height > h + 2 || (0 until l.lineCount).any { l.getEllipsisCount(it) > 0 || l.getLineWidth(it) > w + 2 }
-}.map { it.text.toString() }
+    val wide = (0 until l.lineCount).maxOf { l.getLineMax(it) }; val dots = (0 until l.lineCount).any { l.getEllipsisCount(it) > 0 }
+    if (x.maxLines in 1 until l.lineCount || l.height > h + 2 || dots || wide > w + 2) "${x.text.toString().replace("\n", " / ")} (${wide.toInt()} in $w wide, ${l.height} in $h high, ${l.lineCount} of ${x.maxLines} lines)" else null
+}
 
 /** Both widgets, drawn the way a home screen draws them, and what opens from them. */
 class WidgetTest : Phone() {
@@ -65,15 +66,16 @@ class WidgetTest : Phone() {
     private val smalls = listOf(130f to 102f, 203f to 102f, 276f to 102f, 203f to 220f, 269f to 51f, 554f to 51f)
 
     @Test fun everySizeInThreeLanguages() {
-        at("2026-12-29T16:20")
+        at("2026-12-29T16:20"); val bad = ArrayList<String>()
         for (l in listOf(Lang.EN, Lang.AR, Lang.UR)) {
             App.app.speak(l); Engine.timesChanged(); val side = if (l.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             // side by side or a list, depending on the letters
-            for ((w, h) in fives) { val v = five(w, h, "90_five_${l.id}_${w.toInt()}x${h.toInt()}"); assertEquals("nothing is cut at ${w}x$h in ${l.id}", emptyList<String>(), cut(v)); assertEquals(side, v.layoutDirection)
+            for ((w, h) in fives) { val v = five(w, h, "90_five_${l.id}_${w.toInt()}x${h.toInt()}"); cut(v).mapTo(bad) { "five ${w.toInt()}x${h.toInt()} ${l.id}: $it" }; assertEquals(side, v.layoutDirection)
                 val all = v.findViewById<ViewGroup>(R.id.five_all); val row = (0 until all.childCount).map(all::getChildAt).filter { it.findViewById<View>(R.id.five_star).visibility == View.VISIBLE }; assertEquals("the two he prayed have a star", 2, row.size)
                 if ((all as android.widget.LinearLayout).orientation == android.widget.LinearLayout.HORIZONTAL) assertEquals("Fajr is on the side the language starts from", l.rtl, all.getChildAt(0).left > all.getChildAt(4).left) }
-            for ((w, h) in smalls) { val v = small(w, h, "91_small_${l.id}_${w.toInt()}x${h.toInt()}"); assertEquals("nothing is cut at ${w}x$h in ${l.id}", emptyList<String>(), cut(v)); assertEquals(side, v.layoutDirection) }
+            for ((w, h) in smalls) { val v = small(w, h, "91_small_${l.id}_${w.toInt()}x${h.toInt()}"); cut(v).mapTo(bad) { "small ${w.toInt()}x${h.toInt()} ${l.id}: $it" }; assertEquals(side, v.layoutDirection) }
         }
+        assertTrue("nothing is cut\n${bad.joinToString("\n")}", bad.isEmpty())
     }
 
     @Test fun whatTheySay() {
@@ -81,14 +83,14 @@ class WidgetTest : Phone() {
         words(small(276f, 102f, "x")).let { assertTrue("$it", "Asr, until 5:29 PM" in it); assertTrue("$it", it.any { s -> s.startsWith("Maghrib in ") }) }
         words(small(130f, 102f, "x")).let { assertTrue("$it", it.any { s -> s.startsWith("Asr, until 5:29") } && "until Maghrib" in it) }
         val v = five(349f, 455f, "x"); words(v).let { assertTrue("$it", it.containsAll(listOf("Tuesday, 20 Rajab 1448", "Fajr", "6:02", "Sunrise", "7:31", "Isha", "6:43", "Iqamah 4:00"))) }; assertTrue(texts(v).any { it == "Asr, 3:11 PM. Until 5:29 PM. Iqamah 4:00" })
-        at("2026-12-29T09:00"); assertTrue(words(small(276f, 102f, "91_morning")).contains("Dhuhr, 12:30 PM")); five(349f, 220f, "90_morning")
-        at("2026-12-30T01:55"); pray("2026-12-29/isha"); assertTrue(words(small(203f, 220f, "91_last_third")).contains("The last third of the night")); five(349f, 220f, "90_night")
-        App.prefs.startedAt = t("2027-01-01T00:00"); at("2027-01-01T12:45"); words(five(276f, 337f, "90_friday_tall")).let { assertTrue("$it", "Jumu’ah" in it && it.any { s -> "12:30, 1:30, 2:40" in s }) }; assertTrue(words(five(349f, 220f, "90_friday")).any { "1:30" in it && "2:40" in it })
+        App.store.putPrayer("2026-12-29/dhuhr", Rec()); at("2026-12-29T09:00"); words(small(276f, 102f, "91_morning")).let { assertTrue("$it", "Dhuhr, 12:30 PM" in it) }; five(349f, 220f, "90_morning")
+        at("2026-12-30T01:55"); pray("2026-12-29/isha"); words(small(203f, 220f, "91_last_third")).let { assertTrue("$it", "The last third of the night" in it) }; five(349f, 220f, "90_night")
+        App.prefs.startedAt = t("2027-01-01T00:00"); at("2027-01-01T12:45"); words(five(276f, 337f, "90_friday_tall")).let { assertTrue("$it", "Jumu’ah" in it && it.any { s -> "12:30, 1:30, 2:40" in s }) }; words(five(349f, 220f, "90_friday")).let { assertTrue("$it", it.any { s -> "1:30" in s && "2:40" in s }) }
     }
 
     @Test fun onAJourneyAndDaysOff() {
         App.prefs.away = true; App.prefs.lat = 51.5074; App.prefs.lng = -.1278; Engine.timesChanged(); App.store.putPrayer("2026-12-29/dhuhr", Rec(Plan.LATER)); val d = Engine.slots(today)
-        App.fixedNow = d[1].adhan + 20 * 60_000; assertTrue(words(five(276f, 337f, "90_later")).contains("With Asr")); App.fixedNow = d[2].adhan + 20 * 60_000; assertTrue(words(small(276f, 102f, "91_joined")).any { it.startsWith("Dhuhr and Asr, until ") })
+        App.fixedNow = d[1].adhan + 20 * 60_000; words(five(276f, 337f, "90_later")).let { assertTrue("$it", "With Asr" in it) }; App.fixedNow = d[2].adhan + 20 * 60_000; words(small(276f, 102f, "91_joined")).let { assertTrue("$it", it.any { s -> s.startsWith("Dhuhr and Asr, until ") }) }
         App.prefs.away = false; App.prefs.masajid.first().let { App.prefs.lat = it.lat; App.prefs.lng = it.lng }; Engine.timesChanged(); at("2026-12-29T16:20"); App.prefs.restFrom = App.now() - 1
         val v = five(349f, 220f, "90_rest"); val all = v.findViewById<ViewGroup>(R.id.five_all); assertTrue("the times stay", words(v).contains("3:11")); assertTrue("and nothing is marked", (0 until 5).all { all.getChildAt(it).findViewById<View>(R.id.five_star).visibility != View.VISIBLE }); App.prefs.restFrom = 0
     }
@@ -144,18 +146,18 @@ class WidgetTest : Phone() {
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 1.3f) fun theLockOnASmallPhone() { App.prefs.arabicStep = 3; at("2026-12-29T15:12"); reachable(lockShot("96_lock_small_phone")) }
 }
 
-/** The main screens with the phone's text made larger, each with a picture. What's still cut goes in big_cut.txt, next to them. */
+/** The main screens with the phone's text made larger, each with a picture, and nothing on them cut. */
 @Config(fontScale = 1.3f)
 class BigTextTest : Phone() {
     private fun screens(n: String) {
         val left = StringBuilder(); fun look(v: View, s: String) { val c = cut(v); if (c.isNotEmpty()) left.append("$s: ${c.joinToString(" | ")}\n") }
         fun screen(tab: String, room: String?, s: String, tall: Float) { val a = main(tab, room); shot(a, "big_${n}_$s", tall); look(a.window.decorView, s)
             val bar = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() in setOf("Day", "Zawiya", "Phone", "Apps") && it.maxLines == 1 }; assertTrue("the bar on $s", bar.size >= 4 && bar.none { cut(it).isNotEmpty() }) }
-        screen(MainActivity.DAY, null, "day", 2.6f); screen(MainActivity.ZAWIYA, null, "zawiya", 1.8f); screen(MainActivity.PHONE, null, "phone", 1.4f); screen(MainActivity.APPS, null, "apps", 2.8f)
+        screen(MainActivity.DAY, null, "today", 2.6f); screen(MainActivity.ZAWIYA, null, "zawiya", 1.8f); screen(MainActivity.PHONE, null, "phone", 1.4f); screen(MainActivity.APPS, null, "apps", 2.8f)
         for ((t, r) in listOf(MainActivity.ZAWIYA to "prayers", MainActivity.ZAWIYA to "quran", MainActivity.ZAWIYA to "hearts", MainActivity.ZAWIYA to "adhkar after", MainActivity.ZAWIYA to "habits", MainActivity.ZAWIYA to "back", MainActivity.APPS to "masjid", MainActivity.APPS to "times", MainActivity.APPS to "day", MainActivity.APPS to "reading")) screen(t, r, r.replace(' ', '_'), if (r == "masjid") 2.8f else 1.7f)
         val a = main(); a.press("Add"); a.press("Something to do"); shot(a, "big_${n}_task"); look(a.window.decorView, "task")
         at("2026-12-29T15:12"); look(lockShot("big_${n}_lock"), "lock"); App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:25"); look(lockShot("big_${n}_oath"), "oath")
-        File(out, "big_${n}_cut.txt").writeText(left.toString().ifEmpty { "Nothing is cut.\n" })
+        assertTrue("nothing is cut\n$left", left.isEmpty())
     }
     @Test fun aLittleLarger() = screens("13")
     @Test @Config(fontScale = 2f) fun twiceAsLarge() = screens("20")

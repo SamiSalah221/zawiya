@@ -11,5 +11,7 @@ object Sizes {
 
     fun arabic(size: Float, step: Int): Float = size * ARABIC[step.coerceIn(0, 3)]
     fun meaning(size: Float, step: Int): Float = size * MEANING[step.coerceIn(0, 3)]
-    fun space(step: Int): Float = SPACE[step.coerceIn(0, 3)]
+    /** [pauses] is for ayat with the small marks for stopping, which stand high over their own line and would touch the one before. */
+    fun space(step: Int, pauses: Boolean = false): Float = SPACE[step.coerceIn(0, 3)] + if (pauses) .14f else 0f
+    fun pauses(s: CharSequence): Boolean = s.any { it in '\u06D6'..'\u06DB' }
 }

@@ -125,7 +125,8 @@ object Widgets {
     fun count(v: RemoteViews, id: Int, g: Glance, size: Float, around: String?, look: Pair<Tone, Tone>) {
         v.setViewVisibility(id, if (size > 0) View.VISIBLE else View.GONE)
         if (g.still) v.setTextViewText(id, (around ?: "%s").replace("%s", android.text.format.DateUtils.formatElapsedTime((g.next.adhan - g.at) / 1000)))
-        else v.setChronometer(id, SystemClock.elapsedRealtime() + (g.next.adhan - g.at), around, size > 0)
+        // the words first, so they're there from the first moment and not only once it ticks
+        else { v.setString(id, "setFormat", around); v.setChronometer(id, SystemClock.elapsedRealtime() + (g.next.adhan - g.at), around, size > 0) }
         if (size > 0) style(v, id, size, look) { it.gold }
     }
 

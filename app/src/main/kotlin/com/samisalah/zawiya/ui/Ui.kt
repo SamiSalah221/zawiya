@@ -100,7 +100,7 @@ fun Context.title(s: CharSequence, ink: Ink, size: Float = 28f) =
 fun Context.arabic(s: CharSequence, color: Int, size: Float = 25f, center: Boolean = false) = label(s, Sizes.arabic(size, App.prefs.arabicStep), color, ARABIC) {
     textDirection = View.TEXT_DIRECTION_RTL; gravity = if (center) Gravity.CENTER_HORIZONTAL else Gravity.START
     textAlignment = if (center) View.TEXT_ALIGNMENT_CENTER else View.TEXT_ALIGNMENT_TEXT_START
-    setLineSpacing(0f, Sizes.space(App.prefs.arabicStep)); textLocale = java.util.Locale("ar"); breakStrategy = android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED
+    setLineSpacing(0f, Sizes.space(App.prefs.arabicStep, Sizes.pauses(s))); textLocale = java.util.Locale("ar"); breakStrategy = android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED
 }
 
 /** The phone's own text size, and 1 when it's plain. */
