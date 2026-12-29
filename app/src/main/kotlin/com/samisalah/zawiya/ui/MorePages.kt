@@ -75,6 +75,7 @@ internal class MorePages(private val a: MainActivity) {
         }, 14)
         section("With thanks to")
         page.put(small("The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Amiri and Alexandria.", ink), 6)
+        page.put(small("The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.", ink), 8)
     }
 
     private fun web(url: String) = try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: Exception) { a.copy(url, "No browser here, so the link is copied.") }

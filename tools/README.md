@@ -16,3 +16,14 @@ python3 tools/adhkar.py path/to/that/folder
 ```
 
 `look.py` prints any hadith with its gradings: from inside that folder, `python3 path/to/look.py bukhari:6306 muslim:2723`.
+
+# How the city list is made
+
+`cities.py` writes `app/src/main/assets/cities.txt`, the list behind the city search. It keeps places of about 5,000 people and up from [GeoNames](https://www.geonames.org) (CC BY 4.0), with Arabic names where there are any. The top of the script says what it reads, how the file is laid out, and which Arabic names were corrected by hand. A wrong name is one line in `BETTER`.
+
+```
+pip install geonamescache && npm pack cities.json
+python3 -I tools/cities.py path/to/geonamescache/data path/to/admin1.json app/src/main/assets/cities.txt
+```
+
+With the `places.zip` of [Salati](https://github.com/abujneeh/salati) as one more argument it finds a few more Arabic names. The list in the app was made with it.

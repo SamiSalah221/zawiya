@@ -46,12 +46,19 @@ data class Row(val adhan: List<LocalTime>, val iqamah: List<LocalTime>, val sunr
 enum class Method(val id: String, val label: String, val fajr: Double, val isha: Double, /** Minutes after Maghrib, where a method sets Isha that way. */ val ishaMin: Int = 0) {
     MASJID("masjid", "Fajr 18°, Isha 15°", 18.0, 15.0), MWL("mwl", "Muslim World League", 18.0, 17.0), ISNA("isna", "ISNA", 15.0, 15.0),
     MAKKAH("makkah", "Umm al-Qura", 18.5, 0.0, 90), EGYPT("egypt", "Egypt", 19.5, 17.5), KARACHI("karachi", "Karachi", 18.0, 18.0),
-    /** Follows the seasons, with angles that soften far from the equator. */ MOON("moonsighting", "Moonsighting", 18.0, 18.0);
+    /** Follows the seasons, with angles that soften far from the equator. */ MOON("moonsighting", "Moonsighting", 18.0, 18.0),
+    /**
+     * What Diyanet publishes for Turkey. It adds a margin of a few minutes to most times, and the ones here are the adhan library's own for Turkey: sunrise
+     * 7 earlier, Dhuhr 5 later, Asr 4, Maghrib 7 (github.com/batoulapps/adhan-js, src/CalculationMethod.ts, Turkey(), in version 4.4.6). The same library
+     * calls it an approximation that fits less well outside Turkey.
+     */
+    TURKEY("turkey", "Diyanet", 18.0, 17.0);
 
     companion object {
         fun of(id: String): Method = entries.firstOrNull { it.id == id } ?: MASJID
         /** A first guess from the country the phone is in, by the regions these methods are usually given for. The person checks it against their own masjid. */
-        fun near(country: String): Method = when (country.lowercase()) {
+        fun near(country: String, /** Someone who reads in Turkish starts on Diyanet's, wherever they live. */ lang: String = ""): Method = if (lang == "tr") TURKEY else when (country.lowercase()) {
+            "tr" -> TURKEY
             "us", "ca" -> ISNA
             "gb", "ie" -> MOON
             "sa", "ae", "qa", "bh", "kw", "om", "ye" -> MAKKAH
@@ -109,6 +116,7 @@ class Timetable(private val rows: Map<LocalDate, Row>, private val jumuah: List<
         /** Used on days no timetable covers. */
         private fun calc(d: LocalDate, lat: Double, lng: Double, m: Method, laterAsr: Boolean): PrayerTimes {
             val p = if (m == Method.MOON) com.batoulapps.adhan.CalculationMethod.MOON_SIGHTING_COMMITTEE.parameters else if (m.ishaMin > 0) CalculationParameters(m.fajr, m.ishaMin) else CalculationParameters(m.fajr, m.isha)
+            if (m == Method.TURKEY) p.methodAdjustments = com.batoulapps.adhan.PrayerAdjustments(0, -7, 5, 4, 7, 0)
             p.madhab = if (laterAsr) Madhab.HANAFI else Madhab.SHAFI
             return PrayerTimes(Coordinates(lat, lng), DateComponents(d.year, d.monthValue, d.dayOfMonth), p)
         }

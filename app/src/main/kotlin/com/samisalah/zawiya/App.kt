@@ -12,6 +12,7 @@ import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.data.Prefs
 import com.samisalah.zawiya.data.Store
+import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Notes
@@ -27,6 +28,7 @@ class App : Application() {
         prefs.settle { Engine.shipped.firstOrNull()?.first }
         if (prefs.startedAt == 0L) prefs.startedAt = now()
         named = Words.lang; Notes.channels(this)
+        AtMasjid.wake(this)
         Beat.schedule(this)
     }
 

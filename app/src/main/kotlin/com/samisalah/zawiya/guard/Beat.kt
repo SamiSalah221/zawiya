@@ -12,6 +12,7 @@ import android.content.Intent
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Block
+import com.samisalah.zawiya.core.Calls
 import com.samisalah.zawiya.core.Entry
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.MIN
@@ -50,7 +51,7 @@ object Notes {
         NotificationChannel(REPORT, t("Day report"), NotificationManager.IMPORTANCE_DEFAULT),
         NotificationChannel(UPDATE, t("Updates"), NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
         NotificationChannel(LOG, t("Prayer log for Unload"), NotificationManager.IMPORTANCE_LOW),
-    ))
+    ) + MasjidNotes.channels())
 
     private fun open(c: Context, tab: String): PendingIntent = PendingIntent.getActivity(
         c, tab.hashCode(), Intent(c, MainActivity::class.java).putExtra("tab", tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -67,8 +68,8 @@ object Notes {
         nm(c).notify(ID_PRAYER, base(c, PRAYER).setContentTitle(t(title)).setContentText(t(text))
             .setCategory(Notification.CATEGORY_ALARM).setContentIntent(open(c, "today")).build())
 
-    fun adhan(c: Context, title: String, text: String) =
-        nm(c).notify(ID_ADHAN, base(c, ADHAN).setContentTitle(t(title)).setContentText(t(text)).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
+    fun adhan(c: Context, title: String, text: String, ch: String = ADHAN) =
+        nm(c).notify(ID_ADHAN, base(c, ch).setContentTitle(t(title)).setContentText(t(text)).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
 
     fun before(c: Context, title: String, text: String) =
         nm(c).notify(ID_BEFORE, base(c, BEFORE).setContentTitle(t(title)).setContentText(t(text)).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
@@ -126,6 +127,7 @@ object Beat {
         if (App.prefs.nudges) nudge(now).map { it.s }.filter { it > now }.minOrNull()?.let(times::add)
         for (t in listOf(App.prefs.focusUntil, App.prefs.scrollUntil)) if (t > now) times += t
         times += windAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
+        times += AtMasjid.times(c, now)
         // keeps the hidden apps right even if the lock service was switched off
         if (Owner.active(c)) times += now + 15 * MIN
         // network time and the phone's own clock can differ, and alarms use the phone's clock
@@ -173,9 +175,10 @@ object Beat {
             is Gate.Open -> Unit
         }
         val calls = App.prefs.placed && !Engine.resting
-        if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") }?.let {
-            Notes.adhan(c, it.label, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first())))
+        if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") && Calls.sounds(it, App.prefs.skipAdhan) }?.let {
+            Notes.adhan(c, it.label, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first())), if (App.prefs.fajrOwn && it.prayer.id == "fajr") MasjidNotes.FAJR else Notes.ADHAN)
         }
+        AtMasjid.beat(c, now)
         // Fajr is left out, since he may be asleep
         if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
             if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
