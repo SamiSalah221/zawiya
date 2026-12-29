@@ -60,65 +60,7 @@ import java.time.LocalDate
 import java.util.TimeZone
 
 /** Walks real days through the app's own storage and screens, and saves a picture of each screen. */
-@RunWith(RobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h914dp-notlong-420dpi")
-class PhoneTest {
-    private val out = File("build/shots").apply { mkdirs() }
-    private val host = object : LockView.Host { override fun changed() = Unit; override fun openAllowed(which: Apps.Tool, to: Spot?) = Unit }
-    private val today: LocalDate = LocalDate.parse("2026-12-29")
-    private val ICC = Masjid("ICC Tempe", 33.4240604, -111.9369396, 120)
-
-    @Before fun setUp() {
-        TimeZone.setDefault(TimeZone.getTimeZone("America/Phoenix"))
-        App.prefs.startedAt = t("2026-12-29T00:00"); App.prefs.masajid = listOf(ICC); App.prefs.method = Method.MASJID
-        Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget()
-        at("2026-12-29T14:00")
-        for (p in listOf("fajr", "dhuhr")) pray("2026-12-29/$p")
-    }
-
-    @After fun tearDown() { App.app.speak(Lang.EN); App.fixedNow = null; Engine.live = null; Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget() }
-
-    private fun at(s: String) { App.fixedNow = t(s); Engine.tripsChanged() }
-    private fun pray(k: String, how: String = "mosque") = App.store.putPrayer(k, Rec(if (how == "mosque") Plan.MASJID else Plan.HOME, doneAt = App.now(), how = how))
-    private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(450))
-
-    private fun save(v: View, name: String, tall: Float = 1f) {
-        settle()
-        val m = RuntimeEnvironment.getApplication().resources.displayMetrics
-        val h = (m.heightPixels * tall).toInt()
-        v.measure(View.MeasureSpec.makeMeasureSpec(m.widthPixels, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
-        v.layout(0, 0, m.widthPixels, h)
-        val b = Bitmap.createBitmap(m.widthPixels, h, Bitmap.Config.ARGB_8888)
-        v.draw(Canvas(b))
-        File(out, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
-
-    private fun lockShot(name: String, metres: Float? = null, since: Long = App.now(), then: (LockView) -> Unit = {}): LockView {
-        val l = Engine.lock() ?: error("not locked at $name")
-        return LockView(RuntimeEnvironment.getApplication(), host).also { it.update(l, metres, since); then(it); save(it, name) }
-    }
-
-    private fun texts(v: View): List<String> = when (v) {
-        is TextView -> listOf(v.text.toString())
-        is ViewGroup -> listOfNotNull(v.contentDescription?.toString()) + (0 until v.childCount).flatMap { texts(v.getChildAt(it)) }
-        else -> listOfNotNull(v.contentDescription?.toString())
-    }
-
-    /** The top thing on the screen wins, the way a finger would find it. */
-    private fun tap(v: View, s: String): Boolean {
-        if (v is ViewGroup && (v.childCount - 1 downTo 0).any { tap(v.getChildAt(it), s) }) return true
-        return v.isClickable && (v.contentDescription?.startsWith(s) == true || (v as? TextView)?.text?.toString() == s) && v.performClick()
-    }
-    private fun find(v: View, f: (View) -> Boolean): View? = if (f(v)) v else (v as? ViewGroup)?.let { g -> (g.childCount - 1 downTo 0).firstNotNullOfOrNull { find(g.getChildAt(it), f) } }
-
-    private fun Activity.shows(s: String) = texts(window.decorView).any { s in it }
-    private fun Activity.press(s: String) { settle(); assertTrue("nothing to tap called \"$s\" in ${texts(window.decorView).filter { it.length < 60 }.distinct().take(80)}", tap(window.decorView, s)); settle() }
-    private fun Activity.type(s: String) { (find(window.decorView) { it is EditText } as EditText).setText(s) }
-    private fun shot(a: Activity, name: String, tall: Float = 1f) = save(a.window.decorView, name, tall)
-    private fun main(tab: String = MainActivity.DAY, room: String? = null): MainActivity =
-        Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", tab)).setup().get().also { if (room != null) it.open(room); settle() }
-
+class PhoneTest : Phone() {
     // ---- the lock ----
 
     @Test fun masjidDay() {
