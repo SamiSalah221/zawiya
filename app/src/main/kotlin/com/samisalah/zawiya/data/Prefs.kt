@@ -295,9 +295,6 @@ class Prefs(ctx: Context) {
     /** How many prayer times in a row it was on but not running. */
     var lockGone: Int get() = p.getInt("lockGone", 0); set(v) = p.edit().putInt("lockGone", v).apply()
 
-    companion object {
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since",
-            "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone")
     // widgets and reading size
     /** "night" is solid, "clear" lets the wallpaper through, and "phone" is light by day and dark by night. */
     var widgetLook: String get() = p.getString("widgetLook", "night") ?: "night"; set(v) = p.edit().putString("widgetLook", v).apply()
@@ -308,8 +305,7 @@ class Prefs(ctx: Context) {
     var meaningStep: Int get() = p.getInt("meaningStep", Sizes.START); set(v) = p.edit().putInt("meaningStep", v).apply()
 
     companion object {
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "widgetShown")
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "liveAt", "liveTried")
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",
