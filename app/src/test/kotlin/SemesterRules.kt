@@ -110,7 +110,7 @@ fun semesterRules() {
         eq(r.classes.size to r.once.map { it.course.title }, 0 to listOf("Final exam"), "only the one that needs a look"); eq(r.once[0].findings[0].let { it.whenever to it.how.substringBefore(", some") }, "On Dec 10." to "Step out for about 10 minutes", "one day")
         val o = Term0(osl, 59.91, 10.75, "2026-06-01", "2026-06-30", Method.MWL).week("Kitchen shift", "FS", "20:00", "04:00").week("Rowing", "MW", "20:00", "22:00"); val q = o.check(); slow(o, q, "Oslo"); eq(q.missing, 0, "times all June"); eq(q.of("Rowing").fit, Semester.Fit.FINE, "a long evening")
         eq(q.of("Kitchen shift").findings.filter { it.fit == Semester.Fit.PLAN }.map { it.prayer }.toSet(), setOf(Prayer.MAGHRIB, Prayer.ISHA, Prayer.FAJR), "a short night inside one shift")
-        val t = Term0(osl, 69.65, 18.95, "2026-05-01", "2026-06-30", Method.MWL).week("Rowing", "MW", "21:00", "23:00").check(); check(t.missing > 30 && "could be checked" in t.summary) { "the sun doesn't set, and it says so: ${t.missing}, ${t.summary}" }
+        val t = Term0(osl, 69.65, 18.95, "2026-05-01", "2026-06-30", Method.MWL).week("Rowing", "MW", "10:00", "11:00").check(); check(t.missing > 30 && "could be checked" in t.summary) { "the sun doesn't set, and it says so: ${t.missing}, ${t.summary}" }
         val m = Term0(osl, 69.65, 18.95, "2026-12-01", "2026-12-20", Method.MOON).week("Rowing", "MW", "21:00", "23:00").check(); eq(m.classes.size, 1, "or rise")
     }
 
