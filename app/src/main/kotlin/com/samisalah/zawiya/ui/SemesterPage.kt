@@ -54,7 +54,7 @@ internal class SemesterPage(private val a: MainActivity) {
     /** A new answer is in. Someone in the middle of writing isn't interrupted. */
     private fun fresh() { if (!a.isDestroyed && (a.sheets.showing || a.currentFocus !is EditText)) a.draw(true) }
     private fun color(f: Semester.Fit) = when (f) { Semester.Fit.PLAN -> CORAL; Semester.Fit.TIGHT -> ink.gold; else -> c(3) }
-    private fun wait() = page.put(a.body(if (Semesters.failed) "Zawiya couldn’t read your calendars just now. Try again in a minute." else "Going through every day of it.", ink), 26)
+    private fun waiting() = page.put(a.body(if (Semesters.failed) "Zawiya couldn’t read your calendars just now. Try again in a minute." else "Going through every day of it.", ink), 26)
 
     // ---- the answer ----
 
@@ -64,7 +64,7 @@ internal class SemesterPage(private val a: MainActivity) {
             head("Your semester", "Every class or shift ahead, held up against every prayer.")
             if (!p.placed) { page.put(body("First Zawiya needs to know where you pray.", ink), 22); page.put(button("Use my location", ink, true) { locate() }, 18); page.put(button("Add my masjid instead", ink, false) { places.masjid(null) }, 12); return }
             if (!Calendars.any(this) && p.classes.isEmpty()) { empty(); return }
-            val r = Semesters.term(this, ::fresh); if (r == null) { wait(); return }
+            val r = Semesters.term(this, ::fresh); if (r == null) { waiting(); return }
             page.put(title(if (r.classes.isEmpty()) "Nothing repeats in these dates." else r.summary, ink, 24f), 24)
             page.put(link(t("Checked {0} to {1}. Change the dates", Say.short(r.from), Say.short(r.to)), ink) { dates() }, 2, WRAP)
             val by = r.classes.groupBy { it.fit }
@@ -75,10 +75,11 @@ internal class SemesterPage(private val a: MainActivity) {
                 page.put(item(t("{0} with room for every prayer", if (l.all { it.course.work }) Reports.plural(l.size, "shift") else Reports.plural(l.size, "class")), if (unfolded) "Tap to fold them away" else "Tap to see them", ink, DoorIcon(this, R.drawable.ic_check, c(3), INK, 46)) { unfolded = !unfolded; draw(true) }, 24)
                 if (unfolded) l.forEach { j -> page.put(item(j.course.title, j.course.line, ink) { open(CLASS + j.course.id) }, 2) }
             }
-            if (r.fridays) page.put(item("Add your Jumu’ah times", "Then Fridays are checked too", ink, DoorIcon(this, R.drawable.ic_prayers, c(4), INK, 46)) { open("masjid") }, 14)
+            if (r.fridays && p.semesterJumuah) page.put(item("Add your Jumu’ah times", "Then Fridays are checked too", ink, DoorIcon(this, R.drawable.ic_prayers, c(4), INK, 46)) { open("masjid") }, 14)
             page.put(button("Type a class in", ink, false, "Good for trying out a schedule before you sign up") { form(null) }, 24)
+            if (p.masajid.isNotEmpty()) page.put(switch("Check Jumu’ah", "Turn it off if you pray Dhuhr on Fridays", p.semesterJumuah) { p.semesterJumuah = it; draw(true) }, 14)
             if (r.left > 0) page.put(link(t("{0} left out. Bring back", Reports.plural(r.left, "thing")), ink) { p.semesterOut = emptySet(); draw(true) }, 10, WRAP)
-            if (r.missing > 0) page.put(small(t("There were {0} when the sun doesn’t rise or set where you are. Ask your masjid how they pray on those.", Reports.plural(r.missing, "day")), ink), 16)
+            if (r.missing > 0) page.put(small(t("There are {0} when the sun doesn’t rise or set where you are. Ask your masjid how they pray on those.", Reports.plural(r.missing, "day")), ink), 16)
             if (p.away) p.masajid.firstOrNull()?.let { page.put(small(t("You’re away from home, so this goes by {0}. If your phone is on another time zone, look again when you’re back.", it.name), ink), 16) }
             page.put(small("Prayer times months ahead are worked out from the sun, so your masjid’s can be a few minutes off from these.", ink), 16)
         }
@@ -103,7 +104,7 @@ internal class SemesterPage(private val a: MainActivity) {
     private fun card(j: Semester.Judged) = with(a) {
         page.put(card(ink) {
             isClickable = true; isFocusable = true; foreground = press(); setOnClickListener { open(CLASS + j.course.id) }
-            contentDescription = (listOf(t("{0}. {1}", j.course.title, j.course.line)) + j.hard.map { "${it.what} ${it.whenever} ${it.how}" }).joinToString(". ")
+            contentDescription = t("{0}. {1}", j.course.title, j.course.line) + ". " + j.hard.joinToString(" ") { "${it.what} ${it.whenever} ${it.how}" }
             put(row { put(DoorIcon(a, R.drawable.ic_calendar, color(j.fit), INK, 46), 0, WRAP); put(col { put(label(j.course.title, 18f, ink.text, BOLD)); put(small(j.course.line, ink), 1) }, 14, 0, WRAP, 1f); put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20)) })
             j.hard.take(3).forEach { finding(it, 14) }
             if (j.hard.size > 3) put(small(t("And {0} more", j.hard.size - 3), ink), 12)
@@ -115,7 +116,7 @@ internal class SemesterPage(private val a: MainActivity) {
     private fun one(id: String) {
         with(a) {
             val r = Semesters.term(this, ::fresh); val j = r?.find(id)
-            if (j == null) { head("Your semester"); if (r == null) wait() else page.put(body("That one isn’t in these dates.", ink), 26); return }
+            if (j == null) { head("Your semester"); if (r == null) waiting() else page.put(body("That one isn’t in these dates.", ink), 26); return }
             val k = j.course; val asks = j.hard.filter { it.ask }; val typed = App.prefs.classes.firstOrNull { it.key == id }
             head(k.title, k.line); if (!k.once) page.put(small(k.span, ink), 2)
             if (j.hard.isEmpty()) page.put(label("Every prayer has room.", 19f, ink.text, BOLD), 22)
@@ -136,7 +137,7 @@ internal class SemesterPage(private val a: MainActivity) {
         }
     }
 
-    /** The prayer's time moving through the term behind a class that doesn't move. */
+    /** The prayer's time moving through the term, against a class that doesn't move. */
     private fun picture(r: Semester.Term, j: Semester.Judged) {
         val all = (j.hard + j.findings).filter { !it.jumuah }.map { it.prayer }.distinct(); if (j.course.once || all.isEmpty()) return
         val now = seen?.takeIf { it.first == j.course.id && it.second in all }?.second ?: all[0]; val pic = Semester.picture(r, j, now); if (pic.weeks.size < 2) return
@@ -145,7 +146,7 @@ internal class SemesterPage(private val a: MainActivity) {
             page.put(card(ink) {
                 setPaddingRelative(dp(14), dp(16), dp(14), dp(14)); put(TermView(this@with, pic))
                 fun key(color: Int, w: String) = put(row { put(View(a).apply { background = box(color, 0, 3) }, 0, dp(12), dp(12)); put(small(w, ink), 9, 0, WRAP, 1f) }, 6)
-                put(View(a), 4, FILL, 1); key(TermView.BAND, t("When {0} can be prayed", now.label)); key(TermView.CLASS, if (j.course.work) "Your shift" else "Your class"); if (pic.weeks.any { it.fit == Semester.Fit.PLAN }) key(CORAL, "Weeks when it covers all of it")
+                put(View(a), 4, FILL, 1); key(TermView.CLASS, if (j.course.work) "Your shift, week by week" else "Your class, week by week"); if (pic.weeks.any { it.fit != Semester.Fit.PLAN }) key(ink.gold, t("The time for {0}", now.label)); if (pic.weeks.any { it.fit == Semester.Fit.PLAN }) key(CORAL, "Weeks when all of it is covered")
             }, 12)
         }
     }
@@ -165,7 +166,7 @@ internal class SemesterPage(private val a: MainActivity) {
             head(if (boss) "Write to my manager" else "Write to the professor", "Change anything you like. Zawiya never sends it, you do.")
             var d = drafts[key]
             if (d == null) {
-                val r = Semesters.term(this, ::fresh); if (r == null) { wait(); return }
+                val r = Semesters.term(this, ::fresh); if (r == null) { waiting(); return }
                 val w = r.find(x.substringAfter('/'))?.let { Letter.write(it, boss, en) }; if (w == null) { page.put(body("There’s nothing to ask about this one anymore.", ink), 26); return }
                 d = Draft(w.subject, w.body); drafts[key] = d
             }
@@ -243,7 +244,7 @@ internal class SemesterPage(private val a: MainActivity) {
     private companion object { const val CLASS = "semester/class/"; const val LETTER = "semester/letter/"; const val LONG = 44L }
 }
 
-/** Weeks across, hours down. The band is when a prayer can be prayed, and the blocks are the class. */
+/** Weeks across, hours down. The class stays where it is, and the prayer moves through it. */
 @SuppressLint("ViewConstructor")
 internal class TermView(c: Context, private val pic: Semester.Picture) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val weeks = pic.weeks
@@ -262,17 +263,10 @@ internal class TermView(c: Context, private val pic: Semester.Picture) : View(c)
         fun y(m: Int) = (m.coerceIn(lo, hi) - lo) / (hi - lo).toFloat() * h
         // time reads the way the language does
         fun x(i: Int) = if (RTL) width - side - (i + 1) * cw else side + i * cw
-        p.color = BAND
-        weeks.forEachIndexed { i, w -> g.drawRect(x(i), y(w.adhan), x(i) + cw + .5f, y(w.ends), p) }
-        p.color = Night.gold
-        weeks.forEachIndexed { i, w -> for (m in listOf(w.adhan, w.ends)) if (m in lo..hi) g.drawRect(x(i), y(m) - dp, x(i) + cw + .5f, y(m) + dp, p) }
-        p.color = mix(Night.panel, Night.soft, .35f)
-        for (m in listOf(pic.start, pic.end)) g.drawRect(if (RTL) 0f else side, y(m) - dp / 2, if (RTL) width - side else width.toFloat(), y(m) + dp / 2, p)
-        val bar = minOf(cw * .62f, 20 * dp)
-        weeks.forEachIndexed { i, w -> if (w.held) {
-            val l = x(i) + (cw - bar) / 2; p.color = Night.panel; g.drawRoundRect(l - 1.5f * dp, y(pic.start) - 1.5f * dp, l + bar + 1.5f * dp, y(pic.end) + 1.5f * dp, 4 * dp, 4 * dp, p)
-            p.color = if (w.fit == Semester.Fit.PLAN) CORAL else CLASS; g.drawRoundRect(l, y(pic.start), l + bar, y(pic.end), 3 * dp, 3 * dp, p)
-        } }
+        val gap = 1.5f * dp; val bar = minOf(cw * .56f, 16 * dp); val r = 3 * dp
+        p.color = CLASS
+        weeks.forEachIndexed { i, w -> if (w.held) g.drawRoundRect(x(i) + gap / 2, y(pic.start), x(i) + cw - gap / 2, y(pic.end), r, r, p) }
+        weeks.forEachIndexed { i, w -> val l = x(i) + (cw - bar) / 2; p.color = if (w.fit == Semester.Fit.PLAN) CORAL else Night.gold; g.drawRoundRect(l, y(w.adhan), l + bar, y(w.ends), r, r, p) }
         p.color = Night.soft; p.textAlign = if (RTL) Paint.Align.RIGHT else Paint.Align.LEFT; val edge = if (RTL) width.toFloat() else 0f; val mid = (p.descent() + p.ascent()) / 2
         g.drawText(a, edge, (y(pic.start) - mid).coerceAtLeast(p.textSize), p); g.drawText(b, edge, (y(pic.end) - mid).coerceAtLeast(y(pic.start) - mid + p.textSize * 1.1f), p)
         // a date now and then, as many as fit
@@ -280,5 +274,5 @@ internal class TermView(c: Context, private val pic: Semester.Picture) : View(c)
         weeks.forEachIndexed { i, w -> if (i % 4 == 0) { val s = Say.short(w.date); val n = p.measureText(s); val from = if (RTL) x(i) + cw else x(i)
             if (if (RTL) from <= free && from - n >= 0 else from >= free && from + n <= width) { g.drawText(s, from, height - 4 * dp, p); free = if (RTL) from - n - 10 * dp else from + n + 10 * dp } } }
     }
-    companion object { val BAND = mix(Night.panel, Night.gold, .34f); val CLASS = 0xFF7DBDE0.toInt() }
+    companion object { val CLASS = mix(Night.panel, 0xFF7DBDE0.toInt(), .42f) }
 }

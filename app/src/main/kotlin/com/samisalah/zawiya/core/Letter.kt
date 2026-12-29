@@ -17,9 +17,9 @@ object Letter {
     /** Every sentence once, in English or in the person's language. */
     private class Pen(val english: Boolean) {
         fun t(s: String, vararg a: Any?): String = if (!english) com.samisalah.zawiya.core.t(s, *a) else Regex("\\{(\\d)}").replace(s) { m -> a.getOrNull(m.groupValues[1].toInt())?.toString() ?: m.value }
-        private val day = DateTimeFormatter.ofPattern("MMMM d", Locale.US); private val hour = DateTimeFormatter.ofPattern(if (Words.h24 ?: Words.lang.h24) "H:mm" else "h:mm a", Locale.US)
+        private val day = DateTimeFormatter.ofPattern("MMMM d", Locale.US); private val h24 = Words.h24 ?: Words.lang.h24
         fun date(d: LocalDate): String = if (english) d.format(day) else Say.short(d)
-        fun clock(x: LocalTime): String = if (english) x.format(hour) else Say.clock(x)
+        fun clock(x: LocalTime): String = if (!english) Say.clock(x) else if (h24) String.format(Locale.US, "%d:%02d", x.hour, x.minute) else String.format(Locale.US, "%d:%02d", (x.hour + 11) % 12 + 1, x.minute) + if (x.hour < 12) " AM" else " PM"
         fun range(a: LocalTime, b: LocalTime) = if (english) t("{0} to {1}", if ((a.hour < 12) == (b.hour < 12) && a < b) clock(a).substringBefore(' ') else clock(a), clock(b)) else Semester.range(a, b)
         fun count(n: Int, w: String) = if (english) (if (n == 1) "1 $w" else "$n ${w}s") else Reports.plural(n, w)
         fun both(l: List<String>) = if (l.size < 2) l.firstOrNull() ?: "" else t("{0} and {1}", l.dropLast(1).joinToString(", "), l.last())

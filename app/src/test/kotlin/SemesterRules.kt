@@ -37,17 +37,17 @@ fun semesterRules() {
     // ---- which events are one class ----
     run {
         val x = Term0(phx, 33.45, -112.07, "2026-08-20", "2026-12-04")
-        x.week("Data Structures", "M", "15:00", "16:15").week("data  structures ", "W", "15:00", "16:15"); x.one("Data Structures", d("09-11"), "15:00", "16:15"); x.one("Data Structures", d("12-03"), "17:00", "19:00")
+        x.week("Art History", "M", "15:00", "16:15").week("art  history ", "W", "15:00", "16:15"); x.one("Art History", d("09-11"), "15:00", "16:15"); x.one("Art History", d("12-03"), "17:00", "19:00")
         x.week("BIO 210: Cells", "T", "09:00", "10:00", last = "2026-10-01").week("BIO 210: Genes", "T", "09:00", "10:00", first = "2026-10-02").week("BIO 210 Lab", "T", "11:00", "12:00")
         var n = 0; var w = d("08-20"); while (w < d("12-04")) { n++; x.one("Seminar, week $n", w, "10:00", "10:50"); w = w.plusDays(7) }
         x.week("Drawing (30122)", "F", "09:00", "09:50").week("Dhuhr", "MTWRF", "13:00", "13:15").week("Friday Prayer", "F", "13:00", "14:00").week("Calculus 1", "R", "13:00", "13:50").week("Calculus 2", "R", "14:00", "14:50")
         x.events += Event("Reading week", Timetable.at(d("10-12"), LocalTime.MIN, phx), Timetable.at(d("10-17"), LocalTime.MIN, phx), allDay = true); x.events += Event("Essay", 5, 5, due = true)
         val c = Semester.courses(x.events, phx); fun of(t: String) = c.filter { it.title == t }
-        eq(c.map { it.title }.toSet(), setOf("Data Structures", "BIO 210", "BIO 210 Lab", "Seminar", "Drawing (30122)", "Calculus 1", "Calculus 2"), "one name for each class, and no prayers, deadlines or whole days")
-        val ds = c.filter { Clear.plain(it.title) == "data structures" }; eq(ds.map { it.once }, listOf(false, true, true), "one extra meeting stands on its own"); eq(ds[0].line, "Mon and Wed, 3:00 to 4:15 PM", "how it reads"); eq(ds[0].span, "Aug 24 to Dec 2", "first and last")
+        eq(c.map { it.title }.toSet(), setOf("Art History", "BIO 210", "BIO 210 Lab", "Seminar", "Drawing (30122)", "Calculus 1", "Calculus 2"), "one name for each class, and no prayers, deadlines or whole days")
+        val ds = c.filter { Clear.plain(it.title) == "art history" }; eq(ds.map { it.once }, listOf(false, true, true), "one extra meeting stands on its own"); eq(ds[0].line, "Mon and Wed, 3:00 to 4:15 PM", "how it reads"); eq(ds[0].span, "Aug 24 to Dec 2", "first and last")
         eq(of("BIO 210").single().meets.size, 15, "the same course code at the same time is one class"); eq(of("Seminar").single().meets.size, 16, "so are numbered weeks")
         eq(ds.last().line, "Dec 3, 5:00 to 7:00 PM", "once"); eq(Semester.range(LocalTime.of(11, 0), LocalTime.of(12, 15)), "11:00 AM to 12:15 PM", "over noon")
-        eq(listOf("Jumu’ah at the center", "Isha", "Salah", "Friday prayer", "Asr prayer").map(Semester::isPrayer), List(5) { true }, "prayers on a calendar"); eq(listOf("Office hours with Dr. Salah", "Prayer in world religions", "Study with Isha", "ASR 101").map(Semester::isPrayer), listOf(false, false, false, true), "names and courses aren't, mostly")
+        eq(listOf("Jumu’ah at the center", "Isha", "Salah", "Friday prayer", "Asr prayer").map(Semester::isPrayer), List(5) { true }, "prayers on a calendar"); eq(listOf("Prayer shawl knitting circle", "Prayer in world religions", "Study with Isha", "ASR 101").map(Semester::isPrayer), listOf(false, false, false, true), "names and courses aren't, mostly")
     }
 
     // ---- fall in Phoenix, no clock change ----
@@ -122,10 +122,11 @@ fun semesterRules() {
 
     // ---- the email ----
     run {
-        val x = Term0(nyc, 40.71, -74.0, "2026-08-27", "2026-12-20").week("World History", "TR", "16:15", "18:05", last = "2026-12-08").week("Work", "MTWRF", "09:00", "17:00").week("Biology", "F", "12:00", "13:05", last = "2026-12-08"); val r = x.check(); val h = Letter.write(r.of("World History"), false)!!
+        val x = Term0(nyc, 40.71, -74.0, "2026-08-27", "2026-12-20").week("World History", "TR", "16:15", "18:05", last = "2026-12-08", off = listOf("2026-11-24", "2026-11-26")).week("Biology", "F", "12:00", "13:05", last = "2026-12-08"); val r = x.check(); val h = Letter.write(r.of("World History"), false)!!
         eq(h.subject, "A small request about World History", "its subject"); for (w in listOf("Dear Professor [last name],", "My name is [your name], and I’m in World History, Tuesday and Thursday, 4:15 to 6:05 PM.", "From November 3 to December 8, on 9 days, the time for the sunset prayer (Maghrib) falls during class.", "The days are November 3, November 5,", "stepped out quietly for about 10 minutes on those days?", "I’ll keep up with anything I miss.", "Thank you for your time,\n[your name]")) check(w in h.body) { "missing \"$w\" in:\n${h.body}" }
         val b = Letter.write(r.of("Biology"), false)!!.body; for (w in listOf("a weekly prayer at the mosque, at 1:00 PM", "I’d need to leave at 12:45 PM, about 20 minutes early")) check(w in b) { "missing \"$w\" in:\n$b" }
-        val w = Letter.write(r.of("Work"), true)!!; check("Hi [name]," in w.body && "my break" in w.body && "covered" in w.body && "class" !in w.body) { w.body }; eq(w.subject, "A small request about my shifts", "for a job")
+        val busy = Term0(nyc, 40.71, -74.0, "2026-08-27", "2026-12-20").week("Work", "MTWRF", "09:00", "16:10").week("World History", "TR", "16:15", "18:05").check(); eq(busy.of("World History").findings.none { it.prayer == Prayer.DHUHR && it.fit == Semester.Fit.PLAN } to busy.of("Work").on(Prayer.DHUHR, PLAN).isNotEmpty(), true to true, "a long shift and a class after it: Dhuhr is the shift's to make room for")
+        val w = Letter.write(busy.of("Work"), true)!!; check("Hi [name]," in w.body && "my break" in w.body && "covered" in w.body && "class" !in w.body) { w.body }; eq(w.subject, "A small request about my shifts", "for a job")
         for (l in listOf(h.body, b, w.body)) { eq(listOf("!", "—", "–", "must", "right to", "law", "require").none { it in l }, true, "no demands, no law, no dashes"); check(l.length < 1100) { "short enough to be read: ${l.length}" } }
         eq(Letter.write(Term0(phx, 33.45, -112.07, "2026-08-20", "2026-12-04").week("Algebra", "MW", "15:00", "16:15").check().all[0], false), null, "nothing to ask")
         Words.use(Lang.TR, "My name is [your name], and I’m in {0}, {1}, {2}.\n{0} dersindeyim, {1}, {2}. [your name]\n\nMaghrib\nAkşam\n"); val en = Letter.write(r.of("World History"), false)!!.body; val tr = Letter.write(r.of("World History"), false, false)!!.body

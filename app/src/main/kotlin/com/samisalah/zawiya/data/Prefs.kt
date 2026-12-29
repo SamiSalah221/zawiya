@@ -251,6 +251,8 @@ class Prefs(ctx: Context) {
         set(v) = put("classes", v) { JSONObject().put("id", it.id).put("title", it.title).put("days", JSONArray(it.days.sorted())).put("start", it.start).put("end", it.end).put("first", it.first.toString()).put("last", it.last.toString()).put("work", it.work) }
     /** "2027-01-11 2027-05-07", or empty for the next 18 weeks. */
     var semesterRange: String get() = p.getString("semesterRange", "") ?: ""; set(v) = p.edit().putString("semesterRange", v).apply()
+    /** Off for anyone who prays Dhuhr on Fridays. */
+    var semesterJumuah: Boolean get() = flag("semesterJumuah", true); set(v) = set("semesterJumuah", v)
     /** Things on his calendar he left out of the check. */
     var semesterOut: Set<String> get() = set("semesterOut"); set(v) = p.edit().putStringSet("semesterOut", v).apply()
     /** Classes seen before, so a new term stands out, and the day it did. */

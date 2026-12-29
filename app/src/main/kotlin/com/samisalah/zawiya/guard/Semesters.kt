@@ -24,7 +24,7 @@ object Semesters {
         App.prefs.semesterRange.split(' ').takeIf { it.size == 2 }?.let { runCatching { LocalDate.parse(it[0]) to LocalDate.parse(it[1]) }.getOrNull() }?.takeIf { !it.second.isBefore(today) } ?: (today to today.plusWeeks(Semester.WEEKS.toLong()).minusDays(1))
 
     private fun key(c: Context, r: Pair<LocalDate, LocalDate>): String = App.prefs.run {
-        listOf(r, Engine.zone.id, away, lat, lng, method.id, laterAsr, gaps, jumuahAt, masjidMin, masajid.firstOrNull(), links.map { Triple(it.id, it.on, it.at) }, calOn.sorted(), calOff.sorted(), classes, semesterOut.sorted(), App.store.hidden().map { it.first }, Calendars.allowed(c)).joinToString("/")
+        listOf(r, Engine.zone.id, away, lat, lng, method.id, laterAsr, gaps, jumuahAt, masjidMin, masajid.firstOrNull(), links.map { Triple(it.id, it.on, it.at) }, calOn.sorted(), calOff.sorted(), classes, semesterOut.sorted(), semesterJumuah, App.store.hidden().map { it.first }, Calendars.allowed(c)).joinToString("/")
     }
 
     /**
@@ -53,7 +53,8 @@ object Semesters {
     /** Away from home, the term is still at home, so it goes by the masjid's place and not the phone's. */
     private fun slots(d: LocalDate): List<Slot> {
         val p = App.prefs; val m = p.masajid.firstOrNull()
-        return if (p.away && m != null) Engine.timetable().day(d, Engine.zone, m.lat, m.lng, true, p.method, p.laterAsr, p.gaps, p.jumuahAt) else Engine.slots(d)
+        val all = if (p.away && m != null) Engine.timetable().day(d, Engine.zone, m.lat, m.lng, true, p.method, p.laterAsr, p.gaps, p.jumuahAt) else Engine.slots(d)
+        return if (p.semesterJumuah) all else all.map { if (it.jumuah) it.copy(jumuah = false, iqamahs = emptyList()) else it }
     }
 
     // ---- a new term ----

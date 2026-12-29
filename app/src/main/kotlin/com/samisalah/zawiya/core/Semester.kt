@@ -260,7 +260,7 @@ object Semester {
     /** The five prayers. [mid] is the middle of the night, for Isha. */
     private fun plain(hit: List<Meet>, s: Slot, end: Long, mid: Long): List<Pair<Meet, Check>> {
         // something that only brushes the edge of a prayer's time isn't what takes it
-        val real = hit.filter { hits(it, s.adhan, end) >= ROOM * MIN }
+        val real = hit.filter { hits(it, s.adhan, end) >= ROOM * MIN }; val most = hit.maxOf { hits(it, s.adhan, end) }
         return hit.mapNotNull { m ->
             val full = judge(m, hit, s.adhan, end); var v = full; var by = end; var late = false
             if (mid < end && mid - s.adhan >= ROOM * MIN) {
@@ -270,6 +270,8 @@ object Semester {
                 if (half.fit != Fit.PLAN) v = half else if (full.fit != Fit.PLAN) { v = Verdict(Fit.TIGHT, Way.OUT); late = true }
             }
             if (v.fit != Fit.FINE && m !in real && real.isNotEmpty()) return@mapNotNull null
+            // when several fill it together, it's for the ones that take the most of it
+            if (v.fit == Fit.PLAN && hits(m, s.adhan, end) * 2 < most) return@mapNotNull null
             m to Check(day(m.s, m.c.zone), m.e, s, false, v.fit, v.way, v.mins, v.others, by, late, v.before, v.after)
         }
     }
