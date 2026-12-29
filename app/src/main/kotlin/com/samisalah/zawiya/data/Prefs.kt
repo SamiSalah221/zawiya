@@ -242,8 +242,31 @@ class Prefs(ctx: Context) {
         return true
     }
 
+    // how the phone closes for prayer, and what it does about an adhan or a lock that let him down. The first three go in a copy
+    /** "full", "gentle" or "remind". */
+    var closing: String get() = p.getString("closing", "full") ?: "full"; set(v) = p.edit().putString("closing", v).apply()
+    /** In the gentle way, how long it stays closed. */
+    var gentleMin: Int get() = p.getInt("gentleMin", com.samisalah.zawiya.core.Closes.USUAL); set(v) = p.edit().putInt("gentleMin", v).apply()
+    /** Once he's prayed he says "Wallahi, I have prayed", or only "I have prayed". */
+    var wallahi: Boolean get() = flag("wallahi", true); set(v) = set("wallahi", v)
+    /** For each prayer, when the phone closed for it, or -1 once it opened by itself. If it can't be read it's empty, so a broken file never keeps a phone closed. */
+    var shut: Map<String, Long>
+        get() = (p.getString("shut", "") ?: "").split(';').mapNotNull { x -> x.split(' ').takeIf { it.size == 2 }?.let { (k, v) -> v.toLongOrNull()?.let { k to it } } }.toMap()
+        set(v) = p.edit().putString("shut", v.entries.joinToString(";") { "${it.key} ${it.value}" }).apply()
+    /** The last few adhans and when each one came. */
+    var calls: String get() = p.getString("calls", "") ?: ""; set(v) = p.edit().putString("calls", v).apply()
+    /** Since when adhans are expected, and the way of working out times they go by. */
+    var callsFrom: Long get() = long("callsFrom"); set(v) = put("callsFrom", v)
+    var callsBy: String get() = p.getString("callsBy", "") ?: ""; set(v) = p.edit().putString("callsBy", v).apply()
+    var callsSaid: String get() = p.getString("callsSaid", "") ?: ""; set(v) = p.edit().putString("callsSaid", v).apply()
+    /** Whether the lock was ever on here. Null until Zawiya has looked. */
+    var lockWas: Boolean? get() = if (p.contains("lockWas")) p.getBoolean("lockWas", false) else null; set(v) = p.edit().putBoolean("lockWas", v == true).apply()
+    /** How many prayer times in a row it was on but not running. */
+    var lockGone: Int get() = p.getInt("lockGone", 0); set(v) = p.edit().putInt("lockGone", v).apply()
+
     companion object {
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since")
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since",
+            "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

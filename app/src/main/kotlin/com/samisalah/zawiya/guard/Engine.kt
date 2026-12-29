@@ -10,7 +10,6 @@ import com.samisalah.zawiya.core.DayShape
 import com.samisalah.zawiya.core.Event
 import com.samisalah.zawiya.core.ExitPolicy
 import com.samisalah.zawiya.core.Gate
-import com.samisalah.zawiya.core.GateKeeper
 import com.samisalah.zawiya.core.HOUR
 import com.samisalah.zawiya.core.Hijri
 import com.samisalah.zawiya.core.Kind
@@ -123,7 +122,7 @@ object Engine {
         if (!App.prefs.placed) return Gate.Open(null)
         rest(now)
         val recs = App.store.prayers(date(now).minusDays(2).toString())
-        val v = GateKeeper.evaluate(now, around(now), recs, App.prefs.rules, App.prefs.startedAt)
+        val v = Closing.evaluate(now, around(now), recs)
         v.settle.forEach { (k, r) -> App.store.putPrayer(k, r); if (r.how != "missed") logged(k, r.how!!) }
         return v.gate
     }
@@ -211,6 +210,7 @@ object Engine {
 
     fun plan(s: Slot, plan: Plan, iqamah: Long? = null) {
         App.store.putPrayer(s.key, rec(s).copy(plan = plan, iqamah = iqamah ?: s.iqamahs.firstOrNull()))
+        Closing.answered(s, plan)
         if (plan == Plan.MASJID) House.send("leaving", s.date.toString(), s.prayer.id, null)
     }
 

@@ -84,7 +84,7 @@ object Notes {
         nm(c).notify(ID_UPDATE, base(c, UPDATE).setContentTitle(t(title)).setContentText(t(text)).setContentIntent(PendingIntent.getActivity(c, 92,
             go ?: Intent(c, MainActivity::class.java).putExtra("tab", "apps").putExtra("room", "updates").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build())
 
-    fun clearPrayer(c: Context) = nm(c).cancel(ID_PRAYER)
+    fun clearPrayer(c: Context) { nm(c).cancel(ID_PRAYER); Tell.clear(c) }
 
     fun wudu(c: Context, had: Boolean) =
         nm(c).notify(ID_WUDU, base(c, WUDU).setContentTitle(t(if (had) "Still have wudu?" else "Do you have wudu?"))
@@ -125,6 +125,7 @@ object Beat {
         Engine.dues(now).flatMap { listOf(it.leave, it.e) }.filter { it > now }.minOrNull()?.let(times::add)
         if (App.prefs.nudges) nudge(now).map { it.s }.filter { it > now }.minOrNull()?.let(times::add)
         for (t in listOf(App.prefs.focusUntil, App.prefs.scrollUntil)) if (t > now) times += t
+        Closing.next(now)?.let(times::add)
         times += windAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
         // keeps the hidden apps right even if the lock service was switched off
         if (Owner.active(c)) times += now + 15 * MIN
@@ -168,13 +169,14 @@ object Beat {
         if (s != null && App.prefs.once("${s.key} ${gate.javaClass.simpleName}")) when (gate) {
             is Gate.Ask -> Notes.prayer(c, t("{0}: masjid or home?", s.label), if (now < s.adhan) t("Adhan is at {0}.", Engine.hm(s.adhan)) else t("Iqamah is at {0}.", Engine.hm(s.iqamahs.first())))
             is Gate.GoToMasjid -> Notes.prayer(c, "Head to the masjid", t("{0} iqamah is at {1}.", s.label, Engine.hm(gate.iqamah)))
-            is Gate.PrayHome -> Notes.prayer(c, t("Time for {0}", s.label), "Your phone is closed until you’ve prayed.")
+            is Gate.PrayHome -> Notes.prayer(c, t("Time for {0}", s.label), Closing.untilThen())
             is Gate.PrayLate -> Notes.prayer(c, t("{0} is still waiting", s.label), "Its time has passed. Pray it now.")
             is Gate.Open -> Unit
         }
+        Closing.beat(c, now); Calls.look(now)
         val calls = App.prefs.placed && !Engine.resting
         if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") }?.let {
-            Notes.adhan(c, it.label, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first())))
+            Notes.adhan(c, it.label, Calls.came(c, it, now, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first()))))
         }
         // Fajr is left out, since he may be asleep
         if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
@@ -199,6 +201,7 @@ object Beat {
 
 class BeatReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
+        if (Closing.heard(c, i)) return
         i.action?.takeIf { it.startsWith(FOCUS) }?.let { a ->
             App.store.tasks().firstOrNull { it.id == a.removePrefix(FOCUS) }?.let { Engine.focus(it, it.title, it.estimate()) }
             Notes.clearDay(c); Beat.schedule(c); return
