@@ -158,11 +158,13 @@ class Arcade(c: Context, private val doors: List<Door>) : ViewGroup(c) {
     override fun onDraw(g: Canvas) {
         val cw = width / cols.toFloat(); val dp = context.dp(1).toFloat(); val sp = minOf(resources.displayMetrics.scaledDensity, 1.6f * dp)
         val w = minOf(cw - 6 * dp, 92 * dp); val h = doorH.toFloat(); val stripes = intArrayOf(0xFF56629F.toInt(), 0xFF333C73.toInt())
+        // one size for all of them, the largest that the longest name fits in
+        p.typeface = MEDIUM; p.textSize = 14f * sp; while (doors.any { p.measureText(t(it.name)) > cw - 4 * dp } && p.textSize > 18) p.textSize -= 1f
         doors.forEachIndexed { i, d ->
             val cx = (col(i) + .5f) * cw; val name = t(d.name); val y = (i / cols) * rowH.toFloat(); val base = y + h
             Niche.door(g, p, path, cx, base, w, h - 2 * dp, 9.5f * dp, 13.6f * dp, stripes[0], stripes[1], d.color, dp)
             val s = (15 * dp).toInt(); val iy = (base - 38 * dp).toInt(); icons[i].setBounds(cx.toInt() - s, iy - s, cx.toInt() + s, iy + s); icons[i].draw(g)
-            p.color = WHITE; p.textAlign = Paint.Align.CENTER; p.typeface = MEDIUM; p.textSize = 14f * sp; while (p.measureText(name) > cw - 4 * dp && p.textSize > 18) p.textSize -= 1f
+            p.color = WHITE; p.textAlign = Paint.Align.CENTER
             g.drawText(name, cx, base + 21 * large * dp, p)
         }
     }

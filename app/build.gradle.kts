@@ -35,7 +35,8 @@ android {
     kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
     // keeps the download small
     packaging { dex { useLegacyPackaging = true } }
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    // a failed test says why in the log
+    testOptions { unitTests.isIncludeAndroidResources = true; unitTests.all { it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
     lint { abortOnError = false; checkReleaseBuilds = false; disable += setOf("OldTargetApi", "GradleDependency", "HardcodedText", "SetTextI18n") }
 }
 

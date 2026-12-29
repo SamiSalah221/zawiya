@@ -88,7 +88,7 @@ class Glance(
         return if (r.w >= r.h * 1.1f && column(r) / name >= 10) wide(r, name) else tall(r, name)
     }
 
-    private fun column(r: Room) = (r.w - 2 * PAD - 4 * GAP) / 5 - 6
+    private fun column(r: Room) = (r.w - 2 * PAD) / 5 - GAP - 6
 
     private fun wide(r: Room, name: Float): Five {
         val col = column(r); val iw = r.w - 2 * PAD; val ih = r.h - 2 * edge(r.h); val time = lines.maxOf { r.em(bare(it.slot.adhan)) } * BOLD
@@ -114,7 +114,7 @@ class Glance(
         val iw = r.w - 2 * PAD; val ih = r.h - 2 * edge(r.h); val time = lines.maxOf { r.em(bare(it.slot.adhan)) } * BOLD
         val day = r.em(day()); val brief = r.em(day(true)); val lead = r.em(lead().replace("%s", digits)) * BOLD
         val all = listOf(true to true, false to true, false to false)
-        val said = lines.any { !it.slot.jumuah && it.with == null && it.slot.iqamahs.isNotEmpty() }
+        val said = lines.any { it.with != null || !it.slot.jumuah && it.slot.iqamahs.isNotEmpty() }
         // a time on its own doesn't say it's the iqamah, so having room for the word comes before larger letters
         for (word in if (said) listOf(true, false) else listOf(false)) for ((sun, head) in if (word) all.take(1) else all) for (s in sizes(1.35f * r.scale, if (word) r.scale else if (head) .85f * minOf(1f, r.scale) else .6f)) {
             val n = 15.5f * s; val star = minOf(13 * s, 18f); val room = iw - 16 - star - 7 - name * n - 8 - time * 16.5f * s; if (room < 0) continue

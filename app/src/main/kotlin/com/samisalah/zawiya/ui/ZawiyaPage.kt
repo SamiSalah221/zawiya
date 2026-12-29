@@ -311,7 +311,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         page.put(col { saying(Texts.account, ink) }, 20)
         page.put(card(ink) {
             pad(dp(18), dp(6), dp(18), dp(6))
-            fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM) { maxWidth = resources.displayMetrics.widthPixels / 2 }, 12, WRAP) }) }
+            fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); pad(0, dp(6), 0, dp(6)); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM) { gravity = Gravity.END; maxWidth = resources.displayMetrics.widthPixels / 2 }, 12, WRAP) }) }
             if (excused) n("Prayers", "Not these days", true) else n("Prayers", t("{0} of 5{1}", pr.size, pr.count { it.value.how == "mosque" }.let { if (it > 0) t(", {0} at the masjid", it) else "" }), true)
             if (mins.isNotEmpty()) n("Habits", t("{0} of {1}", mins.count { it.id in kept }, mins.size))
             n("Quran", Engine.pagesToday(d).let { t("{0} of {1}", it.first, Reports.plural(it.second, "page")) }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))
