@@ -41,7 +41,8 @@ class AfterActivity : Activity() {
         page.put(title(t("Adhkar after {0}", x.label), ink, 30f))
         page.put(body(Say.stop(t(if (own == null && AfterPrayer.long(x.id)) "Longer than after the other prayers" else "About 5 minutes")), ink, 17f), 6)
         page.put(button(if (own == null) "Read them now" else t("Open {0}", appName(this, own)), ink, true) { go(x.id) }, 20)
-        page.put(link("Not now", ink) { AfterPrayer.clear(this); finish() }.apply { gravity = Gravity.CENTER }, 8)
+        page.put(link("Not now", ink) { AfterPrayer.clear(this); finish() }.apply { gravity = Gravity.CENTER }, 8, LinearLayout.LayoutParams.WRAP_CONTENT)
+        (page.getChildAt(page.childCount - 1).layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL
         // the first of them, to begin with right here
         Adhkar.sets.first { it.id == "after" }.all.first().let { y -> page.put(col { saying(Saying(y.ar, y.en, y.cite), ink) }, 22) }
     }

@@ -88,7 +88,8 @@ class RestView(c: Context, private val changed: () -> Unit) : FrameLayout(c) {
         put(context.body(if (App.prefs.wallahi) "You’re swearing by Allah, so only hold this once it’s true." else "Only hold this once it’s true.", ink).apply { gravity = Gravity.CENTER }, 10)
         put(HoldButton(context, ink, if (App.prefs.wallahi) t("Wallahi, I have prayed {0}", name) else t("I have prayed {0}", name)) { answer { Stand.yes(false) } }, 26)
         if (Engine.travelling && !r.late && next != null) put(HoldButton(context, ink, if (App.prefs.wallahi) t("Wallahi, {0} and {1} together", name, next.label) else t("I have prayed {0} and {1} together", name, next.label)) { answer { Stand.yes(true) } }, 10)
-        put(context.link("Not yet", ink) { answer { Stand.stop() } }.apply { gravity = Gravity.CENTER }, 14)
+        put(context.link("Not yet", ink) { answer { Stand.stop() } }.apply { gravity = Gravity.CENTER }, 14, WRAP)
+        (getChildAt(childCount - 1).layoutParams as android.widget.LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL
     }
 
     /** Too soon to have prayed. It doesn't say so. */
