@@ -46,7 +46,7 @@ internal class MorePages(private val a: MainActivity) {
         val now = App.app.picked
         page.put(card(ink) {
             setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
-            fun one(l: Lang?, name: String, sub: String) = put(item(name, sub, ink, null, TickView(this@with, ink.gold, ink.edge, now == l, true).apply { isClickable = false; layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)); minimumWidth = dp(40); minimumHeight = dp(40) }) { if (now != l) { App.app.pick(l); recreate() } })
+            fun one(l: Lang?, name: String, sub: String) = put(item(name, sub, ink, null, row { put(TickView(this@with, ink.gold, ink.edge, now == l, true).apply { isClickable = false; isFocusable = false }, 0, dp(44), dp(44)) }) { if (now != l) { App.app.pick(l); recreate() } })
             one(null, "The same as your phone", "")
             Lang.entries.forEach { put(rule(ink), 0, FILL, dp(1)); one(it, it.label, if (it.checked) "" else "Not checked by a native speaker yet") }
         }, 20)

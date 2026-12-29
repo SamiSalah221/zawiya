@@ -191,7 +191,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
                 val m = (iq - App.now()) / MIN
                 h.line = if (m >= 0) t("Iqamah in {0}", Reports.dur((m * 60).toInt().coerceAtLeast(60))) else t("Iqamah was {0}", Engine.hm(iq))
             }
-            content.put(context.body(t("Adhan {0} {1}. Iqamah is at {2}{3}.", if (now < s.adhan) "at" else "was", Engine.hm(s.adhan), about, Engine.hm(iq)), ink, 17f), 6)
+            content.put(context.body(if (now < s.adhan) t("Adhan at {0}. Iqamah is at {1}{2}.", Engine.hm(s.adhan), about, Engine.hm(iq)) else t("Adhan was {0}. Iqamah is at {1}{2}.", Engine.hm(s.adhan), about, Engine.hm(iq)), ink, 17f), 6)
             act(context.button("Going to the masjid", ink, true, closes(iq - lead)) { Engine.plan(s, Plan.MASJID, iq); host.changed() }, 20)
         }
         act(context.button(if (s.jumuah) "Praying Dhuhr at home" else "Praying at home", ink, false, if (now < s.adhan) "Phone closes at the adhan until you’ve prayed" else "Phone stays closed until you’ve prayed") {
@@ -311,7 +311,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         content.put(context.body("You said doom scrolling. Here’s what this time could be instead.", ink, 17f), 8)
         val mins = ((until - App.now()) / MIN).toInt() + 1
         val list = (App.store.tasks().sortedWith(compareBy({ it.priority }, { it.due })).firstOrNull()?.let { listOf(it.title) } ?: emptyList()) +
-            Reports.instead(mins * 60).filter { Engine.makeUpsOn() || "make up" !in it } + t("Time with someone near you")
+            Reports.instead(mins * 60, Engine.makeUpsOn()) + t("Time with someone near you")
         list.forEach { s -> content.put(context.row { put(TickView(context, ink.gold, ink.gold, true).apply { isClickable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, context.dp(30), context.dp(30)); put(context.label(s, 19f, ink.text, MEDIUM), 12, 0, WRAP, 1f) }, 14) }
         saying(Texts.steady)
     }

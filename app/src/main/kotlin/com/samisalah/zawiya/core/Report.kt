@@ -38,10 +38,10 @@ object Reports {
     }
 
     /** What the lost time could have gone to. Rough: 5 min a make up prayer, 2 min a page. */
-    fun instead(secs: Int): List<String> {
+    fun instead(secs: Int, makeUps: Boolean = true): List<String> {
         val m = secs / 60
         val out = ArrayList<String>()
-        if (m >= 5) out += plural(m / 5, "make up prayer")
+        if (m >= 5 && makeUps) out += plural(m / 5, "make up prayer")
         if (m >= 2) out += t("{0} of Quran", plural(m / 2, "page"))
         if (m >= 25) out += plural(m / 25, "focused work block")
         return out

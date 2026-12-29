@@ -1,0 +1,5832 @@
+Sahih al-Bukhari
+Sahîh-i Buhârî
+
+Sahih Muslim
+Sahîh-i Müslim
+
+Musnad Ahmad
+Müsned-i Ahmed
+
+Salawat
+Salavat
+
+Morning
+Sabahleyin
+
+Evening
+Akşamleyin
+
+Before sleep
+Uyumadan önce
+
+I did it today
+Bugün yaptım
+
+Counts as done
+Yapılmış sayılır
+
+I did it already
+Daha önce yapmıştım
+
+Leaves the list, and doesn’t count for today
+Listeden çıkar, bugüne sayılmaz
+
+It isn’t a real task
+Gerçek bir görev değil
+
+Misheard, misread or a copy. It won’t come back
+Yanlış duyulmuş, yanlış okunmuş ya da kopya. Bir daha gelmez
+
+I don’t need it anymore
+Artık gerekmiyor
+
+It was a one time thing that passed
+Tek seferlik bir şeydi, geçti
+
+A copy of one you already have
+Zaten olan bir görevin kopyası
+
+You finished one like it on {0}
+{0} günü buna benzer birini bitirmiştin
+
+Its date passed {0} ago
+Tarihi {0} önce geçti
+
+# of day
+# gün | # gün
+
+No date, and it’s been here three weeks
+Tarihi yok, üç haftadır burada
+
+Before Fajr
+Sabah namazından önce
+
+Fajr to sunrise
+Sabah namazından güneş doğana kadar
+
+Afternoon
+Öğleden sonra
+
+Asr to Maghrib
+İkindiden akşama
+
+Maghrib to Isha
+Akşamdan yatsıya
+
+After Isha
+Yatsıdan sonra
+
+Morning adhkar
+Sabah zikirleri
+
+Staying in the prayer place with the adhkar until sunrise.
+Namaz kıldığın yerde kalıp güneş doğana kadar zikretmek.
+
+Quran reading
+Kur’an okuma
+
+A small, steady daily portion.
+Her gün az ama düzenli bir miktar.
+
+Hifz, new memorization
+Hıfz, yeni ezber
+
+root: Bukhari 5033
+aslı: Buhârî 5033
+
+traditional pedagogy
+geleneksel usul
+
+The classical memorization hour is after Fajr.
+Ezberin öteden beri bilinen saati, sabah namazından sonrasıdır.
+
+Duha
+Kuşluk namazı
+
+Optional. Recommended, not his fixed habit. Later morning preferred.
+İsteğe bağlı. Tavsiye edilmiştir, ama Peygamberimizin (s.a.v.) hiç bırakmadığı bir âdeti değildi. Kuşluğun geç saatleri daha iyidir.
+
+Qaylulah, a short midday rest
+Kaylule, kısa bir öğle uykusu
+
+hasan (al-Albani), discussed
+hasen (Elbânî), tartışmalı
+
+Optional rest before Dhuhr.
+Öğleden önce isteğe bağlı dinlenme.
+
+Dua and dhikr
+Dua ve zikir
+
+Asr to Maghrib is for dua and dhikr, never voluntary prayer.
+İkindi ile akşam arası dua ve zikir içindir, nafile namaz için değil.
+
+Murajaah, revise what you know
+Tekrar, ezberindekileri pekiştir
+
+Recitation isn’t voluntary prayer, so it fits here.
+Kur’an okumak nafile namaz sayılmaz, o yüzden buraya uyar.
+
+Family time
+Aile zamanı
+
+The Maghrib window belongs to family.
+Akşam vakti ailenindir.
+
+Bedtime adhkar
+Uyku öncesi zikirler
+
+The bedtime sequence, then early sleep.
+Uyumadan önce okunanlar, sonra erkenden uyku.
+
+Surat al-Kahf
+Kehf suresi
+
+Zawiya plan, entry 21
+Zawiya planı, 21. madde
+
+mawquf sahih
+mevkuf, sahih
+
+An optional Friday minimum.
+Cuma günü için küçük, isteğe bağlı bir hedef.
+
+Salawat on the Prophet
+Peygamberimize (s.a.v.) salavat
+
+Break
+Mola
+
+Part {0} of {1}
+Bölüm {0} / {1}
+
+You already started it
+Buna zaten başladın
+
+It’s due today
+Son günü bugün
+
+It’s due tomorrow
+Son günü yarın
+
+It’s due in {0} days
+Son gününe {0} gün var
+
+You marked it as now
+Önemli diye işaretledin
+
+{0}, and this is the first open space long enough for {1} minutes.
+{0}, burası da {1} dakikanın sığdığı ilk boşluk.
+
+Mornings go to focused work first.
+Sabahlar önce dikkat isteyen işlere ayrılır.
+
+Your work usually takes {0} times what you plan, so it has more room.
+İşlerin genelde planladığının {0} katı sürüyor, o yüzden buna daha geniş yer ayrıldı.
+
+At the adhan, before {0}
+Ezan okununca, {0} öncesi
+
+Pray {0} at its adhan, {1}, before this starts.
+Bu başlamadan, ezan okununca ({1}) {0} namazını kıl.
+
+Right after {0}
+Hemen {0} sonrası
+
+Pray {0} right after, at {1}. Its time runs until {2}.
+{0} namazını hemen ardından, saat {1} gibi kıl. Vakit {2} olunca çıkıyor.
+
+Step out for {0}. Its time ends at {1}, before this does.
+{0} namazı için ara ver. Vakti bu bitmeden, {1} olunca çıkıyor.
+
+Moved from {0}
+Eski saati {0}
+
+, so {0} comes first
+, önce {0} var
+
+Head to {0}
+Yola çık: {0}
+
+Sleep
+Uyku
+
+Up for suhoor
+Sahura kalkış
+
+Suhoor
+Sahur
+
+Make wudu
+Abdest al
+
+Get up and make wudu
+Kalk, abdest al
+
+Eid prayer
+Bayram namazı
+
+Check your masjid for the time
+Saatini camiden öğren
+
+Breakfast
+Kahvaltı
+
+Lunch
+Öğle yemeği
+
+Midday rest
+Öğle dinlenmesi
+
+Nights are long this month
+Bu ay geceler uzun
+
+Iftar and dinner
+İftar ve akşam yemeği
+
+Dinner
+Akşam yemeği
+
+Taraweeh
+Teravih
+
+Wind down
+Yatmaya hazırlık
+
+Bedtime adhkar, then sleep
+Uyku öncesi zikirler, sonra uyku
+
+Up for Fajr
+Sabah namazına kalkış
+
+Your own daily minimum, still open today.
+Kendine koyduğun günlük küçük hedef, bugün hâlâ açık.
+
+Its usual time passed. This is the next natural one: recovery, not penalty.
+Her zamanki vakti geçti. Sıradaki uygun vakit bu: ceza değil, telafi.
+
+Muharram
+Muharrem
+
+Safar
+Safer
+
+Rabi al-Awwal
+Rebiülevvel
+
+Rabi al-Thani
+Rebiülahir
+
+Jumada al-Ula
+Cemaziyelevvel
+
+Jumada al-Akhirah
+Cemaziyelahir
+
+Rajab
+Recep
+
+Sha’ban
+Şaban
+
+Ramadan
+Ramazan
+
+Shawwal
+Şevval
+
+Dhul Qa’dah
+Zilkade
+
+Dhul Hijjah
+Zilhicce
+
+Day of Arafah
+Arefe günü
+
+Ashura
+Aşure günü
+
+The day before Ashura
+Aşureden bir gün önce
+
+One of the white days
+Eyyâm-ı bîd günlerinden biri
+
+He sought out Mondays
+Peygamberimiz (s.a.v.) pazartesi orucunu gözetirdi
+
+He sought out Thursdays
+Peygamberimiz (s.a.v.) perşembe orucunu gözetirdi
+
+Eid al-Fitr
+Ramazan Bayramı
+
+Eid al-Adha
+Kurban Bayramı
+
+Days of Tashriq, for eating, drinking and remembering Allah
+Teşrik günleri: yemek, içmek ve Allah’ı anmak için
+
+The first ten days of Dhul Hijjah
+Zilhicce’nin ilk on günü
+
+The last ten nights. Tonight is night {0}
+Son on gece. Bu gece {0}. gece
+
+, an odd one
+, tek gecelerden
+
+Ramadan, day {0}
+Ramazan’ın {0}. günü
+
+, then
+, sonra
+
+Juz {0}
+{0}. cüz
+
+Juz {0} and {1}
+{0} ve {1}. cüz
+
+, page {0}
+, sayfa {0}
+
+, pages {0} to {1}
+, sayfa {0} ile {1} arası
+
+Work due by {0} needs {1}, and only {2} is open before then.
+{0} gününe kadar bitmesi gereken iş {1} istiyor, o zamana kadar yalnızca {2} boş.
+
+Fajr
+Sabah
+
+Dhuhr
+Öğle
+
+Asr
+İkindi
+
+Maghrib
+Akşam
+
+Isha
+Yatsı
+
+Fast today
+Bugün oruç tut
+
+{0}. Until Maghrib, {1}
+{0}. Akşama kadar, {1}
+
+Two rakat before Fajr
+Sabahın iki rekât sünneti
+
+Better than the world and all it holds
+Dünyadan ve içindekilerden daha hayırlı
+
+Witr
+Vitir
+
+Kept even when travelling
+Yolculukta bile bırakılmazdı
+
+The last third of the night
+Teheccüd, gecenin son üçte biri
+
+From {0}
+Saat {0} ve sonrası
+
+Stay until sunrise
+Güneş doğana kadar kal
+
+Adhkar and Quran, until {0}
+Zikir ve Kur’an, {0} olana kadar
+
+Ghusl for Jumu’ah
+Cuma guslü
+
+Then go early
+Sonra erkenden git
+
+Two rakat at the masjid
+Camide iki rekât
+
+You’re back. He went there first
+Yoldan döndün. Peygamberimiz (s.a.v.) önce mescide uğrardı
+
+Duha, if you like
+İstersen kuşluk namazı
+
+{0}, two rakat
+{0}, iki rekât
+
+Rest before Dhuhr
+Öğleden önce dinlenme
+
+20 minutes, so the night is easier
+20 dakika, gece daha rahat geçsin
+
+al-Tabarani, discussed
+Taberânî, tartışmalı
+
+After Jumu’ah
+Cumadan sonra
+
+Four at the masjid, or two at home
+Camide dört ya da evde iki rekât
+
+Four before, two after
+Önce dört, sonra iki rekât
+
+6 of the day’s 12 rakat
+Günün 12 rekâtından 6’sı
+
+Two rakat after, at home
+Ardından evde iki rekât
+
+Two rakat after
+Ardından iki rekât
+
+That makes all 12
+Böylece 12 rekât tamam
+
+Standing the nights of Ramadan
+Ramazan gecelerini ihya
+
+Before you sleep, or late in the night
+Uyumadan önce ya da gecenin sonlarında
+
+From {0}. Open with two light rakat
+Saat {0} ve sonrası. İki hafif rekâtla başla
+
+No voluntary prayer until {0}, while the sun rises
+Güneş doğarken nafile kılınmaz, {0} olana kadar bekle
+
+No voluntary prayer from {0} until Dhuhr
+{0} ile öğle ezanı arasında nafile kılınmaz
+
+Suhoor before {0}. There’s barakah in it.
+Sahuru {0} olmadan yap. Onda bereket var.
+
+On Fridays he recited as-Sajdah and al-Insan in Fajr.
+Peygamberimiz (s.a.v.) cuma günleri sabah namazında Secde ve İnsan surelerini okurdu.
+
+Eid mubarak. No work today.
+Bayramın mübarek olsun. Bugün iş yok.
+
+The hours he asked barakah for. Hardest work first.
+Peygamberimizin (s.a.v.) bereket dilediği saatler. En zor iş önce.
+
+Shorten to two. Join it with Asr if you’re on the move.
+İki rekât kıl. Yoldaysan ikindiyle birleştirebilirsin.
+
+The last hour before Maghrib is where to look for the hour that dua is answered.
+Duaların kabul edildiği saati, akşamdan önceki son saatte ara.
+
+No voluntary prayer from here until the sun sets. Dua and dhikr instead.
+Buradan güneş batana kadar nafile kılınmaz. Onun yerine dua ve zikir.
+
+Break your fast at {0}. This window belongs to your family.
+İftar saati {0}. Bu vakit ailenin.
+
+Three rakat, never shortened. Isha is two.
+Üç rekât, hiç kısaltılmaz. Yatsı iki rekât.
+
+This window belongs to your family. Dinner, no work.
+Bu vakit ailenin. Akşam yemeği var, iş yok.
+
+He disliked talk after Isha, and slept early.
+Peygamberimiz (s.a.v.) yatsıdan sonra sohbeti hoş görmez, erken uyurdu.
+
+Doom scrolling
+Boş boş kaydırma
+
+Texting someone
+Biriyle yazışma
+
+Work or study
+İş ya da ders
+
+Posting for a project
+Bir proje için paylaşım
+
+Looking something up
+Bir şeye bakma
+
+# of make up prayer
+# kaza namazı | # kaza namazı
+
+{0} of Quran
+{0} Kur’an
+
+# of page
+# sayfa | # sayfa
+
+# of focused work block
+# odaklı çalışma | # odaklı çalışma
+
+under 1 min
+1 dakikadan az
+
+{0} min
+{0} dk
+
+{0} h
+{0} sa
+
+{0} h {1} min
+{0} sa {1} dk
+
+An idea
+Bir fikir
+
+What would make this better for you?
+Burası senin için nasıl daha iyi olur?
+
+Something’s wrong
+Bir sorun var
+
+What happened, and what did you expect?
+Ne oldu, sen ne bekliyordun?
+
+A hadith or a dua
+Bir hadis ya da dua
+
+Which one, what’s wrong, and where you saw the right one
+Hangisi, yanlış olan ne, doğrusunu nerede gördün
+
+My masjid’s times
+Camimin vakitleri
+
+The masjid, its city, and where it posts its times
+Caminin adı, şehri ve vakitleri nerede yayımladığı
+
+The prayers
+Namazlar
+
+The twelve rakat
+On iki rekât
+
+The morning
+Sabah saatleri
+
+Two before Fajr
+Sabahın iki rekât sünneti
+
+Sitting until sunrise
+Güneş doğana kadar oturmak
+
+The evening and night
+Akşam ve gece
+
+After Asr
+İkindiden sonra
+
+Family
+Aile
+
+The last third
+Gecenin son üçte biri
+
+Ending with witr
+Vitirle bitirmek
+
+Small and steady
+Az ama devamlı
+
+Quran
+Kur’an
+
+Friday
+Cuma
+
+The best day
+En hayırlı gün
+
+Ghusl
+Gusül
+
+Fasting
+Oruç
+
+Mondays and Thursdays
+Pazartesi ve perşembe
+
+The white days
+Eyyâm-ı bîd
+
+Arafah
+Arefe
+
+Standing its nights
+Gecelerini ihya
+
+Food
+Yemek
+
+Travel
+Yolculuk
+
+Coming home
+Eve dönüş
+
+Jumu’ah
+Cuma
+
+Fajr 18°, Isha 15°
+Sabah 18°, yatsı 15°
+
+Muslim World League
+Dünya İslam Birliği
+
+Umm al-Qura
+Ümmü’l-Kura
+
+Egypt
+Mısır
+
+Karachi
+Karaçi
+
+Moonsighting
+Moonsighting
+
+Zawiya {0} is ready.
+Zawiya {0} hazır.
+
+That’s the version you have.
+Sendeki sürüm zaten bu.
+
+That’s an older one, {0}.
+Bu daha eski, {0}.
+
+That one isn’t signed by Zawiya, so it can’t update this one.
+Bunda Zawiya’nın imzası yok, bu yüzden bu uygulamayı güncelleyemez.
+
+That’s a different app.
+Bu başka bir uygulama.
+
+That isn’t a finished app file. Try downloading it again.
+Bu dosya eksik görünüyor. Yeniden indirmeyi dene.
+
+Maps
+Harita
+
+Adhkar
+Zikirler
+
+Clock
+Saat
+
+Calls
+Aramalar
+
+Prayer time
+Namaz vakti
+
+Adhan
+Ezan
+
+Pick any adhan on your phone as its sound
+Sesi için telefonundaki istediğin ezanı seç
+
+Classes and work
+Dersler ve iş
+
+Before prayer
+Namazdan önce
+
+Wudu check
+Abdest hatırlatma
+
+Day report
+Günün raporu
+
+Updates
+Güncellemeler
+
+Prayer log for Unload
+Unload için namaz kaydı
+
+Start, close the phone
+Başla, telefonu kilitle
+
+Still have wudu?
+Abdestin duruyor mu?
+
+Do you have wudu?
+Abdestin var mı?
+
+Yes
+Evet
+
+No
+Hayır
+
+The day is closing
+Gün bitiyor
+
+Bed by {0} to be up for Fajr. Then nothing else today.
+Sabah namazına kalkabilmen için yatma saatin {0}. Bugünlük bu kadar.
+
+Today’s report is ready
+Bugünün raporu hazır
+
+Where the time went, and who you texted.
+Vaktin nereye gitti, kimlerle yazıştın.
+
+Zawiya prayer log
+Zawiya namaz kaydı
+
+{0}: masjid or home?
+{0}: cami mi, ev mi?
+
+Adhan is at {0}.
+Ezan saati {0}.
+
+Iqamah is at {0}.
+Kamet saati {0}.
+
+Head to the masjid
+Haydi camiye
+
+{0} iqamah is at {1}.
+{0} kameti saat {1}.
+
+Time for {0}
+{0} vakti
+
+Your phone is closed until you’ve prayed.
+Namazını kılana kadar telefonun kilitli.
+
+{0} is still waiting
+{0} namazı hâlâ seni bekliyor
+
+Its time has passed. Pray it now.
+Vakti çıktı. Şimdi kıl.
+
+It’s time.
+Vakit girdi.
+
+Khutbah at {0}.
+Hutbe saati {0}.
+
+Iqamah at {0}.
+Kamet saati {0}.
+
+{0} is at {1}
+{0} vakti {1}
+
+A good time to finish up and make wudu.
+İşini toparlayıp abdest almak için güzel bir zaman.
+
+A good time to finish up.
+İşini toparlamak için güzel bir zaman.
+
+This is its time, {0} minutes.
+Şimdi bunun vakti, {0} dakika.
+
+Starts at {0}.
+Başlangıç saati {0}.
+
+So you’re there by {0}.
+Saat {0} olmadan orada olman için.
+
+Calendar
+Takvim
+
+Zawiya
+Zawiya
+
+Busy
+Meşgul
+
+Paste the whole link. It starts with https:// or webcal://
+Bağlantının tamamını yapıştır. https:// ya da webcal:// ile başlar
+
+That one is already here.
+Bu zaten burada.
+
+Couldn’t reach it
+Ulaşılamadı
+
+{0} is in.
+{0} eklendi.
+
+It answered {0}. Check the link
+{0} yanıtı geldi. Bağlantıyı kontrol et
+
+That calendar is too big
+Bu takvim çok büyük
+
+That link isn’t a calendar. Look for one ending in .ics
+Bu bağlantı bir takvim değil. Sonu .ics ile biten birini ara
+
+No days in this file
+Bu dosyada hiç gün yok
+
+Nothing else is due, so that time is open.
+Yetişmesi gereken başka iş yok, o vakit boş kaldı.
+
+{0} takes its place, at {1}.
+Yerine {0} geçti, saat {1}.
+
+Next is {0}, at {1}.
+Sırada {0} var, saat {1}.
+
+Done.
+Yapıldı.
+
+Cleared as already done.
+Zaten yapılmış diye çıkarıldı.
+
+Cleared. It won’t come back.
+Çıkarıldı. Bir daha gelmez.
+
+Cleared.
+Çıkarıldı.
+
+Not from Unload
+Unload’dan gelmiyor
+
+let go
+bırakıldı
+
+Shorts are closed.
+Shorts kapalı.
+
+Reels are closed.
+Reels kapalı.
+
+That one is closed.
+Bu kapalı.
+
+Scrolling apps stay closed during an exit.
+Acil çıkışta da kaydırma uygulamaları kapalı kalır.
+
+Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
+Sıkı mod açık. Zawiya’nın içinden kapatırsan 24 saat sonra biter.
+
+Zawiya lock
+Zawiya kilidi
+
+Pick your {0} app in Zawiya, under Apps.
+{0} uygulamanı Zawiya’da, Uygulamalar bölümünden seç.
+
+Couldn’t open that app.
+O uygulama açılamadı.
+
+You’re at {0}. Your phone is open.
+Vardın: {0}. Telefonun açık.
+
+You’re at {0}. May Allah accept it.
+Vardın: {0}. Allah kabul etsin.
+
+Home Assistant got it.
+Home Assistant’a ulaştı.
+
+Couldn’t reach it: {0}
+Ulaşılamadı: {0}
+
+it answered {0}
+{0} yanıtı geldi
+
+too big
+çok büyük
+
+Couldn’t look just now. It tries again later.
+Şu an bakılamadı. Sonra yine dener.
+
+No newer version yet.
+Henüz yeni sürüm yok.
+
+You have the newest.
+En yenisi sende.
+
+Zawiya {0} is ready
+Zawiya {0} hazır
+
+Tap to update. Everything you have stays.
+Güncellemek için dokun. Her şeyin yerinde kalır.
+
+It updates once the phone opens.
+Telefon açılınca güncellenir.
+
+Android wouldn’t take it: {0}
+Android kabul etmedi: {0}
+
+try again
+tekrar dene
+
+Zawiya is ready to update
+Zawiya güncellenmeye hazır
+
+Tap to confirm it.
+Onaylamak için dokun.
+
+There isn’t enough room on the phone.
+Telefonda yeterince yer yok.
+
+Android wouldn’t take it. Open Updates to try again.
+Android kabul etmedi. Yeniden denemek için Güncellemeler’i aç.
+
+Zawiya didn’t update
+Zawiya güncellenmedi
+
+Zawiya is now {0}
+Zawiya artık {0} sürümünde
+
+Everything you had is still here.
+Her şeyin hâlâ burada.
+
+Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.
+Saymak için dokun. Her biri, ardındaki rivayetin tamamını açar: kim rivayet etti, her kelimesi ve âlimler ne dedi.
+
+Open {0}
+Aç: {0}
+
+Your own adhkar app
+Kendi zikir uygulaman
+
+Said today
+Bugün okundu
+
+{0} of {1} so far
+Şimdiye kadar {0} / {1}
+
+Use your own adhkar app, or none
+Kendi zikir uygulamanı kullan ya da hiç kullanma
+
+After {0}
+{0} namazından sonra
+
+{0}. Tap to count, and hold to take one back.
+{0}. Saymak için dokun, birini geri almak için basılı tut.
+
+Longer than after the other prayers
+Diğer namazlardan sonrakilerden daha uzun
+
+About 5 minutes
+Yaklaşık 5 dakika
+
+All {0} said
+{0} zikrin hepsi okundu
+
+{0} of {1}
+{0} / {1}
+
+{0} kept for today.
+{0} bugün tamam.
+
+{0} adhkar
+{0} okunan zikirler
+
+I’ve said them
+Okudum
+
+Back
+Geri
+
+Start these over
+Baştan başla
+
+Only after {0}
+Yalnızca {0} namazından sonra
+
+and
+ve
+
+The other prayers don’t have these.
+Diğer namazlarda bunlar yok.
+
+Scholars differ on these
+Âlimler bunlarda farklı görüşte
+
+Many people say them, and some scholars call their chains weak. Each one tells you who said what. The ones above don’t depend on them.
+Birçok kişi bunları okur, bazı âlimler ise senetlerini zayıf bulur. Her birinde kimin ne dediği yazıyor. Yukarıdakiler bunlara bağlı değil.
+
+Show {0} more
+{0} tane daha göster
+
+Said
+Okundu
+
+Once
+Bir kez
+
+{0} times
+{0} kez
+
+Three times after Fajr and Maghrib. Once after the others.
+Sabah ve akşam namazından sonra üç kez, diğerlerinden sonra bir kez.
+
+After {0}.
+{0} namazından sonra.
+
+Where {0} comes from. {1}, {2}
+Kaynağı: {0}. {1}, {2}
+
+{0}. The words are the Quran. This is the report about saying them at this time.
+{0}. Sözler Kur’an’dandır. Bu da onları bu vakitte okumakla ilgili rivayet.
+
+What it’s worth
+Fazileti
+
+Who told it
+Kim rivayet etti
+
+The whole report
+Rivayetin tamamı
+
+Where it’s written
+Nerede geçiyor
+
+What scholars said
+Âlimler ne dedi
+
+Good to know
+Bilmekte fayda var
+
+The people it came through
+Kimlerden geldi
+
+From the one who wrote it down, back to the one who heard it.
+Yazıya geçirenden, onu duyana doğru.
+
+Sahih means authentic. Hasan means good, a step below, and scholars act on it. Daif means weak. The English is Zawiya’s own, for the meaning.
+Sahih, sağlam demektir. Hasen iyi demektir, bir derece altıdır ve âlimler onunla amel eder. Zayıf ise zayıf rivayettir. Türkçesi Zawiya’nın kendi çevirisidir, anlamı vermek içindir.
+
+Close
+Kapat
+
+Something wrong here? Tell us
+Burada bir yanlış mı var? Bize yaz
+
+of {0}
+/ {0}
+
+Your apps
+Uygulamaların
+
+Say which app is which, and those stay open when the phone is closed.
+Hangi uygulamayı ne için kullandığını söyle, telefon kilitliyken de açılsınlar.
+
+Tap to pick yours
+Seçmek için dokun
+
+Others that may open
+Açılabilecek diğerleri
+
+None
+Yok
+
+In Zawiya
+Zawiya’da
+
+My own app
+Kendi uygulamam
+
+Neither
+Hiçbiri
+
+Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.
+Zawiya hatırlatır ve şunu açar: {0}. Kendi zikirleri araya girmez.
+
+your app
+senin uygulaman
+
+No adhkar anywhere on your day.
+Gününde hiç zikir görünmez.
+
+The full Arabic is under Zawiya, and on your day.
+Arapçasının tamamı Zawiya bölümünde ve gününde.
+
+Pick a different app
+Başka bir uygulama seç
+
+What fills your day
+Gününü dolduranlar
+
+Calendars
+Takvimler
+
+None yet. Classes, work, your masjid
+Henüz yok. Dersler, iş, camin
+
+{0} on your day
+Gününde {0}
+
+# of calendar
+# takvim | # takvim
+
+Bring in tasks
+Görev aktar
+
+Tasks from Unload
+Unload’dan görevler
+
+Paste a list from anywhere
+Herhangi bir yerden liste yapıştır
+
+Last {0}
+Son: {0}
+
+Lock-ins
+Sözlerin
+
+The gym, or anywhere you promised to be
+Spor salonu ya da gitmeye söz verdiğin herhangi bir yer
+
+How it works for you
+Senin için nasıl çalışsın
+
+Masjid and prayer times
+Cami ve namaz vakitleri
+
+No masjid saved yet
+Henüz kayıtlı cami yok
+
+Language
+Dil
+
+The same as your phone
+Telefonunla aynı
+
+Your day
+Günün
+
+Sleep, travel, reminders
+Uyku, yolculuk, hatırlatmalar
+
+Apps it asks about
+Soru sorduğu uygulamalar
+
+{0} for scrolling, {1} for texting
+{0} kaydırma, {1} mesajlaşma
+
+What stays closed
+Kapalı kalanlar
+
+Reels and Shorts
+Reels ve Shorts
+
+# of site
+# site | # site
+
+lowering your gaze
+gözü haramdan sakınma
+
+Nothing extra yet
+Henüz ek bir şey yok
+
+Strict mode
+Sıkı mod
+
+On
+Açık
+
+Off
+Kapalı
+
+Your things
+Sana ait olanlar
+
+What it learned
+Öğrendikleri
+
+How long things really take you
+İşlerin gerçekte ne kadar sürüyor
+
+Your data
+Verilerin
+
+Save a copy, bring one back, send a day out
+Yedek al, geri yükle, bir günü dışarı aktar
+
+{0} is ready
+{0} hazır
+
+You have {0}
+Sendeki sürüm {0}
+
+Add-ons
+Ekler
+
+Make ups, Friday, wudu, Ramadan, lights
+Kaza, cuma, abdest, ramazan, ışıklar
+
+Finish setting up
+Kurulumu tamamla
+
+{0} left
+{0} kaldı
+
+# of thing
+# şey | # şey
+
+Made with you
+Seninle birlikte
+
+Suggestions
+Öneriler
+
+An idea, a problem, or your masjid’s times
+Bir fikir, bir sorun ya da caminin vakitleri
+
+About Zawiya
+Zawiya hakkında
+
+Free, open, and what it can see
+Ücretsiz, açık kaynaklı, neleri görebildiği belli
+
+Zawiya {0}. Nothing about you leaves this phone, except to what you connect yourself.
+Zawiya {0}. Kendi bağladıkların dışında, seninle ilgili hiçbir şey bu telefondan çıkmaz.
+
+at {0}
+saat {0}
+
+This one now
+Şu an bu
+
+{0} is your {1}.
+Artık {1} için {0} açılacak.
+
+Which one is your {0}?
+{0} için hangi uygulamayı kullanıyorsun?
+
+phone app
+Arama
+
+Nothing on this phone looks like one. Pick from everything, or install it first.
+Bu telefonda buna benzeyen bir şey yok. Hepsinin içinden seç ya da önce yükle.
+
+Something else
+Başka bir şey
+
+Every app on this phone
+Bu telefondaki bütün uygulamalar
+
+All your apps
+Bütün uygulamaların
+
+Scrolling and texting apps are left out, so they can’t be let in this way.
+Kaydırma ve mesajlaşma uygulamaları burada yok, bu yoldan açık bırakılamazlar.
+
+These open even while the phone is closed. Keep it short: a ride app, your bank, a medical app.
+Bunlar telefon kilitliyken bile açılır. Listeyi kısa tut: taksi uygulaman, bankan, sağlık uygulaman.
+
+Scrolling apps ask what you’re doing there. Texting apps ask who it’s with. Both close with the phone.
+Kaydırma uygulamaları orada ne yaptığını sorar, mesajlaşma uygulamaları kiminle yazıştığını. İkisi de telefonla birlikte kilitlenir.
+
+Scrolling
+Kaydırma
+
+Texting
+Mesajlaşma
+
+Leave alone
+Karışma
+
+Set up
+Kurulum
+
+All done.
+Hepsi tamam.
+
+The first ones make the lock work. The rest make it yours.
+Baştakiler kilidin çalışmasını sağlar. Gerisi Zawiya’yı sana göre yapar.
+
+None of these are needed. They make it yours.
+Bunların hiçbiri şart değil. Zawiya’yı sana göre yaparlar.
+
+Back to my day
+Günüme dön
+
+Classes, meetings and deadlines go on your day, and everything else is fit around them. Zawiya only reads them.
+Dersler, toplantılar ve teslim tarihleri gününe yerleşir, geri kalan her şey onlara göre sığdırılır. Zawiya takvimlerini yalnızca okur.
+
+On this phone
+Bu telefonda
+
+Anything your phone’s calendar shows, like Google or your school account.
+Telefonunun takviminde görünen her şey, Google ya da okul hesabın gibi.
+
+Let Zawiya see them
+Zawiya’nın görmesine izin ver
+
+There are none on this phone yet.
+Bu telefonda henüz takvim yok.
+
+From a link
+Bağlantıdan
+
+Canvas, Outlook, Google and most masjids give one. It usually ends in .ics.
+Canvas, Outlook, Google ve birçok cami bir bağlantı verir. Sonu genelde .ics olur.
+
+{0}. Showing the last copy
+{0}. Son kopya gösteriliyor
+
+Updated {0}
+Güncellendi: {0}
+
+Remove {0}
+Kaldır: {0}
+
+Remove {0}?
+{0} kaldırılsın mı?
+
+Its events leave your day. The calendar itself isn’t touched.
+Etkinlikleri gününden çıkar. Takvimin kendisine dokunulmaz.
+
+Remove
+Kaldır
+
+Paste a link
+Bağlantı yapıştır
+
+Refresh them now
+Şimdi yenile
+
+Refreshing
+Yenileniyor
+
+Where do I find my link?
+Bağlantımı nereden bulurum?
+
+Finding your link
+Bağlantını bulmak
+
+Canvas
+Canvas
+
+Open Calendar on the website, then Calendar Feed, near the bottom right.
+Sitede Calendar’ı aç, sonra sağ alttaki Calendar Feed’e gir.
+
+Google Calendar
+Google Takvim
+
+On a computer: Settings, pick the calendar, then “Secret address in iCal format”. Treat it like a password.
+Bilgisayarda: Ayarlar, takvimi seç, sonra “iCal biçiminde gizli adres”. Onu şifre gibi koru.
+
+Outlook
+Outlook
+
+On the website: Settings, Calendar, Shared calendars, Publish, then copy the ICS link.
+Sitede: Ayarlar, Takvim, Paylaşılan takvimler, Yayımla, sonra ICS bağlantısını kopyala.
+
+A masjid
+Bir cami
+
+Look for “Subscribe” or “Add to calendar” on its events page.
+Etkinlik sayfasında “Abone ol” ya da “Takvime ekle” yazısını ara.
+
+Menus change now and then, so the names may differ a little.
+Menüler arada bir değişir, adlar biraz farklı olabilir.
+
+Getting to class
+Derse gidiş
+
+Kept free before anything that has a place.
+Yeri olan her şeyden önce bu kadar vakit boş tutulur.
+
+{0} cleared from your calendar
+Takviminden {0} çıkarıldı
+
+Paste a calendar link
+Takvim bağlantısı yapıştır
+
+Add it
+Ekle
+
+Paste the link
+Bağlantıyı yapıştır
+
+Cancel
+Vazgeç
+
+Picked for the country you’re in. Check it against your masjid.
+Bulunduğun ülkeye göre seçildi. Caminin vakitleriyle karşılaştır.
+
+Later Asr
+Geç ikindi (asr-ı sânî)
+
+When a shadow is twice its length, as the Hanafi school holds
+Gölge kendi boyunun iki katına ulaşınca, Hanefî mezhebinde olduğu gibi
+
+Prayer times
+Namaz vakitleri
+
+Hold these up against your masjid’s. If one is off by more than a few minutes, try another way below.
+Caminin vakitleriyle karşılaştır. Biri birkaç dakikadan fazla şaşıyorsa aşağıdan başka bir yöntem dene.
+
+How they’re worked out
+Nasıl hesaplanıyor
+
+These are right
+Bunlar doğru
+
+Masjid and times
+Cami ve vakitler
+
+Add the one you pray at. Zawiya knows you’ve arrived by its location.
+Namaz kıldığın camiyi ekle. Zawiya vardığını konumundan anlar.
+
+Your main one
+Asıl camin
+
+Opens the phone too
+Telefonu burası da açar
+
+Add my masjid
+Camimi ekle
+
+Add another
+Başka ekle
+
+Iqamah
+Kamet
+
+Without a timetable, iqamah is the adhan plus the minutes below.
+Çizelge yoksa kamet saati, ezana aşağıdaki dakikalar eklenerek bulunur.
+
+Your timetable covers through {0}. After that it’s the adhan plus the minutes below.
+Çizelgen {0} gününe kadar geçerli. Ondan sonra ezana aşağıdaki dakikalar eklenir.
+
+minutes from {0} adhan to iqamah
+{0} ezanından kamete kadar dakika
+
+Load a timetable file
+Vakit çizelgesi yükle
+
+From your timetable.
+Çizelgenden alındı.
+
+When the khutbah starts.
+Hutbenin başladığı saat.
+
+khutbah time
+hutbe saati
+
+Set it myself
+Kendim ayarlayayım
+
+How times are worked out
+Vakitler nasıl hesaplanıyor
+
+Used on days your timetable doesn’t cover, and when you travel.
+Çizelgenin kapsamadığı günlerde ve yolculukta kullanılır.
+
+Closing before iqamah
+Kametten önce kilitlenme
+
+When you’ve said you’re going to the masjid.
+Camiye gideceğini söylediğinde.
+
+Getting there
+Yol süresi
+
+Hijri date
+Hicri tarih
+
+A moon sighting near you can be a day off.
+Hilalin bulunduğun yerde görülmesi tarihi bir gün oynatabilir.
+
+Bedtime is counted back from getting up for Fajr.
+Yatma saati, sabah namazına kalkışından geriye doğru sayılır.
+
+Small things from his day, offered in open time. You can always say not today.
+Peygamberimizin (s.a.v.) gününden küçük şeyler, boş vakitlerinde önerilir. Her zaman “bugün değil” diyebilirsin.
+
+Shorter prayers, and joining them. On its own, it follows how far you are from your masjid.
+Namazları kısaltmak ve birleştirmek. Otomatikte, camine ne kadar uzak olduğuna bakar.
+
+On its own
+Otomatik
+
+Travelling
+Yolcuyum
+
+Never
+Asla
+
+Before the adhan
+Ezandan önce
+
+Time to finish up and make wudu. Not for Fajr, when you may be asleep.
+İşini toparlayıp abdest alma vakti. Sabah namazında yok, o sırada uyuyor olabilirsin.
+
+Reminders
+Hatırlatmalar
+
+The adhan
+Ezan
+
+A notification when each prayer comes in
+Her namazın vakti girdiğinde bir bildirim
+
+Its sound
+Sesi
+
+Pick any adhan saved on this phone
+Bu telefonda kayıtlı bir ezan seç
+
+Leaving and starting
+Yola çıkma ve başlama
+
+When it’s time to go to class, or begin something
+Derse gitme ya da bir işe başlama vakti gelince
+
+Send each prayer to Unload
+Her namazı Unload’a gönder
+
+A quiet notification your email forwarder can pick up
+E-posta yönlendiricinin alabileceği sessiz bir bildirim
+
+All day, not only at prayer.
+Bütün gün, yalnızca namaz vaktinde değil.
+
+Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work
+Instagram, YouTube, Facebook ve TikTok sitesinin içinde bunları kapatır. O uygulamaların geri kalanı çalışır
+
+It goes by names inside those apps, so an update of theirs can break it.
+O uygulamaların içindeki adlara bakar, onların bir güncellemesi bunu bozabilir.
+
+Sites
+Siteler
+
+Closed in your browser, by the address bar.
+Adres çubuğuna bakarak tarayıcında kapatılır.
+
+Keep it closed
+Kapalı tut
+
+Type a site, like example.com
+Bir site yaz, example.com gibi
+
+Lowering the gaze
+Gözü haramdan sakınmak
+
+Closes adult sites. Turning it off takes as long as you choose now, so it can’t happen in a weak minute. Nothing is counted or saved, not even that it closed something.
+Yetişkin sitelerini kapatır. Kapatmak istersen, şimdi seçtiğin süre kadar beklersin, böylece zayıf bir anda olmaz. Hiçbir şey sayılmaz, kaydedilmez, bir siteyi kapattığı bile.
+
+1 hour
+1 saat
+
+3 days
+3 gün
+
+Turn it on
+Aç
+
+Turning it off will take {0}
+Kapatmak {0} sürer
+
+an hour
+bir saat
+
+{0} hours
+{0} saat
+
+On. May Allah make it easy.
+Açıldı. Allah kolaylaştırsın.
+
+It’s on.
+Açık.
+
+Ask to turn it off
+Kapatmak istiyorum
+
+Takes {0}
+{0} sürer
+
+It turns off {0}.
+Kapanma zamanı: {0}.
+
+Keep it on
+Açık kalsın
+
+For every app, not only the browser
+Yalnızca tarayıcı değil, bütün uygulamalar için
+
+Your phone’s private DNS can filter all of it
+Telefonunun özel DNS ayarı hepsini süzebilir
+
+Filter the whole phone
+Bütün telefonu süz
+
+In your phone’s settings, search for Private DNS, choose the hostname option, and type a family filter such as family.cloudflare-dns.com. It covers every app on any network. Zawiya doesn’t change this for you.
+Telefonunun ayarlarında Özel DNS’i ara, ana makine adı seçeneğini seç ve family.cloudflare-dns.com gibi bir aile filtresi yaz. Her ağda bütün uygulamaları kapsar. Zawiya bunu senin yerine değiştirmez.
+
+Copy that address
+Bu adresi kopyala
+
+Copied.
+Kopyalandı.
+
+Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped.
+Tam güç. Telefon kilitliyken kaydırma uygulamaları kaybolur, Zawiya da kaldırılamaz, zorla durdurulamaz.
+
+Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.
+Zawiya’yı kapatabilecek ayar sayfalarından seni uzak tutar. Kaydırma uygulamaları da kaybolsun istersen telefonu bir kez bilgisayara bağla ve rehberi izle.
+
+Turning it off again takes {0} hours
+Yeniden kapatmak {0} saat sürer
+
+Turn on strict mode?
+Sıkı mod açılsın mı?
+
+You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.
+Zawiya’yı hemen kapatamazsın. Kapatmak istediğinde {0} saat beklersin. Aramalar ve acil çıkış yine çalışır.
+
+Not now
+Şimdi değil
+
+Turn it off now
+Şimdi kapat
+
+The wait is over
+Bekleme bitti
+
+The wait is over. Connect to the internet for a moment, so the time can be checked.
+Bekleme bitti. Saatin doğrulanması için kısa bir süre internete bağlan.
+
+Turns off {0}. Come back then to confirm.
+Kapanma zamanı: {0}. O zaman gelip onayla.
+
+Takes {0} hours
+{0} saat sürer
+
+Hide scrolling apps completely
+Kaydırma uygulamalarını tamamen gizle
+
+Off greys them out, which keeps their spot on your home screen
+Bu kapalıyken yalnızca grileşirler, ana ekrandaki yerleri korunur
+
+You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.
+Sendeki sürüm {0}. Zawiya kendi yeni sürümünü kurabilir, her şeyin yerinde kalır.
+
+Zawiya closes for a few seconds, and tells you when it’s done.
+Zawiya birkaç saniyeliğine kapanır, bitince haber verir.
+
+What’s new
+Yenilikler
+
+Update now
+Şimdi güncelle
+
+Updating
+Güncelleniyor
+
+Let Zawiya update itself
+Zawiya kendini güncelleyebilsin
+
+Android asks for this once
+Android bunu bir kez sorar
+
+Look for a new version
+Yeni sürüm ara
+
+On the project’s page
+Projenin sayfasında
+
+Last looked {0}. {1}
+Son bakış: {0}. {1}
+
+Looking
+Bakılıyor
+
+Look twice a day
+Günde iki kez bak
+
+On Zawiya’s page on GitHub. It sends nothing about you
+Zawiya’nın GitHub sayfasında. Seninle ilgili hiçbir şey göndermez
+
+Put it in without asking
+Sormadan kur
+
+Never while the phone is closed, or while you’re in Zawiya
+Telefon kilitliyken ya da sen Zawiya’dayken asla
+
+Update from a file
+Dosyadan güncelle
+
+It only takes a version signed by Zawiya. Strict mode lets updates through, and still keeps Zawiya from being removed.
+Yalnızca Zawiya imzalı bir sürümü kabul eder. Sıkı mod güncellemelere izin verir, Zawiya’nın kaldırılmasını yine engeller.
+
+Plain numbers from things you started and finished here. Nothing else.
+Burada başlayıp bitirdiğin işlerden çıkan düz sayılar. Başka bir şey yok.
+
+Not enough yet
+Henüz yeterli değil
+
+You take about what you plan
+Aşağı yukarı planladığın kadar sürüyor
+
+Things take you {0} times what you plan
+İşlerin planladığının {0} katı sürüyor
+
+It’s timed {0}. After {1}, it starts sizing your day from them. Tap a task and choose Start to time it.
+Şimdiye kadar {0} için süre tuttu. {1} olunca gününü bunlara göre ayarlamaya başlar. Süre tutmak için bir göreve dokun, “Başla”yı seç.
+
+So your day gives each one that much room. It goes by the middle of your last {0}.
+Bu yüzden günün her birine o kadar yer ayırır. Son {0} işinin ortasındakine bakar.
+
+Your last ones
+Son işlerin
+
+Planned {0}
+Plan: {0}
+
+Took {0}
+Süren: {0}
+
+Forget all of it
+Hepsini unut
+
+Forget what it learned?
+Öğrendiklerini unutsun mu?
+
+Your day goes back to the lengths you type.
+Günün, yazdığın sürelere geri döner.
+
+Forget it
+Unut
+
+It’s all on this phone. A copy is a plain file, so keep it somewhere private. It includes your calendar links.
+Hepsi bu telefonda. Yedek düz bir dosyadır, onu özel bir yerde sakla. Takvim bağlantıların da içindedir.
+
+Save a copy
+Yedek al
+
+Prayers, habits, tasks, places, everything
+Namazlar, alışkanlıklar, görevler, yerler, her şey
+
+Bring a copy back
+Yedeği geri yükle
+
+For a new phone. It replaces what’s here
+Yeni telefon için. Buradakilerin yerine geçer
+
+Send today to another calendar
+Bugünü başka bir takvime gönder
+
+A file any calendar app can open
+Her takvim uygulamasının açabildiği bir dosya
+
+The lights address, strict mode and lowering the gaze aren’t in a copy.
+Işıkların adresi, sıkı mod ve gözü haramdan sakınma ayarı yedeğe girmez.
+
+Lights
+Işıklar
+
+Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.
+Home Assistant üzerinden. Namazın vakti daraldıkça renkleri değişir, sen kılınca eski hâllerine dönerler.
+
+Webhook address
+Webhook adresi
+
+Save and test
+Kaydet ve dene
+
+Start with http:// or https://
+http:// ya da https:// ile başla
+
+Lights are off.
+Işıklar kapalı.
+
+The guide has the file to add on the Home Assistant side.
+Home Assistant tarafına eklenecek dosya rehberde.
+
+{0}, {1} today
+{0}, bugün {1}
+
+This looks like scrolling
+Bu, kaydırmaya benziyor
+
+You said {0}. What is it really?
+“{0}” demiştin. Aslında ne yapıyorsun?
+
+something else
+başka bir şey
+
+Still at it?
+Hâlâ devam mı?
+
+That’s {0} of {1}.
+{0} oldu: {1}.
+
+What are you doing?
+Ne yapıyorsun?
+
+Yes, {0}
+Evet, {0}
+
+# of more minute
+# dakika daha | # dakika daha
+
+# of minute
+# dakika | # dakika
+
+Closes the phone for {0}
+Telefonu {0} kilitler
+
+I’m done
+Bitirdim
+
+Never mind
+Boş ver
+
+You wanted this one closed
+Bunun kapalı kalmasını istemiştin
+
+A pause
+Bir dur
+
+It’s on the list you made.
+Kendi yaptığın listede.
+
+Breathe once. This isn’t saved anywhere.
+Bir nefes al. Bu hiçbir yere kaydedilmez.
+
+Open the Quran
+Kur’an’ı aç
+
+From your day
+Gününden
+
+Go home
+Ana ekrana dön
+
+texting {0}
+{0} ile yazışma
+
+Who are you texting?
+Kiminle yazışıyorsun?
+
+Saves the name and the minutes. Never the messages.
+Adı ve dakikaları kaydeder. Mesajları asla.
+
+Name
+Ad
+
+Type a name
+Bir ad yaz
+
+{0} today
+Bugün {0}
+
+# of time
+# kez | # kez
+
+Start, {0} minutes
+Başla, {0} dakika
+
+I’m just scrolling through chats
+Sadece sohbetlerde kaydırıyorum
+
+Where are you?
+Neredesin?
+
+Zawiya builds the day around the prayers, so it starts with where you pray. This stays on your phone, and nothing closes until it knows.
+Zawiya günü namazların etrafına kurar, bu yüzden işe namaz kıldığın yerden başlar. Bu bilgi telefonunda kalır, o bilinene kadar da hiçbir şey kilitlenmez.
+
+Use my location
+Konumumu kullan
+
+Add my masjid instead
+Onun yerine camimi ekle
+
+By name, link or numbers
+Adla, bağlantıyla ya da koordinatla
+
+What else it needs
+Başka nelere ihtiyacı var
+
+Week before
+Önceki hafta
+
+Week after
+Sonraki hafta
+
+# of event
+# etkinlik | # etkinlik
+
+, something due
+, son günü gelen bir iş
+
+Not praying these days
+Bu günlerde namaz yok
+
+Nothing closes for prayer, and nothing is owed
+Namaz için hiçbir şey kilitlenmez, borç da yazılmaz
+
+I’m praying again
+Yeniden kılıyorum
+
+Make it yours
+Kendine göre ayarla
+
+Open
+Aç
+
+You’re travelling
+Yolculuktasın
+
+Four rakat become two, and you can join prayers
+Dört rekât ikiye iner, namazları birleştirebilirsin
+
+How
+Nasıl
+
+See
+Gör
+
+Today is over by {0}
+Bugün {0} fazla dolu
+
+Moving {0} makes it fit
+{0} başka güne kalırsa sığar
+
+Move
+Taşı
+
+Moved to tomorrow.
+Yarına taşındı.
+
+Undo
+Geri al
+
+“{0}” looks stale
+“{0}” eskimiş görünüyor
+
+{0} things look finished or copied
+{0} şey bitmiş ya da kopya görünüyor
+
+Clean them out so the day is real
+Temizle de günün gerçekçi olsun
+
+Look
+Bak
+
+Praying on the road
+Yolculukta namaz
+
+Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.
+Öğle, ikindi ve yatsı ikişer rekât kılınır. Sabah yine iki, akşam yine üç rekâttır. Yoldaysan öğleyi ikindiyle ya da akşamı yatsıyla, ikisinden birinin vaktinde birleştirebilirsin. Peygamberimiz (s.a.v.) bir yerde konakladığında her namazı kendi vaktinde kılardı.
+
+Scholars differ on how long a stay still counts as travel. Ask yours.
+Ne kadar süren bir konaklamanın yolculuk sayıldığında âlimler farklı görüştedir. Kendi hocana sor.
+
+I’m not travelling
+Yolcu değilim
+
+Until you’re home again
+Eve dönene kadar
+
+In bed by {0}, up at {1}. He slept early, for the end of the night.
+Yatış {0}, kalkış {1}. Peygamberimiz (s.a.v.) gecenin sonuna kalkmak için erken uyurdu.
+
+Tomorrow
+Yarın
+
+I have to work tonight
+Bu gece çalışmam lazım
+
+Bedtime moved two hours. Fajr didn’t.
+Yatma saati iki saat kaydı. Sabah namazı kaymadı.
+
+Due today
+Son günü bugün olanlar
+
+Due {0}.
+Son günü {0}.
+
+Make it a task
+Göreve dönüştür
+
+So the day finds time for it
+Gün ona da vakit bulsun
+
+Clear it
+Çıkar
+
+Already handed in, or not yours
+Zaten teslim ettin ya da senin değil
+
+Morning {0}
+Güneş {0}
+
+Sunrise
+Güneşin doğuşu
+
+Khutbah
+Hutbe
+
+{0} in {1}
+{0} vaktine {1}
+
+under a minute
+bir dakikadan az
+
+At the masjid
+Camide
+
+Prayed
+Kılındı
+
+Prayed late
+Geç kılındı
+
+Missed. Pray it when you can
+Kaçtı. İlk fırsatta kıl
+
+You’re there
+Oradasın
+
+Before you started here
+Buraya başlamandan önce
+
+Joining it with the next one
+Sonrakiyle birleştirilecek
+
+or
+ya da
+
+Until {0}
+Vaktin sonu {0}
+
+At home
+Evde
+
+Iqamah about
+Kamet yaklaşık
+
+Pray {0}
+{0} namazını kıl
+
+Adhan at {0}. {1}.
+Ezan {0}. {1}.
+
+I prayed it at the masjid
+Camide kıldım
+
+{0} at the masjid.
+{0} camide kılındı.
+
+I prayed it at home
+Evde kıldım
+
+You’re saying this before Allah
+Bunu Allah’ın huzurunda söylüyorsun
+
+{0}, prayed.
+{0} kılındı.
+
+I missed it
+Kaçırdım
+
+No shame in writing it down
+Yazmakta utanılacak bir şey yok
+
+Written down. Make it up when you can.
+Yazıldı. İlk fırsatta kaza et.
+
+I haven’t prayed it yet
+Henüz kılmadım
+
+Takes the log off
+Kaydı siler
+
+Taken off.
+Silindi.
+
+Adhkar after it
+Ardından zikirler
+
+Longer after this one
+Bundan sonrakiler daha uzun
+
+I prayed one make up {0} too
+Bir de {0} kazası kıldım
+
+One less. {0} left.
+Bir tane eksildi. {0} kaldı.
+
+Wudu
+Abdest
+
+Since {0}
+{0} saatinden beri
+
+Tap when you have it
+Abdest alınca dokun
+
+That day isn’t here yet.
+O gün henüz gelmedi.
+
+{0}{1}Optional, always.
+{0}{1}Her zaman isteğe bağlı.
+
+Source for this one: {0}
+Kaynağı: {0}
+
+Set an alarm for {0}
+{0} için alarm kur
+
+No clock app could take that.
+Bunu yapabilecek bir saat uygulaması yok.
+
+Started {0}
+Başladı: {0}
+
+Now
+Şimdi
+
+Asleep, then {0}
+Uyku, sonra {0}
+
+Eid
+Bayram
+
+Iftar
+İftar
+
+, due today
+, son günü bugün
+
+, due tomorrow
+, son günü yarın
+
+, was due {0}
+, son günü {0} idi
+
+, due {0}
+, son günü {0}
+
+Done: {0}
+Yapıldı: {0}
+
+Now, until {0}
+Şu an, bitiş {0}
+
+{0} to {1}
+{0} ile {1} arası
+
+. You went
+. Gittin
+
+. Skipped
+. Atladın
+
+. Didn’t happen
+. Olmadı
+
+{0} to {1}. {2}
+{0} ile {1} arası. {2}
+
+Later today
+Bugün daha sonra
+
+The next open time, clear of every prayer
+Sıradaki boş vakit, hiçbir namaza denk gelmez
+
+There’s no open time left today.
+Bugün boş vakit kalmadı.
+
+Moved to {0}.
+Yeni saati {0}.
+
+I went
+Gittim
+
+Skip it today
+Bugünlük atla
+
+Change this lock-in
+Bu sözü değiştir
+
+Days, time, place
+Günler, saat, yer
+
+Not today
+Bugün değil
+
+Due this day
+Bu tarihte bitmesi gerekenler
+
+Not on today
+Bugüne sığmayanlar
+
+Each one moves up when there’s room.
+Yer açıldıkça sırayla öne gelirler.
+
+And {0} more
+Ve {0} tane daha
+
+Put back
+Geri koy
+
+Done
+Yapıldı
+
+Cleared
+Çıkarılanlar
+
+Already done
+Zaten yapılmış
+
+Not real
+Gerçek değil
+
+Not needed
+Gerekmiyor
+
+Fill your day
+Gününü doldur
+
+Add what you need to do, or bring in your calendars. Zawiya fits it all around the prayers.
+Yapman gerekenleri ekle ya da takvimlerini getir. Zawiya hepsini namazların etrafına yerleştirir.
+
+Add something
+Bir şey ekle
+
+Emergency exit
+Acil çıkış
+
+Which one is your {0} app?
+{0} için hangi uygulamayı kullanıyorsun?
+
+Zawiya remembers it. You can change it under Apps.
+Zawiya bunu hatırlar. Uygulamalar bölümünden değiştirebilirsin.
+
+Masjid or home?
+Cami mi, ev mi?
+
+Which khutbah are you going to?
+Hangi hutbeye gidiyorsun?
+
+Khutbah at {0}
+{0} hutbesi
+
+about
+yaklaşık
+
+Iqamah in {0}
+Kamete {0} var
+
+Iqamah was {0}
+Kamet saati {0} idi
+
+Adhan {0} {1}. Iqamah is at {2}{3}.
+Ezan {0} ({1}). Kamet {2}{3}.
+
+Going to the masjid
+Camiye gidiyorum
+
+Praying Dhuhr at home
+Öğleyi evde kılıyorum
+
+Praying at home
+Evde kılıyorum
+
+Phone closes at the adhan until you’ve prayed
+Telefon ezanda kilitlenir, namazını kılınca açılır
+
+Phone stays closed until you’ve prayed
+Telefon sen namazını kılana kadar kilitli kalır
+
+Phone stays closed until you get there
+Telefon sen oraya varana kadar kilitli kalır
+
+Phone closes at {0} until you get there
+Telefon {0} olunca kilitlenir, sen varınca açılır
+
+{0} is at {1}. Your phone opens when you get there.
+{0} saati {1}. Oraya varınca telefonun açılır.
+
+It has started
+Başladı
+
+Finding you
+Yerin bulunuyor
+
+Directions
+Yol tarifi
+
+GPS can’t confirm you’re there. If you are, hold this.
+GPS orada olduğunu doğrulayamıyor. Oradaysan buna basılı tut.
+
+Wallahi, I’m at the masjid
+Vallahi camideyim
+
+I’m praying at home instead
+Onun yerine evde kılıyorum
+
+{0} away
+{0} uzakta
+
+Its time ended at {0}
+Vakti {0} itibarıyla çıktı
+
+Adhan was {0}
+Ezan saati {0} idi
+
+Pray it now, then carry on with your day.
+Şimdi kıl, sonra gününe devam et.
+
+You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed.
+Yolculuktasın, o yüzden iki rekât. Namazını kılınca telefonun açılır.
+
+Your phone stays closed until you’ve prayed.
+Telefonun, namazını kılana kadar kilitli kalır.
+
+You can confirm from {0}.
+Saat {0} olunca onaylayabilirsin.
+
+You’re swearing by Allah, so only hold this once it’s true.
+Allah adına yemin ediyorsun, bu yüzden buna ancak gerçekten kıldıysan basılı tut.
+
+Wallahi, I have prayed {0}
+Vallahi {0} namazını kıldım
+
+Wallahi, {0} and {1} together
+Vallahi {0} ve {1} namazlarını birlikte kıldım
+
+I’ll join it with {0}
+{0} ile birleştireceğim
+
+I’m going to the masjid instead
+Vazgeçtim, camiye gidiyorum
+
+You have wudu.
+Abdestin var.
+
+Make wudu first.
+Önce abdest al.
+
+I lost it
+Bozuldu
+
+I have it
+Abdestim var
+
+It starts at {0}.
+Başlangıç saati {0}.
+
+It started at {0}.
+Başlangıç saati {0} idi.
+
+{0} Your phone opens when you get to {1}, or at {2}.
+{0} {1} konumuna varınca ya da saat {2} olunca telefonun açılır.
+
+I’m at {0}
+Vardım: {0}
+
+Moves it to the next open time, clear of every prayer
+Sıradaki boş vakte alır, hiçbir namaza denk gelmez
+
+Not going today? Hold this.
+Bugün gitmiyor musun? Buna basılı tut.
+
+You closed the phone to work on this. It opens at {0}.
+Telefonu bununla uğraşmak için kilitledin. Saat {0} olunca açılır.
+
+It’s done
+Bitti
+
+Stopping early? Hold this.
+Erken mi bırakıyorsun? Buna basılı tut.
+
+Open my phone
+Telefonumu aç
+
+Closed until {0}
+{0} olana kadar kilitli
+
+You said doom scrolling. Here’s what this time could be instead.
+Boş boş kaydırma dedin. Bu vakit onun yerine şunlardan biri olabilir.
+
+Time with someone near you
+Yakınındaki biriyle vakit
+
+What do you need?
+Neye ihtiyacın var?
+
+Phone calls always work, no exit needed. For anything else, wait {0} and the phone opens for 10.
+Telefon görüşmeleri her zaman çalışır, çıkışa gerek yok. Başka bir şey için {0} bekle, telefon 10 dakikalığına açılsın.
+
+Something urgent
+Acil bir şey
+
+Work or school
+İş ya da okul
+
+I’m travelling
+Yolculuktayım
+
+I just want my phone
+Sadece telefonumu istiyorum
+
+Keep this screen open. The wait doubles each time you use it today.
+Bu ekran açık kalsın. Bugün her kullanışında bekleme iki katına çıkar.
+
+Stay closed
+Kilitli kalsın
+
+Day
+Gün
+
+Phone
+Telefon
+
+Apps
+Uygulamalar
+
+Deprecated in Java
+Java’da artık önerilmiyor
+
+Turn on the prayer lock
+Namaz kilidini etkinleştir
+
+In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done
+Erişilebilirlik’te Zawiya prayer lock’u bulup etkinleştir. Bu yapılmadan hiçbir şey kilitlenmez
+
+Allow precise location
+Kesin konuma izin ver
+
+So the phone opens when you reach the masjid
+Camiye varınca telefon açılsın diye
+
+Allow location all the time
+Konuma her zaman izin ver
+
+The lock checks from the background, only on the way somewhere and once in a while for prayer times
+Kilit arka planda bakar, yalnızca bir yere giderken ve namaz vakitleri için arada bir
+
+Allow notifications
+Bildirimlere izin ver
+
+For the adhan, leaving for class, and the day’s report
+Ezan, derse çıkış ve günün raporu için
+
+One switch in the phone’s settings. After that, newer versions go in from the phone alone
+Telefonun ayarlarında tek bir düğme. Sonrasında yeni sürümler doğrudan telefondan kurulur
+
+Keep it from being put to sleep
+Uykuya alınmasını engelle
+
+Some phones stop apps to save battery, and then the adhan and the lock come late or not at all
+Bazı telefonlar pil için uygulamaları durdurur, o zaman ezan da kilit de geç gelir ya da hiç gelmez
+
+Check your prayer times
+Namaz vakitlerini kontrol et
+
+Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr
+Bulunduğun yere göre {0} seçildi. Caminin vakitleriyle karşılaştır, ikindi hesabını da seç
+
+Add your masjid
+Camini ekle
+
+For iqamah times, and for opening the phone when you arrive
+Kamet saatleri için, bir de vardığında telefon açılsın diye
+
+Bring in your calendars
+Takvimlerini getir
+
+Classes, meetings and deadlines, from your phone or any calendar link
+Dersler, toplantılar ve teslim tarihleri, telefonundan ya da bir takvim bağlantısından
+
+Say which app is which
+Hangi uygulamayı ne için kullandığını söyle
+
+Your Quran, maps and clock, so the right one opens
+Kur’an, harita ve saat uygulamaların, doğru olan açılsın diye
+
+Checking that file
+Dosyaya bakılıyor
+
+Brought in {0} from Unload.
+Unload’dan {0} eklendi.
+
+# of task
+# görev | # görev
+
+There was nothing in that.
+İçinde hiçbir şey yoktu.
+
+Zawiya couldn’t read that file.
+Zawiya bu dosyayı okuyamadı.
+
+Checking that calendar
+Takvime bakılıyor
+
+Brought in {0}.
+{0} eklendi.
+
+A list with one task on each line.
+Her satırda bir görev olan bir liste.
+
+Choose the file
+Dosyayı seç
+
+Paste what I copied
+Kopyaladığımı yapıştır
+
+Timetable covers through {0}.
+Çizelge {0} gününe kadar geçerli.
+
+That file isn’t a masjid timetable.
+Bu dosya bir cami vakit çizelgesi değil.
+
+Saved.
+Kaydedildi.
+
+Couldn’t save it there.
+Oraya kaydedilemedi.
+
+Replace everything with this copy?
+Her şeyin yerine bu yedek mi gelsin?
+
+What’s on this phone now goes away, and the copy takes its place.
+Bu telefonda şu an ne varsa gider, yerine yedektekiler gelir.
+
+Replace
+Değiştir
+
+It’s all back.
+Hepsi geri geldi.
+
+That isn’t a Zawiya copy. Nothing changed.
+Bu bir Zawiya yedeği değil. Hiçbir şey değişmedi.
+
+Couldn’t find you. Try again by a window, or add your masjid.
+Yerin bulunamadı. Pencere kenarında yeniden dene ya da camini ekle.
+
+Got it. Check the times against your masjid’s.
+Tamam. Vakitleri caminin vakitleriyle karşılaştır.
+
+Zawiya is made with the people who use it. Everything sent here is read, and the best of it gets built.
+Zawiya, onu kullananlarla birlikte yapılıyor. Buraya gönderilen her şey okunur, en iyileri uygulamaya girer.
+
+Send it
+Gönder
+
+Opens GitHub with this written in. It needs a free account
+GitHub’ı bu yazdığınla açar. Ücretsiz bir hesap gerekir
+
+Write something first
+Önce bir şey yaz
+
+Anyone can read what’s posted there, so leave out names and anything private.{0}
+Oraya yazılanı herkes okuyabilir, adları ve özel olan her şeyi dışarıda bırak.{0}
+
+Your phone’s model and Zawiya’s version go with it, and you can take them out before posting.
+Telefonunun modeli ve Zawiya’nın sürümü de eklenir, göndermeden önce silebilirsin.
+
+Vote on what’s next
+Sırada ne olsun, oy ver
+
+Ideas from other people, most wanted first
+Başkalarının fikirleri, en çok istenen en üstte
+
+Zawiya is written in English, and people who speak the others put it into them.
+Zawiya İngilizce yazılıyor, diğer dillere o dilleri konuşanlar çeviriyor.
+
+Not checked by a native speaker yet
+Ana dili bu olan biri henüz kontrol etmedi
+
+Anything that isn’t translated yet shows in English. The Arabic of every dua and hadith is the same in all of them.
+Henüz çevrilmemiş olanlar İngilizce görünür. Her duanın ve hadisin Arapçası bütün dillerde aynıdır.
+
+Fix a translation
+Bir çeviriyi düzelt
+
+Opens the word files on GitHub
+GitHub’daki kelime dosyalarını açar
+
+The day built around the five prayers. {0}.
+Beş vakit namazın etrafına kurulan gün. {0}.
+
+Free, all of it
+Hepsi ücretsiz
+
+Nothing to buy, now or later, and no ads.
+Şimdi de sonra da satın alınacak bir şey yok, reklam da yok.
+
+Yours alone
+Yalnızca senin
+
+No account, and nothing about you is collected. What you put in stays on this phone.
+Hesap yok, seninle ilgili hiçbir şey toplanmaz. Yazdıkların bu telefonda kalır.
+
+Anyone can read how it works, change it, or make their own from it.
+Herkes nasıl çalıştığını okuyabilir, değiştirebilir ya da ondan kendininkini yapabilir.
+
+Why it asks for so much
+Neden bu kadar çok izin istiyor
+
+Accessibility
+Erişilebilirlik
+
+To see which app is open, so it can close the phone at prayer time. It never reads or saves your messages.
+Hangi uygulamanın açık olduğunu görüp namaz vaktinde telefonu kilitleyebilmek için. Mesajlarını asla okumaz, kaydetmez.
+
+Location, all the time
+Konum, her zaman
+
+To know you reached the masjid, and to follow you when you travel. It isn’t sent anywhere.
+Camiye vardığını anlamak ve yolculukta vakitleri sana göre ayarlamak için. Hiçbir yere gönderilmez.
+
+Internet
+İnternet
+
+To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.
+GitHub’da yeni sürüm aramak, eklediğin takvim bağlantılarını okumak ve bağladıysan kendi ışıklarına ulaşmak için.
+
+Look inside
+İçine bak
+
+The code
+Kodu
+
+On GitHub, for anyone to check
+GitHub’da, isteyen herkes incelesin diye
+
+What’s reviewed
+Neler incelendi
+
+Where the texts came from, and what a scholar has checked
+Metinler nereden geldi, bir âlim neleri kontrol etti
+
+Privacy
+Gizlilik
+
+Everything it touches, in plain words
+Dokunduğu her şey, sade bir dille
+
+With thanks to
+Teşekkürler
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Amiri and Alexandria.
+Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Amiri ve Alexandria.
+
+No browser here, so the link is copied.
+Burada tarayıcı yok, bağlantı kopyalandı.
+
+Open Zawiya to set your place
+Yerini ayarlamak için Zawiya’yı aç
+
+Now: {0}
+Şimdi: {0}
+
+Phone today
+Bugün telefonda
+
+Yesterday
+Dün
+
+Day before
+Önceki gün
+
+Day after
+Sonraki gün
+
+Nothing yet.
+Henüz bir şey yok.
+
+{0} on it, {1}.
+Telefonda {0}, {1}.
+
+none of it lost to scrolling
+hiçbiri kaydırmaya gitmedi
+
+{0} lost to scrolling
+{0} kaydırmaya gitti
+
+Coral means more than half was scrolling.
+Mercan rengi, yarısından fazlası kaydırmaydı demek.
+
+Most of the scrolling was {0}.
+Kaydırmanın çoğu {0} oldu.
+
+That time could have been any one of these:
+O vakit bunlardan biri olabilirdi:
+
+Who you texted
+Kimlerle yazıştın
+
+What you said it was for
+Ne için demiştin
+
+Phone closed
+Telefon kilitli
+
+You used the emergency exit {0}.
+Acil çıkışı {0} kullandın.
+
+Copy this day for Unload
+Bu günü Unload için kopyala
+
+Copied. Paste it into Unload’s brain dump.
+Kopyalandı. Unload’daki brain dump alanına yapıştır.
+
+A new place
+Yeni bir yer
+
+What do you call it?
+Buraya ne ad verelim?
+
+Address, name, or 33.42, -111.93
+Adres, ad ya da 33.42, -111.93
+
+Give it a name
+Bir ad ver
+
+I’m there now
+Şu an oradayım
+
+Saves this exact spot
+Tam bu noktayı kaydeder
+
+Give it a name first
+Önce bir ad ver
+
+Getting your location
+Konumun alınıyor
+
+Couldn’t get a sharp enough fix. Try near a window, or search instead.
+Konum yeterince net alınamadı. Pencere kenarında dene ya da arayarak bul.
+
+Or look it up
+Ya da ara
+
+Type a place
+Bir yer yaz
+
+This phone can’t search for places. Paste its numbers from your maps app instead.
+Bu telefon yer araması yapamıyor. Onun yerine harita uygulamandan koordinatlarını yapıştır.
+
+Nothing found. Add the city, or paste its numbers from your maps app.
+Bir şey bulunamadı. Şehri de ekle ya da harita uygulamandan koordinatlarını yapıştır.
+
+Search
+Ara
+
+Every day
+Her gün
+
+best time that day
+o günün en uygun vakti
+
+Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.
+Kendine gitmeye söz verdiğin yerler. Çıkma vakti gelince telefon kilitlenir, sen oraya varınca açılır. Namaz her zaman önce gelir.
+
+The gym is a good first one
+Spor salonu iyi bir başlangıç
+
+Save where it is, pick your days, and Zawiya finds a time that’s clear of every prayer and class.
+Yerini kaydet, günlerini seç, Zawiya hiçbir namaza ve derse denk gelmeyen bir vakit bulsun.
+
+Place removed
+Yer kaldırıldı
+
+. Phone stays open
+. Telefon açık kalır
+
+Add one
+Bir tane ekle
+
+Last 30 days
+Son 30 gün
+
+Went {0}, skipped {1}
+{0} gittin, {1} atladın
+
+Classes and meetings
+Dersler ve toplantılar
+
+These close the phone until you arrive too.
+Bunlar da sen varana kadar telefonu kilitler.
+
+Stop
+Durdur
+
+Your places
+Yerlerin
+
+Opens the phone within {0}
+{0} kala telefonu açar
+
+Moves it to this exact spot
+Onu tam bu noktaya taşır
+
+Couldn’t get a sharp enough fix.
+Konum yeterince net alınamadı.
+
+Open from further away
+Daha uzaktan açılsın
+
+For a big building or a parking lot. Now {0}
+Büyük bir bina ya da otopark için. Şu an {0}
+
+Lock-ins there stop too
+Oradaki sözlerin de durur
+
+Where do you need to be?
+Nerede olman gerekiyor?
+
+Change it
+Değiştir
+
+Pause it
+Duraklat
+
+Turn it back on
+Yeniden başlat
+
+Remove it
+Kaldır
+
+What is it?
+Nedir?
+
+What’s at {0}?
+{0}: orada ne var?
+
+Which days?
+Hangi günler?
+
+One time
+Tek sefer
+
+Every week
+Her hafta
+
+days from now
+kaç gün sonra
+
+What time?
+Saat kaçta?
+
+A set time
+Belli bir saat
+
+Zawiya finds it
+Zawiya bulsun
+
+Any
+Fark etmez
+
+Prayer moves it if they meet
+Namaza denk gelirse namaz onu kaydırır
+
+How long are you there?
+Orada ne kadar kalırsın?
+
+How long to get there?
+Yol ne kadar sürer?
+
+Close the phone until I’m there
+Ben varana kadar telefonu kilitle
+
+Emergency exit still works
+Acil çıkış yine çalışır
+
+Lock it in
+Söz ver
+
+Save
+Kaydet
+
+Pick at least one day.
+En az bir gün seç.
+
+There’s no room for it {0}. Try a shorter time.
+Maalesef {0} buna yer yok. Daha kısa bir süre dene.
+
+{0} is {1} at {2}.{3}
+{0}: {1}, saat {2}.{3}
+
+Your masjid
+Camin
+
+Its name
+Adı
+
+{0} is saved.
+{0} kaydedildi.
+
+Moves it to this exact spot, sharper than the map
+Onu tam bu noktaya taşır, haritadan daha net
+
+Couldn’t get a sharp enough fix. Try near a window or outside.
+Konum yeterince net alınamadı. Pencere kenarında ya da dışarıda dene.
+
+Make it the main one
+Asıl camim olsun
+
+Prayer times and directions follow it
+Namaz vakitleri ve yol tarifi ona göre olur
+
+The phone won’t open there anymore.
+Telefon artık orada açılmayacak.
+
+Add
+Ekle
+
+Work
+İş
+
+Your last {0} days. {1}.
+Son {0} günün. {1}.
+
+# of full star
+# tam yıldız | # tam yıldız
+
+No time on the phone yet
+Henüz telefonda geçen vakit yok
+
+none
+yok
+
+Something to do
+Yapılacak bir iş
+
+Goes in the first space that fits
+Sığdığı ilk boşluğa girer
+
+Somewhere to be
+Gidilecek bir yer
+
+The gym, a visit. The phone can stay closed until you’re there
+Spor salonu, bir ziyaret. Sen varana kadar telefon kilitli kalabilir
+
+Work on one thing now
+Şimdi tek bir işe odaklan
+
+Closes the phone while you do it
+Sen çalışırken telefonu kilitler
+
+Quran pages
+Kur’an sayfaları
+
+A daily habit
+Günlük bir alışkanlık
+
+Something from outside
+Dışarıdan bir şey
+
+A calendar, or a list of tasks
+Bir takvim ya da görev listesi
+
+Today’s are done
+Bugünküler tamam
+
+{0} left today
+Bugün {0} kaldı
+
+Bring something in
+Dışarıdan ekle
+
+A calendar
+Bir takvim
+
+Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid
+Telefonundan birini seç ya da bir bağlantı yapıştır: Canvas, Google, Outlook ya da camin
+
+A list of tasks
+Bir görev listesi
+
+Paste it, one on each line
+Yapıştır, her satırda bir tane
+
+Last on {0}
+En son {0}
+
+How long?
+Ne kadar sürer?
+
+When?
+Ne zaman?
+
+Today
+Bugün
+
+This week
+Bu hafta
+
+Any time
+Ne zaman olursa
+
+How much does it matter?
+Ne kadar önemli?
+
+A lot
+Çok
+
+Normal
+Normal
+
+Whenever
+Olsa da olur
+
+Put it on my day
+Günüme ekle
+
+Say what it is
+Ne olduğunu yaz
+
+Added. You already have one called “{0}”.
+Eklendi. Zaten “{0}” adlı bir görevin var.
+
+It’s at {0}.
+Saati {0}.
+
+There’s no room left today, so it waits below.
+Bugün yer kalmadı, o yüzden aşağıda bekliyor.
+
+Saved for later.
+Sonrası için kaydedildi.
+
+{0} to {1}.
+{0} ile {1} arası.
+
+Started at {0}.
+Başlama saati {0}.
+
+You finished it
+Bitirdin
+
+Start, and close the phone
+Başla ve telefonu kilitle
+
+Opens again in {0}, or when it’s done
+{0} sonra ya da iş bitince yeniden açılır
+
+Started. The phone only closes once the prayer lock is on.
+Başladı. Telefon ancak namaz kilidi etkinse kilitlenir.
+
+Start with the phone open
+Telefon açıkken başla
+
+Times it, so the plan learns how long things take you
+Süre tutar, plan da işlerin ne kadar sürdüğünü öğrenir
+
+Stop for now
+Şimdilik dur
+
+Keeps it on your day
+Gününde kalır
+
+Already done, not real, or not needed. Something else takes its place
+Zaten yapılmış, gerçek değil ya da gerekmiyor. Yerine başka bir şey geçer
+
+Name, length, day
+Ad, süre, gün
+
+Moves it off today
+Bugünden alır
+
+I just did it
+Şimdi yaptım
+
+Clear “{0}”
+Çıkar: “{0}”
+
+It won’t count as work you did today.
+Bugün yaptığın iş olarak sayılmaz.
+
+What are you working on?
+Ne üzerinde çalışıyorsun?
+
+Work on one thing
+Tek bir işe odaklan
+
+The phone closes until you’re done. Calls, your Quran and maps still open, and prayer still comes first.
+Sen bitirene kadar telefon kilitli kalır. Aramalar, Kur’an ve harita yine açılır, namaz yine önce gelir.
+
+Close the phone
+Telefonu kilitle
+
+One thing
+Tek iş
+
+The phone only closes once the prayer lock is on.
+Telefon ancak namaz kilidi etkinse kilitlenir.
+
+{0} to {1}{2}.{3}
+{0} ile {1} arası{2}.{3}
+
+No maps app could open that.
+Bunu açabilen bir harita uygulaması yok.
+
+Closes until you’re at {0}
+Varana kadar kilitli: {0}
+
+From when it’s time to leave
+Çıkma vakti geldiğinden itibaren
+
+Tap to turn it off
+Kapatmak için dokun
+
+Where is {0}?
+{0} nerede?
+
+When should it close?
+Ne zaman kilitlensin?
+
+Every time
+Her seferinde
+
+All of them, from now on
+Bundan sonra hepsinde
+
+Just this one
+Yalnızca bunda
+
+Clear just this one
+Yalnızca bunu çıkar
+
+Stays in your calendar, and leaves your day
+Takviminde kalır, gününden çıkar
+
+Clear every one
+Hepsini çıkar
+
+For a class that ended, or one that isn’t yours
+Biten ya da senin olmayan bir ders için
+
+The phone will close when it’s time to leave.
+Çıkma vakti gelince telefon kilitlenecek.
+
+Cleared. That time is open now.
+Çıkarıldı. O vakit artık boş.
+
+Clean out
+Temizlik
+
+Things that look finished, copied or forgotten. Nothing leaves until you tap it.
+Bitmiş, kopya ya da unutulmuş görünen şeyler. Sen dokunmadan hiçbiri gitmez.
+
+Nothing looks stale. Your list is clean.
+Eskimiş bir şey yok. Listen tertemiz.
+
+Keep
+Kalsın
+
+Cleared from your calendar
+Takviminden çıkarılanlar
+
+Every one
+Hepsi
+
+Just one
+Yalnızca biri
+
+Bring back
+Geri getir
+
+Less: {0}
+Azalt: {0}
+
+More: {0}
+Artır: {0}
+
+{0}. Press and hold for three seconds.
+{0}. Üç saniye basılı tut.
+
+Your corner
+Senin köşen
+
+Now: {0}. {1}
+Şimdi: {0}. {1}
+
+For now
+Şu an için
+
+Prayers
+Namazlar
+
+Habits
+Alışkanlıklar
+
+Library
+Kütüphane
+
+Look back
+Muhasebe
+
+Nights
+Geceler
+
+Last two weeks
+Son iki hafta
+
+Set the page you’re on first
+Önce hangi sayfada olduğunu gir
+
+From page {0}
+{0}. sayfadan itibaren
+
+A few minutes, then bed by {0}
+Birkaç dakika, sonra yatış {0}
+
+Look back on the day
+Günün muhasebesini yap
+
+A line or two is plenty
+Bir iki satır yeter
+
+He stayed until sunrise, {0}
+Peygamberimiz (s.a.v.) güneş doğana kadar yerinden kalkmazdı, {0}
+
+Evening adhkar
+Akşam zikirleri
+
+Until Maghrib, {0}
+Akşama kadar, {0}
+
+For Friday, before Maghrib
+Cuma günü için, akşamdan önce
+
+Yesterday’s {0}
+Dünden kalan: {0}
+
+You can still make it up
+Hâlâ telafi edebilirsin
+
+Tap one to fix how it was logged.
+Nasıl kaydedildiğini düzeltmek için birine dokun.
+
+{0} of {1} sunnah rakat
+Sünnet: {0} / {1} rekât
+
+A house in Paradise is promised for these twelve
+Bu on iki rekât için cennette bir ev vaat edilmiştir
+
+Tick them on the day, beside each prayer
+Onları gününde, her namazın yanında işaretle
+
+Qibla
+Kıble
+
+Point the phone and turn
+Telefonu tut ve dön
+
+Prayer times and your masjid
+Namaz vakitleri ve camin
+
+Make ups
+Kaza namazları
+
+Lay the phone flat, away from metal, and turn until the Kaaba is at the top.
+Telefonu düz, metalden uzak tut ve Kâbe en üste gelene kadar dön.
+
+{0}° from north, clockwise
+Kuzeyden {0}°, saat yönünde
+
+If it drifts, move the phone in a figure eight.
+Şaşırırsa telefonu havada sekiz çizerek gezdir.
+
+This phone has no compass, so use the angle with one you trust.
+Bu telefonda pusula yok, bu açıyı güvendiğin bir pusulayla kullan.
+
+Use where I am now
+Şu an olduğum yeri kullan
+
+Otherwise it’s from {0}
+Yoksa şuradan hesaplanır: {0}
+
+the last place it knew
+bildiği son yer
+
+Couldn’t tell where you are.
+Nerede olduğun anlaşılamadı.
+
+That’s from right here.
+Bu, tam bulunduğun yerden.
+
+Give it the page you’re on, and it keeps your place.
+Hangi sayfada olduğunu yaz, yerini o tutsun.
+
+Set my page
+Sayfamı gir
+
+Page {0} of {1}{2}
+Sayfa {0} / {1}{2}
+
+, at {0}
+, kaldığın yer {0}
+
+{0} of {1} today
+Bugün {0} / {1}
+
+. That finish date has passed
+. O bitiş tarihi geçti
+
+. Finishes {0}, about {1} after each prayer
+. Bitiş {0}, her namazdan sonra yaklaşık {1} sayfa
+
+One page back
+Bir sayfa geri
+
+Read {0}
+Oku: {0}
+
+You finished the Quran. Alhamdulillah. Back to page 1.
+Kur’an’ı hatmettin. Elhamdülillah. Yeniden 1. sayfadasın.
+
+That’s today’s pages.
+Bugünün sayfaları tamam.
+
+your Quran app
+Kur’an uygulaman
+
+Say which app is your Quran first.
+Önce hangi uygulamanın Kur’an için olduğunu söyle.
+
+Change my place
+Yerimi değiştir
+
+Page, surah and ayah
+Sayfa, sure ve ayet
+
+Finish by a date
+Bir tarihe kadar bitir
+
+Or keep {0} a day
+Ya da her gün {0}
+
+Memorizing
+Ezber
+
+New ayat after Fajr, the hour teachers kept for it
+Sabah namazından sonra yeni ayetler, hocaların ezbere ayırdığı saat
+
+Where you are, like 67:1
+Kaldığın yer, 67:1 gibi
+
+New each day, like 5 lines
+Her gün ne kadar yeni, 5 satır gibi
+
+What you carry
+Ezberindekiler
+
+Today: {0}
+Bugün: {0}
+
+Mark what you’ve memorized, and it comes around to revise
+Ezberlediklerini işaretle, tekrar için sırası gelsin
+
+{0} juz
+{0} cüz
+
+For how you feel
+Nasıl hissediyorsan
+
+Surahs to turn to when you’re anxious, grateful or stuck
+Kaygılıyken, şükür doluyken ya da çıkmazdayken okunacak sureler
+
+Tap a juz once when you’re working on it, and again when you know it.
+Üzerinde çalıştığın cüze bir kez, ezberlediğine bir kez daha dokun.
+
+To revise today
+Bugün tekrar edilecek
+
+{0}. {1} around within {2}.
+{0}. {2} içinde {1} tekrarlanır.
+
+All of it comes
+hepsi
+
+All {0} juz come
+{0} cüzün hepsi
+
+Revised today
+Bugün tekrar edildi
+
+I revised it
+Tekrar ettim
+
+Everything comes around in
+Hepsi ne kadar sürede tekrarlansın
+
+{0} days
+{0} gün
+
+Three kinds of revising
+Üç çeşit tekrar
+
+How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.
+Hafızlık okullarının usulü böyle. Bu bir yöntem, sünnet değil. Sünnet olan, bildiğini hep taze tutmak.
+
+New, today
+Yeni, bugün
+
+Set where you are
+Kaldığın yeri gir
+
+Recent, every day
+Son ezberler, her gün
+
+The last week of new lines, until they’re firm
+Son bir haftanın yeni satırları, iyice oturana kadar
+
+Recent
+Son ezberler
+
+What you repeat every day for now
+Şimdilik her gün tekrar ettiğin
+
+Old, in turn
+Eski, sırayla
+
+Mark a juz above to start
+Başlamak için yukarıdan bir cüz işaretle
+
+Madani page, 1 to 604
+Medine mushafı sayfası, 1 ile 604 arası
+
+Surah and ayah, like 2:142
+Sure ve ayet, 2:142 gibi
+
+{0} pages a day
+günde {0} sayfa
+
+Finish by when?
+Ne zamana kadar bitsin?
+
+The end of this Ramadan
+Bu Ramazan’ın sonu
+
+The end of next Ramadan
+Gelecek Ramazan’ın sonu
+
+In 30 days
+30 gün içinde
+
+In 3 months
+3 ay içinde
+
+Another date
+Başka bir tarih
+
+No date, just steady
+Tarih yok, yeter ki düzenli olsun
+
+Choose how many pages a day
+Günde kaç sayfa olacağını seç
+
+Pages a day
+Günlük sayfa
+
+pages a day
+günlük sayfa
+
+Tap what’s closest. Links that come from the text itself or an authentic report come first, and popular habits are marked as that.
+Sana en yakın olana dokun. Bağı metnin kendisinden ya da sahih bir rivayetten gelenler önce gelir, halk arasında yaygın olanlar da öyle belirtilir.
+
+{0}, surah {1}
+{0}, {1}. sure
+
+Small and steady. Missing a day resets nothing.
+Az ama devamlı. Bir gün kaçırmak hiçbir şeyi sıfırlamaz.
+
+From yesterday
+Dünden kalanlar
+
+When sleep or pain kept him from the night prayer, he made it up by day. Muslim 746
+Uyku ya da bir ağrı gece namazına engel olunca, Peygamberimiz (s.a.v.) onu gündüz telafi ederdi. Müslim 746
+
+Made up
+Telafi ettim
+
+Let it go
+Bırak gitsin
+
+None yet. Add one that’s small enough for your worst day.
+Henüz yok. En zor gününde bile yapabileceğin kadar küçük bir tane ekle.
+
+{0}, {1} min
+{0}, {1} dk
+
+Change {0}
+Değiştir: {0}
+
+Kept {0} of the last {1}
+Son {1} içinde {0} kez yaptın
+
+On Fridays: {0}.
+Cuma günleri: {0}.
+
+Add one from his day
+Peygamberimizin (s.a.v.) gününden ekle
+
+Add my own
+Kendiminkini ekle
+
+The days you kept stay yours
+Yaptığın günler sende kalır
+
+{0} is off your habits.
+{0} artık alışkanlıklarında yok.
+
+{0} is on your day now.
+{0} artık gününde.
+
+From his day
+Peygamberimizin (s.a.v.) gününden
+
+All optional.
+Hepsi isteğe bağlı.
+
+{0}, {1} min. {2}
+{0}, {1} dk. {2}
+
+Fridays
+Cuma günleri
+
+Like witr before sleep
+Uyumadan önce vitir gibi
+
+Your own habit
+Kendi alışkanlığın
+
+When does it fit?
+Ne zaman uyar?
+
+After Fajr
+Sabah namazından sonra
+
+What your day is built on, in Arabic and English, with where each one is from.
+Gününün dayandığı metinler, Arapçası ve Türkçesiyle, her birinin kaynağı yanında.
+
+, and {0} more
+, {0} tane daha
+
+Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.
+Her biri, altında adı yazan kaynaktan alındı. Bunlardan ders vermeden önce güvendiğin bir hocaya göster.
+
+Make it a habit
+Alışkanlık edin
+
+On your day
+Gününde
+
+Only on this phone.
+Yalnızca bu telefonda.
+
+Not these days
+Bu günlerde yok
+
+{0} of 5{1}
+{0} / 5{1}
+
+, {0} at the masjid
+, {0} tanesi camide
+
+Things done
+Yapılan işler
+
+Lost to scrolling
+Kaydırmaya giden
+
+An exit takes nothing away from what you kept. It’s here so you can be honest with yourself.
+Acil çıkış, yaptıklarından hiçbir şey eksiltmez. Kendine karşı dürüst olabilesin diye burada.
+
+In your words
+Kendi sözlerinle
+
+What went well? What will you do differently tomorrow?
+Neler iyi geçti? Yarın neyi farklı yapacaksın?
+
+Keep it
+Kaydet
+
+Kept.
+Kaydedildi.
+
+Before
+Daha önce
+
+Each day is a star with eight points. Every part of it you keep lights one up.
+Her gün sekiz köşeli bir yıldızdır. Günün yerine getirdiğin her parçası bir köşeyi yakar.
+
+Your first star starts today.
+İlk yıldızın bugün başlıyor.
+
+{0} full, {1} points lit in {2}
+{2} içinde {0} tam yıldız, {1} yanan köşe
+
+Read, memorized or revised
+Okudun, ezberledin ya da tekrar ettin
+
+Finished something
+Bir şey bitirdin
+
+Time with your family
+Ailenle vakit
+
+Family lights up when you tick family time on your day.
+Gününde aile zamanını işaretleyince Aile köşesi yanar.
+
+Extras you can turn on or leave off. The day works without any of them.
+İstersen açıp istersen kapalı bırakacağın ekler. Gün onlar olmadan da işler.
+
+Places and focus
+Yerler ve odaklanma
+
+Reels, Shorts, sites, and lowering your gaze
+Reels, Shorts, siteler ve gözü haramdan sakınma
+
+Worship
+İbadet
+
+The sunnahs on your day
+Günündeki sünnetler
+
+The twelve rakat, Duha, witr and the last third
+On iki rekât, kuşluk, vitir ve teheccüd
+
+Friday extras
+Cuma ekleri
+
+Ghusl, al-Kahf and salawat
+Gusül, Kehf suresi ve salavat
+
+Ramadan days
+Ramazan günleri
+
+Suhoor, iftar and Taraweeh, by the Hijri date
+Sahur, iftar ve teravih, hicri tarihe göre
+
+Asks now and then if you still have it
+Hâlâ abdestli misin diye arada bir sorar
+
+Ask every
+Ne sıklıkla sorsun
+
+Count down prayers you missed when you were younger
+Gençken kaçırdığın namazların geri sayımı
+
+Open make ups
+Kaza namazlarını aç
+
+For women
+Kadınlar için
+
+Days without prayer
+Namaz kılınmayan günler
+
+For a period, or after birth
+Âdet ya da lohusalık için
+
+Turn strict mode off first, then turn this on.
+Önce sıkı modu kapat, sonra bunu aç.
+
+I’m not praying these days
+Bu günlerde namaz kılmıyorum
+
+Since {0}. Turn it off when you’re praying again
+Başlangıç {0}. Yeniden kılmaya başlayınca kapat
+
+Nothing closes for prayer, no adhan, and nothing counts as missed
+Namaz için hiçbir şey kilitlenmez, ezan okunmaz, hiçbir namaz kaçmış sayılmaz
+
+Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.
+Zikirler, dua ve gününün geri kalanı olduğu gibi durur. Bir namazın vakti içinde başladıysa ya da bittiyse, o namazı kaza edip etmeyeceğini güvendiğin birine sor. Âlimler bunda farklı görüştedir. Ramazanda tutulamayan oruçlar kaza edilir, namazlar edilmez. Buhârî 321, Müslim 335. Bu bilgi telefonunda kalır.
+
+They change as a prayer’s time runs out
+Namazın vakti daraldıkça renk değiştirirler
+
+Connected to Home Assistant
+Home Assistant’a bağlı
+
+On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.
+Sıradaki namazı bir bakışta görmek için ana ekranda boş bir yere basılı tut, Widget’lar içinde Zawiya’yı bul.
+
+One with each prayer is a fine pace. Steady is the goal, not fast.
+Her namazla birlikte bir tane güzel bir tempo. Hedef hız değil, devamlılık.
+
+How many are there?
+Kaç tane var?
+
+An honest estimate is enough. You can change it any time.
+Samimi bir tahmin yeter. İstediğin zaman değiştirebilirsin.
+
+Work it out
+Hesapla
+
+Bring it from Unload
+Unload’dan getir
+
+left. {0}
+kaldı. {0}
+
+None yet today
+Bugün henüz yok
+
+With one after each prayer, you’d finish around {0}.
+Her namazdan sonra bir tane kılarsan {0} gibi bitirirsin.
+
+At your pace, {0} a day, you’d finish around {1}.
+Bu tempoyla, günde {0}, {1} gibi bitirirsin.
+
+{0} make ups prayed today
+Bugün {0} kazası kılındı
+
+The number between the buttons is how many you made up today.
+Düğmelerin arasındaki sayı, bugün kaç tane kaza kıldığındır.
+
+Change how many are left
+Kalan sayıyı değiştir
+
+About how long did you miss?
+Aşağı yukarı ne kadar süre kılmadın?
+
+It sets the same number for each of the five. You can fix one prayer on its own below.
+Beş vaktin her biri için aynı sayıyı yazar. Aşağıdan bir namazı tek başına düzeltebilirsin.
+
+Years
+Yıl
+
+Months
+Ay
+
+{0} of each, {1} in all
+Her birinden {0}, toplam {1}
+
+Set them all
+Hepsini ayarla
+
+Set them one by one
+Tek tek ayarla
+
+How many are left?
+Kaç tane kaldı?
+
+Juz {0}, {1}
+{0}. cüz, {1}
+
+working on it
+üzerinde çalışıyorsun
+
+not yet
+henüz değil
+
+Compass. The qibla is {0} degrees from north
+Pusula. Kıble kuzeyden {0} derece
+
+Sunan Abi Dawud
+Sünen-i Ebû Dâvûd
+
+Jami at-Tirmidhi
+Sünen-i Tirmizî
+
+Sunan an-Nasa’i
+Sünen-i Nesâî
+
+Sunan Ibn Majah
+Sünen-i İbn Mâce
+
+Bukhari
+Buhârî
+
+Muslim
+Müslim
+
+Abu Dawud
+Ebû Dâvûd
+
+Tirmidhi
+Tirmizî
+
+Nasa’i
+Nesâî
+
+Ibn Majah
+İbn Mâce
+
+Ahmad
+Ahmed
+
+al-Tabarani
+Taberânî
+
+Surah
+Sure
+
+Agreed upon
+Müttefekun aleyh
+
+Both al-Bukhari and Muslim have it. That’s the strongest a hadith gets.
+Hem Buhârî hem Müslim rivayet etmiştir. Bir hadis için en sağlam derece budur.
+
+Al-Bukhari has it in his Sahih, which scholars hold as the most authentic book after the Quran.
+Buhârî Sahîh’inde rivayet etmiştir. Âlimler bu kitabı Kur’an’dan sonra en sahih kitap sayar.
+
+Muslim has it in his Sahih, which scholars hold as the most authentic collection after al-Bukhari’s.
+Müslim Sahîh’inde rivayet etmiştir. Âlimler bu kitabı, Buhârî’ninkinden sonra en sahih hadis kitabı sayar.
+
+Authentic
+Sahih
+
+It isn’t in the two Sahihs. The scholars named below checked it, and each of them accepts it.
+İki Sahîh’te yer almaz. Aşağıda adı geçen âlimler onu incelemiş ve her biri kabul etmiştir.
+
+Scholars differ
+Âlimler farklı görüşte
+
+Some accept it and some call it weak. Who said what is below.
+Kimi kabul eder, kimi zayıf bulur. Kimin ne dediği aşağıda.
+
+Abdullah ibn Khubayb
+Abdullah bin Hubeyb
+
+Abdullah ibn Khubayb said: We went out on a night of rain and deep darkness, looking for the Messenger of Allah ﷺ to lead us in prayer. When we found him he said, “Have you prayed?” I said nothing. He said, “Say.” I said nothing. Again he said, “Say,” and I said nothing. Then he said, “Say,” and I asked, “Messenger of Allah, what should I say?” He said: “Say, He is Allah, One, and the two surahs of refuge, when you reach the evening and when you reach the morning, three times. They are enough for you against everything.”
+Abdullah bin Hubeyb anlatıyor: Yağmurlu, zifiri karanlık bir gecede, bize namaz kıldırsın diye Resûlullah’ı (s.a.v.) aramaya çıktık. Onu bulduğumuzda “Namaz kıldınız mı?” diye sordu. Bir şey demedim. “Söyle” buyurdu. Yine bir şey demedim. Tekrar “Söyle” buyurdu, yine bir şey demedim. Bir daha “Söyle” buyurunca, “Ey Allah’ın Resûlü, ne söyleyeyim?” dedim. Şöyle buyurdu: “Akşama erdiğinde ve sabaha erdiğinde üç kez ‘De ki: O Allah birdir’ suresini, Felak’ı ve Nâs’ı oku. Bunlar her şeye karşı sana yeter.”
+
+Sunan Abi Dawud 5082, in its book of Manners
+Sünen-i Ebû Dâvûd 5082, Edeb bölümü
+
+Jami at-Tirmidhi 3575
+Sünen-i Tirmizî 3575
+
+Sunan an-Nasa’i 5428
+Sünen-i Nesâî 5428
+
+An-Nawawi chose it for Riyad as-Salihin
+Nevevî, Riyâzü’s-Sâlihîn’e almıştır
+
+At-Tirmidhi
+Tirmizî
+
+Hasan sahih, good to authentic
+Hasen sahih
+
+Al-Albani
+Elbânî
+
+Hasan, good
+Hasen
+
+Shuayb al-Arna’ut
+Şuayb el-Arnaût
+
+Zubair Ali Zai
+Zübeyr Ali Zaî
+
+Its chain is hasan
+Senedi hasen
+
+They are enough for you against everything.
+Her şeye karşı sana yeterler.
+
+Ubayy ibn Ka’b, one of the best reciters among the companions
+Übey bin Kâ’b, sahabenin Kur’an’ı en güzel okuyanlarından
+
+Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He asked what had brought it. It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
+Übey bin Kâ’b’ın hurma kuruttuğu bir yeri vardı ve hurmaları durmadan eksiliyordu. Bir gece başında nöbet tuttu. Bir de baktı ki karşısında, ergenliğe erişmiş bir çocuğa benzeyen bir varlık. Selam verdi, Übey de selamını aldı. “Nesin sen, cin mi, insan mı?” diye sordu. “Cin” dedi. “Elini uzat” dedi. Uzattığı el bir köpek eliydi, tüyleri de köpek tüyüydü. “Cinlerin yaratılışı böyle mi?” diye sordu. “Cinler bilir ki içlerinde benden güçlüsü yoktur” dedi. “Seni buraya getiren ne?” diye sordu. “Sadaka vermeyi sevdiğini duyduk, yemeğinden biz de bir pay almaya geldik” dedi. “Bizi sizden ne korur?” diye sordu. Şöyle dedi: “Bakara suresindeki şu ayet: ‘Allah, O’ndan başka ilah yoktur, diridir, her şeyi ayakta tutandır.’ Kim onu akşam okursa sabaha kadar bizden korunur, kim sabah okursa akşama kadar bizden korunur.” Sabah olunca Übey, Resûlullah’a (s.a.v.) gidip bunu anlattı. O da “O habis doğru söylemiş” buyurdu.
+
+As-Sunan al-Kubra of an-Nasa’i 10730
+Nesâî, es-Sünenü’l-Kübrâ 10730
+
+Sahih Ibn Hibban 784
+Sahîh-i İbn Hibbân 784
+
+Al-Mu’jam al-Kabir of at-Tabarani 541
+Taberânî, el-Mu’cemü’l-Kebîr 541
+
+Al-Mustadrak of al-Hakim 2064
+Hâkim, el-Müstedrek 2064
+
+Al-Hakim
+Hâkim
+
+Its chain is sahih
+Senedi sahih
+
+Al-Mundhiri
+Münzirî
+
+At-Tabarani’s chain is good
+Taberânî’nin senedi iyi
+
+Sahih, authentic
+Sahih
+
+Safe from the jinn until evening, and until morning if you say it in the evening.
+Sabah okursan akşama kadar, akşam okursan sabaha kadar cinlerden korunursun.
+
+The wording here is at-Tabarani’s. Some researchers have questioned a link in its chain.
+Buradaki lafız Taberânî’nindir. Bazı araştırmacılar senedindeki bir halkayı tartışmıştır.
+
+Abdullah ibn Mas’ud, one of the first to accept Islam
+Abdullah bin Mes’ûd, ilk Müslümanlardan
+
+When evening came, the Prophet of Allah ﷺ would say: “We have reached the evening, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner.” The narrator said: I think he also said with them, “His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this night and the good of what comes after it, and I seek refuge in You from the evil of this night and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.” And when morning came he said the same: “We have reached the morning, and the dominion belongs to Allah.”
+Akşama erince Allah’ın Peygamberi (s.a.v.) şöyle derdi: “Akşama erdik, mülk de Allah’ındır. Hamd Allah’a mahsustur. Allah’tan başka ilah yoktur, O tektir, ortağı yoktur.” Ravi der ki: Sanırım bunların arasında şunları da söylerdi: “Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Rabbim, bu gecenin hayrını ve ondan sonra gelenin hayrını Senden isterim. Bu gecenin şerrinden ve ondan sonra gelenin şerrinden Sana sığınırım. Rabbim, tembellikten ve yaşlılığın kötüsünden Sana sığınırım. Rabbim, ateşteki azaptan ve kabirdeki azaptan Sana sığınırım.” Sabaha erince de aynısını söylerdi: “Sabaha erdik, mülk de Allah’ındır.”
+
+Sahih Muslim 2723, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2723, Zikir ve Dua bölümü
+
+Sunan Abi Dawud 5071
+Sünen-i Ebû Dâvûd 5071
+
+Jami at-Tirmidhi 3390
+Sünen-i Tirmizî 3390
+
+The hadith gives the evening words in full and says he said the same in the morning. The morning version here is that text with “day” in place of “night”, the way the books of adhkar print it.
+Hadis akşam sözlerini eksiksiz verir, sabah da aynısını söylediğini belirtir. Buradaki sabah sözleri, o metnin “gece” yerine “gün” konmuş hâlidir. Zikir kitapları da böyle yazar.
+
+Abu Hurayrah, who passed on more hadith than any other companion
+Ebû Hüreyre, sahabe içinde en çok hadis rivayet eden
+
+In the morning the Prophet ﷺ would say: “O Allah, by You we reach the morning, by You we reach the evening, by You we live, by You we die, and to You is the rising.” In the evening he would say: “O Allah, by You we reach the evening, by You we live, by You we die, and to You is the rising.”
+Peygamberimiz (s.a.v.) sabaha erince şöyle derdi: “Allah’ım, Seninle sabaha erdik, Seninle akşama erdik, Seninle yaşarız, Seninle ölürüz, diriliş de Sanadır.” Akşama erince de şöyle derdi: “Allah’ım, Seninle akşama erdik, Seninle yaşarız, Seninle ölürüz, diriliş de Sanadır.”
+
+Sunan Abi Dawud 5068, in its book of Manners
+Sünen-i Ebû Dâvûd 5068, Edeb bölümü
+
+Jami at-Tirmidhi 3391
+Sünen-i Tirmizî 3391
+
+Sunan Ibn Majah 3868
+Sünen-i İbn Mâce 3868
+
+Al-Adab al-Mufrad of al-Bukhari 1199
+Buhârî, el-Edebü’l-Müfred 1199
+
+The reports differ slightly on the last words. The evening words here are from Ibn Majah and al-Adab al-Mufrad, which end “and to You is the return”.
+Rivayetlerin son sözleri biraz farklıdır. Buradaki akşam sözleri, sonu “dönüş de Sanadır” diye biten İbn Mâce ve el-Edebü’l-Müfred rivayetlerindendir.
+
+Shaddad ibn Aws
+Şeddâd bin Evs
+
+The Prophet ﷺ said: “The master of seeking forgiveness is to say: O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as well as I can. I seek refuge in You from the evil I have done. I admit Your favor on me, and I admit my sin, so forgive me, for none forgives sins but You.” He said: “Whoever says it by day, certain of it, and dies that day before evening, is among the people of Paradise. And whoever says it by night, certain of it, and dies before morning, is among the people of Paradise.”
+Peygamberimiz (s.a.v.) buyurdu ki: “İstiğfarın efendisi şöyle demendir: ‘Allah’ım, Rabbim Sensin. Senden başka ilah yoktur. Beni Sen yarattın, ben de Senin kulunum. Gücüm yettiğince Sana verdiğim söz ve vaat üzereyim. Yaptıklarımın şerrinden Sana sığınırım. Üzerimdeki nimetini kabul ederim, günahımı da kabul ederim. Beni bağışla, çünkü günahları Senden başka bağışlayan yoktur.’” Şöyle de buyurdu: “Kim bunu gündüz, kesin inanarak söyler de o gün akşam olmadan ölürse cennetliklerdendir. Kim de gece, kesin inanarak söyler de sabah olmadan ölürse cennetliklerdendir.”
+
+Sahih al-Bukhari 6306, in its book of Supplications
+Sahîh-i Buhârî 6306, Dualar bölümü
+
+Jami at-Tirmidhi 3393
+Sünen-i Tirmizî 3393
+
+Sunan an-Nasa’i 5522
+Sünen-i Nesâî 5522
+
+Al-Adab al-Mufrad of al-Bukhari
+Buhârî, el-Edebü’l-Müfred
+
+Say it with certainty, and if you die that day or that night, you are among the people of Paradise.
+Bunu kesin inanarak söyler de o gün ya da o gece ölürsen cennetliklerdensin.
+
+Abdullah ibn Umar
+Abdullah bin Ömer
+
+Ibn Umar said: The Messenger of Allah ﷺ never left these words when he reached the evening and the morning: “O Allah, I ask You for well being in this life and the next. O Allah, I ask You for pardon and well being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken from beneath me.” Waki’ said: he means being swallowed by the earth.
+İbn Ömer der ki: Resûlullah (s.a.v.) akşama ve sabaha erdiğinde şu duaları hiç bırakmazdı: “Allah’ım, dünyada ve ahirette Senden afiyet isterim. Allah’ım, dinim, dünyam, ailem ve malım için Senden af ve afiyet isterim. Allah’ım, ayıplarımı ört, korkularımı dindir. Allah’ım, beni önümden ve arkamdan, sağımdan ve solumdan, üstümden koru. Altımdan yakalanıp alınmaktan da Senin yüceliğine sığınırım.” Vekî’ der ki: Yerin dibine geçirilmeyi kasteder.
+
+Sunan Abi Dawud 5074, in its book of Manners
+Sünen-i Ebû Dâvûd 5074, Edeb bölümü
+
+Sunan Ibn Majah 3871
+Sünen-i İbn Mâce 3871
+
+He never missed these words, morning or evening.
+Peygamberimiz (s.a.v.) bu sözleri sabah akşam hiç bırakmazdı.
+
+Abu Bakr said: “Messenger of Allah, tell me something to say when I reach the morning and the evening.” He said: “Say: O Allah, Knower of the unseen and the seen, Maker of the heavens and the earth, Lord and Owner of everything, I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Shaytan and his call to shirk.” He said: “Say it in the morning, in the evening, and when you go to your bed.”
+Hz. Ebû Bekir, “Ey Allah’ın Resûlü, sabaha ve akşama erdiğimde söyleyeceğim bir şey öğret bana” dedi. Şöyle buyurdu: “De ki: ‘Allah’ım, görünmeyeni de görüneni de bilen, gökleri ve yeri yoktan yaratan, her şeyin Rabbi ve sahibi, şahitlik ederim ki Senden başka ilah yoktur. Nefsimin şerrinden, şeytanın şerrinden ve onun şirke çağırmasından Sana sığınırım.’ Bunu sabaha erdiğinde, akşama erdiğinde ve yatağına girdiğinde söyle.”
+
+Jami at-Tirmidhi 3392, in its book of Supplications
+Sünen-i Tirmizî 3392, Dualar bölümü
+
+Sunan Abi Dawud 5067
+Sünen-i Ebû Dâvûd 5067
+
+The words he gave Abu Bakr to say every day.
+Hz. Ebû Bekir’e her gün söylemesi için öğretilen sözler.
+
+Uthman ibn Affan, the third caliph
+Hz. Osman bin Affân, üçüncü halife
+
+The Messenger of Allah ﷺ said: “No servant says, in the morning of every day and the evening of every night, In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All Hearing, the All Knowing, three times, and then is harmed by anything.” Aban, who told this from his father Uthman, had been struck by partial paralysis, and a man kept looking at him. Aban said: “Why are you looking? The hadith is just as I told you. But I didn’t say it that day, so that Allah’s decree would reach me.”
+Resûlullah (s.a.v.) buyurdu ki: “Her günün sabahında ve her gecenin akşamında üç kez, ‘Adıyla birlikte yerde ve gökte hiçbir şeyin zarar veremeyeceği Allah’ın adıyla. O her şeyi işiten, her şeyi bilendir’ diyen bir kula hiçbir şey zarar vermez.” Bunu babası Hz. Osman’dan aktaran Ebân’a kısmi felç inmişti, bir adam da ona bakıp duruyordu. Ebân dedi ki: “Ne bakıyorsun? Hadis sana anlattığım gibidir. Ama o gün ben bunu söylemedim, Allah’ın hakkımdaki takdiri yerini bulsun diye.”
+
+Jami at-Tirmidhi 3388, in its book of Supplications
+Sünen-i Tirmizî 3388, Dualar bölümü
+
+Sunan Abi Dawud 5088
+Sünen-i Ebû Dâvûd 5088
+
+Sunan Ibn Majah 3869
+Sünen-i İbn Mâce 3869
+
+Musnad Ahmad 446
+Müsned-i Ahmed 446
+
+Nothing will harm you that day or that night.
+O gün ya da o gece hiçbir şey sana zarar vermez.
+
+Abd ar-Rahman ibn Abza
+Abdurrahman bin Ebzâ
+
+When he reached the morning and the evening, the Prophet ﷺ would say: “We have reached the morning on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.”
+Peygamberimiz (s.a.v.) sabaha ve akşama erdiğinde şöyle derdi: “İslam fıtratı üzere, ihlas kelimesi üzere, Peygamberimiz Muhammed’in (s.a.v.) dini üzere ve hakka yönelmiş bir Müslüman olan, müşriklerden olmayan babamız İbrahim’in yolu üzere sabaha erdik.”
+
+Musnad Ahmad 15363
+Müsned-i Ahmed 15363
+
+As-Sunan al-Kubra of an-Nasa’i 10175
+Nesâî, es-Sünenü’l-Kübrâ 10175
+
+Sunan ad-Darimi
+Sünen-i Dârimî
+
+In the evening, the books of adhkar begin it “We have reached the evening”.
+Zikir kitapları bunu akşamları “akşama erdik” diye okutur.
+
+Anas ibn Malik, who served him for ten years
+Enes bin Mâlik, Peygamberimize (s.a.v.) on yıl hizmet eden sahabi
+
+The Messenger of Allah ﷺ said to Fatimah: “What keeps you from hearing what I advise you? Say, when you reach the morning and the evening: O Ever Living, O Sustainer of all, by Your mercy I call for help. Set right all my affairs, and don’t leave me to myself for the blink of an eye.”
+Resûlullah (s.a.v.) Hz. Fâtıma’ya şöyle buyurdu: “Sana öğütlediğim şeyi dinlemekten seni alıkoyan ne? Sabaha ve akşama erdiğinde şöyle de: ‘Ey diri olan, ey her şeyi ayakta tutan, rahmetinle yardım dilerim. Bütün hâlimi düzelt, beni göz açıp kapayıncaya kadar bile nefsime bırakma.’”
+
+As-Sunan al-Kubra of an-Nasa’i 10330
+Nesâî, es-Sünenü’l-Kübrâ 10330
+
+Al-Mustadrak of al-Hakim
+Hâkim, el-Müstedrek
+
+Musnad al-Bazzar 6368
+Müsned-i Bezzâr 6368
+
+His own advice to his daughter Fatimah.
+Peygamberimizin (s.a.v.) kızı Hz. Fâtıma’ya öğüdü.
+
+Juwayriyah bint al-Harith, his wife
+Hz. Cüveyriye binti Hâris, Peygamberimizin (s.a.v.) eşi
+
+The Prophet ﷺ left her early one morning after praying Fajr, while she was in her place of prayer. He came back when the sun was well up, and she was still sitting there. He said, “Are you still as I left you?” She said yes. The Prophet ﷺ said: “After I left you I said four phrases, three times. If they were weighed against everything you have said today, they would outweigh it: Glory be to Allah, and praise be to Him, as many as His creation, as much as pleases Him, by the weight of His Throne, and by the ink of His words.”
+Peygamberimiz (s.a.v.) bir gün erkenden, sabah namazını kılınca onun yanından çıktı. O, namaz kıldığı yerdeydi. Kuşluk vakti girdikten sonra döndü, o hâlâ orada oturuyordu. “Seni bıraktığım hâlde misin hâlâ?” diye sordu. “Evet” dedi. Peygamberimiz (s.a.v.) buyurdu ki: “Senden ayrıldıktan sonra dört cümleyi üç kez söyledim. Bunlar, bugün başından beri söylediklerinle tartılsa onlardan ağır gelirdi: ‘Yarattıklarının sayısınca, razı olacağı kadar, Arşının ağırlığınca ve sözlerinin mürekkebi kadar Allah’ı hamd ile tesbih ederim.’”
+
+Sahih Muslim 2726, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2726, Zikir ve Dua bölümü
+
+Sunan Abi Dawud 1503
+Sünen-i Ebû Dâvûd 1503
+
+Jami at-Tirmidhi 3555
+Sünen-i Tirmizî 3555
+
+Sunan an-Nasa’i 1352
+Sünen-i Nesâî 1352
+
+Sunan Ibn Majah 3808
+Sünen-i İbn Mâce 3808
+
+Four phrases that outweigh a whole morning of dhikr.
+Bütün bir sabahın zikrinden ağır basan dört cümle.
+
+The Messenger of Allah ﷺ said: “Whoever says, in the morning and in the evening, Glory be to Allah, and praise be to Him, a hundred times, no one will come on the Day of Resurrection with anything better than what he brings, except someone who said the same as he did, or more.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim sabaha erdiğinde ve akşama erdiğinde yüz kez ‘Allah’ı hamd ile tesbih ederim’ derse, kıyamet günü hiç kimse onun getirdiğinden daha üstün bir şeyle gelmez. Ancak onun söylediği kadarını ya da daha fazlasını söyleyen başka.”
+
+Sahih Muslim 2692, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2692, Zikir ve Dua bölümü
+
+Sunan Abi Dawud 5091
+Sünen-i Ebû Dâvûd 5091
+
+Jami at-Tirmidhi 3469
+Sünen-i Tirmizî 3469
+
+No one brings anything better on the Day of Resurrection, except someone who said the same or more.
+Kıyamet günü hiç kimse bundan üstün bir şeyle gelmez, ancak aynısını ya da daha fazlasını söyleyen başka.
+
+The Messenger of Allah ﷺ said: “Whoever says Glory be to Allah, and praise be to Him, a hundred times in a day, his sins are taken away, even if they are like the foam of the sea.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim bir günde yüz kez ‘Allah’ı hamd ile tesbih ederim’ derse, deniz köpüğü kadar bile olsa günahları dökülür.”
+
+Sahih al-Bukhari 6405, in its book of Supplications
+Sahîh-i Buhârî 6405, Dualar bölümü
+
+Sahih Muslim 2691
+Sahîh-i Müslim 2691
+
+Sins taken away, even if they are like the foam of the sea.
+Deniz köpüğü kadar bile olsa günahlar dökülür.
+
+The Messenger of Allah ﷺ said: “Whoever says There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, a hundred times in a day, it is worth freeing ten slaves for him. A hundred good deeds are written for him, a hundred bad deeds are wiped away, and it is a shield for him from Shaytan that day until evening. No one does anything better than what he did, except someone who did more than that.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim bir günde yüz kez ‘Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter’ derse, bu onun için on köle azat etmeye denk olur. Ona yüz iyilik yazılır, yüz kötülüğü silinir ve bu, o gün akşama kadar şeytana karşı ona siper olur. Hiç kimse onun yaptığından daha üstün bir şey yapmış olmaz, ancak ondan fazlasını yapan başka.”
+
+Sahih al-Bukhari 3293, in its book of The Beginning of Creation
+Sahîh-i Buhârî 3293, Yaratılışın Başlangıcı bölümü
+
+Jami at-Tirmidhi 3468
+Sünen-i Tirmizî 3468
+
+Sunan Ibn Majah 3798
+Sünen-i İbn Mâce 3798
+
+A hundred in a day: like freeing ten slaves, a hundred good deeds written, a hundred bad deeds wiped away, and a shield from Shaytan until evening.
+Günde yüz kez: on köle azat etmeye denk, yüz iyilik yazılır, yüz kötülük silinir ve akşama kadar şeytana karşı bir siper olur.
+
+Ten times is worth freeing four people from the children of Ismail, Sahih Muslim 2693, and al-Bukhari 6404 has it too.
+On kez söylemek, İsmail’in soyundan dört kişiyi azat etmeye denktir, Sahîh-i Müslim 2693. Buhârî 6404’te de geçer.
+
+Abu Ayyash az-Zuraqi
+Ebû Ayyâş ez-Zürakî
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, it is worth freeing a slave from the children of Ismail for him. Ten good deeds are written for him, ten bad deeds are taken away, he is raised ten ranks, and he is in a shelter from Shaytan until evening. If he says it in the evening, he has the same until morning.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim sabaha erdiğinde ‘Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter’ derse, bu onun için İsmail’in soyundan bir köle azat etmeye denk olur. Ona on iyilik yazılır, on kötülüğü silinir, on derece yükseltilir ve akşama kadar şeytandan korunur. Bunu akşama erdiğinde söylerse sabaha kadar aynısı onun olur.”
+
+Sunan Abi Dawud 5077, in its book of Manners
+Sünen-i Ebû Dâvûd 5077, Edeb bölümü
+
+Sunan Ibn Majah 3867
+Sünen-i İbn Mâce 3867
+
+Said once: ten good deeds, ten bad deeds taken away, ten ranks, and shelter from Shaytan until evening.
+Bir kez söyleyince: on iyilik yazılır, on kötülük silinir, on derece yükselinir ve akşama kadar şeytandan korunulur.
+
+Al-Agharr al-Muzani
+Egarr el-Müzenî
+
+The Messenger of Allah ﷺ said: “People, turn back to Allah, for I turn back to Him a hundred times in the day.”
+Resûlullah (s.a.v.) buyurdu ki: “Ey insanlar, Allah’a tövbe edin. Ben O’na günde yüz kez tövbe ederim.”
+
+Sahih Muslim 2702, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2702, Zikir ve Dua bölümü
+
+What he did himself, every day.
+Peygamberimizin (s.a.v.) her gün kendi yaptığı.
+
+I heard the Messenger of Allah ﷺ say: “By Allah, I seek Allah’s forgiveness and turn back to Him more than seventy times in a day.”
+Resûlullah’ı (s.a.v.) şöyle derken işittim: “Vallahi ben günde yetmiş kezden fazla Allah’tan bağışlanma diler ve O’na tövbe ederim.”
+
+Sahih al-Bukhari 6307, in its book of Supplications
+Sahîh-i Buhârî 6307, Dualar bölümü
+
+A man came to the Prophet ﷺ and said, “Messenger of Allah, I was stung by a scorpion last night, and how it hurt.” He said: “If you had said when evening came, I seek refuge in the perfect words of Allah from the evil of what He created, it would not have harmed you.”
+Bir adam Peygamberimize (s.a.v.) gelip “Ey Allah’ın Resûlü, dün gece beni sokan bir akrepten neler çektim” dedi. Şöyle buyurdu: “Akşama erdiğinde ‘Yarattıklarının şerrinden Allah’ın eksiksiz kelimelerine sığınırım’ deseydin sana zarar vermezdi.”
+
+Sahih Muslim 2709, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2709, Zikir ve Dua bölümü
+
+Sunan Abi Dawud 3898
+Sünen-i Ebû Dâvûd 3898
+
+Sunan Ibn Majah 3518
+Sünen-i İbn Mâce 3518
+
+Nothing that stings will harm you that night.
+O gece hiçbir sokma sana zarar vermez.
+
+The Prophet ﷺ said: “Whoever says when evening comes, three times, I seek refuge in the perfect words of Allah from the evil of what He created, no sting will harm him that night.” Suhayl said: Our family learned it and used to say it every night. A girl among them was stung, and she felt no pain from it.
+Peygamberimiz (s.a.v.) buyurdu ki: “Kim akşama erdiğinde üç kez ‘Yarattıklarının şerrinden Allah’ın eksiksiz kelimelerine sığınırım’ derse, o gece hiçbir sokma ona zarar vermez.” Süheyl der ki: Ailemiz bunu öğrenmişti, her gece söylerdi. İçlerinden bir kızı zehirli bir hayvan soktu da hiç acı duymadı.
+
+Jami at-Tirmidhi 3604, in its book of Supplications
+Sünen-i Tirmizî 3604, Dualar bölümü
+
+This is where the three times comes from.
+“Üç kez” ifadesi buradan gelir.
+
+Thawban, whom he freed and who stayed with him
+Sevbân, Peygamberimizin (s.a.v.) azat ettiği ve yanından ayrılmayan sahabi
+
+The Messenger of Allah ﷺ said: “Whoever says when evening comes, I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet, it is a right on Allah to please him.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim akşama erdiğinde ‘Rab olarak Allah’tan, din olarak İslam’dan, peygamber olarak Muhammed’den razıyım’ derse, onu razı etmek Allah üzerine bir hak olur.”
+
+Jami at-Tirmidhi 3389, in its book of Supplications
+Sünen-i Tirmizî 3389, Dualar bölümü
+
+Sunan Abi Dawud 5072
+Sünen-i Ebû Dâvûd 5072
+
+Sunan Ibn Majah 3870
+Sünen-i İbn Mâce 3870
+
+Musnad Ahmad 18967
+Müsned-i Ahmed 18967
+
+Hasan gharib, good through one route
+Hasen garîb, tek yoldan gelen hasen
+
+Daif, weak
+Zayıf
+
+Allah will please you.
+Allah seni razı eder.
+
+Ibn Baz called it hasan, and it’s three times in Musnad Ahmad. The words themselves are sound without a set time: whoever says them, Paradise is due to him, Abu Dawud 1529, sahih.
+İbn Bâz hasen saymıştır, Müsned-i Ahmed’de üç kez diye geçer. Sözlerin kendisi, belli bir vakte bağlanmadan sahihtir: kim bunları söylerse cennet onun hakkı olur, Ebû Dâvûd 1529, sahih.
+
+Abu Bakrah
+Ebû Bekre
+
+Abd ar-Rahman said to his father, Abu Bakrah: “Father, I hear you every morning calling: O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. You repeat it three times in the morning and three times in the evening.” He said: “I heard the Messenger of Allah ﷺ make this dua, so I love to follow his way.” Abbas added in his report: “And you say: O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You. You repeat it three times in the morning and three times in the evening.”
+Abdurrahman, babası Ebû Bekre’ye dedi ki: “Babacığım, her sabah şöyle dua ettiğini işitiyorum: ‘Allah’ım, bedenime afiyet ver. Allah’ım, kulağıma afiyet ver. Allah’ım, gözüme afiyet ver. Senden başka ilah yoktur.’ Bunu sabah üç kez, akşam üç kez tekrarlıyorsun.” Babası şöyle dedi: “Ben Resûlullah’ın (s.a.v.) bu sözlerle dua ettiğini işittim, onun sünnetine uymayı seviyorum.” Abbas kendi rivayetinde şunu ekler: “Bir de ‘Allah’ım, küfürden ve fakirlikten Sana sığınırım. Allah’ım, kabir azabından Sana sığınırım. Senden başka ilah yoktur’ diyorsun. Bunu sabah üç kez, akşam üç kez tekrarlıyorsun.”
+
+Sunan Abi Dawud 5090, in its book of Manners
+Sünen-i Ebû Dâvûd 5090, Edeb bölümü
+
+Al-Adab al-Mufrad of al-Bukhari 701
+Buhârî, el-Edebü’l-Müfred 701
+
+Musnad Ahmad 20430
+Müsned-i Ahmed 20430
+
+Ibn Baz called its chain hasan.
+İbn Bâz senedini hasen saymıştır.
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning or evening, O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah, there is no god but You, and that Muhammad is Your servant and Messenger, Allah frees a quarter of him from the Fire. Whoever says it twice, Allah frees half of him. Three times, three quarters. And if he says it four times, Allah frees him from the Fire.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim sabaha ya da akşama erdiğinde ‘Allah’ım, Seni, Arşını taşıyanları, meleklerini ve bütün yarattıklarını şahit tutarak sabaha erdim ki Sen Allah’sın, Senden başka ilah yoktur, Muhammed de Senin kulun ve elçindir’ derse, Allah onun dörtte birini ateşten azat eder. Kim bunu iki kez söylerse Allah yarısını, üç kez söylerse dörtte üçünü azat eder. Dört kez söylerse Allah onu ateşten azat eder.”
+
+Sunan Abi Dawud 5069, in its book of Manners
+Sünen-i Ebû Dâvûd 5069, Edeb bölümü
+
+Sunan Abi Dawud 5078
+Sünen-i Ebû Dâvûd 5078
+
+Four times frees you from the Fire.
+Dört kez söylemek seni ateşten azat eder.
+
+Ibn Baz called the chains of Abu Dawud and an-Nasa’i hasan. The words “alone, without partner” come from the other report, Abu Dawud 5078.
+İbn Bâz, Ebû Dâvûd ve Nesâî’nin senetlerini hasen saymıştır. “Tektir, ortağı yoktur” sözleri diğer rivayetten, Ebû Dâvûd 5078’den gelir.
+
+Abdullah ibn Ghannam al-Bayadi
+Abdullah bin Gannâm el-Beyâzî
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning, O Allah, whatever blessing I have this morning is from You alone, without partner, so Yours is the praise and Yours is the thanks, has given the thanks due for his day. And whoever says the same in the evening has given the thanks due for his night.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim sabaha erdiğinde ‘Allah’ım, bu sabah üzerimde ne nimet varsa yalnız Sendendir, ortağın yoktur. Hamd Sanadır, şükür Sanadır’ derse, o günün şükrünü yerine getirmiş olur. Kim de akşama erdiğinde aynısını söylerse o gecenin şükrünü yerine getirmiş olur.”
+
+Sunan Abi Dawud 5073, in its book of Manners
+Sünen-i Ebû Dâvûd 5073, Edeb bölümü
+
+The thanks you owe for the whole day.
+Bütün günün şükür borcu.
+
+Ibn Baz called its chain hasan. The three gradings listed all call it weak.
+İbn Bâz senedini hasen saymıştır. Yukarıdaki üç değerlendirmenin hepsi zayıf der.
+
+Abu ad-Darda, in his own words
+Ebü’d-Derdâ, kendi sözüyle
+
+Abu ad-Darda said: Whoever says in the morning and the evening, Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne, seven times, Allah is enough for him in whatever worries him, whether he is truthful in it or not.
+Ebü’d-Derdâ der ki: Kim sabaha ve akşama erdiğinde yedi kez “Allah bana yeter. O’ndan başka ilah yoktur. Yalnız O’na dayandım. O, yüce Arşın Rabbidir” derse, bunda ister doğru olsun ister olmasın, kendisini kaygılandıran şeyde Allah ona yeter.
+
+Sunan Abi Dawud 5081, in its book of Manners
+Sünen-i Ebû Dâvûd 5081, Edeb bölümü
+
+Mawdu, rejected
+Mevzû, uydurma
+
+Allah is enough for you in whatever worries you.
+Seni kaygılandıran şeyde Allah sana yeter.
+
+These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
+Bunlar Peygamberimizin (s.a.v.) değil, bir sahabinin sözleridir. Zâdü’l-Meâd’ı yayıma hazırlayanlar ona ulaşan senedi kabul eder. Elbânî bu lafzı reddetmiştir. Zikrin sözleri Kur’an’dandır, 9:129.
+
+Abu Malik al-Ash’ari
+Ebû Mâlik el-Eş’arî
+
+The Messenger of Allah ﷺ said: “When one of you reaches the morning, let him say: We have reached the morning, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it. Then when he reaches the evening, let him say the same.”
+Resûlullah (s.a.v.) buyurdu ki: “Biriniz sabaha erdiğinde şöyle desin: ‘Sabaha erdik, mülk de âlemlerin Rabbi Allah’ındır. Allah’ım, bu günün hayrını, açılışını, yardımını, nurunu, bereketini ve hidayetini Senden isterim. Bu günün içindeki şerden ve ondan sonra gelenin şerrinden Sana sığınırım.’ Akşama erdiğinde de aynısını söylesin.”
+
+Sunan Abi Dawud 5084, in its book of Manners
+Sünen-i Ebû Dâvûd 5084, Edeb bölümü
+
+The editors of Zad al-Ma’ad called its chain hasan.
+Zâdü’l-Meâd’ı yayıma hazırlayanlar senedini hasen saymıştır.
+
+Umm Salamah, his wife
+Hz. Ümmü Seleme, Peygamberimizin (s.a.v.) eşi
+
+When he prayed Fajr, as he gave the salam, the Prophet ﷺ would say: “O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.”
+Peygamberimiz (s.a.v.) sabah namazını kılıp selam verirken şöyle derdi: “Allah’ım, Senden faydalı ilim, temiz rızık ve kabul edilen amel isterim.”
+
+Sunan Ibn Majah 925, in its book of Establishing the Prayer
+Sünen-i İbn Mâce 925, Namazın Kılınışı bölümü
+
+The man who told it from Umm Salamah isn’t named, which is why some call it weak. The editors of Zad al-Ma’ad called it hasan.
+Bunu Hz. Ümmü Seleme’den aktaranın adı verilmez, bazıları bu yüzden zayıf sayar. Zâdü’l-Meâd’ı yayıma hazırlayanlar hasen saymıştır.
+
+Abu ad-Darda
+Ebü’d-Derdâ
+
+“Whoever sends blessings on me ten times in the morning and ten times in the evening, my intercession will reach him on the Day of Resurrection.”
+“Kim sabaha erdiğinde on kez, akşama erdiğinde on kez bana salavat getirirse, kıyamet günü şefaatim ona ulaşır.”
+
+At-Tabarani
+Taberânî
+
+Al-Haythami
+Heysemî
+
+One of its two chains is good
+İki senedinden biri iyi
+
+Accepted it first, then called it weak
+Önce kabul etmiş, sonra zayıf saymıştır
+
+His intercession on the Day of Resurrection.
+Kıyamet günü Peygamberimizin (s.a.v.) şefaati.
+
+Sending blessings on him at any time is sound and rewarded ten times over, Sahih Muslim 408.
+Peygamberimize (s.a.v.) her vakit salavat getirmek sahih rivayetle sabittir, karşılığı da on kattır, Sahîh-i Müslim 408.
+
+Muslim ibn al-Harith at-Tamimi
+Müslim bin Hâris et-Temîmî
+
+The Messenger of Allah ﷺ told him quietly: “When you finish Maghrib, say: O Allah, save me from the Fire, seven times. If you say that and then die that night, protection from it is written for you. And when you pray Fajr, say the same, for if you die that day, protection from it is written for you.”
+Resûlullah (s.a.v.) ona gizlice şöyle buyurdu: “Akşam namazını bitirince yedi kez ‘Allah’ım, beni ateşten koru’ de. Bunu söyler de o gece ölürsen, sana ondan korunma yazılır. Sabah namazını kılınca da aynısını söyle. O gün ölürsen, sana ondan korunma yazılır.”
+
+Sunan Abi Dawud 5079, in its book of Manners
+Sünen-i Ebû Dâvûd 5079, Edeb bölümü
+
+If you die that day or night, protection from the Fire is written for you.
+O gün ya da o gece ölürsen, sana ateşten korunma yazılır.
+
+Ibn Hajar called it hasan.
+İbn Hacer hasen saymıştır.
+
+Jabir ibn Abdullah
+Câbir bin Abdullah
+
+The Prophet ﷺ would not sleep until he had recited Tanzil as-Sajdah and Tabarak.
+Peygamberimiz (s.a.v.) Secde suresini ve Tebâreke’yi okumadan uyumazdı.
+
+Jami at-Tirmidhi 3404, in its book of Supplications
+Sünen-i Tirmizî 3404, Dualar bölümü
+
+Jami at-Tirmidhi 2892
+Sünen-i Tirmizî 2892
+
+That al-Mulk intercedes for the one who recites it is a separate report, Tirmidhi 2891, which is hasan.
+Mülk suresinin, okuyanına şefaat edeceği ayrı bir rivayettir, Tirmizî 2891, o da hasendir.
+
+When he finished his prayer, the Messenger of Allah ﷺ sought forgiveness three times and said: “O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.” Al-Walid said: I asked al-Awza’i how to seek forgiveness. He said: You say, I seek Allah’s forgiveness, I seek Allah’s forgiveness.
+Resûlullah (s.a.v.) namazını bitirince üç kez bağışlanma diler ve şöyle derdi: “Allah’ım, Sen Selâm’sın, selamet Sendendir. Sen ne yücesin, ey celal ve ikram sahibi.” Velîd der ki: Evzâî’ye nasıl bağışlanma dileneceğini sordum. “Estağfirullah, estağfirullah dersin” dedi.
+
+Sahih Muslim 591, in its book of Mosques and Places of Prayer
+Sahîh-i Müslim 591, Mescitler ve Namaz Yerleri bölümü
+
+Sunan Abi Dawud 1513
+Sünen-i Ebû Dâvûd 1513
+
+Jami at-Tirmidhi 300
+Sünen-i Tirmizî 300
+
+Sunan an-Nasa’i 1337
+Sünen-i Nesâî 1337
+
+Sunan Ibn Majah 928
+Sünen-i İbn Mâce 928
+
+The first thing he said when his prayer ended.
+Peygamberimizin (s.a.v.) namazı bitince ilk söylediği.
+
+Al-Mughirah ibn Shu’bah
+Mugîre bin Şu’be
+
+Al-Mughirah had this written to Mu’awiyah: after every obligatory prayer the Prophet ﷺ would say: “There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.”
+Mugîre, Muâviye’ye şunu yazdırdı: Peygamberimiz (s.a.v.) her farz namazın ardından şöyle derdi: “Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Allah’ım, Senin verdiğine engel olacak yoktur, vermediğini verecek de yoktur. Varlık sahibine varlığı, Senin katında bir fayda vermez.”
+
+Sahih al-Bukhari 844, in its book of Call to Prayer
+Sahîh-i Buhârî 844, Ezan bölümü
+
+Sahih Muslim 593
+Sahîh-i Müslim 593
+
+Sunan an-Nasa’i 1341
+Sünen-i Nesâî 1341
+
+Abdullah ibn az-Zubayr
+Abdullah bin Zübeyr
+
+After every prayer, as he gave the salam, Ibn az-Zubayr would say: “There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.” He said: The Messenger of Allah ﷺ used to say these after every prayer.
+İbn Zübeyr her namazın ardından, selam verince şöyle derdi: “Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Güç de kuvvet de ancak Allah iledir. Allah’tan başka ilah yoktur, O’ndan başkasına kulluk etmeyiz. Nimet O’nundur, lütuf O’nundur, güzel övgü O’nundur. Allah’tan başka ilah yoktur, kâfirler hoşlanmasa da dini yalnız O’na has kılarız.” Der ki: Resûlullah (s.a.v.) her namazın ardından bunları söylerdi.
+
+Sahih Muslim 594, in its book of Mosques and Places of Prayer
+Sahîh-i Müslim 594, Mescitler ve Namaz Yerleri bölümü
+
+Sunan an-Nasa’i 1340
+Sünen-i Nesâî 1340
+
+The Messenger of Allah ﷺ said: “Whoever glorifies Allah after every prayer thirty three times, praises Allah thirty three times, and says Allah is the greatest thirty three times, that is ninety nine, and then completes the hundred with There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, his sins are forgiven, even if they are like the foam of the sea.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim her namazın ardından otuz üç kez Sübhânallah, otuz üç kez Elhamdülillah, otuz üç kez Allahu ekber derse, bu doksan dokuz eder. Yüzü de ‘Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter’ diyerek tamamlarsa, deniz köpüğü kadar bile olsa günahları bağışlanır.”
+
+Sahih Muslim 597, in its book of Mosques and Places of Prayer
+Sahîh-i Müslim 597, Mescitler ve Namaz Yerleri bölümü
+
+Your sins are forgiven, even if they are like the foam of the sea.
+Deniz köpüğü kadar bile olsa günahların bağışlanır.
+
+Other counts are authentic too: Allahu akbar 34 times, Muslim 596. Ten of each, al-Bukhari 6329. Twenty five of each with la ilaha illallah, an-Nasa’i 1350.
+Başka sayılar da sahihtir: Allahu ekber 34 kez, Müslim 596. Her biri on kez, Buhârî 6329. Lâ ilâhe illallah ile birlikte her biri yirmi beş kez, Nesâî 1350.
+
+Abu Umamah al-Bahili
+Ebû Ümâme el-Bâhilî
+
+The Messenger of Allah ﷺ said: “Whoever recites Ayat al-Kursi after every obligatory prayer, nothing keeps him from entering Paradise except that he has yet to die.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim her farz namazın ardından Âyetü’l-Kürsî’yi okursa, cennete girmesine ölümden başka engel kalmaz.”
+
+As-Sunan al-Kubra of an-Nasa’i 9848
+Nesâî, es-Sünenü’l-Kübrâ 9848
+
+Al-Mu’jam al-Kabir of at-Tabarani 7532
+Taberânî, el-Mu’cemü’l-Kebîr 7532
+
+Ibn Hajar chose it for Bulugh al-Maram
+İbn Hacer, Bulûğu’l-Merâm’a almıştır
+
+Ibn Hibban
+İbn Hibbân
+
+Ibn Baz
+İbn Bâz
+
+No harm in it
+Sakıncası yok
+
+Nothing stands between you and Paradise but death.
+Seninle cennet arasında ölümden başka engel kalmaz.
+
+Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
+İbnü’l-Cevzî onu uydurma rivayetler arasında saymış, sonraki âlimler ona katılmamıştır.
+
+Uqbah ibn Amir
+Ukbe bin Âmir
+
+Uqbah ibn Amir said: The Messenger of Allah ﷺ told me to recite the surahs of refuge after every prayer.
+Ukbe bin Âmir der ki: Resûlullah (s.a.v.) bana her namazın ardından sığınma surelerini okumamı emretti.
+
+Sunan Abi Dawud 1523, in its book of Witr
+Sünen-i Ebû Dâvûd 1523, Vitir bölümü
+
+Sunan an-Nasa’i 1336
+Sünen-i Nesâî 1336
+
+Jami at-Tirmidhi 2903
+Sünen-i Tirmizî 2903
+
+He told a companion to do this after every prayer.
+Peygamberimiz (s.a.v.) bir sahabiye bunu her namazdan sonra yapmasını söyledi.
+
+Once after each prayer. Ibn Baz taught to say the three surahs three times after Fajr and Maghrib, because of the morning and evening hadith.
+Her namazdan sonra bir kez. İbn Bâz, sabah akşam hadisinden dolayı üç surenin sabah ve akşam namazından sonra üçer kez okunmasını öğretmiştir.
+
+Mu’adh ibn Jabal
+Muâz bin Cebel
+
+The Messenger of Allah ﷺ took his hand and said: “Mu’adh, by Allah, I love you. By Allah, I love you.” Then he said: “I advise you, Mu’adh, never leave saying after every prayer: O Allah, help me to remember You, to thank You, and to worship You well.” Mu’adh passed this advice on to as-Sunabihi, and as-Sunabihi passed it on to Abu Abd ar-Rahman.
+Resûlullah (s.a.v.) onun elini tutup şöyle buyurdu: “Muâz, vallahi seni seviyorum. Vallahi seni seviyorum.” Sonra şöyle buyurdu: “Sana öğüdüm şu, Muâz: Her namazın ardından ‘Allah’ım, Seni anmakta, Sana şükretmekte ve Sana güzelce kulluk etmekte bana yardım et’ demeyi sakın bırakma.” Muâz bu öğüdü Sunâbihî’ye, Sunâbihî de Ebû Abdurrahman’a aktardı.
+
+Sunan Abi Dawud 1522, in its book of Witr
+Sünen-i Ebû Dâvûd 1522, Vitir bölümü
+
+Sunan an-Nasa’i 1303
+Sünen-i Nesâî 1303
+
+Ibn Hajar called its chain strong in Bulugh al-Maram
+İbn Hacer, Bulûğu’l-Merâm’da senedini kuvvetli saymıştır
+
+His parting advice to someone he told, by Allah, I love you.
+Peygamberimizin (s.a.v.) “Vallahi seni seviyorum” dediği birine öğüdü.
+
+Scholars differ on its place. Ibn Taymiyyah and Ibn Uthaymin put it just before the salam. Ibn Baz preferred that too, and saw no harm in saying it after.
+Yerinde âlimler farklı görüştedir. İbn Teymiyye ve İbn Useymin bunu selamdan hemen önceye koyar. İbn Bâz da bunu daha uygun bulmuş, selamdan sonra söylemekte de sakınca görmemiştir.
+
+Al-Bara ibn Azib
+Berâ bin Âzib
+
+When we prayed behind the Messenger of Allah ﷺ, we loved to be on his right, so he would turn his face to us. I heard him say: “My Lord, protect me from Your punishment on the day You raise Your servants,” or he said “gather”.
+Resûlullah’ın (s.a.v.) arkasında namaz kıldığımızda, yüzünü bize dönsün diye sağında olmayı severdik. Onu şöyle derken işittim: “Rabbim, kullarını dirilteceğin gün beni azabından koru.” Ya da “toplayacağın gün” dedi.
+
+Sahih Muslim 709, in its book of The Prayer of Travelers
+Sahîh-i Müslim 709, Yolcuların Namazı bölümü
+
+Abu Ayyub al-Ansari, who the Prophet ﷺ stayed with when he came to Madinah
+Ebû Eyyûb el-Ensârî, Peygamberimizi (s.a.v.) Medine’ye geldiğinde evinde ağırlayan sahabi
+
+Whoever says, when he has prayed Fajr, ten times: There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, it is like freeing four people. Ten good deeds are written for him, ten bad ones are wiped away, and he is raised ten degrees, and they guard him from Shaytan until evening. And if he says it after Maghrib, the same.
+Kim sabah namazını kılınca on kez “Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter” derse, bunlar dört köle azat etmeye denk olur. Ona bunlarla on iyilik yazılır, on kötülüğü silinir, on derece yükseltilir ve bunlar akşama kadar şeytana karşı onun bekçisi olur. Bunu akşam namazından sonra söylerse yine aynısı olur.
+
+Musnad Ahmad 23518
+Müsned-i Ahmed 23518
+
+As-Sunan al-Kubra of an-Nasa’i
+Nesâî, es-Sünenü’l-Kübrâ
+
+Sahih Ibn Hibban
+Sahîh-i İbn Hibbân
+
+Jami at-Tirmidhi 3553, shorter
+Sünen-i Tirmizî 3553, daha kısa
+
+Established after Fajr and Maghrib
+Sabah ve akşam namazından sonra sabittir
+
+Like freeing four people, and a guard from Shaytan until evening. After Maghrib, the same until morning.
+Dört köle azat etmeye denk, akşama kadar da şeytana karşı bir bekçi. Akşam namazından sonra söylenirse sabaha kadar aynısı.
+
+Only these two prayers have it. Some reports add “He gives life and causes death”, which is how it’s written on the card.
+Yalnızca bu iki namaz için gelmiştir. Bazı rivayetler “O yaşatır ve öldürür” sözünü ekler, kartta da böyle yazılıdır.
+
+Umarah ibn Shabib as-Saba’i
+Umâre bin Şebîb es-Sebeî
+
+The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes ten good deeds for him and wipes away ten bad ones, and it is worth freeing ten believing slaves.”
+Resûlullah (s.a.v.) buyurdu ki: “Kim akşam namazının ardından on kez ‘Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O yaşatır ve öldürür, O’nun her şeye gücü yeter’ derse, Allah onun için sabaha kadar kendisini şeytandan koruyan bekçiler gönderir. Allah ona bunlarla, karşılığı kesin on iyilik yazar, helake götüren on kötülüğünü siler ve bu, onun için on mümin köle azat etmeye denk olur.”
+
+Jami at-Tirmidhi 3534, in its book of Supplications
+Sünen-i Tirmizî 3534, Dualar bölümü
+
+Guards from Allah who protect you from Shaytan until morning.
+Sabaha kadar seni şeytandan koruyan, Allah’ın gönderdiği bekçiler.
+
+At-Tirmidhi says he doesn’t know of Umarah hearing it from the Prophet himself. Abu Dharr has it after Fajr, Tirmidhi 3474. At-Tirmidhi accepted that one and al-Albani called it weak, so the report above is the stronger one for Fajr.
+Tirmizî, Umâre’nin bunu Peygamberimizin (s.a.v.) kendisinden işittiğini bilmediğini söyler. Ebû Zer bunu sabah namazından sonrası için aktarır, Tirmizî 3474. Tirmizî onu kabul etmiş, Elbânî zayıf saymıştır. Bu yüzden sabah için yukarıdaki rivayet daha kuvvetlidir.
+
+Aishah, his wife
+Hz. Âişe, Peygamberimizin (s.a.v.) eşi
+
+Every night when he went to his bed, the Prophet ﷺ would bring his palms together, blow into them, and recite into them: Say, He is Allah, One. Say, I seek refuge in the Lord of daybreak. Say, I seek refuge in the Lord of people. Then he would wipe with them whatever he could reach of his body, starting with his head, his face and the front of his body. He did that three times.
+Peygamberimiz (s.a.v.) her gece yatağına girdiğinde avuçlarını birleştirir, içlerine üfler ve “De ki: O Allah birdir”, “De ki: Sabahın Rabbine sığınırım” ve “De ki: İnsanların Rabbine sığınırım” surelerini okurdu. Sonra başından, yüzünden ve bedeninin ön tarafından başlayarak ellerinin erişebildiği her yeri sıvazlardı. Bunu üç kez yapardı.
+
+Sahih al-Bukhari 5017, in its book of Virtues of the Quran
+Sahîh-i Buhârî 5017, Kur’an’ın Faziletleri bölümü
+
+Sunan Abi Dawud 5056
+Sünen-i Ebû Dâvûd 5056
+
+Jami at-Tirmidhi 3402
+Sünen-i Tirmizî 3402
+
+What he did every night of his life.
+Peygamberimizin (s.a.v.) her gece yaptığı.
+
+Abu Hurayrah said: The Messenger of Allah ﷺ put me in charge of guarding the charity of Ramadan. Someone came and began scooping up the food. I caught him and said, “By Allah, I’ll take you to the Messenger of Allah.” He said he was in need, with a family to feed, so I let him go. In the morning the Prophet ﷺ asked, “Abu Hurayrah, what did your prisoner do last night?” I told him, and he said, “He lied to you, and he’ll be back.” It happened again, and the Prophet ﷺ said the same. The third time I said, “This is the last of three times you’ve said you won’t come back.” He said, “Let me go, and I’ll teach you words Allah will benefit you with. When you go to your bed, recite Ayat al-Kursi to the end of the verse. A guard from Allah will stay with you, and no shaytan will come near you until morning.” So I let him go. In the morning I told the Prophet ﷺ, and he said: “He told you the truth, though he is a liar. Do you know who you’ve been talking to for three nights, Abu Hurayrah?” I said no. He said: “That was a shaytan.”
+Ebû Hüreyre anlatıyor: Resûlullah (s.a.v.) beni Ramazan zekâtını beklemekle görevlendirdi. Derken biri gelip yiyecekten avuçlamaya başladı. Onu yakaladım, “Vallahi seni Resûlullah’a götüreceğim” dedim. Muhtaç olduğunu, bakacak çoluk çocuğu bulunduğunu söyledi, ben de bıraktım. Sabah olunca Peygamberimiz (s.a.v.) “Ebû Hüreyre, esirin dün gece ne yaptı?” diye sordu. Anlattım. “O sana yalan söyledi, yine gelecek” buyurdu. Aynısı bir daha oldu, Peygamberimiz (s.a.v.) yine aynı şeyi söyledi. Üçüncüsünde dedim ki: “Bu üçüncü ve son. Her seferinde gelmeyeceğim diyorsun, yine geliyorsun.” Şöyle dedi: “Bırak beni, sana Allah’ın seni faydalandıracağı sözler öğreteyim. Yatağına girdiğinde Âyetü’l-Kürsî’yi sonuna kadar oku. Allah’tan bir koruyucu hep yanında olur ve sabaha kadar hiçbir şeytan sana yaklaşamaz.” Ben de onu bıraktım. Sabah olunca bunu Peygamberimize (s.a.v.) anlattım. “O yalancının biridir, ama bu kez sana doğru söylemiş. Üç gecedir kiminle konuştuğunu biliyor musun, Ebû Hüreyre?” buyurdu. “Hayır” dedim. “O bir şeytandı” buyurdu.
+
+Sahih al-Bukhari 2311, in its book of Representation
+Sahîh-i Buhârî 2311, Vekâlet bölümü
+
+Sahih al-Bukhari 3275 and 5010
+Sahîh-i Buhârî 3275 ve 5010
+
+A guard from Allah stays with you, and no shaytan comes near you until morning.
+Allah’tan bir koruyucu yanında olur ve sabaha kadar hiçbir şeytan sana yaklaşamaz.
+
+Abu Mas’ud al-Badri
+Ebû Mes’ûd el-Bedrî
+
+The Prophet ﷺ said: “Whoever recites the last two verses of Surah al-Baqarah in a night, they are enough for him.”
+Peygamberimiz (s.a.v.) buyurdu ki: “Kim bir gecede Bakara suresinin son iki ayetini okursa, bunlar ona yeter.”
+
+Sahih al-Bukhari 5009, in its book of Virtues of the Quran
+Sahîh-i Buhârî 5009, Kur’an’ın Faziletleri bölümü
+
+Sahih Muslim 807
+Sahîh-i Müslim 807
+
+Sunan Abi Dawud 1397
+Sünen-i Ebû Dâvûd 1397
+
+Jami at-Tirmidhi 2881
+Sünen-i Tirmizî 2881
+
+Sunan Ibn Majah 1369
+Sünen-i İbn Mâce 1369
+
+They are enough for you that night.
+O gece sana yeterler.
+
+Any time in the night, not only at bedtime.
+Yalnızca yatarken değil, gecenin herhangi bir vaktinde.
+
+The Prophet ﷺ said: “When one of you goes to his bed, let him dust it off with the inside of his garment, for he doesn’t know what came onto it after him. Then let him say: In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it. And if You send it back, guard it with what You guard Your righteous servants with.”
+Peygamberimiz (s.a.v.) buyurdu ki: “Biriniz yatağına girdiğinde, onu elbisesinin iç tarafıyla silkelesin. Çünkü kendisinden sonra oraya ne geldiğini bilmez. Sonra şöyle desin: ‘Rabbim, Senin adınla yanımı yatağa koydum, Senin sayende kaldırırım. Canımı yanında tutarsan ona merhamet et. Geri gönderirsen onu, salih kullarını koruduğun gibi koru.’”
+
+Sahih al-Bukhari 6320, in its book of Supplications
+Sahîh-i Buhârî 6320, Dualar bölümü
+
+Sahih Muslim 2714
+Sahîh-i Müslim 2714
+
+Sunan Abi Dawud 5050
+Sünen-i Ebû Dâvûd 5050
+
+Jami at-Tirmidhi 3401
+Sünen-i Tirmizî 3401
+
+Sunan Ibn Majah 3874
+Sünen-i İbn Mâce 3874
+
+Ibn Umar told a man to say, when he lay down: “O Allah, You created my soul, and You take it back. Yours is its death and its life. If You give it life, guard it, and if You cause it to die, forgive it. O Allah, I ask You for well being.” A man asked him, “Did you hear this from Umar?” He said: “From someone better than Umar, from the Messenger of Allah ﷺ.”
+İbn Ömer bir adama, yatağına yattığında şöyle demesini söyledi: “Allah’ım, canımı Sen yarattın, onu Sen alırsın. Ölümü de hayatı da Senindir. Onu yaşatırsan koru, öldürürsen bağışla. Allah’ım, Senden afiyet isterim.” Bir adam ona “Bunu Ömer’den mi işittin?” diye sordu. “Ömer’den daha hayırlısından, Resûlullah’tan (s.a.v.)” dedi.
+
+Sahih Muslim 2712, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2712, Zikir ve Dua bölümü
+
+Hafsah, his wife
+Hz. Hafsa, Peygamberimizin (s.a.v.) eşi
+
+When he wanted to sleep, the Messenger of Allah ﷺ would put his right hand under his cheek and say: “O Allah, protect me from Your punishment on the day You raise Your servants,” three times.
+Resûlullah (s.a.v.) uyumak istediğinde sağ elini yanağının altına koyar ve üç kez şöyle derdi: “Allah’ım, kullarını dirilteceğin gün beni azabından koru.”
+
+Sunan Abi Dawud 5045, in its book of Manners
+Sünen-i Ebû Dâvûd 5045, Edeb bölümü
+
+Jami at-Tirmidhi 3398
+Sünen-i Tirmizî 3398
+
+Sunan Ibn Majah 3877
+Sünen-i İbn Mâce 3877
+
+Sahih, through other reports
+Sahih, diğer rivayetlerin desteğiyle
+
+Hudhayfah ibn al-Yaman
+Huzeyfe bin Yemân
+
+When he wanted to sleep, the Prophet ﷺ would say: “In Your name, O Allah, I die and I live.” And when he woke from his sleep he said: “All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.”
+Peygamberimiz (s.a.v.) uyumak istediğinde “Senin adınla Allah’ım, ölür ve yaşarım” derdi. Uykusundan uyandığında da şöyle derdi: “Bizi öldürdükten sonra yaşatan Allah’a hamdolsun. Diriliş de O’nadır.”
+
+Sahih al-Bukhari 6324, in its book of Supplications
+Sahîh-i Buhârî 6324, Dualar bölümü
+
+Jami at-Tirmidhi 3417
+Sünen-i Tirmizî 3417
+
+Sahih Muslim 2711 has it from al-Bara ibn Azib
+Sahîh-i Müslim 2711’de Berâ bin Âzib’den gelir
+
+Ali ibn Abi Talib, his cousin and son in law
+Hz. Ali bin Ebû Tâlib, Peygamberimizin (s.a.v.) amcasının oğlu ve damadı
+
+Fatimah went to the Prophet ﷺ to complain about what the millstone was doing to her hands, having heard that some servants had come to him. She didn’t find him, so she told Aishah. When he came, Aishah told him. Ali said: He came to us when we had gone to bed. We began to get up, and he said, “Stay where you are.” He sat between us, until I felt the cool of his feet on my stomach. He said: “Shall I show you something better than what you asked for? When you go to your bed, say Glory be to Allah thirty three times, All praise is for Allah thirty three times, and Allah is the greatest thirty four times. That is better for you than a servant.”
+Hz. Fâtıma, değirmen taşının ellerine yaptıklarını anlatmak için Peygamberimize (s.a.v.) gitti, ona bazı hizmetçiler getirildiğini duymuştu. Onu bulamayınca durumu Hz. Âişe’ye söyledi. Peygamberimiz gelince Hz. Âişe ona anlattı. Hz. Ali der ki: Biz yatağımıza yatmışken yanımıza geldi. Kalkmaya davrandık, “Yerinizde kalın” buyurdu. Gelip aramıza oturdu, ayaklarının serinliğini karnımda hissettim. Şöyle buyurdu: “Size istediğinizden daha hayırlısını göstereyim mi? Yatağınıza girdiğinizde otuz üç kez Sübhânallah, otuz üç kez Elhamdülillah, otuz dört kez Allahu ekber deyin. Bu sizin için bir hizmetçiden daha hayırlıdır.”
+
+Sahih al-Bukhari 5361, in its book of Supporting the Family
+Sahîh-i Buhârî 5361, Aile Nafakası bölümü
+
+Sahih Muslim 2727
+Sahîh-i Müslim 2727
+
+Sunan Abi Dawud 5062
+Sünen-i Ebû Dâvûd 5062
+
+Better for you than having someone to help with the work.
+İşlerine yardım edecek birinden senin için daha hayırlı.
+
+Ali said he never missed it from that night on, not even on the night of the battle of Siffin, Sahih Muslim 2727.
+Hz. Ali o geceden sonra bunu hiç bırakmadığını söylemiştir, Sıffîn savaşı gecesinde bile, Sahîh-i Müslim 2727.
+
+Abu Salih used to tell us that when one of us wants to sleep, he should lie on his right side and say: “O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.” He used to report it from Abu Hurayrah, from the Prophet ﷺ.
+Ebû Sâlih, birimiz uyumak istediğinde sağ yanına yatıp şöyle demesini söylerdi: “Allah’ım, göklerin Rabbi, yerin Rabbi, yüce Arşın Rabbi, Rabbimiz ve her şeyin Rabbi, taneyi ve çekirdeği yaran, Tevrat’ı, İncil’i ve Furkan’ı indiren, perçemini tuttuğun her şeyin şerrinden Sana sığınırım. Allah’ım, Sen Evvel’sin, Senden önce hiçbir şey yoktur. Sen Âhir’sin, Senden sonra hiçbir şey yoktur. Sen Zâhir’sin, Senin üstünde hiçbir şey yoktur. Sen Bâtın’sın, Senden daha yakın hiçbir şey yoktur. Borcumuzu öde, bizi fakirlikten kurtar.” Bunu Ebû Hüreyre’den, o da Peygamberimizden (s.a.v.) rivayet ederdi.
+
+Sahih Muslim 2713, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2713, Zikir ve Dua bölümü
+
+Sunan Abi Dawud 5051
+Sünen-i Ebû Dâvûd 5051
+
+Jami at-Tirmidhi 3400
+Sünen-i Tirmizî 3400
+
+Sunan Ibn Majah 3873
+Sünen-i İbn Mâce 3873
+
+When he went to his bed, the Messenger of Allah ﷺ would say: “All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.”
+Resûlullah (s.a.v.) yatağına girdiğinde şöyle derdi: “Bizi yediren, içiren, ihtiyacımızı gideren ve barındıran Allah’a hamdolsun. İhtiyacını giderecek, barındıracak kimsesi olmayan nice insan var.”
+
+Sahih Muslim 2715, in its book of Remembrance and Supplication
+Sahîh-i Müslim 2715, Zikir ve Dua bölümü
+
+Sunan Abi Dawud 5053
+Sünen-i Ebû Dâvûd 5053
+
+Jami at-Tirmidhi 3396
+Sünen-i Tirmizî 3396
+
+Nawfal al-Ashja’i
+Nevfel el-Eşcaî
+
+The Prophet ﷺ said to Nawfal: “Recite, Say, You who deny the truth, then sleep at its end, for it is a declaration of freedom from shirk.”
+Peygamberimiz (s.a.v.) Nevfel’e şöyle buyurdu: “‘De ki: Ey kâfirler’ suresini oku, onu bitirince uyu. Çünkü o, şirkten uzak olduğunun ilanıdır.”
+
+Sunan Abi Dawud 5055, in its book of Manners
+Sünen-i Ebû Dâvûd 5055, Edeb bölümü
+
+Jami at-Tirmidhi 3403
+Sünen-i Tirmizî 3403
+
+It frees you from shirk.
+Şirkten uzak olduğunun ilanıdır.
+
+At-Tirmidhi notes that its narrators passed the chain on in different ways.
+Tirmizî, ravilerinin bu senedi farklı şekillerde aktardığını belirtir.
+
+The Messenger of Allah ﷺ said to me: “When you go to your bed, make wudu as you do for prayer, then lie on your right side and say: O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent. If you die, you die on the natural way. And make them the last thing you say.” I went over the words to learn them and said, “and in Your Messenger whom You sent.” He said: “No. And in Your Prophet whom You sent.”
+Resûlullah (s.a.v.) bana şöyle buyurdu: “Yatağına gireceğin zaman namaz için aldığın gibi abdest al, sonra sağ yanına yat ve şöyle de: ‘Allah’ım, yüzümü Sana teslim ettim, işimi Sana bıraktım, sırtımı Sana dayadım, Seni umarak ve Senden korkarak. Senden kaçıp sığınacak, kurtulacak yer yine ancak Sensin. İndirdiğin kitabına ve gönderdiğin peygamberine inandım.’ O gece ölürsen fıtrat üzere ölürsün. Bunlar son sözlerin olsun.” Sözleri ezberlemek için tekrarlarken “ve gönderdiğin resulüne” dedim. “Hayır, ‘ve gönderdiğin peygamberine’” buyurdu.
+
+Sahih al-Bukhari 6311, in its book of Supplications
+Sahîh-i Buhârî 6311, Dualar bölümü
+
+Sahih Muslim 2710
+Sahîh-i Müslim 2710
+
+Sunan Abi Dawud 5046
+Sünen-i Ebû Dâvûd 5046
+
+Jami at-Tirmidhi 3394
+Sünen-i Tirmizî 3394
+
+If you die that night, you die on the natural way of Islam.
+O gece ölürsen İslam fıtratı üzere ölürsün.
+
+When he went to his bed, the Prophet ﷺ would say: “In Your name I die and I live.” And when he got up he said: “All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.”
+Peygamberimiz (s.a.v.) yatağına girdiğinde “Senin adınla ölür ve yaşarım” derdi. Kalktığında da şöyle derdi: “Bizi öldürdükten sonra yaşatan Allah’a hamdolsun. Diriliş de O’nadır.”
+
+Sahih al-Bukhari 6312, in its book of Supplications
+Sahîh-i Buhârî 6312, Dualar bölümü
+
+Sunan Abi Dawud 5049
+Sünen-i Ebû Dâvûd 5049
+
+Sunan Ibn Majah 3880
+Sünen-i İbn Mâce 3880
+
+Uqbah ibn Amir, who heard it from Umar
+Ukbe bin Âmir, Hz. Ömer’den işiterek
+
+Uqbah said: We took turns with the camels. When my turn came I brought them back in the evening, and found the Messenger of Allah ﷺ standing and speaking to people. I caught him saying: “No Muslim makes wudu and does it well, then stands and prays two rakat with his heart and his face turned to them, except that Paradise is due to him.” I said, “How good this is.” Someone in front of me said, “The one before it was even better.” It was Umar. He said, “I see you just came. He said: None of you makes wudu and completes it, then says, I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger, except that the eight gates of Paradise are opened for him, and he enters by whichever he wishes.”
+Ukbe der ki: Develeri sırayla güderdik. Sıra bana gelince akşamüstü onları geri getirdim ve Resûlullah’ı (s.a.v.) ayakta insanlara konuşurken buldum. Şu sözüne yetiştim: “Bir Müslüman güzelce abdest alır, sonra kalkıp kalbiyle ve yüzüyle yönelerek iki rekât namaz kılarsa, cennet ona vacip olur.” “Bu ne güzel” dedim. Önümden biri “Bundan önceki daha da güzeldi” dedi. Baktım, Ömer’miş. “Az önce geldiğini gördüm” dedi ve aktardı: “Biriniz abdesti eksiksiz alır, sonra ‘Şahitlik ederim ki Allah’tan başka ilah yoktur ve Muhammed Allah’ın kulu ve elçisidir’ derse, ona cennetin sekiz kapısı açılır, dilediğinden girer.”
+
+Sahih Muslim 234, in its book of Purification
+Sahîh-i Müslim 234, Temizlik bölümü
+
+Sunan Abi Dawud 169
+Sünen-i Ebû Dâvûd 169
+
+Sunan an-Nasa’i 148
+Sünen-i Nesâî 148
+
+Sunan Ibn Majah 470
+Sünen-i İbn Mâce 470
+
+The eight gates of Paradise are opened for you.
+Sana cennetin sekiz kapısı açılır.
+
+Abdullah ibn Abbas, his young cousin
+Abdullah bin Abbas, Peygamberimizin (s.a.v.) küçük yaştaki amca oğlu
+
+Ibn Abbas said: I spent the night at Maymunah’s. The Prophet ﷺ got up in the night, made wudu and prayed, and I made wudu and stood on his left, so he took me by the ear and brought me round to his right. His prayer came to thirteen rakat. Then he lay down and slept until Bilal called him to the prayer. In his dua he would say: “O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.”
+İbn Abbas der ki: Geceyi Hz. Meymûne’nin yanında geçirdim. Peygamberimiz (s.a.v.) gece kalktı, abdest aldı ve namaza durdu. Ben de abdest alıp soluna durdum, kulağımdan tutup beni sağına geçirdi. Namazı on üç rekâta tamamlandı. Sonra uzandı ve Bilâl onu namaza çağırana kadar uyudu. Duasında şöyle derdi: “Allah’ım, kalbime nur, gözüme nur, kulağıma nur, sağıma nur, soluma nur, üstüme nur, altıma nur, önüme nur, arkama nur ver, bana nur ver.”
+
+Sahih al-Bukhari 6316, in its book of Supplications
+Sahîh-i Buhârî 6316, Dualar bölümü
+
+Sahih Muslim 763
+Sahîh-i Müslim 763
+
+Sunan Abi Dawud 1353
+Sünen-i Ebû Dâvûd 1353
+
+Sunan an-Nasa’i 1121
+Sünen-i Nesâî 1121
+
+The English here is shortened. The Arabic is whole. One of Muslim’s reports has him saying it on his way out to the prayer.
+Buradaki Türkçesi kısaltılmıştır, Arapçası tamdır. Müslim’in rivayetlerinden birinde bunu namaza çıkarken söyler.
+
+Abu Humayd, or Abu Usayd
+Ebû Humeyd ya da Ebû Üseyd
+
+The Messenger of Allah ﷺ said: “When one of you enters the masjid, let him say: O Allah, open for me the doors of Your mercy. And when he leaves, let him say: O Allah, I ask You for Your favor.”
+Resûlullah (s.a.v.) buyurdu ki: “Biriniz mescide girdiğinde ‘Allah’ım, bana rahmetinin kapılarını aç’ desin. Çıktığında da ‘Allah’ım, Senin lütfundan isterim’ desin.”
+
+Sahih Muslim 713, in its book of The Prayer of Travelers
+Sahîh-i Müslim 713, Yolcuların Namazı bölümü
+
+Sunan Abi Dawud 465
+Sünen-i Ebû Dâvûd 465
+
+Sunan an-Nasa’i 729
+Sünen-i Nesâî 729
+
+Sunan Ibn Majah 772
+Sünen-i İbn Mâce 772
+
+Umar ibn Abi Salamah, who grew up in his home
+Ömer bin Ebû Seleme, Peygamberimizin (s.a.v.) evinde büyüyen sahabi
+
+I was a boy in the care of the Messenger of Allah ﷺ, and my hand would wander around the dish. He said to me: “Young man, say the name of Allah, eat with your right hand, and eat from what is near you.” That has been my way of eating ever since.
+Resûlullah’ın (s.a.v.) himayesinde bir çocuktum, elim tabağın her yanında dolaşırdı. Bana şöyle buyurdu: “Evladım, Allah’ın adını an, sağ elinle ye ve önünden ye.” O günden sonra hep böyle yedim.
+
+Sahih al-Bukhari 5376, in its book of Food
+Sahîh-i Buhârî 5376, Yiyecekler bölümü
+
+Sahih Muslim 2022
+Sahîh-i Müslim 2022
+
+Sunan Ibn Majah 3267
+Sünen-i İbn Mâce 3267
+
+When his table was cleared, the Prophet ﷺ would say: “All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.”
+Peygamberimiz (s.a.v.) sofrası kaldırılınca şöyle derdi: “Bol, temiz ve bereketli, asla yeterli görülmeyen, bırakılmayan ve vazgeçilmeyen bir hamdle Allah’a hamdolsun, Rabbimiz.”
+
+Sahih al-Bukhari 5458, in its book of Food
+Sahîh-i Buhârî 5458, Yiyecekler bölümü
+
+Sunan Abi Dawud 3849
+Sünen-i Ebû Dâvûd 3849
+
+Sunan Ibn Majah 3284
+Sünen-i İbn Mâce 3284
+
+When he broke his fast, the Messenger of Allah ﷺ would say: “The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.”
+Resûlullah (s.a.v.) orucunu açınca şöyle derdi: “Susuzluk gitti, damarlar ıslandı, Allah dilerse sevap da kesinleşti.”
+
+Sunan Abi Dawud 2357, in its book of Fasting
+Sünen-i Ebû Dâvûd 2357, Oruç bölümü
+
+Ka’b ibn Ujrah
+Kâ’b bin Ucre
+
+Ka’b ibn Ujrah met me and said, “Shall I give you a gift I heard from the Prophet ﷺ?” I said yes. He said: We asked the Messenger of Allah ﷺ, “How do we send blessings on you and your family? Allah has taught us how to greet you.” He said: “Say: O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.”
+Kâ’b bin Ucre benimle karşılaştı ve “Peygamberimizden (s.a.v.) işittiğim bir hediyeyi sana vereyim mi?” dedi. “Evet” dedim. Şöyle anlattı: Resûlullah’a (s.a.v.) sorduk: “Sana ve ailene nasıl salavat getirelim? Allah sana nasıl selam vereceğimizi bize öğretti.” Şöyle buyurdu: “Deyin ki: ‘Allah’ım, İbrahim’e ve İbrahim’in ailesine salât eylediğin gibi Muhammed’e ve Muhammed’in ailesine de salât eyle. Şüphesiz Sen övülmeye layıksın, şanı yücesin. Allah’ım, İbrahim’e ve İbrahim’in ailesine bereket verdiğin gibi Muhammed’e ve Muhammed’in ailesine de bereket ver. Şüphesiz Sen övülmeye layıksın, şanı yücesin.’”
+
+Sahih al-Bukhari 3370, in its book of The Prophets
+Sahîh-i Buhârî 3370, Peygamberler bölümü
+
+Sunan Abi Dawud 976
+Sünen-i Ebû Dâvûd 976
+
+Jami at-Tirmidhi 483
+Sünen-i Tirmizî 483
+
+Sunan an-Nasa’i 1288
+Sünen-i Nesâî 1288
+
+Sunan Ibn Majah 904
+Sünen-i İbn Mâce 904
+
+Sahih Muslim 406
+Sahîh-i Müslim 406
+
+Ayat al-Kursi
+Âyetü’l-Kürsî
+
+“Allah, there is no god but Him, the Ever Living, the One who sustains all. Neither drowsiness nor sleep overtakes Him. All that is in the heavens and on the earth is His. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi spans the heavens and the earth, and guarding them both doesn’t tire Him. He is the Most High, the Most Great.”
+“Allah, O’ndan başka ilah yoktur. Diridir, her şeyi ayakta tutandır. O’nu ne uyuklama tutar ne uyku. Göklerde ve yerde ne varsa O’nundur. İzni olmadan O’nun katında kim şefaat edebilir? Önlerindekini de arkalarındakini de bilir. Onlar ise O’nun ilminden, O’nun dilediği kadarından başkasını kavrayamaz. Kürsüsü gökleri ve yeri kuşatır, ikisini korumak O’na ağır gelmez. O çok yücedir, çok büyüktür.”
+
+Al-Ikhlas
+İhlâs
+
+“Say: He is Allah, One. Allah, the One everyone turns to. He has no child, and He was not born. And nothing is equal to Him.”
+“De ki: O Allah birdir. Allah, herkesin kendisine yöneldiğidir. Doğurmamış ve doğmamıştır. Hiçbir şey O’na denk değildir.”
+
+Al-Falaq
+Felak
+
+“Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of the night when it grows dark, from the evil of those who blow on knots, and from the evil of an envier when he envies.”
+“De ki: Yarattıklarının şerrinden, karanlığı çöktüğünde gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiğinde hasetçinin şerrinden sabahın Rabbine sığınırım.”
+
+An-Nas
+Nâs
+
+“Say: I seek refuge in the Lord of people, the King of people, the God of people, from the evil of the whisperer who slips away, who whispers into the hearts of people, from among jinn and people.”
+“De ki: Cinlerden ve insanlardan olan, insanların kalplerine fısıldayan o sinsi vesvesecinin şerrinden insanların Rabbine, insanların hükümdarına, insanların ilahına sığınırım.”
+
+Al-Kafirun
+Kâfirûn
+
+“Say: You who deny the truth, I do not worship what you worship, and you do not worship what I worship. I will not worship what you have worshipped, and you will not worship what I worship. You have your religion, and I have mine.”
+“De ki: Ey kâfirler, ben sizin taptıklarınıza tapmam. Siz de benim taptığıma tapmazsınız. Ben sizin taptıklarınıza tapacak değilim, siz de benim taptığıma tapacak değilsiniz. Sizin dininiz size, benim dinim bana.”
+
+The last two verses of al-Baqarah
+Bakara suresinin son iki ayeti
+
+“The Messenger believes in what was sent down to him from his Lord, and so do the believers. Each believes in Allah, His angels, His books and His messengers. We make no distinction between any of His messengers. They say: We hear and we obey. Your forgiveness, our Lord. To You is the return. Allah doesn’t burden a soul with more than it can bear. It has the good it earned, and against it is the wrong it earned. Our Lord, don’t hold us to account if we forget or slip. Our Lord, don’t lay on us a burden like the one You laid on those before us. Our Lord, don’t make us carry what we have no strength for. Pardon us, forgive us, and have mercy on us. You are our Protector, so help us against the people who deny the truth.”
+“Peygamber, Rabbinden kendisine indirilene inandı, müminler de inandı. Her biri Allah’a, meleklerine, kitaplarına ve peygamberlerine inandı. O’nun peygamberleri arasında hiçbir ayrım yapmayız. Dediler ki: İşittik ve itaat ettik. Bağışlamanı dileriz Rabbimiz, dönüş Sanadır. Allah hiç kimseye gücünün yetmeyeceği yükü yüklemez. Kazandığı iyilik onun yararına, işlediği kötülük onun zararınadır. Rabbimiz, unutur ya da yanılırsak bizi hesaba çekme. Rabbimiz, bizden öncekilere yüklediğin gibi bize ağır yük yükleme. Rabbimiz, gücümüzün yetmediğini bize taşıtma. Bizi affet, bizi bağışla, bize merhamet et. Sen bizim Mevlâmızsın, kâfirler topluluğuna karşı bize yardım et.”
+
+Quran 2:285 to 286
+Kur’an 2:285 ve 286
+
+The dominion belongs to Allah
+Mülk Allah’ındır
+
+We have reached the morning, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this day and the good of what comes after it, and I seek refuge in You from the evil of this day and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.
+Sabaha erdik, mülk de Allah’ındır. Hamd Allah’a mahsustur. Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Rabbim, bu günün hayrını ve ondan sonra gelenin hayrını Senden isterim. Bu günün şerrinden ve ondan sonra gelenin şerrinden Sana sığınırım. Rabbim, tembellikten ve yaşlılığın kötüsünden Sana sığınırım. Rabbim, ateşteki azaptan ve kabirdeki azaptan Sana sığınırım.
+
+We have reached the evening, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this night and the good of what comes after it, and I seek refuge in You from the evil of this night and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.
+Akşama erdik, mülk de Allah’ındır. Hamd Allah’a mahsustur. Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Rabbim, bu gecenin hayrını ve ondan sonra gelenin hayrını Senden isterim. Bu gecenin şerrinden ve ondan sonra gelenin şerrinden Sana sığınırım. Rabbim, tembellikten ve yaşlılığın kötüsünden Sana sığınırım. Rabbim, ateşteki azaptan ve kabirdeki azaptan Sana sığınırım.
+
+By You we reach the morning
+Seninle sabaha erdik
+
+O Allah, by You we reach the morning, by You we reach the evening, by You we live, by You we die, and to You is the rising.
+Allah’ım, Seninle sabaha erdik, Seninle akşama erdik, Seninle yaşarız, Seninle ölürüz, diriliş de Sanadır.
+
+By You we reach the evening
+Seninle akşama erdik
+
+O Allah, by You we reach the evening, by You we reach the morning, by You we live, by You we die, and to You is the return.
+Allah’ım, Seninle akşama erdik, Seninle sabaha erdik, Seninle yaşarız, Seninle ölürüz, dönüş de Sanadır.
+
+The master of seeking forgiveness
+Seyyidü’l-istiğfar
+
+O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as well as I can. I seek refuge in You from the evil I have done. I admit Your favor on me, and I admit my sin, so forgive me, for none forgives sins but You.
+Allah’ım, Rabbim Sensin. Senden başka ilah yoktur. Beni Sen yarattın, ben de Senin kulunum. Gücüm yettiğince Sana verdiğim söz ve vaat üzereyim. Yaptıklarımın şerrinden Sana sığınırım. Üzerimdeki nimetini kabul ederim, günahımı da kabul ederim. Beni bağışla, çünkü günahları Senden başka bağışlayan yoktur.
+
+Cover my faults and calm my fears
+Ayıplarımı ört, korkularımı dindir
+
+O Allah, I ask You for well being in this life and the next. O Allah, I ask You for pardon and well being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken from beneath me.
+Allah’ım, dünyada ve ahirette Senden afiyet isterim. Allah’ım, dinim, dünyam, ailem ve malım için Senden af ve afiyet isterim. Allah’ım, ayıplarımı ört, korkularımı dindir. Allah’ım, beni önümden ve arkamdan, sağımdan ve solumdan, üstümden koru. Altımdan yakalanıp alınmaktan da Senin yüceliğine sığınırım.
+
+What Abu Bakr was given to say
+Hz. Ebû Bekir’e öğretilen dua
+
+O Allah, Knower of the unseen and the seen, Maker of the heavens and the earth, Lord and Owner of everything, I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Shaytan and his call to shirk.
+Allah’ım, görünmeyeni de görüneni de bilen, gökleri ve yeri yoktan yaratan, her şeyin Rabbi ve sahibi, şahitlik ederim ki Senden başka ilah yoktur. Nefsimin şerrinden, şeytanın şerrinden ve onun şirke çağırmasından Sana sığınırım.
+
+In the name of Allah, nothing harms
+Allah’ın adıyla hiçbir şey zarar veremez
+
+In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All Hearing, the All Knowing.
+Adıyla birlikte yerde ve gökte hiçbir şeyin zarar veremeyeceği Allah’ın adıyla. O her şeyi işiten, her şeyi bilendir.
+
+On the natural way of Islam
+İslam fıtratı üzere
+
+We have reached the morning on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.
+İslam fıtratı üzere, ihlas kelimesi üzere, Peygamberimiz Muhammed’in (s.a.v.) dini üzere ve hakka yönelmiş bir Müslüman olan, müşriklerden olmayan babamız İbrahim’in yolu üzere sabaha erdik.
+
+We have reached the evening on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.
+İslam fıtratı üzere, ihlas kelimesi üzere, Peygamberimiz Muhammed’in (s.a.v.) dini üzere ve hakka yönelmiş bir Müslüman olan, müşriklerden olmayan babamız İbrahim’in yolu üzere akşama erdik.
+
+What Fatimah was given to say
+Hz. Fâtıma’ya öğretilen dua
+
+O Ever Living, O Sustainer of all, by Your mercy I call for help. Set right all my affairs, and don’t leave me to myself for the blink of an eye.
+Ey diri olan, ey her şeyi ayakta tutan, rahmetinle yardım dilerim. Bütün hâlimi düzelt, beni göz açıp kapayıncaya kadar bile nefsime bırakma.
+
+An-Nasa’i, al-Kubra 10330
+Nesâî, el-Kübrâ 10330
+
+Four phrases that outweigh
+Ağır basan dört cümle
+
+Glory be to Allah, and praise be to Him, as many as His creation, as much as pleases Him, by the weight of His Throne, and by the ink of His words.
+Yarattıklarının sayısınca, razı olacağı kadar, Arşının ağırlığınca ve sözlerinin mürekkebi kadar Allah’ı hamd ile tesbih ederim.
+
+A hundred tasbih
+Yüz tesbih
+
+Glory be to Allah, and praise be to Him.
+Allah’ı hamd ile tesbih ederim.
+
+There is no god but Allah
+Allah’tan başka ilah yoktur
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things.
+Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter.
+
+Seeking forgiveness through the day
+Gün boyu istiğfar
+
+I seek Allah’s forgiveness, and I turn back to Him.
+Allah’tan bağışlanma diler ve O’na tövbe ederim.
+
+The perfect words of Allah
+Allah’ın eksiksiz kelimeleri
+
+I seek refuge in the perfect words of Allah from the evil of what He created.
+Yarattıklarının şerrinden Allah’ın eksiksiz kelimelerine sığınırım.
+
+Pleased with Allah as my Lord
+Rab olarak Allah’tan razıyım
+
+I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet.
+Rab olarak Allah’tan, din olarak İslam’dan, peygamber olarak Muhammed’den razıyım.
+
+Health in my body
+Bedenime afiyet
+
+O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You.
+Allah’ım, bedenime afiyet ver. Allah’ım, kulağıma afiyet ver. Allah’ım, gözüme afiyet ver. Senden başka ilah yoktur. Allah’ım, küfürden ve fakirlikten Sana sığınırım. Allah’ım, kabir azabından Sana sığınırım. Senden başka ilah yoktur.
+
+Calling You to witness
+Seni şahit tutarım
+
+O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.
+Allah’ım, Seni, Arşını taşıyanları, meleklerini ve bütün yarattıklarını şahit tutarak sabaha erdim ki Sen Allah’sın. Senden başka ilah yoktur, teksin, ortağın yoktur, Muhammed de Senin kulun ve elçindir.
+
+O Allah, I have reached the evening calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.
+Allah’ım, Seni, Arşını taşıyanları, meleklerini ve bütün yarattıklarını şahit tutarak akşama erdim ki Sen Allah’sın. Senden başka ilah yoktur, teksin, ortağın yoktur, Muhammed de Senin kulun ve elçindir.
+
+Every blessing is from You
+Her nimet Sendendir
+
+O Allah, whatever blessing I have this morning is from You alone, without partner, so Yours is the praise and Yours is the thanks.
+Allah’ım, bu sabah üzerimde ne nimet varsa yalnız Sendendir, ortağın yoktur. Hamd Sanadır, şükür Sanadır.
+
+O Allah, whatever blessing I have this evening is from You alone, without partner, so Yours is the praise and Yours is the thanks.
+Allah’ım, bu akşam üzerimde ne nimet varsa yalnız Sendendir, ortağın yoktur. Hamd Sanadır, şükür Sanadır.
+
+Allah is enough for me
+Allah bana yeter
+
+Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne.
+Allah bana yeter. O’ndan başka ilah yoktur. Yalnız O’na dayandım. O, yüce Arşın Rabbidir.
+
+The good of this day
+Bu günün hayrı
+
+We have reached the morning, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.
+Sabaha erdik, mülk de âlemlerin Rabbi Allah’ındır. Allah’ım, bu günün hayrını, açılışını, yardımını, nurunu, bereketini ve hidayetini Senden isterim. Bu günün içindeki şerden ve ondan sonra gelenin şerrinden Sana sığınırım.
+
+The good of this night
+Bu gecenin hayrı
+
+We have reached the evening, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this night: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.
+Akşama erdik, mülk de âlemlerin Rabbi Allah’ındır. Allah’ım, bu gecenin hayrını, açılışını, yardımını, nurunu, bereketini ve hidayetini Senden isterim. Bu gecenin içindeki şerden ve ondan sonra gelenin şerrinden Sana sığınırım.
+
+Knowledge that benefits
+Faydalı ilim
+
+O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.
+Allah’ım, Senden faydalı ilim, temiz rızık ve kabul edilen amel isterim.
+
+Ten blessings on him
+Peygamberimize (s.a.v.) on salavat
+
+O Allah, send blessings and peace on our Prophet Muhammad.
+Allah’ım, Peygamberimiz Muhammed’e salât ve selam eyle.
+
+Seeking forgiveness
+İstiğfar
+
+I seek Allah’s forgiveness.
+Allah’tan bağışlanma dilerim.
+
+You are Peace
+Sen Selâm’sın
+
+O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.
+Allah’ım, Sen Selâm’sın, selamet Sendendir. Sen ne yücesin, ey celal ve ikram sahibi.
+
+None can withhold what You give
+Senin verdiğine engel olacak yoktur
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.
+Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Allah’ım, Senin verdiğine engel olacak yoktur, vermediğini verecek de yoktur. Varlık sahibine varlığı, Senin katında bir fayda vermez.
+
+Sincere to Him in religion
+Dini yalnız O’na has kılarak
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.
+Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır, O’nun her şeye gücü yeter. Güç de kuvvet de ancak Allah iledir. Allah’tan başka ilah yoktur, O’ndan başkasına kulluk etmeyiz. Nimet O’nundur, lütuf O’nundur, güzel övgü O’nundur. Allah’tan başka ilah yoktur, kâfirler hoşlanmasa da dini yalnız O’na has kılarız.
+
+Subhan Allah
+Sübhânallah
+
+Glory be to Allah.
+Allah’ı her eksiklikten uzak tutarım.
+
+Alhamdulillah
+Elhamdülillah
+
+All praise is for Allah.
+Hamd Allah’a mahsustur.
+
+Allahu akbar
+Allahu ekber
+
+Allah is the greatest.
+Allah en büyüktür.
+
+It completes the hundred
+Yüzü tamamlayan
+
+What Mu’adh was told never to leave
+Muâz’a hiç bırakma denilen dua
+
+O Allah, help me to remember You, to thank You, and to worship You well.
+Allah’ım, Seni anmakta, Sana şükretmekte ve Sana güzelce kulluk etmekte bana yardım et.
+
+On the day You raise us
+Bizi dirilteceğin gün
+
+My Lord, protect me from Your punishment on the day You raise Your servants.
+Rabbim, kullarını dirilteceğin gün beni azabından koru.
+
+Ten after Fajr and Maghrib
+Sabah ve akşam namazından sonra on kez
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise. He gives life and causes death, and He is able to do all things.
+Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır. O yaşatır ve öldürür, O’nun her şeye gücü yeter.
+
+Save me from the Fire
+Beni ateşten koru
+
+O Allah, save me from the Fire.
+Allah’ım, beni ateşten koru.
+
+I lay down my side
+Yanımı yatağa koydum
+
+In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it. And if You send it back, guard it with what You guard Your righteous servants with.
+Rabbim, Senin adınla yanımı yatağa koydum, Senin sayende kaldırırım. Canımı yanında tutarsan ona merhamet et. Geri gönderirsen onu, salih kullarını koruduğun gibi koru.
+
+You created my soul
+Canımı Sen yarattın
+
+O Allah, You created my soul, and You take it back. Yours is its death and its life. If You give it life, guard it, and if You cause it to die, forgive it. O Allah, I ask You for well being.
+Allah’ım, canımı Sen yarattın, onu Sen alırsın. Ölümü de hayatı da Senindir. Onu yaşatırsan koru, öldürürsen bağışla. Allah’ım, Senden afiyet isterim.
+
+With your right hand under your cheek
+Sağ elin yanağının altında
+
+O Allah, protect me from Your punishment on the day You raise Your servants.
+Allah’ım, kullarını dirilteceğin gün beni azabından koru.
+
+In Your name I die and live
+Senin adınla ölür ve yaşarım
+
+In Your name, O Allah, I die and I live.
+Senin adınla Allah’ım, ölür ve yaşarım.
+
+The First and the Last
+Evvel ve Âhir
+
+O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.
+Allah’ım, göklerin Rabbi, yerin Rabbi, yüce Arşın Rabbi, Rabbimiz ve her şeyin Rabbi, taneyi ve çekirdeği yaran, Tevrat’ı, İncil’i ve Furkan’ı indiren, perçemini tuttuğun her şeyin şerrinden Sana sığınırım. Allah’ım, Sen Evvel’sin, Senden önce hiçbir şey yoktur. Sen Âhir’sin, Senden sonra hiçbir şey yoktur. Sen Zâhir’sin, Senin üstünde hiçbir şey yoktur. Sen Bâtın’sın, Senden daha yakın hiçbir şey yoktur. Borcumuzu öde, bizi fakirlikten kurtar.
+
+Who fed us and sheltered us
+Bizi yediren ve barındıran
+
+All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.
+Bizi yediren, içiren, ihtiyacımızı gideren ve barındıran Allah’a hamdolsun. İhtiyacını giderecek, barındıracak kimsesi olmayan nice insan var.
+
+As-Sajdah and al-Mulk
+Secde ve Mülk sureleri
+
+Surah as-Sajdah, 32, and Surah al-Mulk, 67. These are how they open. Recite the whole of both from your Quran.
+Secde suresi, 32, ve Mülk suresi, 67. Burada başlangıçları var. İkisinin de tamamını mushafından oku.
+
+The last words before sleep
+Uyumadan önceki son sözler
+
+O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent.
+Allah’ım, yüzümü Sana teslim ettim, işimi Sana bıraktım, sırtımı Sana dayadım, Seni umarak ve Senden korkarak. Senden kaçıp sığınacak, kurtulacak yer yine ancak Sensin. İndirdiğin kitabına ve gönderdiğin peygamberine inandım.
+
+Life after sleep
+Uykudan sonra hayat
+
+All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.
+Bizi öldürdükten sonra yaşatan Allah’a hamdolsun. Diriliş de O’nadır.
+
+After wudu
+Abdestten sonra
+
+I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.
+Şahitlik ederim ki Allah’tan başka ilah yoktur ve Muhammed Allah’ın kulu ve elçisidir.
+
+Walking to the masjid
+Camiye yürürken
+
+O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.
+Allah’ım, kalbime nur, gözüme nur, kulağıma nur, sağıma nur, soluma nur, üstüme nur, altıma nur, önüme nur, arkama nur ver, bana nur ver.
+
+Going in
+Girerken
+
+O Allah, open for me the doors of Your mercy.
+Allah’ım, bana rahmetinin kapılarını aç.
+
+Going out
+Çıkarken
+
+O Allah, I ask You for Your favor.
+Allah’ım, Senin lütfundan isterim.
+
+Before eating
+Yemekten önce
+
+In the name of Allah. Then eat with your right hand, from what is near you.
+Allah’ın adıyla. Sonra sağ elinle ve önünden ye.
+
+After eating
+Yemekten sonra
+
+All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.
+Bol, temiz ve bereketli, asla yeterli görülmeyen, bırakılmayan ve vazgeçilmeyen bir hamdle Allah’a hamdolsun, Rabbimiz.
+
+Breaking a fast
+Oruç açarken
+
+The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.
+Susuzluk gitti, damarlar ıslandı, Allah dilerse sevap da kesinleşti.
+
+O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.
+Allah’ım, İbrahim’e ve İbrahim’in ailesine salât eylediğin gibi Muhammed’e ve Muhammed’in ailesine de salât eyle. Şüphesiz Sen övülmeye layıksın, şanı yücesin. Allah’ım, İbrahim’e ve İbrahim’in ailesine bereket verdiğin gibi Muhammed’e ve Muhammed’in ailesine de bereket ver. Şüphesiz Sen övülmeye layıksın, şanı yücesin.
+
+After each prayer
+Her namazdan sonra
+
+Fajr and Maghrib have more
+Sabah ve akşam namazında daha fazlası var
+
+From Fajr until the sun is up
+Sabah namazından güneş yükselene kadar
+
+Any time through the day.
+Gün boyu, ne zaman istersen.
+
+After Fajr.
+Sabah namazından sonra.
+
+From Asr until after sunset
+İkindiden, güneş battıktan sonrasına kadar
+
+Then early sleep, for Fajr
+Sonra sabah namazı için erkenden uyku
+
+Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times.
+Avuçlarını birleştir, üçünü de oku, avuçlarına üfle ve başından, yüzünden başlayarak bedenini sıvazla. Sonra hepsini yeniden yap, toplam üç kez.
+
+On your right side, with wudu. Make these the last thing you say.
+Abdestli olarak sağ yanına yat. Son sözlerin bunlar olsun.
+
+On waking
+Uyanınca
+
+Then make wudu
+Sonra abdest al
+
+The masjid
+Cami
+
+On the way, going in and going out
+Yolda, girerken ve çıkarken
+
+With food
+Yemekte
+
+Before and after
+Öncesinde ve sonrasında
+
+If you were fasting.
+Oruçluysan.
+
+Often on Friday and its night
+Cuma günü ve gecesi bolca
+
+“Prayer at its proper time.” His answer when asked which deed is most beloved to Allah.
+“Vaktinde kılınan namaz.” Allah’ın en çok hangi ameli sevdiği sorulunca Peygamberimizin (s.a.v.) verdiği cevap.
+
+The deeds most loved by Allah are the steady ones, even if small.
+Allah’ın en sevdiği ameller, az da olsa devamlı olanlardır.
+
+Hold yourselves accountable before you are held accountable, and weigh your deeds before they are weighed.
+Hesaba çekilmeden önce kendinizi hesaba çekin, amelleriniz tartılmadan önce onları tartın.
+
+Umar ibn al-Khattab
+Hz. Ömer bin Hattâb
+
+“O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow.”
+“Ey iman edenler, Allah’tan sakının ve herkes yarın için önden ne gönderdiğine baksın.”
+
+“The best of you are those who learn the Quran and teach it.”
+“En hayırlınız, Kur’an’ı öğrenen ve öğretendir.”
+
+“Keep refreshing your knowledge of the Quran. By Him in Whose Hand is my soul, it escapes faster than camels from their ropes.”
+“Kur’an’ı hep tazeleyin. Canım elinde olana yemin olsun ki o, develerin bağlarından kaçmasından daha hızlı kaçar.”
+
+“Your Lord has a right over you, your self has a right over you, and your family has a right over you, so give each its due right.” Salman said it, and the Prophet said: “Salman has spoken the truth.”
+“Rabbinin senin üzerinde hakkı var, nefsinin senin üzerinde hakkı var, ailenin senin üzerinde hakkı var. Her hak sahibine hakkını ver.” Bunu Selmân söyledi, Peygamberimiz (s.a.v.) de “Selmân doğru söyledi” buyurdu.
+
+“O Allah, bless my Ummah in its early mornings.”
+“Allah’ım, ümmetimin sabahın erken saatlerini bereketli kıl.”
+
+Tirmidhi 1212, hasan
+Tirmizî 1212, hasen
+
+“The religion is easy, and no one overburdens himself in it except that it overwhelms him. So aim for what is right, come close, take heart, and lean on the morning, the evening and part of the night.”
+“Bu din kolaylıktır. Kim dini kendine zorlaştırırsa din ona ağır basar. Öyleyse doğru olanı hedefleyin, ona yaklaşmaya çalışın, sevinin ve sabahtan, akşamdan, gecenin de bir kısmından güç alın.”
+
+“The one skilled in the Quran is with the noble, dutiful scribes. The one who recites it stumbling, finding it hard, has two rewards.”
+“Kur’an’ı ustalıkla okuyan, değerli ve itaatkâr yazıcı meleklerle beraberdir. Onu zorlanarak, takıla takıla okuyana ise iki sevap vardır.”
+
+“Every child of Adam sins, and the best of those who sin are those who repent.”
+“Âdemoğlunun hepsi hata yapar. Hata yapanların en hayırlısı da tövbe edenlerdir.”
+
+Ibn Majah 4251, hasan
+İbn Mâce 4251, hasen
+
+“Your body has a right over you, your eyes have a right over you, and your wife has a right over you.”
+“Bedeninin senin üzerinde hakkı var, gözünün senin üzerinde hakkı var, eşinin senin üzerinde hakkı var.”
+
+“No prayer is heavier on the hypocrites than Fajr and Isha. If they knew what is in them, they would come to them even crawling.”
+“Münafıklara sabah ve yatsıdan daha ağır gelen namaz yoktur. O ikisinde ne olduğunu bilselerdi emekleyerek de olsa gelirlerdi.”
+
+“I fast and I break my fast, I pray and I sleep, and I marry women. Whoever turns away from my sunnah is not of me.”
+“Ama ben oruç da tutarım, tutmadığım da olur. Namaz da kılarım, uyurum da. Kadınlarla da evlenirim. Kim sünnetimden yüz çevirirse benden değildir.”
+
+“How wonderful is the affair of the believer. All of it is good for him, and that is for no one but the believer. If ease comes to him he is thankful, and that is good for him. If hardship comes to him he is patient, and that is good for him.”
+“Müminin hâli ne hoştur. Her hâli onun için hayırdır, bu da müminden başka hiç kimsede yoktur. Başına sevindirici bir şey gelse şükreder, bu onun için hayır olur. Başına bir sıkıntı gelse sabreder, bu da onun için hayır olur.”
+
+“The best of you are the best to their families, and I am the best of you to my family.”
+“En hayırlınız, ailesine karşı en hayırlı olanınızdır. Ben de aileme karşı en hayırlı olanınızım.”
+
+If sleep or pain kept him from the night prayer, he prayed twelve rakat in the day. A missed routine is made up calmly.
+Uyku ya da bir ağrı gece namazına engel olursa, Peygamberimiz (s.a.v.) gündüz on iki rekât kılardı. Kaçan bir alışkanlık sakince telafi edilir.
+
+“Tell the believing men to lower their gaze and guard their private parts. That is purer for them.”
+“Mümin erkeklere söyle, gözlerini haramdan sakınsınlar, iffetlerini korusunlar. Bu onlar için daha temizdir.”
+
+Jarir said: “I asked the Messenger of Allah about the sudden glance, and he told me to turn my eyes away.”
+Cerîr der ki: “Resûlullah’a (s.a.v.) ansızın gözün takılmasını sordum, bana gözümü çevirmemi emretti.”
+
+“When My servants ask you about Me, I am near. I answer the call of the one who calls when he calls on Me.”
+“Kullarım sana Beni sorarsa, Ben yakınım. Bana dua edenin duasına, dua ettiği anda karşılık veririm.”
+
+Going in: “O Allah, open for me the doors of Your mercy.”
+Girerken: “Allah’ım, bana rahmetinin kapılarını aç.”
+
+“O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.”
+“Allah’ım, kalbime nur, gözüme nur, kulağıma nur, sağıma nur, soluma nur, üstüme nur, altıma nur, önüme nur, arkama nur ver, bana nur ver.”
+
+After wudu: “I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.”
+Abdestten sonra: “Şahitlik ederim ki Allah’tan başka ilah yoktur ve Muhammed Allah’ın kulu ve elçisidir.”
+
+“Young man, say the name of Allah, eat with your right hand, and eat from what is near you.”
+“Evladım, Allah’ın adını an, sağ elinle ye ve önünden ye.”
+
+After eating: “All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.”
+Yemekten sonra: “Bol, temiz ve bereketli, asla yeterli görülmeyen, bırakılmayan ve vazgeçilmeyen bir hamdle Allah’a hamdolsun, Rabbimiz.”
+
+Breaking the fast: “The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.”
+Oruç açarken: “Susuzluk gitti, damarlar ıslandı, Allah dilerse sevap da kesinleşti.”
+
+Abu Dawud 2357, hasan
+Ebû Dâvûd 2357, hasen
+
+Setting out, after three takbirs: “Glory to Him who placed this at our service, when we could never have done it ourselves, and to our Lord we will return.”
+Yola çıkarken, üç tekbirden sonra: “Bunu hizmetimize veren Allah her eksiklikten uzaktır. Yoksa bizim buna gücümüz yetmezdi. Biz elbette Rabbimize döneceğiz.”
+
+Muslim 1342, Quran 43:13
+Müslim 1342, Kur’an 43:13
+
+If he set out before the sun passed its height, he delayed Dhuhr to Asr’s time and joined them. If it had passed, he prayed Dhuhr and then rode.
+Peygamberimiz (s.a.v.) güneş tepeden batıya kaymadan yola çıkarsa öğleyi ikindi vaktine geciktirir, sonra ikisini birleştirirdi. Güneş kaymışsa öğleyi kılar, sonra yola çıkardı.
+
+Ibn Umar said: “I kept company with the Messenger of Allah, and on a journey he never prayed more than two rakat. Abu Bakr, Umar and Uthman were the same.”
+İbn Ömer der ki: “Resûlullah’a (s.a.v.) yoldaşlık ettim, yolculukta iki rekâttan fazla kılmazdı. Ebû Bekir, Ömer ve Osman da öyleydi.”
+
+“The month of Ramadan, in which the Quran was sent down as guidance for people and clear proofs of guidance and the criterion.”
+“Ramazan ayı, insanlara yol gösterici olarak, doğru yolun ve hakkı batıldan ayırmanın açık delilleri olarak Kur’an’ın indirildiği aydır.”
+
+Why prayers never move
+Namazlar neden yerinden oynamaz
+
+“Prayer is prescribed for the believers at set times.”
+“Namaz, müminlere belirli vakitlerde farz kılınmıştır.”
+
+Praying on time
+Namazı vaktinde kılmak
+
+Why Fajr and Isha get the most help
+Sabah ve yatsıya neden en çok destek var
+
+Three times with no prayer
+Namaz kılınmayan üç vakit
+
+“Three times the Messenger of Allah forbade us to pray or bury our dead: when the sun begins to rise until it is up, when it stands at midday until it passes, and when it nears setting until it has set.”
+“Resûlullah (s.a.v.) üç vakitte namaz kılmamızı ve ölülerimizi gömmemizi yasakladı: güneş doğmaya başladığında yükselene kadar, gün ortasında tepede durduğunda kayana kadar ve batmaya yüz tuttuğunda batana kadar.”
+
+“Whoever prays twelve rakat in a day and night, a house is built for him in Paradise.” Four before Dhuhr and two after, two after Maghrib, two after Isha, two before Fajr.
+“Kim bir gün ve gecede on iki rekât kılarsa, bunlar karşılığında ona cennette bir ev yapılır.” Öğleden önce dört, sonra iki, akşamdan sonra iki, yatsıdan sonra iki, sabahtan önce iki.
+
+“The two rakat of Fajr are better than the world and all it holds.”
+“Sabahın iki rekâtı, dünyadan ve içindekilerden daha hayırlıdır.”
+
+He would not get up from where he prayed Fajr until the sun rose.
+Peygamberimiz (s.a.v.) sabah namazını kıldığı yerden güneş doğana kadar kalkmazdı.
+
+The early hours
+Günün erken saatleri
+
+“The prayer of those who often turn back to Allah is when the young camels feel the heat of the sand.” Late morning.
+“Allah’a çokça yönelenlerin namazı, deve yavrularının kumun sıcağını hissettiği vakittedir.” Kuşluğun geç saatleri.
+
+What Duha covers
+Kuşluk namazı neyin yerine geçer
+
+“Every morning, charity is due on every joint of yours, and two rakat of Duha are enough for all of it.”
+“Her sabah, her bir ekleminiz için bir sadaka gerekir. Kuşluk vakti kılınan iki rekât bunların hepsinin yerine geçer.”
+
+Muslim 720, shortened
+Müslim 720, kısaltılmış
+
+“Take a midday rest, for the shayatin do not.” Scholars differ on whether this is the Prophet’s own words or Umar’s.
+“Öğle uykusu uyuyun, çünkü şeytanlar uyumaz.” Bunun Peygamberimizin (s.a.v.) mi yoksa Hz. Ömer’in mi sözü olduğunda âlimler farklı görüştedir.
+
+“No prayer after Subh until the sun has risen, and no prayer after Asr until the sun has set.”
+“Sabah namazından sonra güneş yükselene kadar namaz yoktur. İkindi namazından sonra güneş batana kadar namaz yoktur.”
+
+How he split his time at home
+Peygamberimiz (s.a.v.) evdeki vaktini nasıl bölerdi
+
+He divided his time at home into three parts: one for Allah, one for his family, and one for himself.
+Peygamberimiz (s.a.v.) evdeki vaktini üçe bölerdi: biri Allah için, biri ailesi için, biri kendisi için.
+
+al-Shama’il, from Ali. The chain is discussed
+Şemâil, Hz. Ali’den. Senedi tartışmalı
+
+Early sleep
+Erken uyku
+
+He disliked sleeping before Isha and talking after it.
+Peygamberimiz (s.a.v.) yatsıdan önce uyumayı ve yatsıdan sonra konuşmayı hoş görmezdi.
+
+The shape of the night
+Gecenin düzeni
+
+He would sleep in the first part of the night and stay up in its last part.
+Peygamberimiz (s.a.v.) gecenin başında uyur, sonunu ibadetle geçirirdi.
+
+“Our Lord comes down every night to the lowest heaven when the last third of the night remains, saying: Who calls on Me, that I may answer him? Who asks of Me, that I may give him? Who seeks My forgiveness, that I may forgive him?”
+“Rabbimiz her gece, gecenin son üçte biri kalınca dünya semasına iner ve şöyle buyurur: Bana dua eden yok mu, ona karşılık vereyim. Benden isteyen yok mu, ona vereyim. Benden bağışlanma dileyen yok mu, onu bağışlayayım.”
+
+Opening the night prayer
+Gece namazına başlarken
+
+“When one of you gets up at night, let him open his prayer with two light rakat.”
+“Biriniz gece kalkınca namazına iki hafif rekâtla başlasın.”
+
+“Make witr the last of your prayer at night.”
+“Gece kıldığınız namazın sonuncusu vitir olsun.”
+
+When the night is missed
+Gece namazı kaçınca
+
+Steady and light
+Devamlı ve hafif
+
+Religion is easy
+Din kolaylıktır
+
+Everyone’s due
+Herkesin hakkı
+
+Your body’s due
+Bedeninin hakkı
+
+His own balance
+Peygamberimizin (s.a.v.) dengesi
+
+Looking back
+Kendini hesaba çekmek
+
+For tomorrow
+Yarın için
+
+Coming back
+Geri dönmek
+
+It comes for its people
+Dostları için gelir
+
+“Read the Quran, for on the Day of Resurrection it comes as an intercessor for its companions.”
+“Kur’an okuyun. Çünkü o, kıyamet günü kendisiyle dost olanlara şefaatçi olarak gelir.”
+
+Keep revising
+Tekrarı bırakma
+
+Learn and teach
+Öğren ve öğret
+
+If it’s hard for you
+Sana zor geliyorsa
+
+Reviewing with Jibril
+Cebrâil’le karşılıklı okuma
+
+The Quran was reviewed with the Prophet once every year, and twice in the year he passed away.
+Kur’an, Peygamberimizle (s.a.v.) her yıl bir kez karşılıklı okunurdu. Vefat ettiği yıl iki kez okundu.
+
+“The best day the sun has risen on is Friday.”
+“Üzerine güneş doğan en hayırlı gün cumadır.”
+
+“When one of you comes to Jumu’ah, let him bathe.”
+“Biriniz cumaya geldiğinde gusletsin.”
+
+“So send many blessings on me that day, for your blessings are shown to me.”
+“O gün bana çokça salavat getirin, çünkü salavatınız bana sunulur.”
+
+The hour
+O saat
+
+“Look for it in the last hour after Asr.”
+“Onu ikindiden sonraki son saatte arayın.”
+
+“Deeds are shown on Monday and Thursday, and I love for mine to be shown while I’m fasting.”
+“Ameller pazartesi ve perşembe günleri sunulur. Ben de amelim sunulurken oruçlu olmayı severim.”
+
+Three days a month
+Ayda üç gün
+
+Abu Hurairah said: “My close friend ﷺ advised me to do three things: fast three days of every month, pray two rakat of Duha, and pray witr before I sleep.”
+Ebû Hüreyre der ki: “Dostum (s.a.v.) bana üç şeyi öğütledi: her aydan üç gün oruç tutmayı, iki rekât kuşluk namazı kılmayı ve uyumadan önce vitri kılmayı.”
+
+He would tell us to fast the white days, the thirteenth, fourteenth and fifteenth.
+Peygamberimiz (s.a.v.) bize eyyâm-ı bîdi, yani ayın on üç, on dört ve on beşinci günlerini oruçlu geçirmemizi söylerdi.
+
+“Fasting the day of Arafah, I hope from Allah that it wipes away the year before it and the year after it.”
+“Arefe günü tutulan orucun, önceki yılın ve sonraki yılın günahlarını silmesini Allah’tan umarım.”
+
+“Fasting the day of Ashura, I hope from Allah that it wipes away the year before it.”
+“Aşure günü tutulan orucun, önceki yılın günahlarını silmesini Allah’tan umarım.”
+
+“Eat suhoor, for there is barakah in it.”
+“Sahur yemeği yiyin, çünkü sahurda bereket vardır.”
+
+Breaking the fast
+İftar
+
+The month
+Ramazan ayı
+
+Fasting it
+Orucunu tutmak
+
+“Whoever fasts Ramadan out of faith and hope for the reward, his past sins are forgiven.”
+“Kim Ramazan orucunu inanarak ve karşılığını Allah’tan umarak tutarsa, geçmiş günahları bağışlanır.”
+
+“Whoever stands Ramadan in prayer out of faith and hope for the reward, his past sins are forgiven.”
+“Kim Ramazan gecelerini inanarak ve karşılığını Allah’tan umarak namazla geçirirse, geçmiş günahları bağışlanır.”
+
+Laylat al-Qadr
+Kadir Gecesi
+
+“Look for Laylat al-Qadr in the odd nights of the last ten of Ramadan.”
+“Kadir Gecesi’ni Ramazan’ın son on gününün tek gecelerinde arayın.”
+
+He never put food down
+Hiçbir yemeği kötülemezdi
+
+The Prophet never criticized food. If he wanted it he ate it, and if he disliked it he left it.
+Peygamberimiz (s.a.v.) hiçbir yemeği kötülemedi. Canı isterse yer, hoşlanmazsa bırakırdı.
+
+Shortening
+Kısaltmak
+
+Joining
+Birleştirmek
+
+Setting out
+Yola çıkmak
+
+He would only return from a journey by day, in the late morning. He began with the masjid, prayed two rakat in it, then sat there.
+Peygamberimiz (s.a.v.) yolculuktan ancak gündüz, kuşluk vaktinde dönerdi. Önce mescide gider, orada iki rekât namaz kılar, sonra orada otururdu.
+
+Ad-Duha
+Duhâ
+
+“Your Lord has not left you, and He is not displeased.”
+“Rabbin seni bırakmadı, senden hoşnutsuz da olmadı.”
+
+Revelation had paused, and people told the Prophet he’d been abandoned. This came as the answer.
+Vahiy bir süre kesilmişti, insanlar Peygamberimize (s.a.v.) terk edildiğini söylüyordu. Cevap olarak bu geldi.
+
+Ash-Sharh
+İnşirah
+
+94:5 to 6
+94:5 ve 6
+
+“With hardship comes ease. With hardship comes ease.”
+“Demek ki zorlukla beraber bir kolaylık var. Evet, zorlukla beraber bir kolaylık var.”
+
+Said twice, to someone carrying a great deal.
+Çok ağır bir yük taşıyan birine, iki kez söylendi.
+
+The verse says it plainly
+Ayet bunu açıkça söyler
+
+Al-Fatihah
+Fâtiha
+
+“You alone we worship, and You alone we ask for help.”
+“Yalnız Sana kulluk ederiz, yardımı da yalnız Senden isteriz.”
+
+It puts the heart back in order, and a companion recited it for healing with the Prophet’s approval.
+Kalbi yeniden yerine oturtur. Bir sahabi onu şifa için okumuş, Peygamberimiz (s.a.v.) de bunu onaylamıştır.
+
+Al-Anbiya
+Enbiyâ
+
+“There is no god but You. Glory be to You. I was among the wrongdoers.”
+“Senden başka ilah yoktur. Seni her eksiklikten uzak tutarım. Ben gerçekten haksızlık edenlerden oldum.”
+
+What Yunus said from inside the whale. The next verse says he was answered, and so are the believers.
+Hz. Yunus’un balığın karnında söylediği söz. Sonraki ayet onun duasının kabul edildiğini, müminlerin de böyle kurtarıldığını söyler.
+
+Az-Zumar
+Zümer
+
+“Do not despair of Allah’s mercy. Allah forgives all sins.”
+“Allah’ın rahmetinden umut kesmeyin. Allah bütün günahları bağışlar.”
+
+Spoken to those who went too far against themselves.
+Kendi aleyhine çok ileri gidenlere söylendi.
+
+At-Talaq
+Talâk
+
+65:2 to 3
+65:2 ve 3
+
+“Whoever is mindful of Allah, He makes a way out for him, and provides for him from where he never expected.”
+“Kim Allah’ı gözeterek yaşarsa, Allah ona bir çıkış kapısı açar ve hiç ummadığı yerden rızkını verir.”
+
+For when there’s no way out that you can see.
+Hiçbir çıkış yolu göremediğin zamanlar için.
+
+Ar-Ra’d
+Ra’d
+
+“It is in the remembrance of Allah that hearts find rest.”
+“İyi bilin ki kalpler Allah’ı anmakla huzur bulur.”
+
+It names what settles a heart.
+Kalbi neyin yatıştırdığını adıyla söyler.
+
+Al Imran
+Âl-i İmrân
+
+“Those who hold back their anger and pardon people.”
+“Öfkelerini tutanlar ve insanları affedenler.”
+
+Among the people it praises are those who had anger, and held it.
+Övdüğü insanlar arasında, öfkelenip de öfkesini tutanlar var.
+
+Ibrahim
+İbrahim
+
+“If you are thankful, I will surely give you more.”
+“Şükrederseniz size elbette daha fazlasını veririm.”
+
+A promise tied to thanks.
+Şükre bağlanmış bir söz.
+
+Al-Baqarah
+Bakara
+
+“O you who believe, seek help through patience and prayer.”
+“Ey iman edenler, sabırla ve namazla yardım isteyin.”
+
+Two things you can do right now.
+Hemen şimdi yapabileceğin iki şey.
+
+Yusuf
+Yusuf
+
+“I only complain of my grief and sorrow to Allah.”
+“Ben derdimi ve üzüntümü yalnız Allah’a açarım.”
+
+One long story of loss, patience and reunion.
+Kaybın, sabrın ve kavuşmanın uzun bir hikâyesi.
+
+Much loved for grief. No authentic hadith tells you to recite it for that
+Kederli zamanlarda çok sevilir. Bunun için okunmasını söyleyen sahih bir hadis yoktur
+
+Maryam
+Meryem
+
+“Shake the trunk of the palm toward you, and it will drop fresh ripe dates on you.”
+“Hurma ağacının gövdesini kendine doğru silkele, üzerine taze olgun hurmalar dökülsün.”
+
+She was alone, and looked after.
+Yalnızdı ama sahipsiz değildi.
+
+A popular choice for loneliness, by its theme
+Konusu gereği, yalnızlık için sık okunan bir sure
+
+Ar-Rahman
+Rahmân
+
+“Which of your Lord’s favors will you both deny?”
+“Öyleyse ikiniz, Rabbinizin hangi nimetini yalanlarsınız?”
+
+It lists gift after gift.
+Nimetleri bir bir sayar.
+
+A popular choice for gratitude, by its theme
+Konusu gereği, şükür için sık okunan bir sure
+
+Al-Mulk
+Mülk
+
+“He created death and life to test which of you is best in deeds.”
+“Hanginizin daha güzel iş yapacağını sınamak için ölümü ve hayatı yarattı.”
+
+It gives things their real size.
+Her şeyi gerçek boyuyla gösterir.
+
+That it intercedes for its reader is hasan, Tirmidhi 2891. Some other promises about it are weak
+Okuyanına şefaat edeceği rivayeti hasendir, Tirmizî 2891. Hakkındaki başka bazı vaatler zayıftır
+
+Al-Kahf
+Kehf
+
+“Our Lord, give us mercy from Yourself, and guide us rightly through our affair.”
+“Rabbimiz, bize katından bir rahmet ver ve işimizde bize doğru yolu kolaylaştır.”
+
+Four stories, four tests: faith, wealth, knowledge and power.
+Dört kıssa, dört sınav: iman, mal, ilim ve güç.
+
+Memorizing its first ten verses guards from the Dajjal, Muslim 809. Using it for confusion is by theme
+İlk on ayetini ezberlemek Deccal’den korur, Müslim 809. Kafa karışıklığı için okunması ise konusu gereğidir
+
+Ya-Sin
+Yâsîn
+
+“Peace, a word from a merciful Lord.”
+“Merhametli bir Rabden söz olarak, selam.”
+
+It speaks of mercy and the life after.
+Merhametten ve sonraki hayattan söz eder.
+
+That it’s the heart of the Quran is a weak report
+Kur’an’ın kalbi olduğu rivayeti zayıftır
+
+Anxious
+Kaygılı
+
+Sad
+Üzgün
+
+Overwhelmed
+Bunalmış
+
+Guilty
+Pişman
+
+Alone
+Yalnız
+
+Angry
+Öfkeli
+
+Stuck
+Çıkmazda
+
+Grieving
+Yasta
+
+Afraid
+Korkmuş
+
+Grateful
+Şükür dolu
+
+All healing is from Allah. This is a reminder, and it doesn’t replace talking to someone you trust, a doctor or a counselor.
+Bütün şifa Allah’tandır. Bu bir hatırlatmadır, güvendiğin biriyle, bir doktorla ya da bir danışmanla konuşmanın yerini tutmaz.
+
+Noon
+Kuşluk
+
+Late
+Gece
+
+after Fajr
+sabah namazından sonra
+
+in the morning
+sabahleyin
+
+before Dhuhr
+öğleden önce
+
+after Dhuhr
+öğle namazından sonra
+
+after Asr
+ikindi namazından sonra
+
+after Maghrib
+akşam namazından sonra
+
+after Isha
+yatsı namazından sonra
+
+after your bedtime
+yatma saatinden sonra
+

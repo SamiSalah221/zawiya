@@ -53,8 +53,14 @@ object Words {
     fun find(s: String): String {
         if (map.isEmpty() || s.isEmpty()) return s
         map[s]?.let { return it }
-        val core = s.trim()
-        return if (core.length == s.length || core.isEmpty()) s else map[core]?.let { s.replace(core, it) } ?: s
+        val core = s.trim(); if (core.isEmpty()) return s
+        // in Arabic "and" is written onto the next word
+        if (lang == Lang.AR && core == "and") return map[core]?.let { " $it" } ?: s
+        if (core.length < s.length) map[core]?.let { return s.replace(core, it) }
+        // "today" finds "Today", and stays small where the language has small letters
+        if (core[0].isLowerCase()) map[core.replaceFirstChar { it.uppercaseChar() }]?.let { x -> return s.replace(core, x.replaceFirstChar { it.lowercase(lang.locale) }) }
+        // only signs, like the comma between two names
+        return if (lang.rtl && core.none { it.isLetter() } && (core[0] == ',' || '{' in core)) s.replace(",", "،").let { if (lang == Lang.UR) it.replace(". ", "۔ ").replace(Regex("\\.$"), "۔") else it } else s
     }
 
     fun has(s: String): Boolean = lang == Lang.EN || s in map
@@ -77,10 +83,14 @@ fun t(s: String, vararg a: Any?): String {
     while (i < f.length) {
         val e = if (f[i] == '{') f.indexOf('}', i) else -1
         val n = if (e > 0) f.substring(i + 1, e).toIntOrNull() else null
-        if (n != null && n in a.indices) { b.append(a[n].let { if (it is String) Words.find(it) else it.toString() }); i = e + 1 } else b.append(f[i++])
+        if (n != null && n in a.indices) { b.append(a[n].let { if (it is String) apart(Words.find(it)) else it.toString() }); i = e + 1 } else b.append(f[i++])
     }
-    return b.toString()
+    // one o'clock is singular in Spanish, and "p. m." already ends with a period
+    return if (Words.lang == Lang.ES) b.toString().replace("a las 1:", "a la 1:").replace("m..", "m.") else b.toString()
 }
+
+/** Keeps a name in Latin letters from turning the Arabic or Urdu sentence around it. */
+private fun apart(s: String): String = if (!Words.lang.rtl || s.none { it in 'A'..'Z' || it in 'a'..'z' } || s.any { it in '\u0600'..'\u06ff' }) s else "\u2068$s\u2069"
 
 /** Dates and times the way the person's language writes them. Always in 0 to 9, so a clock reads the same everywhere. */
 object Say {

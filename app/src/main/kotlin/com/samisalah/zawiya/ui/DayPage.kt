@@ -235,7 +235,7 @@ internal class DayPage(private val a: MainActivity) {
             r.plan == Plan.LATER -> "Joining it with the next one"
             x.jumuah && r.iqamah == null && x.iqamahs.isNotEmpty() -> x.iqamahs.joinToString(t(" or ")) { Engine.hm(it) }
             r.plan == Plan.HOME || x.iqamahs.isEmpty() -> if (moved.isNotEmpty()) moved else if (live && now > x.adhan && now < x.ends) t("Until {0}", Engine.hm(x.ends)) else "At home"
-            else -> (if (x.estimated) t("Iqamah about ") else t("Iqamah ")) + Engine.hm(r.iqamah ?: x.iqamahs[0]) + if (moved.isNotEmpty()) ". ${moved.replaceFirstChar { it.lowercase() }.let { t("Pray {0}", it) }}" else ""
+            else -> (if (x.estimated) t("Iqamah about ") else t("Iqamah ")) + Engine.hm(r.iqamah ?: x.iqamahs[0]) + if (moved.isNotEmpty()) t(". {0}", t("Pray {0}", moved.replaceFirstChar { it.lowercase() })) else ""
         }
     }
 

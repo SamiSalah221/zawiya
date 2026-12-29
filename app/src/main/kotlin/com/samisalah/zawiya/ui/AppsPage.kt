@@ -49,7 +49,7 @@ internal class AppsPage(private val a: MainActivity) {
         page.put(title("Your apps", ink, 27f)); page.put(body("Say which app is which, and those stay open when the phone is closed.", ink), 5)
         box {
             Apps.Tool.entries.filter { it != Apps.Tool.ADHKAR }.forEachIndexed { i, t -> if (i > 0) line(); val m = Apps.mine(this@with, t); put(item(t.label, m?.let { appName(this@with, it) } ?: "Tap to pick yours", ink, DoorIcon(this@with, t.icon, c(listOf(1, 4, 0, 7, 3)[t.ordinal]), INK, 46)) { which(t) }) }
-            line(); put(item("Others that may open", if (p.extras.isEmpty()) "None" else p.extras.joinToString(", ") { appName(this@with, it) }, ink, DoorIcon(this@with, R.drawable.ic_apps, c(3), INK, 46)) { open("extras") })
+            line(); put(item("Others that may open", if (p.extras.isEmpty()) "None" else p.extras.joinToString(t(", ")) { appName(this@with, it) }, ink, DoorIcon(this@with, R.drawable.ic_apps, c(3), INK, 46)) { open("extras") })
         }
         section("Adhkar")
         page.put(pills(listOf("zawiya", "own", "none"), p.adhkar, { when (it) { "zawiya" -> "In Zawiya"; "own" -> "My own app"; else -> "Neither" } }) { p.adhkar = it; Apps.forget(); if (it == "own" && Apps.mine(this, Apps.Tool.ADHKAR) == null) which(Apps.Tool.ADHKAR); draw(true) }, 12)
@@ -61,7 +61,7 @@ internal class AppsPage(private val a: MainActivity) {
             val n = p.links.count { it.on } + Calendars.phone(this@with).count { it.on }
             put(item("Calendars", if (n == 0) "None yet. Classes, work, your masjid" else t("{0} on your day", Reports.plural(n, "calendar")), ink, DoorIcon(this@with, R.drawable.ic_calendar, c(6), WHITE, 46)) { open("calendars") }); line()
             put(item(if (p.unloadAt == 0L) "Bring in tasks" else "Tasks from Unload", if (p.unloadAt == 0L) "Paste a list from anywhere" else t("Last {0}", dayAnd(p.unloadAt)), ink, DoorIcon(this@with, R.drawable.ic_pen, c(5), INK, 46)) { fromUnload() }); line()
-            put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(", ") { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 46)) { open("lock-ins") })
+            put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 46)) { open("lock-ins") })
         }
         section("How it works for you")
         box {
@@ -69,7 +69,7 @@ internal class AppsPage(private val a: MainActivity) {
             put(item("Language", App.app.picked?.label ?: "The same as your phone", ink, DoorIcon(this@with, R.drawable.ic_language, c(1), INK, 46)) { open("language") }); line()
             put(item("Your day", "Sleep, travel, reminders", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 46)) { open("day") }); line()
             put(item("Apps it asks about", t("{0} for scrolling, {1} for texting", p.feeds.count(::installed), p.chats.count(::installed)), ink, DoorIcon(this@with, R.drawable.ic_phone, c(3), INK, 46)) { open("ask") }); line()
-            put(item("What stays closed", listOfNotNull(if (p.reelsOff) "Reels and Shorts" else null, if (p.sites.isEmpty()) null else Reports.plural(p.sites.size, "site"), if (p.gazeOn) "lowering your gaze" else null).joinToString(", ").ifEmpty { "Nothing extra yet" }, ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 46)) { open("closed") }); line()
+            put(item("What stays closed", listOfNotNull(if (p.reelsOff) "Reels and Shorts" else null, if (p.sites.isEmpty()) null else Reports.plural(p.sites.size, "site"), if (p.gazeOn) "lowering your gaze" else null).joinToString(t(", ")) { t(it) }.ifEmpty { "Nothing extra yet" }, ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 46)) { open("closed") }); line()
             put(item("Strict mode", if (p.strict) "On" else "Off", ink, DoorIcon(this@with, R.drawable.ic_shut, c(6), WHITE, 46)) { open("strict") })
         }
         section("Your things")
@@ -101,7 +101,7 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun which(t: Apps.Tool) {
         val likely = Apps.candidates(a, t); val now = Apps.mine(a, t); val rest = if (t == Apps.Tool.CALLS) emptyList() else Apps.installed(a).filter { x -> likely.none { it.first == x.first } }
-        fun rows(l: List<Pair<String, String>>) = l.map { (p, n) -> Sheets.Row(n, if (p == now) "This one now" else "", if (p == now) R.drawable.ic_check else t.icon, c(if (p == now) 4 else 3)) { Apps.pick(t, p); GuardService.poke(); a.draw(true); s.say(t("{0} is your {1}.", n, t.label.lowercase())) } }
+        fun rows(l: List<Pair<String, String>>) = l.map { (p, n) -> Sheets.Row(n, if (p == now) "This one now" else "", if (p == now) R.drawable.ic_check else t.icon, c(if (p == now) 4 else 3)) { Apps.pick(t, p); GuardService.poke(); a.draw(true); s.say(t("{0} is your {1}.", n, t(t.label).lowercase())) } }
         s.list(t("Which one is your {0}?", if (t == Apps.Tool.CALLS) "phone app" else t.label), if (likely.isEmpty()) "Nothing on this phone looks like one. Pick from everything, or install it first." else "", rows(likely) + if (rest.isEmpty()) emptyList() else listOf(Sheets.Row("Something else", "Every app on this phone", R.drawable.ic_apps, c(7)) { s.list("All your apps", "Scrolling and texting apps are left out, so they can’t be let in this way.", rows(rest)) }))
     }
 

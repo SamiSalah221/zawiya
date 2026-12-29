@@ -62,7 +62,7 @@ class AskActivity : Activity() {
     private fun what() {
         val l = Engine.live
         when (mode) {
-            SCROLLING -> head("This looks like scrolling", t("You said {0}. What is it really?", l?.kind?.label?.lowercase() ?: "something else"))
+            SCROLLING -> head("This looks like scrolling", t("You said {0}. What is it really?", l?.kind?.label?.let { t(it).lowercase() } ?: "something else"))
             AGAIN -> head("Still at it?", t("That’s {0} of {1}.", Reports.dur(l?.secs ?: 0), doing(l?.kind, l?.who)))
             else -> head("What are you doing?", null)
         }
@@ -94,8 +94,8 @@ class AskActivity : Activity() {
 
     private fun doing(k: Kind?, who: String?): String = when {
         k == Kind.TEXT && who != null -> t("texting {0}", who)
-        k == null -> "this"
-        else -> k.label.lowercase()
+        k == null -> "time here"
+        else -> t(k.label).lowercase()
     }
 
     private fun who() {

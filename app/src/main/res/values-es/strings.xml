@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_summary">Cierra el teléfono a la hora de la oración hasta que hayas rezado</string>
+    <string name="service_description">Ve qué app está abierta para cerrar el teléfono a la hora de la oración y preguntarte qué estás haciendo en las apps que distraen. Si activas el cierre de Reels, Shorts o sitios, también los busca y lee la barra de direcciones de tu navegador. No guarda nada de eso. Nunca lee ni guarda tus mensajes. En modo estricto también busca las páginas de Zawiya en Ajustes, para que no puedas desactivarla ni quitarla.</string>
+    <string name="widget_about">La próxima oración, y lo que viene antes</string>
+    <string name="widget_name">Próxima oración</string>
+    <string name="bring_in">Traer a Zawiya</string>
+</resources>

@@ -15,7 +15,7 @@ CODE = os.path.join(ROOT, 'app/src/main/kotlin/com/samisalah/zawiya')
 WORDS = os.path.join(ROOT, 'app/src/main/assets/words')
 FORMS = {'ar': 4}
 # two small words side by side are usually a key in the code, except these
-SMALL = {'phone app', 'your app', 'something else', 'under a minute', 'an hour', 'try again', 'lowering your gaze', 'working on it', 'not yet', 'let go', 'khutbah time', 'full star', 'mawquf sahih', 'traditional pedagogy', 'too big', 'none yet', 'one more', 'your place'}
+SMALL = {'phone app', 'your app', 'something else', 'under a minute', 'an hour', 'try again', 'lowering your gaze', 'working on it', 'not yet', 'let go', 'khutbah time', 'full star', 'mawquf sahih', 'traditional pedagogy', 'too big', 'none yet', 'already', 'memorized', 'time here', 'best time that day', 'at the masjid', 'days from now', 'prayed today', 'one more', 'your place'}
 NOT_WORDS = {'Content-Type', 'Location', 'Activity', 'GlobalActions', 'GrantPermissions', 'Uninstall', 'SamiSalah221/zawiya'}
 BOOKS = 'Bukhari|Muslim|Tirmidhi|Abu Dawud|Ibn Majah|Nasa’i|Quran|Ahmad'
 # files with nothing for a person to read, or nothing that's translated

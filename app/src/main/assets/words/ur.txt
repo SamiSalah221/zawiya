@@ -1,0 +1,5832 @@
+Sahih al-Bukhari
+صحیح بخاری
+
+Sahih Muslim
+صحیح مسلم
+
+Musnad Ahmad
+مسند احمد
+
+Salawat
+درود شریف
+
+Morning
+صبح
+
+Evening
+شام
+
+Before sleep
+سونے سے پہلے
+
+I did it today
+میں نے آج کر لیا
+
+Counts as done
+مکمل شمار ہوگا
+
+I did it already
+یہ پہلے ہی ہو چکا ہے
+
+Leaves the list, and doesn’t count for today
+فہرست سے ہٹ جائے گا، اور آج کے کام میں نہیں گنا جائے گا
+
+It isn’t a real task
+یہ اصل میں کوئی کام نہیں
+
+Misheard, misread or a copy. It won’t come back
+غلط سنا، غلط پڑھا یا کسی اور کام کی نقل ہے۔ دوبارہ نہیں آئے گا
+
+I don’t need it anymore
+اب اس کی ضرورت نہیں
+
+It was a one time thing that passed
+ایک ہی بار کی بات تھی، گزر گئی
+
+A copy of one you already have
+جو کام پہلے سے ہے، اسی کی نقل
+
+You finished one like it on {0}
+ایسا ہی ایک کام آپ {0} کو مکمل کر چکے ہیں
+
+Its date passed {0} ago
+اس کی تاریخ گزرے {0} ہو گئے
+
+# of day
+1 دن | # دن
+
+No date, and it’s been here three weeks
+کوئی تاریخ نہیں، اور تین ہفتوں سے یہیں ہے
+
+Before Fajr
+فجر سے پہلے
+
+Fajr to sunrise
+فجر سے سورج نکلنے تک
+
+Afternoon
+سہ پہر
+
+Asr to Maghrib
+عصر سے مغرب تک
+
+Maghrib to Isha
+مغرب سے عشاء تک
+
+After Isha
+عشاء کے بعد
+
+Morning adhkar
+صبح کے اذکار
+
+Staying in the prayer place with the adhkar until sunrise.
+سورج نکلنے تک نماز کی جگہ بیٹھ کر اذکار پڑھنا۔
+
+Quran reading
+قرآن کی تلاوت
+
+A small, steady daily portion.
+روز کا تھوڑا سا، مگر پابندی سے۔
+
+Hifz, new memorization
+حفظ، نیا سبق
+
+root: Bukhari 5033
+بنیاد: بخاری 5033
+
+traditional pedagogy
+پڑھانے کا روایتی طریقہ
+
+The classical memorization hour is after Fajr.
+حفظ کا پرانا آزمایا ہوا وقت فجر کے بعد کا ہے۔
+
+Duha
+چاشت
+
+Optional. Recommended, not his fixed habit. Later morning preferred.
+اختیاری۔ اس کی ترغیب ہے، مگر یہ نبی کریم صلی اللہ علیہ وسلم کا مستقل معمول نہیں تھا۔ دن چڑھے پڑھنا بہتر ہے۔
+
+Qaylulah, a short midday rest
+قیلولہ، دوپہر کا تھوڑا سا آرام
+
+hasan (al-Albani), discussed
+حسن (البانی)، اس پر کلام ہے
+
+Optional rest before Dhuhr.
+ظہر سے پہلے آرام، اگر چاہیں۔
+
+Dua and dhikr
+دعا اور ذکر
+
+Asr to Maghrib is for dua and dhikr, never voluntary prayer.
+عصر سے مغرب تک کا وقت دعا اور ذکر کا ہے، نفل نماز کا نہیں۔
+
+Murajaah, revise what you know
+دہرائی، جو یاد ہے اسے تازہ کریں
+
+Recitation isn’t voluntary prayer, so it fits here.
+تلاوت نفل نماز نہیں، اس لیے اس وقت کی جا سکتی ہے۔
+
+Family time
+گھر والوں کے ساتھ وقت
+
+The Maghrib window belongs to family.
+مغرب کے بعد کا وقت گھر والوں کا ہے۔
+
+Bedtime adhkar
+سونے کے اذکار
+
+The bedtime sequence, then early sleep.
+سونے کے وقت کے اذکار ترتیب سے، پھر جلدی سو جانا۔
+
+Surat al-Kahf
+سورۂ کہف
+
+Zawiya plan, entry 21
+زاویہ کا منصوبہ، نمبر 21
+
+mawquf sahih
+موقوف صحیح
+
+An optional Friday minimum.
+جمعے کے دن کا کم سے کم معمول، اگر چاہیں۔
+
+Salawat on the Prophet
+نبی کریم صلی اللہ علیہ وسلم پر درود
+
+Break
+وقفہ
+
+Part {0} of {1}
+{1} میں سے حصہ {0}
+
+You already started it
+آپ یہ پہلے ہی شروع کر چکے ہیں
+
+It’s due today
+یہ آج ہی کرنا ہے
+
+It’s due tomorrow
+یہ کل تک کرنا ہے
+
+It’s due in {0} days
+اس میں {0} دن باقی ہیں
+
+You marked it as now
+آپ نے کہا تھا کہ یہ ابھی کرنا ہے
+
+{0}, and this is the first open space long enough for {1} minutes.
+{0}، اور یہ پہلا خالی وقت ہے جس میں {1} منٹ نکل سکتے ہیں۔
+
+Mornings go to focused work first.
+صبح کا وقت پہلے توجہ والے کام کو ملتا ہے۔
+
+Your work usually takes {0} times what you plan, so it has more room.
+آپ کے کام عموماً اندازے کا {0} گنا وقت لیتے ہیں، اس لیے اتنی ہی جگہ رکھی گئی ہے۔
+
+At the adhan, before {0}
+اذان ہوتے ہی، {0} سے پہلے
+
+Pray {0} at its adhan, {1}, before this starts.
+{0} کی نماز اذان ہوتے ہی {1} پر پڑھ لیں، اس کے شروع ہونے سے پہلے۔
+
+Right after {0}
+{0} کے فوراً بعد
+
+Pray {0} right after, at {1}. Its time runs until {2}.
+{0} کی نماز اس کے فوراً بعد {1} پر پڑھ لیں۔ نماز کا وقت {2} تک ہے۔
+
+Step out for {0}. Its time ends at {1}, before this does.
+{0} کی نماز کے لیے بیچ میں سے اٹھ جائیں۔ نماز کا وقت {1} پر ختم ہو جاتا ہے، اور یہ اس کے بعد تک چلے گا۔
+
+Moved from {0}
+{0} سے ہٹایا گیا
+
+, so {0} comes first
+، تاکہ پہلے {0} ہو جائے
+
+Head to {0}
+{0} کے لیے نکلیں
+
+Sleep
+نیند
+
+Up for suhoor
+سحری کے لیے اٹھنا
+
+Suhoor
+سحری
+
+Make wudu
+وضو کریں
+
+Get up and make wudu
+اٹھ کر وضو کریں
+
+Eid prayer
+عید کی نماز
+
+Check your masjid for the time
+وقت اپنی مسجد سے معلوم کر لیں
+
+Breakfast
+ناشتہ
+
+Lunch
+دوپہر کا کھانا
+
+Midday rest
+دوپہر کا آرام
+
+Nights are long this month
+اس مہینے راتیں لمبی ہیں
+
+Iftar and dinner
+افطار اور رات کا کھانا
+
+Dinner
+رات کا کھانا
+
+Taraweeh
+تراویح
+
+Wind down
+سونے کی تیاری
+
+Bedtime adhkar, then sleep
+سونے کے اذکار، پھر نیند
+
+Up for Fajr
+فجر کے لیے اٹھنا
+
+Your own daily minimum, still open today.
+یہ آپ کا اپنا روز کا کم سے کم معمول ہے، آج ابھی باقی ہے۔
+
+Its usual time passed. This is the next natural one: recovery, not penalty.
+اس کا اپنا وقت گزر گیا۔ یہ اس کے بعد کا مناسب وقت ہے: تلافی ہے، سزا نہیں۔
+
+Muharram
+محرم
+
+Safar
+صفر
+
+Rabi al-Awwal
+ربیع الاول
+
+Rabi al-Thani
+ربیع الثانی
+
+Jumada al-Ula
+جمادی الاول
+
+Jumada al-Akhirah
+جمادی الثانی
+
+Rajab
+رجب
+
+Sha’ban
+شعبان
+
+Ramadan
+رمضان
+
+Shawwal
+شوال
+
+Dhul Qa’dah
+ذوالقعدہ
+
+Dhul Hijjah
+ذوالحجہ
+
+Day of Arafah
+یومِ عرفہ
+
+Ashura
+عاشورہ
+
+The day before Ashura
+عاشورہ سے ایک دن پہلے
+
+One of the white days
+ایامِ بیض کا ایک دن
+
+He sought out Mondays
+نبی کریم صلی اللہ علیہ وسلم پیر کا روزہ اہتمام سے رکھتے تھے
+
+He sought out Thursdays
+نبی کریم صلی اللہ علیہ وسلم جمعرات کا روزہ اہتمام سے رکھتے تھے
+
+Eid al-Fitr
+عید الفطر
+
+Eid al-Adha
+عید الاضحیٰ
+
+Days of Tashriq, for eating, drinking and remembering Allah
+ایامِ تشریق، کھانے پینے اور اللہ کو یاد کرنے کے دن
+
+The first ten days of Dhul Hijjah
+ذوالحجہ کے پہلے دس دن
+
+The last ten nights. Tonight is night {0}
+آخری دس راتیں۔ آج {0}ویں رات ہے
+
+, an odd one
+، طاق رات
+
+Ramadan, day {0}
+رمضان، دن {0}
+
+, then
+، پھر
+
+Juz {0}
+پارہ {0}
+
+Juz {0} and {1}
+پارہ {0} اور {1}
+
+, page {0}
+، صفحہ {0}
+
+, pages {0} to {1}
+، صفحہ {0} تا {1}
+
+Work due by {0} needs {1}, and only {2} is open before then.
+{0} تک کے کام کے لیے {1} چاہییں، اور اس سے پہلے صرف {2} خالی ہیں۔
+
+Fajr
+فجر
+
+Dhuhr
+ظہر
+
+Asr
+عصر
+
+Maghrib
+مغرب
+
+Isha
+عشاء
+
+Fast today
+آج روزہ
+
+{0}. Until Maghrib, {1}
+{0}۔ مغرب تک، {1}
+
+Two rakat before Fajr
+فجر سے پہلے دو رکعت
+
+Better than the world and all it holds
+دنیا اور جو کچھ اس میں ہے، سب سے بہتر
+
+Witr
+وتر
+
+Kept even when travelling
+نبی کریم صلی اللہ علیہ وسلم سفر میں بھی پڑھتے تھے
+
+The last third of the night
+رات کا آخری تہائی حصہ
+
+From {0}
+{0} سے
+
+Stay until sunrise
+سورج نکلنے تک بیٹھیں
+
+Adhkar and Quran, until {0}
+اذکار اور قرآن، {0} تک
+
+Ghusl for Jumu’ah
+جمعہ کا غسل
+
+Then go early
+پھر جلدی نکلیں
+
+Two rakat at the masjid
+مسجد میں دو رکعت
+
+You’re back. He went there first
+آپ سفر سے لوٹ آئے۔ نبی کریم صلی اللہ علیہ وسلم پہلے مسجد جاتے تھے
+
+Duha, if you like
+چاشت، اگر چاہیں
+
+{0}, two rakat
+{0}، دو رکعت
+
+Rest before Dhuhr
+ظہر سے پہلے آرام
+
+20 minutes, so the night is easier
+20 منٹ، تاکہ رات کو اٹھنا آسان ہو
+
+al-Tabarani, discussed
+طبرانی، اس پر کلام ہے
+
+After Jumu’ah
+جمعہ کے بعد
+
+Four at the masjid, or two at home
+مسجد میں چار، یا گھر پر دو
+
+Four before, two after
+چار پہلے، دو بعد میں
+
+6 of the day’s 12 rakat
+دن کی 12 میں سے 6 رکعتیں
+
+Two rakat after, at home
+بعد کی دو رکعت، گھر پر
+
+Two rakat after
+بعد کی دو رکعت
+
+That makes all 12
+یوں پوری 12 ہو گئیں
+
+Standing the nights of Ramadan
+رمضان کی راتوں کا قیام
+
+Before you sleep, or late in the night
+سونے سے پہلے، یا رات گئے
+
+From {0}. Open with two light rakat
+{0} سے۔ دو ہلکی رکعتوں سے شروع کریں
+
+No voluntary prayer until {0}, while the sun rises
+{0} تک نفل نماز نہیں، سورج نکل رہا ہوتا ہے
+
+No voluntary prayer from {0} until Dhuhr
+{0} سے ظہر تک نفل نماز نہیں
+
+Suhoor before {0}. There’s barakah in it.
+سحری {0} سے پہلے۔ اس میں برکت ہے۔
+
+On Fridays he recited as-Sajdah and al-Insan in Fajr.
+جمعے کے دن نبی کریم صلی اللہ علیہ وسلم فجر میں سورۂ سجدہ اور سورۂ دہر پڑھتے تھے۔
+
+Eid mubarak. No work today.
+عید مبارک۔ آج کام نہیں۔
+
+The hours he asked barakah for. Hardest work first.
+یہ وہ وقت ہے جس کے لیے نبی کریم صلی اللہ علیہ وسلم نے برکت کی دعا فرمائی۔ سب سے مشکل کام پہلے۔
+
+Shorten to two. Join it with Asr if you’re on the move.
+قصر کر کے دو پڑھیں۔ سفر جاری ہو تو اسے عصر کے ساتھ ملا لیں۔
+
+The last hour before Maghrib is where to look for the hour that dua is answered.
+دعا قبول ہونے کی گھڑی مغرب سے پہلے کے آخری گھنٹے میں تلاش کریں۔
+
+No voluntary prayer from here until the sun sets. Dua and dhikr instead.
+اب سورج ڈوبنے تک نفل نماز نہیں۔ اس کی جگہ دعا اور ذکر۔
+
+Break your fast at {0}. This window belongs to your family.
+{0} پر روزہ کھولیں۔ یہ وقت آپ کے گھر والوں کا ہے۔
+
+Three rakat, never shortened. Isha is two.
+تین رکعت، ان میں قصر نہیں۔ عشاء دو رکعت ہے۔
+
+This window belongs to your family. Dinner, no work.
+یہ وقت آپ کے گھر والوں کا ہے۔ کھانا، کام نہیں۔
+
+He disliked talk after Isha, and slept early.
+نبی کریم صلی اللہ علیہ وسلم عشاء کے بعد باتیں کرنا ناپسند فرماتے، اور جلد سو جاتے تھے۔
+
+Doom scrolling
+بے مقصد اسکرولنگ
+
+Texting someone
+کسی سے میسج پر بات
+
+Work or study
+کام یا پڑھائی
+
+Posting for a project
+پروجیکٹ کے لیے پوسٹ کرنا
+
+Looking something up
+کچھ ڈھونڈنا
+
+# of make up prayer
+1 قضا نماز | # قضا نمازیں
+
+{0} of Quran
+{0} قرآن
+
+# of page
+1 صفحہ | # صفحے
+
+# of focused work block
+یکسوئی سے کام کی 1 نشست | یکسوئی سے کام کی # نشستیں
+
+under 1 min
+1 منٹ سے کم
+
+{0} min
+{0} منٹ
+
+{0} h
+{0} گھنٹے
+
+{0} h {1} min
+{0} گھنٹے {1} منٹ
+
+An idea
+ایک خیال
+
+What would make this better for you?
+آپ کے لیے اس میں کیا بہتر ہو سکتا ہے؟
+
+Something’s wrong
+کچھ ٹھیک نہیں
+
+What happened, and what did you expect?
+کیا ہوا، اور کیا ہونا چاہیے تھا؟
+
+A hadith or a dua
+کوئی حدیث یا دعا
+
+Which one, what’s wrong, and where you saw the right one
+کون سی ہے، کیا غلط ہے، اور صحیح والی آپ نے کہاں دیکھی
+
+My masjid’s times
+میری مسجد کے اوقات
+
+The masjid, its city, and where it posts its times
+مسجد کا نام، شہر، اور وہ اپنے اوقات کہاں لگاتی ہے
+
+The prayers
+نمازیں
+
+The twelve rakat
+بارہ رکعتیں
+
+The morning
+صبح
+
+Two before Fajr
+فجر سے پہلے کی دو رکعت
+
+Sitting until sunrise
+سورج نکلنے تک بیٹھنا
+
+The evening and night
+شام اور رات
+
+After Asr
+عصر کے بعد
+
+Family
+گھر والے
+
+The last third
+رات کا آخری تہائی
+
+Ending with witr
+وتر پر اختتام
+
+Small and steady
+تھوڑا مگر پابندی سے
+
+Quran
+قرآن
+
+Friday
+جمعہ
+
+The best day
+سب سے بہتر دن
+
+Ghusl
+غسل
+
+Fasting
+روزے
+
+Mondays and Thursdays
+پیر اور جمعرات
+
+The white days
+ایامِ بیض
+
+Arafah
+عرفہ
+
+Standing its nights
+اس کی راتوں کا قیام
+
+Food
+کھانا
+
+Travel
+سفر
+
+Coming home
+گھر واپسی
+
+Jumu’ah
+جمعہ
+
+Fajr 18°, Isha 15°
+فجر 18°، عشاء 15°
+
+Muslim World League
+رابطہ عالمِ اسلامی
+
+Umm al-Qura
+ام القریٰ
+
+Egypt
+مصر
+
+Karachi
+کراچی
+
+Moonsighting
+مون سائٹنگ کمیٹی
+
+Zawiya {0} is ready.
+زاویہ {0} تیار ہے۔
+
+That’s the version you have.
+آپ کے پاس یہی ورژن ہے۔
+
+That’s an older one, {0}.
+یہ پرانا ورژن ہے، {0}۔
+
+That one isn’t signed by Zawiya, so it can’t update this one.
+اس فائل پر زاویہ کی مہر نہیں، اس لیے اس سے اپ ڈیٹ نہیں ہو سکتا۔
+
+That’s a different app.
+یہ کوئی اور ایپ ہے۔
+
+That isn’t a finished app file. Try downloading it again.
+یہ ایپ کی مکمل فائل نہیں۔ اسے دوبارہ ڈاؤن لوڈ کر کے دیکھیں۔
+
+Maps
+نقشے
+
+Adhkar
+اذکار
+
+Clock
+گھڑی
+
+Calls
+کالز
+
+Prayer time
+نماز کا وقت
+
+Adhan
+اذان
+
+Pick any adhan on your phone as its sound
+اپنے فون میں سے کوئی بھی اذان اس کی آواز کے طور پر چنیں
+
+Classes and work
+کلاسیں اور کام
+
+Before prayer
+نماز سے پہلے
+
+Wudu check
+وضو کی یاد دہانی
+
+Day report
+دن کی رپورٹ
+
+Updates
+اپ ڈیٹس
+
+Prayer log for Unload
+نمازوں کا ریکارڈ، Unload کے لیے
+
+Start, close the phone
+شروع کریں، فون لاک کریں
+
+Still have wudu?
+وضو ابھی باقی ہے؟
+
+Do you have wudu?
+کیا آپ کا وضو ہے؟
+
+Yes
+جی ہاں
+
+No
+جی نہیں
+
+The day is closing
+دن ختم ہونے کو ہے
+
+Bed by {0} to be up for Fajr. Then nothing else today.
+{0} تک سو جائیں تاکہ فجر پر اٹھ سکیں۔ اس کے بعد آج کچھ اور نہیں۔
+
+Today’s report is ready
+آج کی رپورٹ تیار ہے
+
+Where the time went, and who you texted.
+وقت کہاں گیا، اور آپ نے کس کس کو میسج کیا۔
+
+Zawiya prayer log
+زاویہ: نمازوں کا ریکارڈ
+
+{0}: masjid or home?
+{0}: مسجد یا گھر؟
+
+Adhan is at {0}.
+اذان {0} پر ہے۔
+
+Iqamah is at {0}.
+اقامت {0} پر ہے۔
+
+Head to the masjid
+مسجد کے لیے نکلیں
+
+{0} iqamah is at {1}.
+{0} کی اقامت {1} پر ہے۔
+
+Time for {0}
+{0} کا وقت
+
+Your phone is closed until you’ve prayed.
+نماز پڑھنے تک آپ کا فون لاک ہے۔
+
+{0} is still waiting
+{0} کی نماز ابھی باقی ہے
+
+Its time has passed. Pray it now.
+اس کا وقت گزر گیا ہے۔ ابھی پڑھ لیں۔
+
+It’s time.
+وقت ہو گیا۔
+
+Khutbah at {0}.
+خطبہ {0} پر۔
+
+Iqamah at {0}.
+اقامت {0} پر۔
+
+{0} is at {1}
+{0} {1} پر ہے
+
+A good time to finish up and make wudu.
+کام سمیٹنے اور وضو کرنے کا اچھا وقت ہے۔
+
+A good time to finish up.
+کام سمیٹنے کا اچھا وقت ہے۔
+
+This is its time, {0} minutes.
+اس کا وقت ہو گیا، {0} منٹ۔
+
+Starts at {0}.
+{0} پر شروع ہے۔
+
+So you’re there by {0}.
+تاکہ آپ {0} تک پہنچ جائیں۔
+
+Calendar
+کیلنڈر
+
+Zawiya
+زاویہ
+
+Busy
+مصروف
+
+Paste the whole link. It starts with https:// or webcal://
+پورا لنک پیسٹ کریں۔ یہ https یا webcal سے شروع ہوتا ہے
+
+That one is already here.
+یہ والا پہلے سے موجود ہے۔
+
+Couldn’t reach it
+رابطہ نہیں ہو سکا
+
+{0} is in.
+کیلنڈر {0} شامل ہو گیا۔
+
+It answered {0}. Check the link
+وہاں سے جواب آیا: {0}۔ لنک دیکھ لیں
+
+That calendar is too big
+یہ کیلنڈر بہت بڑا ہے
+
+That link isn’t a calendar. Look for one ending in .ics
+یہ لنک کیلنڈر کا نہیں۔ ایسا لنک ڈھونڈیں جس کے آخر میں ics ہو
+
+No days in this file
+اس فائل میں کوئی دن نہیں
+
+Nothing else is due, so that time is open.
+اور کچھ کرنا باقی نہیں، اس لیے یہ وقت خالی ہے۔
+
+{0} takes its place, at {1}.
+اس کی جگہ {0} آ گیا، {1} پر۔
+
+Next is {0}, at {1}.
+اگلا کام {0} ہے، {1} پر۔
+
+Done.
+ہو گیا۔
+
+Cleared as already done.
+پہلے سے ہو چکا تھا، ہٹا دیا۔
+
+Cleared. It won’t come back.
+ہٹا دیا۔ یہ دوبارہ نہیں آئے گا۔
+
+Cleared.
+ہٹا دیا۔
+
+Not from Unload
+یہ Unload سے نہیں ہے
+
+let go
+جانے دیا
+
+Shorts are closed.
+شارٹس بند ہیں۔
+
+Reels are closed.
+ریلز بند ہیں۔
+
+That one is closed.
+یہ والی بند ہے۔
+
+Scrolling apps stay closed during an exit.
+ہنگامی راستے کے دوران اسکرولنگ والی ایپس بند ہی رہتی ہیں۔
+
+Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
+سخت لاک آن ہے۔ اسے زاویہ کے اندر سے بند کریں، یہ 24 گھنٹے بعد ختم ہوگا۔
+
+Zawiya lock
+زاویہ لاک
+
+Pick your {0} app in Zawiya, under Apps.
+زاویہ میں ایپس کے اندر {0} کے لیے اپنی ایپ چنیں۔
+
+Couldn’t open that app.
+وہ ایپ نہیں کھل سکی۔
+
+You’re at {0}. Your phone is open.
+آپ {0} پہنچ گئے ہیں۔ آپ کا فون کھلا ہے۔
+
+You’re at {0}. May Allah accept it.
+آپ {0} پہنچ گئے ہیں۔ اللہ قبول فرمائے۔
+
+Home Assistant got it.
+پیغام Home Assistant کو مل گیا۔
+
+Couldn’t reach it: {0}
+رابطہ نہیں ہو سکا: {0}
+
+it answered {0}
+جواب آیا: {0}
+
+too big
+بہت بڑی فائل
+
+Couldn’t look just now. It tries again later.
+ابھی نہیں دیکھا جا سکا۔ بعد میں دوبارہ کوشش ہوگی۔
+
+No newer version yet.
+ابھی کوئی نیا ورژن نہیں۔
+
+You have the newest.
+آپ کے پاس سب سے نیا ورژن ہے۔
+
+Zawiya {0} is ready
+زاویہ {0} تیار ہے
+
+Tap to update. Everything you have stays.
+اپ ڈیٹ کے لیے دبائیں۔ آپ کا سب کچھ ویسے ہی رہے گا۔
+
+It updates once the phone opens.
+فون کھلتے ہی اپ ڈیٹ ہو جائے گا۔
+
+Android wouldn’t take it: {0}
+اینڈرائیڈ نے اسے قبول نہیں کیا: {0}
+
+try again
+دوبارہ کوشش کریں
+
+Zawiya is ready to update
+زاویہ اپ ڈیٹ کے لیے تیار ہے
+
+Tap to confirm it.
+تصدیق کے لیے دبائیں۔
+
+There isn’t enough room on the phone.
+فون میں اتنی جگہ نہیں۔
+
+Android wouldn’t take it. Open Updates to try again.
+اینڈرائیڈ نے اسے قبول نہیں کیا۔ دوبارہ کوشش کے لیے اپ ڈیٹس کھولیں۔
+
+Zawiya didn’t update
+زاویہ اپ ڈیٹ نہیں ہوا
+
+Zawiya is now {0}
+زاویہ اب {0} ہے
+
+Everything you had is still here.
+آپ کا سب کچھ یہیں موجود ہے۔
+
+Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.
+گننے کے لیے دبائیں۔ ہر ذکر کے پیچھے پوری روایت کھلتی ہے: کس نے بیان کی، اس کا ایک ایک لفظ، اور علماء نے کیا کہا۔
+
+Open {0}
+{0} کھولیں
+
+Your own adhkar app
+آپ کی اپنی اذکار کی ایپ
+
+Said today
+آج پڑھ لیے
+
+{0} of {1} so far
+اب تک {1} میں سے {0}
+
+Use your own adhkar app, or none
+اپنی اذکار کی ایپ استعمال کریں، یا کوئی نہیں
+
+After {0}
+{0} کے بعد
+
+{0}. Tap to count, and hold to take one back.
+{0}۔ گننے کے لیے دبائیں، اور ایک واپس لینے کے لیے دبائے رکھیں۔
+
+Longer than after the other prayers
+باقی نمازوں کے اذکار سے کچھ لمبے
+
+About 5 minutes
+تقریباً 5 منٹ
+
+All {0} said
+پورے {0} پڑھ لیے
+
+{0} of {1}
+{1} میں سے {0}
+
+{0} kept for today.
+{0}: آج کے لیے مکمل۔
+
+{0} adhkar
+{0} کے اذکار
+
+I’ve said them
+میں نے پڑھ لیے
+
+Back
+واپس
+
+Start these over
+شروع سے پڑھیں
+
+Only after {0}
+صرف {0} کے بعد
+
+and
+اور
+
+The other prayers don’t have these.
+باقی نمازوں کے بعد یہ نہیں ہیں۔
+
+Scholars differ on these
+ان میں علماء کا اختلاف ہے
+
+Many people say them, and some scholars call their chains weak. Each one tells you who said what. The ones above don’t depend on them.
+بہت سے لوگ یہ پڑھتے ہیں، اور بعض علماء ان کی سندوں کو ضعیف کہتے ہیں۔ ہر ایک میں لکھا ہے کہ کس نے کیا کہا۔ اوپر والے اذکار ان پر منحصر نہیں۔
+
+Show {0} more
+مزید {0} دکھائیں
+
+Said
+پڑھ لیا
+
+Once
+ایک بار
+
+{0} times
+{0} بار
+
+Three times after Fajr and Maghrib. Once after the others.
+فجر اور مغرب کے بعد تین بار۔ باقی نمازوں کے بعد ایک بار۔
+
+After {0}.
+{0} کے بعد۔
+
+Where {0} comes from. {1}, {2}
+{0} کا حوالہ۔ {1}، {2}
+
+{0}. The words are the Quran. This is the report about saying them at this time.
+{0}۔ الفاظ قرآن کے ہیں۔ یہ روایت انہیں اس وقت پڑھنے کے بارے میں ہے۔
+
+What it’s worth
+اس کی فضیلت
+
+Who told it
+کس نے بیان کی
+
+The whole report
+پوری روایت
+
+Where it’s written
+کہاں لکھی ہے
+
+What scholars said
+علماء نے کیا کہا
+
+Good to know
+جاننے کی بات
+
+The people it came through
+یہ کن لوگوں سے ہو کر پہنچی
+
+From the one who wrote it down, back to the one who heard it.
+جس نے اسے لکھا، اس سے لے کر اس تک جس نے اسے سنا۔
+
+Sahih means authentic. Hasan means good, a step below, and scholars act on it. Daif means weak. The English is Zawiya’s own, for the meaning.
+صحیح یعنی مستند۔ حسن یعنی اچھی، صحیح سے ایک درجہ نیچے، اور علماء اس پر عمل کرتے ہیں۔ ضعیف یعنی کمزور۔ اردو ترجمہ زاویہ کا اپنا ہے، صرف مفہوم سمجھانے کے لیے۔
+
+Close
+بند کریں
+
+Something wrong here? Tell us
+یہاں کچھ غلط ہے؟ ہمیں بتائیں
+
+of {0}
+{0} میں سے
+
+Your apps
+آپ کی ایپس
+
+Say which app is which, and those stay open when the phone is closed.
+بتائیں کون سی ایپ کس کام کی ہے، فون لاک ہونے پر بھی یہ کھلتی رہیں گی۔
+
+Tap to pick yours
+اپنی ایپ چننے کے لیے دبائیں
+
+Others that may open
+اور جو ایپس کھل سکتی ہیں
+
+None
+کوئی نہیں
+
+In Zawiya
+زاویہ میں
+
+My own app
+میری اپنی ایپ
+
+Neither
+دونوں نہیں
+
+Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.
+زاویہ آپ کو یاد دلاتا ہے اور {0} کھول دیتا ہے۔ اس کے اپنے اذکار سامنے نہیں آتے۔
+
+your app
+آپ کی ایپ
+
+No adhkar anywhere on your day.
+آپ کے دن میں کہیں اذکار نہیں ہوں گے۔
+
+The full Arabic is under Zawiya, and on your day.
+پوری عربی زاویہ کے صفحے پر ہے، اور آپ کے دن میں بھی۔
+
+Pick a different app
+کوئی اور ایپ چنیں
+
+What fills your day
+آپ کے دن میں کیا آتا ہے
+
+Calendars
+کیلنڈر
+
+None yet. Classes, work, your masjid
+ابھی کوئی نہیں۔ کلاسیں، کام، آپ کی مسجد
+
+{0} on your day
+آپ کے دن میں {0}
+
+# of calendar
+1 کیلنڈر | # کیلنڈر
+
+Bring in tasks
+کام لے آئیں
+
+Tasks from Unload
+کام جو Unload سے آئے
+
+Paste a list from anywhere
+کہیں سے بھی فہرست پیسٹ کریں
+
+Last {0}
+آخری بار {0}
+
+Lock-ins
+پکے وعدے
+
+The gym, or anywhere you promised to be
+جم، یا کوئی بھی جگہ جہاں پہنچنے کا آپ نے وعدہ کیا ہو
+
+How it works for you
+آپ کے لیے کیسے چلتا ہے
+
+Masjid and prayer times
+مسجد اور نماز کے اوقات
+
+No masjid saved yet
+ابھی کوئی مسجد محفوظ نہیں
+
+Language
+زبان
+
+The same as your phone
+جو آپ کے فون کی ہے
+
+Your day
+آپ کا دن
+
+Sleep, travel, reminders
+نیند، سفر، یاد دہانیاں
+
+Apps it asks about
+جن ایپس پر پوچھا جاتا ہے
+
+{0} for scrolling, {1} for texting
+اسکرولنگ کی {0}، میسج کی {1}
+
+What stays closed
+جو بند رہتا ہے
+
+Reels and Shorts
+ریلز اور شارٹس
+
+# of site
+1 سائٹ | # سائٹیں
+
+lowering your gaze
+نظر کی حفاظت
+
+Nothing extra yet
+ابھی کچھ اضافی نہیں
+
+Strict mode
+سخت لاک
+
+On
+آن
+
+Off
+بند
+
+Your things
+آپ کی چیزیں
+
+What it learned
+اس نے کیا سیکھا
+
+How long things really take you
+آپ کو کاموں میں اصل میں کتنا وقت لگتا ہے
+
+Your data
+آپ کا ڈیٹا
+
+Save a copy, bring one back, send a day out
+کاپی محفوظ کریں، واپس لائیں، یا کوئی دن باہر بھیجیں
+
+{0} is ready
+ورژن {0} تیار ہے
+
+You have {0}
+آپ کے پاس {0} ہے
+
+Add-ons
+اضافی چیزیں
+
+Make ups, Friday, wudu, Ramadan, lights
+قضا نمازیں، جمعہ، وضو، رمضان، بتیاں
+
+Finish setting up
+سیٹ اپ مکمل کریں
+
+{0} left
+{0} باقی
+
+# of thing
+1 چیز | # چیزیں
+
+Made with you
+آپ کے ساتھ مل کر بنا
+
+Suggestions
+تجاویز
+
+An idea, a problem, or your masjid’s times
+کوئی خیال، کوئی مسئلہ، یا آپ کی مسجد کے اوقات
+
+About Zawiya
+زاویہ کے بارے میں
+
+Free, open, and what it can see
+مفت، سب کے سامنے کھلا، اور یہ کیا دیکھ سکتا ہے
+
+Zawiya {0}. Nothing about you leaves this phone, except to what you connect yourself.
+زاویہ {0}۔ آپ کی کوئی بات اس فون سے باہر نہیں جاتی، سوائے وہاں جہاں آپ خود جوڑیں۔
+
+at {0}
+{0} پر
+
+This one now
+ابھی یہی ہے
+
+{0} is your {1}.
+اب {1} کے لیے {0} کھلے گی۔
+
+Which one is your {0}?
+آپ {0} کے لیے کون سی ایپ استعمال کرتے ہیں؟
+
+phone app
+فون کال
+
+Nothing on this phone looks like one. Pick from everything, or install it first.
+اس فون پر ایسی کوئی ایپ نظر نہیں آئی۔ سب ایپس میں سے چنیں، یا پہلے اسے انسٹال کریں۔
+
+Something else
+کوئی اور
+
+Every app on this phone
+اس فون کی ہر ایپ
+
+All your apps
+آپ کی سب ایپس
+
+Scrolling and texting apps are left out, so they can’t be let in this way.
+اسکرولنگ اور میسج والی ایپس اس میں نہیں، تاکہ وہ اس راستے سے نہ کھل سکیں۔
+
+These open even while the phone is closed. Keep it short: a ride app, your bank, a medical app.
+یہ ایپس فون لاک ہونے پر بھی کھلتی ہیں۔ فہرست چھوٹی رکھیں: سواری کی ایپ، آپ کا بینک، صحت کی ایپ۔
+
+Scrolling apps ask what you’re doing there. Texting apps ask who it’s with. Both close with the phone.
+اسکرولنگ والی ایپس پوچھتی ہیں کہ آپ وہاں کیا کر رہے ہیں۔ میسج والی پوچھتی ہیں کہ بات کس سے ہے۔ دونوں فون کے ساتھ بند ہو جاتی ہیں۔
+
+Scrolling
+اسکرولنگ
+
+Texting
+میسج
+
+Leave alone
+کچھ نہ پوچھیں
+
+Set up
+سیٹ اپ
+
+All done.
+سب ہو گیا۔
+
+The first ones make the lock work. The rest make it yours.
+پہلے والی چیزوں سے لاک چلتا ہے۔ باقی اسے آپ کے مطابق بناتی ہیں۔
+
+None of these are needed. They make it yours.
+ان میں سے کچھ بھی ضروری نہیں۔ یہ بس اسے آپ کے مطابق بناتی ہیں۔
+
+Back to my day
+واپس میرے دن پر
+
+Classes, meetings and deadlines go on your day, and everything else is fit around them. Zawiya only reads them.
+کلاسیں، ملاقاتیں اور آخری تاریخیں آپ کے دن میں آ جاتی ہیں، اور باقی سب ان کے گرد جگہ پاتا ہے۔ زاویہ انہیں صرف پڑھتا ہے۔
+
+On this phone
+اس فون پر
+
+Anything your phone’s calendar shows, like Google or your school account.
+جو کچھ آپ کے فون کا کیلنڈر دکھاتا ہے، جیسے گوگل یا آپ کے اسکول کا اکاؤنٹ۔
+
+Let Zawiya see them
+زاویہ کو دیکھنے دیں
+
+There are none on this phone yet.
+اس فون پر ابھی کوئی نہیں۔
+
+From a link
+لنک سے
+
+Canvas, Outlook, Google and most masjids give one. It usually ends in .ics.
+یہ لنک Canvas، Outlook، گوگل اور اکثر مسجدیں دیتی ہیں۔ عموماً اس کے آخر میں ics ہوتا ہے۔
+
+{0}. Showing the last copy
+{0}۔ پچھلی کاپی دکھائی جا رہی ہے
+
+Updated {0}
+آخری اپ ڈیٹ {0}
+
+Remove {0}
+ہٹائیں: {0}
+
+Remove {0}?
+{0} کو ہٹا دیں؟
+
+Its events leave your day. The calendar itself isn’t touched.
+اس کی مصروفیات آپ کے دن سے ہٹ جائیں گی۔ اصل کیلنڈر ویسے ہی رہے گا۔
+
+Remove
+ہٹائیں
+
+Paste a link
+لنک پیسٹ کریں
+
+Refresh them now
+ابھی تازہ کریں
+
+Refreshing
+تازہ ہو رہا ہے
+
+Where do I find my link?
+میرا لنک کہاں ملے گا؟
+
+Finding your link
+اپنا لنک ڈھونڈنا
+
+Canvas
+Canvas
+
+Open Calendar on the website, then Calendar Feed, near the bottom right.
+ویب سائٹ پر Calendar کھولیں، پھر نیچے دائیں طرف Calendar Feed پر جائیں۔
+
+Google Calendar
+گوگل کیلنڈر
+
+On a computer: Settings, pick the calendar, then “Secret address in iCal format”. Treat it like a password.
+کمپیوٹر پر: Settings کھولیں، کیلنڈر چنیں، پھر “Secret address in iCal format”۔ اسے پاس ورڈ کی طرح چھپا کر رکھیں۔
+
+Outlook
+Outlook
+
+On the website: Settings, Calendar, Shared calendars, Publish, then copy the ICS link.
+ویب سائٹ پر: Settings، Calendar، Shared calendars، Publish، پھر ICS والا لنک کاپی کریں۔
+
+A masjid
+کوئی مسجد
+
+Look for “Subscribe” or “Add to calendar” on its events page.
+اس کے پروگراموں کے صفحے پر “Subscribe” یا “Add to calendar” تلاش کریں۔
+
+Menus change now and then, so the names may differ a little.
+مینو کبھی کبھی بدلتے رہتے ہیں، اس لیے نام تھوڑے مختلف ہو سکتے ہیں۔
+
+Getting to class
+کلاس تک پہنچنا
+
+Kept free before anything that has a place.
+جس مصروفیت کی کوئی جگہ ہو، اس سے پہلے اتنا وقت خالی رہتا ہے۔
+
+{0} cleared from your calendar
+آپ کے کیلنڈر سے ہٹی ہوئی {0}
+
+Paste a calendar link
+کیلنڈر کا لنک پیسٹ کریں
+
+Add it
+شامل کریں
+
+Paste the link
+لنک پیسٹ کریں
+
+Cancel
+رہنے دیں
+
+Picked for the country you’re in. Check it against your masjid.
+یہ آپ کے ملک کے حساب سے چنا گیا ہے۔ اپنی مسجد سے ملا کر دیکھ لیں۔
+
+Later Asr
+عصر مثلِ دوم پر
+
+When a shadow is twice its length, as the Hanafi school holds
+جب سایہ دوگنا ہو جائے، جیسا کہ حنفی مسلک میں ہے
+
+Prayer times
+نماز کے اوقات
+
+Hold these up against your masjid’s. If one is off by more than a few minutes, try another way below.
+انہیں اپنی مسجد کے اوقات سے ملا کر دیکھیں۔ اگر کسی میں چند منٹ سے زیادہ فرق ہو تو نیچے کوئی اور طریقہ آزمائیں۔
+
+How they’re worked out
+یہ کیسے نکالے جاتے ہیں
+
+These are right
+یہ ٹھیک ہیں
+
+Masjid and times
+مسجد اور اوقات
+
+Add the one you pray at. Zawiya knows you’ve arrived by its location.
+وہ مسجد شامل کریں جہاں آپ نماز پڑھتے ہیں۔ اس کی لوکیشن سے زاویہ جان لیتا ہے کہ آپ پہنچ گئے۔
+
+Your main one
+آپ کی اصل مسجد
+
+Opens the phone too
+یہاں بھی فون کھل جاتا ہے
+
+Add my masjid
+میری مسجد شامل کریں
+
+Add another
+ایک اور شامل کریں
+
+Iqamah
+اقامت
+
+Without a timetable, iqamah is the adhan plus the minutes below.
+ٹائم ٹیبل نہ ہو تو اقامت اذان کے اتنے منٹ بعد مانی جاتی ہے جتنے نیچے لکھے ہیں۔
+
+Your timetable covers through {0}. After that it’s the adhan plus the minutes below.
+آپ کا ٹائم ٹیبل {0} تک کا ہے۔ اس کے بعد اقامت اذان کے اتنے منٹ بعد مانی جائے گی جتنے نیچے لکھے ہیں۔
+
+minutes from {0} adhan to iqamah
+{0} کی اذان سے اقامت تک کے منٹ
+
+Load a timetable file
+ٹائم ٹیبل کی فائل لائیں
+
+From your timetable.
+آپ کے ٹائم ٹیبل سے۔
+
+When the khutbah starts.
+خطبہ کب شروع ہوتا ہے۔
+
+khutbah time
+خطبے کا وقت
+
+Set it myself
+وقت خود لکھیں
+
+How times are worked out
+اوقات کیسے نکالے جاتے ہیں
+
+Used on days your timetable doesn’t cover, and when you travel.
+یہ ان دنوں کے لیے ہے جو آپ کے ٹائم ٹیبل میں نہیں، اور سفر کے لیے۔
+
+Closing before iqamah
+اقامت سے کتنا پہلے لاک ہو
+
+When you’ve said you’re going to the masjid.
+جب آپ نے کہا ہو کہ مسجد جانا ہے۔
+
+Getting there
+وہاں پہنچنے میں
+
+Hijri date
+ہجری تاریخ
+
+A moon sighting near you can be a day off.
+آپ کے ہاں چاند کی رویت سے ایک دن کا فرق ہو سکتا ہے۔
+
+Bedtime is counted back from getting up for Fajr.
+سونے کا وقت فجر پر اٹھنے کے وقت سے پیچھے گن کر نکالا جاتا ہے۔
+
+Small things from his day, offered in open time. You can always say not today.
+نبی کریم صلی اللہ علیہ وسلم کے دن کی چھوٹی چھوٹی باتیں، جو خالی وقت میں پیش کی جاتی ہیں۔ آپ جب چاہیں “آج نہیں” کہہ سکتے ہیں۔
+
+Shorter prayers, and joining them. On its own, it follows how far you are from your masjid.
+قصر نماز، اور نمازیں ملا کر پڑھنا۔ خودکار پر یہ دیکھتا ہے کہ آپ اپنی مسجد سے کتنی دور ہیں۔
+
+On its own
+خودکار
+
+Travelling
+سفر میں
+
+Never
+کبھی نہیں
+
+Before the adhan
+اذان سے پہلے
+
+Time to finish up and make wudu. Not for Fajr, when you may be asleep.
+کام سمیٹنے اور وضو کرنے کا وقت۔ فجر کے لیے نہیں، کہ شاید آپ سو رہے ہوں۔
+
+Reminders
+یاد دہانیاں
+
+The adhan
+اذان
+
+A notification when each prayer comes in
+ہر نماز کا وقت ہونے پر ایک نوٹیفکیشن
+
+Its sound
+اس کی آواز
+
+Pick any adhan saved on this phone
+اس فون میں محفوظ کوئی بھی اذان چنیں
+
+Leaving and starting
+نکلنا اور شروع کرنا
+
+When it’s time to go to class, or begin something
+جب کلاس کے لیے نکلنے یا کچھ شروع کرنے کا وقت ہو
+
+Send each prayer to Unload
+ہر نماز Unload کو بھیجیں
+
+A quiet notification your email forwarder can pick up
+ایک خاموش نوٹیفکیشن، جسے آپ کی ای میل آگے بھیجنے والی ایپ پکڑ سکتی ہے
+
+All day, not only at prayer.
+سارا دن، صرف نماز کے وقت نہیں۔
+
+Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work
+انسٹاگرام، یوٹیوب، فیس بک اور ٹک ٹاک کی سائٹ میں انہیں بند کرتا ہے۔ ان ایپس کا باقی حصہ چلتا رہتا ہے
+
+It goes by names inside those apps, so an update of theirs can break it.
+یہ ان ایپس کے اندر کے ناموں سے پہچانتا ہے، اس لیے ان کی کسی اپ ڈیٹ سے کام کرنا چھوڑ سکتا ہے۔
+
+Sites
+سائٹیں
+
+Closed in your browser, by the address bar.
+آپ کے براؤزر میں بند، ایڈریس بار دیکھ کر۔
+
+Keep it closed
+اسے بند رکھیں
+
+Type a site, like example.com
+کوئی سائٹ لکھیں، جیسے example.com
+
+Lowering the gaze
+نظر کی حفاظت
+
+Closes adult sites. Turning it off takes as long as you choose now, so it can’t happen in a weak minute. Nothing is counted or saved, not even that it closed something.
+فحش سائٹوں کو روکتی ہے۔ اسے بند کرنے میں اتنا ہی وقت لگے گا جتنا آپ ابھی چنیں گے، تاکہ یہ کسی کمزور لمحے میں بند نہ ہو جائے۔ نہ کچھ گنا جاتا ہے نہ محفوظ ہوتا ہے، یہ بھی نہیں کہ کسی سائٹ کو روکا گیا۔
+
+1 hour
+1 گھنٹہ
+
+3 days
+3 دن
+
+Turn it on
+آن کریں
+
+Turning it off will take {0}
+بند ہونے میں {0} کا وقت لگے گا
+
+an hour
+ایک گھنٹے
+
+{0} hours
+{0} گھنٹے
+
+On. May Allah make it easy.
+آن ہے۔ اللہ آسان فرمائے۔
+
+It’s on.
+یہ آن ہے۔
+
+Ask to turn it off
+بند کرنے کی درخواست کریں
+
+Takes {0}
+{0} کا وقت لگے گا
+
+It turns off {0}.
+یہ {0} بند ہو جائے گی۔
+
+Keep it on
+آن رہنے دیں
+
+For every app, not only the browser
+صرف براؤزر نہیں، ہر ایپ کے لیے
+
+Your phone’s private DNS can filter all of it
+آپ کے فون کا پرائیویٹ DNS یہ سب فلٹر کر سکتا ہے
+
+Filter the whole phone
+پورے فون پر فلٹر لگائیں
+
+In your phone’s settings, search for Private DNS, choose the hostname option, and type a family filter such as family.cloudflare-dns.com. It covers every app on any network. Zawiya doesn’t change this for you.
+اپنے فون کی سیٹنگز میں Private DNS تلاش کریں، ہوسٹ نیم والا آپشن چنیں، اور خاندان کے لیے بنا کوئی فلٹر لکھیں، جیسے family.cloudflare-dns.com۔ یہ ہر نیٹ ورک پر ہر ایپ کے لیے کام کرتا ہے۔ زاویہ یہ خود نہیں بدلتا۔
+
+Copy that address
+یہ ایڈریس کاپی کریں
+
+Copied.
+کاپی ہو گیا۔
+
+Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped.
+پوری طاقت پر۔ فون لاک ہو تو اسکرولنگ والی ایپس غائب ہو جاتی ہیں، اور زاویہ نہ ہٹایا جا سکتا ہے نہ زبردستی روکا جا سکتا ہے۔
+
+Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.
+سیٹنگز کے ان صفحوں سے روکتا ہے جہاں سے زاویہ بند ہو سکتا ہے۔ اسکرولنگ والی ایپس بھی غائب کرنی ہوں تو ایک بار فون کو کمپیوٹر سے جوڑیں اور گائیڈ دیکھ کر چلیں۔
+
+Turning it off again takes {0} hours
+دوبارہ بند کرنے میں {0} گھنٹے لگیں گے
+
+Turn on strict mode?
+سخت لاک آن کریں؟
+
+You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.
+آپ زاویہ کو فوراً بند نہیں کر سکیں گے۔ درخواست کے بعد {0} گھنٹے لگیں گے۔ کالز اور ہنگامی راستہ پھر بھی کام کریں گے۔
+
+Not now
+ابھی نہیں
+
+Turn it off now
+ابھی بند کریں
+
+The wait is over
+انتظار ختم ہوا
+
+The wait is over. Connect to the internet for a moment, so the time can be checked.
+انتظار ختم ہوا۔ ذرا دیر کے لیے انٹرنیٹ سے جڑیں، تاکہ وقت کی جانچ ہو سکے۔
+
+Turns off {0}. Come back then to confirm.
+{0} بند ہوگا۔ تب تصدیق کے لیے واپس آئیں۔
+
+Takes {0} hours
+{0} گھنٹے لگیں گے
+
+Hide scrolling apps completely
+اسکرولنگ والی ایپس پوری طرح چھپا دیں
+
+Off greys them out, which keeps their spot on your home screen
+بند ہو تو وہ بس دھندلی ہو جاتی ہیں، اور ہوم اسکرین پر ان کی جگہ برقرار رہتی ہے
+
+You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.
+آپ کے پاس {0} ہے۔ زاویہ اپنا نیا ورژن خود لگا سکتا ہے، اور آپ کا سب کچھ ویسے ہی رہتا ہے۔
+
+Zawiya closes for a few seconds, and tells you when it’s done.
+زاویہ چند سیکنڈ کے لیے بند ہوگا، اور مکمل ہونے پر آپ کو بتائے گا۔
+
+What’s new
+نیا کیا ہے
+
+Update now
+ابھی اپ ڈیٹ کریں
+
+Updating
+اپ ڈیٹ ہو رہا ہے
+
+Let Zawiya update itself
+زاویہ کو خود اپ ڈیٹ ہونے دیں
+
+Android asks for this once
+اینڈرائیڈ یہ ایک ہی بار پوچھتا ہے
+
+Look for a new version
+نیا ورژن دیکھیں
+
+On the project’s page
+پروجیکٹ کے صفحے پر
+
+Last looked {0}. {1}
+آخری بار دیکھا {0}۔ {1}
+
+Looking
+دیکھا جا رہا ہے
+
+Look twice a day
+دن میں دو بار دیکھے
+
+On Zawiya’s page on GitHub. It sends nothing about you
+زاویہ کے GitHub صفحے پر۔ آپ کے بارے میں کچھ نہیں بھیجتا
+
+Put it in without asking
+بغیر پوچھے لگا دے
+
+Never while the phone is closed, or while you’re in Zawiya
+فون لاک ہو یا آپ زاویہ میں ہوں تو کبھی نہیں
+
+Update from a file
+فائل سے اپ ڈیٹ کریں
+
+It only takes a version signed by Zawiya. Strict mode lets updates through, and still keeps Zawiya from being removed.
+یہ صرف وہی ورژن لیتا ہے جس پر زاویہ کی مہر ہو۔ سخت لاک اپ ڈیٹس کو آنے دیتا ہے، اور زاویہ کو ہٹانے سے پھر بھی روکتا ہے۔
+
+Plain numbers from things you started and finished here. Nothing else.
+ان کاموں کے سیدھے سادے اعداد جو آپ نے یہاں شروع اور ختم کیے۔ اور کچھ نہیں۔
+
+Not enough yet
+ابھی کافی نہیں
+
+You take about what you plan
+آپ کو تقریباً اتنا ہی وقت لگتا ہے جتنا سوچتے ہیں
+
+Things take you {0} times what you plan
+آپ کے کام اندازے کا {0} گنا وقت لیتے ہیں
+
+It’s timed {0}. After {1}, it starts sizing your day from them. Tap a task and choose Start to time it.
+اب تک وقت ناپا گیا: {0}۔ {1} پورے ہوں تو یہ اسی حساب سے آپ کا دن بنانے لگے گا۔ وقت ناپنے کے لیے کسی کام کو دبائیں اور “شروع کریں” چنیں۔
+
+So your day gives each one that much room. It goes by the middle of your last {0}.
+اس لیے آپ کے دن میں ہر کام کو اتنی ہی جگہ ملتی ہے۔ یہ آپ کے پچھلے {0} کاموں کی درمیانی مقدار دیکھتا ہے۔
+
+Your last ones
+آپ کے پچھلے کام
+
+Planned {0}
+اندازہ {0}
+
+Took {0}
+لگے {0}
+
+Forget all of it
+یہ سب بھلا دیں
+
+Forget what it learned?
+جو سیکھا، سب بھلا دیں؟
+
+Your day goes back to the lengths you type.
+آپ کا دن پھر اسی وقت پر چلے گا جو آپ لکھتے ہیں۔
+
+Forget it
+بھلا دیں
+
+It’s all on this phone. A copy is a plain file, so keep it somewhere private. It includes your calendar links.
+سب کچھ اسی فون پر ہے۔ کاپی ایک سادہ فائل ہوتی ہے، اس لیے اسے کسی محفوظ جگہ رکھیں۔ اس میں آپ کے کیلنڈر کے لنک بھی ہوتے ہیں۔
+
+Save a copy
+کاپی محفوظ کریں
+
+Prayers, habits, tasks, places, everything
+نمازیں، معمولات، کام، جگہیں، سب کچھ
+
+Bring a copy back
+کاپی واپس لائیں
+
+For a new phone. It replaces what’s here
+نئے فون کے لیے۔ جو یہاں ہے اس کی جگہ لے لے گی
+
+Send today to another calendar
+آج کا دن کسی اور کیلنڈر میں بھیجیں
+
+A file any calendar app can open
+ایسی فائل جو کوئی بھی کیلنڈر ایپ کھول سکے
+
+The lights address, strict mode and lowering the gaze aren’t in a copy.
+بتیوں کا ایڈریس، سخت لاک اور نظر کی حفاظت کاپی میں شامل نہیں۔
+
+Lights
+بتیاں
+
+Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.
+یہ Home Assistant کے ذریعے چلتی ہیں۔ نماز کا وقت ختم ہونے لگے تو رنگ بدلتی ہیں، اور نماز پڑھ لینے پر واپس ویسی ہو جاتی ہیں۔
+
+Webhook address
+ویب ہُک کا ایڈریس
+
+Save and test
+محفوظ کر کے آزمائیں
+
+Start with http:// or https://
+شروع میں http یا https لکھیں
+
+Lights are off.
+بتیاں بند ہیں۔
+
+The guide has the file to add on the Home Assistant side.
+گائیڈ میں وہ فائل ہے جو Home Assistant میں شامل کرنی ہے۔
+
+{0}, {1} today
+{0}، آج {1}
+
+This looks like scrolling
+یہ اسکرولنگ لگ رہی ہے
+
+You said {0}. What is it really?
+آپ نے کہا تھا: {0}۔ اصل میں کیا ہو رہا ہے؟
+
+something else
+کچھ اور
+
+Still at it?
+ابھی تک جاری ہے؟
+
+That’s {0} of {1}.
+{1}: اب تک {0}۔
+
+What are you doing?
+آپ کیا کر رہے ہیں؟
+
+Yes, {0}
+جی ہاں، {0}
+
+# of more minute
+1 منٹ اور | # منٹ اور
+
+# of minute
+1 منٹ | # منٹ
+
+Closes the phone for {0}
+فون {0} کے لیے لاک ہو جائے گا
+
+I’m done
+میرا کام ہو گیا
+
+Never mind
+رہنے دیں
+
+You wanted this one closed
+آپ اسے بند رکھنا چاہتے تھے
+
+A pause
+ذرا ٹھہریں
+
+It’s on the list you made.
+یہ آپ کی بنائی ہوئی فہرست میں ہے۔
+
+Breathe once. This isn’t saved anywhere.
+ایک گہری سانس لیں۔ یہ کہیں محفوظ نہیں ہوتا۔
+
+Open the Quran
+قرآن کھولیں
+
+From your day
+آپ کے دن سے
+
+Go home
+ہوم اسکرین
+
+texting {0}
+{0} سے میسج پر بات
+
+Who are you texting?
+آپ کس سے بات کر رہے ہیں؟
+
+Saves the name and the minutes. Never the messages.
+صرف نام اور منٹ محفوظ ہوتے ہیں۔ میسج کبھی نہیں۔
+
+Name
+نام
+
+Type a name
+نام لکھیں
+
+{0} today
+آج {0}
+
+# of time
+1 بار | # بار
+
+Start, {0} minutes
+شروع کریں، {0} منٹ
+
+I’m just scrolling through chats
+بس چیٹس میں اسکرولنگ ہو رہی ہے
+
+Where are you?
+آپ کہاں ہیں؟
+
+Zawiya builds the day around the prayers, so it starts with where you pray. This stays on your phone, and nothing closes until it knows.
+زاویہ دن کو نمازوں کے گرد بناتا ہے، اس لیے بات یہیں سے شروع ہوتی ہے کہ آپ نماز کہاں پڑھتے ہیں۔ یہ آپ کے فون ہی میں رہتا ہے، اور جب تک یہ معلوم نہ ہو کچھ لاک نہیں ہوتا۔
+
+Use my location
+میری لوکیشن استعمال کریں
+
+Add my masjid instead
+اس کی جگہ میری مسجد شامل کریں
+
+By name, link or numbers
+نام، لنک یا نمبروں سے
+
+What else it needs
+اسے اور کیا چاہیے
+
+Week before
+پچھلا ہفتہ
+
+Week after
+اگلا ہفتہ
+
+# of event
+1 مصروفیت | # مصروفیات
+
+, something due
+، کسی کام کی آخری تاریخ
+
+Not praying these days
+ان دنوں نماز نہیں ہے
+
+Nothing closes for prayer, and nothing is owed
+نماز کے لیے کچھ لاک نہیں ہوتا، اور کوئی نماز ذمے نہیں
+
+I’m praying again
+میں نماز دوبارہ شروع کر رہی ہوں
+
+Make it yours
+اسے اپنا بنائیں
+
+Open
+کھولیں
+
+You’re travelling
+آپ سفر میں ہیں
+
+Four rakat become two, and you can join prayers
+چار رکعت دو ہو جاتی ہیں، اور نمازیں ملائی جا سکتی ہیں
+
+How
+کیسے
+
+See
+دیکھیں
+
+Today is over by {0}
+آج گنجائش سے {0} زیادہ کام ہے
+
+Moving {0} makes it fit
+{0} کو آگے کر دیں تو سب پورا آ جائے گا
+
+Move
+آگے کریں
+
+Moved to tomorrow.
+کل پر کر دیا۔
+
+Undo
+واپس کریں
+
+“{0}” looks stale
+“{0}” پرانا لگتا ہے
+
+{0} things look finished or copied
+{0} چیزیں ہو چکی یا دہرائی ہوئی لگتی ہیں
+
+Clean them out so the day is real
+انہیں ہٹا دیں تاکہ دن میں صرف اصل کام رہیں
+
+Look
+دیکھیں
+
+Praying on the road
+سفر میں نماز
+
+Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.
+ظہر، عصر اور عشاء دو رکعت ہیں۔ فجر دو اور مغرب تین ہی رہتی ہیں۔ سفر جاری ہو تو ظہر کو عصر کے ساتھ، یا مغرب کو عشاء کے ساتھ، دونوں میں سے کسی ایک کے وقت میں ملا لیں۔ جب نبی کریم صلی اللہ علیہ وسلم کہیں ٹھہرے ہوتے تو ہر نماز اس کے اپنے وقت پر پڑھتے تھے۔
+
+Scholars differ on how long a stay still counts as travel. Ask yours.
+کتنے دن ٹھہرنے تک سفر شمار ہوتا ہے، اس میں علماء کا اختلاف ہے۔ اپنے عالم سے پوچھ لیں۔
+
+I’m not travelling
+میں سفر میں نہیں ہوں
+
+Until you’re home again
+جب تک آپ دوبارہ گھر نہ پہنچیں
+
+In bed by {0}, up at {1}. He slept early, for the end of the night.
+{0} تک بستر پر، {1} پر اٹھنا۔ نبی کریم صلی اللہ علیہ وسلم جلد سو جاتے تھے، تاکہ رات کے آخری حصے میں اٹھیں۔
+
+Tomorrow
+کل
+
+I have to work tonight
+آج رات کام کرنا ہے
+
+Bedtime moved two hours. Fajr didn’t.
+سونے کا وقت دو گھنٹے آگے ہو گیا۔ فجر کا نہیں۔
+
+Due today
+آج آخری دن
+
+Due {0}.
+آخری تاریخ {0}۔
+
+Make it a task
+اسے کام بنا لیں
+
+So the day finds time for it
+تاکہ دن میں اس کے لیے وقت نکلے
+
+Clear it
+ہٹا دیں
+
+Already handed in, or not yours
+پہلے ہی جمع ہو چکا، یا آپ کا نہیں
+
+Morning {0}
+صبح {0}
+
+Sunrise
+سورج نکلنا
+
+Khutbah
+خطبہ
+
+{0} in {1}
+{1} میں {0}
+
+under a minute
+ایک منٹ سے کم
+
+At the masjid
+مسجد میں
+
+Prayed
+پڑھ لی
+
+Prayed late
+دیر سے پڑھی
+
+Missed. Pray it when you can
+رہ گئی۔ جب ہو سکے پڑھ لیں
+
+You’re there
+آپ پہنچ گئے ہیں
+
+Before you started here
+آپ کے یہاں شروع کرنے سے پہلے کی
+
+Joining it with the next one
+اگلی نماز کے ساتھ ملا کر
+
+or
+یا
+
+Until {0}
+{0} تک
+
+At home
+گھر پر
+
+Iqamah about
+اقامت تقریباً
+
+Pray {0}
+{0} پڑھیں
+
+Adhan at {0}. {1}.
+اذان {0} پر۔ {1}۔
+
+I prayed it at the masjid
+میں نے مسجد میں پڑھ لی
+
+{0} at the masjid.
+{0} کی نماز مسجد میں۔
+
+I prayed it at home
+میں نے گھر پر پڑھ لی
+
+You’re saying this before Allah
+آپ یہ بات اللہ کے سامنے کہہ رہے ہیں
+
+{0}, prayed.
+{0} کی نماز پڑھ لی۔
+
+I missed it
+مجھ سے رہ گئی
+
+No shame in writing it down
+لکھ لینے میں کوئی شرم نہیں
+
+Written down. Make it up when you can.
+لکھ لیا۔ جب ہو سکے قضا پڑھ لیں۔
+
+I haven’t prayed it yet
+میں نے ابھی نہیں پڑھی
+
+Takes the log off
+ریکارڈ سے ہٹ جائے گی
+
+Taken off.
+ہٹا دی۔
+
+Adhkar after it
+اس کے بعد کے اذکار
+
+Longer after this one
+اس نماز کے بعد کچھ لمبے
+
+I prayed one make up {0} too
+میں نے {0} کی ایک قضا بھی پڑھی
+
+One less. {0} left.
+ایک کم ہوئی۔ {0} باقی۔
+
+Wudu
+وضو
+
+Since {0}
+{0} سے
+
+Tap when you have it
+وضو ہو تو دبائیں
+
+That day isn’t here yet.
+وہ دن ابھی آیا نہیں۔
+
+{0}{1}Optional, always.
+{0}{1}یہ ہمیشہ اختیاری ہے۔
+
+Source for this one: {0}
+اس کا حوالہ: {0}
+
+Set an alarm for {0}
+{0} کا الارم لگائیں
+
+No clock app could take that.
+گھڑی کی کوئی ایپ یہ الارم نہیں لگا سکی۔
+
+Started {0}
+شروع: {0}
+
+Now
+ابھی
+
+Asleep, then {0}
+نیند، پھر {0}
+
+Eid
+عید
+
+Iftar
+افطار
+
+, due today
+، آج آخری دن
+
+, due tomorrow
+، کل تک
+
+, was due {0}
+، {0} کو ہونا تھا
+
+, due {0}
+، {0} تک
+
+Done: {0}
+ہو گیا: {0}
+
+Now, until {0}
+ابھی، {0} تک
+
+{0} to {1}
+{0} تا {1}
+
+. You went
+۔ جانا ہو گیا
+
+. Skipped
+۔ رہنے دیا
+
+. Didn’t happen
+۔ نہیں ہوا
+
+{0} to {1}. {2}
+{0} تا {1}۔ {2}
+
+Later today
+آج بعد میں
+
+The next open time, clear of every prayer
+اگلا خالی وقت، ہر نماز سے ہٹ کر
+
+There’s no open time left today.
+آج کوئی خالی وقت نہیں بچا۔
+
+Moved to {0}.
+{0} پر کر دیا۔
+
+I went
+جانا ہو گیا
+
+Skip it today
+آج رہنے دیں
+
+Change this lock-in
+یہ وعدہ بدلیں
+
+Days, time, place
+دن، وقت، جگہ
+
+Not today
+آج نہیں
+
+Due this day
+اس دن تک کے کام
+
+Not on today
+آج کے دن میں نہیں
+
+Each one moves up when there’s room.
+جگہ بنتے ہی ہر ایک اوپر آ جاتا ہے۔
+
+And {0} more
+اور مزید {0}
+
+Put back
+واپس لائیں
+
+Done
+ہو گیا
+
+Cleared
+ہٹائے ہوئے
+
+Already done
+پہلے ہو چکا
+
+Not real
+اصل کام نہیں
+
+Not needed
+ضرورت نہیں
+
+Fill your day
+اپنا دن بھریں
+
+Add what you need to do, or bring in your calendars. Zawiya fits it all around the prayers.
+جو کرنا ہے شامل کریں، یا اپنے کیلنڈر لے آئیں۔ زاویہ سب کو نمازوں کے گرد جگہ دیتا ہے۔
+
+Add something
+کچھ شامل کریں
+
+Emergency exit
+ہنگامی راستہ
+
+Which one is your {0} app?
+آپ {0} کے لیے کون سی ایپ استعمال کرتے ہیں؟
+
+Zawiya remembers it. You can change it under Apps.
+زاویہ یاد رکھے گا۔ آپ اسے ایپس میں جا کر بدل سکتے ہیں۔
+
+Masjid or home?
+مسجد یا گھر؟
+
+Which khutbah are you going to?
+آپ کو کون سے خطبے میں جانا ہے؟
+
+Khutbah at {0}
+خطبہ {0} پر
+
+about
+تقریباً
+
+Iqamah in {0}
+{0} میں اقامت
+
+Iqamah was {0}
+اقامت {0} پر ہو چکی
+
+Adhan {0} {1}. Iqamah is at {2}{3}.
+اذان {1} پر {0}۔ اقامت {2}{3} پر ہے۔
+
+Going to the masjid
+مسجد جانا ہے
+
+Praying Dhuhr at home
+گھر پر ظہر پڑھنی ہے
+
+Praying at home
+گھر پر پڑھنی ہے
+
+Phone closes at the adhan until you’ve prayed
+فون اذان سے لے کر نماز پڑھنے تک لاک رہے گا
+
+Phone stays closed until you’ve prayed
+نماز پڑھنے تک فون لاک رہے گا
+
+Phone stays closed until you get there
+وہاں پہنچنے تک فون لاک رہے گا
+
+Phone closes at {0} until you get there
+فون {0} پر لاک ہوگا، وہاں پہنچنے تک
+
+{0} is at {1}. Your phone opens when you get there.
+{0} {1} پر ہے۔ وہاں پہنچتے ہی آپ کا فون کھل جائے گا۔
+
+It has started
+شروع ہو چکا
+
+Finding you
+جگہ ڈھونڈی جا رہی ہے
+
+Directions
+راستہ دیکھیں
+
+GPS can’t confirm you’re there. If you are, hold this.
+یہ تصدیق GPS سے نہیں ہو پا رہی کہ آپ وہاں ہیں۔ اگر ہیں تو اسے دبائے رکھیں۔
+
+Wallahi, I’m at the masjid
+واللہ، میں مسجد میں ہوں
+
+I’m praying at home instead
+نہیں، گھر پر پڑھنی ہے
+
+{0} away
+{0} دور
+
+Its time ended at {0}
+اس کا وقت {0} پر ختم ہو گیا
+
+Adhan was {0}
+اذان {0} پر ہو چکی
+
+Pray it now, then carry on with your day.
+ابھی پڑھ لیں، پھر اپنا دن آگے بڑھائیں۔
+
+You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed.
+آپ سفر میں ہیں، اس لیے دو رکعت۔ نماز پڑھتے ہی آپ کا فون کھل جائے گا۔
+
+Your phone stays closed until you’ve prayed.
+نماز پڑھنے تک آپ کا فون لاک رہے گا۔
+
+You can confirm from {0}.
+آپ {0} سے تصدیق کر سکتے ہیں۔
+
+You’re swearing by Allah, so only hold this once it’s true.
+یہ اللہ کی قسم ہے، اس لیے اسے تبھی دبائے رکھیں جب بات سچ ہو۔
+
+Wallahi, I have prayed {0}
+واللہ، میں نے {0} کی نماز پڑھ لی
+
+Wallahi, {0} and {1} together
+واللہ، {0} اور {1} ملا کر پڑھ لیں
+
+I’ll join it with {0}
+اسے {0} کے ساتھ ملا کر پڑھنا ہے
+
+I’m going to the masjid instead
+نہیں، مسجد جانا ہے
+
+You have wudu.
+آپ کا وضو ہے۔
+
+Make wudu first.
+پہلے وضو کر لیں۔
+
+I lost it
+ٹوٹ گیا
+
+I have it
+وضو ہے
+
+It starts at {0}.
+یہ {0} پر شروع ہے۔
+
+It started at {0}.
+یہ {0} پر شروع ہو چکا۔
+
+{0} Your phone opens when you get to {1}, or at {2}.
+{0} آپ کا فون {1} پہنچنے پر کھل جائے گا، یا {2} پر۔
+
+I’m at {0}
+میں {0} پر ہوں
+
+Moves it to the next open time, clear of every prayer
+اسے اگلے خالی وقت پر لے جاتا ہے، ہر نماز سے ہٹ کر
+
+Not going today? Hold this.
+آج نہیں جانا؟ اسے دبائے رکھیں۔
+
+You closed the phone to work on this. It opens at {0}.
+آپ نے اس کام کے لیے فون لاک کیا ہے۔ یہ {0} پر کھل جائے گا۔
+
+It’s done
+یہ ہو گیا
+
+Stopping early? Hold this.
+ابھی سے رکنا ہے؟ اسے دبائے رکھیں۔
+
+Open my phone
+میرا فون کھولیں
+
+Closed until {0}
+{0} تک لاک ہے
+
+You said doom scrolling. Here’s what this time could be instead.
+آپ نے بے مقصد اسکرولنگ کہا تھا۔ اس وقت میں یہ بھی ہو سکتا ہے۔
+
+Time with someone near you
+کسی قریبی کے ساتھ وقت
+
+What do you need?
+آپ کو کیا چاہیے؟
+
+Phone calls always work, no exit needed. For anything else, wait {0} and the phone opens for 10.
+فون کال ہر وقت ہو سکتی ہے، اس کے لیے ہنگامی راستہ نہیں چاہیے۔ کسی اور چیز کے لیے {0} انتظار کریں، پھر فون 10 منٹ کے لیے کھل جائے گا۔
+
+Something urgent
+کوئی فوری بات
+
+Work or school
+کام یا اسکول
+
+I’m travelling
+میں سفر میں ہوں
+
+I just want my phone
+بس اپنا فون چاہیے
+
+Keep this screen open. The wait doubles each time you use it today.
+یہ اسکرین کھلی رکھیں۔ آج جتنی بار اسے استعمال کریں گے، انتظار ہر بار دگنا ہوتا جائے گا۔
+
+Stay closed
+لاک رہنے دیں
+
+Day
+دن
+
+Phone
+فون
+
+Apps
+ایپس
+
+Deprecated in Java
+جاوا میں اب استعمال نہیں ہوتا
+
+Turn on the prayer lock
+نماز لاک آن کریں
+
+In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done
+سیٹنگز میں ایکسیسبیلٹی (Accessibility) کھولیں، وہاں Zawiya prayer lock پر جا کر اسے آن کریں۔ اس کے بغیر کچھ لاک نہیں ہوگا
+
+Allow precise location
+بالکل درست لوکیشن کی اجازت دیں
+
+So the phone opens when you reach the masjid
+تاکہ مسجد پہنچتے ہی فون کھل جائے
+
+Allow location all the time
+ہر وقت لوکیشن کی اجازت دیں
+
+The lock checks from the background, only on the way somewhere and once in a while for prayer times
+لاک پس منظر میں دیکھتا ہے، صرف کہیں جاتے ہوئے، اور نماز کے اوقات کے لیے کبھی کبھار
+
+Allow notifications
+نوٹیفکیشن کی اجازت دیں
+
+For the adhan, leaving for class, and the day’s report
+اذان، کلاس کے لیے نکلنے، اور دن کی رپورٹ کے لیے
+
+One switch in the phone’s settings. After that, newer versions go in from the phone alone
+فون کی سیٹنگز میں بس ایک بٹن۔ اس کے بعد نئے ورژن فون ہی سے لگ جاتے ہیں
+
+Keep it from being put to sleep
+اسے سونے نہ دیں
+
+Some phones stop apps to save battery, and then the adhan and the lock come late or not at all
+کچھ فون بیٹری بچانے کے لیے ایپس روک دیتے ہیں، پھر اذان اور لاک دیر سے آتے ہیں یا آتے ہی نہیں
+
+Check your prayer times
+اپنے نماز کے اوقات دیکھ لیں
+
+Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr
+آپ کی جگہ کے لیے {0} پر رکھا گیا ہے۔ اپنی مسجد کے اوقات سے ملا لیں، اور اپنی عصر کا وقت چنیں
+
+Add your masjid
+اپنی مسجد شامل کریں
+
+For iqamah times, and for opening the phone when you arrive
+اقامت کے اوقات کے لیے، اور پہنچنے پر فون کھولنے کے لیے
+
+Bring in your calendars
+اپنے کیلنڈر لے آئیں
+
+Classes, meetings and deadlines, from your phone or any calendar link
+کلاسیں، ملاقاتیں اور آخری تاریخیں، آپ کے فون سے یا کیلنڈر کے کسی لنک سے
+
+Say which app is which
+بتائیں کون سی ایپ کس کام کی ہے
+
+Your Quran, maps and clock, so the right one opens
+آپ کا قرآن، نقشے اور گھڑی، تاکہ صحیح ایپ کھلے
+
+Checking that file
+فائل دیکھی جا رہی ہے
+
+Brought in {0} from Unload.
+کام Unload سے آ گئے: {0}۔
+
+# of task
+1 کام | # کام
+
+There was nothing in that.
+اس میں کچھ نہیں تھا۔
+
+Zawiya couldn’t read that file.
+زاویہ یہ فائل نہیں پڑھ سکا۔
+
+Checking that calendar
+کیلنڈر دیکھا جا رہا ہے
+
+Brought in {0}.
+شامل ہو گئے: {0}۔
+
+A list with one task on each line.
+ایک فہرست، جس کی ہر سطر میں ایک کام ہو۔
+
+Choose the file
+فائل چنیں
+
+Paste what I copied
+جو کاپی کیا ہے وہ پیسٹ کریں
+
+Timetable covers through {0}.
+ٹائم ٹیبل {0} تک کا ہے۔
+
+That file isn’t a masjid timetable.
+یہ فائل مسجد کا ٹائم ٹیبل نہیں۔
+
+Saved.
+محفوظ ہو گیا۔
+
+Couldn’t save it there.
+وہاں محفوظ نہیں ہو سکا۔
+
+Replace everything with this copy?
+سب کچھ اس کاپی سے بدل دیں؟
+
+What’s on this phone now goes away, and the copy takes its place.
+جو اس فون میں ابھی ہے وہ ختم ہو جائے گا، اور یہ کاپی اس کی جگہ لے لے گی۔
+
+Replace
+بدل دیں
+
+It’s all back.
+سب کچھ واپس آ گیا۔
+
+That isn’t a Zawiya copy. Nothing changed.
+یہ زاویہ کی کاپی نہیں۔ کچھ نہیں بدلا۔
+
+Couldn’t find you. Try again by a window, or add your masjid.
+آپ کی جگہ معلوم نہیں ہو سکی۔ کھڑکی کے پاس دوبارہ کوشش کریں، یا اپنی مسجد شامل کریں۔
+
+Got it. Check the times against your masjid’s.
+مل گئی۔ اوقات اپنی مسجد کے اوقات سے ملا کر دیکھ لیں۔
+
+Zawiya is made with the people who use it. Everything sent here is read, and the best of it gets built.
+زاویہ ان لوگوں کے ساتھ مل کر بنتا ہے جو اسے استعمال کرتے ہیں۔ یہاں بھیجی گئی ہر بات پڑھی جاتی ہے، اور سب سے اچھی باتیں اس میں شامل ہوتی ہیں۔
+
+Send it
+بھیج دیں
+
+Opens GitHub with this written in. It needs a free account
+یہ GitHub کھولتا ہے، آپ کی لکھی بات ساتھ لے کر۔ وہاں مفت اکاؤنٹ چاہیے
+
+Write something first
+پہلے کچھ لکھیں
+
+Anyone can read what’s posted there, so leave out names and anything private.{0}
+وہاں جو لکھا جائے اسے کوئی بھی پڑھ سکتا ہے، اس لیے نام اور کوئی نجی بات نہ لکھیں۔{0}
+
+Your phone’s model and Zawiya’s version go with it, and you can take them out before posting.
+آپ کے فون کا ماڈل اور زاویہ کا ورژن ساتھ جاتے ہیں، آپ پوسٹ کرنے سے پہلے انہیں ہٹا سکتے ہیں۔
+
+Vote on what’s next
+آگے کیا بنے، ووٹ دیں
+
+Ideas from other people, most wanted first
+دوسرے لوگوں کے خیالات، جو سب سے زیادہ مانگے گئے وہ پہلے
+
+Zawiya is written in English, and people who speak the others put it into them.
+زاویہ انگریزی میں لکھا جاتا ہے، اور دوسری زبانیں بولنے والے اسے اپنی زبان میں لاتے ہیں۔
+
+Not checked by a native speaker yet
+ابھی کسی اہلِ زبان نے نہیں دیکھا
+
+Anything that isn’t translated yet shows in English. The Arabic of every dua and hadith is the same in all of them.
+جس چیز کا ترجمہ ابھی نہیں ہوا وہ انگریزی میں نظر آتی ہے۔ ہر دعا اور حدیث کی عربی سب زبانوں میں ایک ہی ہے۔
+
+Fix a translation
+ترجمہ ٹھیک کریں
+
+Opens the word files on GitHub
+الفاظ کی فائلیں GitHub پر کھولتا ہے
+
+The day built around the five prayers. {0}.
+پانچ نمازوں کے گرد بنا ہوا دن۔ {0}۔
+
+Free, all of it
+سارا کا سارا مفت
+
+Nothing to buy, now or later, and no ads.
+نہ ابھی کچھ خریدنا ہے نہ بعد میں، اور کوئی اشتہار نہیں۔
+
+Yours alone
+صرف آپ کا
+
+No account, and nothing about you is collected. What you put in stays on this phone.
+کوئی اکاؤنٹ نہیں، اور آپ کے بارے میں کچھ جمع نہیں کیا جاتا۔ آپ جو لکھتے ہیں وہ اسی فون پر رہتا ہے۔
+
+Anyone can read how it works, change it, or make their own from it.
+کوئی بھی دیکھ سکتا ہے کہ یہ کیسے کام کرتا ہے، اسے بدل سکتا ہے، یا اس سے اپنی ایپ بنا سکتا ہے۔
+
+Why it asks for so much
+یہ اتنی اجازتیں کیوں مانگتا ہے
+
+Accessibility
+ایکسیسبیلٹی
+
+To see which app is open, so it can close the phone at prayer time. It never reads or saves your messages.
+یہ دیکھنے کے لیے کہ کون سی ایپ کھلی ہے، تاکہ نماز کے وقت فون لاک کر سکے۔ یہ آپ کے میسج نہ کبھی پڑھتا ہے نہ محفوظ کرتا ہے۔
+
+Location, all the time
+لوکیشن، ہر وقت
+
+To know you reached the masjid, and to follow you when you travel. It isn’t sent anywhere.
+یہ جاننے کے لیے کہ آپ مسجد پہنچ گئے، اور سفر میں آپ کے ساتھ رہنے کے لیے۔ یہ کہیں نہیں بھیجی جاتی۔
+
+Internet
+انٹرنیٹ
+
+To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.
+تاکہ GitHub پر نئے ورژن دیکھے، آپ کے دیے ہوئے کیلنڈر کے لنک پڑھے، اور اگر آپ بتیاں جوڑیں تو ان تک پہنچے۔
+
+Look inside
+اندر جھانکیں
+
+The code
+کوڈ
+
+On GitHub, for anyone to check
+یہ GitHub پر ہے، کوئی بھی جانچ سکتا ہے
+
+What’s reviewed
+کیا جانچا گیا ہے
+
+Where the texts came from, and what a scholar has checked
+متن کہاں سے آئے، اور کسی عالم نے کیا دیکھا ہے
+
+Privacy
+رازداری
+
+Everything it touches, in plain words
+یہ جس جس چیز کو چھوتا ہے، سادہ لفظوں میں
+
+With thanks to
+ان سب کا شکریہ
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Amiri and Alexandria.
+قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر Amiri اور Alexandria فونٹ میں ہے۔
+
+No browser here, so the link is copied.
+یہاں کوئی براؤزر نہیں، اس لیے لنک کاپی کر دیا گیا۔
+
+Open Zawiya to set your place
+اپنی جگہ طے کرنے کے لیے زاویہ کھولیں
+
+Now: {0}
+ابھی: {0}
+
+Phone today
+آج فون پر
+
+Yesterday
+گزشتہ کل
+
+Day before
+پچھلا دن
+
+Day after
+اگلا دن
+
+Nothing yet.
+ابھی کچھ نہیں۔
+
+{0} on it, {1}.
+فون پر {0}، {1}۔
+
+none of it lost to scrolling
+اسکرولنگ کی نذر کچھ نہیں ہوا
+
+{0} lost to scrolling
+اسکرولنگ کی نذر {0}
+
+Coral means more than half was scrolling.
+مرجانی رنگ کا مطلب ہے کہ آدھے سے زیادہ وقت اسکرولنگ میں گیا۔
+
+Most of the scrolling was {0}.
+زیادہ تر اسکرولنگ {0} ہوئی۔
+
+That time could have been any one of these:
+اس وقت میں ان میں سے کوئی ایک چیز ہو سکتی تھی:
+
+Who you texted
+آپ نے کس کس کو میسج کیا
+
+What you said it was for
+آپ نے کس کام کے لیے کہا تھا
+
+Phone closed
+فون لاک
+
+You used the emergency exit {0}.
+آپ نے ہنگامی راستہ {0} استعمال کیا۔
+
+Copy this day for Unload
+یہ دن Unload کے لیے کاپی کریں
+
+Copied. Paste it into Unload’s brain dump.
+کاپی ہو گیا۔ اسے Unload کے brain dump میں پیسٹ کریں۔
+
+A new place
+ایک نئی جگہ
+
+What do you call it?
+آپ اسے کیا کہتے ہیں؟
+
+Address, name, or 33.42, -111.93
+پتہ، نام، یا 33.42, -111.93
+
+Give it a name
+اسے نام دیں
+
+I’m there now
+میں ابھی وہیں ہوں
+
+Saves this exact spot
+بالکل یہی جگہ محفوظ کرتا ہے
+
+Give it a name first
+پہلے اسے نام دیں
+
+Getting your location
+آپ کی لوکیشن لی جا رہی ہے
+
+Couldn’t get a sharp enough fix. Try near a window, or search instead.
+جگہ ٹھیک سے معلوم نہیں ہو سکی۔ کھڑکی کے پاس کوشش کریں، یا اس کے بجائے تلاش کریں۔
+
+Or look it up
+یا اسے تلاش کریں
+
+Type a place
+کوئی جگہ لکھیں
+
+This phone can’t search for places. Paste its numbers from your maps app instead.
+یہ فون جگہیں تلاش نہیں کر سکتا۔ اس کے بجائے نقشوں کی ایپ سے اس کے نمبر یہاں پیسٹ کریں۔
+
+Nothing found. Add the city, or paste its numbers from your maps app.
+کچھ نہیں ملا۔ شہر کا نام بھی لکھیں، یا نقشوں کی ایپ سے اس کے نمبر پیسٹ کریں۔
+
+Search
+تلاش کریں
+
+Every day
+ہر روز
+
+best time that day
+اس دن کا بہترین وقت
+
+Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.
+وہ جگہیں جہاں پہنچنے کا آپ خود سے وعدہ کرتے ہیں۔ نکلنے کا وقت ہو تو فون لاک ہو جاتا ہے، جب تک آپ پہنچ نہ جائیں۔ نماز ہمیشہ پہلے ہے۔
+
+The gym is a good first one
+پہلا وعدہ جم کا ہو تو اچھا ہے
+
+Save where it is, pick your days, and Zawiya finds a time that’s clear of every prayer and class.
+وہ جگہ محفوظ کریں، دن چنیں، اور زاویہ ایسا وقت ڈھونڈ لے گا جو ہر نماز اور کلاس سے ہٹ کر ہو۔
+
+Place removed
+جگہ ہٹا دی گئی
+
+. Phone stays open
+۔ فون کھلا رہتا ہے
+
+Add one
+ایک شامل کریں
+
+Last 30 days
+پچھلے 30 دن
+
+Went {0}, skipped {1}
+{0} گئے، {1} بار رہنے دیا
+
+Classes and meetings
+کلاسیں اور ملاقاتیں
+
+These close the phone until you arrive too.
+یہ بھی آپ کے پہنچنے تک فون لاک رکھتی ہیں۔
+
+Stop
+روک دیں
+
+Your places
+آپ کی جگہیں
+
+Opens the phone within {0}
+{0} کے اندر آتے ہی فون کھل جاتا ہے
+
+Moves it to this exact spot
+اسے بالکل اسی جگہ پر لے آتا ہے
+
+Couldn’t get a sharp enough fix.
+جگہ ٹھیک سے معلوم نہیں ہو سکی۔
+
+Open from further away
+اور دور سے کھلے
+
+For a big building or a parking lot. Now {0}
+بڑی عمارت یا پارکنگ کے لیے۔ ابھی {0}
+
+Lock-ins there stop too
+وہاں کے پکے وعدے بھی رک جائیں گے
+
+Where do you need to be?
+آپ کو کہاں پہنچنا ہے؟
+
+Change it
+بدلیں
+
+Pause it
+کچھ دیر روک دیں
+
+Turn it back on
+دوبارہ آن کریں
+
+Remove it
+ہٹا دیں
+
+What is it?
+یہ کیا ہے؟
+
+What’s at {0}?
+{0} پر کیا ہے؟
+
+Which days?
+کون سے دن؟
+
+One time
+ایک بار
+
+Every week
+ہر ہفتے
+
+days from now
+دن بعد
+
+What time?
+کس وقت؟
+
+A set time
+طے شدہ وقت
+
+Zawiya finds it
+زاویہ خود ڈھونڈے
+
+Any
+کبھی بھی
+
+Prayer moves it if they meet
+نماز سے ٹکرائے تو یہ آگے پیچھے ہو جائے گا
+
+How long are you there?
+وہاں کتنی دیر رہنا ہے؟
+
+How long to get there?
+پہنچنے میں کتنی دیر لگتی ہے؟
+
+Close the phone until I’m there
+وہاں پہنچنے تک فون لاک رکھیں
+
+Emergency exit still works
+ہنگامی راستہ پھر بھی کام کرے گا
+
+Lock it in
+پکا کریں
+
+Save
+محفوظ کریں
+
+Pick at least one day.
+کم از کم ایک دن چنیں۔
+
+There’s no room for it {0}. Try a shorter time.
+{0} کے دن اس کی گنجائش نہیں۔ کم وقت آزمائیں۔
+
+{0} is {1} at {2}.{3}
+{0}: {1} کے دن {2} پر۔{3}
+
+Your masjid
+آپ کی مسجد
+
+Its name
+اس کا نام
+
+{0} is saved.
+مسجد محفوظ ہو گئی: {0}۔
+
+Moves it to this exact spot, sharper than the map
+اسے بالکل اسی جگہ پر لے آتا ہے، نقشے سے زیادہ درست
+
+Couldn’t get a sharp enough fix. Try near a window or outside.
+جگہ ٹھیک سے معلوم نہیں ہو سکی۔ کھڑکی کے پاس یا باہر جا کر کوشش کریں۔
+
+Make it the main one
+اسے اصل مسجد بنائیں
+
+Prayer times and directions follow it
+نماز کے اوقات اور راستے اسی کے حساب سے ہوں گے
+
+The phone won’t open there anymore.
+اب وہاں فون نہیں کھلے گا۔
+
+Add
+شامل کریں
+
+Work
+کام
+
+Your last {0} days. {1}.
+آپ کے پچھلے {0} دن۔ {1}۔
+
+# of full star
+1 پورا ستارہ | # پورے ستارے
+
+No time on the phone yet
+ابھی فون پر کوئی وقت نہیں گزرا
+
+none
+کچھ نہیں
+
+Something to do
+کوئی کام
+
+Goes in the first space that fits
+پہلے خالی وقت میں جگہ پاتا ہے
+
+Somewhere to be
+کہیں پہنچنا ہے
+
+The gym, a visit. The phone can stay closed until you’re there
+جم، کسی سے ملنا۔ وہاں پہنچنے تک فون لاک رہ سکتا ہے
+
+Work on one thing now
+ابھی ایک کام پر توجہ
+
+Closes the phone while you do it
+جب تک آپ وہ کریں، فون لاک رہتا ہے
+
+Quran pages
+قرآن کے صفحے
+
+A daily habit
+روز کا معمول
+
+Something from outside
+باہر سے کچھ
+
+A calendar, or a list of tasks
+کوئی کیلنڈر، یا کاموں کی فہرست
+
+Today’s are done
+آج کے ہو گئے
+
+{0} left today
+آج {0} باقی
+
+Bring something in
+کچھ لے آئیں
+
+A calendar
+کیلنڈر
+
+Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid
+اپنے فون میں سے چنیں، یا Canvas، گوگل، Outlook یا اپنی مسجد کا لنک پیسٹ کریں
+
+A list of tasks
+کاموں کی فہرست
+
+Paste it, one on each line
+اسے پیسٹ کریں، ہر سطر میں ایک
+
+Last on {0}
+آخری بار {0} کو
+
+How long?
+کتنی دیر؟
+
+When?
+کب؟
+
+Today
+آج
+
+This week
+اس ہفتے
+
+Any time
+کسی بھی وقت
+
+How much does it matter?
+یہ کتنا ضروری ہے؟
+
+A lot
+بہت
+
+Normal
+عام
+
+Whenever
+جب موقع ملے
+
+Put it on my day
+میرے دن میں رکھیں
+
+Say what it is
+بتائیں یہ کیا ہے
+
+Added. You already have one called “{0}”.
+شامل ہو گیا۔ اسی نام کا ایک کام پہلے سے ہے: “{0}”۔
+
+It’s at {0}.
+یہ {0} پر ہے۔
+
+There’s no room left today, so it waits below.
+آج جگہ نہیں بچی، اس لیے یہ نیچے انتظار میں ہے۔
+
+Saved for later.
+بعد کے لیے محفوظ ہو گیا۔
+
+{0} to {1}.
+{0} تا {1}۔
+
+Started at {0}.
+{0} پر شروع ہوا۔
+
+You finished it
+آپ نے یہ مکمل کر لیا
+
+Start, and close the phone
+شروع کریں، اور فون لاک کریں
+
+Opens again in {0}, or when it’s done
+{0} بعد کھلے گا، یا کام ہو جانے پر
+
+Started. The phone only closes once the prayer lock is on.
+شروع ہو گیا۔ فون تبھی لاک ہوگا جب نماز لاک آن ہو۔
+
+Start with the phone open
+شروع کریں، فون کھلا رکھیں
+
+Times it, so the plan learns how long things take you
+وقت ناپتا ہے، تاکہ معلوم ہو کہ آپ کو کاموں میں کتنا وقت لگتا ہے
+
+Stop for now
+ابھی کے لیے روک دیں
+
+Keeps it on your day
+یہ آپ کے دن میں رہے گا
+
+Already done, not real, or not needed. Something else takes its place
+پہلے ہو چکا، اصل کام نہیں، یا ضرورت نہیں۔ اس کی جگہ کوئی اور کام آ جاتا ہے
+
+Name, length, day
+نام، وقت، دن
+
+Moves it off today
+آج سے ہٹا دیتا ہے
+
+I just did it
+میں نے ابھی کیا ہے
+
+Clear “{0}”
+“{0}” کو ہٹا دیں
+
+It won’t count as work you did today.
+یہ آج کیے گئے کاموں میں نہیں گنا جائے گا۔
+
+What are you working on?
+آپ کس چیز پر کام کر رہے ہیں؟
+
+Work on one thing
+ایک کام پر توجہ
+
+The phone closes until you’re done. Calls, your Quran and maps still open, and prayer still comes first.
+کام ہونے تک فون لاک رہتا ہے۔ کالز، آپ کا قرآن اور نقشے پھر بھی کھلتے ہیں، اور نماز پھر بھی پہلے ہے۔
+
+Close the phone
+فون لاک کریں
+
+One thing
+ایک کام
+
+The phone only closes once the prayer lock is on.
+فون تبھی لاک ہوگا جب نماز لاک آن ہو۔
+
+{0} to {1}{2}.{3}
+{0} تا {1}{2}۔{3}
+
+No maps app could open that.
+نقشوں کی کوئی ایپ اسے نہیں کھول سکی۔
+
+Closes until you’re at {0}
+{0} پہنچنے تک لاک
+
+From when it’s time to leave
+جب نکلنے کا وقت ہو، تب سے
+
+Tap to turn it off
+بند کرنے کے لیے دبائیں
+
+Where is {0}?
+{0} کہاں ہے؟
+
+When should it close?
+فون کب لاک ہو؟
+
+Every time
+ہر بار
+
+All of them, from now on
+اب سے یہ سب
+
+Just this one
+صرف یہی والی
+
+Clear just this one
+صرف یہی ہٹائیں
+
+Stays in your calendar, and leaves your day
+آپ کے کیلنڈر میں رہے گی، آپ کے دن سے ہٹ جائے گی
+
+Clear every one
+یہ سب ہٹا دیں
+
+For a class that ended, or one that isn’t yours
+ایسی کلاس کے لیے جو ختم ہو گئی، یا جو آپ کی نہیں
+
+The phone will close when it’s time to leave.
+نکلنے کا وقت ہوتے ہی فون لاک ہو جائے گا۔
+
+Cleared. That time is open now.
+ہٹا دیا۔ اب وہ وقت خالی ہے۔
+
+Clean out
+صفائی
+
+Things that look finished, copied or forgotten. Nothing leaves until you tap it.
+وہ چیزیں جو ہو چکی، دہرائی ہوئی یا بھولی ہوئی لگتی ہیں۔ جب تک آپ نہ دبائیں، کچھ نہیں ہٹتا۔
+
+Nothing looks stale. Your list is clean.
+کچھ بھی پرانا نہیں لگ رہا۔ آپ کی فہرست صاف ہے۔
+
+Keep
+رکھیں
+
+Cleared from your calendar
+آپ کے کیلنڈر سے ہٹائے ہوئے
+
+Every one
+سب
+
+Just one
+صرف ایک
+
+Bring back
+واپس لائیں
+
+Less: {0}
+کم: {0}
+
+More: {0}
+زیادہ: {0}
+
+{0}. Press and hold for three seconds.
+{0}۔ تین سیکنڈ تک دبائے رکھیں۔
+
+Your corner
+آپ کا گوشہ
+
+Now: {0}. {1}
+ابھی: {0}۔ {1}
+
+For now
+ابھی کے لیے
+
+Prayers
+نمازیں
+
+Habits
+معمولات
+
+Library
+لائبریری
+
+Look back
+دن پر نظر
+
+Nights
+راتیں
+
+Last two weeks
+پچھلے دو ہفتے
+
+Set the page you’re on first
+پہلے وہ صفحہ بتائیں جس پر آپ ہیں
+
+From page {0}
+صفحہ {0} سے
+
+A few minutes, then bed by {0}
+چند منٹ، پھر {0} تک بستر پر
+
+Look back on the day
+آج کے دن پر ایک نظر ڈالیں
+
+A line or two is plenty
+ایک دو سطریں کافی ہیں
+
+He stayed until sunrise, {0}
+نبی کریم صلی اللہ علیہ وسلم سورج نکلنے تک بیٹھے رہتے تھے، {0}
+
+Evening adhkar
+شام کے اذکار
+
+Until Maghrib, {0}
+مغرب تک، {0}
+
+For Friday, before Maghrib
+جمعے کے لیے، مغرب سے پہلے
+
+Yesterday’s {0}
+کل کا باقی: {0}
+
+You can still make it up
+یہ اب بھی پورا ہو سکتا ہے
+
+Tap one to fix how it was logged.
+کسی نماز کا ریکارڈ ٹھیک کرنا ہو تو اسے دبائیں۔
+
+{0} of {1} sunnah rakat
+سنتیں: {1} میں سے {0} رکعت
+
+A house in Paradise is promised for these twelve
+ان بارہ رکعتوں پر جنت میں ایک گھر کا وعدہ ہے
+
+Tick them on the day, beside each prayer
+دن کے صفحے پر، ہر نماز کے ساتھ ان پر نشان لگائیں
+
+Qibla
+قبلہ
+
+Point the phone and turn
+فون کا رخ کریں اور گھومیں
+
+Prayer times and your masjid
+نماز کے اوقات اور آپ کی مسجد
+
+Make ups
+قضا نمازیں
+
+Lay the phone flat, away from metal, and turn until the Kaaba is at the top.
+فون کو سیدھا لٹا کر رکھیں، دھات سے دور، اور اتنا گھومیں کہ کعبہ اوپر آ جائے۔
+
+{0}° from north, clockwise
+شمال سے {0}°، گھڑی کی سمت میں
+
+If it drifts, move the phone in a figure eight.
+اگر سوئی بہکنے لگے تو فون کو ہوا میں 8 کی شکل میں گھمائیں۔
+
+This phone has no compass, so use the angle with one you trust.
+اس فون میں قطب نما نہیں، اس لیے یہ درجے کسی بھروسے والے قطب نما پر دیکھ لیں۔
+
+Use where I am now
+میں ابھی جہاں ہوں، وہاں سے
+
+Otherwise it’s from {0}
+ورنہ یہ {0} سے ہے
+
+the last place it knew
+آخری معلوم جگہ
+
+Couldn’t tell where you are.
+یہ معلوم نہیں ہو سکا کہ آپ کہاں ہیں۔
+
+That’s from right here.
+یہ بالکل یہیں سے ہے۔
+
+Give it the page you’re on, and it keeps your place.
+بتا دیں آپ کس صفحے پر ہیں، پھر یہ آپ کی جگہ یاد رکھے گا۔
+
+Set my page
+میرا صفحہ بتائیں
+
+Page {0} of {1}{2}
+{1} میں سے صفحہ {0}{2}
+
+, at {0}
+، {0} پر
+
+{0} of {1} today
+آج {1} میں سے {0}
+
+. That finish date has passed
+۔ ختم کرنے کی وہ تاریخ گزر چکی
+
+. Finishes {0}, about {1} after each prayer
+۔ {0} کو ختم، ہر نماز کے بعد تقریباً {1} صفحے
+
+One page back
+ایک صفحہ پیچھے
+
+Read {0}
+پڑھ لیا: {0}
+
+You finished the Quran. Alhamdulillah. Back to page 1.
+آپ کا قرآن مکمل ہو گیا۔ الحمد للہ۔ اب پھر صفحہ 1 سے۔
+
+That’s today’s pages.
+آج کے صفحے پورے ہو گئے۔
+
+your Quran app
+اپنی قرآن کی ایپ
+
+Say which app is your Quran first.
+پہلے بتائیں کہ آپ کی قرآن کی ایپ کون سی ہے۔
+
+Change my place
+میری جگہ بدلیں
+
+Page, surah and ayah
+صفحہ، سورت اور آیت
+
+Finish by a date
+ختمِ قرآن کی تاریخ
+
+Or keep {0} a day
+یا روزانہ {0} رکھیں
+
+Memorizing
+حفظ
+
+New ayat after Fajr, the hour teachers kept for it
+فجر کے بعد نئی آیتیں، استاد اسی وقت میں یہ سبق دیتے آئے ہیں
+
+Where you are, like 67:1
+آپ کہاں ہیں، جیسے 67:1
+
+New each day, like 5 lines
+روز کا نیا سبق، جیسے 5 سطریں
+
+What you carry
+جو یاد ہے
+
+Today: {0}
+آج: {0}
+
+Mark what you’ve memorized, and it comes around to revise
+جو یاد کر لیا اس پر نشان لگائیں، پھر وہ باری باری دہرائی میں آئے گا
+
+{0} juz
+{0} پارے
+
+For how you feel
+دل کی حالت کے لیے
+
+Surahs to turn to when you’re anxious, grateful or stuck
+وہ سورتیں جن کی طرف بے چینی، شکر یا الجھن میں جائیں
+
+Tap a juz once when you’re working on it, and again when you know it.
+جو پارہ یاد کر رہے ہوں اسے ایک بار دبائیں، اور یاد ہو جائے تو پھر دبائیں۔
+
+To revise today
+آج کی دہرائی
+
+{0}. {1} around within {2}.
+{0}۔ {2} میں {1}۔
+
+All of it comes
+یہ پورا دہرا لیا جاتا ہے
+
+All {0} juz come
+پورے {0} پارے دہرا لیے جاتے ہیں
+
+Revised today
+آج دہرا لیا
+
+I revised it
+میں نے دہرا لیا
+
+Everything comes around in
+سب کچھ دہرانے میں کتنے دن
+
+{0} days
+{0} دن
+
+Three kinds of revising
+دہرائی کی تین قسمیں
+
+How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.
+حفظ کے مدرسوں میں یوں کرتے ہیں۔ یہ ایک طریقہ ہے، سنت نہیں۔ سنت یہ ہے کہ جو یاد ہے اسے تازہ رکھا جائے۔
+
+New, today
+سبق، آج کا نیا
+
+Set where you are
+بتائیں آپ کہاں ہیں
+
+Recent, every day
+سبقی، روزانہ
+
+The last week of new lines, until they’re firm
+پچھلے ہفتے کا نیا سبق، جب تک پکا نہ ہو جائے
+
+Recent
+سبقی
+
+What you repeat every day for now
+جو آپ آج کل روزانہ دہراتے ہیں
+
+Old, in turn
+منزل، باری باری
+
+Mark a juz above to start
+شروع کرنے کے لیے اوپر کسی پارے پر نشان لگائیں
+
+Madani page, 1 to 604
+مدنی مصحف کا صفحہ، 1 سے 604
+
+Surah and ayah, like 2:142
+سورت اور آیت، جیسے 2:142
+
+{0} pages a day
+روزانہ {0} صفحے
+
+Finish by when?
+کب تک ختم کرنا ہے؟
+
+The end of this Ramadan
+اس رمضان کے آخر تک
+
+The end of next Ramadan
+اگلے رمضان کے آخر تک
+
+In 30 days
+30 دن میں
+
+In 3 months
+3 مہینے میں
+
+Another date
+کوئی اور تاریخ
+
+No date, just steady
+کوئی تاریخ نہیں، بس پابندی سے
+
+Choose how many pages a day
+چنیں کہ روز کتنے صفحے
+
+Pages a day
+روز کے صفحے
+
+pages a day
+روز کے صفحے
+
+Tap what’s closest. Links that come from the text itself or an authentic report come first, and popular habits are marked as that.
+جو سب سے قریب ہو اسے دبائیں۔ جن سورتوں کا تعلق خود متن سے یا کسی مستند روایت سے ہے وہ پہلے آتی ہیں، اور جو بس لوگوں میں رائج ہیں ان پر یہ لکھا ہے۔
+
+{0}, surah {1}
+{0}، سورت {1}
+
+Small and steady. Missing a day resets nothing.
+تھوڑا مگر پابندی سے۔ ایک دن رہ جائے تو کچھ صفر نہیں ہوتا۔
+
+From yesterday
+کل کا باقی
+
+When sleep or pain kept him from the night prayer, he made it up by day. Muslim 746
+جب نیند یا تکلیف کی وجہ سے رات کی نماز رہ جاتی تو نبی کریم صلی اللہ علیہ وسلم اسے دن میں پورا کر لیتے۔ مسلم 746
+
+Made up
+پورا کر لیا
+
+Let it go
+جانے دیں
+
+None yet. Add one that’s small enough for your worst day.
+ابھی کوئی نہیں۔ ایسا معمول شامل کریں جو مشکل ترین دن میں بھی ہو سکے۔
+
+{0}, {1} min
+{0}، {1} منٹ
+
+Change {0}
+بدلیں: {0}
+
+Kept {0} of the last {1}
+پچھلے {1} میں سے {0} دن پورا کیا
+
+On Fridays: {0}.
+جمعے کے دن: {0}۔
+
+Add one from his day
+نبوی معمولات میں سے چنیں
+
+Add my own
+اپنا شامل کریں
+
+The days you kept stay yours
+جو دن آپ پورے کر چکے، وہ آپ ہی کے رہیں گے
+
+{0} is off your habits.
+{0} اب آپ کے معمولات میں نہیں۔
+
+{0} is on your day now.
+{0} اب آپ کے دن میں ہے۔
+
+From his day
+نبوی معمولات
+
+All optional.
+سب اختیاری ہیں۔
+
+{0}, {1} min. {2}
+{0}، {1} منٹ۔ {2}
+
+Fridays
+جمعے کے دن
+
+Like witr before sleep
+جیسے سونے سے پہلے وتر
+
+Your own habit
+آپ کا اپنا معمول
+
+When does it fit?
+یہ کس وقت مناسب رہے گا؟
+
+After Fajr
+فجر کے بعد
+
+What your day is built on, in Arabic and English, with where each one is from.
+آپ کا دن جن باتوں پر بنا ہے، عربی اور اردو میں، ہر ایک اپنے حوالے کے ساتھ۔
+
+, and {0} more
+، اور مزید {0}
+
+Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.
+ہر ایک اسی کتاب سے نقل ہے جس کا نام نیچے لکھا ہے۔ انہیں کسی کو سکھانے سے پہلے اپنے بھروسے کے کسی عالم کو دکھا لیں۔
+
+Make it a habit
+اسے معمول بنائیں
+
+On your day
+آپ کے دن میں ہے
+
+Only on this phone.
+صرف اسی فون پر۔
+
+Not these days
+ان دنوں نہیں
+
+{0} of 5{1}
+5 میں سے {0}{1}
+
+, {0} at the masjid
+، {0} مسجد میں
+
+Things done
+کام جو ہوئے
+
+Lost to scrolling
+اسکرولنگ کی نذر
+
+An exit takes nothing away from what you kept. It’s here so you can be honest with yourself.
+ہنگامی راستہ لینے سے آپ کا کیا ہوا کچھ کم نہیں ہوتا۔ یہ یہاں اس لیے ہے کہ آپ خود سے سچے رہ سکیں۔
+
+In your words
+آپ کے اپنے لفظوں میں
+
+What went well? What will you do differently tomorrow?
+کیا اچھا رہا؟ کل کیا مختلف کریں گے؟
+
+Keep it
+محفوظ کر لیں
+
+Kept.
+محفوظ ہو گیا۔
+
+Before
+اس سے پہلے
+
+Each day is a star with eight points. Every part of it you keep lights one up.
+ہر دن آٹھ کونوں والا ایک ستارہ ہے۔ دن کا جو حصہ آپ پورا کریں، اس کا ایک کونا روشن ہو جاتا ہے۔
+
+Your first star starts today.
+آپ کا پہلا ستارہ آج سے شروع ہے۔
+
+{0} full, {1} points lit in {2}
+{0} پورے، {2} میں {1} کونے روشن
+
+Read, memorized or revised
+پڑھا، یاد کیا یا دہرایا
+
+Finished something
+کوئی کام مکمل کیا
+
+Time with your family
+گھر والوں کے ساتھ وقت
+
+Family lights up when you tick family time on your day.
+جب آپ اپنے دن میں گھر والوں کے ساتھ وقت پر نشان لگائیں تو یہ کونا روشن ہوتا ہے۔
+
+Extras you can turn on or leave off. The day works without any of them.
+اضافی چیزیں، چاہیں تو آن کریں، چاہیں تو رہنے دیں۔ دن ان کے بغیر بھی چلتا ہے۔
+
+Places and focus
+جگہیں اور توجہ
+
+Reels, Shorts, sites, and lowering your gaze
+ریلز، شارٹس، سائٹیں، اور نظر کی حفاظت
+
+Worship
+عبادت
+
+The sunnahs on your day
+آپ کے دن میں سنتیں
+
+The twelve rakat, Duha, witr and the last third
+بارہ رکعتیں، چاشت، وتر اور رات کا آخری تہائی
+
+Friday extras
+جمعہ کے اعمال
+
+Ghusl, al-Kahf and salawat
+غسل، سورۂ کہف اور درود شریف
+
+Ramadan days
+رمضان کے دن
+
+Suhoor, iftar and Taraweeh, by the Hijri date
+سحری، افطار اور تراویح، ہجری تاریخ کے حساب سے
+
+Asks now and then if you still have it
+کبھی کبھی پوچھتا ہے کہ وضو ابھی باقی ہے یا نہیں
+
+Ask every
+ہر کتنی دیر بعد پوچھے
+
+Count down prayers you missed when you were younger
+پہلے کی چھوٹی ہوئی نمازوں کو ایک ایک کر کے پورا کریں
+
+Open make ups
+قضا نمازیں کھولیں
+
+For women
+خواتین کے لیے
+
+Days without prayer
+بغیر نماز کے دن
+
+For a period, or after birth
+حیض یا نفاس کے دنوں کے لیے
+
+Turn strict mode off first, then turn this on.
+پہلے سخت لاک بند کریں، پھر اسے آن کریں۔
+
+I’m not praying these days
+ان دنوں میری نماز نہیں ہے
+
+Since {0}. Turn it off when you’re praying again
+{0} سے۔ نماز دوبارہ شروع ہو تو اسے بند کر دیں
+
+Nothing closes for prayer, no adhan, and nothing counts as missed
+نماز کے لیے کچھ لاک نہیں ہوتا، اذان نہیں ہوتی، اور کوئی نماز چھوٹی ہوئی نہیں گنی جاتی
+
+Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.
+اذکار، دعا اور آپ کا باقی دن ویسے ہی رہتے ہیں۔ اگر یہ کسی نماز کے وقت کے دوران شروع یا ختم ہوا ہو تو کسی بھروسے کے عالم یا عالمہ سے پوچھ لیں کہ وہ نماز قضا پڑھنی ہے یا نہیں۔ اس میں علماء کا اختلاف ہے۔ رمضان کے چھوٹے ہوئے روزے قضا رکھے جاتے ہیں، نمازیں نہیں۔ بخاری 321، مسلم 335۔ یہ بات آپ کے فون ہی میں رہتی ہے۔
+
+They change as a prayer’s time runs out
+نماز کا وقت ختم ہونے لگے تو رنگ بدلتی ہیں
+
+Connected to Home Assistant
+جڑا ہوا ہے: Home Assistant
+
+On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.
+ہوم اسکرین پر خالی جگہ دبائے رکھیں اور ویجٹس میں Zawiya ڈھونڈیں، اگلی نماز ایک نظر میں دیکھنے کے لیے۔
+
+One with each prayer is a fine pace. Steady is the goal, not fast.
+ہر نماز کے ساتھ ایک، یہ اچھی رفتار ہے۔ مقصد پابندی ہے، جلدی نہیں۔
+
+How many are there?
+کتنی ہیں؟
+
+An honest estimate is enough. You can change it any time.
+ایمانداری سے لگایا ہوا اندازہ کافی ہے۔ آپ اسے جب چاہیں بدل سکتے ہیں۔
+
+Work it out
+حساب لگائیں
+
+Bring it from Unload
+یہ Unload سے لے آئیں
+
+left. {0}
+باقی۔ {0}
+
+None yet today
+آج ابھی کوئی نہیں
+
+With one after each prayer, you’d finish around {0}.
+ہر نماز کے بعد ایک پڑھیں تو {0} کے آس پاس مکمل ہو جائیں گی۔
+
+At your pace, {0} a day, you’d finish around {1}.
+آپ کی رفتار سے، یعنی روزانہ {0}، یہ {1} کے آس پاس مکمل ہو جائیں گی۔
+
+{0} make ups prayed today
+آج پڑھی گئی {0} کی قضا نمازیں
+
+The number between the buttons is how many you made up today.
+بٹنوں کے بیچ کا نمبر بتاتا ہے کہ آج آپ نے کتنی قضا پڑھیں۔
+
+Change how many are left
+باقی کی تعداد بدلیں
+
+About how long did you miss?
+تقریباً کتنے عرصے کی نمازیں رہ گئیں؟
+
+It sets the same number for each of the five. You can fix one prayer on its own below.
+یہ پانچوں نمازوں کے لیے ایک ہی تعداد رکھتا ہے۔ کسی ایک نماز کی تعداد نیچے الگ سے ٹھیک کر سکتے ہیں۔
+
+Years
+سال
+
+Months
+مہینے
+
+{0} of each, {1} in all
+ہر نماز کی {0}، کل {1}
+
+Set them all
+سب پر یہی رکھیں
+
+Set them one by one
+ایک ایک کر کے لکھیں
+
+How many are left?
+کتنی باقی ہیں؟
+
+Juz {0}, {1}
+پارہ {0}، {1}
+
+working on it
+یاد ہو رہا ہے
+
+not yet
+ابھی نہیں
+
+Compass. The qibla is {0} degrees from north
+قطب نما۔ قبلہ شمال سے {0} درجے پر ہے
+
+Sunan Abi Dawud
+سنن ابو داؤد
+
+Jami at-Tirmidhi
+جامع ترمذی
+
+Sunan an-Nasa’i
+سنن نسائی
+
+Sunan Ibn Majah
+سنن ابن ماجہ
+
+Bukhari
+بخاری
+
+Muslim
+مسلم
+
+Abu Dawud
+ابو داؤد
+
+Tirmidhi
+ترمذی
+
+Nasa’i
+نسائی
+
+Ibn Majah
+ابن ماجہ
+
+Ahmad
+احمد
+
+al-Tabarani
+طبرانی
+
+Surah
+سورت
+
+Agreed upon
+متفق علیہ
+
+Both al-Bukhari and Muslim have it. That’s the strongest a hadith gets.
+یہ بخاری اور مسلم دونوں میں ہے۔ حدیث کے لیے اس سے مضبوط درجہ کوئی نہیں۔
+
+Al-Bukhari has it in his Sahih, which scholars hold as the most authentic book after the Quran.
+امام بخاری نے اسے اپنی صحیح میں لیا ہے، جسے علماء قرآن کے بعد سب سے مستند کتاب مانتے ہیں۔
+
+Muslim has it in his Sahih, which scholars hold as the most authentic collection after al-Bukhari’s.
+امام مسلم نے اسے اپنی صحیح میں لیا ہے، جسے علماء صحیح بخاری کے بعد سب سے مستند مجموعہ مانتے ہیں۔
+
+Authentic
+مستند
+
+It isn’t in the two Sahihs. The scholars named below checked it, and each of them accepts it.
+یہ صحیح بخاری اور صحیح مسلم میں نہیں ہے۔ نیچے جن علماء کے نام ہیں انہوں نے اسے پرکھا، اور ان سب نے اسے قبول کیا۔
+
+Scholars differ
+علماء کا اختلاف ہے
+
+Some accept it and some call it weak. Who said what is below.
+بعض اسے قبول کرتے ہیں اور بعض ضعیف کہتے ہیں۔ کس نے کیا کہا، نیچے لکھا ہے۔
+
+Abdullah ibn Khubayb
+حضرت عبداللہ بن خبیب رضی اللہ عنہ
+
+Abdullah ibn Khubayb said: We went out on a night of rain and deep darkness, looking for the Messenger of Allah ﷺ to lead us in prayer. When we found him he said, “Have you prayed?” I said nothing. He said, “Say.” I said nothing. Again he said, “Say,” and I said nothing. Then he said, “Say,” and I asked, “Messenger of Allah, what should I say?” He said: “Say, He is Allah, One, and the two surahs of refuge, when you reach the evening and when you reach the morning, three times. They are enough for you against everything.”
+حضرت عبداللہ بن خبیب رضی اللہ عنہ کہتے ہیں: ہم بارش اور سخت اندھیرے کی ایک رات رسول اللہ صلی اللہ علیہ وسلم کو ڈھونڈنے نکلے کہ آپ ہمیں نماز پڑھائیں۔ جب ہم آپ تک پہنچے تو آپ نے فرمایا: “کیا تم نے نماز پڑھ لی؟” میں کچھ نہ بولا۔ آپ نے فرمایا: “کہو۔” میں کچھ نہ بولا۔ آپ نے پھر فرمایا: “کہو۔” میں کچھ نہ بولا۔ آپ نے پھر فرمایا: “کہو۔” میں نے عرض کیا: “یا رسول اللہ، کیا کہوں؟” آپ نے فرمایا: “قل ہو اللہ احد اور پناہ والی دونوں سورتیں، جب تمہاری شام ہو اور جب تمہاری صبح ہو، تین بار پڑھو۔ یہ تمہارے لیے ہر چیز سے کافی ہیں۔”
+
+Sunan Abi Dawud 5082, in its book of Manners
+سنن ابو داؤد 5082، کتاب الادب
+
+Jami at-Tirmidhi 3575
+جامع ترمذی 3575
+
+Sunan an-Nasa’i 5428
+سنن نسائی 5428
+
+An-Nawawi chose it for Riyad as-Salihin
+امام نووی نے اسے ریاض الصالحین میں لیا
+
+At-Tirmidhi
+امام ترمذی
+
+Hasan sahih, good to authentic
+حسن صحیح، یعنی اچھی اور مستند کے درمیان
+
+Al-Albani
+شیخ البانی
+
+Hasan, good
+حسن، یعنی اچھی
+
+Shuayb al-Arna’ut
+شیخ شعیب ارناؤوط
+
+Zubair Ali Zai
+شیخ زبیر علی زئی
+
+Its chain is hasan
+اس کی سند حسن ہے
+
+They are enough for you against everything.
+یہ آپ کے لیے ہر چیز سے کافی ہیں۔
+
+Ubayy ibn Ka’b, one of the best reciters among the companions
+حضرت اُبی بن کعب رضی اللہ عنہ، صحابہ میں قرآن کے بہترین قاریوں میں سے
+
+Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He asked what had brought it. It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
+حضرت اُبی بن کعب رضی اللہ عنہ کی کھجوریں سکھانے کی ایک جگہ تھی، اور کھجوریں کم ہوتی جا رہی تھیں۔ ایک رات انہوں نے پہرہ دیا تو وہاں ایک مخلوق دیکھی جو جوان ہونے کو پہنچے لڑکے جیسی تھی۔ اس نے سلام کیا، انہوں نے جواب دیا۔ انہوں نے پوچھا: “تم کیا ہو، جن یا انسان؟” اس نے کہا: “جن۔” انہوں نے کہا: “اپنا ہاتھ دو۔” اس نے ہاتھ دیا تو وہ کتے کا پنجہ تھا اور اس پر کتے جیسے بال تھے۔ انہوں نے کہا: “کیا جنوں کی بناوٹ ایسی ہوتی ہے؟” اس نے کہا: “جن جانتے ہیں کہ ان میں مجھ سے زیادہ طاقت والا کوئی نہیں۔” انہوں نے پوچھا: “تم کیوں آئے ہو؟” اس نے کہا: “ہمیں پتہ چلا کہ آپ کو صدقہ کرنا پسند ہے، اس لیے ہم آپ کے کھانے میں سے کچھ لینے آئے ہیں۔” انہوں نے پوچھا: “ہمیں تم سے کیا چیز بچا سکتی ہے؟” اس نے کہا: “سورۂ بقرہ کی یہ آیت: اللہ، جس کے سوا کوئی معبود نہیں، ہمیشہ زندہ، سب کو تھامنے والا۔ جو اسے شام کو پڑھے وہ صبح تک ہم سے محفوظ رہتا ہے، اور جو اسے صبح کو پڑھے وہ شام تک ہم سے محفوظ رہتا ہے۔” صبح ہوئی تو وہ رسول اللہ صلی اللہ علیہ وسلم کے پاس آئے اور یہ بات بتائی۔ آپ نے فرمایا: “اس خبیث نے سچ کہا۔”
+
+As-Sunan al-Kubra of an-Nasa’i 10730
+نسائی کی السنن الکبریٰ 10730
+
+Sahih Ibn Hibban 784
+صحیح ابن حبان 784
+
+Al-Mu’jam al-Kabir of at-Tabarani 541
+طبرانی کی المعجم الکبیر 541
+
+Al-Mustadrak of al-Hakim 2064
+حاکم کی المستدرک 2064
+
+Al-Hakim
+امام حاکم
+
+Its chain is sahih
+اس کی سند صحیح ہے
+
+Al-Mundhiri
+امام منذری
+
+At-Tabarani’s chain is good
+طبرانی کی سند اچھی ہے
+
+Sahih, authentic
+صحیح، یعنی مستند
+
+Safe from the jinn until evening, and until morning if you say it in the evening.
+شام تک جنوں سے حفاظت، اور شام کو پڑھیں تو صبح تک۔
+
+The wording here is at-Tabarani’s. Some researchers have questioned a link in its chain.
+یہاں الفاظ طبرانی کے ہیں۔ بعض محققین نے اس کی سند کی ایک کڑی پر سوال اٹھایا ہے۔
+
+Abdullah ibn Mas’ud, one of the first to accept Islam
+حضرت عبداللہ بن مسعود رضی اللہ عنہ، سب سے پہلے اسلام لانے والوں میں سے
+
+When evening came, the Prophet of Allah ﷺ would say: “We have reached the evening, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner.” The narrator said: I think he also said with them, “His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this night and the good of what comes after it, and I seek refuge in You from the evil of this night and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.” And when morning came he said the same: “We have reached the morning, and the dominion belongs to Allah.”
+جب شام ہوتی تو اللہ کے نبی صلی اللہ علیہ وسلم فرماتے: “ہم نے شام کی اور بادشاہی اللہ ہی کی رہی۔ سب تعریف اللہ کے لیے ہے۔ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔” راوی کہتے ہیں: میرا خیال ہے کہ آپ نے ان کے ساتھ یہ بھی فرمایا: “بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ اے میرے رب، تجھ سے اس رات کی بھلائی اور اس کے بعد کی بھلائی کا سوال ہے، اور اس رات کے شر اور اس کے بعد کے شر سے تیری پناہ۔ اے میرے رب، سستی اور بڑھاپے کی خرابی سے تیری پناہ۔ اے میرے رب، آگ کے عذاب اور قبر کے عذاب سے تیری پناہ۔” اور جب صبح ہوتی تو بھی یہی فرماتے: “ہم نے صبح کی اور بادشاہی اللہ ہی کی رہی۔”
+
+Sahih Muslim 2723, in its book of Remembrance and Supplication
+صحیح مسلم 2723، کتاب الذکر والدعاء
+
+Sunan Abi Dawud 5071
+سنن ابو داؤد 5071
+
+Jami at-Tirmidhi 3390
+جامع ترمذی 3390
+
+The hadith gives the evening words in full and says he said the same in the morning. The morning version here is that text with “day” in place of “night”, the way the books of adhkar print it.
+حدیث میں شام کے الفاظ پورے آئے ہیں، اور یہ کہ صبح بھی آپ صلی اللہ علیہ وسلم یہی فرماتے۔ یہاں صبح والے الفاظ اسی متن میں “رات” کی جگہ “دن” رکھ کر ہیں، جیسے اذکار کی کتابوں میں چھپتے ہیں۔
+
+Abu Hurayrah, who passed on more hadith than any other companion
+حضرت ابو ہریرہ رضی اللہ عنہ، جن سے تمام صحابہ میں سب سے زیادہ حدیثیں روایت ہیں
+
+In the morning the Prophet ﷺ would say: “O Allah, by You we reach the morning, by You we reach the evening, by You we live, by You we die, and to You is the rising.” In the evening he would say: “O Allah, by You we reach the evening, by You we live, by You we die, and to You is the rising.”
+صبح کے وقت نبی صلی اللہ علیہ وسلم فرماتے: “اے اللہ، تیرے ہی سہارے ہم نے صبح کی، تیرے ہی سہارے ہم نے شام کی، تیرے ہی سہارے ہم جیتے ہیں، تیرے ہی حکم سے ہم مرتے ہیں، اور تیری ہی طرف اٹھ کر جانا ہے۔” اور شام کے وقت فرماتے: “اے اللہ، تیرے ہی سہارے ہم نے شام کی، تیرے ہی سہارے ہم جیتے ہیں، تیرے ہی حکم سے ہم مرتے ہیں، اور تیری ہی طرف اٹھ کر جانا ہے۔”
+
+Sunan Abi Dawud 5068, in its book of Manners
+سنن ابو داؤد 5068، کتاب الادب
+
+Jami at-Tirmidhi 3391
+جامع ترمذی 3391
+
+Sunan Ibn Majah 3868
+سنن ابن ماجہ 3868
+
+Al-Adab al-Mufrad of al-Bukhari 1199
+بخاری کی الادب المفرد 1199
+
+The reports differ slightly on the last words. The evening words here are from Ibn Majah and al-Adab al-Mufrad, which end “and to You is the return”.
+آخری الفاظ میں روایتیں تھوڑی مختلف ہیں۔ یہاں شام کے الفاظ ابن ماجہ اور الادب المفرد کے ہیں، جن کے آخر میں ہے: “اور تیری ہی طرف لوٹنا ہے”۔
+
+Shaddad ibn Aws
+حضرت شداد بن اوس رضی اللہ عنہ
+
+The Prophet ﷺ said: “The master of seeking forgiveness is to say: O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as well as I can. I seek refuge in You from the evil I have done. I admit Your favor on me, and I admit my sin, so forgive me, for none forgives sins but You.” He said: “Whoever says it by day, certain of it, and dies that day before evening, is among the people of Paradise. And whoever says it by night, certain of it, and dies before morning, is among the people of Paradise.”
+نبی صلی اللہ علیہ وسلم نے فرمایا: “سید الاستغفار یہ ہے کہ تم کہو: اے اللہ، تو میرا رب ہے۔ تیرے سوا کوئی معبود نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں، اور جہاں تک مجھ سے ہو سکے تیرے عہد اور تیرے وعدے پر قائم ہوں۔ جو کچھ میں نے کیا اس کے شر سے تیری پناہ۔ مجھ پر تیری جو نعمت ہے مجھے اس کا اقرار ہے، اور مجھے اپنے گناہ کا بھی اقرار ہے، پس مجھے بخش دے، کہ تیرے سوا گناہوں کو کوئی نہیں بخشتا۔” آپ نے فرمایا: “جو شخص اسے دل کے یقین کے ساتھ دن میں کہے، اور اسی دن شام ہونے سے پہلے فوت ہو جائے، وہ جنت والوں میں سے ہے۔ اور جو اسے دل کے یقین کے ساتھ رات میں کہے، اور صبح ہونے سے پہلے فوت ہو جائے، وہ جنت والوں میں سے ہے۔”
+
+Sahih al-Bukhari 6306, in its book of Supplications
+صحیح بخاری 6306، کتاب الدعوات
+
+Jami at-Tirmidhi 3393
+جامع ترمذی 3393
+
+Sunan an-Nasa’i 5522
+سنن نسائی 5522
+
+Al-Adab al-Mufrad of al-Bukhari
+بخاری کی الادب المفرد
+
+Say it with certainty, and if you die that day or that night, you are among the people of Paradise.
+یقین کے ساتھ پڑھیں، پھر اگر اسی دن یا اسی رات موت آ جائے تو آپ جنت والوں میں سے ہیں۔
+
+Abdullah ibn Umar
+حضرت عبداللہ بن عمر رضی اللہ عنہما
+
+Ibn Umar said: The Messenger of Allah ﷺ never left these words when he reached the evening and the morning: “O Allah, I ask You for well being in this life and the next. O Allah, I ask You for pardon and well being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken from beneath me.” Waki’ said: he means being swallowed by the earth.
+حضرت ابن عمر رضی اللہ عنہما کہتے ہیں: رسول اللہ صلی اللہ علیہ وسلم شام اور صبح کے وقت یہ دعائیں کبھی نہیں چھوڑتے تھے: “اے اللہ، تجھ سے دنیا اور آخرت کی عافیت کا سوال ہے۔ اے اللہ، تجھ سے اپنے دین، اپنی دنیا، اپنے گھر والوں اور اپنے مال میں معافی اور عافیت کا سوال ہے۔ اے اللہ، میرے عیب ڈھانپ دے اور میرے خوف کو امن میں بدل دے۔ اے اللہ، میری حفاظت فرما میرے آگے سے اور میرے پیچھے سے، میرے دائیں سے اور میرے بائیں سے، اور میرے اوپر سے، اور تیری عظمت کی پناہ اس سے کہ مجھے نیچے سے اچانک پکڑ لیا جائے۔” وکیع کہتے ہیں: اس سے مراد زمین میں دھنس جانا ہے۔
+
+Sunan Abi Dawud 5074, in its book of Manners
+سنن ابو داؤد 5074، کتاب الادب
+
+Sunan Ibn Majah 3871
+سنن ابن ماجہ 3871
+
+He never missed these words, morning or evening.
+نبی کریم صلی اللہ علیہ وسلم نے یہ کلمات صبح شام کبھی نہیں چھوڑے۔
+
+Abu Bakr said: “Messenger of Allah, tell me something to say when I reach the morning and the evening.” He said: “Say: O Allah, Knower of the unseen and the seen, Maker of the heavens and the earth, Lord and Owner of everything, I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Shaytan and his call to shirk.” He said: “Say it in the morning, in the evening, and when you go to your bed.”
+حضرت ابو بکر رضی اللہ عنہ نے عرض کیا: “یا رسول اللہ، مجھے کچھ بتائیے جو میں صبح اور شام کے وقت کہا کروں۔” آپ نے فرمایا: “کہو: اے اللہ، چھپے اور کھلے کو جاننے والے، آسمانوں اور زمین کو پیدا کرنے والے، ہر چیز کے رب اور مالک، میری گواہی ہے کہ تیرے سوا کوئی معبود نہیں۔ اپنے نفس کے شر سے تیری پناہ، اور شیطان کے شر اور اس کے شرک سے۔” آپ نے فرمایا: “اسے صبح کہو، شام کہو، اور جب اپنے بستر پر جاؤ۔”
+
+Jami at-Tirmidhi 3392, in its book of Supplications
+جامع ترمذی 3392، کتاب الدعوات
+
+Sunan Abi Dawud 5067
+سنن ابو داؤد 5067
+
+The words he gave Abu Bakr to say every day.
+وہ کلمات جو آپ صلی اللہ علیہ وسلم نے حضرت ابو بکر رضی اللہ عنہ کو روز پڑھنے کے لیے بتائے۔
+
+Uthman ibn Affan, the third caliph
+حضرت عثمان بن عفان رضی اللہ عنہ، تیسرے خلیفہ
+
+The Messenger of Allah ﷺ said: “No servant says, in the morning of every day and the evening of every night, In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All Hearing, the All Knowing, three times, and then is harmed by anything.” Aban, who told this from his father Uthman, had been struck by partial paralysis, and a man kept looking at him. Aban said: “Why are you looking? The hadith is just as I told you. But I didn’t say it that day, so that Allah’s decree would reach me.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو بندہ ہر دن کی صبح اور ہر رات کی شام تین بار یہ کہے: اللہ کے نام سے، جس کے نام کے ساتھ زمین اور آسمان میں کوئی چیز نقصان نہیں دے سکتی، اور وہ سب سننے والا، سب جاننے والا ہے، تو اسے کوئی چیز نقصان نہیں دیتی۔” ابان، جنہوں نے یہ حدیث اپنے والد حضرت عثمان رضی اللہ عنہ سے بیان کی، انہیں فالج کا ہلکا اثر ہو گیا تھا، تو ایک شخص انہیں دیکھنے لگا۔ ابان نے کہا: “کیا دیکھ رہے ہو؟ حدیث ویسی ہی ہے جیسی میں نے تمہیں سنائی، لیکن اس دن میں نے یہ نہیں پڑھی تھی، تاکہ اللہ کی تقدیر مجھ پر پوری ہو۔”
+
+Jami at-Tirmidhi 3388, in its book of Supplications
+جامع ترمذی 3388، کتاب الدعوات
+
+Sunan Abi Dawud 5088
+سنن ابو داؤد 5088
+
+Sunan Ibn Majah 3869
+سنن ابن ماجہ 3869
+
+Musnad Ahmad 446
+مسند احمد 446
+
+Nothing will harm you that day or that night.
+اس دن یا اس رات کوئی چیز آپ کو نقصان نہیں دے گی۔
+
+Abd ar-Rahman ibn Abza
+حضرت عبدالرحمٰن بن ابزیٰ رضی اللہ عنہ
+
+When he reached the morning and the evening, the Prophet ﷺ would say: “We have reached the morning on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.”
+جب صبح اور شام ہوتی تو نبی صلی اللہ علیہ وسلم فرماتے: “ہم نے صبح کی اسلام کی فطرت پر، اخلاص کے کلمے پر، اپنے نبی محمد صلی اللہ علیہ وسلم کے دین پر، اور اپنے باپ ابراہیم علیہ السلام کی ملت پر، جو ہر باطل سے منہ موڑ کر اللہ کے فرماں بردار تھے، اور شرک کرنے والوں میں سے نہ تھے۔”
+
+Musnad Ahmad 15363
+مسند احمد 15363
+
+As-Sunan al-Kubra of an-Nasa’i 10175
+نسائی کی السنن الکبریٰ 10175
+
+Sunan ad-Darimi
+سنن دارمی
+
+In the evening, the books of adhkar begin it “We have reached the evening”.
+شام کو اذکار کی کتابیں اسے “ہم نے شام کی” سے شروع کرتی ہیں۔
+
+Anas ibn Malik, who served him for ten years
+حضرت انس بن مالک رضی اللہ عنہ، جنہوں نے دس سال نبی کریم صلی اللہ علیہ وسلم کی خدمت کی
+
+The Messenger of Allah ﷺ said to Fatimah: “What keeps you from hearing what I advise you? Say, when you reach the morning and the evening: O Ever Living, O Sustainer of all, by Your mercy I call for help. Set right all my affairs, and don’t leave me to myself for the blink of an eye.”
+رسول اللہ صلی اللہ علیہ وسلم نے حضرت فاطمہ رضی اللہ عنہا سے فرمایا: “میں تمہیں جو نصیحت کر رہا ہوں، اسے سننے سے تمہیں کیا چیز روکتی ہے؟ جب صبح ہو اور جب شام ہو تو کہو: اے ہمیشہ زندہ، اے سب کو تھامنے والے، تیری رحمت کے واسطے سے فریاد ہے۔ میرے سب کام سنوار دے، اور مجھے پلک جھپکنے جتنی دیر کے لیے بھی میرے نفس کے حوالے نہ کر۔”
+
+As-Sunan al-Kubra of an-Nasa’i 10330
+نسائی کی السنن الکبریٰ 10330
+
+Al-Mustadrak of al-Hakim
+حاکم کی المستدرک
+
+Musnad al-Bazzar 6368
+مسند بزار 6368
+
+His own advice to his daughter Fatimah.
+اپنی بیٹی حضرت فاطمہ رضی اللہ عنہا کو آپ صلی اللہ علیہ وسلم کی اپنی نصیحت۔
+
+Juwayriyah bint al-Harith, his wife
+ام المومنین حضرت جویریہ بنت حارث رضی اللہ عنہا
+
+The Prophet ﷺ left her early one morning after praying Fajr, while she was in her place of prayer. He came back when the sun was well up, and she was still sitting there. He said, “Are you still as I left you?” She said yes. The Prophet ﷺ said: “After I left you I said four phrases, three times. If they were weighed against everything you have said today, they would outweigh it: Glory be to Allah, and praise be to Him, as many as His creation, as much as pleases Him, by the weight of His Throne, and by the ink of His words.”
+نبی صلی اللہ علیہ وسلم ایک دن فجر پڑھ کر صبح سویرے ان کے پاس سے باہر تشریف لے گئے، اور وہ اپنی نماز کی جگہ پر تھیں۔ پھر جب سورج خوب چڑھ آیا تو آپ واپس آئے، اور وہ وہیں بیٹھی تھیں۔ آپ نے فرمایا: “کیا تم اسی حال میں ہو جس میں میں تمہیں چھوڑ کر گیا تھا؟” انہوں نے کہا: “جی ہاں۔” نبی صلی اللہ علیہ وسلم نے فرمایا: “تمہارے پاس سے جانے کے بعد میں نے چار کلمے تین بار کہے۔ تم نے آج جو کچھ کہا ہے اگر ان کا اس سے وزن کیا جائے تو یہ بھاری نکلیں: اللہ پاک ہے اور سب تعریف اسی کی ہے، اس کی مخلوق کی گنتی جتنی، اس کی اپنی رضا جتنی، اس کے عرش کے وزن جتنی، اور اس کے کلمات کی سیاہی جتنی۔”
+
+Sahih Muslim 2726, in its book of Remembrance and Supplication
+صحیح مسلم 2726، کتاب الذکر والدعاء
+
+Sunan Abi Dawud 1503
+سنن ابو داؤد 1503
+
+Jami at-Tirmidhi 3555
+جامع ترمذی 3555
+
+Sunan an-Nasa’i 1352
+سنن نسائی 1352
+
+Sunan Ibn Majah 3808
+سنن ابن ماجہ 3808
+
+Four phrases that outweigh a whole morning of dhikr.
+چار کلمے جو پوری صبح کے ذکر سے بھاری ہیں۔
+
+The Messenger of Allah ﷺ said: “Whoever says, in the morning and in the evening, Glory be to Allah, and praise be to Him, a hundred times, no one will come on the Day of Resurrection with anything better than what he brings, except someone who said the same as he did, or more.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص صبح اور شام سو بار کہے: اللہ پاک ہے اور سب تعریف اسی کی ہے، قیامت کے دن کوئی اس سے بہتر عمل لے کر نہیں آئے گا، سوائے اس کے جس نے اتنا ہی کہا ہو یا اس سے زیادہ۔”
+
+Sahih Muslim 2692, in its book of Remembrance and Supplication
+صحیح مسلم 2692، کتاب الذکر والدعاء
+
+Sunan Abi Dawud 5091
+سنن ابو داؤد 5091
+
+Jami at-Tirmidhi 3469
+جامع ترمذی 3469
+
+No one brings anything better on the Day of Resurrection, except someone who said the same or more.
+قیامت کے دن کوئی اس سے بہتر عمل نہیں لائے گا، سوائے اس کے جس نے اتنا ہی کہا ہو یا اس سے زیادہ۔
+
+The Messenger of Allah ﷺ said: “Whoever says Glory be to Allah, and praise be to Him, a hundred times in a day, his sins are taken away, even if they are like the foam of the sea.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص ایک دن میں سو بار کہے: اللہ پاک ہے اور سب تعریف اسی کی ہے، اس کے گناہ مٹا دیے جاتے ہیں، چاہے وہ سمندر کی جھاگ جتنے ہوں۔”
+
+Sahih al-Bukhari 6405, in its book of Supplications
+صحیح بخاری 6405، کتاب الدعوات
+
+Sahih Muslim 2691
+صحیح مسلم 2691
+
+Sins taken away, even if they are like the foam of the sea.
+گناہ مٹا دیے جاتے ہیں، چاہے سمندر کی جھاگ جتنے ہوں۔
+
+The Messenger of Allah ﷺ said: “Whoever says There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, a hundred times in a day, it is worth freeing ten slaves for him. A hundred good deeds are written for him, a hundred bad deeds are wiped away, and it is a shield for him from Shaytan that day until evening. No one does anything better than what he did, except someone who did more than that.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص ایک دن میں سو بار کہے: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے، تو یہ اس کے لیے دس غلام آزاد کرنے کے برابر ہے۔ اس کے لیے سو نیکیاں لکھی جاتی ہیں، سو برائیاں مٹا دی جاتی ہیں، اور یہ اس دن شام تک شیطان سے اس کا بچاؤ ہوتا ہے۔ کوئی اس سے بہتر عمل نہیں لاتا، سوائے اس کے جس نے اس سے زیادہ کیا ہو۔”
+
+Sahih al-Bukhari 3293, in its book of The Beginning of Creation
+صحیح بخاری 3293، کتاب بدء الخلق
+
+Jami at-Tirmidhi 3468
+جامع ترمذی 3468
+
+Sunan Ibn Majah 3798
+سنن ابن ماجہ 3798
+
+A hundred in a day: like freeing ten slaves, a hundred good deeds written, a hundred bad deeds wiped away, and a shield from Shaytan until evening.
+ایک دن میں سو بار: دس غلام آزاد کرنے کے برابر، سو نیکیاں لکھی جاتی ہیں، سو برائیاں مٹتی ہیں، اور شام تک شیطان سے بچاؤ۔
+
+Ten times is worth freeing four people from the children of Ismail, Sahih Muslim 2693, and al-Bukhari 6404 has it too.
+دس بار پڑھنا اولادِ اسماعیل میں سے چار جانیں آزاد کرنے کے برابر ہے، صحیح مسلم 2693، اور یہ بخاری 6404 میں بھی ہے۔
+
+Abu Ayyash az-Zuraqi
+حضرت ابو عیاش زرقی رضی اللہ عنہ
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, it is worth freeing a slave from the children of Ismail for him. Ten good deeds are written for him, ten bad deeds are taken away, he is raised ten ranks, and he is in a shelter from Shaytan until evening. If he says it in the evening, he has the same until morning.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص صبح کے وقت کہے: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے، تو یہ اس کے لیے اولادِ اسماعیل میں سے ایک غلام آزاد کرنے کے برابر ہے۔ اس کے لیے دس نیکیاں لکھی جاتی ہیں، دس برائیاں مٹائی جاتی ہیں، دس درجے بلند کیے جاتے ہیں، اور وہ شام تک شیطان سے حفاظت میں رہتا ہے۔ اور اگر شام کو کہے تو صبح تک اس کے لیے یہی کچھ ہے۔”
+
+Sunan Abi Dawud 5077, in its book of Manners
+سنن ابو داؤد 5077، کتاب الادب
+
+Sunan Ibn Majah 3867
+سنن ابن ماجہ 3867
+
+Said once: ten good deeds, ten bad deeds taken away, ten ranks, and shelter from Shaytan until evening.
+ایک بار پڑھنے پر: دس نیکیاں، دس برائیاں معاف، دس درجے، اور شام تک شیطان سے حفاظت۔
+
+Al-Agharr al-Muzani
+حضرت اغر مزنی رضی اللہ عنہ
+
+The Messenger of Allah ﷺ said: “People, turn back to Allah, for I turn back to Him a hundred times in the day.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “لوگو، اللہ کے حضور توبہ کرو، کہ میں خود دن میں سو بار اس کے حضور توبہ کرتا ہوں۔”
+
+Sahih Muslim 2702, in its book of Remembrance and Supplication
+صحیح مسلم 2702، کتاب الذکر والدعاء
+
+What he did himself, every day.
+یہ نبی کریم صلی اللہ علیہ وسلم کا اپنا روز کا عمل تھا۔
+
+I heard the Messenger of Allah ﷺ say: “By Allah, I seek Allah’s forgiveness and turn back to Him more than seventy times in a day.”
+میں نے رسول اللہ صلی اللہ علیہ وسلم کو فرماتے سنا: “اللہ کی قسم، میں دن میں ستر بار سے زیادہ اللہ سے بخشش مانگتا ہوں اور اس کے حضور توبہ کرتا ہوں۔”
+
+Sahih al-Bukhari 6307, in its book of Supplications
+صحیح بخاری 6307، کتاب الدعوات
+
+A man came to the Prophet ﷺ and said, “Messenger of Allah, I was stung by a scorpion last night, and how it hurt.” He said: “If you had said when evening came, I seek refuge in the perfect words of Allah from the evil of what He created, it would not have harmed you.”
+ایک شخص نبی صلی اللہ علیہ وسلم کے پاس آیا اور عرض کیا: “یا رسول اللہ، کل رات مجھے بچھو نے ڈنک مارا اور بہت تکلیف ہوئی۔” آپ نے فرمایا: “اگر تم شام ہونے پر کہہ لیتے: اللہ کے کامل کلمات کی پناہ، ہر اس چیز کے شر سے جو اس نے پیدا کی، تو وہ تمہیں نقصان نہ پہنچاتا۔”
+
+Sahih Muslim 2709, in its book of Remembrance and Supplication
+صحیح مسلم 2709، کتاب الذکر والدعاء
+
+Sunan Abi Dawud 3898
+سنن ابو داؤد 3898
+
+Sunan Ibn Majah 3518
+سنن ابن ماجہ 3518
+
+Nothing that stings will harm you that night.
+اس رات کوئی ڈنک مارنے والی چیز آپ کو نقصان نہیں دے گی۔
+
+The Prophet ﷺ said: “Whoever says when evening comes, three times, I seek refuge in the perfect words of Allah from the evil of what He created, no sting will harm him that night.” Suhayl said: Our family learned it and used to say it every night. A girl among them was stung, and she felt no pain from it.
+نبی صلی اللہ علیہ وسلم نے فرمایا: “جو شخص شام ہونے پر تین بار کہے: اللہ کے کامل کلمات کی پناہ، ہر اس چیز کے شر سے جو اس نے پیدا کی، اسے اس رات کوئی ڈنک نقصان نہیں دے گا۔” سہیل کہتے ہیں: ہمارے گھر والوں نے یہ سیکھ لیا تھا اور ہر رات اسے پڑھتے تھے۔ پھر ان میں سے ایک لڑکی کو ڈنک لگا تو اسے کوئی درد محسوس نہیں ہوا۔
+
+Jami at-Tirmidhi 3604, in its book of Supplications
+جامع ترمذی 3604، کتاب الدعوات
+
+This is where the three times comes from.
+تین بار پڑھنا اسی روایت سے ہے۔
+
+Thawban, whom he freed and who stayed with him
+حضرت ثوبان رضی اللہ عنہ، جنہیں نبی کریم صلی اللہ علیہ وسلم نے آزاد کیا اور جو پھر آپ ہی کے ساتھ رہے
+
+The Messenger of Allah ﷺ said: “Whoever says when evening comes, I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet, it is a right on Allah to please him.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص شام ہونے پر کہے: میں اللہ کے رب ہونے پر، اسلام کے دین ہونے پر، اور محمد صلی اللہ علیہ وسلم کے نبی ہونے پر راضی ہوں، اللہ پر حق ہے کہ اسے راضی کر دے۔”
+
+Jami at-Tirmidhi 3389, in its book of Supplications
+جامع ترمذی 3389، کتاب الدعوات
+
+Sunan Abi Dawud 5072
+سنن ابو داؤد 5072
+
+Sunan Ibn Majah 3870
+سنن ابن ماجہ 3870
+
+Musnad Ahmad 18967
+مسند احمد 18967
+
+Hasan gharib, good through one route
+حسن غریب، یعنی ایک ہی سند سے اچھی
+
+Daif, weak
+ضعیف، یعنی کمزور
+
+Allah will please you.
+اللہ آپ کو راضی کر دے گا۔
+
+Ibn Baz called it hasan, and it’s three times in Musnad Ahmad. The words themselves are sound without a set time: whoever says them, Paradise is due to him, Abu Dawud 1529, sahih.
+شیخ ابن باز نے اسے حسن کہا، اور مسند احمد میں یہ تین بار آیا ہے۔ وقت مقرر کیے بغیر یہ کلمات اپنی جگہ ثابت ہیں: جو انہیں کہے اس کے لیے جنت واجب ہو گئی، ابو داؤد 1529، صحیح۔
+
+Abu Bakrah
+حضرت ابو بکرہ رضی اللہ عنہ
+
+Abd ar-Rahman said to his father, Abu Bakrah: “Father, I hear you every morning calling: O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. You repeat it three times in the morning and three times in the evening.” He said: “I heard the Messenger of Allah ﷺ make this dua, so I love to follow his way.” Abbas added in his report: “And you say: O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You. You repeat it three times in the morning and three times in the evening.”
+عبدالرحمٰن نے اپنے والد حضرت ابو بکرہ رضی اللہ عنہ سے کہا: “ابا جان، میں ہر صبح آپ کو یہ دعا کرتے سنتا ہوں: اے اللہ، میرے بدن میں عافیت دے۔ اے اللہ، میرے سننے میں عافیت دے۔ اے اللہ، میرے دیکھنے میں عافیت دے۔ تیرے سوا کوئی معبود نہیں۔ آپ اسے تین بار صبح اور تین بار شام دہراتے ہیں۔” انہوں نے کہا: “میں نے رسول اللہ صلی اللہ علیہ وسلم کو یہ دعا کرتے سنا ہے، اس لیے مجھے آپ کی سنت پر چلنا پسند ہے۔” عباس نے اپنی روایت میں یہ بھی کہا: “اور آپ کہتے ہیں: اے اللہ، کفر اور محتاجی سے تیری پناہ۔ اے اللہ، قبر کے عذاب سے تیری پناہ۔ تیرے سوا کوئی معبود نہیں۔ آپ اسے تین بار صبح اور تین بار شام دہراتے ہیں۔”
+
+Sunan Abi Dawud 5090, in its book of Manners
+سنن ابو داؤد 5090، کتاب الادب
+
+Al-Adab al-Mufrad of al-Bukhari 701
+بخاری کی الادب المفرد 701
+
+Musnad Ahmad 20430
+مسند احمد 20430
+
+Ibn Baz called its chain hasan.
+شیخ ابن باز نے اس کی سند کو حسن کہا۔
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning or evening, O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah, there is no god but You, and that Muhammad is Your servant and Messenger, Allah frees a quarter of him from the Fire. Whoever says it twice, Allah frees half of him. Three times, three quarters. And if he says it four times, Allah frees him from the Fire.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص صبح یا شام کے وقت کہے: اے اللہ، میں نے تجھے گواہ بنا کر صبح کی، اور تیرا عرش اٹھانے والوں، تیرے فرشتوں اور تیری ساری مخلوق کو گواہ بنا کر، کہ تو ہی اللہ ہے، تیرے سوا کوئی معبود نہیں، اور محمد صلی اللہ علیہ وسلم تیرے بندے اور تیرے رسول ہیں، تو اللہ اس کا چوتھائی حصہ آگ سے آزاد کر دیتا ہے۔ جو اسے دو بار کہے، اللہ اس کا آدھا حصہ آزاد کر دیتا ہے۔ تین بار کہے تو تین چوتھائی۔ اور اگر چار بار کہے تو اللہ اسے آگ سے آزاد کر دیتا ہے۔”
+
+Sunan Abi Dawud 5069, in its book of Manners
+سنن ابو داؤد 5069، کتاب الادب
+
+Sunan Abi Dawud 5078
+سنن ابو داؤد 5078
+
+Four times frees you from the Fire.
+چار بار پڑھنا آپ کو آگ سے آزاد کر دیتا ہے۔
+
+Ibn Baz called the chains of Abu Dawud and an-Nasa’i hasan. The words “alone, without partner” come from the other report, Abu Dawud 5078.
+شیخ ابن باز نے ابو داؤد اور نسائی کی سندوں کو حسن کہا۔ “وہ اکیلا ہے، اس کا کوئی شریک نہیں” کے الفاظ دوسری روایت سے ہیں، ابو داؤد 5078۔
+
+Abdullah ibn Ghannam al-Bayadi
+حضرت عبداللہ بن غنام بیاضی رضی اللہ عنہ
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning, O Allah, whatever blessing I have this morning is from You alone, without partner, so Yours is the praise and Yours is the thanks, has given the thanks due for his day. And whoever says the same in the evening has given the thanks due for his night.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص صبح کے وقت کہے: اے اللہ، آج صبح مجھے جو بھی نعمت ملی ہے وہ اکیلے تیری طرف سے ہے، تیرا کوئی شریک نہیں، تو تعریف بھی تیری ہے اور شکر بھی تیرا، اس نے اپنے دن کا شکر ادا کر دیا۔ اور جو شام کے وقت یہی کہے، اس نے اپنی رات کا شکر ادا کر دیا۔”
+
+Sunan Abi Dawud 5073, in its book of Manners
+سنن ابو داؤد 5073، کتاب الادب
+
+The thanks you owe for the whole day.
+پورے دن کا شکر جو آپ کے ذمے ہے۔
+
+Ibn Baz called its chain hasan. The three gradings listed all call it weak.
+شیخ ابن باز نے اس کی سند کو حسن کہا۔ جن تین علماء کا حکم اوپر لکھا ہے وہ سب اسے ضعیف کہتے ہیں۔
+
+Abu ad-Darda, in his own words
+حضرت ابو درداء رضی اللہ عنہ، ان کے اپنے الفاظ
+
+Abu ad-Darda said: Whoever says in the morning and the evening, Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne, seven times, Allah is enough for him in whatever worries him, whether he is truthful in it or not.
+حضرت ابو درداء رضی اللہ عنہ کہتے ہیں: جو شخص صبح اور شام سات بار کہے: مجھے اللہ کافی ہے۔ اس کے سوا کوئی معبود نہیں۔ اسی پر میرا بھروسا ہے، اور وہ عظیم عرش کا رب ہے، تو جو بات اسے پریشان کرتی ہے اس میں اللہ اسے کافی ہو جاتا ہے، چاہے وہ یہ سچے دل سے کہے یا نہیں۔
+
+Sunan Abi Dawud 5081, in its book of Manners
+سنن ابو داؤد 5081، کتاب الادب
+
+Mawdu, rejected
+موضوع، یعنی من گھڑت
+
+Allah is enough for you in whatever worries you.
+جو بات آپ کو پریشان کرے، اس میں اللہ آپ کے لیے کافی ہے۔
+
+These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
+یہ ایک صحابی کے الفاظ ہیں، نبی کریم صلی اللہ علیہ وسلم کے نہیں۔ زاد المعاد کے محققین نے صحابی تک اس کی سند کو قبول کیا ہے۔ شیخ البانی نے ان الفاظ کو رد کیا ہے۔ ذکر کے الفاظ قرآن سے ہیں، 9:129۔
+
+Abu Malik al-Ash’ari
+حضرت ابو مالک اشعری رضی اللہ عنہ
+
+The Messenger of Allah ﷺ said: “When one of you reaches the morning, let him say: We have reached the morning, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it. Then when he reaches the evening, let him say the same.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جب تم میں سے کسی کی صبح ہو تو وہ کہے: ہم نے صبح کی اور بادشاہی اللہ ہی کی رہی، جو سب جہانوں کا رب ہے۔ اے اللہ، تجھ سے اس دن کی بھلائی کا سوال ہے: اس کی کشادگی، اس کی مدد، اس کا نور، اس کی برکت اور اس کی ہدایت۔ اور جو اس میں ہے اس کے شر سے، اور جو اس کے بعد ہے اس کے شر سے تیری پناہ۔ پھر جب شام ہو تو یہی کہے۔”
+
+Sunan Abi Dawud 5084, in its book of Manners
+سنن ابو داؤد 5084، کتاب الادب
+
+The editors of Zad al-Ma’ad called its chain hasan.
+زاد المعاد کے محققین نے اس کی سند کو حسن کہا۔
+
+Umm Salamah, his wife
+ام المومنین حضرت ام سلمہ رضی اللہ عنہا
+
+When he prayed Fajr, as he gave the salam, the Prophet ﷺ would say: “O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.”
+جب نبی صلی اللہ علیہ وسلم فجر کی نماز پڑھتے تو سلام پھیرنے کے وقت فرماتے: “اے اللہ، تجھ سے نفع دینے والے علم، پاک رزق اور قبول ہونے والے عمل کا سوال ہے۔”
+
+Sunan Ibn Majah 925, in its book of Establishing the Prayer
+سنن ابن ماجہ 925، کتاب اقامۃ الصلاۃ
+
+The man who told it from Umm Salamah isn’t named, which is why some call it weak. The editors of Zad al-Ma’ad called it hasan.
+جس شخص نے اسے حضرت ام سلمہ رضی اللہ عنہا سے بیان کیا اس کا نام نہیں بتایا گیا، اسی لیے بعض اسے ضعیف کہتے ہیں۔ زاد المعاد کے محققین نے اسے حسن کہا۔
+
+Abu ad-Darda
+حضرت ابو درداء رضی اللہ عنہ
+
+“Whoever sends blessings on me ten times in the morning and ten times in the evening, my intercession will reach him on the Day of Resurrection.”
+“جو شخص مجھ پر دس بار صبح اور دس بار شام درود بھیجے، قیامت کے دن میری شفاعت اسے پہنچ جائے گی۔”
+
+At-Tabarani
+طبرانی
+
+Al-Haythami
+امام ہیثمی
+
+One of its two chains is good
+اس کی دو سندوں میں سے ایک اچھی ہے
+
+Accepted it first, then called it weak
+پہلے اسے قبول کیا، پھر ضعیف کہا
+
+His intercession on the Day of Resurrection.
+قیامت کے دن نبی کریم صلی اللہ علیہ وسلم کی شفاعت۔
+
+Sending blessings on him at any time is sound and rewarded ten times over, Sahih Muslim 408.
+آپ صلی اللہ علیہ وسلم پر کسی بھی وقت درود بھیجنا ثابت ہے، اور اس کا دس گنا اجر ملتا ہے، صحیح مسلم 408۔
+
+Muslim ibn al-Harith at-Tamimi
+حضرت مسلم بن حارث تمیمی رضی اللہ عنہ
+
+The Messenger of Allah ﷺ told him quietly: “When you finish Maghrib, say: O Allah, save me from the Fire, seven times. If you say that and then die that night, protection from it is written for you. And when you pray Fajr, say the same, for if you die that day, protection from it is written for you.”
+رسول اللہ صلی اللہ علیہ وسلم نے ان سے آہستہ سے فرمایا: “جب تم مغرب کی نماز سے فارغ ہو جاؤ تو سات بار کہو: اے اللہ، مجھے آگ سے بچا لے۔ جب تم یہ کہہ لو اور پھر اسی رات تمہیں موت آ جائے تو تمہارے لیے آگ سے پناہ لکھ دی جاتی ہے۔ اور جب فجر پڑھ لو تو یہی کہو، کہ اگر اسی دن تمہیں موت آ جائے تو تمہارے لیے آگ سے پناہ لکھ دی جاتی ہے۔”
+
+Sunan Abi Dawud 5079, in its book of Manners
+سنن ابو داؤد 5079، کتاب الادب
+
+If you die that day or night, protection from the Fire is written for you.
+اگر اس دن یا رات موت آ جائے تو آپ کے لیے آگ سے پناہ لکھ دی جاتی ہے۔
+
+Ibn Hajar called it hasan.
+ابن حجر نے اسے حسن کہا۔
+
+Jabir ibn Abdullah
+حضرت جابر بن عبداللہ رضی اللہ عنہما
+
+The Prophet ﷺ would not sleep until he had recited Tanzil as-Sajdah and Tabarak.
+نبی صلی اللہ علیہ وسلم اس وقت تک نہیں سوتے تھے جب تک سورۂ سجدہ اور سورۂ ملک نہ پڑھ لیتے۔
+
+Jami at-Tirmidhi 3404, in its book of Supplications
+جامع ترمذی 3404، کتاب الدعوات
+
+Jami at-Tirmidhi 2892
+جامع ترمذی 2892
+
+That al-Mulk intercedes for the one who recites it is a separate report, Tirmidhi 2891, which is hasan.
+یہ کہ سورۂ ملک اپنے پڑھنے والے کی سفارش کرتی ہے، ایک الگ روایت ہے، ترمذی 2891، جو حسن ہے۔
+
+When he finished his prayer, the Messenger of Allah ﷺ sought forgiveness three times and said: “O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.” Al-Walid said: I asked al-Awza’i how to seek forgiveness. He said: You say, I seek Allah’s forgiveness, I seek Allah’s forgiveness.
+جب رسول اللہ صلی اللہ علیہ وسلم نماز سے فارغ ہوتے تو تین بار استغفار کرتے اور فرماتے: “اے اللہ، تو السلام ہے، اور سلامتی تیری ہی طرف سے ہے۔ تو برکت والا ہے، اے بزرگی اور عزت والے۔” ولید کہتے ہیں: میں نے اوزاعی سے پوچھا کہ استغفار کیسے کیا جائے؟ انہوں نے کہا: تم کہو: استغفر اللہ، استغفر اللہ۔
+
+Sahih Muslim 591, in its book of Mosques and Places of Prayer
+صحیح مسلم 591، کتاب المساجد
+
+Sunan Abi Dawud 1513
+سنن ابو داؤد 1513
+
+Jami at-Tirmidhi 300
+جامع ترمذی 300
+
+Sunan an-Nasa’i 1337
+سنن نسائی 1337
+
+Sunan Ibn Majah 928
+سنن ابن ماجہ 928
+
+The first thing he said when his prayer ended.
+نماز ختم ہوتے ہی سب سے پہلے نبی کریم صلی اللہ علیہ وسلم یہی فرماتے تھے۔
+
+Al-Mughirah ibn Shu’bah
+حضرت مغیرہ بن شعبہ رضی اللہ عنہ
+
+Al-Mughirah had this written to Mu’awiyah: after every obligatory prayer the Prophet ﷺ would say: “There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.”
+حضرت مغیرہ رضی اللہ عنہ نے حضرت معاویہ رضی اللہ عنہ کو یہ لکھوا کر بھیجا کہ نبی صلی اللہ علیہ وسلم ہر فرض نماز کے بعد فرماتے تھے: “اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ اے اللہ، جو تو دے اسے کوئی روک نہیں سکتا، اور جو تو روک لے اسے کوئی دے نہیں سکتا، اور کسی دولت والے کو اس کی دولت تیرے مقابلے میں کام نہیں آتی۔”
+
+Sahih al-Bukhari 844, in its book of Call to Prayer
+صحیح بخاری 844، کتاب الاذان
+
+Sahih Muslim 593
+صحیح مسلم 593
+
+Sunan an-Nasa’i 1341
+سنن نسائی 1341
+
+Abdullah ibn az-Zubayr
+حضرت عبداللہ بن زبیر رضی اللہ عنہما
+
+After every prayer, as he gave the salam, Ibn az-Zubayr would say: “There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.” He said: The Messenger of Allah ﷺ used to say these after every prayer.
+حضرت ابن زبیر رضی اللہ عنہما ہر نماز کے بعد سلام پھیرتے وقت کہتے تھے: “اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ نہ کوئی زور ہے نہ کوئی طاقت، مگر اللہ ہی سے۔ اللہ کے سوا کوئی معبود نہیں، اور ہم اس کے سوا کسی کی عبادت نہیں کرتے۔ نعمت اسی کی ہے، فضل اسی کا ہے، اور بہترین تعریف اسی کی ہے۔ اللہ کے سوا کوئی معبود نہیں، ہم دین کو اسی کے لیے خالص رکھتے ہیں، چاہے کافروں کو برا لگے۔” انہوں نے کہا: رسول اللہ صلی اللہ علیہ وسلم ہر نماز کے بعد یہی کلمات کہا کرتے تھے۔
+
+Sahih Muslim 594, in its book of Mosques and Places of Prayer
+صحیح مسلم 594، کتاب المساجد
+
+Sunan an-Nasa’i 1340
+سنن نسائی 1340
+
+The Messenger of Allah ﷺ said: “Whoever glorifies Allah after every prayer thirty three times, praises Allah thirty three times, and says Allah is the greatest thirty three times, that is ninety nine, and then completes the hundred with There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, his sins are forgiven, even if they are like the foam of the sea.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص ہر نماز کے بعد تینتیس بار سبحان اللہ، تینتیس بار الحمد للہ اور تینتیس بار اللہ اکبر کہے، تو یہ ننانوے ہوئے، اور سو پورا کرنے کے لیے کہے: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے، اس کے گناہ بخش دیے جاتے ہیں، چاہے وہ سمندر کی جھاگ جتنے ہوں۔”
+
+Sahih Muslim 597, in its book of Mosques and Places of Prayer
+صحیح مسلم 597، کتاب المساجد
+
+Your sins are forgiven, even if they are like the foam of the sea.
+آپ کے گناہ بخش دیے جاتے ہیں، چاہے سمندر کی جھاگ جتنے ہوں۔
+
+Other counts are authentic too: Allahu akbar 34 times, Muslim 596. Ten of each, al-Bukhari 6329. Twenty five of each with la ilaha illallah, an-Nasa’i 1350.
+دوسری تعداد بھی مستند ہے: اللہ اکبر 34 بار، مسلم 596۔ ہر ایک دس بار، بخاری 6329۔ لا الہ الا اللہ کے ساتھ ہر ایک پچیس بار، نسائی 1350۔
+
+Abu Umamah al-Bahili
+حضرت ابو امامہ باہلی رضی اللہ عنہ
+
+The Messenger of Allah ﷺ said: “Whoever recites Ayat al-Kursi after every obligatory prayer, nothing keeps him from entering Paradise except that he has yet to die.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص ہر فرض نماز کے بعد آیت الکرسی پڑھے، اسے جنت میں جانے سے کوئی چیز نہیں روکتی، سوائے اس کے کہ ابھی اسے موت آنی ہے۔”
+
+As-Sunan al-Kubra of an-Nasa’i 9848
+نسائی کی السنن الکبریٰ 9848
+
+Al-Mu’jam al-Kabir of at-Tabarani 7532
+طبرانی کی المعجم الکبیر 7532
+
+Ibn Hajar chose it for Bulugh al-Maram
+ابن حجر نے اسے بلوغ المرام میں لیا
+
+Ibn Hibban
+امام ابن حبان
+
+Ibn Baz
+شیخ ابن باز
+
+No harm in it
+اس میں کوئی حرج نہیں
+
+Nothing stands between you and Paradise but death.
+آپ کے اور جنت کے بیچ موت کے سوا کچھ نہیں۔
+
+Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
+ابن جوزی نے اسے رد کی گئی روایات میں شمار کیا، اور بعد کے علماء نے ان سے اختلاف کیا۔
+
+Uqbah ibn Amir
+حضرت عقبہ بن عامر رضی اللہ عنہ
+
+Uqbah ibn Amir said: The Messenger of Allah ﷺ told me to recite the surahs of refuge after every prayer.
+حضرت عقبہ بن عامر رضی اللہ عنہ کہتے ہیں: رسول اللہ صلی اللہ علیہ وسلم نے مجھے حکم دیا کہ ہر نماز کے بعد پناہ والی سورتیں پڑھوں۔
+
+Sunan Abi Dawud 1523, in its book of Witr
+سنن ابو داؤد 1523، کتاب الوتر
+
+Sunan an-Nasa’i 1336
+سنن نسائی 1336
+
+Jami at-Tirmidhi 2903
+جامع ترمذی 2903
+
+He told a companion to do this after every prayer.
+آپ صلی اللہ علیہ وسلم نے ایک صحابی کو ہر نماز کے بعد یہ پڑھنے کا حکم دیا۔
+
+Once after each prayer. Ibn Baz taught to say the three surahs three times after Fajr and Maghrib, because of the morning and evening hadith.
+ہر نماز کے بعد ایک بار۔ شیخ ابن باز فجر اور مغرب کے بعد تینوں سورتیں تین تین بار پڑھنے کو کہتے تھے، صبح اور شام والی حدیث کی وجہ سے۔
+
+Mu’adh ibn Jabal
+حضرت معاذ بن جبل رضی اللہ عنہ
+
+The Messenger of Allah ﷺ took his hand and said: “Mu’adh, by Allah, I love you. By Allah, I love you.” Then he said: “I advise you, Mu’adh, never leave saying after every prayer: O Allah, help me to remember You, to thank You, and to worship You well.” Mu’adh passed this advice on to as-Sunabihi, and as-Sunabihi passed it on to Abu Abd ar-Rahman.
+رسول اللہ صلی اللہ علیہ وسلم نے ان کا ہاتھ پکڑا اور فرمایا: “معاذ، اللہ کی قسم، مجھے تم سے محبت ہے۔ اللہ کی قسم، مجھے تم سے محبت ہے۔” پھر فرمایا: “معاذ، میں تمہیں نصیحت کرتا ہوں کہ ہر نماز کے بعد یہ کہنا کبھی نہ چھوڑنا: اے اللہ، میری مدد فرما کہ تجھے یاد کروں، تیرا شکر کروں، اور اچھی طرح تیری عبادت کروں۔” حضرت معاذ رضی اللہ عنہ نے یہی نصیحت صنابحی کو کی، اور صنابحی نے ابو عبدالرحمٰن کو۔
+
+Sunan Abi Dawud 1522, in its book of Witr
+سنن ابو داؤد 1522، کتاب الوتر
+
+Sunan an-Nasa’i 1303
+سنن نسائی 1303
+
+Ibn Hajar called its chain strong in Bulugh al-Maram
+ابن حجر نے بلوغ المرام میں اس کی سند کو قوی کہا
+
+His parting advice to someone he told, by Allah, I love you.
+یہ نصیحت آپ صلی اللہ علیہ وسلم نے اسے کی جس سے فرمایا: اللہ کی قسم، مجھے تم سے محبت ہے۔
+
+Scholars differ on its place. Ibn Taymiyyah and Ibn Uthaymin put it just before the salam. Ibn Baz preferred that too, and saw no harm in saying it after.
+اسے کہاں پڑھا جائے، اس میں علماء کا اختلاف ہے۔ ابن تیمیہ اور شیخ ابن عثیمین نے اسے سلام سے ذرا پہلے رکھا۔ شیخ ابن باز کو بھی یہی زیادہ پسند تھا، اور سلام کے بعد پڑھنے میں بھی انہوں نے کوئی حرج نہیں دیکھا۔
+
+Al-Bara ibn Azib
+حضرت براء بن عازب رضی اللہ عنہما
+
+When we prayed behind the Messenger of Allah ﷺ, we loved to be on his right, so he would turn his face to us. I heard him say: “My Lord, protect me from Your punishment on the day You raise Your servants,” or he said “gather”.
+جب ہم رسول اللہ صلی اللہ علیہ وسلم کے پیچھے نماز پڑھتے تو ہمیں پسند تھا کہ آپ کے دائیں طرف ہوں، تاکہ آپ اپنا چہرہ ہماری طرف کریں۔ میں نے آپ کو فرماتے سنا: “اے میرے رب، مجھے اپنے عذاب سے بچا جس دن تو اپنے بندوں کو اٹھائے گا”، یا فرمایا “جمع کرے گا”۔
+
+Sahih Muslim 709, in its book of The Prayer of Travelers
+صحیح مسلم 709، کتاب صلاۃ المسافرین
+
+Abu Ayyub al-Ansari, who the Prophet ﷺ stayed with when he came to Madinah
+حضرت ابو ایوب انصاری رضی اللہ عنہ، مدینہ آنے پر نبی کریم صلی اللہ علیہ وسلم انہی کے گھر ٹھہرے
+
+Whoever says, when he has prayed Fajr, ten times: There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, it is like freeing four people. Ten good deeds are written for him, ten bad ones are wiped away, and he is raised ten degrees, and they guard him from Shaytan until evening. And if he says it after Maghrib, the same.
+جو شخص فجر کی نماز پڑھ کر دس بار کہے: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے، تو یہ چار جانیں آزاد کرنے کے برابر ہے۔ ان کی وجہ سے اس کے لیے دس نیکیاں لکھی جاتی ہیں، دس برائیاں مٹائی جاتی ہیں، دس درجے بلند کیے جاتے ہیں، اور یہ شام تک شیطان سے اس کا پہرہ ہوتے ہیں۔ اور اگر مغرب کے بعد کہے تو بھی یہی کچھ ہے۔
+
+Musnad Ahmad 23518
+مسند احمد 23518
+
+As-Sunan al-Kubra of an-Nasa’i
+نسائی کی السنن الکبریٰ
+
+Sahih Ibn Hibban
+صحیح ابن حبان
+
+Jami at-Tirmidhi 3553, shorter
+جامع ترمذی 3553، مختصر
+
+Established after Fajr and Maghrib
+فجر اور مغرب کے بعد ثابت ہے
+
+Like freeing four people, and a guard from Shaytan until evening. After Maghrib, the same until morning.
+چار جانیں آزاد کرنے کے برابر، اور شام تک شیطان سے پہرہ۔ مغرب کے بعد پڑھیں تو صبح تک یہی کچھ۔
+
+Only these two prayers have it. Some reports add “He gives life and causes death”, which is how it’s written on the card.
+یہ صرف انہی دو نمازوں کے بعد ہے۔ بعض روایتوں میں “وہی زندگی دیتا ہے اور وہی موت دیتا ہے” بھی ہے، اور کارڈ پر یہ اسی طرح لکھا ہے۔
+
+Umarah ibn Shabib as-Saba’i
+حضرت عمارہ بن شبیب سبائی رضی اللہ عنہ
+
+The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes ten good deeds for him and wipes away ten bad ones, and it is worth freeing ten believing slaves.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جو شخص مغرب کے بعد دس بار کہے: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، وہی زندگی دیتا ہے اور وہی موت دیتا ہے، اور وہ ہر چیز پر قادر ہے، اللہ اس کے لیے پہرے دار بھیجتا ہے جو صبح تک شیطان سے اس کی حفاظت کرتے ہیں۔ اللہ اس کے لیے دس نیکیاں لکھتا ہے جو رحمت کو واجب کرتی ہیں، اور اس کی دس برائیاں مٹاتا ہے جو ہلاک کرنے والی ہیں، اور یہ دس مومن غلام آزاد کرنے کے برابر ہے۔”
+
+Jami at-Tirmidhi 3534, in its book of Supplications
+جامع ترمذی 3534، کتاب الدعوات
+
+Guards from Allah who protect you from Shaytan until morning.
+اللہ کی طرف سے پہرے دار، جو صبح تک شیطان سے آپ کی حفاظت کرتے ہیں۔
+
+At-Tirmidhi says he doesn’t know of Umarah hearing it from the Prophet himself. Abu Dharr has it after Fajr, Tirmidhi 3474. At-Tirmidhi accepted that one and al-Albani called it weak, so the report above is the stronger one for Fajr.
+امام ترمذی کہتے ہیں کہ انہیں معلوم نہیں کہ عمارہ نے یہ خود نبی کریم صلی اللہ علیہ وسلم سے سنا ہو۔ حضرت ابو ذر رضی اللہ عنہ کی روایت میں یہ فجر کے بعد ہے، ترمذی 3474۔ امام ترمذی نے اسے قبول کیا اور شیخ البانی نے ضعیف کہا، اس لیے فجر کے لیے اوپر والی روایت زیادہ مضبوط ہے۔
+
+Aishah, his wife
+ام المومنین حضرت عائشہ رضی اللہ عنہا
+
+Every night when he went to his bed, the Prophet ﷺ would bring his palms together, blow into them, and recite into them: Say, He is Allah, One. Say, I seek refuge in the Lord of daybreak. Say, I seek refuge in the Lord of people. Then he would wipe with them whatever he could reach of his body, starting with his head, his face and the front of his body. He did that three times.
+نبی صلی اللہ علیہ وسلم ہر رات جب اپنے بستر پر جاتے تو دونوں ہتھیلیاں ملاتے، ان میں پھونکتے، اور ان میں قل ہو اللہ احد، قل اعوذ برب الفلق اور قل اعوذ برب الناس پڑھتے۔ پھر جہاں تک ہو سکتا انہیں اپنے جسم پر پھیرتے، سر، چہرے اور جسم کے سامنے والے حصے سے شروع کرتے۔ یہ آپ تین بار کرتے تھے۔
+
+Sahih al-Bukhari 5017, in its book of Virtues of the Quran
+صحیح بخاری 5017، کتاب فضائل القرآن
+
+Sunan Abi Dawud 5056
+سنن ابو داؤد 5056
+
+Jami at-Tirmidhi 3402
+جامع ترمذی 3402
+
+What he did every night of his life.
+یہ آپ صلی اللہ علیہ وسلم کا ہر رات کا عمل تھا۔
+
+Abu Hurayrah said: The Messenger of Allah ﷺ put me in charge of guarding the charity of Ramadan. Someone came and began scooping up the food. I caught him and said, “By Allah, I’ll take you to the Messenger of Allah.” He said he was in need, with a family to feed, so I let him go. In the morning the Prophet ﷺ asked, “Abu Hurayrah, what did your prisoner do last night?” I told him, and he said, “He lied to you, and he’ll be back.” It happened again, and the Prophet ﷺ said the same. The third time I said, “This is the last of three times you’ve said you won’t come back.” He said, “Let me go, and I’ll teach you words Allah will benefit you with. When you go to your bed, recite Ayat al-Kursi to the end of the verse. A guard from Allah will stay with you, and no shaytan will come near you until morning.” So I let him go. In the morning I told the Prophet ﷺ, and he said: “He told you the truth, though he is a liar. Do you know who you’ve been talking to for three nights, Abu Hurayrah?” I said no. He said: “That was a shaytan.”
+حضرت ابو ہریرہ رضی اللہ عنہ کہتے ہیں: رسول اللہ صلی اللہ علیہ وسلم نے مجھے رمضان کی زکوٰۃ کی حفاظت پر لگایا۔ ایک شخص آیا اور غلے میں سے لپیں بھر بھر کر لینے لگا۔ میں نے اسے پکڑ لیا اور کہا: “اللہ کی قسم، میں تمہیں رسول اللہ صلی اللہ علیہ وسلم کے پاس لے جاؤں گا۔” اس نے کہا کہ وہ محتاج ہے، اس کے بال بچے ہیں اور سخت ضرورت ہے، تو میں نے اسے چھوڑ دیا۔ صبح نبی صلی اللہ علیہ وسلم نے پوچھا: “ابو ہریرہ، تمہارے رات کے قیدی کا کیا بنا؟” میں نے بتایا تو آپ نے فرمایا: “اس نے تم سے جھوٹ بولا، اور وہ پھر آئے گا۔” پھر ایسا ہی ہوا، اور نبی صلی اللہ علیہ وسلم نے پھر یہی فرمایا۔ تیسری بار میں نے کہا: “یہ تیسری اور آخری بار ہے۔ تم ہر بار کہتے ہو کہ نہیں آؤ گے، پھر آ جاتے ہو۔” اس نے کہا: “مجھے چھوڑ دو، میں تمہیں ایسے کلمات سکھاتا ہوں جن سے اللہ تمہیں فائدہ دے گا۔ جب اپنے بستر پر جاؤ تو آیت الکرسی آخر تک پڑھ لو۔ اللہ کی طرف سے ایک محافظ برابر تمہارے ساتھ رہے گا، اور صبح تک کوئی شیطان تمہارے قریب نہیں آئے گا۔” تو میں نے اسے چھوڑ دیا۔ صبح میں نے نبی صلی اللہ علیہ وسلم کو بتایا تو آپ نے فرمایا: “اس نے تم سے سچ کہا، حالانکہ وہ بڑا جھوٹا ہے۔ ابو ہریرہ، جانتے ہو تین راتوں سے تم کس سے بات کر رہے تھے؟” میں نے کہا: “نہیں۔” آپ نے فرمایا: “وہ ایک شیطان تھا۔”
+
+Sahih al-Bukhari 2311, in its book of Representation
+صحیح بخاری 2311، کتاب الوکالہ
+
+Sahih al-Bukhari 3275 and 5010
+صحیح بخاری 3275 اور 5010
+
+A guard from Allah stays with you, and no shaytan comes near you until morning.
+اللہ کی طرف سے ایک محافظ آپ کے ساتھ رہتا ہے، اور صبح تک کوئی شیطان آپ کے قریب نہیں آتا۔
+
+Abu Mas’ud al-Badri
+حضرت ابو مسعود بدری رضی اللہ عنہ
+
+The Prophet ﷺ said: “Whoever recites the last two verses of Surah al-Baqarah in a night, they are enough for him.”
+نبی صلی اللہ علیہ وسلم نے فرمایا: “جو شخص رات میں سورۂ بقرہ کی آخری دو آیتیں پڑھ لے، وہ اس کے لیے کافی ہیں۔”
+
+Sahih al-Bukhari 5009, in its book of Virtues of the Quran
+صحیح بخاری 5009، کتاب فضائل القرآن
+
+Sahih Muslim 807
+صحیح مسلم 807
+
+Sunan Abi Dawud 1397
+سنن ابو داؤد 1397
+
+Jami at-Tirmidhi 2881
+جامع ترمذی 2881
+
+Sunan Ibn Majah 1369
+سنن ابن ماجہ 1369
+
+They are enough for you that night.
+یہ اس رات آپ کے لیے کافی ہیں۔
+
+Any time in the night, not only at bedtime.
+رات میں کسی بھی وقت، صرف سونے کے وقت نہیں۔
+
+The Prophet ﷺ said: “When one of you goes to his bed, let him dust it off with the inside of his garment, for he doesn’t know what came onto it after him. Then let him say: In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it. And if You send it back, guard it with what You guard Your righteous servants with.”
+نبی صلی اللہ علیہ وسلم نے فرمایا: “جب تم میں سے کوئی اپنے بستر پر جائے تو اسے اپنے کپڑے کے اندر والے کنارے سے جھاڑ لے، کیونکہ اسے معلوم نہیں کہ اس کے بعد اس پر کیا آیا۔ پھر کہے: اے میرے رب، تیرے نام سے میں نے اپنا پہلو رکھا، اور تیرے ہی نام سے اسے اٹھانا ہے۔ اگر تو میری جان روک لے تو اس پر رحم فرما۔ اور اگر اسے واپس بھیج دے تو اس کی ایسے حفاظت فرما جیسے تو اپنے نیک بندوں کی حفاظت فرماتا ہے۔”
+
+Sahih al-Bukhari 6320, in its book of Supplications
+صحیح بخاری 6320، کتاب الدعوات
+
+Sahih Muslim 2714
+صحیح مسلم 2714
+
+Sunan Abi Dawud 5050
+سنن ابو داؤد 5050
+
+Jami at-Tirmidhi 3401
+جامع ترمذی 3401
+
+Sunan Ibn Majah 3874
+سنن ابن ماجہ 3874
+
+Ibn Umar told a man to say, when he lay down: “O Allah, You created my soul, and You take it back. Yours is its death and its life. If You give it life, guard it, and if You cause it to die, forgive it. O Allah, I ask You for well being.” A man asked him, “Did you hear this from Umar?” He said: “From someone better than Umar, from the Messenger of Allah ﷺ.”
+حضرت ابن عمر رضی اللہ عنہما نے ایک شخص کو کہا کہ جب لیٹے تو یہ کہے: “اے اللہ، تو نے میری جان کو پیدا کیا، اور تو ہی اسے واپس لیتا ہے۔ اس کا مرنا اور جینا تیرے ہی لیے ہے۔ اگر تو اسے زندگی دے تو اس کی حفاظت فرما، اور اگر اسے موت دے تو اسے بخش دے۔ اے اللہ، تجھ سے عافیت کا سوال ہے۔” ایک شخص نے ان سے پوچھا: “کیا آپ نے یہ حضرت عمر سے سنا ہے؟” انہوں نے کہا: “اس سے جو عمر سے بہتر ہیں، یعنی رسول اللہ صلی اللہ علیہ وسلم سے۔”
+
+Sahih Muslim 2712, in its book of Remembrance and Supplication
+صحیح مسلم 2712، کتاب الذکر والدعاء
+
+Hafsah, his wife
+ام المومنین حضرت حفصہ رضی اللہ عنہا
+
+When he wanted to sleep, the Messenger of Allah ﷺ would put his right hand under his cheek and say: “O Allah, protect me from Your punishment on the day You raise Your servants,” three times.
+جب رسول اللہ صلی اللہ علیہ وسلم سونا چاہتے تو اپنا دایاں ہاتھ اپنے رخسار کے نیچے رکھتے اور تین بار فرماتے: “اے اللہ، مجھے اپنے عذاب سے بچا جس دن تو اپنے بندوں کو اٹھائے گا۔”
+
+Sunan Abi Dawud 5045, in its book of Manners
+سنن ابو داؤد 5045، کتاب الادب
+
+Jami at-Tirmidhi 3398
+جامع ترمذی 3398
+
+Sunan Ibn Majah 3877
+سنن ابن ماجہ 3877
+
+Sahih, through other reports
+صحیح، دوسری روایتوں کی تائید سے
+
+Hudhayfah ibn al-Yaman
+حضرت حذیفہ بن یمان رضی اللہ عنہما
+
+When he wanted to sleep, the Prophet ﷺ would say: “In Your name, O Allah, I die and I live.” And when he woke from his sleep he said: “All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.”
+جب نبی صلی اللہ علیہ وسلم سونا چاہتے تو فرماتے: “اے اللہ، تیرے ہی نام سے میرا مرنا اور جینا ہے۔” اور جب نیند سے بیدار ہوتے تو فرماتے: “سب تعریف اللہ کے لیے ہے، جس نے ہمیں موت دینے کے بعد پھر زندگی دی، اور اسی کی طرف اٹھ کر جانا ہے۔”
+
+Sahih al-Bukhari 6324, in its book of Supplications
+صحیح بخاری 6324، کتاب الدعوات
+
+Jami at-Tirmidhi 3417
+جامع ترمذی 3417
+
+Sahih Muslim 2711 has it from al-Bara ibn Azib
+صحیح مسلم 2711 میں یہ حضرت براء بن عازب رضی اللہ عنہما سے ہے
+
+Ali ibn Abi Talib, his cousin and son in law
+حضرت علی بن ابی طالب رضی اللہ عنہ، نبی کریم صلی اللہ علیہ وسلم کے چچا زاد بھائی اور داماد
+
+Fatimah went to the Prophet ﷺ to complain about what the millstone was doing to her hands, having heard that some servants had come to him. She didn’t find him, so she told Aishah. When he came, Aishah told him. Ali said: He came to us when we had gone to bed. We began to get up, and he said, “Stay where you are.” He sat between us, until I felt the cool of his feet on my stomach. He said: “Shall I show you something better than what you asked for? When you go to your bed, say Glory be to Allah thirty three times, All praise is for Allah thirty three times, and Allah is the greatest thirty four times. That is better for you than a servant.”
+حضرت فاطمہ رضی اللہ عنہا نبی صلی اللہ علیہ وسلم کے پاس گئیں کہ چکی سے ان کے ہاتھوں کو جو تکلیف پہنچتی ہے وہ بتائیں، کیونکہ انہوں نے سنا تھا کہ آپ کے پاس کچھ غلام آئے ہیں۔ آپ نہ ملے تو انہوں نے حضرت عائشہ رضی اللہ عنہا سے ذکر کر دیا۔ جب آپ تشریف لائے تو حضرت عائشہ نے بتا دیا۔ حضرت علی رضی اللہ عنہ کہتے ہیں: آپ ہمارے پاس اس وقت آئے جب ہم بستر پر جا چکے تھے۔ ہم اٹھنے لگے تو فرمایا: “اپنی جگہ رہو۔” پھر آپ ہمارے بیچ میں بیٹھ گئے، یہاں تک کہ میں نے آپ کے قدموں کی ٹھنڈک اپنے پیٹ پر محسوس کی۔ آپ نے فرمایا: “جو تم دونوں نے مانگا ہے، کیا میں تمہیں اس سے بہتر چیز نہ بتاؤں؟ جب تم اپنے بستر پر جاؤ تو تینتیس بار سبحان اللہ، تینتیس بار الحمد للہ اور چونتیس بار اللہ اکبر کہو۔ یہ تمہارے لیے خادم سے بہتر ہے۔”
+
+Sahih al-Bukhari 5361, in its book of Supporting the Family
+صحیح بخاری 5361، کتاب النفقات
+
+Sahih Muslim 2727
+صحیح مسلم 2727
+
+Sunan Abi Dawud 5062
+سنن ابو داؤد 5062
+
+Better for you than having someone to help with the work.
+کام میں مدد کرنے والے کسی شخص سے بھی آپ کے لیے بہتر۔
+
+Ali said he never missed it from that night on, not even on the night of the battle of Siffin, Sahih Muslim 2727.
+حضرت علی رضی اللہ عنہ نے کہا کہ اس رات کے بعد انہوں نے اسے کبھی نہیں چھوڑا، جنگِ صفین کی رات بھی نہیں، صحیح مسلم 2727۔
+
+Abu Salih used to tell us that when one of us wants to sleep, he should lie on his right side and say: “O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.” He used to report it from Abu Hurayrah, from the Prophet ﷺ.
+ابو صالح ہمیں کہا کرتے تھے کہ جب ہم میں سے کوئی سونا چاہے تو اپنی دائیں کروٹ پر لیٹے اور کہے: “اے اللہ، آسمانوں کے رب، زمین کے رب، عظیم عرش کے رب، ہمارے رب اور ہر چیز کے رب، دانے اور گٹھلی کو پھاڑنے والے، تورات، انجیل اور فرقان کو اتارنے والے، ہر اس چیز کے شر سے تیری پناہ جس کی پیشانی تیرے ہاتھ میں ہے۔ اے اللہ، تو سب سے پہلے ہے، تجھ سے پہلے کچھ نہیں۔ تو سب سے آخر ہے، تیرے بعد کچھ نہیں۔ تو سب پر غالب اور بلند ہے، تجھ سے اوپر کچھ نہیں۔ تو سب سے چھپا اور قریب ہے، تجھ سے زیادہ قریب کچھ نہیں۔ ہمارا قرض اتار دے، اور ہمیں محتاجی سے نکال کر غنی کر دے۔” وہ یہ دعا حضرت ابو ہریرہ رضی اللہ عنہ سے، اور وہ نبی صلی اللہ علیہ وسلم سے بیان کرتے تھے۔
+
+Sahih Muslim 2713, in its book of Remembrance and Supplication
+صحیح مسلم 2713، کتاب الذکر والدعاء
+
+Sunan Abi Dawud 5051
+سنن ابو داؤد 5051
+
+Jami at-Tirmidhi 3400
+جامع ترمذی 3400
+
+Sunan Ibn Majah 3873
+سنن ابن ماجہ 3873
+
+When he went to his bed, the Messenger of Allah ﷺ would say: “All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.”
+جب رسول اللہ صلی اللہ علیہ وسلم اپنے بستر پر جاتے تو فرماتے: “سب تعریف اللہ کے لیے ہے، جس نے ہمیں کھلایا، پلایا، ہماری ضرورتیں پوری کیں اور ہمیں ٹھکانا دیا۔ کتنے ہی لوگ ہیں جن کی نہ کوئی ضرورت پوری کرنے والا ہے نہ ٹھکانا دینے والا۔”
+
+Sahih Muslim 2715, in its book of Remembrance and Supplication
+صحیح مسلم 2715، کتاب الذکر والدعاء
+
+Sunan Abi Dawud 5053
+سنن ابو داؤد 5053
+
+Jami at-Tirmidhi 3396
+جامع ترمذی 3396
+
+Nawfal al-Ashja’i
+حضرت نوفل اشجعی رضی اللہ عنہ
+
+The Prophet ﷺ said to Nawfal: “Recite, Say, You who deny the truth, then sleep at its end, for it is a declaration of freedom from shirk.”
+نبی صلی اللہ علیہ وسلم نے حضرت نوفل رضی اللہ عنہ سے فرمایا: “قل یا ایہا الکافرون پڑھو، پھر اسے ختم کر کے سو جاؤ، کہ یہ شرک سے بری ہونے کا اعلان ہے۔”
+
+Sunan Abi Dawud 5055, in its book of Manners
+سنن ابو داؤد 5055، کتاب الادب
+
+Jami at-Tirmidhi 3403
+جامع ترمذی 3403
+
+It frees you from shirk.
+یہ آپ کو شرک سے بری کر دیتی ہے۔
+
+At-Tirmidhi notes that its narrators passed the chain on in different ways.
+امام ترمذی بتاتے ہیں کہ اس کے راویوں نے سند کو مختلف طرح بیان کیا ہے۔
+
+The Messenger of Allah ﷺ said to me: “When you go to your bed, make wudu as you do for prayer, then lie on your right side and say: O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent. If you die, you die on the natural way. And make them the last thing you say.” I went over the words to learn them and said, “and in Your Messenger whom You sent.” He said: “No. And in Your Prophet whom You sent.”
+رسول اللہ صلی اللہ علیہ وسلم نے مجھ سے فرمایا: “جب تم اپنے بستر پر جاؤ تو ایسے وضو کرو جیسے نماز کے لیے کرتے ہو، پھر اپنی دائیں کروٹ پر لیٹو اور کہو: اے اللہ، میں نے اپنا چہرہ تیرے آگے جھکا دیا، اپنا معاملہ تیرے سپرد کر دیا، اور اپنی پیٹھ کو تیرا سہارا دے دیا، تیری امید میں بھی اور تیرے ڈر سے بھی۔ تجھ سے بچ کر نہ کوئی پناہ ہے نہ کوئی نجات، مگر تیری ہی طرف۔ تیری اس کتاب پر میرا ایمان ہے جو تو نے اتاری، اور تیرے اس نبی پر جسے تو نے بھیجا۔ اب اگر تمہیں موت آ جائے تو فطرت پر آئے گی۔ اور ان کلمات کو اپنی آخری بات بناؤ۔” میں نے یاد کرنے کے لیے انہیں دہرایا تو کہا: “اور تیرے اس رسول پر جسے تو نے بھیجا۔” آپ نے فرمایا: “نہیں۔ اور تیرے اس نبی پر جسے تو نے بھیجا۔”
+
+Sahih al-Bukhari 6311, in its book of Supplications
+صحیح بخاری 6311، کتاب الدعوات
+
+Sahih Muslim 2710
+صحیح مسلم 2710
+
+Sunan Abi Dawud 5046
+سنن ابو داؤد 5046
+
+Jami at-Tirmidhi 3394
+جامع ترمذی 3394
+
+If you die that night, you die on the natural way of Islam.
+اگر اس رات موت آ جائے تو اسلام کی فطرت پر آئے گی۔
+
+When he went to his bed, the Prophet ﷺ would say: “In Your name I die and I live.” And when he got up he said: “All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.”
+جب نبی صلی اللہ علیہ وسلم اپنے بستر پر جاتے تو فرماتے: “تیرے ہی نام سے میرا مرنا اور جینا ہے۔” اور جب اٹھتے تو فرماتے: “سب تعریف اللہ کے لیے ہے، جس نے ہمیں موت دینے کے بعد پھر زندگی دی، اور اسی کی طرف اٹھ کر جانا ہے۔”
+
+Sahih al-Bukhari 6312, in its book of Supplications
+صحیح بخاری 6312، کتاب الدعوات
+
+Sunan Abi Dawud 5049
+سنن ابو داؤد 5049
+
+Sunan Ibn Majah 3880
+سنن ابن ماجہ 3880
+
+Uqbah ibn Amir, who heard it from Umar
+حضرت عقبہ بن عامر رضی اللہ عنہ، جنہوں نے یہ حضرت عمر رضی اللہ عنہ سے سنا
+
+Uqbah said: We took turns with the camels. When my turn came I brought them back in the evening, and found the Messenger of Allah ﷺ standing and speaking to people. I caught him saying: “No Muslim makes wudu and does it well, then stands and prays two rakat with his heart and his face turned to them, except that Paradise is due to him.” I said, “How good this is.” Someone in front of me said, “The one before it was even better.” It was Umar. He said, “I see you just came. He said: None of you makes wudu and completes it, then says, I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger, except that the eight gates of Paradise are opened for him, and he enters by whichever he wishes.”
+حضرت عقبہ رضی اللہ عنہ کہتے ہیں: اونٹ چرانے کی ہماری باریاں لگی ہوئی تھیں۔ میری باری آئی تو میں شام کو انہیں واپس لایا، اور دیکھا کہ رسول اللہ صلی اللہ علیہ وسلم کھڑے لوگوں سے بات فرما رہے ہیں۔ میں نے آپ کی یہ بات سنی: “جو مسلمان بھی وضو کرے اور اچھی طرح کرے، پھر کھڑا ہو کر دو رکعت پڑھے، اور اس کا دل اور چہرہ انہی کی طرف ہو، اس کے لیے جنت واجب ہو جاتی ہے۔” میں نے کہا: “یہ کتنی عمدہ بات ہے۔” میرے آگے سے کسی نے کہا: “اس سے پہلے والی اس سے بھی عمدہ تھی۔” دیکھا تو وہ حضرت عمر رضی اللہ عنہ تھے۔ انہوں نے کہا: “میں نے دیکھا کہ تم ابھی آئے ہو۔ آپ نے فرمایا تھا: تم میں سے جو بھی وضو کرے اور پورا کرے، پھر کہے: میری گواہی ہے کہ اللہ کے سوا کوئی معبود نہیں، اور محمد صلی اللہ علیہ وسلم اللہ کے بندے اور اس کے رسول ہیں، اس کے لیے جنت کے آٹھوں دروازے کھول دیے جاتے ہیں، جس سے چاہے داخل ہو جائے۔”
+
+Sahih Muslim 234, in its book of Purification
+صحیح مسلم 234، کتاب الطہارہ
+
+Sunan Abi Dawud 169
+سنن ابو داؤد 169
+
+Sunan an-Nasa’i 148
+سنن نسائی 148
+
+Sunan Ibn Majah 470
+سنن ابن ماجہ 470
+
+The eight gates of Paradise are opened for you.
+آپ کے لیے جنت کے آٹھوں دروازے کھول دیے جاتے ہیں۔
+
+Abdullah ibn Abbas, his young cousin
+حضرت عبداللہ بن عباس رضی اللہ عنہما، نبی کریم صلی اللہ علیہ وسلم کے کم عمر چچا زاد بھائی
+
+Ibn Abbas said: I spent the night at Maymunah’s. The Prophet ﷺ got up in the night, made wudu and prayed, and I made wudu and stood on his left, so he took me by the ear and brought me round to his right. His prayer came to thirteen rakat. Then he lay down and slept until Bilal called him to the prayer. In his dua he would say: “O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.”
+حضرت ابن عباس رضی اللہ عنہما کہتے ہیں: میں نے ایک رات حضرت میمونہ رضی اللہ عنہا کے ہاں گزاری۔ نبی صلی اللہ علیہ وسلم رات کو اٹھے، وضو کیا اور نماز پڑھنے لگے۔ میں نے بھی وضو کیا اور آپ کے بائیں طرف کھڑا ہو گیا، تو آپ نے مجھے کان سے پکڑ کر گھمایا اور اپنے دائیں طرف کر لیا۔ آپ کی نماز تیرہ رکعت ہوئی۔ پھر آپ لیٹے اور سو گئے، یہاں تک کہ حضرت بلال رضی اللہ عنہ نے آ کر نماز کا بتایا۔ آپ اپنی دعا میں فرماتے تھے: “اے اللہ، میرے دل میں نور کر دے، میری نظر میں نور، میرے سننے میں نور، میرے دائیں نور، میرے بائیں نور، میرے اوپر نور، میرے نیچے نور، میرے آگے نور، میرے پیچھے نور، اور مجھے نور عطا فرما۔”
+
+Sahih al-Bukhari 6316, in its book of Supplications
+صحیح بخاری 6316، کتاب الدعوات
+
+Sahih Muslim 763
+صحیح مسلم 763
+
+Sunan Abi Dawud 1353
+سنن ابو داؤد 1353
+
+Sunan an-Nasa’i 1121
+سنن نسائی 1121
+
+The English here is shortened. The Arabic is whole. One of Muslim’s reports has him saying it on his way out to the prayer.
+یہاں ترجمہ مختصر ہے، عربی پوری ہے۔ مسلم کی ایک روایت میں ہے کہ نبی کریم صلی اللہ علیہ وسلم نے یہ دعا نماز کے لیے جاتے ہوئے پڑھی۔
+
+Abu Humayd, or Abu Usayd
+حضرت ابو حمید یا حضرت ابو اُسید رضی اللہ عنہما
+
+The Messenger of Allah ﷺ said: “When one of you enters the masjid, let him say: O Allah, open for me the doors of Your mercy. And when he leaves, let him say: O Allah, I ask You for Your favor.”
+رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “جب تم میں سے کوئی مسجد میں داخل ہو تو کہے: اے اللہ، میرے لیے اپنی رحمت کے دروازے کھول دے۔ اور جب نکلے تو کہے: اے اللہ، تجھ سے تیرے فضل کا سوال ہے۔”
+
+Sahih Muslim 713, in its book of The Prayer of Travelers
+صحیح مسلم 713، کتاب صلاۃ المسافرین
+
+Sunan Abi Dawud 465
+سنن ابو داؤد 465
+
+Sunan an-Nasa’i 729
+سنن نسائی 729
+
+Sunan Ibn Majah 772
+سنن ابن ماجہ 772
+
+Umar ibn Abi Salamah, who grew up in his home
+حضرت عمر بن ابی سلمہ رضی اللہ عنہما، جو نبی کریم صلی اللہ علیہ وسلم کے گھر میں پلے بڑھے
+
+I was a boy in the care of the Messenger of Allah ﷺ, and my hand would wander around the dish. He said to me: “Young man, say the name of Allah, eat with your right hand, and eat from what is near you.” That has been my way of eating ever since.
+میں بچہ تھا اور رسول اللہ صلی اللہ علیہ وسلم کی پرورش میں تھا، اور میرا ہاتھ برتن میں ادھر ادھر گھومتا رہتا تھا۔ رسول اللہ صلی اللہ علیہ وسلم نے مجھ سے فرمایا: “لڑکے، اللہ کا نام لو، دائیں ہاتھ سے کھاؤ، اور جو تمہارے سامنے ہے اس میں سے کھاؤ۔” اس کے بعد میں ہمیشہ اسی طرح کھاتا رہا۔
+
+Sahih al-Bukhari 5376, in its book of Food
+صحیح بخاری 5376، کتاب الاطعمہ
+
+Sahih Muslim 2022
+صحیح مسلم 2022
+
+Sunan Ibn Majah 3267
+سنن ابن ماجہ 3267
+
+When his table was cleared, the Prophet ﷺ would say: “All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.”
+جب نبی صلی اللہ علیہ وسلم کا دسترخوان اٹھایا جاتا تو فرماتے: “سب تعریف اللہ کے لیے ہے، ایسی تعریف جو بہت زیادہ، پاکیزہ اور برکت والی ہے، نہ اسے کافی سمجھا جائے، نہ اسے چھوڑا جائے، نہ اس سے بے نیاز ہوا جائے، اے ہمارے رب۔”
+
+Sahih al-Bukhari 5458, in its book of Food
+صحیح بخاری 5458، کتاب الاطعمہ
+
+Sunan Abi Dawud 3849
+سنن ابو داؤد 3849
+
+Sunan Ibn Majah 3284
+سنن ابن ماجہ 3284
+
+When he broke his fast, the Messenger of Allah ﷺ would say: “The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.”
+جب رسول اللہ صلی اللہ علیہ وسلم روزہ کھولتے تو فرماتے: “پیاس چلی گئی، رگیں تر ہو گئیں، اور اللہ نے چاہا تو اجر ثابت ہو گیا۔”
+
+Sunan Abi Dawud 2357, in its book of Fasting
+سنن ابو داؤد 2357، کتاب الصوم
+
+Ka’b ibn Ujrah
+حضرت کعب بن عجرہ رضی اللہ عنہ
+
+Ka’b ibn Ujrah met me and said, “Shall I give you a gift I heard from the Prophet ﷺ?” I said yes. He said: We asked the Messenger of Allah ﷺ, “How do we send blessings on you and your family? Allah has taught us how to greet you.” He said: “Say: O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.”
+حضرت کعب بن عجرہ رضی اللہ عنہ مجھ سے ملے اور کہا: “کیا میں تمہیں ایک تحفہ نہ دوں جو میں نے نبی صلی اللہ علیہ وسلم سے سنا ہے؟” میں نے کہا: “کیوں نہیں، ضرور دیجیے۔” انہوں نے کہا: ہم نے رسول اللہ صلی اللہ علیہ وسلم سے پوچھا: “یا رسول اللہ، ہم آپ پر اور آپ کے گھر والوں پر درود کیسے بھیجیں؟ سلام کرنا تو اللہ نے ہمیں سکھا دیا ہے۔” آپ نے فرمایا: “کہو: اے اللہ، حضرت محمد پر اور حضرت محمد کی آل پر رحمت نازل فرما، جیسے تو نے حضرت ابراہیم پر اور حضرت ابراہیم کی آل پر رحمت نازل فرمائی۔ بے شک تو تعریف والا، بزرگی والا ہے۔ اے اللہ، حضرت محمد پر اور حضرت محمد کی آل پر برکت نازل فرما، جیسے تو نے حضرت ابراہیم پر اور حضرت ابراہیم کی آل پر برکت نازل فرمائی۔ بے شک تو تعریف والا، بزرگی والا ہے۔”
+
+Sahih al-Bukhari 3370, in its book of The Prophets
+صحیح بخاری 3370، کتاب احادیث الانبیاء
+
+Sunan Abi Dawud 976
+سنن ابو داؤد 976
+
+Jami at-Tirmidhi 483
+جامع ترمذی 483
+
+Sunan an-Nasa’i 1288
+سنن نسائی 1288
+
+Sunan Ibn Majah 904
+سنن ابن ماجہ 904
+
+Sahih Muslim 406
+صحیح مسلم 406
+
+Ayat al-Kursi
+آیت الکرسی
+
+“Allah, there is no god but Him, the Ever Living, the One who sustains all. Neither drowsiness nor sleep overtakes Him. All that is in the heavens and on the earth is His. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi spans the heavens and the earth, and guarding them both doesn’t tire Him. He is the Most High, the Most Great.”
+“اللہ، جس کے سوا کوئی معبود نہیں، ہمیشہ زندہ، سب کو تھامنے والا۔ اسے نہ اونگھ آتی ہے نہ نیند۔ جو کچھ آسمانوں میں ہے اور جو کچھ زمین میں ہے، سب اسی کا ہے۔ کون ہے جو اس کی اجازت کے بغیر اس کے سامنے سفارش کر سکے؟ جو کچھ ان کے آگے ہے اور جو کچھ ان کے پیچھے ہے وہ سب جانتا ہے، اور وہ اس کے علم میں سے کسی چیز کو نہیں پا سکتے مگر جتنا وہ چاہے۔ اس کی کرسی آسمانوں اور زمین پر پھیلی ہوئی ہے، اور ان دونوں کی حفاظت اسے تھکاتی نہیں۔ اور وہی سب سے بلند، سب سے عظیم ہے۔”
+
+Al-Ikhlas
+سورۂ اخلاص
+
+“Say: He is Allah, One. Allah, the One everyone turns to. He has no child, and He was not born. And nothing is equal to Him.”
+“کہو: وہ اللہ ایک ہے۔ اللہ، جس کی طرف سب اپنی حاجت لے کر جاتے ہیں۔ نہ اس کی کوئی اولاد ہے، نہ وہ کسی کی اولاد ہے۔ اور کوئی اس کے برابر نہیں۔”
+
+Al-Falaq
+سورۂ فلق
+
+“Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of the night when it grows dark, from the evil of those who blow on knots, and from the evil of an envier when he envies.”
+“کہو: میں صبح کے رب کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی، اور اندھیری رات کے شر سے جب وہ چھا جائے، اور گرہوں میں پھونکنے والیوں کے شر سے، اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔”
+
+An-Nas
+سورۂ ناس
+
+“Say: I seek refuge in the Lord of people, the King of people, the God of people, from the evil of the whisperer who slips away, who whispers into the hearts of people, from among jinn and people.”
+“کہو: میں لوگوں کے رب کی پناہ مانگتا ہوں، لوگوں کے بادشاہ کی، لوگوں کے معبود کی، اس وسوسہ ڈالنے والے کے شر سے جو پیچھے ہٹ کر چھپ جاتا ہے، جو لوگوں کے دلوں میں وسوسے ڈالتا ہے، چاہے وہ جنوں میں سے ہو یا انسانوں میں سے۔”
+
+Al-Kafirun
+سورۂ کافرون
+
+“Say: You who deny the truth, I do not worship what you worship, and you do not worship what I worship. I will not worship what you have worshipped, and you will not worship what I worship. You have your religion, and I have mine.”
+“کہو: اے کافرو، میں اس کی عبادت نہیں کرتا جس کی تم عبادت کرتے ہو، اور نہ تم اس کی عبادت کرتے ہو جس کی میں عبادت کرتا ہوں۔ اور نہ میں اس کی عبادت کروں گا جس کی تم نے عبادت کی، اور نہ تم اس کی عبادت کرو گے جس کی میں عبادت کرتا ہوں۔ تمہارے لیے تمہارا دین ہے، اور میرے لیے میرا دین۔”
+
+The last two verses of al-Baqarah
+سورۂ بقرہ کی آخری دو آیتیں
+
+“The Messenger believes in what was sent down to him from his Lord, and so do the believers. Each believes in Allah, His angels, His books and His messengers. We make no distinction between any of His messengers. They say: We hear and we obey. Your forgiveness, our Lord. To You is the return. Allah doesn’t burden a soul with more than it can bear. It has the good it earned, and against it is the wrong it earned. Our Lord, don’t hold us to account if we forget or slip. Our Lord, don’t lay on us a burden like the one You laid on those before us. Our Lord, don’t make us carry what we have no strength for. Pardon us, forgive us, and have mercy on us. You are our Protector, so help us against the people who deny the truth.”
+“رسول اس پر ایمان لائے جو ان کے رب کی طرف سے ان پر اتارا گیا، اور ایمان والے بھی۔ سب ایمان لائے اللہ پر، اس کے فرشتوں پر، اس کی کتابوں پر اور اس کے رسولوں پر۔ ہم اس کے رسولوں میں سے کسی میں فرق نہیں کرتے۔ اور انہوں نے کہا: ہم نے سنا اور ہم نے مانا۔ اے ہمارے رب، تیری بخشش چاہیے، اور تیری ہی طرف لوٹنا ہے۔ اللہ کسی جان پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالتا۔ جو نیکی اس نے کمائی وہ اسی کے لیے ہے، اور جو برائی اس نے کی وہ اسی پر ہے۔ اے ہمارے رب، اگر ہم بھول جائیں یا غلطی کر بیٹھیں تو ہماری پکڑ نہ کر۔ اے ہمارے رب، ہم پر ایسا بوجھ نہ ڈال جیسا تو نے ہم سے پہلے لوگوں پر ڈالا تھا۔ اے ہمارے رب، ہم سے وہ نہ اٹھوا جس کی ہم میں طاقت نہیں۔ ہمیں معاف کر دے، ہمیں بخش دے، اور ہم پر رحم فرما۔ تو ہی ہمارا مولیٰ ہے، پس کافروں کے مقابلے میں ہماری مدد فرما۔”
+
+Quran 2:285 to 286
+قرآن 2:285 تا 286
+
+The dominion belongs to Allah
+بادشاہی اللہ ہی کی ہے
+
+We have reached the morning, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this day and the good of what comes after it, and I seek refuge in You from the evil of this day and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.
+ہم نے صبح کی اور بادشاہی اللہ ہی کی رہی۔ سب تعریف اللہ کے لیے ہے۔ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ اے میرے رب، تجھ سے اس دن کی بھلائی اور اس کے بعد کی بھلائی کا سوال ہے، اور اس دن کے شر اور اس کے بعد کے شر سے تیری پناہ۔ اے میرے رب، سستی اور بڑھاپے کی خرابی سے تیری پناہ۔ اے میرے رب، آگ کے عذاب اور قبر کے عذاب سے تیری پناہ۔
+
+We have reached the evening, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this night and the good of what comes after it, and I seek refuge in You from the evil of this night and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.
+ہم نے شام کی اور بادشاہی اللہ ہی کی رہی۔ سب تعریف اللہ کے لیے ہے۔ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ اے میرے رب، تجھ سے اس رات کی بھلائی اور اس کے بعد کی بھلائی کا سوال ہے، اور اس رات کے شر اور اس کے بعد کے شر سے تیری پناہ۔ اے میرے رب، سستی اور بڑھاپے کی خرابی سے تیری پناہ۔ اے میرے رب، آگ کے عذاب اور قبر کے عذاب سے تیری پناہ۔
+
+By You we reach the morning
+تیرے ہی سہارے ہم نے صبح کی
+
+O Allah, by You we reach the morning, by You we reach the evening, by You we live, by You we die, and to You is the rising.
+اے اللہ، تیرے ہی سہارے ہم نے صبح کی، تیرے ہی سہارے ہم نے شام کی، تیرے ہی سہارے ہم جیتے ہیں، تیرے ہی حکم سے ہم مرتے ہیں، اور تیری ہی طرف اٹھ کر جانا ہے۔
+
+By You we reach the evening
+تیرے ہی سہارے ہم نے شام کی
+
+O Allah, by You we reach the evening, by You we reach the morning, by You we live, by You we die, and to You is the return.
+اے اللہ، تیرے ہی سہارے ہم نے شام کی، تیرے ہی سہارے ہم نے صبح کی، تیرے ہی سہارے ہم جیتے ہیں، تیرے ہی حکم سے ہم مرتے ہیں، اور تیری ہی طرف لوٹنا ہے۔
+
+The master of seeking forgiveness
+سید الاستغفار
+
+O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as well as I can. I seek refuge in You from the evil I have done. I admit Your favor on me, and I admit my sin, so forgive me, for none forgives sins but You.
+اے اللہ، تو میرا رب ہے۔ تیرے سوا کوئی معبود نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں، اور جہاں تک مجھ سے ہو سکے تیرے عہد اور تیرے وعدے پر قائم ہوں۔ جو کچھ میں نے کیا اس کے شر سے تیری پناہ۔ مجھ پر تیری جو نعمت ہے مجھے اس کا اقرار ہے، اور مجھے اپنے گناہ کا بھی اقرار ہے، پس مجھے بخش دے، کہ تیرے سوا گناہوں کو کوئی نہیں بخشتا۔
+
+Cover my faults and calm my fears
+میرے عیب ڈھانپ دے، میرے خوف کو امن دے
+
+O Allah, I ask You for well being in this life and the next. O Allah, I ask You for pardon and well being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken from beneath me.
+اے اللہ، تجھ سے دنیا اور آخرت کی عافیت کا سوال ہے۔ اے اللہ، تجھ سے اپنے دین، اپنی دنیا، اپنے گھر والوں اور اپنے مال میں معافی اور عافیت کا سوال ہے۔ اے اللہ، میرے عیب ڈھانپ دے اور میرے خوف کو امن میں بدل دے۔ اے اللہ، میری حفاظت فرما میرے آگے سے اور میرے پیچھے سے، میرے دائیں سے اور میرے بائیں سے، اور میرے اوپر سے، اور تیری عظمت کی پناہ اس سے کہ مجھے نیچے سے اچانک پکڑ لیا جائے۔
+
+What Abu Bakr was given to say
+حضرت ابو بکر رضی اللہ عنہ کو بتائے گئے کلمات
+
+O Allah, Knower of the unseen and the seen, Maker of the heavens and the earth, Lord and Owner of everything, I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Shaytan and his call to shirk.
+اے اللہ، چھپے اور کھلے کو جاننے والے، آسمانوں اور زمین کو پیدا کرنے والے، ہر چیز کے رب اور مالک، میری گواہی ہے کہ تیرے سوا کوئی معبود نہیں۔ اپنے نفس کے شر سے تیری پناہ، اور شیطان کے شر اور اس کے شرک سے۔
+
+In the name of Allah, nothing harms
+اللہ کے نام سے، کوئی نقصان نہیں
+
+In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All Hearing, the All Knowing.
+اللہ کے نام سے، جس کے نام کے ساتھ زمین اور آسمان میں کوئی چیز نقصان نہیں دے سکتی، اور وہ سب سننے والا، سب جاننے والا ہے۔
+
+On the natural way of Islam
+اسلام کی فطرت پر
+
+We have reached the morning on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.
+ہم نے صبح کی اسلام کی فطرت پر، اخلاص کے کلمے پر، اپنے نبی محمد صلی اللہ علیہ وسلم کے دین پر، اور اپنے باپ ابراہیم علیہ السلام کی ملت پر، جو ہر باطل سے منہ موڑ کر اللہ کے فرماں بردار تھے، اور شرک کرنے والوں میں سے نہ تھے۔
+
+We have reached the evening on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.
+ہم نے شام کی اسلام کی فطرت پر، اخلاص کے کلمے پر، اپنے نبی محمد صلی اللہ علیہ وسلم کے دین پر، اور اپنے باپ ابراہیم علیہ السلام کی ملت پر، جو ہر باطل سے منہ موڑ کر اللہ کے فرماں بردار تھے، اور شرک کرنے والوں میں سے نہ تھے۔
+
+What Fatimah was given to say
+حضرت فاطمہ رضی اللہ عنہا کو بتائے گئے کلمات
+
+O Ever Living, O Sustainer of all, by Your mercy I call for help. Set right all my affairs, and don’t leave me to myself for the blink of an eye.
+اے ہمیشہ زندہ، اے سب کو تھامنے والے، تیری رحمت کے واسطے سے فریاد ہے۔ میرے سب کام سنوار دے، اور مجھے پلک جھپکنے جتنی دیر کے لیے بھی میرے نفس کے حوالے نہ کر۔
+
+An-Nasa’i, al-Kubra 10330
+نسائی، السنن الکبریٰ 10330
+
+Four phrases that outweigh
+چار بھاری کلمے
+
+Glory be to Allah, and praise be to Him, as many as His creation, as much as pleases Him, by the weight of His Throne, and by the ink of His words.
+اللہ پاک ہے اور سب تعریف اسی کی ہے، اس کی مخلوق کی گنتی جتنی، اس کی اپنی رضا جتنی، اس کے عرش کے وزن جتنی، اور اس کے کلمات کی سیاہی جتنی۔
+
+A hundred tasbih
+سو بار تسبیح
+
+Glory be to Allah, and praise be to Him.
+اللہ پاک ہے اور سب تعریف اسی کی ہے۔
+
+There is no god but Allah
+اللہ کے سوا کوئی معبود نہیں
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things.
+اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔
+
+Seeking forgiveness through the day
+دن بھر کا استغفار
+
+I seek Allah’s forgiveness, and I turn back to Him.
+اللہ سے بخشش کا سوال ہے، اور اسی کے حضور میری توبہ ہے۔
+
+The perfect words of Allah
+اللہ کے کامل کلمات
+
+I seek refuge in the perfect words of Allah from the evil of what He created.
+اللہ کے کامل کلمات کی پناہ، ہر اس چیز کے شر سے جو اس نے پیدا کی۔
+
+Pleased with Allah as my Lord
+اللہ کے رب ہونے پر راضی
+
+I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet.
+میں اللہ کے رب ہونے پر، اسلام کے دین ہونے پر، اور محمد صلی اللہ علیہ وسلم کے نبی ہونے پر راضی ہوں۔
+
+Health in my body
+بدن کی عافیت
+
+O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You.
+اے اللہ، میرے بدن میں عافیت دے۔ اے اللہ، میرے سننے میں عافیت دے۔ اے اللہ، میرے دیکھنے میں عافیت دے۔ تیرے سوا کوئی معبود نہیں۔ اے اللہ، کفر اور محتاجی سے تیری پناہ۔ اے اللہ، قبر کے عذاب سے تیری پناہ۔ تیرے سوا کوئی معبود نہیں۔
+
+Calling You to witness
+تجھے گواہ بنا کر
+
+O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.
+اے اللہ، میں نے تجھے گواہ بنا کر صبح کی، اور تیرا عرش اٹھانے والوں، تیرے فرشتوں اور تیری ساری مخلوق کو گواہ بنا کر، کہ تو ہی اللہ ہے۔ تیرے سوا کوئی معبود نہیں، تو اکیلا ہے، تیرا کوئی شریک نہیں، اور محمد صلی اللہ علیہ وسلم تیرے بندے اور تیرے رسول ہیں۔
+
+O Allah, I have reached the evening calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.
+اے اللہ، میں نے تجھے گواہ بنا کر شام کی، اور تیرا عرش اٹھانے والوں، تیرے فرشتوں اور تیری ساری مخلوق کو گواہ بنا کر، کہ تو ہی اللہ ہے۔ تیرے سوا کوئی معبود نہیں، تو اکیلا ہے، تیرا کوئی شریک نہیں، اور محمد صلی اللہ علیہ وسلم تیرے بندے اور تیرے رسول ہیں۔
+
+Every blessing is from You
+ہر نعمت تیری طرف سے ہے
+
+O Allah, whatever blessing I have this morning is from You alone, without partner, so Yours is the praise and Yours is the thanks.
+اے اللہ، آج صبح مجھے جو بھی نعمت ملی ہے وہ اکیلے تیری طرف سے ہے، تیرا کوئی شریک نہیں، تو تعریف بھی تیری ہے اور شکر بھی تیرا۔
+
+O Allah, whatever blessing I have this evening is from You alone, without partner, so Yours is the praise and Yours is the thanks.
+اے اللہ، آج شام مجھے جو بھی نعمت ملی ہے وہ اکیلے تیری طرف سے ہے، تیرا کوئی شریک نہیں، تو تعریف بھی تیری ہے اور شکر بھی تیرا۔
+
+Allah is enough for me
+مجھے اللہ کافی ہے
+
+Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne.
+مجھے اللہ کافی ہے۔ اس کے سوا کوئی معبود نہیں۔ اسی پر میرا بھروسا ہے، اور وہ عظیم عرش کا رب ہے۔
+
+The good of this day
+اس دن کی بھلائی
+
+We have reached the morning, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.
+ہم نے صبح کی اور بادشاہی اللہ ہی کی رہی، جو سب جہانوں کا رب ہے۔ اے اللہ، تجھ سے اس دن کی بھلائی کا سوال ہے: اس کی کشادگی، اس کی مدد، اس کا نور، اس کی برکت اور اس کی ہدایت۔ اور جو اس میں ہے اس کے شر سے، اور جو اس کے بعد ہے اس کے شر سے تیری پناہ۔
+
+The good of this night
+اس رات کی بھلائی
+
+We have reached the evening, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this night: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.
+ہم نے شام کی اور بادشاہی اللہ ہی کی رہی، جو سب جہانوں کا رب ہے۔ اے اللہ، تجھ سے اس رات کی بھلائی کا سوال ہے: اس کی کشادگی، اس کی مدد، اس کا نور، اس کی برکت اور اس کی ہدایت۔ اور جو اس میں ہے اس کے شر سے، اور جو اس کے بعد ہے اس کے شر سے تیری پناہ۔
+
+Knowledge that benefits
+نفع دینے والا علم
+
+O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.
+اے اللہ، تجھ سے نفع دینے والے علم، پاک رزق اور قبول ہونے والے عمل کا سوال ہے۔
+
+Ten blessings on him
+دس بار درود
+
+O Allah, send blessings and peace on our Prophet Muhammad.
+اے اللہ، ہمارے نبی حضرت محمد پر رحمت اور سلامتی نازل فرما۔
+
+Seeking forgiveness
+استغفار
+
+I seek Allah’s forgiveness.
+اللہ سے بخشش کا سوال ہے۔
+
+You are Peace
+تو السلام ہے
+
+O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.
+اے اللہ، تو السلام ہے، اور سلامتی تیری ہی طرف سے ہے۔ تو برکت والا ہے، اے بزرگی اور عزت والے۔
+
+None can withhold what You give
+جو تو دے اسے کوئی روک نہیں سکتا
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.
+اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ اے اللہ، جو تو دے اسے کوئی روک نہیں سکتا، اور جو تو روک لے اسے کوئی دے نہیں سکتا، اور کسی دولت والے کو اس کی دولت تیرے مقابلے میں کام نہیں آتی۔
+
+Sincere to Him in religion
+دین اسی کے لیے خالص
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.
+اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔ نہ کوئی زور ہے نہ کوئی طاقت، مگر اللہ ہی سے۔ اللہ کے سوا کوئی معبود نہیں، اور ہم اس کے سوا کسی کی عبادت نہیں کرتے۔ نعمت اسی کی ہے، فضل اسی کا ہے، اور بہترین تعریف اسی کی ہے۔ اللہ کے سوا کوئی معبود نہیں، ہم دین کو اسی کے لیے خالص رکھتے ہیں، چاہے کافروں کو برا لگے۔
+
+Subhan Allah
+سبحان اللہ
+
+Glory be to Allah.
+اللہ پاک ہے۔
+
+Alhamdulillah
+الحمد للہ
+
+All praise is for Allah.
+سب تعریف اللہ کے لیے ہے۔
+
+Allahu akbar
+اللہ اکبر
+
+Allah is the greatest.
+اللہ سب سے بڑا ہے۔
+
+It completes the hundred
+اس سے سو پورے ہوتے ہیں
+
+What Mu’adh was told never to leave
+جسے کبھی نہ چھوڑنے کی حضرت معاذ رضی اللہ عنہ کو نصیحت ہوئی
+
+O Allah, help me to remember You, to thank You, and to worship You well.
+اے اللہ، میری مدد فرما کہ تجھے یاد کروں، تیرا شکر کروں، اور اچھی طرح تیری عبادت کروں۔
+
+On the day You raise us
+جس دن تو ہمیں اٹھائے گا
+
+My Lord, protect me from Your punishment on the day You raise Your servants.
+اے میرے رب، مجھے اپنے عذاب سے بچا جس دن تو اپنے بندوں کو اٹھائے گا۔
+
+Ten after Fajr and Maghrib
+فجر اور مغرب کے بعد دس بار
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise. He gives life and causes death, and He is able to do all things.
+اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کے لیے ہے۔ وہی زندگی دیتا ہے اور وہی موت دیتا ہے، اور وہ ہر چیز پر قادر ہے۔
+
+Save me from the Fire
+مجھے آگ سے بچا لے
+
+O Allah, save me from the Fire.
+اے اللہ، مجھے آگ سے بچا لے۔
+
+I lay down my side
+میں نے اپنا پہلو رکھا
+
+In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it. And if You send it back, guard it with what You guard Your righteous servants with.
+اے میرے رب، تیرے نام سے میں نے اپنا پہلو رکھا، اور تیرے ہی نام سے اسے اٹھانا ہے۔ اگر تو میری جان روک لے تو اس پر رحم فرما۔ اور اگر اسے واپس بھیج دے تو اس کی ایسے حفاظت فرما جیسے تو اپنے نیک بندوں کی حفاظت فرماتا ہے۔
+
+You created my soul
+تو نے میری جان کو پیدا کیا
+
+O Allah, You created my soul, and You take it back. Yours is its death and its life. If You give it life, guard it, and if You cause it to die, forgive it. O Allah, I ask You for well being.
+اے اللہ، تو نے میری جان کو پیدا کیا، اور تو ہی اسے واپس لیتا ہے۔ اس کا مرنا اور جینا تیرے ہی لیے ہے۔ اگر تو اسے زندگی دے تو اس کی حفاظت فرما، اور اگر اسے موت دے تو اسے بخش دے۔ اے اللہ، تجھ سے عافیت کا سوال ہے۔
+
+With your right hand under your cheek
+دایاں ہاتھ رخسار کے نیچے رکھ کر
+
+O Allah, protect me from Your punishment on the day You raise Your servants.
+اے اللہ، مجھے اپنے عذاب سے بچا جس دن تو اپنے بندوں کو اٹھائے گا۔
+
+In Your name I die and live
+تیرے ہی نام سے مرنا اور جینا
+
+In Your name, O Allah, I die and I live.
+اے اللہ، تیرے ہی نام سے میرا مرنا اور جینا ہے۔
+
+The First and the Last
+سب سے پہلے، سب سے آخر
+
+O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.
+اے اللہ، آسمانوں کے رب، زمین کے رب، عظیم عرش کے رب، ہمارے رب اور ہر چیز کے رب، دانے اور گٹھلی کو پھاڑنے والے، تورات، انجیل اور فرقان کو اتارنے والے، ہر اس چیز کے شر سے تیری پناہ جس کی پیشانی تیرے ہاتھ میں ہے۔ اے اللہ، تو سب سے پہلے ہے، تجھ سے پہلے کچھ نہیں۔ تو سب سے آخر ہے، تیرے بعد کچھ نہیں۔ تو سب پر غالب اور بلند ہے، تجھ سے اوپر کچھ نہیں۔ تو سب سے چھپا اور قریب ہے، تجھ سے زیادہ قریب کچھ نہیں۔ ہمارا قرض اتار دے، اور ہمیں محتاجی سے نکال کر غنی کر دے۔
+
+Who fed us and sheltered us
+جس نے ہمیں کھلایا اور ٹھکانا دیا
+
+All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.
+سب تعریف اللہ کے لیے ہے، جس نے ہمیں کھلایا، پلایا، ہماری ضرورتیں پوری کیں اور ہمیں ٹھکانا دیا۔ کتنے ہی لوگ ہیں جن کی نہ کوئی ضرورت پوری کرنے والا ہے نہ ٹھکانا دینے والا۔
+
+As-Sajdah and al-Mulk
+سورۂ سجدہ اور سورۂ ملک
+
+Surah as-Sajdah, 32, and Surah al-Mulk, 67. These are how they open. Recite the whole of both from your Quran.
+سورۂ سجدہ، نمبر 32، اور سورۂ ملک، نمبر 67۔ یہاں ان کا آغاز لکھا ہے۔ دونوں پوری سورتیں اپنے قرآن سے پڑھیں۔
+
+The last words before sleep
+سونے سے پہلے آخری کلمات
+
+O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent.
+اے اللہ، میں نے اپنا چہرہ تیرے آگے جھکا دیا، اپنا معاملہ تیرے سپرد کر دیا، اور اپنی پیٹھ کو تیرا سہارا دے دیا، تیری امید میں بھی اور تیرے ڈر سے بھی۔ تجھ سے بچ کر نہ کوئی پناہ ہے نہ کوئی نجات، مگر تیری ہی طرف۔ تیری اس کتاب پر میرا ایمان ہے جو تو نے اتاری، اور تیرے اس نبی پر جسے تو نے بھیجا۔
+
+Life after sleep
+نیند کے بعد زندگی
+
+All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.
+سب تعریف اللہ کے لیے ہے، جس نے ہمیں موت دینے کے بعد پھر زندگی دی، اور اسی کی طرف اٹھ کر جانا ہے۔
+
+After wudu
+وضو کے بعد
+
+I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.
+میری گواہی ہے کہ اللہ کے سوا کوئی معبود نہیں، اور محمد صلی اللہ علیہ وسلم اللہ کے بندے اور اس کے رسول ہیں۔
+
+Walking to the masjid
+مسجد کی طرف جاتے ہوئے
+
+O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.
+اے اللہ، میرے دل میں نور کر دے، میری نظر میں نور، میرے سننے میں نور، میرے دائیں نور، میرے بائیں نور، میرے اوپر نور، میرے نیچے نور، میرے آگے نور، میرے پیچھے نور، اور مجھے نور عطا فرما۔
+
+Going in
+داخل ہوتے وقت
+
+O Allah, open for me the doors of Your mercy.
+اے اللہ، میرے لیے اپنی رحمت کے دروازے کھول دے۔
+
+Going out
+نکلتے وقت
+
+O Allah, I ask You for Your favor.
+اے اللہ، تجھ سے تیرے فضل کا سوال ہے۔
+
+Before eating
+کھانے سے پہلے
+
+In the name of Allah. Then eat with your right hand, from what is near you.
+اللہ کے نام سے۔ پھر دائیں ہاتھ سے کھائیں، جو آپ کے سامنے ہے اس میں سے۔
+
+After eating
+کھانے کے بعد
+
+All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.
+سب تعریف اللہ کے لیے ہے، ایسی تعریف جو بہت زیادہ، پاکیزہ اور برکت والی ہے، نہ اسے کافی سمجھا جائے، نہ اسے چھوڑا جائے، نہ اس سے بے نیاز ہوا جائے، اے ہمارے رب۔
+
+Breaking a fast
+روزہ کھولتے وقت
+
+The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.
+پیاس چلی گئی، رگیں تر ہو گئیں، اور اللہ نے چاہا تو اجر ثابت ہو گیا۔
+
+O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.
+اے اللہ، حضرت محمد پر اور حضرت محمد کی آل پر رحمت نازل فرما، جیسے تو نے حضرت ابراہیم پر اور حضرت ابراہیم کی آل پر رحمت نازل فرمائی۔ بے شک تو تعریف والا، بزرگی والا ہے۔ اے اللہ، حضرت محمد پر اور حضرت محمد کی آل پر برکت نازل فرما، جیسے تو نے حضرت ابراہیم پر اور حضرت ابراہیم کی آل پر برکت نازل فرمائی۔ بے شک تو تعریف والا، بزرگی والا ہے۔
+
+After each prayer
+ہر نماز کے بعد
+
+Fajr and Maghrib have more
+فجر اور مغرب کے بعد کچھ زیادہ ہیں
+
+From Fajr until the sun is up
+فجر سے سورج چڑھنے تک
+
+Any time through the day.
+دن میں کسی بھی وقت۔
+
+After Fajr.
+فجر کے بعد۔
+
+From Asr until after sunset
+عصر سے سورج ڈوبنے کے بعد تک
+
+Then early sleep, for Fajr
+پھر جلدی نیند، فجر کے لیے
+
+Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times.
+دونوں ہتھیلیاں ملائیں، تینوں سورتیں پڑھیں، ان میں پھونکیں اور اپنے جسم پر پھیریں، پہلے سر اور چہرہ۔ پھر یہ سب دوبارہ کریں، کل تین بار۔
+
+On your right side, with wudu. Make these the last thing you say.
+دائیں کروٹ پر، وضو کے ساتھ۔ انہیں اپنے آخری الفاظ بنائیں۔
+
+On waking
+جاگنے پر
+
+Then make wudu
+پھر وضو کریں
+
+The masjid
+مسجد
+
+On the way, going in and going out
+راستے میں، داخل ہوتے اور نکلتے وقت
+
+With food
+کھانے کے ساتھ
+
+Before and after
+پہلے اور بعد میں
+
+If you were fasting.
+اگر آپ کا روزہ تھا۔
+
+Often on Friday and its night
+جمعے کے دن اور اس کی رات کثرت سے
+
+“Prayer at its proper time.” His answer when asked which deed is most beloved to Allah.
+“نماز اس کے وقت پر۔” یہ نبی کریم صلی اللہ علیہ وسلم کا جواب تھا، جب پوچھا گیا کہ اللہ کو سب سے زیادہ کون سا عمل پسند ہے۔
+
+The deeds most loved by Allah are the steady ones, even if small.
+اللہ کو سب سے زیادہ وہ عمل پسند ہے جو پابندی سے ہو، چاہے تھوڑا ہو۔
+
+Hold yourselves accountable before you are held accountable, and weigh your deeds before they are weighed.
+اپنا حساب خود کر لو اس سے پہلے کہ تمہارا حساب لیا جائے، اور اپنے اعمال خود تول لو اس سے پہلے کہ وہ تولے جائیں۔
+
+Umar ibn al-Khattab
+حضرت عمر بن خطاب رضی اللہ عنہ
+
+“O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow.”
+“اے ایمان والو، اللہ سے ڈرو، اور ہر جان دیکھ لے کہ اس نے کل کے لیے کیا آگے بھیجا ہے۔”
+
+“The best of you are those who learn the Quran and teach it.”
+“تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔”
+
+“Keep refreshing your knowledge of the Quran. By Him in Whose Hand is my soul, it escapes faster than camels from their ropes.”
+“قرآن کو تازہ کرتے رہو۔ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے، یہ رسی میں بندھے اونٹوں سے بھی زیادہ تیزی سے نکل جاتا ہے۔”
+
+“Your Lord has a right over you, your self has a right over you, and your family has a right over you, so give each its due right.” Salman said it, and the Prophet said: “Salman has spoken the truth.”
+“تمہارے رب کا تم پر حق ہے، تمہاری جان کا تم پر حق ہے، اور تمہارے گھر والوں کا تم پر حق ہے، تو ہر حق والے کو اس کا حق دو۔” یہ بات حضرت سلمان رضی اللہ عنہ نے کہی، اور نبی کریم صلی اللہ علیہ وسلم نے فرمایا: “سلمان نے سچ کہا۔”
+
+“O Allah, bless my Ummah in its early mornings.”
+“اے اللہ، میری امت کے لیے اس کی صبح کے وقت میں برکت دے۔”
+
+Tirmidhi 1212, hasan
+ترمذی 1212، حسن
+
+“The religion is easy, and no one overburdens himself in it except that it overwhelms him. So aim for what is right, come close, take heart, and lean on the morning, the evening and part of the night.”
+“دین آسان ہے، اور جو کوئی دین میں سختی کرے گا، دین اس پر غالب آ جائے گا۔ تو سیدھی راہ پر رہو، قریب قریب رہو، خوش ہو جاؤ، اور صبح، شام اور رات کے کچھ حصے سے مدد لو۔”
+
+“The one skilled in the Quran is with the noble, dutiful scribes. The one who recites it stumbling, finding it hard, has two rewards.”
+“جو قرآن میں ماہر ہو وہ عزت والے، نیک لکھنے والے فرشتوں کے ساتھ ہے۔ اور جو اسے اٹک اٹک کر پڑھے اور اسے مشکل ہو، اس کے لیے دو اجر ہیں۔”
+
+“Every child of Adam sins, and the best of those who sin are those who repent.”
+“آدم کی ساری اولاد خطا کرتی ہے، اور خطا کرنے والوں میں سب سے بہتر وہ ہیں جو توبہ کرتے ہیں۔”
+
+Ibn Majah 4251, hasan
+ابن ماجہ 4251، حسن
+
+“Your body has a right over you, your eyes have a right over you, and your wife has a right over you.”
+“تمہارے جسم کا تم پر حق ہے، تمہاری آنکھوں کا تم پر حق ہے، اور تمہاری بیوی کا تم پر حق ہے۔”
+
+“No prayer is heavier on the hypocrites than Fajr and Isha. If they knew what is in them, they would come to them even crawling.”
+“منافقوں پر فجر اور عشاء سے زیادہ بھاری کوئی نماز نہیں۔ اگر انہیں معلوم ہوتا کہ ان دونوں میں کیا ہے تو گھٹنوں کے بل بھی چل کر آتے۔”
+
+“I fast and I break my fast, I pray and I sleep, and I marry women. Whoever turns away from my sunnah is not of me.”
+“میں روزہ رکھتا ہوں اور روزہ چھوڑتا بھی ہوں، نماز پڑھتا ہوں اور سوتا بھی ہوں، اور عورتوں سے نکاح بھی کرتا ہوں۔ جو میری سنت سے منہ موڑے وہ مجھ سے نہیں۔”
+
+“How wonderful is the affair of the believer. All of it is good for him, and that is for no one but the believer. If ease comes to him he is thankful, and that is good for him. If hardship comes to him he is patient, and that is good for him.”
+“مومن کا معاملہ بھی کیا خوب ہے۔ اس کی ہر بات اس کے لیے بھلائی ہے، اور یہ مومن کے سوا کسی کے لیے نہیں۔ اگر اسے خوشی ملے تو شکر کرتا ہے، اور یہ اس کے لیے بھلائی ہے۔ اگر اسے تکلیف پہنچے تو صبر کرتا ہے، اور یہ بھی اس کے لیے بھلائی ہے۔”
+
+“The best of you are the best to their families, and I am the best of you to my family.”
+“تم میں سب سے بہتر وہ ہے جو اپنے گھر والوں کے لیے سب سے بہتر ہو، اور میں تم سب میں اپنے گھر والوں کے لیے سب سے بہتر ہوں۔”
+
+If sleep or pain kept him from the night prayer, he prayed twelve rakat in the day. A missed routine is made up calmly.
+اگر نیند یا تکلیف کی وجہ سے رات کی نماز رہ جاتی تو نبی کریم صلی اللہ علیہ وسلم دن میں بارہ رکعت پڑھ لیتے۔ چھوٹا ہوا معمول آرام سے پورا کر لیا جاتا ہے۔
+
+“Tell the believing men to lower their gaze and guard their private parts. That is purer for them.”
+“ایمان والے مردوں سے کہہ دیجیے کہ اپنی نظریں نیچی رکھیں اور اپنی شرم گاہوں کی حفاظت کریں۔ یہ ان کے لیے زیادہ پاکیزہ ہے۔”
+
+Jarir said: “I asked the Messenger of Allah about the sudden glance, and he told me to turn my eyes away.”
+حضرت جریر رضی اللہ عنہ کہتے ہیں: “میں نے رسول اللہ صلی اللہ علیہ وسلم سے اچانک پڑ جانے والی نظر کے بارے میں پوچھا، تو آپ نے مجھے حکم دیا کہ اپنی نظر پھیر لوں۔”
+
+“When My servants ask you about Me, I am near. I answer the call of the one who calls when he calls on Me.”
+“جب میرے بندے آپ سے میرے بارے میں پوچھیں تو میں قریب ہوں۔ پکارنے والا جب مجھے پکارتا ہے تو میں اس کی پکار کا جواب دیتا ہوں۔”
+
+Going in: “O Allah, open for me the doors of Your mercy.”
+داخل ہوتے وقت: “اے اللہ، میرے لیے اپنی رحمت کے دروازے کھول دے۔”
+
+“O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.”
+“اے اللہ، میرے دل میں نور کر دے، میری نظر میں نور، میرے سننے میں نور، میرے دائیں نور، میرے بائیں نور، میرے اوپر نور، میرے نیچے نور، میرے آگے نور، میرے پیچھے نور، اور مجھے نور عطا فرما۔”
+
+After wudu: “I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.”
+وضو کے بعد: “میری گواہی ہے کہ اللہ کے سوا کوئی معبود نہیں، اور محمد صلی اللہ علیہ وسلم اللہ کے بندے اور اس کے رسول ہیں۔”
+
+“Young man, say the name of Allah, eat with your right hand, and eat from what is near you.”
+“لڑکے، اللہ کا نام لو، دائیں ہاتھ سے کھاؤ، اور جو تمہارے سامنے ہے اس میں سے کھاؤ۔”
+
+After eating: “All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.”
+کھانے کے بعد: “سب تعریف اللہ کے لیے ہے، ایسی تعریف جو بہت زیادہ، پاکیزہ اور برکت والی ہے، نہ اسے کافی سمجھا جائے، نہ اسے چھوڑا جائے، نہ اس سے بے نیاز ہوا جائے، اے ہمارے رب۔”
+
+Breaking the fast: “The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.”
+روزہ کھولتے وقت: “پیاس چلی گئی، رگیں تر ہو گئیں، اور اللہ نے چاہا تو اجر ثابت ہو گیا۔”
+
+Abu Dawud 2357, hasan
+ابو داؤد 2357، حسن
+
+Setting out, after three takbirs: “Glory to Him who placed this at our service, when we could never have done it ourselves, and to our Lord we will return.”
+سفر پر نکلتے ہوئے، تین بار تکبیر کے بعد: “پاک ہے وہ جس نے اسے ہمارے قابو میں کر دیا، حالانکہ یہ ہمارے بس میں نہ تھا، اور ہمیں اپنے رب ہی کی طرف لوٹ کر جانا ہے۔”
+
+Muslim 1342, Quran 43:13
+مسلم 1342، قرآن 43:13
+
+If he set out before the sun passed its height, he delayed Dhuhr to Asr’s time and joined them. If it had passed, he prayed Dhuhr and then rode.
+اگر نبی کریم صلی اللہ علیہ وسلم سورج ڈھلنے سے پہلے سفر پر نکلتے تو ظہر کو عصر کے وقت تک مؤخر کرتے اور دونوں کو ملا کر پڑھتے۔ اور اگر سورج ڈھل چکا ہوتا تو ظہر پڑھ کر سوار ہوتے۔
+
+Ibn Umar said: “I kept company with the Messenger of Allah, and on a journey he never prayed more than two rakat. Abu Bakr, Umar and Uthman were the same.”
+حضرت ابن عمر رضی اللہ عنہما کہتے ہیں: “میں رسول اللہ صلی اللہ علیہ وسلم کے ساتھ رہا، آپ سفر میں دو رکعت سے زیادہ نہیں پڑھتے تھے۔ حضرت ابو بکر، حضرت عمر اور حضرت عثمان بھی ایسا ہی کرتے تھے۔”
+
+“The month of Ramadan, in which the Quran was sent down as guidance for people and clear proofs of guidance and the criterion.”
+“رمضان وہ مہینہ ہے جس میں قرآن اتارا گیا، جو لوگوں کے لیے ہدایت ہے، اور جس میں ہدایت کی اور حق کو باطل سے الگ کرنے کی کھلی نشانیاں ہیں۔”
+
+Why prayers never move
+نمازیں اپنی جگہ سے کیوں نہیں ہٹتیں
+
+“Prayer is prescribed for the believers at set times.”
+“ایمان والوں پر نماز مقررہ وقتوں میں فرض ہے۔”
+
+Praying on time
+وقت پر نماز
+
+Why Fajr and Isha get the most help
+فجر اور عشاء میں سب سے زیادہ مدد کیوں
+
+Three times with no prayer
+تین وقت جن میں نماز نہیں
+
+“Three times the Messenger of Allah forbade us to pray or bury our dead: when the sun begins to rise until it is up, when it stands at midday until it passes, and when it nears setting until it has set.”
+“تین وقت ایسے ہیں جن میں رسول اللہ صلی اللہ علیہ وسلم ہمیں نماز پڑھنے اور اپنے مُردے دفن کرنے سے منع فرماتے تھے: جب سورج نکلنے لگے، یہاں تک کہ اونچا ہو جائے، جب دوپہر کو سیدھا سر پر ہو، یہاں تک کہ ڈھل جائے، اور جب ڈوبنے کے قریب ہو، یہاں تک کہ ڈوب جائے۔”
+
+“Whoever prays twelve rakat in a day and night, a house is built for him in Paradise.” Four before Dhuhr and two after, two after Maghrib, two after Isha, two before Fajr.
+“جو شخص دن اور رات میں بارہ رکعت پڑھے، ان کے بدلے جنت میں اس کے لیے ایک گھر بنایا جاتا ہے۔” چار ظہر سے پہلے اور دو بعد میں، دو مغرب کے بعد، دو عشاء کے بعد، دو فجر سے پہلے۔
+
+“The two rakat of Fajr are better than the world and all it holds.”
+“فجر کی دو رکعت دنیا سے اور جو کچھ اس میں ہے اس سے بہتر ہیں۔”
+
+He would not get up from where he prayed Fajr until the sun rose.
+نبی کریم صلی اللہ علیہ وسلم جس جگہ فجر پڑھتے، سورج نکلنے تک وہاں سے نہیں اٹھتے تھے۔
+
+The early hours
+صبح سویرے کا وقت
+
+“The prayer of those who often turn back to Allah is when the young camels feel the heat of the sand.” Late morning.
+“اللہ کی طرف بار بار لوٹنے والوں کی نماز اس وقت ہے جب اونٹنی کے بچوں کے پاؤں گرم ریت سے جلنے لگیں۔” یعنی دن چڑھے۔
+
+What Duha covers
+چاشت کس چیز کے لیے کافی ہے
+
+“Every morning, charity is due on every joint of yours, and two rakat of Duha are enough for all of it.”
+“ہر صبح تم میں سے ہر ایک کے ہر جوڑ پر صدقہ ہوتا ہے، اور چاشت کی دو رکعت ان سب کے لیے کافی ہو جاتی ہیں۔”
+
+Muslim 720, shortened
+مسلم 720، مختصر
+
+“Take a midday rest, for the shayatin do not.” Scholars differ on whether this is the Prophet’s own words or Umar’s.
+“دوپہر کو آرام کیا کرو، کہ شیطان آرام نہیں کرتے۔” علماء کا اختلاف ہے کہ یہ نبی کریم صلی اللہ علیہ وسلم کے اپنے الفاظ ہیں یا حضرت عمر رضی اللہ عنہ کے۔
+
+“No prayer after Subh until the sun has risen, and no prayer after Asr until the sun has set.”
+“صبح کی نماز کے بعد کوئی نماز نہیں جب تک سورج اونچا نہ ہو جائے، اور عصر کے بعد کوئی نماز نہیں جب تک سورج ڈوب نہ جائے۔”
+
+How he split his time at home
+گھر میں نبی کریم صلی اللہ علیہ وسلم کا وقت کیسے بٹتا تھا
+
+He divided his time at home into three parts: one for Allah, one for his family, and one for himself.
+نبی کریم صلی اللہ علیہ وسلم نے گھر کے اپنے وقت کے تین حصے کیے تھے: ایک اللہ کے لیے، ایک اپنے گھر والوں کے لیے، اور ایک اپنے لیے۔
+
+al-Shama’il, from Ali. The chain is discussed
+الشمائل، حضرت علی سے۔ اس کی سند پر کلام ہے
+
+Early sleep
+جلدی سونا
+
+He disliked sleeping before Isha and talking after it.
+نبی کریم صلی اللہ علیہ وسلم عشاء سے پہلے سونا اور عشاء کے بعد باتیں کرنا ناپسند فرماتے تھے۔
+
+The shape of the night
+رات کی ترتیب
+
+He would sleep in the first part of the night and stay up in its last part.
+نبی کریم صلی اللہ علیہ وسلم رات کے پہلے حصے میں سوتے اور آخری حصے میں جاگ کر عبادت کرتے تھے۔
+
+“Our Lord comes down every night to the lowest heaven when the last third of the night remains, saying: Who calls on Me, that I may answer him? Who asks of Me, that I may give him? Who seeks My forgiveness, that I may forgive him?”
+“ہمارا رب ہر رات آسمانِ دنیا پر نزول فرماتا ہے جب رات کا آخری تہائی حصہ باقی رہ جاتا ہے، اور فرماتا ہے: کون ہے جو مجھے پکارے کہ میں اس کی پکار سنوں؟ کون ہے جو مجھ سے مانگے کہ میں اسے دوں؟ کون ہے جو مجھ سے بخشش مانگے کہ میں اسے بخش دوں؟”
+
+Opening the night prayer
+رات کی نماز کا آغاز
+
+“When one of you gets up at night, let him open his prayer with two light rakat.”
+“جب تم میں سے کوئی رات کو اٹھے تو اپنی نماز دو ہلکی رکعتوں سے شروع کرے۔”
+
+“Make witr the last of your prayer at night.”
+“رات میں اپنی آخری نماز وتر کو بناؤ۔”
+
+When the night is missed
+جب رات کی نماز رہ جائے
+
+Steady and light
+پابندی سے اور ہلکا
+
+Religion is easy
+دین آسان ہے
+
+Everyone’s due
+ہر ایک کا حق
+
+Your body’s due
+آپ کے جسم کا حق
+
+His own balance
+نبی کریم صلی اللہ علیہ وسلم کا اپنا توازن
+
+Looking back
+اپنا محاسبہ
+
+For tomorrow
+کل کے لیے
+
+Coming back
+لوٹ آنا
+
+It comes for its people
+یہ اپنے لوگوں کے لیے آتا ہے
+
+“Read the Quran, for on the Day of Resurrection it comes as an intercessor for its companions.”
+“قرآن پڑھو، کہ یہ قیامت کے دن اپنے ساتھیوں کے لیے سفارشی بن کر آئے گا۔”
+
+Keep revising
+دہراتے رہیں
+
+Learn and teach
+سیکھیں اور سکھائیں
+
+If it’s hard for you
+اگر آپ کے لیے مشکل ہو
+
+Reviewing with Jibril
+حضرت جبریل کے ساتھ دور
+
+The Quran was reviewed with the Prophet once every year, and twice in the year he passed away.
+ہر سال ایک بار نبی کریم صلی اللہ علیہ وسلم کے ساتھ قرآن کا دور ہوتا تھا، اور جس سال آپ کی وفات ہوئی اس سال دو بار ہوا۔
+
+“The best day the sun has risen on is Friday.”
+“سب سے بہتر دن جس پر سورج نکلا، جمعہ کا دن ہے۔”
+
+“When one of you comes to Jumu’ah, let him bathe.”
+“جب تم میں سے کوئی جمعہ کے لیے آئے تو غسل کر لے۔”
+
+“So send many blessings on me that day, for your blessings are shown to me.”
+“تو اس دن مجھ پر کثرت سے درود بھیجو، کہ تمہارا درود میرے سامنے پیش کیا جاتا ہے۔”
+
+The hour
+وہ گھڑی
+
+“Look for it in the last hour after Asr.”
+“اسے عصر کے بعد کی آخری گھڑی میں تلاش کرو۔”
+
+“Deeds are shown on Monday and Thursday, and I love for mine to be shown while I’m fasting.”
+“پیر اور جمعرات کو اعمال پیش کیے جاتے ہیں، اور مجھے پسند ہے کہ میرا عمل اس حال میں پیش ہو کہ میرا روزہ ہو۔”
+
+Three days a month
+مہینے میں تین دن
+
+Abu Hurairah said: “My close friend ﷺ advised me to do three things: fast three days of every month, pray two rakat of Duha, and pray witr before I sleep.”
+حضرت ابو ہریرہ رضی اللہ عنہ کہتے ہیں: “میرے گہرے دوست صلی اللہ علیہ وسلم نے مجھے تین باتوں کی نصیحت فرمائی: ہر مہینے تین دن کے روزے، چاشت کی دو رکعت، اور سونے سے پہلے وتر پڑھ لینا۔”
+
+He would tell us to fast the white days, the thirteenth, fourteenth and fifteenth.
+نبی کریم صلی اللہ علیہ وسلم ہمیں ایامِ بیض کے روزے رکھنے کو کہتے تھے، یعنی چاند کی تیرہ، چودہ اور پندرہ۔
+
+“Fasting the day of Arafah, I hope from Allah that it wipes away the year before it and the year after it.”
+“عرفہ کے دن کا روزہ، مجھے اللہ سے امید ہے کہ وہ اس سے پہلے کے سال اور اس کے بعد کے سال کے گناہ مٹا دیتا ہے۔”
+
+“Fasting the day of Ashura, I hope from Allah that it wipes away the year before it.”
+“عاشورہ کے دن کا روزہ، مجھے اللہ سے امید ہے کہ وہ اس سے پہلے کے سال کے گناہ مٹا دیتا ہے۔”
+
+“Eat suhoor, for there is barakah in it.”
+“سحری کھایا کرو، کہ سحری میں برکت ہے۔”
+
+Breaking the fast
+روزہ کھولنا
+
+The month
+یہ مہینہ
+
+Fasting it
+اس کے روزے
+
+“Whoever fasts Ramadan out of faith and hope for the reward, his past sins are forgiven.”
+“جو شخص ایمان کے ساتھ اور اجر کی امید میں رمضان کے روزے رکھے، اس کے پچھلے گناہ بخش دیے جاتے ہیں۔”
+
+“Whoever stands Ramadan in prayer out of faith and hope for the reward, his past sins are forgiven.”
+“جو شخص ایمان کے ساتھ اور اجر کی امید میں رمضان میں قیام کرے، اس کے پچھلے گناہ بخش دیے جاتے ہیں۔”
+
+Laylat al-Qadr
+شبِ قدر
+
+“Look for Laylat al-Qadr in the odd nights of the last ten of Ramadan.”
+“شبِ قدر کو رمضان کے آخری عشرے کی طاق راتوں میں تلاش کرو۔”
+
+He never put food down
+کھانے میں کبھی عیب نہیں نکالا
+
+The Prophet never criticized food. If he wanted it he ate it, and if he disliked it he left it.
+نبی کریم صلی اللہ علیہ وسلم نے کبھی کسی کھانے میں عیب نہیں نکالا۔ دل چاہتا تو کھا لیتے، اور پسند نہ ہوتا تو چھوڑ دیتے۔
+
+Shortening
+قصر
+
+Joining
+نمازیں ملانا
+
+Setting out
+سفر پر نکلنا
+
+He would only return from a journey by day, in the late morning. He began with the masjid, prayed two rakat in it, then sat there.
+نبی کریم صلی اللہ علیہ وسلم سفر سے دن ہی میں واپس آتے تھے، چاشت کے وقت۔ پہلے مسجد جاتے، وہاں دو رکعت پڑھتے، پھر وہیں بیٹھتے۔
+
+Ad-Duha
+الضحیٰ
+
+“Your Lord has not left you, and He is not displeased.”
+“آپ کے رب نے نہ آپ کو چھوڑا ہے، اور نہ وہ آپ سے ناراض ہے۔”
+
+Revelation had paused, and people told the Prophet he’d been abandoned. This came as the answer.
+وحی کچھ عرصے کے لیے رکی تو لوگوں نے نبی کریم صلی اللہ علیہ وسلم سے کہا کہ آپ کو چھوڑ دیا گیا ہے۔ یہ سورت اس کا جواب بن کر آئی۔
+
+Ash-Sharh
+الشرح
+
+94:5 to 6
+94:5 تا 6
+
+“With hardship comes ease. With hardship comes ease.”
+“تو مشکل کے ساتھ آسانی ہے۔ بے شک مشکل کے ساتھ آسانی ہے۔”
+
+Said twice, to someone carrying a great deal.
+یہ بات دو بار کہی گئی، اس سے جس پر بہت بوجھ تھا۔
+
+The verse says it plainly
+آیت خود یہ صاف کہتی ہے
+
+Al-Fatihah
+الفاتحہ
+
+“You alone we worship, and You alone we ask for help.”
+“ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔”
+
+It puts the heart back in order, and a companion recited it for healing with the Prophet’s approval.
+یہ دل کو پھر سے ٹھکانے پر لاتی ہے، اور ایک صحابی نے شفا کے لیے اسے پڑھ کر دم کیا، جسے نبی کریم صلی اللہ علیہ وسلم نے درست فرمایا۔
+
+Al-Anbiya
+الانبیاء
+
+“There is no god but You. Glory be to You. I was among the wrongdoers.”
+“تیرے سوا کوئی معبود نہیں۔ تو پاک ہے۔ بے شک میں ہی قصور واروں میں سے تھا۔”
+
+What Yunus said from inside the whale. The next verse says he was answered, and so are the believers.
+یہ حضرت یونس علیہ السلام نے مچھلی کے پیٹ میں کہا۔ اگلی آیت بتاتی ہے کہ ان کی دعا قبول ہوئی، اور ایمان والوں کی بھی ایسے ہی ہوتی ہے۔
+
+Az-Zumar
+الزمر
+
+“Do not despair of Allah’s mercy. Allah forgives all sins.”
+“اللہ کی رحمت سے مایوس نہ ہو۔ اللہ سب گناہ بخش دیتا ہے۔”
+
+Spoken to those who went too far against themselves.
+یہ ان سے کہا گیا جنہوں نے اپنے ساتھ بہت زیادتی کر لی تھی۔
+
+At-Talaq
+الطلاق
+
+65:2 to 3
+65:2 تا 3
+
+“Whoever is mindful of Allah, He makes a way out for him, and provides for him from where he never expected.”
+“جو اللہ سے ڈرتا ہے، اللہ اس کے لیے نکلنے کا راستہ بنا دیتا ہے، اور اسے وہاں سے رزق دیتا ہے جہاں سے اسے گمان بھی نہ ہو۔”
+
+For when there’s no way out that you can see.
+جب نکلنے کا کوئی راستہ نظر نہ آئے۔
+
+Ar-Ra’d
+الرعد
+
+“It is in the remembrance of Allah that hearts find rest.”
+“سن لو، اللہ کی یاد ہی سے دلوں کو سکون ملتا ہے۔”
+
+It names what settles a heart.
+یہ بتاتی ہے کہ دل کو کس چیز سے سکون ملتا ہے۔
+
+Al Imran
+آل عمران
+
+“Those who hold back their anger and pardon people.”
+“اور جو غصے کو پی جاتے ہیں اور لوگوں کو معاف کر دیتے ہیں۔”
+
+Among the people it praises are those who had anger, and held it.
+جن کی اس میں تعریف ہے ان میں وہ بھی ہیں جنہیں غصہ آیا، اور انہوں نے اسے روک لیا۔
+
+Ibrahim
+ابراہیم
+
+“If you are thankful, I will surely give you more.”
+“اگر تم شکر کرو گے تو میں تمہیں ضرور اور زیادہ دوں گا۔”
+
+A promise tied to thanks.
+ایک وعدہ جو شکر سے جڑا ہے۔
+
+Al-Baqarah
+البقرہ
+
+“O you who believe, seek help through patience and prayer.”
+“اے ایمان والو، صبر اور نماز سے مدد لو۔”
+
+Two things you can do right now.
+دو کام جو آپ ابھی کر سکتے ہیں۔
+
+Yusuf
+یوسف
+
+“I only complain of my grief and sorrow to Allah.”
+“میں تو اپنے دکھ اور غم کی فریاد صرف اللہ سے کرتا ہوں۔”
+
+One long story of loss, patience and reunion.
+جدائی، صبر اور پھر ملنے کی ایک لمبی کہانی۔
+
+Much loved for grief. No authentic hadith tells you to recite it for that
+غم میں بہت سے لوگ اسے محبت سے پڑھتے ہیں۔ کسی صحیح حدیث میں اس کام کے لیے اسے پڑھنے کا ذکر نہیں
+
+Maryam
+مریم
+
+“Shake the trunk of the palm toward you, and it will drop fresh ripe dates on you.”
+“کھجور کے تنے کو اپنی طرف ہلاؤ، وہ تم پر تازہ پکی ہوئی کھجوریں گرائے گا۔”
+
+She was alone, and looked after.
+وہ اکیلی تھیں، اور ان کا خیال رکھا گیا۔
+
+A popular choice for loneliness, by its theme
+تنہائی کے لیے لوگوں میں رائج، اپنے مضمون کی وجہ سے
+
+Ar-Rahman
+الرحمٰن
+
+“Which of your Lord’s favors will you both deny?”
+“تو تم دونوں اپنے رب کی کون کون سی نعمتوں کو جھٹلاؤ گے؟”
+
+It lists gift after gift.
+یہ ایک کے بعد ایک نعمت گنواتی ہے۔
+
+A popular choice for gratitude, by its theme
+شکر کے لیے لوگوں میں رائج، اپنے مضمون کی وجہ سے
+
+Al-Mulk
+الملک
+
+“He created death and life to test which of you is best in deeds.”
+“اس نے موت اور زندگی کو پیدا کیا تاکہ تمہیں آزمائے کہ تم میں سے کون عمل میں بہتر ہے۔”
+
+It gives things their real size.
+یہ چیزوں کو ان کی اصل حیثیت دکھاتی ہے۔
+
+That it intercedes for its reader is hasan, Tirmidhi 2891. Some other promises about it are weak
+یہ کہ یہ اپنے پڑھنے والے کی سفارش کرتی ہے، حسن ہے، ترمذی 2891۔ اس کے بارے میں بعض دوسرے وعدے ضعیف ہیں
+
+Al-Kahf
+الکہف
+
+“Our Lord, give us mercy from Yourself, and guide us rightly through our affair.”
+“اے ہمارے رب، ہمیں اپنے پاس سے رحمت دے، اور ہمارے کام میں ہمارے لیے درست راہ نکال دے۔”
+
+Four stories, four tests: faith, wealth, knowledge and power.
+چار قصے، چار آزمائشیں: ایمان، مال، علم اور طاقت۔
+
+Memorizing its first ten verses guards from the Dajjal, Muslim 809. Using it for confusion is by theme
+اس کی پہلی دس آیتیں یاد کرنا دجال سے بچاتا ہے، مسلم 809۔ الجھن کے لیے اسے پڑھنا صرف اس کے مضمون کی وجہ سے ہے
+
+Ya-Sin
+یٰس
+
+“Peace, a word from a merciful Lord.”
+“سلام ہو، یہ مہربان رب کی طرف سے کہا جائے گا۔”
+
+It speaks of mercy and the life after.
+یہ رحمت اور بعد کی زندگی کی بات کرتی ہے۔
+
+That it’s the heart of the Quran is a weak report
+یہ کہ یہ قرآن کا دل ہے، ایک ضعیف روایت ہے
+
+Anxious
+بے چین
+
+Sad
+اداس
+
+Overwhelmed
+بوجھ تلے
+
+Guilty
+شرمندہ
+
+Alone
+تنہا
+
+Angry
+غصے میں
+
+Stuck
+الجھن میں
+
+Grieving
+غم میں
+
+Afraid
+خوف میں
+
+Grateful
+شکر گزار
+
+All healing is from Allah. This is a reminder, and it doesn’t replace talking to someone you trust, a doctor or a counselor.
+ہر شفا اللہ کی طرف سے ہے۔ یہ صرف ایک یاد دہانی ہے، اور یہ کسی بھروسے کے شخص، ڈاکٹر یا کونسلر سے بات کرنے کی جگہ نہیں لیتی۔
+
+Noon
+دوپہر
+
+Late
+رات گئے
+
+after Fajr
+فجر کے بعد
+
+in the morning
+صبح کے وقت
+
+before Dhuhr
+ظہر سے پہلے
+
+after Dhuhr
+ظہر کے بعد
+
+after Asr
+عصر کے بعد
+
+after Maghrib
+مغرب کے بعد
+
+after Isha
+عشاء کے بعد
+
+after your bedtime
+آپ کے سونے کے وقت کے بعد
+

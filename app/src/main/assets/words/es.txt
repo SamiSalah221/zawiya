@@ -1,0 +1,5832 @@
+Sahih al-Bukhari
+Sahih al-Bujari
+
+Sahih Muslim
+Sahih Muslim
+
+Musnad Ahmad
+Musnad Ahmad
+
+Salawat
+Salawat
+
+Morning
+Mañana
+
+Evening
+Anochecer
+
+Before sleep
+Antes de dormir
+
+I did it today
+La hice hoy
+
+Counts as done
+Cuenta como hecha
+
+I did it already
+Ya la había hecho
+
+Leaves the list, and doesn’t count for today
+Sale de la lista y no cuenta para hoy
+
+It isn’t a real task
+No es una tarea de verdad
+
+Misheard, misread or a copy. It won’t come back
+Se oyó mal, se leyó mal o es una copia. No volverá
+
+I don’t need it anymore
+Ya no la necesito
+
+It was a one time thing that passed
+Era algo de una sola vez y ya pasó
+
+A copy of one you already have
+Copia de otra que ya tienes
+
+You finished one like it on {0}
+Terminaste una parecida el {0}
+
+Its date passed {0} ago
+Su fecha pasó hace {0}
+
+# of day
+# día | # días
+
+No date, and it’s been here three weeks
+Sin fecha, y lleva aquí tres semanas
+
+Before Fajr
+Antes del Fajr
+
+Fajr to sunrise
+Del Fajr a la salida del sol
+
+Afternoon
+Tarde
+
+Asr to Maghrib
+Del Asr al Maghrib
+
+Maghrib to Isha
+Del Maghrib al Isha
+
+After Isha
+Después del Isha
+
+Morning adhkar
+Adhkar de la mañana
+
+Staying in the prayer place with the adhkar until sunrise.
+Quedarse en el lugar de oración con los adhkar hasta que salga el sol.
+
+Quran reading
+Lectura del Corán
+
+A small, steady daily portion.
+Una porción diaria, pequeña y constante.
+
+Hifz, new memorization
+Hifz, memorizar algo nuevo
+
+root: Bukhari 5033
+base: Bujari 5033
+
+traditional pedagogy
+enseñanza tradicional
+
+The classical memorization hour is after Fajr.
+La hora clásica para memorizar es después del Fajr.
+
+Duha
+Duha
+
+Optional. Recommended, not his fixed habit. Later morning preferred.
+Opcional. Se recomienda, aunque no era un hábito fijo del Profeta. Mejor avanzada la mañana.
+
+Qaylulah, a short midday rest
+Qaylulah, una siesta corta
+
+hasan (al-Albani), discussed
+hasan (al-Albani), discutido
+
+Optional rest before Dhuhr.
+Siesta opcional antes del Dhuhr.
+
+Dua and dhikr
+Dua y dhikr
+
+Asr to Maghrib is for dua and dhikr, never voluntary prayer.
+Del Asr al Maghrib es tiempo de dua y dhikr, nunca de oración voluntaria.
+
+Murajaah, revise what you know
+Murayaah, repasar lo que sabes
+
+Recitation isn’t voluntary prayer, so it fits here.
+Recitar no es una oración voluntaria, así que cabe aquí.
+
+Family time
+Tiempo en familia
+
+The Maghrib window belongs to family.
+El rato del Maghrib es de la familia.
+
+Bedtime adhkar
+Adhkar antes de dormir
+
+The bedtime sequence, then early sleep.
+Los adhkar de antes de dormir, y después dormir temprano.
+
+Surat al-Kahf
+Sura al-Kahf
+
+Zawiya plan, entry 21
+Plan de Zawiya, entrada 21
+
+mawquf sahih
+mawquf sahih
+
+An optional Friday minimum.
+Un mínimo opcional para el viernes.
+
+Salawat on the Prophet
+Salawat sobre el Profeta
+
+Break
+Pausa
+
+Part {0} of {1}
+Parte {0} de {1}
+
+You already started it
+Ya la empezaste
+
+It’s due today
+Es para hoy
+
+It’s due tomorrow
+Es para mañana
+
+It’s due in {0} days
+Es para dentro de {0} días
+
+You marked it as now
+La marcaste para ahora
+
+{0}, and this is the first open space long enough for {1} minutes.
+{0}, y este es el primer espacio libre donde caben {1} minutos.
+
+Mornings go to focused work first.
+Las mañanas son primero para el trabajo que pide concentración.
+
+Your work usually takes {0} times what you plan, so it has more room.
+Tu trabajo suele llevarte {0} veces lo que planeas, así que tiene más espacio.
+
+At the adhan, before {0}
+Con el adhan, antes de {0}
+
+Pray {0} at its adhan, {1}, before this starts.
+Reza el {0} con su adhan ({1}), antes de que esto empiece.
+
+Right after {0}
+Justo después de {0}
+
+Pray {0} right after, at {1}. Its time runs until {2}.
+Reza el {0} justo después ({1}). Tienes tiempo hasta las {2}.
+
+Step out for {0}. Its time ends at {1}, before this does.
+Sal un momento a rezar el {0}. Su tiempo termina a las {1}, antes que esto.
+
+Moved from {0}
+Movido (era {0})
+
+, so {0} comes first
+, para que {0} vaya primero
+
+Head to {0}
+Ve a {0}
+
+Sleep
+Dormir
+
+Up for suhoor
+Levantarse para el suhur
+
+Suhoor
+Suhur
+
+Make wudu
+Hacer wudu
+
+Get up and make wudu
+Levantarse y hacer wudu
+
+Eid prayer
+Oración del Eid
+
+Check your masjid for the time
+Pregunta la hora en tu mezquita
+
+Breakfast
+Desayuno
+
+Lunch
+Almuerzo
+
+Midday rest
+Siesta
+
+Nights are long this month
+Las noches son largas este mes
+
+Iftar and dinner
+Iftar y cena
+
+Dinner
+Cena
+
+Taraweeh
+Tarawih
+
+Wind down
+Bajar el ritmo
+
+Bedtime adhkar, then sleep
+Adhkar antes de dormir, y a la cama
+
+Up for Fajr
+Levantarse para el Fajr
+
+Your own daily minimum, still open today.
+Tu propio mínimo diario, todavía pendiente hoy.
+
+Its usual time passed. This is the next natural one: recovery, not penalty.
+Su hora habitual ya pasó. Esta es la siguiente que le va bien: es recuperar, no un castigo.
+
+Muharram
+Muharram
+
+Safar
+Safar
+
+Rabi al-Awwal
+Rabi al-Awwal
+
+Rabi al-Thani
+Rabi az-Zani
+
+Jumada al-Ula
+Yumada al-Ula
+
+Jumada al-Akhirah
+Yumada az-Zania
+
+Rajab
+Rayab
+
+Sha’ban
+Sha’bán
+
+Ramadan
+Ramadán
+
+Shawwal
+Shawwal
+
+Dhul Qa’dah
+Dhul Qa’dah
+
+Dhul Hijjah
+Dhul Hiyyah
+
+Day of Arafah
+Día de Arafah
+
+Ashura
+Ashura
+
+The day before Ashura
+El día antes de Ashura
+
+One of the white days
+Uno de los días blancos
+
+He sought out Mondays
+El Profeta procuraba ayunar los lunes
+
+He sought out Thursdays
+El Profeta procuraba ayunar los jueves
+
+Eid al-Fitr
+Eid al-Fitr
+
+Eid al-Adha
+Eid al-Adha
+
+Days of Tashriq, for eating, drinking and remembering Allah
+Días de Tashriq, para comer, beber y recordar a Allah
+
+The first ten days of Dhul Hijjah
+Los primeros diez días de Dhul Hiyyah
+
+The last ten nights. Tonight is night {0}
+Las últimas diez noches. Esta noche es la {0}
+
+, an odd one
+, una impar
+
+Ramadan, day {0}
+Ramadán, día {0}
+
+, then
+, luego
+
+Juz {0}
+Yuz {0}
+
+Juz {0} and {1}
+Yuz {0} y {1}
+
+, page {0}
+, página {0}
+
+, pages {0} to {1}
+, páginas {0} a {1}
+
+Work due by {0} needs {1}, and only {2} is open before then.
+Lo que tienes para el {0} pide {1}, y hasta entonces solo hay {2} de tiempo libre.
+
+Fajr
+Fajr
+
+Dhuhr
+Dhuhr
+
+Asr
+Asr
+
+Maghrib
+Maghrib
+
+Isha
+Isha
+
+Fast today
+Ayunar hoy
+
+{0}. Until Maghrib, {1}
+{0}. Hasta el Maghrib, {1}
+
+Two rakat before Fajr
+Dos rakat antes del Fajr
+
+Better than the world and all it holds
+Mejores que el mundo y todo lo que hay en él
+
+Witr
+Witr
+
+Kept even when travelling
+El Profeta lo mantenía incluso de viaje
+
+The last third of the night
+El último tercio de la noche
+
+From {0}
+Comienza: {0}
+
+Stay until sunrise
+Quedarse hasta que salga el sol
+
+Adhkar and Quran, until {0}
+Adhkar y Corán, hasta las {0}
+
+Ghusl for Jumu’ah
+Ghusl para Yumu’ah
+
+Then go early
+Y después ir temprano
+
+Two rakat at the masjid
+Dos rakat en la mezquita
+
+You’re back. He went there first
+Ya volviste. El Profeta iba allí primero
+
+Duha, if you like
+Duha, si quieres
+
+{0}, two rakat
+{0}, dos rakat
+
+Rest before Dhuhr
+Siesta antes del Dhuhr
+
+20 minutes, so the night is easier
+20 minutos, para que la noche sea más fácil
+
+al-Tabarani, discussed
+at-Tabarani, discutido
+
+After Jumu’ah
+Después de Yumu’ah
+
+Four at the masjid, or two at home
+Cuatro en la mezquita, o dos en casa
+
+Four before, two after
+Cuatro antes, dos después
+
+6 of the day’s 12 rakat
+6 de las 12 rakat del día
+
+Two rakat after, at home
+Dos rakat después, en casa
+
+Two rakat after
+Dos rakat después
+
+That makes all 12
+Con estas completas las 12
+
+Standing the nights of Ramadan
+La oración de las noches de Ramadán
+
+Before you sleep, or late in the night
+Antes de dormir, o ya tarde en la noche
+
+From {0}. Open with two light rakat
+Abre con dos rakat ligeras. Comienza: {0}
+
+No voluntary prayer until {0}, while the sun rises
+Sin oración voluntaria hasta las {0}, mientras sale el sol
+
+No voluntary prayer from {0} until Dhuhr
+Sin oración voluntaria poco antes del Dhuhr (desde {0})
+
+Suhoor before {0}. There’s barakah in it.
+Suhur antes de las {0}. Hay baraka en él.
+
+On Fridays he recited as-Sajdah and al-Insan in Fajr.
+Los viernes, el Profeta (la paz sea con él) recitaba as-Sayda y al-Insan en el Fajr.
+
+Eid mubarak. No work today.
+Eid mubarak. Hoy no se trabaja.
+
+The hours he asked barakah for. Hardest work first.
+Las horas para las que el Profeta (la paz sea con él) pidió baraka. Lo más difícil, primero.
+
+Shorten to two. Join it with Asr if you’re on the move.
+Acorta la oración a dos rakat. Júntala con el Asr si vas de camino.
+
+The last hour before Maghrib is where to look for the hour that dua is answered.
+La última hora antes del Maghrib es donde buscar la hora en que la dua es respondida.
+
+No voluntary prayer from here until the sun sets. Dua and dhikr instead.
+Sin oración voluntaria desde aquí hasta que se ponga el sol. En su lugar, dua y dhikr.
+
+Break your fast at {0}. This window belongs to your family.
+Rompe tu ayuno a las {0}. Este rato es de tu familia.
+
+Three rakat, never shortened. Isha is two.
+Tres rakat, nunca se acorta. El Isha son dos.
+
+This window belongs to your family. Dinner, no work.
+Este rato es de tu familia. Cena, nada de trabajo.
+
+He disliked talk after Isha, and slept early.
+Al Profeta (la paz sea con él) no le gustaba conversar después del Isha, y dormía temprano.
+
+Doom scrolling
+Scroll sin parar
+
+Texting someone
+Escribirle a alguien
+
+Work or study
+Trabajo o estudio
+
+Posting for a project
+Publicar para un proyecto
+
+Looking something up
+Buscar algo
+
+# of make up prayer
+# oración recuperada | # oraciones recuperadas
+
+{0} of Quran
+{0} del Corán
+
+# of page
+# página | # páginas
+
+# of focused work block
+# bloque de trabajo sin distracciones | # bloques de trabajo sin distracciones
+
+under 1 min
+menos de 1 min
+
+{0} min
+{0} min
+
+{0} h
+{0} h
+
+{0} h {1} min
+{0} h {1} min
+
+An idea
+Una idea
+
+What would make this better for you?
+¿Qué haría esto mejor para ti?
+
+Something’s wrong
+Algo no va bien
+
+What happened, and what did you expect?
+¿Qué pasó y qué esperabas?
+
+A hadith or a dua
+Un hadiz o una dua
+
+Which one, what’s wrong, and where you saw the right one
+Cuál es, qué está mal y dónde viste el correcto
+
+My masjid’s times
+Horarios de mi mezquita
+
+The masjid, its city, and where it posts its times
+La mezquita, su ciudad y dónde publica sus horarios
+
+The prayers
+Las oraciones
+
+The twelve rakat
+Las doce rakat
+
+The morning
+La mañana
+
+Two before Fajr
+Dos antes del Fajr
+
+Sitting until sunrise
+Sentarse hasta que salga el sol
+
+The evening and night
+El anochecer y la noche
+
+After Asr
+Después del Asr
+
+Family
+Familia
+
+The last third
+El último tercio
+
+Ending with witr
+Terminar con el witr
+
+Small and steady
+Poco y constante
+
+Quran
+Corán
+
+Friday
+Viernes
+
+The best day
+El mejor día
+
+Ghusl
+Ghusl
+
+Fasting
+Ayuno
+
+Mondays and Thursdays
+Lunes y jueves
+
+The white days
+Los días blancos
+
+Arafah
+Arafah
+
+Standing its nights
+Rezar en sus noches
+
+Food
+Comida
+
+Travel
+Viaje
+
+Coming home
+La vuelta a casa
+
+Jumu’ah
+Yumu’ah
+
+Fajr 18°, Isha 15°
+Fajr 18°, Isha 15°
+
+Muslim World League
+Liga Mundial Islámica
+
+Umm al-Qura
+Umm al-Qura
+
+Egypt
+Egipto
+
+Karachi
+Karachi
+
+Moonsighting
+Moonsighting
+
+Zawiya {0} is ready.
+Zawiya {0} ya está lista.
+
+That’s the version you have.
+Esa es la versión que tienes.
+
+That’s an older one, {0}.
+Esa es más antigua: {0}.
+
+That one isn’t signed by Zawiya, so it can’t update this one.
+Esa no está firmada por Zawiya, así que no puede actualizar esta.
+
+That’s a different app.
+Esa es otra app.
+
+That isn’t a finished app file. Try downloading it again.
+Ese archivo de app no está completo. Intenta descargarlo otra vez.
+
+Maps
+Mapas
+
+Adhkar
+Adhkar
+
+Clock
+Reloj
+
+Calls
+Llamadas
+
+Prayer time
+Hora de la oración
+
+Adhan
+Adhan
+
+Pick any adhan on your phone as its sound
+Elige como sonido cualquier adhan de tu teléfono
+
+Classes and work
+Clases y trabajo
+
+Before prayer
+Antes de la oración
+
+Wudu check
+Recordatorio de wudu
+
+Day report
+Informe del día
+
+Updates
+Actualizaciones
+
+Prayer log for Unload
+Registro de oraciones para Unload
+
+Start, close the phone
+Empezar y cerrar el teléfono
+
+Still have wudu?
+¿Sigues con wudu?
+
+Do you have wudu?
+¿Tienes wudu?
+
+Yes
+Sí
+
+No
+No
+
+The day is closing
+El día va terminando
+
+Bed by {0} to be up for Fajr. Then nothing else today.
+A la cama a las {0} para levantarte al Fajr. Después, nada más por hoy.
+
+Today’s report is ready
+Tu informe de hoy está listo
+
+Where the time went, and who you texted.
+En qué se fue el tiempo y a quién le escribiste.
+
+Zawiya prayer log
+Registro de oraciones de Zawiya
+
+{0}: masjid or home?
+{0}: ¿mezquita o casa?
+
+Adhan is at {0}.
+Adhan: {0}
+
+Iqamah is at {0}.
+Iqamah: {0}
+
+Head to the masjid
+Ve a la mezquita
+
+{0} iqamah is at {1}.
+Iqamah del {0}: {1}
+
+Time for {0}
+Es hora de {0}
+
+Your phone is closed until you’ve prayed.
+Tu teléfono está cerrado hasta que hayas rezado.
+
+{0} is still waiting
+El {0} te sigue esperando
+
+Its time has passed. Pray it now.
+Su tiempo ya pasó. Reza ahora.
+
+It’s time.
+Es la hora.
+
+Khutbah at {0}.
+Jutba: {0}
+
+Iqamah at {0}.
+Iqamah: {0}
+
+{0} is at {1}
+Adhan del {0}: {1}
+
+A good time to finish up and make wudu.
+Buen momento para ir terminando y hacer wudu.
+
+A good time to finish up.
+Buen momento para ir terminando.
+
+This is its time, {0} minutes.
+Es su momento: {0} minutos.
+
+Starts at {0}.
+Hora de inicio: {0}
+
+So you’re there by {0}.
+Hora de llegada: {0}
+
+Calendar
+Calendario
+
+Zawiya
+Zawiya
+
+Busy
+Ocupado
+
+Paste the whole link. It starts with https:// or webcal://
+Pega el enlace completo. Empieza con https:// o webcal://
+
+That one is already here.
+Ese ya está aquí.
+
+Couldn’t reach it
+No se pudo conectar
+
+{0} is in.
+Se añadió {0}.
+
+It answered {0}. Check the link
+Respondió {0}. Revisa el enlace
+
+That calendar is too big
+Ese calendario es demasiado grande
+
+That link isn’t a calendar. Look for one ending in .ics
+Ese enlace no es un calendario. Busca uno que termine en .ics
+
+No days in this file
+No hay días en este archivo
+
+Nothing else is due, so that time is open.
+No hay nada más pendiente, así que ese rato queda libre.
+
+{0} takes its place, at {1}.
+En su lugar va {0} ({1}).
+
+Next is {0}, at {1}.
+Sigue {0} ({1}).
+
+Done.
+Hecho.
+
+Cleared as already done.
+Se quitó: ya estaba hecha.
+
+Cleared. It won’t come back.
+Se quitó. No volverá.
+
+Cleared.
+Se quitó.
+
+Not from Unload
+No viene de Unload
+
+let go
+dejado pasar
+
+Shorts are closed.
+Los Shorts están cerrados.
+
+Reels are closed.
+Los Reels están cerrados.
+
+That one is closed.
+Eso está cerrado.
+
+Scrolling apps stay closed during an exit.
+Las apps de scroll siguen cerradas durante una salida de emergencia.
+
+Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
+El modo estricto está activado. Desactívalo dentro de Zawiya, y termina 24 horas después.
+
+Zawiya lock
+Bloqueo de Zawiya
+
+Pick your {0} app in Zawiya, under Apps.
+Elige tu app de {0} en Zawiya, en la sección Apps.
+
+Couldn’t open that app.
+No se pudo abrir esa app.
+
+You’re at {0}. Your phone is open.
+Ya estás en {0}. Tu teléfono está abierto.
+
+You’re at {0}. May Allah accept it.
+Ya estás en {0}. Que Allah lo acepte.
+
+Home Assistant got it.
+Home Assistant lo recibió.
+
+Couldn’t reach it: {0}
+No se pudo conectar: {0}
+
+it answered {0}
+respondió {0}
+
+too big
+demasiado grande
+
+Couldn’t look just now. It tries again later.
+No se pudo buscar ahora. Lo intentará más tarde.
+
+No newer version yet.
+Todavía no hay una versión nueva.
+
+You have the newest.
+Tienes la más reciente.
+
+Zawiya {0} is ready
+Zawiya {0} está lista
+
+Tap to update. Everything you have stays.
+Toca para actualizar. Todo lo que tienes se queda.
+
+It updates once the phone opens.
+Se actualizará cuando se abra el teléfono.
+
+Android wouldn’t take it: {0}
+Android no la aceptó: {0}
+
+try again
+inténtalo otra vez
+
+Zawiya is ready to update
+Zawiya está lista para actualizarse
+
+Tap to confirm it.
+Toca para confirmar.
+
+There isn’t enough room on the phone.
+No hay suficiente espacio en el teléfono.
+
+Android wouldn’t take it. Open Updates to try again.
+Android no la aceptó. Abre Actualizaciones para intentarlo otra vez.
+
+Zawiya didn’t update
+Zawiya no se actualizó
+
+Zawiya is now {0}
+Ya tienes Zawiya {0}
+
+Everything you had is still here.
+Todo lo que tenías sigue aquí.
+
+Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.
+Toca para contar. Cada uno abre el relato completo que tiene detrás: quién lo contó, cada una de sus palabras y lo que dijeron los sabios.
+
+Open {0}
+Abrir {0}
+
+Your own adhkar app
+Tu propia app de adhkar
+
+Said today
+Dichos hoy
+
+{0} of {1} so far
+{0} de {1} hasta ahora
+
+Use your own adhkar app, or none
+Usar tu propia app de adhkar, o ninguna
+
+After {0}
+Después del {0}
+
+{0}. Tap to count, and hold to take one back.
+{0}. Toca para contar, y mantén pulsado para quitar uno.
+
+Longer than after the other prayers
+Más largos que después de las otras oraciones
+
+About 5 minutes
+Unos 5 minutos
+
+All {0} said
+Dijiste los {0}
+
+{0} of {1}
+{0} de {1}
+
+{0} kept for today.
+Hecho por hoy: {0}.
+
+{0} adhkar
+Adhkar ({0})
+
+I’ve said them
+Ya los dije
+
+Back
+Volver
+
+Start these over
+Empezar estos de nuevo
+
+Only after {0}
+Solo después del {0}
+
+and
+y
+
+The other prayers don’t have these.
+Las otras oraciones no tienen estos.
+
+Scholars differ on these
+Los sabios difieren sobre estos
+
+Many people say them, and some scholars call their chains weak. Each one tells you who said what. The ones above don’t depend on them.
+Mucha gente los dice, y algunos sabios consideran débiles sus cadenas. Cada uno te cuenta quién dijo qué. Los de arriba no dependen de ellos.
+
+Show {0} more
+Mostrar {0} más
+
+Said
+Dicho
+
+Once
+Una vez
+
+{0} times
+{0} veces
+
+Three times after Fajr and Maghrib. Once after the others.
+Tres veces después del Fajr y del Maghrib. Una vez después de las demás.
+
+After {0}.
+Después del {0}.
+
+Where {0} comes from. {1}, {2}
+De dónde viene {0}. {1}, {2}
+
+{0}. The words are the Quran. This is the report about saying them at this time.
+{0}. Las palabras son del Corán. Este es el relato sobre decirlas en este momento.
+
+What it’s worth
+Lo que vale
+
+Who told it
+Quién lo contó
+
+The whole report
+El relato completo
+
+Where it’s written
+Dónde está escrito
+
+What scholars said
+Lo que dijeron los sabios
+
+Good to know
+Conviene saber
+
+The people it came through
+Las personas por las que llegó
+
+From the one who wrote it down, back to the one who heard it.
+Desde quien lo puso por escrito hasta quien lo escuchó.
+
+Sahih means authentic. Hasan means good, a step below, and scholars act on it. Daif means weak. The English is Zawiya’s own, for the meaning.
+Sahih significa auténtico. Hasan significa bueno, un grado por debajo, y los sabios se apoyan en él. Daif significa débil. La traducción es propia de Zawiya, para dar el significado.
+
+Close
+Cerrar
+
+Something wrong here? Tell us
+¿Hay algún error aquí? Avísanos
+
+of {0}
+de {0}
+
+Your apps
+Tus apps
+
+Say which app is which, and those stay open when the phone is closed.
+Di qué app es cuál, y esas seguirán abiertas cuando el teléfono esté cerrado.
+
+Tap to pick yours
+Toca para elegir la tuya
+
+Others that may open
+Otras que pueden abrirse
+
+None
+Nada
+
+In Zawiya
+En Zawiya
+
+My own app
+Mi propia app
+
+Neither
+Ninguna
+
+Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.
+Zawiya te lo recuerda y abre {0}. Los adhkar de Zawiya se quedan aparte.
+
+your app
+tu app
+
+No adhkar anywhere on your day.
+Sin adhkar en tu día.
+
+The full Arabic is under Zawiya, and on your day.
+El árabe completo está en Zawiya, y en tu día.
+
+Pick a different app
+Elegir otra app
+
+What fills your day
+Lo que llena tu día
+
+Calendars
+Calendarios
+
+None yet. Classes, work, your masjid
+Ninguno todavía. Clases, trabajo, tu mezquita
+
+{0} on your day
+{0} en tu día
+
+# of calendar
+# calendario | # calendarios
+
+Bring in tasks
+Traer tareas
+
+Tasks from Unload
+Tareas de Unload
+
+Paste a list from anywhere
+Pega una lista de donde sea
+
+Last {0}
+Última vez: {0}
+
+Lock-ins
+Compromisos
+
+The gym, or anywhere you promised to be
+El gimnasio, o cualquier lugar al que prometiste ir
+
+How it works for you
+Cómo funciona para ti
+
+Masjid and prayer times
+Mezquita y horarios de oración
+
+No masjid saved yet
+Todavía no hay una mezquita guardada
+
+Language
+Idioma
+
+The same as your phone
+El mismo que tu teléfono
+
+Your day
+Tu día
+
+Sleep, travel, reminders
+Sueño, viajes, recordatorios
+
+Apps it asks about
+Apps por las que pregunta
+
+{0} for scrolling, {1} for texting
+{0} de scroll, {1} de mensajes
+
+What stays closed
+Lo que queda cerrado
+
+Reels and Shorts
+Reels y Shorts
+
+# of site
+# sitio | # sitios
+
+lowering your gaze
+bajar la mirada
+
+Nothing extra yet
+Nada extra todavía
+
+Strict mode
+Modo estricto
+
+On
+Activado
+
+Off
+Desactivado
+
+Your things
+Tus cosas
+
+What it learned
+Lo que aprendió
+
+How long things really take you
+Cuánto te llevan de verdad las cosas
+
+Your data
+Tus datos
+
+Save a copy, bring one back, send a day out
+Guardar una copia, traerla de vuelta, enviar un día
+
+{0} is ready
+{0} está lista
+
+You have {0}
+Tienes la {0}
+
+Add-ons
+Extras
+
+Make ups, Friday, wudu, Ramadan, lights
+Por recuperar, viernes, wudu, Ramadán, luces
+
+Finish setting up
+Terminar de configurar
+
+{0} left
+{0} por delante
+
+# of thing
+# cosa | # cosas
+
+Made with you
+Hecha contigo
+
+Suggestions
+Sugerencias
+
+An idea, a problem, or your masjid’s times
+Una idea, un problema o los horarios de tu mezquita
+
+About Zawiya
+Acerca de Zawiya
+
+Free, open, and what it can see
+Gratis, de código abierto, y lo que puede ver
+
+Zawiya {0}. Nothing about you leaves this phone, except to what you connect yourself.
+Zawiya {0}. Nada sobre ti sale de este teléfono, salvo hacia lo que tú conectes.
+
+at {0}
+a las {0}
+
+This one now
+La que usas ahora
+
+{0} is your {1}.
+Listo, {0} es tu app de {1}.
+
+Which one is your {0}?
+¿Cuál es tu app de {0}?
+
+phone app
+teléfono
+
+Nothing on this phone looks like one. Pick from everything, or install it first.
+Nada en este teléfono lo parece. Elige entre todas, o instálala primero.
+
+Something else
+Otra app
+
+Every app on this phone
+Todas las apps de este teléfono
+
+All your apps
+Todas tus apps
+
+Scrolling and texting apps are left out, so they can’t be let in this way.
+Las apps de scroll y de mensajes no aparecen, para que no entren por aquí.
+
+These open even while the phone is closed. Keep it short: a ride app, your bank, a medical app.
+Estas se abren aunque el teléfono esté cerrado. Que sean pocas: una app de transporte, tu banco, una app médica.
+
+Scrolling apps ask what you’re doing there. Texting apps ask who it’s with. Both close with the phone.
+Las apps de scroll preguntan qué haces ahí. Las de mensajes preguntan con quién hablas. Todas se cierran con el teléfono.
+
+Scrolling
+Scroll
+
+Texting
+Mensajes
+
+Leave alone
+No preguntar
+
+Set up
+Configurar
+
+All done.
+Todo listo.
+
+The first ones make the lock work. The rest make it yours.
+Las primeras hacen que el bloqueo funcione. El resto es para hacerla tuya.
+
+None of these are needed. They make it yours.
+Ninguna es necesaria. Son para hacerla tuya.
+
+Back to my day
+Volver a mi día
+
+Classes, meetings and deadlines go on your day, and everything else is fit around them. Zawiya only reads them.
+Las clases, reuniones y entregas van en tu día, y todo lo demás se acomoda a su alrededor. Zawiya solo las lee.
+
+On this phone
+En este teléfono
+
+Anything your phone’s calendar shows, like Google or your school account.
+Lo que muestra el calendario de tu teléfono, como Google o tu cuenta de estudios.
+
+Let Zawiya see them
+Permitir que Zawiya los vea
+
+There are none on this phone yet.
+Todavía no hay ninguno en este teléfono.
+
+From a link
+Desde un enlace
+
+Canvas, Outlook, Google and most masjids give one. It usually ends in .ics.
+Canvas, Outlook, Google y la mayoría de las mezquitas te dan uno. Suele terminar en .ics.
+
+{0}. Showing the last copy
+{0}. Se muestra la última copia
+
+Updated {0}
+Actualizado {0}
+
+Remove {0}
+Quitar {0}
+
+Remove {0}?
+¿Quitar {0}?
+
+Its events leave your day. The calendar itself isn’t touched.
+Sus eventos salen de tu día. El calendario en sí no se toca.
+
+Remove
+Quitar
+
+Paste a link
+Pegar un enlace
+
+Refresh them now
+Actualizarlos ahora
+
+Refreshing
+Actualizando
+
+Where do I find my link?
+¿Dónde encuentro mi enlace?
+
+Finding your link
+Encontrar tu enlace
+
+Canvas
+Canvas
+
+Open Calendar on the website, then Calendar Feed, near the bottom right.
+Abre el calendario en la web y después “Calendar Feed”, abajo a la derecha.
+
+Google Calendar
+Google Calendar
+
+On a computer: Settings, pick the calendar, then “Secret address in iCal format”. Treat it like a password.
+En una computadora: Configuración, elige el calendario y después “Dirección secreta en formato iCal”. Cuídala como una contraseña.
+
+Outlook
+Outlook
+
+On the website: Settings, Calendar, Shared calendars, Publish, then copy the ICS link.
+En la web: Configuración, Calendario, Calendarios compartidos, Publicar, y copia el enlace ICS.
+
+A masjid
+Una mezquita
+
+Look for “Subscribe” or “Add to calendar” on its events page.
+Busca “Suscribirse” (o “Subscribe”) o “Añadir al calendario” en su página de eventos.
+
+Menus change now and then, so the names may differ a little.
+Los menús cambian de vez en cuando, así que los nombres pueden variar un poco.
+
+Getting to class
+Llegar a clase
+
+Kept free before anything that has a place.
+Queda libre antes de todo lo que tiene un lugar.
+
+{0} cleared from your calendar
+{0} que quitaste de tu calendario
+
+Paste a calendar link
+Pega un enlace de calendario
+
+Add it
+Añadir
+
+Paste the link
+Pega el enlace
+
+Cancel
+Cancelar
+
+Picked for the country you’re in. Check it against your masjid.
+Elegido según el país donde estás. Compáralo con tu mezquita.
+
+Later Asr
+Asr más tarde
+
+When a shadow is twice its length, as the Hanafi school holds
+Cuando la sombra mide el doble que el objeto, según la escuela hanafí
+
+Prayer times
+Horarios de oración
+
+Hold these up against your masjid’s. If one is off by more than a few minutes, try another way below.
+Compáralos con los de tu mezquita. Si alguno se aleja más de unos minutos, prueba otro método abajo.
+
+How they’re worked out
+Cómo se calculan
+
+These are right
+Son correctos
+
+Masjid and times
+Mezquita y horarios
+
+Add the one you pray at. Zawiya knows you’ve arrived by its location.
+Añade la mezquita donde rezas. Zawiya sabe que llegaste por su ubicación.
+
+Your main one
+La principal
+
+Opens the phone too
+También abre el teléfono
+
+Add my masjid
+Añadir mi mezquita
+
+Add another
+Añadir otra
+
+Iqamah
+Iqamah
+
+Without a timetable, iqamah is the adhan plus the minutes below.
+Sin un horario cargado, la iqamah es el adhan más los minutos de abajo.
+
+Your timetable covers through {0}. After that it’s the adhan plus the minutes below.
+Tu horario llega hasta el {0}. Después, la iqamah es el adhan más los minutos de abajo.
+
+minutes from {0} adhan to iqamah
+minutos del adhan del {0} a la iqamah
+
+Load a timetable file
+Cargar un archivo de horarios
+
+From your timetable.
+De tu horario.
+
+When the khutbah starts.
+Cuando empieza la jutba.
+
+khutbah time
+hora de la jutba
+
+Set it myself
+Ponerla a mano
+
+How times are worked out
+Cómo se calculan los horarios
+
+Used on days your timetable doesn’t cover, and when you travel.
+Se usa en los días que tu horario no cubre, y cuando viajas.
+
+Closing before iqamah
+Cierre antes de la iqamah
+
+When you’ve said you’re going to the masjid.
+Cuando has dicho que vas a la mezquita.
+
+Getting there
+Tiempo de camino
+
+Hijri date
+Fecha hijri
+
+A moon sighting near you can be a day off.
+El avistamiento de la luna cerca de ti puede variar un día.
+
+Bedtime is counted back from getting up for Fajr.
+La hora de dormir se cuenta hacia atrás desde que te levantas para el Fajr.
+
+Small things from his day, offered in open time. You can always say not today.
+Cosas pequeñas del día del Profeta, para tu tiempo libre. Siempre puedes decir que hoy no.
+
+Shorter prayers, and joining them. On its own, it follows how far you are from your masjid.
+Oraciones más cortas, y juntarlas. En automático, depende de lo lejos que estés de tu mezquita.
+
+On its own
+Automático
+
+Travelling
+De viaje
+
+Never
+Nunca
+
+Before the adhan
+Antes del adhan
+
+Time to finish up and make wudu. Not for Fajr, when you may be asleep.
+Tiempo para ir terminando y hacer wudu. No para el Fajr, cuando quizá duermes.
+
+Reminders
+Recordatorios
+
+The adhan
+El adhan
+
+A notification when each prayer comes in
+Una notificación cuando entra cada oración
+
+Its sound
+Su sonido
+
+Pick any adhan saved on this phone
+Elige cualquier adhan guardado en este teléfono
+
+Leaving and starting
+Salir y empezar
+
+When it’s time to go to class, or begin something
+Cuando es hora de ir a clase, o de empezar algo
+
+Send each prayer to Unload
+Enviar cada oración a Unload
+
+A quiet notification your email forwarder can pick up
+Una notificación silenciosa que tu reenvío de correo puede recoger
+
+All day, not only at prayer.
+Todo el día, no solo a la hora de la oración.
+
+Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work
+Los cierra dentro de Instagram, YouTube, Facebook y el sitio de TikTok. El resto de esas apps sigue funcionando
+
+It goes by names inside those apps, so an update of theirs can break it.
+Se guía por nombres internos de esas apps, así que una actualización suya puede hacer que deje de funcionar.
+
+Sites
+Sitios
+
+Closed in your browser, by the address bar.
+Cerrados en tu navegador, según la barra de direcciones.
+
+Keep it closed
+Mantenerlo cerrado
+
+Type a site, like example.com
+Escribe un sitio, como example.com
+
+Lowering the gaze
+Bajar la mirada
+
+Closes adult sites. Turning it off takes as long as you choose now, so it can’t happen in a weak minute. Nothing is counted or saved, not even that it closed something.
+Cierra los sitios para adultos. Desactivarlo tarda lo que elijas ahora, para que no pase en un minuto de debilidad. Nada se cuenta ni se guarda, ni siquiera que cerró algo.
+
+1 hour
+1 hora
+
+3 days
+3 días
+
+Turn it on
+Activar
+
+Turning it off will take {0}
+Desactivarlo tardará {0}
+
+an hour
+una hora
+
+{0} hours
+{0} horas
+
+On. May Allah make it easy.
+Activado. Que Allah te lo haga fácil.
+
+It’s on.
+Está activado.
+
+Ask to turn it off
+Pedir desactivarlo
+
+Takes {0}
+Tarda {0}
+
+It turns off {0}.
+Se desactiva {0}
+
+Keep it on
+Mantenerlo activado
+
+For every app, not only the browser
+Para todas las apps, no solo el navegador
+
+Your phone’s private DNS can filter all of it
+El DNS privado de tu teléfono puede filtrarlo todo
+
+Filter the whole phone
+Filtrar todo el teléfono
+
+In your phone’s settings, search for Private DNS, choose the hostname option, and type a family filter such as family.cloudflare-dns.com. It covers every app on any network. Zawiya doesn’t change this for you.
+En los ajustes de tu teléfono, busca DNS privado, elige la opción de nombre de host y escribe un filtro familiar como family.cloudflare-dns.com. Cubre todas las apps en cualquier red. Zawiya no cambia esto por ti.
+
+Copy that address
+Copiar esa dirección
+
+Copied.
+Copiado.
+
+Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped.
+Fuerza total. Las apps de scroll desaparecen mientras el teléfono está cerrado, y no se puede desinstalar Zawiya ni forzar su detención.
+
+Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.
+Te mantiene fuera de las páginas de ajustes que podrían desactivar Zawiya. Para que las apps de scroll también desaparezcan, conecta el teléfono a una computadora una vez y sigue la guía.
+
+Turning it off again takes {0} hours
+Desactivarlo después tarda {0} horas
+
+Turn on strict mode?
+¿Activar el modo estricto?
+
+You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.
+No podrás desactivar Zawiya de inmediato. Cuando lo pidas, tardará {0} horas. Las llamadas y la salida de emergencia siguen funcionando.
+
+Not now
+Ahora no
+
+Turn it off now
+Desactivarlo ahora
+
+The wait is over
+La espera terminó
+
+The wait is over. Connect to the internet for a moment, so the time can be checked.
+La espera terminó. Conéctate a internet un momento, para comprobar la hora.
+
+Turns off {0}. Come back then to confirm.
+Se desactiva {0}, y entonces vuelves para confirmar.
+
+Takes {0} hours
+Tarda {0} horas
+
+Hide scrolling apps completely
+Ocultar por completo las apps de scroll
+
+Off greys them out, which keeps their spot on your home screen
+Si está desactivado, quedan en gris y conservan su lugar en la pantalla de inicio
+
+You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.
+Tienes la {0}. Zawiya puede instalar una versión más nueva de sí misma, y todo lo que tienes se queda.
+
+Zawiya closes for a few seconds, and tells you when it’s done.
+Zawiya se cierra unos segundos, y te avisa cuando termina.
+
+What’s new
+Novedades
+
+Update now
+Actualizar ahora
+
+Updating
+Actualizando
+
+Let Zawiya update itself
+Permitir que Zawiya se actualice sola
+
+Android asks for this once
+Android lo pregunta una sola vez
+
+Look for a new version
+Buscar una versión nueva
+
+On the project’s page
+En la página del proyecto
+
+Last looked {0}. {1}
+{1} Última búsqueda: {0}
+
+Looking
+Buscando
+
+Look twice a day
+Buscar dos veces al día
+
+On Zawiya’s page on GitHub. It sends nothing about you
+En la página de Zawiya en GitHub. No envía nada sobre ti
+
+Put it in without asking
+Instalarla sin preguntar
+
+Never while the phone is closed, or while you’re in Zawiya
+Nunca mientras el teléfono está cerrado, ni mientras usas Zawiya
+
+Update from a file
+Actualizar desde un archivo
+
+It only takes a version signed by Zawiya. Strict mode lets updates through, and still keeps Zawiya from being removed.
+Solo acepta una versión firmada por Zawiya. El modo estricto deja pasar las actualizaciones, y sigue impidiendo que se quite Zawiya.
+
+Plain numbers from things you started and finished here. Nothing else.
+Números sencillos de las cosas que empezaste y terminaste aquí. Nada más.
+
+Not enough yet
+Todavía no hay suficiente
+
+You take about what you plan
+Te lleva más o menos lo que planeas
+
+Things take you {0} times what you plan
+Las cosas te llevan {0} veces lo que planeas
+
+It’s timed {0}. After {1}, it starts sizing your day from them. Tap a task and choose Start to time it.
+Ha medido {0}. A partir de {1}, empieza a ajustar tu día con ellas. Toca una tarea y elige Empezar para medirla.
+
+So your day gives each one that much room. It goes by the middle of your last {0}.
+Así que tu día le da ese espacio a cada una. Se guía por el valor del medio de tus últimas {0}.
+
+Your last ones
+Tus últimas
+
+Planned {0}
+Planeado: {0}
+
+Took {0}
+Llevó {0}
+
+Forget all of it
+Olvidarlo todo
+
+Forget what it learned?
+¿Olvidar lo que aprendió?
+
+Your day goes back to the lengths you type.
+Tu día vuelve a las duraciones que tú escribas.
+
+Forget it
+Olvidarlo
+
+It’s all on this phone. A copy is a plain file, so keep it somewhere private. It includes your calendar links.
+Todo está en este teléfono. Una copia es un archivo normal que cualquiera puede abrir, así que guárdala en un lugar privado. Incluye los enlaces de tus calendarios.
+
+Save a copy
+Guardar una copia
+
+Prayers, habits, tasks, places, everything
+Oraciones, hábitos, tareas, lugares, todo
+
+Bring a copy back
+Traer una copia de vuelta
+
+For a new phone. It replaces what’s here
+Para un teléfono nuevo. Reemplaza lo que hay aquí
+
+Send today to another calendar
+Enviar el día de hoy a otro calendario
+
+A file any calendar app can open
+Un archivo que cualquier app de calendario puede abrir
+
+The lights address, strict mode and lowering the gaze aren’t in a copy.
+La dirección de las luces, el modo estricto y bajar la mirada no van en la copia.
+
+Lights
+Luces
+
+Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.
+Con Home Assistant. Cambian a medida que se acaba el tiempo de una oración, y vuelven a como estaban cuando ya rezaste.
+
+Webhook address
+Dirección del webhook
+
+Save and test
+Guardar y probar
+
+Start with http:// or https://
+Empieza con http:// o https://
+
+Lights are off.
+Las luces están desactivadas.
+
+The guide has the file to add on the Home Assistant side.
+La guía tiene el archivo que hay que añadir en Home Assistant.
+
+{0}, {1} today
+{0}, {1} hoy
+
+This looks like scrolling
+Esto parece scroll
+
+You said {0}. What is it really?
+Dijiste: {0}. ¿Qué es en realidad?
+
+something else
+otra cosa
+
+Still at it?
+¿Sigues con eso?
+
+That’s {0} of {1}.
+Llevas {0} en esto: {1}.
+
+What are you doing?
+¿Qué estás haciendo?
+
+Yes, {0}
+Sí, {0}
+
+# of more minute
+# minuto más | # minutos más
+
+# of minute
+# minuto | # minutos
+
+Closes the phone for {0}
+Cierra el teléfono durante {0}
+
+I’m done
+Ya terminé
+
+Never mind
+Mejor no
+
+You wanted this one closed
+Quisiste mantener esto cerrado
+
+A pause
+Una pausa
+
+It’s on the list you made.
+Está en la lista que hiciste.
+
+Breathe once. This isn’t saved anywhere.
+Respira una vez. Esto no se guarda en ninguna parte.
+
+Open the Quran
+Abrir el Corán
+
+From your day
+De tu día
+
+Go home
+Ir al inicio
+
+texting {0}
+escribirle a {0}
+
+Who are you texting?
+¿A quién le escribes?
+
+Saves the name and the minutes. Never the messages.
+Guarda el nombre y los minutos. Nunca los mensajes.
+
+Name
+Nombre
+
+Type a name
+Escribe un nombre
+
+{0} today
+{0} hoy
+
+# of time
+# vez | # veces
+
+Start, {0} minutes
+Empezar, {0} minutos
+
+I’m just scrolling through chats
+Solo estoy mirando mis chats
+
+Where are you?
+¿Dónde estás?
+
+Zawiya builds the day around the prayers, so it starts with where you pray. This stays on your phone, and nothing closes until it knows.
+Zawiya organiza el día alrededor de las oraciones, así que empieza por el lugar donde rezas. Esto se queda en tu teléfono, y nada se cierra hasta que lo sepa.
+
+Use my location
+Usar mi ubicación
+
+Add my masjid instead
+Mejor añadir mi mezquita
+
+By name, link or numbers
+Por nombre, enlace o coordenadas
+
+What else it needs
+Qué más necesita
+
+Week before
+Semana anterior
+
+Week after
+Semana siguiente
+
+# of event
+# evento | # eventos
+
+, something due
+, algo para entregar
+
+Not praying these days
+Sin rezar estos días
+
+Nothing closes for prayer, and nothing is owed
+Nada se cierra para la oración, y no debes nada
+
+I’m praying again
+Ya vuelvo a rezar
+
+Make it yours
+Hazla tuya
+
+Open
+Abrir
+
+You’re travelling
+Estás viajando
+
+Four rakat become two, and you can join prayers
+Cuatro rakat se vuelven dos, y puedes juntar oraciones
+
+How
+Cómo
+
+See
+Ver
+
+Today is over by {0}
+Hoy te pasas por {0}
+
+Moving {0} makes it fit
+Si mueves {0}, todo cabe
+
+Move
+Mover
+
+Moved to tomorrow.
+Se movió a mañana.
+
+Undo
+Deshacer
+
+“{0}” looks stale
+¿“{0}” sigue en pie?
+
+{0} things look finished or copied
+{0} cosas parecen terminadas o repetidas
+
+Clean them out so the day is real
+Quítalas para que el día sea real
+
+Look
+Revisar
+
+Praying on the road
+Rezar de viaje
+
+Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.
+El Dhuhr, el Asr y el Isha son de dos rakat. El Fajr sigue siendo de dos y el Maghrib de tres. Si vas de camino, junta el Dhuhr con el Asr, o el Maghrib con el Isha, en el tiempo de cualquiera de los dos. Mientras estaba instalado en un lugar, el Profeta (la paz sea con él) rezaba cada uno a su hora.
+
+Scholars differ on how long a stay still counts as travel. Ask yours.
+Los sabios difieren sobre cuánto puede durar una estancia y seguir contando como viaje. Pregunta a los tuyos.
+
+I’m not travelling
+No estoy viajando
+
+Until you’re home again
+Hasta que vuelvas a casa
+
+In bed by {0}, up at {1}. He slept early, for the end of the night.
+A la cama a las {0}, arriba a las {1}. El Profeta (la paz sea con él) dormía temprano, para levantarse al final de la noche.
+
+Tomorrow
+Mañana
+
+I have to work tonight
+Esta noche tengo que trabajar
+
+Bedtime moved two hours. Fajr didn’t.
+La hora de dormir se movió dos horas. El Fajr no.
+
+Due today
+Para hoy
+
+Due {0}.
+Para el {0}.
+
+Make it a task
+Convertirlo en tarea
+
+So the day finds time for it
+Para que el día le encuentre un rato
+
+Clear it
+Quitar de la lista
+
+Already handed in, or not yours
+Ya está entregado, o no es tuyo
+
+Morning {0}
+Mañana {0}
+
+Sunrise
+Salida del sol
+
+Khutbah
+Jutba
+
+{0} in {1}
+{0} en {1}
+
+under a minute
+menos de un minuto
+
+At the masjid
+En la mezquita
+
+Prayed
+Rezado
+
+Prayed late
+Rezado tarde
+
+Missed. Pray it when you can
+Se te pasó. Rézalo cuando puedas
+
+You’re there
+Ya estás allí
+
+Before you started here
+Antes de que empezaras aquí
+
+Joining it with the next one
+Se junta con la siguiente
+
+or
+o
+
+Until {0}
+Hasta las {0}
+
+At home
+En casa
+
+Iqamah about
+Iqamah aprox.
+
+Pray {0}
+Reza {0}
+
+Adhan at {0}. {1}.
+Adhan: {0}. {1}.
+
+I prayed it at the masjid
+Recé en la mezquita
+
+{0} at the masjid.
+{0} en la mezquita.
+
+I prayed it at home
+Recé en casa
+
+You’re saying this before Allah
+Lo dices ante Allah
+
+{0}, prayed.
+{0}, rezado.
+
+I missed it
+Se me pasó
+
+No shame in writing it down
+No hay vergüenza en anotarlo
+
+Written down. Make it up when you can.
+Anotado. Recupéralo cuando puedas.
+
+I haven’t prayed it yet
+Todavía no he rezado
+
+Takes the log off
+Borra el registro
+
+Taken off.
+Borrado.
+
+Adhkar after it
+Adhkar después de rezar
+
+Longer after this one
+Más largos después de este
+
+I prayed one make up {0} too
+También recuperé un {0}
+
+One less. {0} left.
+Una menos. Por recuperar: {0}.
+
+Wudu
+Wudu
+
+Since {0}
+Desde las {0}
+
+Tap when you have it
+Toca cuando lo tengas
+
+That day isn’t here yet.
+Ese día todavía no llega.
+
+{0}{1}Optional, always.
+{0}{1}Siempre opcional.
+
+Source for this one: {0}
+Fuente: {0}
+
+Set an alarm for {0}
+Poner alarma: {0}
+
+No clock app could take that.
+Ninguna app de reloj pudo hacerlo.
+
+Started {0}
+Empezada ({0})
+
+Now
+Ahora
+
+Asleep, then {0}
+A dormir, y después {0}
+
+Eid
+Eid
+
+Iftar
+Iftar
+
+, due today
+, para hoy
+
+, due tomorrow
+, para mañana
+
+, was due {0}
+, era para el {0}
+
+, due {0}
+, para el {0}
+
+Done: {0}
+Hecha: {0}
+
+Now, until {0}
+Ahora, hasta las {0}
+
+{0} to {1}
+De {0} a {1}
+
+. You went
+. Fuiste
+
+. Skipped
+. Lo saltaste
+
+. Didn’t happen
+. No se hizo
+
+{0} to {1}. {2}
+De {0} a {1}. {2}
+
+Later today
+Más tarde hoy
+
+The next open time, clear of every prayer
+El siguiente rato libre, sin tocar ninguna oración
+
+There’s no open time left today.
+Hoy ya no queda tiempo libre.
+
+Moved to {0}.
+Nueva hora: {0}
+
+I went
+Fui
+
+Skip it today
+Saltarlo hoy
+
+Change this lock-in
+Cambiar este compromiso
+
+Days, time, place
+Días, hora, lugar
+
+Not today
+Hoy no
+
+Due this day
+Para este día
+
+Not on today
+En espera
+
+Each one moves up when there’s room.
+Cada una sube cuando hay espacio.
+
+And {0} more
+Y {0} más
+
+Put back
+Devolver
+
+Done
+Hecho
+
+Cleared
+Quitado
+
+Already done
+Ya hecha
+
+Not real
+No es real
+
+Not needed
+No hace falta
+
+Fill your day
+Llena tu día
+
+Add what you need to do, or bring in your calendars. Zawiya fits it all around the prayers.
+Añade lo que tienes que hacer, o trae tus calendarios. Zawiya lo acomoda todo alrededor de las oraciones.
+
+Add something
+Añadir algo
+
+Emergency exit
+Salida de emergencia
+
+Which one is your {0} app?
+¿Cuál es tu app de {0}?
+
+Zawiya remembers it. You can change it under Apps.
+Zawiya la recuerda. Puedes cambiarla en la sección Apps.
+
+Masjid or home?
+¿Mezquita o casa?
+
+Which khutbah are you going to?
+¿A qué jutba vas?
+
+Khutbah at {0}
+Jutba: {0}
+
+about
+aprox.
+
+Iqamah in {0}
+Iqamah en {0}
+
+Iqamah was {0}
+La iqamah ya fue ({0})
+
+Adhan {0} {1}. Iqamah is at {2}{3}.
+Adhan {0} {1}. Iqamah: {2}{3}
+
+Going to the masjid
+Voy a la mezquita
+
+Praying Dhuhr at home
+Rezo el Dhuhr en casa
+
+Praying at home
+Rezo en casa
+
+Phone closes at the adhan until you’ve prayed
+El teléfono se cierra con el adhan hasta que hayas rezado
+
+Phone stays closed until you’ve prayed
+El teléfono sigue cerrado hasta que hayas rezado
+
+Phone stays closed until you get there
+El teléfono sigue cerrado hasta que llegues
+
+Phone closes at {0} until you get there
+El teléfono se cierra a las {0} hasta que llegues
+
+{0} is at {1}. Your phone opens when you get there.
+Tu teléfono se abre cuando llegues. {0}: {1}
+
+It has started
+Ya empezó
+
+Finding you
+Buscando dónde estás
+
+Directions
+Cómo llegar
+
+GPS can’t confirm you’re there. If you are, hold this.
+El GPS no puede confirmar que estás allí. Si ya llegaste, mantén pulsado esto.
+
+Wallahi, I’m at the masjid
+Wallahi, estoy en la mezquita
+
+I’m praying at home instead
+Mejor rezo en casa
+
+{0} away
+Estás a {0}
+
+Its time ended at {0}
+Su tiempo terminó a las {0}
+
+Adhan was {0}
+Adhan: {0}
+
+Pray it now, then carry on with your day.
+Reza ahora, y después sigue con tu día.
+
+You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed.
+Estás viajando, así que son dos rakat. Tu teléfono se abre cuando hayas rezado.
+
+Your phone stays closed until you’ve prayed.
+Tu teléfono sigue cerrado hasta que hayas rezado.
+
+You can confirm from {0}.
+Podrás confirmar a partir de esta hora: {0}
+
+You’re swearing by Allah, so only hold this once it’s true.
+Estás jurando por Allah, así que mantén pulsado solo cuando sea verdad.
+
+Wallahi, I have prayed {0}
+Wallahi, he rezado el {0}
+
+Wallahi, {0} and {1} together
+Wallahi, el {0} y el {1} juntos
+
+I’ll join it with {0}
+Lo juntaré con el {0}
+
+I’m going to the masjid instead
+Mejor voy a la mezquita
+
+You have wudu.
+Tienes wudu.
+
+Make wudu first.
+Primero haz wudu.
+
+I lost it
+Lo perdí
+
+I have it
+Lo tengo
+
+It starts at {0}.
+A las {0} empieza.
+
+It started at {0}.
+A las {0} empezó.
+
+{0} Your phone opens when you get to {1}, or at {2}.
+{0} Tu teléfono se abre a las {2}, o antes si llegas a {1}.
+
+I’m at {0}
+Estoy en {0}
+
+Moves it to the next open time, clear of every prayer
+Lo mueve al siguiente rato libre, sin tocar ninguna oración
+
+Not going today? Hold this.
+¿Hoy no vas? Mantén pulsado esto.
+
+You closed the phone to work on this. It opens at {0}.
+Cerraste el teléfono para trabajar en esto. Se abre a las {0}.
+
+It’s done
+Ya está hecha
+
+Stopping early? Hold this.
+¿Terminas antes? Mantén pulsado esto.
+
+Open my phone
+Abrir mi teléfono
+
+Closed until {0}
+Cerrado hasta las {0}
+
+You said doom scrolling. Here’s what this time could be instead.
+Dijiste scroll sin parar. Esto es lo que este rato podría ser.
+
+Time with someone near you
+Un rato con alguien cercano
+
+What do you need?
+¿Qué necesitas?
+
+Phone calls always work, no exit needed. For anything else, wait {0} and the phone opens for 10.
+Las llamadas siempre funcionan, sin usar esta salida. Para lo demás, espera {0} y el teléfono se abre 10 minutos.
+
+Something urgent
+Algo urgente
+
+Work or school
+Trabajo o estudios
+
+I’m travelling
+Estoy viajando
+
+I just want my phone
+Solo quiero mi teléfono
+
+Keep this screen open. The wait doubles each time you use it today.
+Deja esta pantalla abierta. La espera se duplica cada vez que la usas hoy.
+
+Stay closed
+Seguir cerrado
+
+Day
+Día
+
+Phone
+Teléfono
+
+Apps
+Apps
+
+Deprecated in Java
+Obsoleto en Java
+
+Turn on the prayer lock
+Activar el bloqueo de oración
+
+In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done
+En Accesibilidad, abre “Zawiya prayer lock” y actívalo. Nada se cierra hasta que lo hagas
+
+Allow precise location
+Permitir la ubicación precisa
+
+So the phone opens when you reach the masjid
+Para que el teléfono se abra cuando llegues a la mezquita
+
+Allow location all the time
+Permitir la ubicación todo el tiempo
+
+The lock checks from the background, only on the way somewhere and once in a while for prayer times
+El bloqueo la consulta en segundo plano, solo cuando vas de camino a algún lugar y de vez en cuando para los horarios de oración
+
+Allow notifications
+Permitir las notificaciones
+
+For the adhan, leaving for class, and the day’s report
+Para el adhan, salir a clase y el informe del día
+
+One switch in the phone’s settings. After that, newer versions go in from the phone alone
+Un interruptor en los ajustes del teléfono. Después, las versiones nuevas se instalan desde el propio teléfono
+
+Keep it from being put to sleep
+Evitar que el teléfono la duerma
+
+Some phones stop apps to save battery, and then the adhan and the lock come late or not at all
+Algunos teléfonos detienen apps para ahorrar batería, y entonces el adhan y el bloqueo llegan tarde o no llegan
+
+Check your prayer times
+Revisar tus horarios de oración
+
+Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr
+Puestos en {0} por el lugar donde estás. Compáralos con los de tu mezquita, y elige tu Asr
+
+Add your masjid
+Añadir tu mezquita
+
+For iqamah times, and for opening the phone when you arrive
+Para las horas de iqamah, y para abrir el teléfono cuando llegues
+
+Bring in your calendars
+Traer tus calendarios
+
+Classes, meetings and deadlines, from your phone or any calendar link
+Clases, reuniones y entregas, desde tu teléfono o cualquier enlace de calendario
+
+Say which app is which
+Decir qué app es cuál
+
+Your Quran, maps and clock, so the right one opens
+Tu Corán, tus mapas y tu reloj, para que se abra la correcta
+
+Checking that file
+Revisando ese archivo
+
+Brought in {0} from Unload.
+Listo, {0} de Unload en tu lista.
+
+# of task
+# tarea | # tareas
+
+There was nothing in that.
+No había nada ahí.
+
+Zawiya couldn’t read that file.
+Zawiya no pudo leer ese archivo.
+
+Checking that calendar
+Revisando ese calendario
+
+Brought in {0}.
+Listo, {0} en tu lista.
+
+A list with one task on each line.
+Una lista con una tarea en cada línea.
+
+Choose the file
+Elegir el archivo
+
+Paste what I copied
+Pegar lo que copié
+
+Timetable covers through {0}.
+El horario llega hasta el {0}.
+
+That file isn’t a masjid timetable.
+Ese archivo no es un horario de mezquita.
+
+Saved.
+Guardado.
+
+Couldn’t save it there.
+No se pudo guardar ahí.
+
+Replace everything with this copy?
+¿Reemplazar todo con esta copia?
+
+What’s on this phone now goes away, and the copy takes its place.
+Lo que hay ahora en este teléfono desaparece, y la copia ocupa su lugar.
+
+Replace
+Reemplazar
+
+It’s all back.
+Todo está de vuelta.
+
+That isn’t a Zawiya copy. Nothing changed.
+Eso no es una copia de Zawiya. No cambió nada.
+
+Couldn’t find you. Try again by a window, or add your masjid.
+No se pudo saber dónde estás. Prueba junto a una ventana, o añade tu mezquita.
+
+Got it. Check the times against your masjid’s.
+Listo. Compara los horarios con los de tu mezquita.
+
+Zawiya is made with the people who use it. Everything sent here is read, and the best of it gets built.
+Zawiya se hace con la gente que la usa. Todo lo que se envía aquí se lee, y lo mejor se hace realidad.
+
+Send it
+Enviar
+
+Opens GitHub with this written in. It needs a free account
+Abre GitHub con esto ya escrito. Necesitas una cuenta gratuita
+
+Write something first
+Escribe algo primero
+
+Anyone can read what’s posted there, so leave out names and anything private.{0}
+Cualquiera puede leer lo que se publica ahí, así que no pongas nombres ni nada privado.{0}
+
+Your phone’s model and Zawiya’s version go with it, and you can take them out before posting.
+El modelo de tu teléfono y la versión de Zawiya van incluidos, y puedes quitarlos antes de publicar.
+
+Vote on what’s next
+Vota lo que viene
+
+Ideas from other people, most wanted first
+Ideas de otras personas, primero las más pedidas
+
+Zawiya is written in English, and people who speak the others put it into them.
+Zawiya se escribe en inglés, y personas que hablan los otros idiomas la traducen.
+
+Not checked by a native speaker yet
+Aún sin revisión de un hablante nativo
+
+Anything that isn’t translated yet shows in English. The Arabic of every dua and hadith is the same in all of them.
+Lo que todavía no está traducido aparece en inglés. El árabe de cada dua y hadiz es el mismo en todos.
+
+Fix a translation
+Corregir una traducción
+
+Opens the word files on GitHub
+Abre los archivos de palabras en GitHub
+
+The day built around the five prayers. {0}.
+El día construido alrededor de las cinco oraciones. {0}.
+
+Free, all of it
+Gratis, toda
+
+Nothing to buy, now or later, and no ads.
+Nada que comprar, ni ahora ni después, y sin anuncios.
+
+Yours alone
+Solo tuya
+
+No account, and nothing about you is collected. What you put in stays on this phone.
+Sin cuenta, y no se recoge nada sobre ti. Lo que pones se queda en este teléfono.
+
+Anyone can read how it works, change it, or make their own from it.
+Cualquiera puede leer cómo funciona, cambiarla o hacer la suya a partir de ella.
+
+Why it asks for so much
+Por qué pide tanto
+
+Accessibility
+Accesibilidad
+
+To see which app is open, so it can close the phone at prayer time. It never reads or saves your messages.
+Para ver qué app está abierta, y así cerrar el teléfono a la hora de la oración. Nunca lee ni guarda tus mensajes.
+
+Location, all the time
+Ubicación, todo el tiempo
+
+To know you reached the masjid, and to follow you when you travel. It isn’t sent anywhere.
+Para saber que llegaste a la mezquita, y para adaptarse cuando viajas. No se envía a ninguna parte.
+
+Internet
+Internet
+
+To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.
+Para buscar versiones nuevas en GitHub, leer los enlaces de calendario que añadas y llegar a tus propias luces si las conectas.
+
+Look inside
+Mira por dentro
+
+The code
+El código
+
+On GitHub, for anyone to check
+En GitHub, para que cualquiera lo revise
+
+What’s reviewed
+Qué está revisado
+
+Where the texts came from, and what a scholar has checked
+De dónde vienen los textos, y qué ha revisado un sabio
+
+Privacy
+Privacidad
+
+Everything it touches, in plain words
+Todo lo que toca, en palabras sencillas
+
+With thanks to
+Con agradecimiento a
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Amiri and Alexandria.
+El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son Amiri y Alexandria.
+
+No browser here, so the link is copied.
+Aquí no hay navegador, así que el enlace quedó copiado.
+
+Open Zawiya to set your place
+Abre Zawiya para poner tu lugar
+
+Now: {0}
+Ahora: {0}
+
+Phone today
+Tu teléfono hoy
+
+Yesterday
+Ayer
+
+Day before
+Día anterior
+
+Day after
+Día siguiente
+
+Nothing yet.
+Nada todavía.
+
+{0} on it, {1}.
+{0} de uso, {1}.
+
+none of it lost to scrolling
+nada de puro scroll
+
+{0} lost to scrolling
+{0} de puro scroll
+
+Coral means more than half was scrolling.
+El color coral indica que más de la mitad fue scroll.
+
+Most of the scrolling was {0}.
+La mayor parte del scroll fue {0}.
+
+That time could have been any one of these:
+Ese tiempo podría haber sido cualquiera de estas cosas:
+
+Who you texted
+A quién le escribiste
+
+What you said it was for
+Para qué dijiste que era
+
+Phone closed
+Teléfono cerrado
+
+You used the emergency exit {0}.
+Usaste la salida de emergencia {0}.
+
+Copy this day for Unload
+Copiar este día para Unload
+
+Copied. Paste it into Unload’s brain dump.
+Copiado. Pégalo en el “brain dump” de Unload.
+
+A new place
+Un lugar nuevo
+
+What do you call it?
+¿Cómo lo llamas?
+
+Address, name, or 33.42, -111.93
+Dirección, nombre o 33.42, -111.93
+
+Give it a name
+Ponle un nombre
+
+I’m there now
+Estoy allí ahora
+
+Saves this exact spot
+Guarda este punto exacto
+
+Give it a name first
+Primero ponle un nombre
+
+Getting your location
+Buscando tu ubicación
+
+Couldn’t get a sharp enough fix. Try near a window, or search instead.
+No se pudo ubicar con suficiente precisión. Prueba cerca de una ventana, o búscalo por nombre.
+
+Or look it up
+O búscalo
+
+Type a place
+Escribe un lugar
+
+This phone can’t search for places. Paste its numbers from your maps app instead.
+Este teléfono no puede buscar lugares. Pega las coordenadas desde tu app de mapas.
+
+Nothing found. Add the city, or paste its numbers from your maps app.
+No se encontró nada. Añade la ciudad, o pega las coordenadas desde tu app de mapas.
+
+Search
+Buscar
+
+Every day
+Todos los días
+
+best time that day
+la mejor hora de ese día
+
+Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.
+Lugares donde te prometes estar. Cuando es hora de salir, el teléfono se cierra hasta que llegues. La oración siempre va primero.
+
+The gym is a good first one
+El gimnasio es un buen comienzo
+
+Save where it is, pick your days, and Zawiya finds a time that’s clear of every prayer and class.
+Guarda dónde está, elige tus días, y Zawiya encuentra una hora que no toque ninguna oración ni clase.
+
+Place removed
+Lugar quitado
+
+. Phone stays open
+. El teléfono sigue abierto
+
+Add one
+Añadir uno
+
+Last 30 days
+Últimos 30 días
+
+Went {0}, skipped {1}
+Fuiste {0}, saltaste {1}
+
+Classes and meetings
+Clases y reuniones
+
+These close the phone until you arrive too.
+Estas también cierran el teléfono hasta que llegues.
+
+Stop
+Detener
+
+Your places
+Tus lugares
+
+Opens the phone within {0}
+Abre el teléfono a menos de {0}
+
+Moves it to this exact spot
+Lo mueve a este punto exacto
+
+Couldn’t get a sharp enough fix.
+No se pudo ubicar con suficiente precisión.
+
+Open from further away
+Abrir desde más lejos
+
+For a big building or a parking lot. Now {0}
+Para un edificio grande o un estacionamiento. Ahora: {0}
+
+Lock-ins there stop too
+Los compromisos en ese lugar también se detienen
+
+Where do you need to be?
+¿Dónde necesitas estar?
+
+Change it
+Cambiar
+
+Pause it
+Pausar
+
+Turn it back on
+Volver a activar
+
+Remove it
+Quitar
+
+What is it?
+¿Qué es?
+
+What’s at {0}?
+¿Qué hay en {0}?
+
+Which days?
+¿Qué días?
+
+One time
+Una sola vez
+
+Every week
+Cada semana
+
+days from now
+días a partir de hoy
+
+What time?
+¿A qué hora?
+
+A set time
+A una hora fija
+
+Zawiya finds it
+La elige Zawiya
+
+Any
+Da igual
+
+Prayer moves it if they meet
+La oración lo mueve si coinciden
+
+How long are you there?
+¿Cuánto tiempo estás allí?
+
+How long to get there?
+¿Cuánto tardas en llegar?
+
+Close the phone until I’m there
+Cerrar el teléfono hasta que llegue
+
+Emergency exit still works
+La salida de emergencia sigue funcionando
+
+Lock it in
+Me comprometo
+
+Save
+Guardar
+
+Pick at least one day.
+Elige al menos un día.
+
+There’s no room for it {0}. Try a shorter time.
+No cabe ese día ({0}). Prueba con menos tiempo.
+
+{0} is {1} at {2}.{3}
+{0}: {1} a las {2}.{3}
+
+Your masjid
+Tu mezquita
+
+Its name
+Su nombre
+
+{0} is saved.
+Se guardó {0}.
+
+Moves it to this exact spot, sharper than the map
+La mueve a este punto exacto, más preciso que el mapa
+
+Couldn’t get a sharp enough fix. Try near a window or outside.
+No se pudo ubicar con suficiente precisión. Prueba cerca de una ventana o al aire libre.
+
+Make it the main one
+Hacerla la principal
+
+Prayer times and directions follow it
+Los horarios y las indicaciones la siguen
+
+The phone won’t open there anymore.
+El teléfono ya no se abrirá allí.
+
+Add
+Añadir
+
+Work
+Trabajo
+
+Your last {0} days. {1}.
+Tus últimos {0} días. {1}.
+
+# of full star
+# estrella completa | # estrellas completas
+
+No time on the phone yet
+Todavía no hay tiempo de teléfono
+
+none
+nada
+
+Something to do
+Algo que hacer
+
+Goes in the first space that fits
+Va en el primer espacio donde quepa
+
+Somewhere to be
+Un lugar donde estar
+
+The gym, a visit. The phone can stay closed until you’re there
+El gimnasio, una visita. El teléfono puede quedar cerrado hasta que llegues
+
+Work on one thing now
+Hacer una sola cosa ahora
+
+Closes the phone while you do it
+Cierra el teléfono mientras la haces
+
+Quran pages
+Páginas del Corán
+
+A daily habit
+Un hábito diario
+
+Something from outside
+Algo de fuera
+
+A calendar, or a list of tasks
+Un calendario o una lista de tareas
+
+Today’s are done
+Las de hoy ya están
+
+{0} left today
+Hoy: {0} por leer
+
+Bring something in
+Traer algo
+
+A calendar
+Un calendario
+
+Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid
+Elige uno de tu teléfono, o pega un enlace de Canvas, Google, Outlook o tu mezquita
+
+A list of tasks
+Una lista de tareas
+
+Paste it, one on each line
+Pégala, con una en cada línea
+
+Last on {0}
+Última vez: {0}
+
+How long?
+¿Cuánto tiempo?
+
+When?
+¿Cuándo?
+
+Today
+Hoy
+
+This week
+Esta semana
+
+Any time
+Cuando sea
+
+How much does it matter?
+¿Cuánto importa?
+
+A lot
+Mucho
+
+Normal
+Normal
+
+Whenever
+Sin prisa
+
+Put it on my day
+Ponerla en mi día
+
+Say what it is
+Di qué es
+
+Added. You already have one called “{0}”.
+Añadida. Ya tienes una llamada “{0}”.
+
+It’s at {0}.
+En tu día: {0}
+
+There’s no room left today, so it waits below.
+Hoy ya no queda espacio, así que espera abajo.
+
+Saved for later.
+Guardada para después.
+
+{0} to {1}.
+De {0} a {1}.
+
+Started at {0}.
+Empezada a las {0}.
+
+You finished it
+La terminaste
+
+Start, and close the phone
+Empezar y cerrar el teléfono
+
+Opens again in {0}, or when it’s done
+Se abre otra vez en {0}, o cuando termines
+
+Started. The phone only closes once the prayer lock is on.
+Empezada. El teléfono solo se cierra cuando el bloqueo de oración está activado.
+
+Start with the phone open
+Empezar con el teléfono abierto
+
+Times it, so the plan learns how long things take you
+La mide, para que el plan aprenda cuánto te llevan las cosas
+
+Stop for now
+Parar por ahora
+
+Keeps it on your day
+La deja en tu día
+
+Already done, not real, or not needed. Something else takes its place
+Ya está hecha, no es real o no hace falta. Otra cosa ocupa su lugar
+
+Name, length, day
+Nombre, duración, día
+
+Moves it off today
+La saca de hoy
+
+I just did it
+La acabo de hacer
+
+Clear “{0}”
+Quitar “{0}”
+
+It won’t count as work you did today.
+No contará como trabajo de hoy.
+
+What are you working on?
+¿En qué vas a trabajar?
+
+Work on one thing
+Hacer una sola cosa
+
+The phone closes until you’re done. Calls, your Quran and maps still open, and prayer still comes first.
+El teléfono se cierra hasta que termines. Las llamadas, tu Corán y los mapas siguen abiertos, y la oración sigue yendo primero.
+
+Close the phone
+Cerrar el teléfono
+
+One thing
+Una sola cosa
+
+The phone only closes once the prayer lock is on.
+El teléfono solo se cierra cuando el bloqueo de oración está activado.
+
+{0} to {1}{2}.{3}
+De {0} a {1}{2}.{3}
+
+No maps app could open that.
+Ninguna app de mapas pudo abrirlo.
+
+Closes until you’re at {0}
+Se cierra hasta que llegues a {0}
+
+From when it’s time to leave
+Desde que es hora de salir
+
+Tap to turn it off
+Toca para desactivarlo
+
+Where is {0}?
+¿Dónde es {0}?
+
+When should it close?
+¿Cuándo debe cerrarse?
+
+Every time
+Cada vez
+
+All of them, from now on
+Todas, de ahora en adelante
+
+Just this one
+Solo esta
+
+Clear just this one
+Quitar solo esta
+
+Stays in your calendar, and leaves your day
+Sigue en tu calendario, y sale de tu día
+
+Clear every one
+Quitar todas
+
+For a class that ended, or one that isn’t yours
+Para una clase que terminó, o una que no es tuya
+
+The phone will close when it’s time to leave.
+El teléfono se cerrará cuando sea hora de salir.
+
+Cleared. That time is open now.
+Se quitó. Ese rato queda libre.
+
+Clean out
+Limpiar la lista
+
+Things that look finished, copied or forgotten. Nothing leaves until you tap it.
+Cosas que parecen terminadas, repetidas u olvidadas. Nada se va hasta que lo toques.
+
+Nothing looks stale. Your list is clean.
+Nada parece olvidado. Tu lista está limpia.
+
+Keep
+Conservar
+
+Cleared from your calendar
+Lo que quitaste de tu calendario
+
+Every one
+Todas
+
+Just one
+Solo una
+
+Bring back
+Traer de vuelta
+
+Less: {0}
+Menos: {0}
+
+More: {0}
+Más: {0}
+
+{0}. Press and hold for three seconds.
+{0}. Mantén pulsado tres segundos.
+
+Your corner
+Tu rincón
+
+Now: {0}. {1}
+Ahora: {0}. {1}
+
+For now
+Para ahora
+
+Prayers
+Oraciones
+
+Habits
+Hábitos
+
+Library
+Biblioteca
+
+Look back
+Reflexión
+
+Nights
+Noches
+
+Last two weeks
+Las últimas dos semanas
+
+Set the page you’re on first
+Primero pon la página en la que vas
+
+From page {0}
+Desde la página {0}
+
+A few minutes, then bed by {0}
+Unos minutos, y a la cama a las {0}
+
+Look back on the day
+Reflexiona sobre tu día
+
+A line or two is plenty
+Con una línea o dos basta
+
+He stayed until sunrise, {0}
+El Profeta se quedaba hasta que salía el sol, {0}
+
+Evening adhkar
+Adhkar del anochecer
+
+Until Maghrib, {0}
+Hasta el Maghrib, {0}
+
+For Friday, before Maghrib
+Para el viernes, antes del Maghrib
+
+Yesterday’s {0}
+De ayer: {0}
+
+You can still make it up
+Todavía puedes recuperarlo
+
+Tap one to fix how it was logged.
+Toca una para corregir cómo quedó anotada.
+
+{0} of {1} sunnah rakat
+{0} de {1} rakat de sunnah
+
+A house in Paradise is promised for these twelve
+Por estas doce se promete una casa en el Paraíso
+
+Tick them on the day, beside each prayer
+Márcalas en el día, junto a cada oración
+
+Qibla
+Qibla
+
+Point the phone and turn
+Apunta con el teléfono y gira
+
+Prayer times and your masjid
+Horarios de oración y tu mezquita
+
+Make ups
+Por recuperar
+
+Lay the phone flat, away from metal, and turn until the Kaaba is at the top.
+Pon el teléfono plano, lejos de metales, y gira hasta que la Kaaba quede arriba.
+
+{0}° from north, clockwise
+{0}° desde el norte, en sentido horario
+
+If it drifts, move the phone in a figure eight.
+Si se desvía, mueve el teléfono haciendo un ocho.
+
+This phone has no compass, so use the angle with one you trust.
+Este teléfono no tiene brújula, así que usa el ángulo con una de confianza.
+
+Use where I am now
+Usar donde estoy ahora
+
+Otherwise it’s from {0}
+Si no, se calcula desde {0}
+
+the last place it knew
+el último lugar conocido
+
+Couldn’t tell where you are.
+No se pudo saber dónde estás.
+
+That’s from right here.
+Es desde aquí mismo.
+
+Give it the page you’re on, and it keeps your place.
+Dile en qué página vas, y te guarda el lugar.
+
+Set my page
+Poner mi página
+
+Page {0} of {1}{2}
+Página {0} de {1}{2}
+
+, at {0}
+, en {0}
+
+{0} of {1} today
+{0} de {1} hoy
+
+. That finish date has passed
+. La fecha para terminar ya pasó
+
+. Finishes {0}, about {1} after each prayer
+. Terminas el {0}, con {1} después de cada oración
+
+One page back
+Una página atrás
+
+Read {0}
+Leí {0}
+
+You finished the Quran. Alhamdulillah. Back to page 1.
+Terminaste el Corán. Alhamdulillah. De vuelta a la página 1.
+
+That’s today’s pages.
+Esas eran las páginas de hoy.
+
+your Quran app
+tu app del Corán
+
+Say which app is your Quran first.
+Primero di qué app es tu Corán.
+
+Change my place
+Cambiar mi lugar
+
+Page, surah and ayah
+Página, sura y aleya
+
+Finish by a date
+Terminar para una fecha
+
+Or keep {0} a day
+O sigue con {0} al día
+
+Memorizing
+Memorizar
+
+New ayat after Fajr, the hour teachers kept for it
+Aleyas nuevas después del Fajr, la hora que los maestros reservaban para eso
+
+Where you are, like 67:1
+Por dónde vas, como 67:1
+
+New each day, like 5 lines
+Lo nuevo de cada día, como 5 líneas
+
+What you carry
+Lo que sabes de memoria
+
+Today: {0}
+Hoy: {0}
+
+Mark what you’ve memorized, and it comes around to revise
+Marca lo que has memorizado, y vuelve por turnos para repasarlo
+
+{0} juz
+{0} yuz
+
+For how you feel
+Según cómo te sientes
+
+Surahs to turn to when you’re anxious, grateful or stuck
+Suras a las que acudir cuando sientes ansiedad, gratitud o que no avanzas
+
+Tap a juz once when you’re working on it, and again when you know it.
+Toca un yuz una vez cuando lo estás trabajando, y otra cuando ya lo sabes.
+
+To revise today
+Para repasar hoy
+
+{0}. {1} around within {2}.
+{0}. {1} en {2}.
+
+All of it comes
+Todo se repasa
+
+All {0} juz come
+Los {0} yuz se repasan
+
+Revised today
+Repasado hoy
+
+I revised it
+Ya lo repasé
+
+Everything comes around in
+Todo se repasa cada
+
+{0} days
+{0} días
+
+Three kinds of revising
+Tres tipos de repaso
+
+How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.
+Así lo hacen las escuelas de hifz. Es un método, no una sunnah. La sunnah es seguir refrescando lo que sabes.
+
+New, today
+Nuevo, hoy
+
+Set where you are
+Pon por dónde vas
+
+Recent, every day
+Reciente, cada día
+
+The last week of new lines, until they’re firm
+La última semana de líneas nuevas, hasta que estén firmes
+
+Recent
+Reciente
+
+What you repeat every day for now
+Lo que repites cada día por ahora
+
+Old, in turn
+Antiguo, por turnos
+
+Mark a juz above to start
+Marca un yuz arriba para empezar
+
+Madani page, 1 to 604
+Página del mushaf de Medina, 1 a 604
+
+Surah and ayah, like 2:142
+Sura y aleya, como 2:142
+
+{0} pages a day
+{0} páginas al día
+
+Finish by when?
+¿Para cuándo quieres terminar?
+
+The end of this Ramadan
+El final de este Ramadán
+
+The end of next Ramadan
+El final del próximo Ramadán
+
+In 30 days
+En 30 días
+
+In 3 months
+En 3 meses
+
+Another date
+Otra fecha
+
+No date, just steady
+Sin fecha, solo constancia
+
+Choose how many pages a day
+Elige cuántas páginas al día
+
+Pages a day
+Páginas al día
+
+pages a day
+páginas al día
+
+Tap what’s closest. Links that come from the text itself or an authentic report come first, and popular habits are marked as that.
+Toca lo más cercano. Primero van los vínculos que salen del propio texto o de un relato auténtico, y las costumbres populares están marcadas como tales.
+
+{0}, surah {1}
+{0}, sura {1}
+
+Small and steady. Missing a day resets nothing.
+Poco y constante. Fallar un día no borra nada.
+
+From yesterday
+De ayer
+
+When sleep or pain kept him from the night prayer, he made it up by day. Muslim 746
+Cuando el sueño o el dolor le impedían la oración de la noche, el Profeta (la paz sea con él) la recuperaba de día. Muslim 746
+
+Made up
+Recuperado
+
+Let it go
+Dejarlo pasar
+
+None yet. Add one that’s small enough for your worst day.
+Ninguno todavía. Añade uno lo bastante pequeño para tu peor día.
+
+{0}, {1} min
+{0}, {1} min
+
+Change {0}
+Cambiar {0}
+
+Kept {0} of the last {1}
+Cumplido: {0} de {1}
+
+On Fridays: {0}.
+Los viernes: {0}.
+
+Add one from his day
+Añadir uno del día del Profeta
+
+Add my own
+Añadir el mío
+
+The days you kept stay yours
+Los días que cumpliste siguen siendo tuyos
+
+{0} is off your habits.
+{0} ya no está en tus hábitos.
+
+{0} is on your day now.
+{0} ya está en tu día.
+
+From his day
+Del día del Profeta
+
+All optional.
+Todo es opcional.
+
+{0}, {1} min. {2}
+{0}, {1} min. {2}
+
+Fridays
+Viernes
+
+Like witr before sleep
+Como el witr antes de dormir
+
+Your own habit
+Tu propio hábito
+
+When does it fit?
+¿En qué momento?
+
+After Fajr
+Después del Fajr
+
+What your day is built on, in Arabic and English, with where each one is from.
+Los textos sobre los que se construye tu día, en árabe y en español, con el origen de cada uno.
+
+, and {0} more
+, y {0} más
+
+Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.
+Cada uno se cita de la colección que aparece debajo. Pide a un sabio de tu confianza que los revise antes de enseñar con ellos.
+
+Make it a habit
+Convertirlo en hábito
+
+On your day
+En tu día
+
+Only on this phone.
+Solo en este teléfono.
+
+Not these days
+Estos días no
+
+{0} of 5{1}
+{0} de 5{1}
+
+, {0} at the masjid
+, {0} en la mezquita
+
+Things done
+Cosas hechas
+
+Lost to scrolling
+Perdido en scroll
+
+An exit takes nothing away from what you kept. It’s here so you can be honest with yourself.
+Una salida de emergencia no quita nada de lo que cumpliste. Está aquí para que puedas mirarte con sinceridad.
+
+In your words
+En tus palabras
+
+What went well? What will you do differently tomorrow?
+¿Qué salió bien? ¿Qué harás distinto mañana?
+
+Keep it
+Guardarlo
+
+Kept.
+Guardado.
+
+Before
+Antes
+
+Each day is a star with eight points. Every part of it you keep lights one up.
+Cada día es una estrella de ocho puntas. Cada parte que cumples enciende una.
+
+Your first star starts today.
+Tu primera estrella empieza hoy.
+
+{0} full, {1} points lit in {2}
+Completas: {0}. Puntas encendidas: {1}, en {2}
+
+Read, memorized or revised
+Leído, memorizado o repasado
+
+Finished something
+Algo terminado
+
+Time with your family
+Tiempo con tu familia
+
+Family lights up when you tick family time on your day.
+Familia se enciende cuando marcas el tiempo en familia en tu día.
+
+Extras you can turn on or leave off. The day works without any of them.
+Extras que puedes activar o dejar. El día funciona sin ninguno de ellos.
+
+Places and focus
+Lugares y concentración
+
+Reels, Shorts, sites, and lowering your gaze
+Reels, Shorts, sitios y bajar la mirada
+
+Worship
+Adoración
+
+The sunnahs on your day
+Las sunnahs en tu día
+
+The twelve rakat, Duha, witr and the last third
+Las doce rakat, Duha, witr y el último tercio
+
+Friday extras
+Extras del viernes
+
+Ghusl, al-Kahf and salawat
+Ghusl, al-Kahf y salawat
+
+Ramadan days
+Días de Ramadán
+
+Suhoor, iftar and Taraweeh, by the Hijri date
+Suhur, iftar y tarawih, según la fecha hijri
+
+Asks now and then if you still have it
+Pregunta de vez en cuando si todavía lo tienes
+
+Ask every
+Preguntar cada
+
+Count down prayers you missed when you were younger
+Ve descontando las oraciones que se te pasaron cuando eras más joven
+
+Open make ups
+Ver las oraciones por recuperar
+
+For women
+Para mujeres
+
+Days without prayer
+Días sin oración
+
+For a period, or after birth
+Por la menstruación, o después de un parto
+
+Turn strict mode off first, then turn this on.
+Primero desactiva el modo estricto, y después activa esto.
+
+I’m not praying these days
+No rezo estos días
+
+Since {0}. Turn it off when you’re praying again
+Desde el {0}. Desactívalo cuando vuelvas a rezar
+
+Nothing closes for prayer, no adhan, and nothing counts as missed
+Nada se cierra para la oración, no hay adhan y nada cuenta como perdido
+
+Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.
+Los adhkar, la dua y el resto de tu día siguen igual. Si empezó o terminó durante el tiempo de una oración, pregunta a alguien de confianza si debes recuperar esa. Los sabios difieren. Los ayunos perdidos en Ramadán se recuperan, las oraciones no. Bujari 321, Muslim 335. Esto se queda en tu teléfono.
+
+They change as a prayer’s time runs out
+Cambian a medida que se acaba el tiempo de una oración
+
+Connected to Home Assistant
+Conectado a Home Assistant
+
+On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.
+En la pantalla de inicio, mantén pulsado un espacio vacío y busca Zawiya en Widgets, para ver la próxima oración de un vistazo.
+
+One with each prayer is a fine pace. Steady is the goal, not fast.
+Una con cada oración es un buen ritmo. La meta es la constancia, no la prisa.
+
+How many are there?
+¿Cuántas son?
+
+An honest estimate is enough. You can change it any time.
+Basta con un cálculo honesto. Puedes cambiarlo cuando quieras.
+
+Work it out
+Calcularlo
+
+Bring it from Unload
+Traerlo de Unload
+
+left. {0}
+por recuperar. {0}
+
+None yet today
+Hoy ninguna todavía
+
+With one after each prayer, you’d finish around {0}.
+Con una después de cada oración, terminarías hacia {0}.
+
+At your pace, {0} a day, you’d finish around {1}.
+A tu ritmo, {0} al día, terminarías hacia {1}.
+
+{0} make ups prayed today
+{0}: recuperadas hoy
+
+The number between the buttons is how many you made up today.
+El número entre los botones es cuántas recuperaste hoy.
+
+Change how many are left
+Cambiar cuántas faltan
+
+About how long did you miss?
+¿Cuánto tiempo fue, más o menos?
+
+It sets the same number for each of the five. You can fix one prayer on its own below.
+Pone el mismo número en cada una de las cinco. Abajo puedes ajustar cada oración por separado.
+
+Years
+Años
+
+Months
+Meses
+
+{0} of each, {1} in all
+{0} de cada una, {1} en total
+
+Set them all
+Ponerlas todas
+
+Set them one by one
+Ponerlas una por una
+
+How many are left?
+¿Cuántas faltan?
+
+Juz {0}, {1}
+Yuz {0}, {1}
+
+working on it
+en proceso
+
+not yet
+todavía no
+
+Compass. The qibla is {0} degrees from north
+Brújula. La qibla está a {0} grados desde el norte
+
+Sunan Abi Dawud
+Sunan Abi Dawud
+
+Jami at-Tirmidhi
+Yami at-Tirmidhi
+
+Sunan an-Nasa’i
+Sunan an-Nasai
+
+Sunan Ibn Majah
+Sunan Ibn Mayah
+
+Bukhari
+Bujari
+
+Muslim
+Muslim
+
+Abu Dawud
+Abu Dawud
+
+Tirmidhi
+Tirmidhi
+
+Nasa’i
+Nasai
+
+Ibn Majah
+Ibn Mayah
+
+Ahmad
+Ahmad
+
+al-Tabarani
+at-Tabarani
+
+Surah
+Sura
+
+Agreed upon
+Consensuado
+
+Both al-Bukhari and Muslim have it. That’s the strongest a hadith gets.
+Lo recogen al-Bujari y Muslim. Es lo más fuerte que puede ser un hadiz.
+
+Al-Bukhari has it in his Sahih, which scholars hold as the most authentic book after the Quran.
+Al-Bujari lo recoge en su Sahih, que los sabios consideran el libro más auténtico después del Corán.
+
+Muslim has it in his Sahih, which scholars hold as the most authentic collection after al-Bukhari’s.
+Muslim lo recoge en su Sahih, que los sabios consideran la colección más auténtica después de la de al-Bujari.
+
+Authentic
+Auténtico
+
+It isn’t in the two Sahihs. The scholars named below checked it, and each of them accepts it.
+No está en los dos Sahih. Los sabios nombrados abajo lo revisaron, y todos ellos lo aceptan.
+
+Scholars differ
+Los sabios difieren
+
+Some accept it and some call it weak. Who said what is below.
+Algunos lo aceptan y otros lo consideran débil. Abajo está quién dijo qué.
+
+Abdullah ibn Khubayb
+Abdullah ibn Jubaib
+
+Abdullah ibn Khubayb said: We went out on a night of rain and deep darkness, looking for the Messenger of Allah ﷺ to lead us in prayer. When we found him he said, “Have you prayed?” I said nothing. He said, “Say.” I said nothing. Again he said, “Say,” and I said nothing. Then he said, “Say,” and I asked, “Messenger of Allah, what should I say?” He said: “Say, He is Allah, One, and the two surahs of refuge, when you reach the evening and when you reach the morning, three times. They are enough for you against everything.”
+Abdullah ibn Jubaib dijo: Salimos en una noche de lluvia y de mucha oscuridad, buscando al Mensajero de Allah (la paz sea con él) para que nos dirigiera en la oración. Cuando lo encontramos dijo: “¿Ya rezaron?”. No dije nada. Dijo: “Di”. No dije nada. Otra vez dijo: “Di”, y no dije nada. Luego dijo: “Di”, y pregunté: “Mensajero de Allah, ¿qué digo?”. Dijo: “Di: ‘Él es Allah, Uno’, y las dos suras del refugio, al anochecer y por la mañana, tres veces. Te bastan contra todo”.
+
+Sunan Abi Dawud 5082, in its book of Manners
+Sunan Abi Dawud 5082, en su libro de los Modales
+
+Jami at-Tirmidhi 3575
+Yami at-Tirmidhi 3575
+
+Sunan an-Nasa’i 5428
+Sunan an-Nasai 5428
+
+An-Nawawi chose it for Riyad as-Salihin
+An-Nawawi lo eligió para Riyad as-Salihin
+
+At-Tirmidhi
+At-Tirmidhi
+
+Hasan sahih, good to authentic
+Hasan sahih, entre bueno y auténtico
+
+Al-Albani
+Al-Albani
+
+Hasan, good
+Hasan, bueno
+
+Shuayb al-Arna’ut
+Shuaib al-Arnaut
+
+Zubair Ali Zai
+Zubair Ali Zai
+
+Its chain is hasan
+Su cadena es hasan
+
+They are enough for you against everything.
+Te bastan contra todo.
+
+Ubayy ibn Ka’b, one of the best reciters among the companions
+Ubay ibn Kaab, uno de los mejores recitadores entre los compañeros
+
+Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He asked what had brought it. It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
+Ubay ibn Kaab tenía un lugar donde secaba sus dátiles, y cada vez había menos. Una noche se quedó vigilando, y apareció una criatura parecida a un muchacho a punto de hacerse hombre. Lo saludó, y él le devolvió el saludo. Le preguntó: “¿Qué eres, yinn o humano?”. Dijo: “Yinn”. Le dijo: “Dame la mano”, y su mano era la pata de un perro, con pelo de perro. Le preguntó qué lo había traído. Dijo: “Supimos que te gusta dar caridad, así que vinimos por algo de tu comida”. Le preguntó: “¿Qué nos protege de ustedes?”. Dijo: “Esta aleya de la sura al-Baqara: ‘Allah, no hay más dios que Él, el Viviente, el que todo lo sostiene’. Quien la dice al anochecer queda protegido de nosotros hasta la mañana, y quien la dice por la mañana queda protegido de nosotros hasta el anochecer”. Por la mañana fue a ver al Mensajero de Allah (la paz sea con él) y se lo contó, y él dijo: “El malvado dijo la verdad”.
+
+As-Sunan al-Kubra of an-Nasa’i 10730
+As-Sunan al-Kubra de an-Nasai 10730
+
+Sahih Ibn Hibban 784
+Sahih Ibn Hibban 784
+
+Al-Mu’jam al-Kabir of at-Tabarani 541
+Al-Muyam al-Kabir de at-Tabarani 541
+
+Al-Mustadrak of al-Hakim 2064
+Al-Mustadrak de al-Hakim 2064
+
+Al-Hakim
+Al-Hakim
+
+Its chain is sahih
+Su cadena es sahih
+
+Al-Mundhiri
+Al-Mundhiri
+
+At-Tabarani’s chain is good
+La cadena de at-Tabarani es buena
+
+Sahih, authentic
+Sahih, auténtico
+
+Safe from the jinn until evening, and until morning if you say it in the evening.
+A salvo de los yinn hasta el anochecer, y hasta la mañana si la dices al anochecer.
+
+The wording here is at-Tabarani’s. Some researchers have questioned a link in its chain.
+La redacción es la de at-Tabarani. Algunos investigadores han cuestionado un eslabón de su cadena.
+
+Abdullah ibn Mas’ud, one of the first to accept Islam
+Abdullah ibn Masud, uno de los primeros en aceptar el Islam
+
+When evening came, the Prophet of Allah ﷺ would say: “We have reached the evening, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner.” The narrator said: I think he also said with them, “His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this night and the good of what comes after it, and I seek refuge in You from the evil of this night and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.” And when morning came he said the same: “We have reached the morning, and the dominion belongs to Allah.”
+Al llegar el anochecer, el Profeta de Allah (la paz sea con él) decía: “Hemos llegado al anochecer, y la soberanía pertenece a Allah. Toda alabanza es para Allah. No hay más dios que Allah, solo Él, sin asociado”. El narrador dijo: Creo que también decía con ellas: “Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, te pido el bien de esta noche y el bien de lo que viene después, y me refugio en Ti del mal de esta noche y del mal de lo que viene después. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba”. Y al llegar la mañana decía lo mismo: “Hemos llegado a la mañana, y la soberanía pertenece a Allah”.
+
+Sahih Muslim 2723, in its book of Remembrance and Supplication
+Sahih Muslim 2723, en su libro del Recuerdo y la Súplica
+
+Sunan Abi Dawud 5071
+Sunan Abi Dawud 5071
+
+Jami at-Tirmidhi 3390
+Yami at-Tirmidhi 3390
+
+The hadith gives the evening words in full and says he said the same in the morning. The morning version here is that text with “day” in place of “night”, the way the books of adhkar print it.
+El hadiz da completas las palabras del anochecer, y dice que por la mañana decía lo mismo. La versión de la mañana que ves aquí es ese texto con “día” en lugar de “noche”, como lo imprimen los libros de adhkar.
+
+Abu Hurayrah, who passed on more hadith than any other companion
+Abu Huraira, el compañero que transmitió más hadices
+
+In the morning the Prophet ﷺ would say: “O Allah, by You we reach the morning, by You we reach the evening, by You we live, by You we die, and to You is the rising.” In the evening he would say: “O Allah, by You we reach the evening, by You we live, by You we die, and to You is the rising.”
+Por la mañana el Profeta (la paz sea con él) decía: “Oh, Allah, por Ti llegamos a la mañana, por Ti llegamos al anochecer, por Ti vivimos, por Ti morimos, y hacia Ti es la resurrección”. Al anochecer decía: “Oh, Allah, por Ti llegamos al anochecer, por Ti vivimos, por Ti morimos, y hacia Ti es la resurrección”.
+
+Sunan Abi Dawud 5068, in its book of Manners
+Sunan Abi Dawud 5068, en su libro de los Modales
+
+Jami at-Tirmidhi 3391
+Yami at-Tirmidhi 3391
+
+Sunan Ibn Majah 3868
+Sunan Ibn Mayah 3868
+
+Al-Adab al-Mufrad of al-Bukhari 1199
+Al-Adab al-Mufrad de al-Bujari 1199
+
+The reports differ slightly on the last words. The evening words here are from Ibn Majah and al-Adab al-Mufrad, which end “and to You is the return”.
+Los relatos varían un poco en las últimas palabras. Las palabras del anochecer que ves aquí son de Ibn Mayah y de al-Adab al-Mufrad, que terminan con “y hacia Ti es el retorno”.
+
+Shaddad ibn Aws
+Shaddad ibn Aws
+
+The Prophet ﷺ said: “The master of seeking forgiveness is to say: O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as well as I can. I seek refuge in You from the evil I have done. I admit Your favor on me, and I admit my sin, so forgive me, for none forgives sins but You.” He said: “Whoever says it by day, certain of it, and dies that day before evening, is among the people of Paradise. And whoever says it by night, certain of it, and dies before morning, is among the people of Paradise.”
+El Profeta (la paz sea con él) dijo: “La mejor manera de pedir perdón es decir: ‘Oh, Allah, Tú eres mi Señor. No hay más dios que Tú. Tú me creaste y yo soy Tu siervo, y cumplo Tu pacto y Tu promesa tanto como puedo. Me refugio en Ti del mal que he hecho. Reconozco Tu favor sobre mí, y reconozco mi falta, así que perdóname, porque nadie perdona las faltas sino Tú’”. Dijo: “Quien lo diga de día, con certeza, y muera ese día antes del anochecer, es de la gente del Paraíso. Y quien lo diga de noche, con certeza, y muera antes de la mañana, es de la gente del Paraíso”.
+
+Sahih al-Bukhari 6306, in its book of Supplications
+Sahih al-Bujari 6306, en su libro de las Súplicas
+
+Jami at-Tirmidhi 3393
+Yami at-Tirmidhi 3393
+
+Sunan an-Nasa’i 5522
+Sunan an-Nasai 5522
+
+Al-Adab al-Mufrad of al-Bukhari
+Al-Adab al-Mufrad de al-Bujari
+
+Say it with certainty, and if you die that day or that night, you are among the people of Paradise.
+Dilo con certeza, y si mueres ese día o esa noche, eres de la gente del Paraíso.
+
+Abdullah ibn Umar
+Abdullah ibn Umar
+
+Ibn Umar said: The Messenger of Allah ﷺ never left these words when he reached the evening and the morning: “O Allah, I ask You for well being in this life and the next. O Allah, I ask You for pardon and well being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken from beneath me.” Waki’ said: he means being swallowed by the earth.
+Ibn Umar dijo: El Mensajero de Allah (la paz sea con él) nunca dejaba estas palabras al anochecer ni por la mañana: “Oh, Allah, te pido bienestar en esta vida y en la otra. Oh, Allah, te pido perdón y bienestar en mi religión, mi vida, mi familia y mis bienes. Oh, Allah, cubre mis faltas y calma mis temores. Oh, Allah, cuídame por delante y por detrás, por mi derecha y por mi izquierda, y por encima de mí, y me refugio en Tu grandeza de ser arrebatado desde abajo”. Waki dijo: se refiere a que se lo trague la tierra.
+
+Sunan Abi Dawud 5074, in its book of Manners
+Sunan Abi Dawud 5074, en su libro de los Modales
+
+Sunan Ibn Majah 3871
+Sunan Ibn Mayah 3871
+
+He never missed these words, morning or evening.
+Nunca dejaba estas palabras, ni por la mañana ni al anochecer.
+
+Abu Bakr said: “Messenger of Allah, tell me something to say when I reach the morning and the evening.” He said: “Say: O Allah, Knower of the unseen and the seen, Maker of the heavens and the earth, Lord and Owner of everything, I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Shaytan and his call to shirk.” He said: “Say it in the morning, in the evening, and when you go to your bed.”
+Abu Bakr dijo: “Mensajero de Allah, indícame algo que decir por la mañana y al anochecer”. Dijo: “Di: ‘Oh, Allah, Conocedor de lo oculto y de lo visible, Creador de los cielos y la tierra, Señor y Dueño de todo, doy testimonio de que no hay más dios que Tú. Me refugio en Ti del mal de mi propia alma, y del mal de Shaytán y de su llamada al shirk’”. Dijo: “Dilo por la mañana, al anochecer y cuando te acuestes”.
+
+Jami at-Tirmidhi 3392, in its book of Supplications
+Yami at-Tirmidhi 3392, en su libro de las Súplicas
+
+Sunan Abi Dawud 5067
+Sunan Abi Dawud 5067
+
+The words he gave Abu Bakr to say every day.
+Las palabras que le dio a Abu Bakr para decir cada día.
+
+Uthman ibn Affan, the third caliph
+Uzman ibn Affan, el tercer califa
+
+The Messenger of Allah ﷺ said: “No servant says, in the morning of every day and the evening of every night, In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All Hearing, the All Knowing, three times, and then is harmed by anything.” Aban, who told this from his father Uthman, had been struck by partial paralysis, and a man kept looking at him. Aban said: “Why are you looking? The hadith is just as I told you. But I didn’t say it that day, so that Allah’s decree would reach me.”
+El Mensajero de Allah (la paz sea con él) dijo: “No hay siervo que diga, en la mañana de cada día y en el anochecer de cada noche, ‘En el nombre de Allah, con cuyo nombre nada puede dañar en la tierra ni en el cielo, y Él es el que todo lo oye, el que todo lo sabe’, tres veces, y al que después algo le haga daño”. Aban, que contó esto de su padre Uzman, había sufrido una parálisis parcial, y un hombre se quedó mirándolo. Aban le dijo: “¿Qué miras? El hadiz es tal como te lo conté. Pero ese día no lo dije, para que se cumpliera en mí el decreto de Allah”.
+
+Jami at-Tirmidhi 3388, in its book of Supplications
+Yami at-Tirmidhi 3388, en su libro de las Súplicas
+
+Sunan Abi Dawud 5088
+Sunan Abi Dawud 5088
+
+Sunan Ibn Majah 3869
+Sunan Ibn Mayah 3869
+
+Musnad Ahmad 446
+Musnad Ahmad 446
+
+Nothing will harm you that day or that night.
+Nada te hará daño ese día ni esa noche.
+
+Abd ar-Rahman ibn Abza
+Abd ar-Rahman ibn Abza
+
+When he reached the morning and the evening, the Prophet ﷺ would say: “We have reached the morning on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.”
+Por la mañana y al anochecer, el Profeta (la paz sea con él) decía: “Hemos llegado a la mañana en la naturaleza pura del Islam, en la palabra de la sinceridad, en la religión de nuestro Profeta Muhammad (la paz sea con él) y en el camino de nuestro padre Ibrahim, que se volvió hacia la verdad en sumisión y no fue de los que atribuyen asociados a Allah”.
+
+Musnad Ahmad 15363
+Musnad Ahmad 15363
+
+As-Sunan al-Kubra of an-Nasa’i 10175
+As-Sunan al-Kubra de an-Nasai 10175
+
+Sunan ad-Darimi
+Sunan ad-Darimi
+
+In the evening, the books of adhkar begin it “We have reached the evening”.
+Al anochecer, los libros de adhkar lo empiezan con “Hemos llegado al anochecer”.
+
+Anas ibn Malik, who served him for ten years
+Anas ibn Malik, que lo sirvió durante diez años
+
+The Messenger of Allah ﷺ said to Fatimah: “What keeps you from hearing what I advise you? Say, when you reach the morning and the evening: O Ever Living, O Sustainer of all, by Your mercy I call for help. Set right all my affairs, and don’t leave me to myself for the blink of an eye.”
+El Mensajero de Allah (la paz sea con él) le dijo a Fátima: “¿Qué te impide escuchar lo que te aconsejo? Di, por la mañana y al anochecer: ‘Oh, Viviente, oh, Tú que todo lo sostienes, por Tu misericordia pido auxilio. Pon en orden todos mis asuntos, y no me dejes a cargo de mí ni por un abrir y cerrar de ojos’”.
+
+As-Sunan al-Kubra of an-Nasa’i 10330
+As-Sunan al-Kubra de an-Nasai 10330
+
+Al-Mustadrak of al-Hakim
+Al-Mustadrak de al-Hakim
+
+Musnad al-Bazzar 6368
+Musnad al-Bazzar 6368
+
+His own advice to his daughter Fatimah.
+El consejo que él mismo le dio a su hija Fátima.
+
+Juwayriyah bint al-Harith, his wife
+Yuwayriya bint al-Hariz, su esposa
+
+The Prophet ﷺ left her early one morning after praying Fajr, while she was in her place of prayer. He came back when the sun was well up, and she was still sitting there. He said, “Are you still as I left you?” She said yes. The Prophet ﷺ said: “After I left you I said four phrases, three times. If they were weighed against everything you have said today, they would outweigh it: Glory be to Allah, and praise be to Him, as many as His creation, as much as pleases Him, by the weight of His Throne, and by the ink of His words.”
+El Profeta (la paz sea con él) salió de su lado una mañana temprano después de rezar el Fajr, mientras ella estaba en su lugar de oración. Volvió cuando el sol ya estaba alto, y ella seguía sentada allí. Dijo: “¿Sigues tal como te dejé?”. Ella dijo que sí. El Profeta (la paz sea con él) dijo: “Después de dejarte dije cuatro frases, tres veces. Si se pesaran con todo lo que has dicho hoy, pesarían más: ‘Gloria a Allah y alabado sea, tanto como el número de Su creación, tanto como a Él le complace, tanto como el peso de Su Trono y tanto como la tinta de Sus palabras’”.
+
+Sahih Muslim 2726, in its book of Remembrance and Supplication
+Sahih Muslim 2726, en su libro del Recuerdo y la Súplica
+
+Sunan Abi Dawud 1503
+Sunan Abi Dawud 1503
+
+Jami at-Tirmidhi 3555
+Yami at-Tirmidhi 3555
+
+Sunan an-Nasa’i 1352
+Sunan an-Nasai 1352
+
+Sunan Ibn Majah 3808
+Sunan Ibn Mayah 3808
+
+Four phrases that outweigh a whole morning of dhikr.
+Cuatro frases que pesan más que toda una mañana de dhikr.
+
+The Messenger of Allah ﷺ said: “Whoever says, in the morning and in the evening, Glory be to Allah, and praise be to Him, a hundred times, no one will come on the Day of Resurrection with anything better than what he brings, except someone who said the same as he did, or more.”
+El Mensajero de Allah (la paz sea con él) dijo: “Nadie llegará el Día de la Resurrección con algo mejor que quien haya dicho, por la mañana y al anochecer, ‘Gloria a Allah y alabado sea’ cien veces, salvo quien haya dicho lo mismo que él, o más”.
+
+Sahih Muslim 2692, in its book of Remembrance and Supplication
+Sahih Muslim 2692, en su libro del Recuerdo y la Súplica
+
+Sunan Abi Dawud 5091
+Sunan Abi Dawud 5091
+
+Jami at-Tirmidhi 3469
+Yami at-Tirmidhi 3469
+
+No one brings anything better on the Day of Resurrection, except someone who said the same or more.
+Nadie trae algo mejor el Día de la Resurrección, salvo quien haya dicho lo mismo o más.
+
+The Messenger of Allah ﷺ said: “Whoever says Glory be to Allah, and praise be to Him, a hundred times in a day, his sins are taken away, even if they are like the foam of the sea.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien diga ‘Gloria a Allah y alabado sea’ cien veces en un día se le quitan sus faltas, aunque sean como la espuma del mar”.
+
+Sahih al-Bukhari 6405, in its book of Supplications
+Sahih al-Bujari 6405, en su libro de las Súplicas
+
+Sahih Muslim 2691
+Sahih Muslim 2691
+
+Sins taken away, even if they are like the foam of the sea.
+Faltas que se quitan, aunque sean como la espuma del mar.
+
+The Messenger of Allah ﷺ said: “Whoever says There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, a hundred times in a day, it is worth freeing ten slaves for him. A hundred good deeds are written for him, a hundred bad deeds are wiped away, and it is a shield for him from Shaytan that day until evening. No one does anything better than what he did, except someone who did more than that.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien diga ‘No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas’ cien veces en un día le vale como liberar a diez esclavos. Se le escriben cien buenas obras, se le borran cien malas obras, y le sirve de protección contra Shaytán ese día hasta el anochecer. Nadie hace nada mejor que lo que él hizo, salvo quien haya hecho más que eso”.
+
+Sahih al-Bukhari 3293, in its book of The Beginning of Creation
+Sahih al-Bujari 3293, en su libro del Comienzo de la Creación
+
+Jami at-Tirmidhi 3468
+Yami at-Tirmidhi 3468
+
+Sunan Ibn Majah 3798
+Sunan Ibn Mayah 3798
+
+A hundred in a day: like freeing ten slaves, a hundred good deeds written, a hundred bad deeds wiped away, and a shield from Shaytan until evening.
+Cien en un día: como liberar a diez esclavos, cien buenas obras escritas, cien malas obras borradas y protección contra Shaytán hasta el anochecer.
+
+Ten times is worth freeing four people from the children of Ismail, Sahih Muslim 2693, and al-Bukhari 6404 has it too.
+Diez veces vale como liberar a cuatro personas de los hijos de Ismail, Sahih Muslim 2693, y también está en al-Bujari 6404.
+
+Abu Ayyash az-Zuraqi
+Abu Ayyash az-Zuraqi
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, it is worth freeing a slave from the children of Ismail for him. Ten good deeds are written for him, ten bad deeds are taken away, he is raised ten ranks, and he is in a shelter from Shaytan until evening. If he says it in the evening, he has the same until morning.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien diga por la mañana ‘No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas’ le vale como liberar a un esclavo de los hijos de Ismail. Se le escriben diez buenas obras, se le quitan diez malas obras, se le eleva diez grados, y está a resguardo de Shaytán hasta el anochecer. Si lo dice al anochecer, tiene lo mismo hasta la mañana”.
+
+Sunan Abi Dawud 5077, in its book of Manners
+Sunan Abi Dawud 5077, en su libro de los Modales
+
+Sunan Ibn Majah 3867
+Sunan Ibn Mayah 3867
+
+Said once: ten good deeds, ten bad deeds taken away, ten ranks, and shelter from Shaytan until evening.
+Dicho una vez: diez buenas obras, diez malas obras quitadas, diez grados y resguardo de Shaytán hasta el anochecer.
+
+Al-Agharr al-Muzani
+Al-Agharr al-Muzani
+
+The Messenger of Allah ﷺ said: “People, turn back to Allah, for I turn back to Him a hundred times in the day.”
+El Mensajero de Allah (la paz sea con él) dijo: “Gente, vuélvanse a Allah en arrepentimiento, porque yo me vuelvo a Él cien veces en el día”.
+
+Sahih Muslim 2702, in its book of Remembrance and Supplication
+Sahih Muslim 2702, en su libro del Recuerdo y la Súplica
+
+What he did himself, every day.
+Lo que él mismo hacía, cada día.
+
+I heard the Messenger of Allah ﷺ say: “By Allah, I seek Allah’s forgiveness and turn back to Him more than seventy times in a day.”
+Escuché al Mensajero de Allah (la paz sea con él) decir: “Por Allah, pido perdón a Allah y me vuelvo a Él más de setenta veces en un día”.
+
+Sahih al-Bukhari 6307, in its book of Supplications
+Sahih al-Bujari 6307, en su libro de las Súplicas
+
+A man came to the Prophet ﷺ and said, “Messenger of Allah, I was stung by a scorpion last night, and how it hurt.” He said: “If you had said when evening came, I seek refuge in the perfect words of Allah from the evil of what He created, it would not have harmed you.”
+Un hombre vino al Profeta (la paz sea con él) y dijo: “Mensajero de Allah, anoche me picó un escorpión, y cuánto me dolió”. Dijo: “Si hubieras dicho al llegar el anochecer: ‘Me refugio en las palabras perfectas de Allah del mal de lo que Él creó’, no te habría hecho daño”.
+
+Sahih Muslim 2709, in its book of Remembrance and Supplication
+Sahih Muslim 2709, en su libro del Recuerdo y la Súplica
+
+Sunan Abi Dawud 3898
+Sunan Abi Dawud 3898
+
+Sunan Ibn Majah 3518
+Sunan Ibn Mayah 3518
+
+Nothing that stings will harm you that night.
+Nada que pique te hará daño esa noche.
+
+The Prophet ﷺ said: “Whoever says when evening comes, three times, I seek refuge in the perfect words of Allah from the evil of what He created, no sting will harm him that night.” Suhayl said: Our family learned it and used to say it every night. A girl among them was stung, and she felt no pain from it.
+El Profeta (la paz sea con él) dijo: “A quien diga al llegar el anochecer, tres veces, ‘Me refugio en las palabras perfectas de Allah del mal de lo que Él creó’, ninguna picadura le hará daño esa noche”. Suhail dijo: Nuestra familia lo aprendió y lo decía todas las noches. A una muchacha de la casa la picaron, y no sintió ningún dolor.
+
+Jami at-Tirmidhi 3604, in its book of Supplications
+Yami at-Tirmidhi 3604, en su libro de las Súplicas
+
+This is where the three times comes from.
+De aquí vienen las tres veces.
+
+Thawban, whom he freed and who stayed with him
+Zawban, a quien él liberó y que se quedó a su lado
+
+The Messenger of Allah ﷺ said: “Whoever says when evening comes, I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet, it is a right on Allah to please him.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien diga al llegar el anochecer ‘Me complace Allah como Señor, el Islam como religión y Muhammad como Profeta’, Allah asume como un deber complacerlo”.
+
+Jami at-Tirmidhi 3389, in its book of Supplications
+Yami at-Tirmidhi 3389, en su libro de las Súplicas
+
+Sunan Abi Dawud 5072
+Sunan Abi Dawud 5072
+
+Sunan Ibn Majah 3870
+Sunan Ibn Mayah 3870
+
+Musnad Ahmad 18967
+Musnad Ahmad 18967
+
+Hasan gharib, good through one route
+Hasan gharib, bueno por una sola vía
+
+Daif, weak
+Daif, débil
+
+Allah will please you.
+Allah te complacerá.
+
+Ibn Baz called it hasan, and it’s three times in Musnad Ahmad. The words themselves are sound without a set time: whoever says them, Paradise is due to him, Abu Dawud 1529, sahih.
+Ibn Baz lo consideró hasan, y en Musnad Ahmad son tres veces. Las palabras en sí son firmes sin una hora fija: a quien las diga le corresponde el Paraíso, Abu Dawud 1529, sahih.
+
+Abu Bakrah
+Abu Bakra
+
+Abd ar-Rahman said to his father, Abu Bakrah: “Father, I hear you every morning calling: O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. You repeat it three times in the morning and three times in the evening.” He said: “I heard the Messenger of Allah ﷺ make this dua, so I love to follow his way.” Abbas added in his report: “And you say: O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You. You repeat it three times in the morning and three times in the evening.”
+Abd ar-Rahman le dijo a su padre, Abu Bakra: “Padre, cada mañana te escucho pedir: ‘Oh, Allah, dame salud en mi cuerpo. Oh, Allah, dame salud en mi oído. Oh, Allah, dame salud en mi vista. No hay más dios que Tú’. Lo repites tres veces por la mañana y tres veces al anochecer”. Dijo: “Escuché al Mensajero de Allah (la paz sea con él) hacer esta dua, y me encanta seguir su camino”. Abbas añadió en su relato: “Y dices: ‘Oh, Allah, me refugio en Ti de la incredulidad y de la pobreza. Oh, Allah, me refugio en Ti del castigo de la tumba. No hay más dios que Tú’. Lo repites tres veces por la mañana y tres veces al anochecer”.
+
+Sunan Abi Dawud 5090, in its book of Manners
+Sunan Abi Dawud 5090, en su libro de los Modales
+
+Al-Adab al-Mufrad of al-Bukhari 701
+Al-Adab al-Mufrad de al-Bujari 701
+
+Musnad Ahmad 20430
+Musnad Ahmad 20430
+
+Ibn Baz called its chain hasan.
+Ibn Baz consideró hasan su cadena.
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning or evening, O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah, there is no god but You, and that Muhammad is Your servant and Messenger, Allah frees a quarter of him from the Fire. Whoever says it twice, Allah frees half of him. Three times, three quarters. And if he says it four times, Allah frees him from the Fire.”
+El Mensajero de Allah (la paz sea con él) dijo: “De quien diga por la mañana o al anochecer ‘Oh, Allah, he llegado a la mañana poniéndote por testigo, y poniendo por testigos a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah, no hay más dios que Tú, y de que Muhammad es Tu siervo y Mensajero’, Allah libera del Fuego una cuarta parte. De quien lo diga dos veces, Allah libera la mitad. Tres veces, tres cuartas partes. Y si lo dice cuatro veces, Allah lo libera del Fuego”.
+
+Sunan Abi Dawud 5069, in its book of Manners
+Sunan Abi Dawud 5069, en su libro de los Modales
+
+Sunan Abi Dawud 5078
+Sunan Abi Dawud 5078
+
+Four times frees you from the Fire.
+Cuatro veces te liberan del Fuego.
+
+Ibn Baz called the chains of Abu Dawud and an-Nasa’i hasan. The words “alone, without partner” come from the other report, Abu Dawud 5078.
+Ibn Baz consideró hasan las cadenas de Abu Dawud y an-Nasai. Las palabras “solo Tú, sin asociado” vienen del otro relato, Abu Dawud 5078.
+
+Abdullah ibn Ghannam al-Bayadi
+Abdullah ibn Ghannam al-Bayadi
+
+The Messenger of Allah ﷺ said: “Whoever says in the morning, O Allah, whatever blessing I have this morning is from You alone, without partner, so Yours is the praise and Yours is the thanks, has given the thanks due for his day. And whoever says the same in the evening has given the thanks due for his night.”
+El Mensajero de Allah (la paz sea con él) dijo: “Quien diga por la mañana ‘Oh, Allah, toda bendición que tengo esta mañana viene solo de Ti, sin asociado, así que Tuya es la alabanza y Tuyo es el agradecimiento’ ha dado el agradecimiento que debe por su día. Y quien diga lo mismo al anochecer ha dado el agradecimiento que debe por su noche”.
+
+Sunan Abi Dawud 5073, in its book of Manners
+Sunan Abi Dawud 5073, en su libro de los Modales
+
+The thanks you owe for the whole day.
+El agradecimiento que debes por todo el día.
+
+Ibn Baz called its chain hasan. The three gradings listed all call it weak.
+Ibn Baz consideró hasan su cadena. Las tres calificaciones de la lista lo consideran débil.
+
+Abu ad-Darda, in his own words
+Abu ad-Darda, en sus propias palabras
+
+Abu ad-Darda said: Whoever says in the morning and the evening, Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne, seven times, Allah is enough for him in whatever worries him, whether he is truthful in it or not.
+Abu ad-Darda dijo: A quien diga por la mañana y al anochecer “Allah me basta. No hay más dios que Él. En Él confío, y Él es el Señor del Trono inmenso”, siete veces, Allah le basta en lo que le preocupa, sea sincero al decirlo o no.
+
+Sunan Abi Dawud 5081, in its book of Manners
+Sunan Abi Dawud 5081, en su libro de los Modales
+
+Mawdu, rejected
+Mawdu, inventado
+
+Allah is enough for you in whatever worries you.
+Allah te basta en lo que te preocupa.
+
+These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
+Son palabras de un compañero, no del Profeta. Los editores de Zad al-Maad aceptan la cadena que llega hasta él. Al-Albani rechazó esta redacción. Las palabras del dhikr son del Corán, 9:129.
+
+Abu Malik al-Ash’ari
+Abu Malik al-Ashari
+
+The Messenger of Allah ﷺ said: “When one of you reaches the morning, let him say: We have reached the morning, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it. Then when he reaches the evening, let him say the same.”
+El Mensajero de Allah (la paz sea con él) dijo: “Cuando uno de ustedes llegue a la mañana, que diga: ‘Hemos llegado a la mañana, y la soberanía pertenece a Allah, Señor de los mundos. Oh, Allah, te pido el bien de este día: su apertura, su auxilio, su luz, su bendición y su guía. Y me refugio en Ti del mal que hay en él y del mal de lo que viene después’. Y cuando llegue al anochecer, que diga lo mismo”.
+
+Sunan Abi Dawud 5084, in its book of Manners
+Sunan Abi Dawud 5084, en su libro de los Modales
+
+The editors of Zad al-Ma’ad called its chain hasan.
+Los editores de Zad al-Maad consideraron hasan su cadena.
+
+Umm Salamah, his wife
+Umm Salama, su esposa
+
+When he prayed Fajr, as he gave the salam, the Prophet ﷺ would say: “O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.”
+Cuando rezaba el Fajr, al dar el salam, el Profeta (la paz sea con él) decía: “Oh, Allah, te pido un conocimiento que beneficie, un sustento bueno y obras que sean aceptadas”.
+
+Sunan Ibn Majah 925, in its book of Establishing the Prayer
+Sunan Ibn Mayah 925, en su libro del Establecimiento de la Oración
+
+The man who told it from Umm Salamah isn’t named, which is why some call it weak. The editors of Zad al-Ma’ad called it hasan.
+El hombre que lo contó de Umm Salama no aparece con su nombre, y por eso algunos lo consideran débil. Los editores de Zad al-Maad lo consideraron hasan.
+
+Abu ad-Darda
+Abu ad-Darda
+
+“Whoever sends blessings on me ten times in the morning and ten times in the evening, my intercession will reach him on the Day of Resurrection.”
+“A quien pida bendiciones por mí diez veces por la mañana y diez veces al anochecer, mi intercesión le llegará el Día de la Resurrección”.
+
+At-Tabarani
+At-Tabarani
+
+Al-Haythami
+Al-Hayzami
+
+One of its two chains is good
+Una de sus dos cadenas es buena
+
+Accepted it first, then called it weak
+Primero lo aceptó, y después lo consideró débil
+
+His intercession on the Day of Resurrection.
+Su intercesión el Día de la Resurrección.
+
+Sending blessings on him at any time is sound and rewarded ten times over, Sahih Muslim 408.
+Pedir bendiciones por él en cualquier momento es algo firme, y se recompensa multiplicado por diez, Sahih Muslim 408.
+
+Muslim ibn al-Harith at-Tamimi
+Muslim ibn al-Hariz at-Tamimi
+
+The Messenger of Allah ﷺ told him quietly: “When you finish Maghrib, say: O Allah, save me from the Fire, seven times. If you say that and then die that night, protection from it is written for you. And when you pray Fajr, say the same, for if you die that day, protection from it is written for you.”
+El Mensajero de Allah (la paz sea con él) le dijo en voz baja: “Cuando termines el Maghrib, di: ‘Oh, Allah, sálvame del Fuego’, siete veces. Si lo dices y después mueres esa noche, se te escribe protección contra él. Y cuando reces el Fajr, di lo mismo, porque si mueres ese día, se te escribe protección contra él”.
+
+Sunan Abi Dawud 5079, in its book of Manners
+Sunan Abi Dawud 5079, en su libro de los Modales
+
+If you die that day or night, protection from the Fire is written for you.
+Si mueres ese día o esa noche, se te escribe protección contra el Fuego.
+
+Ibn Hajar called it hasan.
+Ibn Hayar lo consideró hasan.
+
+Jabir ibn Abdullah
+Yabir ibn Abdullah
+
+The Prophet ﷺ would not sleep until he had recited Tanzil as-Sajdah and Tabarak.
+El Profeta (la paz sea con él) no dormía hasta haber recitado Tanzil as-Sayda y Tabarak.
+
+Jami at-Tirmidhi 3404, in its book of Supplications
+Yami at-Tirmidhi 3404, en su libro de las Súplicas
+
+Jami at-Tirmidhi 2892
+Yami at-Tirmidhi 2892
+
+That al-Mulk intercedes for the one who recites it is a separate report, Tirmidhi 2891, which is hasan.
+Que al-Mulk intercede por quien la recita es un relato aparte, Tirmidhi 2891, que es hasan.
+
+When he finished his prayer, the Messenger of Allah ﷺ sought forgiveness three times and said: “O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.” Al-Walid said: I asked al-Awza’i how to seek forgiveness. He said: You say, I seek Allah’s forgiveness, I seek Allah’s forgiveness.
+Al terminar su oración, el Mensajero de Allah (la paz sea con él) pedía perdón tres veces y decía: “Oh, Allah, Tú eres la Paz, y de Ti viene la paz. Bendito eres, Dueño de la majestad y del honor”. Al-Walid dijo: Le pregunté a al-Awzai cómo se pide perdón. Dijo: Dices: “Pido perdón a Allah, pido perdón a Allah”.
+
+Sahih Muslim 591, in its book of Mosques and Places of Prayer
+Sahih Muslim 591, en su libro de las Mezquitas y los Lugares de Oración
+
+Sunan Abi Dawud 1513
+Sunan Abi Dawud 1513
+
+Jami at-Tirmidhi 300
+Yami at-Tirmidhi 300
+
+Sunan an-Nasa’i 1337
+Sunan an-Nasai 1337
+
+Sunan Ibn Majah 928
+Sunan Ibn Mayah 928
+
+The first thing he said when his prayer ended.
+Lo primero que decía al terminar su oración.
+
+Al-Mughirah ibn Shu’bah
+Al-Mughira ibn Shuba
+
+Al-Mughirah had this written to Mu’awiyah: after every obligatory prayer the Prophet ﷺ would say: “There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.”
+Al-Mughira hizo que le escribieran esto a Muawiya: después de cada oración obligatoria, el Profeta (la paz sea con él) decía: “No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Oh, Allah, nadie puede impedir lo que Tú das, nadie puede dar lo que Tú impides, y de nada le sirve ante Ti la fortuna a quien la tiene”.
+
+Sahih al-Bukhari 844, in its book of Call to Prayer
+Sahih al-Bujari 844, en su libro del Adhan
+
+Sahih Muslim 593
+Sahih Muslim 593
+
+Sunan an-Nasa’i 1341
+Sunan an-Nasai 1341
+
+Abdullah ibn az-Zubayr
+Abdullah ibn az-Zubair
+
+After every prayer, as he gave the salam, Ibn az-Zubayr would say: “There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.” He said: The Messenger of Allah ﷺ used to say these after every prayer.
+Después de cada oración, al dar el salam, Ibn az-Zubair decía: “No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. No hay fuerza ni poder sino con Allah. No hay más dios que Allah, y no adoramos a nadie sino a Él. Suya es la bendición, Suyo es el favor y Suya es la mejor alabanza. No hay más dios que Allah, con la religión dedicada sinceramente a Él, aunque los incrédulos lo detesten”. Dijo: El Mensajero de Allah (la paz sea con él) solía decir estas palabras después de cada oración.
+
+Sahih Muslim 594, in its book of Mosques and Places of Prayer
+Sahih Muslim 594, en su libro de las Mezquitas y los Lugares de Oración
+
+Sunan an-Nasa’i 1340
+Sunan an-Nasai 1340
+
+The Messenger of Allah ﷺ said: “Whoever glorifies Allah after every prayer thirty three times, praises Allah thirty three times, and says Allah is the greatest thirty three times, that is ninety nine, and then completes the hundred with There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, his sins are forgiven, even if they are like the foam of the sea.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien glorifique a Allah después de cada oración treinta y tres veces, alabe a Allah treinta y tres veces y diga que Allah es el más grande treinta y tres veces, que son noventa y nueve, y después complete las cien con ‘No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas’, se le perdonan sus faltas, aunque sean como la espuma del mar”.
+
+Sahih Muslim 597, in its book of Mosques and Places of Prayer
+Sahih Muslim 597, en su libro de las Mezquitas y los Lugares de Oración
+
+Your sins are forgiven, even if they are like the foam of the sea.
+Se te perdonan tus faltas, aunque sean como la espuma del mar.
+
+Other counts are authentic too: Allahu akbar 34 times, Muslim 596. Ten of each, al-Bukhari 6329. Twenty five of each with la ilaha illallah, an-Nasa’i 1350.
+Otras cuentas también son auténticas: Allahu akbar 34 veces, Muslim 596. Diez de cada una, al-Bujari 6329. Veinticinco de cada una junto con la ilaha illallah, an-Nasai 1350.
+
+Abu Umamah al-Bahili
+Abu Umama al-Bahili
+
+The Messenger of Allah ﷺ said: “Whoever recites Ayat al-Kursi after every obligatory prayer, nothing keeps him from entering Paradise except that he has yet to die.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien recite Ayat al-Kursi después de cada oración obligatoria, nada le impide entrar en el Paraíso, salvo que aún no ha muerto”.
+
+As-Sunan al-Kubra of an-Nasa’i 9848
+As-Sunan al-Kubra de an-Nasai 9848
+
+Al-Mu’jam al-Kabir of at-Tabarani 7532
+Al-Muyam al-Kabir de at-Tabarani 7532
+
+Ibn Hajar chose it for Bulugh al-Maram
+Ibn Hayar lo eligió para Bulugh al-Maram
+
+Ibn Hibban
+Ibn Hibban
+
+Ibn Baz
+Ibn Baz
+
+No harm in it
+No hay problema en él
+
+Nothing stands between you and Paradise but death.
+Entre tú y el Paraíso solo queda la muerte.
+
+Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
+Ibn al-Yawzi lo puso en su lista de relatos inventados, y sabios posteriores no estuvieron de acuerdo con él.
+
+Uqbah ibn Amir
+Uqba ibn Amir
+
+Uqbah ibn Amir said: The Messenger of Allah ﷺ told me to recite the surahs of refuge after every prayer.
+Uqba ibn Amir dijo: El Mensajero de Allah (la paz sea con él) me mandó recitar las suras del refugio después de cada oración.
+
+Sunan Abi Dawud 1523, in its book of Witr
+Sunan Abi Dawud 1523, en su libro del Witr
+
+Sunan an-Nasa’i 1336
+Sunan an-Nasai 1336
+
+Jami at-Tirmidhi 2903
+Yami at-Tirmidhi 2903
+
+He told a companion to do this after every prayer.
+Mandó a un compañero hacer esto después de cada oración.
+
+Once after each prayer. Ibn Baz taught to say the three surahs three times after Fajr and Maghrib, because of the morning and evening hadith.
+Una vez después de cada oración. Ibn Baz enseñaba a decir las tres suras tres veces después del Fajr y del Maghrib, por el hadiz de la mañana y el anochecer.
+
+Mu’adh ibn Jabal
+Muadh ibn Yabal
+
+The Messenger of Allah ﷺ took his hand and said: “Mu’adh, by Allah, I love you. By Allah, I love you.” Then he said: “I advise you, Mu’adh, never leave saying after every prayer: O Allah, help me to remember You, to thank You, and to worship You well.” Mu’adh passed this advice on to as-Sunabihi, and as-Sunabihi passed it on to Abu Abd ar-Rahman.
+El Mensajero de Allah (la paz sea con él) lo tomó de la mano y dijo: “Muadh, por Allah, te quiero. Por Allah, te quiero”. Luego dijo: “Te aconsejo, Muadh, que nunca dejes de decir después de cada oración: ‘Oh, Allah, ayúdame a recordarte, a agradecerte y a adorarte bien’”. Muadh le pasó este consejo a as-Sunabihi, y as-Sunabihi se lo pasó a Abu Abd ar-Rahman.
+
+Sunan Abi Dawud 1522, in its book of Witr
+Sunan Abi Dawud 1522, en su libro del Witr
+
+Sunan an-Nasa’i 1303
+Sunan an-Nasai 1303
+
+Ibn Hajar called its chain strong in Bulugh al-Maram
+Ibn Hayar dijo que su cadena es fuerte, en Bulugh al-Maram
+
+His parting advice to someone he told, by Allah, I love you.
+Su consejo a alguien a quien le dijo: por Allah, te quiero.
+
+Scholars differ on its place. Ibn Taymiyyah and Ibn Uthaymin put it just before the salam. Ibn Baz preferred that too, and saw no harm in saying it after.
+Los sabios difieren sobre su lugar. Ibn Taymiyya e Ibn Uzaymin lo ponen justo antes del salam. Ibn Baz también prefería eso, y no veía problema en decirlo después.
+
+Al-Bara ibn Azib
+Al-Bara ibn Azib
+
+When we prayed behind the Messenger of Allah ﷺ, we loved to be on his right, so he would turn his face to us. I heard him say: “My Lord, protect me from Your punishment on the day You raise Your servants,” or he said “gather”.
+Cuando rezábamos detrás del Mensajero de Allah (la paz sea con él), nos encantaba estar a su derecha, para que volviera su rostro hacia nosotros. Lo escuché decir: “Señor mío, protégeme de Tu castigo el día en que resucites a Tus siervos”, o dijo “reúnas”.
+
+Sahih Muslim 709, in its book of The Prayer of Travelers
+Sahih Muslim 709, en su libro de la Oración de los Viajeros
+
+Abu Ayyub al-Ansari, who the Prophet ﷺ stayed with when he came to Madinah
+Abu Ayyub al-Ansari, en cuya casa se quedó el Profeta (la paz sea con él) al llegar a Medina
+
+Whoever says, when he has prayed Fajr, ten times: There is no god but Allah, alone, without partner, His is the dominion and His is the praise, and He is able to do all things, it is like freeing four people. Ten good deeds are written for him, ten bad ones are wiped away, and he is raised ten degrees, and they guard him from Shaytan until evening. And if he says it after Maghrib, the same.
+A quien diga, después de rezar el Fajr, diez veces: “No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas” le vale como liberar a cuatro personas. Se le escriben diez buenas obras, se le borran diez malas y se le eleva diez grados, y esas palabras lo guardan de Shaytán hasta el anochecer. Y si lo dice después del Maghrib, igual.
+
+Musnad Ahmad 23518
+Musnad Ahmad 23518
+
+As-Sunan al-Kubra of an-Nasa’i
+As-Sunan al-Kubra de an-Nasai
+
+Sahih Ibn Hibban
+Sahih Ibn Hibban
+
+Jami at-Tirmidhi 3553, shorter
+Yami at-Tirmidhi 3553, más corto
+
+Established after Fajr and Maghrib
+Es firme después del Fajr y del Maghrib
+
+Like freeing four people, and a guard from Shaytan until evening. After Maghrib, the same until morning.
+Como liberar a cuatro personas, y una guardia contra Shaytán hasta el anochecer. Después del Maghrib, lo mismo hasta la mañana.
+
+Only these two prayers have it. Some reports add “He gives life and causes death”, which is how it’s written on the card.
+Solo estas dos oraciones lo tienen. Algunos relatos añaden “Él da la vida y da la muerte”, y así está escrito en la tarjeta.
+
+Umarah ibn Shabib as-Saba’i
+Umara ibn Shabib as-Sabai
+
+The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes ten good deeds for him and wipes away ten bad ones, and it is worth freeing ten believing slaves.”
+El Mensajero de Allah (la paz sea con él) dijo: “A quien diga después del Maghrib, diez veces, ‘No hay más dios que Allah, solo Él, sin asociado, Suya es la soberanía y Suya es la alabanza, Él da la vida y da la muerte, y Él tiene poder sobre todas las cosas’, Allah le envía guardianes que lo protegen de Shaytán hasta la mañana. Allah le escribe diez buenas obras que hacen merecer el Paraíso y le borra diez malas obras que llevan a la perdición, y le vale como liberar a diez esclavos creyentes”.
+
+Jami at-Tirmidhi 3534, in its book of Supplications
+Yami at-Tirmidhi 3534, en su libro de las Súplicas
+
+Guards from Allah who protect you from Shaytan until morning.
+Guardianes de Allah que te protegen de Shaytán hasta la mañana.
+
+At-Tirmidhi says he doesn’t know of Umarah hearing it from the Prophet himself. Abu Dharr has it after Fajr, Tirmidhi 3474. At-Tirmidhi accepted that one and al-Albani called it weak, so the report above is the stronger one for Fajr.
+At-Tirmidhi dice que no le consta que Umara lo escuchara del propio Profeta. Abu Dharr lo tiene después del Fajr, Tirmidhi 3474. At-Tirmidhi aceptó ese y al-Albani lo consideró débil, así que el relato de arriba es el más fuerte para el Fajr.
+
+Aishah, his wife
+Aisha, su esposa
+
+Every night when he went to his bed, the Prophet ﷺ would bring his palms together, blow into them, and recite into them: Say, He is Allah, One. Say, I seek refuge in the Lord of daybreak. Say, I seek refuge in the Lord of people. Then he would wipe with them whatever he could reach of his body, starting with his head, his face and the front of his body. He did that three times.
+Cada noche, al irse a la cama, el Profeta (la paz sea con él) juntaba las palmas, soplaba en ellas y recitaba en ellas: “Di: Él es Allah, Uno”, “Di: Me refugio en el Señor del alba” y “Di: Me refugio en el Señor de la gente”. Luego se pasaba las manos por todo lo que alcanzaba de su cuerpo, empezando por la cabeza, el rostro y la parte delantera del cuerpo. Hacía eso tres veces.
+
+Sahih al-Bukhari 5017, in its book of Virtues of the Quran
+Sahih al-Bujari 5017, en su libro de las Virtudes del Corán
+
+Sunan Abi Dawud 5056
+Sunan Abi Dawud 5056
+
+Jami at-Tirmidhi 3402
+Yami at-Tirmidhi 3402
+
+What he did every night of his life.
+Lo que hacía cada noche de su vida.
+
+Abu Hurayrah said: The Messenger of Allah ﷺ put me in charge of guarding the charity of Ramadan. Someone came and began scooping up the food. I caught him and said, “By Allah, I’ll take you to the Messenger of Allah.” He said he was in need, with a family to feed, so I let him go. In the morning the Prophet ﷺ asked, “Abu Hurayrah, what did your prisoner do last night?” I told him, and he said, “He lied to you, and he’ll be back.” It happened again, and the Prophet ﷺ said the same. The third time I said, “This is the last of three times you’ve said you won’t come back.” He said, “Let me go, and I’ll teach you words Allah will benefit you with. When you go to your bed, recite Ayat al-Kursi to the end of the verse. A guard from Allah will stay with you, and no shaytan will come near you until morning.” So I let him go. In the morning I told the Prophet ﷺ, and he said: “He told you the truth, though he is a liar. Do you know who you’ve been talking to for three nights, Abu Hurayrah?” I said no. He said: “That was a shaytan.”
+Abu Huraira dijo: El Mensajero de Allah (la paz sea con él) me encargó cuidar la caridad de Ramadán. Alguien vino y empezó a llevarse comida a puñados. Lo atrapé y le dije: “Por Allah, te llevaré ante el Mensajero de Allah”. Dijo que pasaba necesidad y tenía una familia que alimentar, así que lo dejé ir. Por la mañana el Profeta (la paz sea con él) preguntó: “Abu Huraira, ¿qué hizo anoche tu prisionero?”. Se lo conté, y dijo: “Te mintió, y volverá”. Volvió a pasar, y el Profeta (la paz sea con él) dijo lo mismo. La tercera vez le dije: “Esta es la última de las tres veces que has dicho que no volverías”. Dijo: “Déjame ir, y te enseñaré unas palabras con las que Allah te beneficiará. Cuando te acuestes, recita Ayat al-Kursi hasta el final de la aleya. Un guardián de Allah se quedará contigo, y ningún shaytán se te acercará hasta la mañana”. Así que lo dejé ir. Por la mañana se lo conté al Profeta (la paz sea con él), y dijo: “Te dijo la verdad, aunque es un mentiroso. ¿Sabes con quién has estado hablando estas tres noches, Abu Huraira?”. Dije que no. Dijo: “Era un shaytán”.
+
+Sahih al-Bukhari 2311, in its book of Representation
+Sahih al-Bujari 2311, en su libro de la Representación
+
+Sahih al-Bukhari 3275 and 5010
+Sahih al-Bujari 3275 y 5010
+
+A guard from Allah stays with you, and no shaytan comes near you until morning.
+Un guardián de Allah se queda contigo, y ningún shaytán se te acerca hasta la mañana.
+
+Abu Mas’ud al-Badri
+Abu Masud al-Badri
+
+The Prophet ﷺ said: “Whoever recites the last two verses of Surah al-Baqarah in a night, they are enough for him.”
+El Profeta (la paz sea con él) dijo: “A quien recite las dos últimas aleyas de la sura al-Baqara en una noche, le bastan”.
+
+Sahih al-Bukhari 5009, in its book of Virtues of the Quran
+Sahih al-Bujari 5009, en su libro de las Virtudes del Corán
+
+Sahih Muslim 807
+Sahih Muslim 807
+
+Sunan Abi Dawud 1397
+Sunan Abi Dawud 1397
+
+Jami at-Tirmidhi 2881
+Yami at-Tirmidhi 2881
+
+Sunan Ibn Majah 1369
+Sunan Ibn Mayah 1369
+
+They are enough for you that night.
+Te bastan esa noche.
+
+Any time in the night, not only at bedtime.
+En cualquier momento de la noche, no solo al acostarte.
+
+The Prophet ﷺ said: “When one of you goes to his bed, let him dust it off with the inside of his garment, for he doesn’t know what came onto it after him. Then let him say: In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it. And if You send it back, guard it with what You guard Your righteous servants with.”
+El Profeta (la paz sea con él) dijo: “Cuando uno de ustedes vaya a su cama, que la sacuda con la parte de adentro de su ropa, porque no sabe qué llegó a ella después de él. Luego que diga: ‘En Tu nombre, Señor mío, recuesto mi costado, y por Ti lo levanto. Si retienes mi alma, ten misericordia de ella. Y si la envías de vuelta, guárdala con lo que guardas a Tus siervos rectos’”.
+
+Sahih al-Bukhari 6320, in its book of Supplications
+Sahih al-Bujari 6320, en su libro de las Súplicas
+
+Sahih Muslim 2714
+Sahih Muslim 2714
+
+Sunan Abi Dawud 5050
+Sunan Abi Dawud 5050
+
+Jami at-Tirmidhi 3401
+Yami at-Tirmidhi 3401
+
+Sunan Ibn Majah 3874
+Sunan Ibn Mayah 3874
+
+Ibn Umar told a man to say, when he lay down: “O Allah, You created my soul, and You take it back. Yours is its death and its life. If You give it life, guard it, and if You cause it to die, forgive it. O Allah, I ask You for well being.” A man asked him, “Did you hear this from Umar?” He said: “From someone better than Umar, from the Messenger of Allah ﷺ.”
+Ibn Umar le indicó a un hombre que dijera al acostarse: “Oh, Allah, Tú creaste mi alma, y Tú la recoges. Tuyas son su muerte y su vida. Si le das vida, guárdala, y si la haces morir, perdónala. Oh, Allah, te pido bienestar”. Un hombre le preguntó: “¿Escuchaste esto de Umar?”. Dijo: “De alguien mejor que Umar, del Mensajero de Allah (la paz sea con él)”.
+
+Sahih Muslim 2712, in its book of Remembrance and Supplication
+Sahih Muslim 2712, en su libro del Recuerdo y la Súplica
+
+Hafsah, his wife
+Hafsa, su esposa
+
+When he wanted to sleep, the Messenger of Allah ﷺ would put his right hand under his cheek and say: “O Allah, protect me from Your punishment on the day You raise Your servants,” three times.
+Cuando quería dormir, el Mensajero de Allah (la paz sea con él) ponía la mano derecha bajo la mejilla y decía: “Oh, Allah, protégeme de Tu castigo el día en que resucites a Tus siervos”, tres veces.
+
+Sunan Abi Dawud 5045, in its book of Manners
+Sunan Abi Dawud 5045, en su libro de los Modales
+
+Jami at-Tirmidhi 3398
+Yami at-Tirmidhi 3398
+
+Sunan Ibn Majah 3877
+Sunan Ibn Mayah 3877
+
+Sahih, through other reports
+Sahih, gracias a otros relatos
+
+Hudhayfah ibn al-Yaman
+Hudhaifa ibn al-Yaman
+
+When he wanted to sleep, the Prophet ﷺ would say: “In Your name, O Allah, I die and I live.” And when he woke from his sleep he said: “All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.”
+Cuando quería dormir, el Profeta (la paz sea con él) decía: “En Tu nombre, oh, Allah, muero y vivo”. Y al despertar de su sueño decía: “Toda alabanza es para Allah, que nos dio la vida después de hacernos morir, y hacia Él es la resurrección”.
+
+Sahih al-Bukhari 6324, in its book of Supplications
+Sahih al-Bujari 6324, en su libro de las Súplicas
+
+Jami at-Tirmidhi 3417
+Yami at-Tirmidhi 3417
+
+Sahih Muslim 2711 has it from al-Bara ibn Azib
+Sahih Muslim 2711 lo recoge de al-Bara ibn Azib
+
+Ali ibn Abi Talib, his cousin and son in law
+Ali ibn Abi Talib, su primo y yerno
+
+Fatimah went to the Prophet ﷺ to complain about what the millstone was doing to her hands, having heard that some servants had come to him. She didn’t find him, so she told Aishah. When he came, Aishah told him. Ali said: He came to us when we had gone to bed. We began to get up, and he said, “Stay where you are.” He sat between us, until I felt the cool of his feet on my stomach. He said: “Shall I show you something better than what you asked for? When you go to your bed, say Glory be to Allah thirty three times, All praise is for Allah thirty three times, and Allah is the greatest thirty four times. That is better for you than a servant.”
+Fátima fue a ver al Profeta (la paz sea con él) para quejarse de lo que el molino les hacía a sus manos, porque había oído que le habían llegado unos sirvientes. No lo encontró, así que se lo contó a Aisha. Cuando él llegó, Aisha se lo dijo. Ali dijo: Vino a vernos cuando ya nos habíamos acostado. Íbamos a levantarnos, y dijo: “Quédense donde están”. Se sentó entre los dos, hasta que sentí el frescor de sus pies en mi vientre. Dijo: “¿Les muestro algo mejor que lo que pidieron? Cuando se acuesten, digan ‘Gloria a Allah’ treinta y tres veces, ‘Toda alabanza es para Allah’ treinta y tres veces y ‘Allah es el más grande’ treinta y cuatro veces. Eso es mejor para ustedes que un sirviente”.
+
+Sahih al-Bukhari 5361, in its book of Supporting the Family
+Sahih al-Bujari 5361, en su libro de la Manutención de la Familia
+
+Sahih Muslim 2727
+Sahih Muslim 2727
+
+Sunan Abi Dawud 5062
+Sunan Abi Dawud 5062
+
+Better for you than having someone to help with the work.
+Mejor para ti que tener a alguien que te ayude con el trabajo.
+
+Ali said he never missed it from that night on, not even on the night of the battle of Siffin, Sahih Muslim 2727.
+Ali dijo que desde esa noche nunca dejó de hacerlo, ni siquiera la noche de la batalla de Siffin, Sahih Muslim 2727.
+
+Abu Salih used to tell us that when one of us wants to sleep, he should lie on his right side and say: “O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.” He used to report it from Abu Hurayrah, from the Prophet ﷺ.
+Abu Salih nos decía que, cuando uno de nosotros quisiera dormir, se acostara sobre el lado derecho y dijera: “Oh, Allah, Señor de los cielos, Señor de la tierra, Señor del Trono inmenso, Señor nuestro y Señor de todo, el que abre el grano y la semilla, el que hizo descender la Torá, el Evangelio y el Criterio, me refugio en Ti del mal de todo lo que tienes sujeto por la frente. Oh, Allah, Tú eres el Primero, y nada hay antes de Ti. Tú eres el Último, y nada hay después de Ti. Tú eres el más Alto, y nada hay por encima de Ti. Tú eres el más Cercano, y nada hay más cercano que Tú. Salda por nosotros nuestra deuda, y líbranos de la pobreza”. Lo transmitía de Abu Huraira, del Profeta (la paz sea con él).
+
+Sahih Muslim 2713, in its book of Remembrance and Supplication
+Sahih Muslim 2713, en su libro del Recuerdo y la Súplica
+
+Sunan Abi Dawud 5051
+Sunan Abi Dawud 5051
+
+Jami at-Tirmidhi 3400
+Yami at-Tirmidhi 3400
+
+Sunan Ibn Majah 3873
+Sunan Ibn Mayah 3873
+
+When he went to his bed, the Messenger of Allah ﷺ would say: “All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.”
+Al irse a la cama, el Mensajero de Allah (la paz sea con él) decía: “Toda alabanza es para Allah, que nos dio de comer, nos dio de beber, nos dio lo suficiente y nos dio refugio. Cuántos hay que no tienen quien les dé lo suficiente ni quien les dé refugio”.
+
+Sahih Muslim 2715, in its book of Remembrance and Supplication
+Sahih Muslim 2715, en su libro del Recuerdo y la Súplica
+
+Sunan Abi Dawud 5053
+Sunan Abi Dawud 5053
+
+Jami at-Tirmidhi 3396
+Yami at-Tirmidhi 3396
+
+Nawfal al-Ashja’i
+Nawfal al-Ashyai
+
+The Prophet ﷺ said to Nawfal: “Recite, Say, You who deny the truth, then sleep at its end, for it is a declaration of freedom from shirk.”
+El Profeta (la paz sea con él) le dijo a Nawfal: “Recita ‘Di: Ustedes que niegan la verdad’, y duérmete al terminarla, porque es una declaración de estar libre de shirk”.
+
+Sunan Abi Dawud 5055, in its book of Manners
+Sunan Abi Dawud 5055, en su libro de los Modales
+
+Jami at-Tirmidhi 3403
+Yami at-Tirmidhi 3403
+
+It frees you from shirk.
+Te libra del shirk.
+
+At-Tirmidhi notes that its narrators passed the chain on in different ways.
+At-Tirmidhi señala que sus narradores transmitieron la cadena de distintas maneras.
+
+The Messenger of Allah ﷺ said to me: “When you go to your bed, make wudu as you do for prayer, then lie on your right side and say: O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent. If you die, you die on the natural way. And make them the last thing you say.” I went over the words to learn them and said, “and in Your Messenger whom You sent.” He said: “No. And in Your Prophet whom You sent.”
+El Mensajero de Allah (la paz sea con él) me dijo: “Cuando vayas a acostarte, haz wudu como lo haces para la oración, luego recuéstate sobre el lado derecho y di: ‘Oh, Allah, someto mi rostro a Ti, te confío mis asuntos y apoyo mi espalda en Ti, con esperanza en Ti y temor de Ti. No hay refugio ni escape de Ti sino hacia Ti. Creo en Tu Libro que hiciste descender, y en Tu Profeta que enviaste’. Si mueres, mueres en la naturaleza pura. Y haz que sean lo último que dices”. Repasé las palabras para aprenderlas y dije: “y en Tu Mensajero que enviaste”. Dijo: “No. ‘Y en Tu Profeta que enviaste’”.
+
+Sahih al-Bukhari 6311, in its book of Supplications
+Sahih al-Bujari 6311, en su libro de las Súplicas
+
+Sahih Muslim 2710
+Sahih Muslim 2710
+
+Sunan Abi Dawud 5046
+Sunan Abi Dawud 5046
+
+Jami at-Tirmidhi 3394
+Yami at-Tirmidhi 3394
+
+If you die that night, you die on the natural way of Islam.
+Si mueres esa noche, mueres en la naturaleza pura del Islam.
+
+When he went to his bed, the Prophet ﷺ would say: “In Your name I die and I live.” And when he got up he said: “All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.”
+Al irse a la cama, el Profeta (la paz sea con él) decía: “En Tu nombre muero y vivo”. Y al levantarse decía: “Toda alabanza es para Allah, que nos dio la vida después de hacernos morir, y hacia Él es la resurrección”.
+
+Sahih al-Bukhari 6312, in its book of Supplications
+Sahih al-Bujari 6312, en su libro de las Súplicas
+
+Sunan Abi Dawud 5049
+Sunan Abi Dawud 5049
+
+Sunan Ibn Majah 3880
+Sunan Ibn Mayah 3880
+
+Uqbah ibn Amir, who heard it from Umar
+Uqba ibn Amir, que lo escuchó de Umar
+
+Uqbah said: We took turns with the camels. When my turn came I brought them back in the evening, and found the Messenger of Allah ﷺ standing and speaking to people. I caught him saying: “No Muslim makes wudu and does it well, then stands and prays two rakat with his heart and his face turned to them, except that Paradise is due to him.” I said, “How good this is.” Someone in front of me said, “The one before it was even better.” It was Umar. He said, “I see you just came. He said: None of you makes wudu and completes it, then says, I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger, except that the eight gates of Paradise are opened for him, and he enters by whichever he wishes.”
+Uqba dijo: Nos turnábamos para cuidar los camellos. Cuando llegó mi turno, los traje de vuelta al caer la tarde, y encontré al Mensajero de Allah (la paz sea con él) de pie, hablándole a la gente. Alcancé a escucharle decir: “No hay musulmán que haga wudu y lo haga bien, y después se ponga de pie y rece dos rakat con el corazón y el rostro puestos en ellas, sin que le corresponda el Paraíso”. Dije: “Qué bueno es esto”. Alguien que estaba delante de mí dijo: “Lo anterior era aún mejor”. Era Umar. Dijo: “Vi que acababas de llegar. Él dijo: ‘No hay ninguno de ustedes que haga wudu y lo complete, y después diga: Doy testimonio de que no hay más dios que Allah, y de que Muhammad es el siervo de Allah y Su Mensajero, sin que se le abran las ocho puertas del Paraíso, para que entre por la que quiera’”.
+
+Sahih Muslim 234, in its book of Purification
+Sahih Muslim 234, en su libro de la Purificación
+
+Sunan Abi Dawud 169
+Sunan Abi Dawud 169
+
+Sunan an-Nasa’i 148
+Sunan an-Nasai 148
+
+Sunan Ibn Majah 470
+Sunan Ibn Mayah 470
+
+The eight gates of Paradise are opened for you.
+Se te abren las ocho puertas del Paraíso.
+
+Abdullah ibn Abbas, his young cousin
+Abdullah ibn Abbas, su primo pequeño
+
+Ibn Abbas said: I spent the night at Maymunah’s. The Prophet ﷺ got up in the night, made wudu and prayed, and I made wudu and stood on his left, so he took me by the ear and brought me round to his right. His prayer came to thirteen rakat. Then he lay down and slept until Bilal called him to the prayer. In his dua he would say: “O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.”
+Ibn Abbas dijo: Pasé la noche en casa de Maimuna. El Profeta (la paz sea con él) se levantó en la noche, hizo wudu y rezó, y yo hice wudu y me puse a su izquierda, así que me tomó de la oreja y me pasó a su derecha. Su oración fue de trece rakat. Luego se acostó y durmió hasta que Bilal lo llamó a la oración. En su dua decía: “Oh, Allah, pon luz en mi corazón, luz en mi vista, luz en mi oído, luz a mi derecha, luz a mi izquierda, luz por encima de mí, luz por debajo de mí, luz delante de mí, luz detrás de mí, y dame luz”.
+
+Sahih al-Bukhari 6316, in its book of Supplications
+Sahih al-Bujari 6316, en su libro de las Súplicas
+
+Sahih Muslim 763
+Sahih Muslim 763
+
+Sunan Abi Dawud 1353
+Sunan Abi Dawud 1353
+
+Sunan an-Nasa’i 1121
+Sunan an-Nasai 1121
+
+The English here is shortened. The Arabic is whole. One of Muslim’s reports has him saying it on his way out to the prayer.
+La traducción está abreviada. El árabe está completo. Uno de los relatos de Muslim cuenta que lo decía de camino a la oración.
+
+Abu Humayd, or Abu Usayd
+Abu Humaid, o Abu Usaid
+
+The Messenger of Allah ﷺ said: “When one of you enters the masjid, let him say: O Allah, open for me the doors of Your mercy. And when he leaves, let him say: O Allah, I ask You for Your favor.”
+El Mensajero de Allah (la paz sea con él) dijo: “Cuando uno de ustedes entre en la mezquita, que diga: ‘Oh, Allah, ábreme las puertas de Tu misericordia’. Y cuando salga, que diga: ‘Oh, Allah, te pido de Tu favor’”.
+
+Sahih Muslim 713, in its book of The Prayer of Travelers
+Sahih Muslim 713, en su libro de la Oración de los Viajeros
+
+Sunan Abi Dawud 465
+Sunan Abi Dawud 465
+
+Sunan an-Nasa’i 729
+Sunan an-Nasai 729
+
+Sunan Ibn Majah 772
+Sunan Ibn Mayah 772
+
+Umar ibn Abi Salamah, who grew up in his home
+Umar ibn Abi Salama, que creció en su casa
+
+I was a boy in the care of the Messenger of Allah ﷺ, and my hand would wander around the dish. He said to me: “Young man, say the name of Allah, eat with your right hand, and eat from what is near you.” That has been my way of eating ever since.
+Yo era un niño al cuidado del Mensajero de Allah (la paz sea con él), y mi mano iba de un lado a otro del plato. Me dijo: “Muchacho, di el nombre de Allah, come con la mano derecha y come de lo que tienes cerca”. Desde entonces como así.
+
+Sahih al-Bukhari 5376, in its book of Food
+Sahih al-Bujari 5376, en su libro de las Comidas
+
+Sahih Muslim 2022
+Sahih Muslim 2022
+
+Sunan Ibn Majah 3267
+Sunan Ibn Mayah 3267
+
+When his table was cleared, the Prophet ﷺ would say: “All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.”
+Cuando se retiraba su mesa, el Profeta (la paz sea con él) decía: “Toda alabanza es para Allah, una alabanza abundante, buena y bendita, que nunca es suficiente, que nunca se abandona y de la que nunca se prescinde, Señor nuestro”.
+
+Sahih al-Bukhari 5458, in its book of Food
+Sahih al-Bujari 5458, en su libro de las Comidas
+
+Sunan Abi Dawud 3849
+Sunan Abi Dawud 3849
+
+Sunan Ibn Majah 3284
+Sunan Ibn Mayah 3284
+
+When he broke his fast, the Messenger of Allah ﷺ would say: “The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.”
+Al romper su ayuno, el Mensajero de Allah (la paz sea con él) decía: “Se fue la sed, se humedecieron las venas, y la recompensa es segura, si Allah quiere”.
+
+Sunan Abi Dawud 2357, in its book of Fasting
+Sunan Abi Dawud 2357, en su libro del Ayuno
+
+Ka’b ibn Ujrah
+Kaab ibn Uyra
+
+Ka’b ibn Ujrah met me and said, “Shall I give you a gift I heard from the Prophet ﷺ?” I said yes. He said: We asked the Messenger of Allah ﷺ, “How do we send blessings on you and your family? Allah has taught us how to greet you.” He said: “Say: O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.”
+Kaab ibn Uyra se encontró conmigo y dijo: “¿Te doy un regalo que escuché del Profeta (la paz sea con él)?”. Dije que sí. Dijo: Le preguntamos al Mensajero de Allah (la paz sea con él): “¿Cómo pedimos bendiciones por ti y por tu familia? Allah ya nos enseñó cómo saludarte”. Dijo: “Digan: ‘Oh, Allah, concede Tus bendiciones a Muhammad y a la familia de Muhammad, como las concediste a Ibrahim y a la familia de Ibrahim. Tú eres el Digno de alabanza, el Glorioso. Oh, Allah, da Tu baraka a Muhammad y a la familia de Muhammad, como la diste a Ibrahim y a la familia de Ibrahim. Tú eres el Digno de alabanza, el Glorioso’”.
+
+Sahih al-Bukhari 3370, in its book of The Prophets
+Sahih al-Bujari 3370, en su libro de los Profetas
+
+Sunan Abi Dawud 976
+Sunan Abi Dawud 976
+
+Jami at-Tirmidhi 483
+Yami at-Tirmidhi 483
+
+Sunan an-Nasa’i 1288
+Sunan an-Nasai 1288
+
+Sunan Ibn Majah 904
+Sunan Ibn Mayah 904
+
+Sahih Muslim 406
+Sahih Muslim 406
+
+Ayat al-Kursi
+Ayat al-Kursi
+
+“Allah, there is no god but Him, the Ever Living, the One who sustains all. Neither drowsiness nor sleep overtakes Him. All that is in the heavens and on the earth is His. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi spans the heavens and the earth, and guarding them both doesn’t tire Him. He is the Most High, the Most Great.”
+“Allah, no hay más dios que Él, el Viviente, el que todo lo sostiene. No lo vencen la somnolencia ni el sueño. Suyo es todo lo que hay en los cielos y en la tierra. ¿Quién podría interceder ante Él si no es con Su permiso? Él sabe lo que tienen delante y lo que tienen detrás, y ellos no abarcan nada de Su conocimiento, salvo lo que Él quiere. Su Kursi abarca los cielos y la tierra, y cuidar de ambos no lo cansa. Él es el Altísimo, el Inmenso”.
+
+Al-Ikhlas
+Al-Ijlas
+
+“Say: He is Allah, One. Allah, the One everyone turns to. He has no child, and He was not born. And nothing is equal to Him.”
+“Di: Él es Allah, Uno. Allah, a quien todos acuden. No ha tenido hijos, ni ha nacido. Y no hay nada igual a Él”.
+
+Al-Falaq
+Al-Falaq
+
+“Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of the night when it grows dark, from the evil of those who blow on knots, and from the evil of an envier when he envies.”
+“Di: Me refugio en el Señor del alba, del mal de lo que Él creó, del mal de la noche cuando se oscurece, del mal de quienes soplan en los nudos y del mal del envidioso cuando envidia”.
+
+An-Nas
+An-Nas
+
+“Say: I seek refuge in the Lord of people, the King of people, the God of people, from the evil of the whisperer who slips away, who whispers into the hearts of people, from among jinn and people.”
+“Di: Me refugio en el Señor de la gente, el Rey de la gente, el Dios de la gente, del mal del que susurra y se escabulle, el que susurra en el corazón de la gente, sea de los yinn o de la gente”.
+
+Al-Kafirun
+Al-Kafirun
+
+“Say: You who deny the truth, I do not worship what you worship, and you do not worship what I worship. I will not worship what you have worshipped, and you will not worship what I worship. You have your religion, and I have mine.”
+“Di: Ustedes que niegan la verdad, no adoro lo que ustedes adoran, ni ustedes adoran lo que yo adoro. No adoraré lo que ustedes han adorado, ni ustedes adorarán lo que yo adoro. Ustedes tienen su religión, y yo tengo la mía”.
+
+The last two verses of al-Baqarah
+Las dos últimas aleyas de al-Baqara
+
+“The Messenger believes in what was sent down to him from his Lord, and so do the believers. Each believes in Allah, His angels, His books and His messengers. We make no distinction between any of His messengers. They say: We hear and we obey. Your forgiveness, our Lord. To You is the return. Allah doesn’t burden a soul with more than it can bear. It has the good it earned, and against it is the wrong it earned. Our Lord, don’t hold us to account if we forget or slip. Our Lord, don’t lay on us a burden like the one You laid on those before us. Our Lord, don’t make us carry what we have no strength for. Pardon us, forgive us, and have mercy on us. You are our Protector, so help us against the people who deny the truth.”
+“El Mensajero cree en lo que su Señor hizo descender para él, y los creyentes también. Cada uno cree en Allah, en Sus ángeles, en Sus libros y en Sus mensajeros. No hacemos distinción entre ninguno de Sus mensajeros. Dicen: Escuchamos y obedecemos. Tu perdón, Señor nuestro. Hacia Ti es el retorno. Allah no le pide a ningún alma más de lo que puede llevar. Tiene a su favor el bien que ganó, y en su contra el mal que ganó. Señor nuestro, no nos pidas cuentas si olvidamos o nos equivocamos. Señor nuestro, no pongas sobre nosotros una carga como la que pusiste sobre los que vinieron antes. Señor nuestro, no nos hagas llevar aquello para lo que no tenemos fuerzas. Absuélvenos, perdónanos y ten misericordia de nosotros. Tú eres nuestro Protector, así que ayúdanos frente a la gente que niega la verdad”.
+
+Quran 2:285 to 286
+Corán 2:285 a 286
+
+The dominion belongs to Allah
+La soberanía pertenece a Allah
+
+We have reached the morning, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this day and the good of what comes after it, and I seek refuge in You from the evil of this day and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.
+Hemos llegado a la mañana, y la soberanía pertenece a Allah. Toda alabanza es para Allah. No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, te pido el bien de este día y el bien de lo que viene después, y me refugio en Ti del mal de este día y del mal de lo que viene después. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba.
+
+We have reached the evening, and the dominion belongs to Allah. All praise is for Allah. There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. My Lord, I ask You for the good of this night and the good of what comes after it, and I seek refuge in You from the evil of this night and the evil of what comes after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.
+Hemos llegado al anochecer, y la soberanía pertenece a Allah. Toda alabanza es para Allah. No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, te pido el bien de esta noche y el bien de lo que viene después, y me refugio en Ti del mal de esta noche y del mal de lo que viene después. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba.
+
+By You we reach the morning
+Por Ti llegamos a la mañana
+
+O Allah, by You we reach the morning, by You we reach the evening, by You we live, by You we die, and to You is the rising.
+Oh, Allah, por Ti llegamos a la mañana, por Ti llegamos al anochecer, por Ti vivimos, por Ti morimos, y hacia Ti es la resurrección.
+
+By You we reach the evening
+Por Ti llegamos al anochecer
+
+O Allah, by You we reach the evening, by You we reach the morning, by You we live, by You we die, and to You is the return.
+Oh, Allah, por Ti llegamos al anochecer, por Ti llegamos a la mañana, por Ti vivimos, por Ti morimos, y hacia Ti es el retorno.
+
+The master of seeking forgiveness
+La mejor manera de pedir perdón
+
+O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as well as I can. I seek refuge in You from the evil I have done. I admit Your favor on me, and I admit my sin, so forgive me, for none forgives sins but You.
+Oh, Allah, Tú eres mi Señor. No hay más dios que Tú. Tú me creaste y yo soy Tu siervo, y cumplo Tu pacto y Tu promesa tanto como puedo. Me refugio en Ti del mal que he hecho. Reconozco Tu favor sobre mí, y reconozco mi falta, así que perdóname, porque nadie perdona las faltas sino Tú.
+
+Cover my faults and calm my fears
+Cubre mis faltas y calma mis temores
+
+O Allah, I ask You for well being in this life and the next. O Allah, I ask You for pardon and well being in my religion, my worldly life, my family and my wealth. O Allah, cover my faults and calm my fears. O Allah, guard me from before me and behind me, from my right and my left, and from above me, and I seek refuge in Your greatness from being taken from beneath me.
+Oh, Allah, te pido bienestar en esta vida y en la otra. Oh, Allah, te pido perdón y bienestar en mi religión, mi vida, mi familia y mis bienes. Oh, Allah, cubre mis faltas y calma mis temores. Oh, Allah, cuídame por delante y por detrás, por mi derecha y por mi izquierda, y por encima de mí, y me refugio en Tu grandeza de ser arrebatado desde abajo.
+
+What Abu Bakr was given to say
+Lo que se le dio a decir a Abu Bakr
+
+O Allah, Knower of the unseen and the seen, Maker of the heavens and the earth, Lord and Owner of everything, I bear witness that there is no god but You. I seek refuge in You from the evil of my own self, and from the evil of Shaytan and his call to shirk.
+Oh, Allah, Conocedor de lo oculto y de lo visible, Creador de los cielos y la tierra, Señor y Dueño de todo, doy testimonio de que no hay más dios que Tú. Me refugio en Ti del mal de mi propia alma, y del mal de Shaytán y de su llamada al shirk.
+
+In the name of Allah, nothing harms
+En el nombre de Allah, nada daña
+
+In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All Hearing, the All Knowing.
+En el nombre de Allah, con cuyo nombre nada puede dañar en la tierra ni en el cielo, y Él es el que todo lo oye, el que todo lo sabe.
+
+On the natural way of Islam
+En la naturaleza pura del Islam
+
+We have reached the morning on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.
+Hemos llegado a la mañana en la naturaleza pura del Islam, en la palabra de la sinceridad, en la religión de nuestro Profeta Muhammad (la paz sea con él) y en el camino de nuestro padre Ibrahim, que se volvió hacia la verdad en sumisión y no fue de los que atribuyen asociados a Allah.
+
+We have reached the evening on the natural way of Islam, on the word of sincerity, on the religion of our Prophet Muhammad ﷺ, and on the way of our father Ibrahim, who turned to the truth in submission and was not one of those who set up partners.
+Hemos llegado al anochecer en la naturaleza pura del Islam, en la palabra de la sinceridad, en la religión de nuestro Profeta Muhammad (la paz sea con él) y en el camino de nuestro padre Ibrahim, que se volvió hacia la verdad en sumisión y no fue de los que atribuyen asociados a Allah.
+
+What Fatimah was given to say
+Lo que se le dio a decir a Fátima
+
+O Ever Living, O Sustainer of all, by Your mercy I call for help. Set right all my affairs, and don’t leave me to myself for the blink of an eye.
+Oh, Viviente, oh, Tú que todo lo sostienes, por Tu misericordia pido auxilio. Pon en orden todos mis asuntos, y no me dejes a cargo de mí ni por un abrir y cerrar de ojos.
+
+An-Nasa’i, al-Kubra 10330
+An-Nasai, al-Kubra 10330
+
+Four phrases that outweigh
+Cuatro frases que pesan más
+
+Glory be to Allah, and praise be to Him, as many as His creation, as much as pleases Him, by the weight of His Throne, and by the ink of His words.
+Gloria a Allah y alabado sea, tanto como el número de Su creación, tanto como a Él le complace, tanto como el peso de Su Trono y tanto como la tinta de Sus palabras.
+
+A hundred tasbih
+Cien tasbih
+
+Glory be to Allah, and praise be to Him.
+Gloria a Allah y alabado sea.
+
+There is no god but Allah
+No hay más dios que Allah
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things.
+No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas.
+
+Seeking forgiveness through the day
+Pedir perdón a lo largo del día
+
+I seek Allah’s forgiveness, and I turn back to Him.
+Pido perdón a Allah, y me vuelvo a Él.
+
+The perfect words of Allah
+Las palabras perfectas de Allah
+
+I seek refuge in the perfect words of Allah from the evil of what He created.
+Me refugio en las palabras perfectas de Allah del mal de lo que Él creó.
+
+Pleased with Allah as my Lord
+Me complace Allah como Señor
+
+I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet.
+Me complace Allah como Señor, el Islam como religión y Muhammad como Profeta.
+
+Health in my body
+Salud en mi cuerpo
+
+O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You.
+Oh, Allah, dame salud en mi cuerpo. Oh, Allah, dame salud en mi oído. Oh, Allah, dame salud en mi vista. No hay más dios que Tú. Oh, Allah, me refugio en Ti de la incredulidad y de la pobreza. Oh, Allah, me refugio en Ti del castigo de la tumba. No hay más dios que Tú.
+
+Calling You to witness
+Te pongo por testigo
+
+O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.
+Oh, Allah, he llegado a la mañana poniéndote por testigo, y poniendo por testigos a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah. No hay más dios que Tú, solo Tú, sin asociado, y Muhammad es Tu siervo y Mensajero.
+
+O Allah, I have reached the evening calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.
+Oh, Allah, he llegado al anochecer poniéndote por testigo, y poniendo por testigos a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah. No hay más dios que Tú, solo Tú, sin asociado, y Muhammad es Tu siervo y Mensajero.
+
+Every blessing is from You
+Toda bendición viene de Ti
+
+O Allah, whatever blessing I have this morning is from You alone, without partner, so Yours is the praise and Yours is the thanks.
+Oh, Allah, toda bendición que tengo esta mañana viene solo de Ti, sin asociado, así que Tuya es la alabanza y Tuyo es el agradecimiento.
+
+O Allah, whatever blessing I have this evening is from You alone, without partner, so Yours is the praise and Yours is the thanks.
+Oh, Allah, toda bendición que tengo este anochecer viene solo de Ti, sin asociado, así que Tuya es la alabanza y Tuyo es el agradecimiento.
+
+Allah is enough for me
+Allah me basta
+
+Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne.
+Allah me basta. No hay más dios que Él. En Él confío, y Él es el Señor del Trono inmenso.
+
+The good of this day
+El bien de este día
+
+We have reached the morning, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this day: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.
+Hemos llegado a la mañana, y la soberanía pertenece a Allah, Señor de los mundos. Oh, Allah, te pido el bien de este día: su apertura, su auxilio, su luz, su bendición y su guía. Y me refugio en Ti del mal que hay en él y del mal de lo que viene después.
+
+The good of this night
+El bien de esta noche
+
+We have reached the evening, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this night: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.
+Hemos llegado al anochecer, y la soberanía pertenece a Allah, Señor de los mundos. Oh, Allah, te pido el bien de esta noche: su apertura, su auxilio, su luz, su bendición y su guía. Y me refugio en Ti del mal que hay en ella y del mal de lo que viene después.
+
+Knowledge that benefits
+Un conocimiento que beneficie
+
+O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.
+Oh, Allah, te pido un conocimiento que beneficie, un sustento bueno y obras que sean aceptadas.
+
+Ten blessings on him
+Diez bendiciones por él
+
+O Allah, send blessings and peace on our Prophet Muhammad.
+Oh, Allah, concede bendiciones y paz a nuestro Profeta Muhammad.
+
+Seeking forgiveness
+Pedir perdón
+
+I seek Allah’s forgiveness.
+Pido perdón a Allah.
+
+You are Peace
+Tú eres la Paz
+
+O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.
+Oh, Allah, Tú eres la Paz, y de Ti viene la paz. Bendito eres, Dueño de la majestad y del honor.
+
+None can withhold what You give
+Nadie puede impedir lo que Tú das
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.
+No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Oh, Allah, nadie puede impedir lo que Tú das, nadie puede dar lo que Tú impides, y de nada le sirve ante Ti la fortuna a quien la tiene.
+
+Sincere to Him in religion
+La religión dedicada a Él
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.
+No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza, y Él tiene poder sobre todas las cosas. No hay fuerza ni poder sino con Allah. No hay más dios que Allah, y no adoramos a nadie sino a Él. Suya es la bendición, Suyo es el favor y Suya es la mejor alabanza. No hay más dios que Allah, con la religión dedicada sinceramente a Él, aunque los incrédulos lo detesten.
+
+Subhan Allah
+Subhan Allah
+
+Glory be to Allah.
+Gloria a Allah.
+
+Alhamdulillah
+Alhamdulillah
+
+All praise is for Allah.
+Toda alabanza es para Allah.
+
+Allahu akbar
+Allahu akbar
+
+Allah is the greatest.
+Allah es el más grande.
+
+It completes the hundred
+La que completa las cien
+
+What Mu’adh was told never to leave
+Lo que Muadh no debía dejar nunca
+
+O Allah, help me to remember You, to thank You, and to worship You well.
+Oh, Allah, ayúdame a recordarte, a agradecerte y a adorarte bien.
+
+On the day You raise us
+El día en que nos resucites
+
+My Lord, protect me from Your punishment on the day You raise Your servants.
+Señor mío, protégeme de Tu castigo el día en que resucites a Tus siervos.
+
+Ten after Fajr and Maghrib
+Diez después del Fajr y del Maghrib
+
+There is no god but Allah, alone, without partner. His is the dominion and His is the praise. He gives life and causes death, and He is able to do all things.
+No hay más dios que Allah, solo Él, sin asociado. Suya es la soberanía y Suya es la alabanza. Él da la vida y da la muerte, y Él tiene poder sobre todas las cosas.
+
+Save me from the Fire
+Sálvame del Fuego
+
+O Allah, save me from the Fire.
+Oh, Allah, sálvame del Fuego.
+
+I lay down my side
+Recuesto mi costado
+
+In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it. And if You send it back, guard it with what You guard Your righteous servants with.
+En Tu nombre, Señor mío, recuesto mi costado, y por Ti lo levanto. Si retienes mi alma, ten misericordia de ella. Y si la envías de vuelta, guárdala con lo que guardas a Tus siervos rectos.
+
+You created my soul
+Tú creaste mi alma
+
+O Allah, You created my soul, and You take it back. Yours is its death and its life. If You give it life, guard it, and if You cause it to die, forgive it. O Allah, I ask You for well being.
+Oh, Allah, Tú creaste mi alma, y Tú la recoges. Tuyas son su muerte y su vida. Si le das vida, guárdala, y si la haces morir, perdónala. Oh, Allah, te pido bienestar.
+
+With your right hand under your cheek
+Con la mano derecha bajo la mejilla
+
+O Allah, protect me from Your punishment on the day You raise Your servants.
+Oh, Allah, protégeme de Tu castigo el día en que resucites a Tus siervos.
+
+In Your name I die and live
+En Tu nombre muero y vivo
+
+In Your name, O Allah, I die and I live.
+En Tu nombre, oh, Allah, muero y vivo.
+
+The First and the Last
+El Primero y el Último
+
+O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.
+Oh, Allah, Señor de los cielos, Señor de la tierra, Señor del Trono inmenso, Señor nuestro y Señor de todo, el que abre el grano y la semilla, el que hizo descender la Torá, el Evangelio y el Criterio, me refugio en Ti del mal de todo lo que tienes sujeto por la frente. Oh, Allah, Tú eres el Primero, y nada hay antes de Ti. Tú eres el Último, y nada hay después de Ti. Tú eres el más Alto, y nada hay por encima de Ti. Tú eres el más Cercano, y nada hay más cercano que Tú. Salda por nosotros nuestra deuda, y líbranos de la pobreza.
+
+Who fed us and sheltered us
+Que nos dio de comer y nos dio refugio
+
+All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.
+Toda alabanza es para Allah, que nos dio de comer, nos dio de beber, nos dio lo suficiente y nos dio refugio. Cuántos hay que no tienen quien les dé lo suficiente ni quien les dé refugio.
+
+As-Sajdah and al-Mulk
+As-Sayda y al-Mulk
+
+Surah as-Sajdah, 32, and Surah al-Mulk, 67. These are how they open. Recite the whole of both from your Quran.
+La sura as-Sayda, 32, y la sura al-Mulk, 67. Así empiezan. Recita las dos completas desde tu Corán.
+
+The last words before sleep
+Las últimas palabras antes de dormir
+
+O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent.
+Oh, Allah, someto mi rostro a Ti, te confío mis asuntos y apoyo mi espalda en Ti, con esperanza en Ti y temor de Ti. No hay refugio ni escape de Ti sino hacia Ti. Creo en Tu Libro que hiciste descender, y en Tu Profeta que enviaste.
+
+Life after sleep
+La vida después del sueño
+
+All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.
+Toda alabanza es para Allah, que nos dio la vida después de hacernos morir, y hacia Él es la resurrección.
+
+After wudu
+Después del wudu
+
+I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.
+Doy testimonio de que no hay más dios que Allah, y de que Muhammad es el siervo de Allah y Su Mensajero.
+
+Walking to the masjid
+De camino a la mezquita
+
+O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.
+Oh, Allah, pon luz en mi corazón, luz en mi vista, luz en mi oído, luz a mi derecha, luz a mi izquierda, luz por encima de mí, luz por debajo de mí, luz delante de mí, luz detrás de mí, y dame luz.
+
+Going in
+Al entrar
+
+O Allah, open for me the doors of Your mercy.
+Oh, Allah, ábreme las puertas de Tu misericordia.
+
+Going out
+Al salir
+
+O Allah, I ask You for Your favor.
+Oh, Allah, te pido de Tu favor.
+
+Before eating
+Antes de comer
+
+In the name of Allah. Then eat with your right hand, from what is near you.
+En el nombre de Allah. Después come con la mano derecha, de lo que tienes cerca.
+
+After eating
+Después de comer
+
+All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.
+Toda alabanza es para Allah, una alabanza abundante, buena y bendita, que nunca es suficiente, que nunca se abandona y de la que nunca se prescinde, Señor nuestro.
+
+Breaking a fast
+Al romper el ayuno
+
+The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.
+Se fue la sed, se humedecieron las venas, y la recompensa es segura, si Allah quiere.
+
+O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.
+Oh, Allah, concede Tus bendiciones a Muhammad y a la familia de Muhammad, como las concediste a Ibrahim y a la familia de Ibrahim. Tú eres el Digno de alabanza, el Glorioso. Oh, Allah, da Tu baraka a Muhammad y a la familia de Muhammad, como la diste a Ibrahim y a la familia de Ibrahim. Tú eres el Digno de alabanza, el Glorioso.
+
+After each prayer
+Después de cada oración
+
+Fajr and Maghrib have more
+El Fajr y el Maghrib tienen más
+
+From Fajr until the sun is up
+Desde el Fajr hasta que el sol está alto
+
+Any time through the day.
+En cualquier momento del día.
+
+After Fajr.
+Después del Fajr.
+
+From Asr until after sunset
+Desde el Asr hasta después de la puesta del sol
+
+Then early sleep, for Fajr
+Y a dormir temprano, para el Fajr
+
+Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times.
+Junta las palmas, recita las tres, sopla en ellas y pásalas por tu cuerpo, primero la cabeza y el rostro. Luego hazlo todo otra vez, hasta tres veces.
+
+On your right side, with wudu. Make these the last thing you say.
+Sobre el lado derecho, con wudu. Que sean lo último que dices.
+
+On waking
+Al despertar
+
+Then make wudu
+Y después haz wudu
+
+The masjid
+La mezquita
+
+On the way, going in and going out
+De camino, al entrar y al salir
+
+With food
+Con la comida
+
+Before and after
+Antes y después
+
+If you were fasting.
+Si estabas ayunando.
+
+Often on Friday and its night
+Mucho, el viernes y su noche
+
+“Prayer at its proper time.” His answer when asked which deed is most beloved to Allah.
+“La oración a su debido tiempo”. Su respuesta cuando le preguntaron qué obra es la más amada por Allah.
+
+The deeds most loved by Allah are the steady ones, even if small.
+Las obras más amadas por Allah son las constantes, aunque sean pequeñas.
+
+Hold yourselves accountable before you are held accountable, and weigh your deeds before they are weighed.
+Pídanse cuentas a ustedes mismos antes de que se les pidan, y pesen sus obras antes de que sean pesadas.
+
+Umar ibn al-Khattab
+Umar ibn al-Jattab
+
+“O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow.”
+“Ustedes que creen, tengan temor de Allah, y que cada alma mire lo que ha preparado para mañana”.
+
+“The best of you are those who learn the Quran and teach it.”
+“Los mejores de ustedes son los que aprenden el Corán y lo enseñan”.
+
+“Keep refreshing your knowledge of the Quran. By Him in Whose Hand is my soul, it escapes faster than camels from their ropes.”
+“Sigan refrescando el Corán que saben. Por Aquel en cuya mano está mi alma, se escapa más rápido que los camellos de sus cuerdas”.
+
+“Your Lord has a right over you, your self has a right over you, and your family has a right over you, so give each its due right.” Salman said it, and the Prophet said: “Salman has spoken the truth.”
+“Tu Señor tiene un derecho sobre ti, tu propia persona tiene un derecho sobre ti y tu familia tiene un derecho sobre ti, así que da a cada uno su derecho”. Lo dijo Salman, y el Profeta (la paz sea con él) dijo: “Salman ha dicho la verdad”.
+
+“O Allah, bless my Ummah in its early mornings.”
+“Oh, Allah, bendice a mi Ummah en sus primeras horas de la mañana”.
+
+Tirmidhi 1212, hasan
+Tirmidhi 1212, hasan
+
+“The religion is easy, and no one overburdens himself in it except that it overwhelms him. So aim for what is right, come close, take heart, and lean on the morning, the evening and part of the night.”
+“La religión es fácil, y nadie se exige demasiado en ella sin que ella lo venza. Así que busquen lo correcto, acérquense, alégrense, y apóyense en la mañana, en la tarde y en parte de la noche”.
+
+“The one skilled in the Quran is with the noble, dutiful scribes. The one who recites it stumbling, finding it hard, has two rewards.”
+“Quien domina el Corán está con los escribas nobles y obedientes. Quien lo recita tropezando y le resulta difícil tiene dos recompensas”.
+
+“Every child of Adam sins, and the best of those who sin are those who repent.”
+“Todos los hijos de Adán cometen faltas, y los mejores de los que cometen faltas son los que se arrepienten”.
+
+Ibn Majah 4251, hasan
+Ibn Mayah 4251, hasan
+
+“Your body has a right over you, your eyes have a right over you, and your wife has a right over you.”
+“Tu cuerpo tiene un derecho sobre ti, tus ojos tienen un derecho sobre ti y tu esposa tiene un derecho sobre ti”.
+
+“No prayer is heavier on the hypocrites than Fajr and Isha. If they knew what is in them, they would come to them even crawling.”
+“Ninguna oración es más pesada para los hipócritas que el Fajr y el Isha. Si supieran lo que hay en ellas, irían a ellas aunque fuera a gatas”.
+
+“I fast and I break my fast, I pray and I sleep, and I marry women. Whoever turns away from my sunnah is not of me.”
+“Yo ayuno y rompo mi ayuno, rezo y duermo, y me caso con mujeres. Quien se aparta de mi sunnah no es de los míos”.
+
+“How wonderful is the affair of the believer. All of it is good for him, and that is for no one but the believer. If ease comes to him he is thankful, and that is good for him. If hardship comes to him he is patient, and that is good for him.”
+“Qué asombroso es el asunto del creyente. Todo en él es bueno, y eso no es así para nadie más que para el creyente. Si le llega algo que lo alegra, agradece, y eso es bueno para él. Si le llega una dificultad, tiene paciencia, y eso es bueno para él”.
+
+“The best of you are the best to their families, and I am the best of you to my family.”
+“Los mejores de ustedes son los mejores con sus familias, y yo soy el mejor de ustedes con mi familia”.
+
+If sleep or pain kept him from the night prayer, he prayed twelve rakat in the day. A missed routine is made up calmly.
+Si el sueño o el dolor le impedían la oración de la noche, el Profeta (la paz sea con él) rezaba doce rakat de día. Una rutina que se pasó se recupera con calma.
+
+“Tell the believing men to lower their gaze and guard their private parts. That is purer for them.”
+“Di a los hombres creyentes que bajen la mirada y guarden sus partes íntimas. Eso es más puro para ellos”.
+
+Jarir said: “I asked the Messenger of Allah about the sudden glance, and he told me to turn my eyes away.”
+Yarir dijo: “Le pregunté al Mensajero de Allah (la paz sea con él) por la mirada repentina, y me dijo que apartara los ojos”.
+
+“When My servants ask you about Me, I am near. I answer the call of the one who calls when he calls on Me.”
+“Cuando Mis siervos te pregunten por Mí, Yo estoy cerca. Respondo a la llamada de quien llama cuando me llama”.
+
+Going in: “O Allah, open for me the doors of Your mercy.”
+Al entrar: “Oh, Allah, ábreme las puertas de Tu misericordia”.
+
+“O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.”
+“Oh, Allah, pon luz en mi corazón, luz en mi vista, luz en mi oído, luz a mi derecha, luz a mi izquierda, luz por encima de mí, luz por debajo de mí, luz delante de mí, luz detrás de mí, y dame luz”.
+
+After wudu: “I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.”
+Después del wudu: “Doy testimonio de que no hay más dios que Allah, y de que Muhammad es el siervo de Allah y Su Mensajero”.
+
+“Young man, say the name of Allah, eat with your right hand, and eat from what is near you.”
+“Muchacho, di el nombre de Allah, come con la mano derecha y come de lo que tienes cerca”.
+
+After eating: “All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.”
+Después de comer: “Toda alabanza es para Allah, una alabanza abundante, buena y bendita, que nunca es suficiente, que nunca se abandona y de la que nunca se prescinde, Señor nuestro”.
+
+Breaking the fast: “The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.”
+Al romper el ayuno: “Se fue la sed, se humedecieron las venas, y la recompensa es segura, si Allah quiere”.
+
+Abu Dawud 2357, hasan
+Abu Dawud 2357, hasan
+
+Setting out, after three takbirs: “Glory to Him who placed this at our service, when we could never have done it ourselves, and to our Lord we will return.”
+Al salir de viaje, después de tres takbir: “Gloria a Aquel que puso esto a nuestro servicio, cuando no habríamos podido lograrlo por nosotros mismos, y a nuestro Señor volveremos”.
+
+Muslim 1342, Quran 43:13
+Muslim 1342, Corán 43:13
+
+If he set out before the sun passed its height, he delayed Dhuhr to Asr’s time and joined them. If it had passed, he prayed Dhuhr and then rode.
+Si salía de viaje antes de que el sol pasara su punto más alto, el Profeta (la paz sea con él) retrasaba el Dhuhr hasta el tiempo del Asr y los juntaba. Si ya lo había pasado, rezaba el Dhuhr y luego montaba.
+
+Ibn Umar said: “I kept company with the Messenger of Allah, and on a journey he never prayed more than two rakat. Abu Bakr, Umar and Uthman were the same.”
+Ibn Umar dijo: “Acompañé al Mensajero de Allah (la paz sea con él), y en un viaje nunca rezaba más de dos rakat. Abu Bakr, Umar y Uzman hacían lo mismo”.
+
+“The month of Ramadan, in which the Quran was sent down as guidance for people and clear proofs of guidance and the criterion.”
+“El mes de Ramadán, en el que se hizo descender el Corán como guía para la gente, con pruebas claras de la guía y del criterio”.
+
+Why prayers never move
+Por qué las oraciones nunca se mueven
+
+“Prayer is prescribed for the believers at set times.”
+“La oración está prescrita para los creyentes a horas fijas”.
+
+Praying on time
+Rezar a tiempo
+
+Why Fajr and Isha get the most help
+Por qué el Fajr y el Isha reciben más ayuda
+
+Three times with no prayer
+Tres momentos sin oración
+
+“Three times the Messenger of Allah forbade us to pray or bury our dead: when the sun begins to rise until it is up, when it stands at midday until it passes, and when it nears setting until it has set.”
+“Hay tres momentos en los que el Mensajero de Allah (la paz sea con él) nos prohibía rezar o enterrar a nuestros muertos: cuando el sol empieza a salir hasta que está alto, cuando está en lo más alto del mediodía hasta que pasa, y cuando está por ponerse hasta que se ha puesto”.
+
+“Whoever prays twelve rakat in a day and night, a house is built for him in Paradise.” Four before Dhuhr and two after, two after Maghrib, two after Isha, two before Fajr.
+“A quien rece doce rakat en un día y una noche se le construye por ellas una casa en el Paraíso”. Cuatro antes del Dhuhr y dos después, dos después del Maghrib, dos después del Isha, dos antes del Fajr.
+
+“The two rakat of Fajr are better than the world and all it holds.”
+“Las dos rakat del Fajr son mejores que el mundo y todo lo que hay en él”.
+
+He would not get up from where he prayed Fajr until the sun rose.
+El Profeta (la paz sea con él) no se levantaba de donde había rezado el Fajr hasta que salía el sol.
+
+The early hours
+Las primeras horas
+
+“The prayer of those who often turn back to Allah is when the young camels feel the heat of the sand.” Late morning.
+“La oración de los que se vuelven a Allah una y otra vez es cuando las crías de los camellos sienten el calor de la arena”. Avanzada la mañana.
+
+What Duha covers
+Lo que cubre Duha
+
+“Every morning, charity is due on every joint of yours, and two rakat of Duha are enough for all of it.”
+“Cada mañana se debe una caridad por cada una de sus articulaciones, y dos rakat de Duha bastan por todo ello”.
+
+Muslim 720, shortened
+Muslim 720, abreviado
+
+“Take a midday rest, for the shayatin do not.” Scholars differ on whether this is the Prophet’s own words or Umar’s.
+“Hagan la siesta, porque los shayatín no la hacen”. Los sabios difieren sobre si son palabras del propio Profeta o de Umar.
+
+“No prayer after Subh until the sun has risen, and no prayer after Asr until the sun has set.”
+“No hay oración después del Subh hasta que el sol ha salido, ni hay oración después del Asr hasta que el sol se ha puesto”.
+
+How he split his time at home
+Cómo repartía su tiempo en casa
+
+He divided his time at home into three parts: one for Allah, one for his family, and one for himself.
+El Profeta (la paz sea con él) dividía su tiempo en casa en tres partes: una para Allah, una para su familia y una para sí mismo.
+
+al-Shama’il, from Ali. The chain is discussed
+ash-Shamail, de Ali. La cadena es discutida
+
+Early sleep
+Dormir temprano
+
+He disliked sleeping before Isha and talking after it.
+Al Profeta (la paz sea con él) no le gustaba dormir antes del Isha ni conversar después.
+
+The shape of the night
+La forma de la noche
+
+He would sleep in the first part of the night and stay up in its last part.
+El Profeta (la paz sea con él) dormía la primera parte de la noche y pasaba despierto la última.
+
+“Our Lord comes down every night to the lowest heaven when the last third of the night remains, saying: Who calls on Me, that I may answer him? Who asks of Me, that I may give him? Who seeks My forgiveness, that I may forgive him?”
+“Nuestro Señor desciende cada noche al cielo más cercano cuando queda el último tercio de la noche, y dice: ¿Quién me llama, para que Yo le responda? ¿Quién me pide, para que Yo le dé? ¿Quién busca Mi perdón, para que Yo lo perdone?”.
+
+Opening the night prayer
+Abrir la oración de la noche
+
+“When one of you gets up at night, let him open his prayer with two light rakat.”
+“Cuando uno de ustedes se levante de noche, que abra su oración con dos rakat ligeras”.
+
+“Make witr the last of your prayer at night.”
+“Hagan que el witr sea lo último de su oración en la noche”.
+
+When the night is missed
+Cuando se pasa la noche
+
+Steady and light
+Constante y ligero
+
+Religion is easy
+La religión es fácil
+
+Everyone’s due
+A cada uno lo suyo
+
+Your body’s due
+El derecho de tu cuerpo
+
+His own balance
+El equilibrio del Profeta
+
+Looking back
+Mirar atrás
+
+For tomorrow
+Para mañana
+
+Coming back
+Volver
+
+It comes for its people
+Viene por los suyos
+
+“Read the Quran, for on the Day of Resurrection it comes as an intercessor for its companions.”
+“Lean el Corán, porque el Día de la Resurrección viene como intercesor de sus compañeros”.
+
+Keep revising
+Seguir repasando
+
+Learn and teach
+Aprender y enseñar
+
+If it’s hard for you
+Si te resulta difícil
+
+Reviewing with Jibril
+El repaso con Yibril
+
+The Quran was reviewed with the Prophet once every year, and twice in the year he passed away.
+El Corán se repasaba con el Profeta (la paz sea con él) una vez cada año, y dos veces el año en que murió.
+
+“The best day the sun has risen on is Friday.”
+“El mejor día en que ha salido el sol es el viernes”.
+
+“When one of you comes to Jumu’ah, let him bathe.”
+“Cuando uno de ustedes vaya a Yumu’ah, que se bañe”.
+
+“So send many blessings on me that day, for your blessings are shown to me.”
+“Así que pidan muchas bendiciones por mí ese día, porque sus bendiciones se me presentan”.
+
+The hour
+La hora
+
+“Look for it in the last hour after Asr.”
+“Búsquenla en la última hora después del Asr”.
+
+“Deeds are shown on Monday and Thursday, and I love for mine to be shown while I’m fasting.”
+“Las obras se presentan el lunes y el jueves, y me gusta que las mías se presenten mientras ayuno”.
+
+Three days a month
+Tres días al mes
+
+Abu Hurairah said: “My close friend ﷺ advised me to do three things: fast three days of every month, pray two rakat of Duha, and pray witr before I sleep.”
+Abu Huraira dijo: “Mi amigo más cercano (la paz sea con él) me aconsejó tres cosas: ayunar tres días de cada mes, rezar dos rakat de Duha y rezar el witr antes de dormir”.
+
+He would tell us to fast the white days, the thirteenth, fourteenth and fifteenth.
+El Profeta (la paz sea con él) nos decía que ayunáramos los días blancos, el trece, el catorce y el quince.
+
+“Fasting the day of Arafah, I hope from Allah that it wipes away the year before it and the year after it.”
+“Ayunar el día de Arafah, espero de Allah que borre el año anterior y el año siguiente”.
+
+“Fasting the day of Ashura, I hope from Allah that it wipes away the year before it.”
+“Ayunar el día de Ashura, espero de Allah que borre el año anterior”.
+
+“Eat suhoor, for there is barakah in it.”
+“Tomen el suhur, porque en él hay baraka”.
+
+Breaking the fast
+Romper el ayuno
+
+The month
+El mes
+
+Fasting it
+Ayunarlo
+
+“Whoever fasts Ramadan out of faith and hope for the reward, his past sins are forgiven.”
+“A quien ayune Ramadán con fe y esperando la recompensa, se le perdonan sus faltas pasadas”.
+
+“Whoever stands Ramadan in prayer out of faith and hope for the reward, his past sins are forgiven.”
+“A quien rece en las noches de Ramadán con fe y esperando la recompensa, se le perdonan sus faltas pasadas”.
+
+Laylat al-Qadr
+Laylat al-Qadr
+
+“Look for Laylat al-Qadr in the odd nights of the last ten of Ramadan.”
+“Busquen Laylat al-Qadr en las noches impares de las últimas diez de Ramadán”.
+
+He never put food down
+El Profeta nunca criticó una comida
+
+The Prophet never criticized food. If he wanted it he ate it, and if he disliked it he left it.
+El Profeta (la paz sea con él) nunca criticó una comida. Si le apetecía la comía, y si no le gustaba la dejaba.
+
+Shortening
+Acortar
+
+Joining
+Juntar
+
+Setting out
+Salir de viaje
+
+He would only return from a journey by day, in the late morning. He began with the masjid, prayed two rakat in it, then sat there.
+El Profeta (la paz sea con él) solo volvía de un viaje de día, avanzada la mañana. Empezaba por la mezquita, rezaba en ella dos rakat y luego se sentaba allí.
+
+Ad-Duha
+Ad-Duha
+
+“Your Lord has not left you, and He is not displeased.”
+“Tu Señor no te ha abandonado, ni está disgustado”.
+
+Revelation had paused, and people told the Prophet he’d been abandoned. This came as the answer.
+La revelación se había detenido, y la gente le decía al Profeta (la paz sea con él) que lo habían abandonado. Esto llegó como respuesta.
+
+Ash-Sharh
+Ash-Sharh
+
+94:5 to 6
+94:5 a 6
+
+“With hardship comes ease. With hardship comes ease.”
+“Con la dificultad viene la facilidad. Con la dificultad viene la facilidad”.
+
+Said twice, to someone carrying a great deal.
+Dicho dos veces, a alguien que llevaba una carga muy grande.
+
+The verse says it plainly
+La aleya lo dice claramente
+
+Al-Fatihah
+Al-Fatiha
+
+“You alone we worship, and You alone we ask for help.”
+“Solo a Ti adoramos, y solo a Ti pedimos ayuda”.
+
+It puts the heart back in order, and a companion recited it for healing with the Prophet’s approval.
+Vuelve a poner el corazón en orden, y un compañero la recitó para sanar, con la aprobación del Profeta.
+
+Al-Anbiya
+Al-Anbiya
+
+“There is no god but You. Glory be to You. I was among the wrongdoers.”
+“No hay más dios que Tú. Gloria a Ti. Yo estaba entre los injustos”.
+
+What Yunus said from inside the whale. The next verse says he was answered, and so are the believers.
+Lo que dijo Yunus desde el interior de la ballena. La aleya siguiente dice que se le respondió, y que lo mismo vale para los creyentes.
+
+Az-Zumar
+Az-Zumar
+
+“Do not despair of Allah’s mercy. Allah forgives all sins.”
+“No pierdan la esperanza en la misericordia de Allah. Allah perdona todas las faltas”.
+
+Spoken to those who went too far against themselves.
+Dicho a quienes se excedieron contra sí mismos.
+
+At-Talaq
+At-Talaq
+
+65:2 to 3
+65:2 a 3
+
+“Whoever is mindful of Allah, He makes a way out for him, and provides for him from where he never expected.”
+“A quien tiene presente a Allah, Él le abre una salida, y le da sustento de donde nunca lo esperaba”.
+
+For when there’s no way out that you can see.
+Para cuando no ves ninguna salida.
+
+Ar-Ra’d
+Ar-Ra’d
+
+“It is in the remembrance of Allah that hearts find rest.”
+“Es en el recuerdo de Allah donde los corazones encuentran calma”.
+
+It names what settles a heart.
+Nombra lo que calma un corazón.
+
+Al Imran
+Al Imran
+
+“Those who hold back their anger and pardon people.”
+“Los que contienen su enojo y perdonan a la gente”.
+
+Among the people it praises are those who had anger, and held it.
+Entre las personas que elogia están las que sintieron enojo, y lo contuvieron.
+
+Ibrahim
+Ibrahim
+
+“If you are thankful, I will surely give you more.”
+“Si agradecen, sin duda les daré más”.
+
+A promise tied to thanks.
+Una promesa unida al agradecimiento.
+
+Al-Baqarah
+Al-Baqara
+
+“O you who believe, seek help through patience and prayer.”
+“Ustedes que creen, busquen ayuda en la paciencia y en la oración”.
+
+Two things you can do right now.
+Dos cosas que puedes hacer ahora mismo.
+
+Yusuf
+Yusuf
+
+“I only complain of my grief and sorrow to Allah.”
+“Solo a Allah me quejo de mi pena y mi tristeza”.
+
+One long story of loss, patience and reunion.
+Una larga historia de pérdida, paciencia y reencuentro.
+
+Much loved for grief. No authentic hadith tells you to recite it for that
+Muy querida en el duelo. Ningún hadiz auténtico te dice que la recites para eso
+
+Maryam
+Maryam
+
+“Shake the trunk of the palm toward you, and it will drop fresh ripe dates on you.”
+“Sacude hacia ti el tronco de la palmera, y dejará caer sobre ti dátiles frescos y maduros”.
+
+She was alone, and looked after.
+Estaba sola, y Allah cuidó de ella.
+
+A popular choice for loneliness, by its theme
+Una elección popular para la soledad, por su tema
+
+Ar-Rahman
+Ar-Rahman
+
+“Which of your Lord’s favors will you both deny?”
+“¿Cuál de los favores de su Señor negarán ustedes dos?”.
+
+It lists gift after gift.
+Nombra un regalo tras otro.
+
+A popular choice for gratitude, by its theme
+Una elección popular para la gratitud, por su tema
+
+Al-Mulk
+Al-Mulk
+
+“He created death and life to test which of you is best in deeds.”
+“Creó la muerte y la vida para probar quién de ustedes es mejor en obras”.
+
+It gives things their real size.
+Da a las cosas su tamaño real.
+
+That it intercedes for its reader is hasan, Tirmidhi 2891. Some other promises about it are weak
+Que intercede por quien la lee es hasan, Tirmidhi 2891. Algunas otras promesas sobre ella son débiles
+
+Al-Kahf
+Al-Kahf
+
+“Our Lord, give us mercy from Yourself, and guide us rightly through our affair.”
+“Señor nuestro, danos misericordia de Tu parte, y guíanos bien en nuestro asunto”.
+
+Four stories, four tests: faith, wealth, knowledge and power.
+Cuatro historias, cuatro pruebas: la fe, la riqueza, el conocimiento y el poder.
+
+Memorizing its first ten verses guards from the Dajjal, Muslim 809. Using it for confusion is by theme
+Memorizar sus primeras diez aleyas protege del Dayyal, Muslim 809. Usarla para la confusión es por su tema
+
+Ya-Sin
+Ya Sin
+
+“Peace, a word from a merciful Lord.”
+“Paz, palabra de un Señor misericordioso”.
+
+It speaks of mercy and the life after.
+Habla de la misericordia y de la vida después de esta.
+
+That it’s the heart of the Quran is a weak report
+Que sea el corazón del Corán es un relato débil
+
+Anxious
+Ansiedad
+
+Sad
+Tristeza
+
+Overwhelmed
+Agobio
+
+Guilty
+Culpa
+
+Alone
+Soledad
+
+Angry
+Enojo
+
+Stuck
+Sin salida
+
+Grieving
+Duelo
+
+Afraid
+Miedo
+
+Grateful
+Gratitud
+
+All healing is from Allah. This is a reminder, and it doesn’t replace talking to someone you trust, a doctor or a counselor.
+Toda sanación viene de Allah. Esto es un recordatorio, y no reemplaza hablar con alguien de confianza, un médico o un terapeuta.
+
+Noon
+Mediodía
+
+Late
+Madrugada
+
+after Fajr
+después del Fajr
+
+in the morning
+por la mañana
+
+before Dhuhr
+antes del Dhuhr
+
+after Dhuhr
+después del Dhuhr
+
+after Asr
+después del Asr
+
+after Maghrib
+después del Maghrib
+
+after Isha
+después del Isha
+
+after your bedtime
+después de tu hora de dormir
+

@@ -99,7 +99,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))
             sh.friday && App.prefs.fridayOn && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
             quran != null -> quran
-            owed != null -> Step(t("Yesterday’s {0}", owed.title.replaceFirstChar { it.lowercase() }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
+            owed != null -> Step(t("Yesterday’s {0}", t(owed.title).replaceFirstChar { it.lowercase() }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
             else -> null
         }
     }
@@ -174,7 +174,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         }, 22)
         page.put(item("Change my place", "Page, surah and ayah", ink, DoorIcon(this, R.drawable.ic_pen, c(1), INK, 44)) { place() }, 14)
         page.put(item("Finish by a date", p.quran("by").let { x -> if (x.isEmpty()) t("Or keep {0} a day", Reports.plural(goal, "page")) else Say.full(LocalDate.parse(x)) }, ink, DoorIcon(this, R.drawable.ic_calendar, c(4), INK, 44)) { finishBy() }, 2)
-        page.put(item("Memorizing", listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { "New ayat after Fajr, the hour teachers kept for it" }, ink, DoorIcon(this, R.drawable.ic_quran, c(3), INK, 44)) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 2)
+        page.put(item("Memorizing", listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(t(", ")) { t(it) }.ifEmpty { "New ayat after Fajr, the hour teachers kept for it" }, ink, DoorIcon(this, R.drawable.ic_quran, c(3), INK, 44)) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 2)
         val rev = Engine.revise(d); val held = Juz.carried(p.quran("juz"))
         page.put(item("What you carry", if (rev.isNotEmpty()) t("Today: {0}", Juz.label(rev)) else p.quran("revising").ifEmpty { "Mark what you’ve memorized, and it comes around to revise" }, ink, DoorIcon(this, R.drawable.ic_quran, c(7), INK, 44), if (held > 0) label(t("{0} juz", held), 15f, ink.gold, MEDIUM) else null) { open("revise") }, 2)
         page.put(item("For how you feel", "Surahs to turn to when you’re anxious, grateful or stuck", ink, DoorIcon(this, R.drawable.ic_heart, c(6), WHITE, 44)) { open("hearts") }, 2)
@@ -192,7 +192,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         }, 20)
         section("Everything comes around in"); page.put(pills(listOf(7, 15, 30, 60), every, { t("{0} days", it) }) { p.setQuran("every", "$it"); draw(true) }, 10)
         section("Three kinds of revising", "How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.")
-        val new = listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(", ")
+        val new = listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(t(", ")) { t(it) }
         page.put(item("New, today", new.ifEmpty { "Set where you are" }, ink) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 8)
         page.put(item("Recent, every day", p.quran("revising").ifEmpty { "The last week of new lines, until they’re firm" }, ink) { edit("Recent", "revising" to "What you repeat every day for now") }, 2)
         page.put(item("Old, in turn", if (held == 0) "Mark a juz above to start" else Juz.label(rev), ink), 2)
@@ -289,7 +289,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private fun library(): Unit = with(a) {
         head("Library", "What your day is built on, in Arabic and English, with where each one is from.")
         val icons = mapOf("The prayers" to R.drawable.ic_prayers, "The morning" to R.drawable.ic_day, "The evening and night" to R.drawable.ic_moon, "Quran" to R.drawable.ic_quran, "Friday" to R.drawable.ic_zawiya, "Ramadan" to R.drawable.ic_moon, "Fasting" to R.drawable.ic_heart, "Food" to R.drawable.ic_heart, "Travel" to R.drawable.ic_plane)
-        page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); Texts.behind.forEachIndexed { i, (t, l) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val k = listOf(0, 4, 7, 3, 1, 5, 6, 2)[i % 8]; put(item(t, "${l.take(2).joinToString(", ") { it.first }}${if (l.size > 2) t(", and {0} more", l.size - 2) else ""}", ink, DoorIcon(this@with, icons[t] ?: R.drawable.ic_library, c(k), if (k == 2 || k == 6) WHITE else INK, 46)) { open("library $t") }) } }, 20)
+        page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); Texts.behind.forEachIndexed { i, (t, l) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val k = listOf(0, 4, 7, 3, 1, 5, 6, 2)[i % 8]; put(item(t, "${l.take(2).joinToString(t(", ")) { it.first }}${if (l.size > 2) t(", and {0} more", l.size - 2) else ""}", ink, DoorIcon(this@with, icons[t] ?: R.drawable.ic_library, c(k), if (k == 2 || k == 6) WHITE else INK, 46)) { open("library $t") }) } }, 20)
         page.put(small("Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.", ink), 14)
     }
 
@@ -344,7 +344,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         fun box(f: LinearLayout.() -> Unit) = page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); f() }, 14)
         section("Places and focus", top = 26)
         box {
-            put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(", ") { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }); put(rule(ink), 0, FILL, dp(1))
+            put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }); put(rule(ink), 0, FILL, dp(1))
             put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") })
         }
         section("Worship")

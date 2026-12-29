@@ -80,7 +80,7 @@ internal class Places(private val a: MainActivity) {
 
     private fun when_(w: LockIn): String = listOf(
         if (w.date != null) Say.short(LocalDate.parse(w.date)) else if (w.days.size == 7) "Every day" else w.days.sorted().joinToString(" ") { Say.weekday(DayOfWeek.of(it), TextStyle.SHORT) },
-        w.at?.let { clock(it) } ?: listOf("best time that day", "morning", "afternoon", "evening")[w.part], Reports.dur(w.mins * 60)).joinToString(", ")
+        w.at?.let { clock(it) } ?: listOf("best time that day", "morning", "afternoon", "evening")[w.part], Reports.dur(w.mins * 60)).joinToString(t(", ")) { t(it) }
     private fun clock(m: Int) = Say.clock(java.time.LocalTime.of(m / 60, m % 60))
 
     fun room() = with(a) {

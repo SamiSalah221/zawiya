@@ -1,0 +1,5387 @@
+Sahih al-Bukhari
+صحيح البخاري
+
+Sahih Muslim
+صحيح مسلم
+
+Musnad Ahmad
+مسند أحمد
+
+Salawat
+الصلاة على النبي
+
+Morning
+الصباح
+
+Evening
+المساء
+
+Before sleep
+قبل النوم
+
+I did it today
+أنجزتها اليوم
+
+Counts as done
+تُحسب من إنجاز اليوم
+
+I did it already
+أنجزتها من قبل
+
+Leaves the list, and doesn’t count for today
+تخرج من القائمة، ولا تُحسب اليوم
+
+It isn’t a real task
+ليست مهمة حقيقية
+
+Misheard, misread or a copy. It won’t come back
+سُمعت أو قُرئت خطأ، أو نسخة مكررة. لن تعود
+
+I don’t need it anymore
+لم أعد أحتاجها
+
+It was a one time thing that passed
+كانت لمرة واحدة ومضى وقتها
+
+A copy of one you already have
+نسخة من مهمة عندك
+
+You finished one like it on {0}
+أنجزت مثلها يوم {0}
+
+Its date passed {0} ago
+فات موعدها منذ {0}
+
+# of day
+يوم واحد | يومين | # أيام | # يومًا
+
+No date, and it’s been here three weeks
+بلا موعد، وهي هنا منذ ثلاثة أسابيع
+
+Before Fajr
+قبل الفجر
+
+Fajr to sunrise
+من الفجر إلى الشروق
+
+Afternoon
+بعد الظهر
+
+Asr to Maghrib
+من العصر إلى المغرب
+
+Maghrib to Isha
+من المغرب إلى العشاء
+
+After Isha
+بعد العشاء
+
+Morning adhkar
+أذكار الصباح
+
+Staying in the prayer place with the adhkar until sunrise.
+البقاء في مكان الصلاة مع الأذكار حتى طلوع الشمس.
+
+Quran reading
+ورد القرآن
+
+A small, steady daily portion.
+ورد يومي قليل دائم.
+
+Hifz, new memorization
+الحفظ الجديد من القرآن
+
+root: Bukhari 5033
+أصله: البخاري 5033
+
+traditional pedagogy
+من طرق التعليم المتوارثة
+
+The classical memorization hour is after Fajr.
+الوقت المعروف للحفظ قديمًا هو ما بعد الفجر.
+
+Duha
+الضحى
+
+Optional. Recommended, not his fixed habit. Later morning preferred.
+مستحبة لا واجبة، ولم يكن النبي صلى الله عليه وسلم يداوم عليها. والأفضل تأخيرها إلى أواخر الضحى.
+
+Qaylulah, a short midday rest
+القيلولة، راحة قصيرة وسط النهار
+
+hasan (al-Albani), discussed
+حسن (الألباني)، وفيه كلام
+
+Optional rest before Dhuhr.
+راحة لمن أراد، قبل الظهر.
+
+Dua and dhikr
+الدعاء والذكر
+
+Asr to Maghrib is for dua and dhikr, never voluntary prayer.
+ما بين العصر والمغرب للدعاء والذكر، لا لصلاة النافلة.
+
+Murajaah, revise what you know
+مراجعة المحفوظ
+
+Recitation isn’t voluntary prayer, so it fits here.
+التلاوة ليست صلاة نافلة، فهذا وقت مناسب لها.
+
+Family time
+وقت العائلة
+
+The Maghrib window belongs to family.
+ما بعد المغرب للعائلة.
+
+Bedtime adhkar
+أذكار النوم
+
+The bedtime sequence, then early sleep.
+أذكار النوم بترتيبها، ثم نوم مبكر.
+
+Surat al-Kahf
+سورة الكهف
+
+Zawiya plan, entry 21
+خطة زاوية، البند 21
+
+mawquf sahih
+صحيح موقوف
+
+An optional Friday minimum.
+ورد ليوم الجمعة، لمن أراد.
+
+Salawat on the Prophet
+الصلاة على النبي صلى الله عليه وسلم
+
+Break
+استراحة
+
+Part {0} of {1}
+القسم {0} من {1}
+
+You already started it
+بدأتها من قبل
+
+It’s due today
+موعدها اليوم
+
+It’s due tomorrow
+موعدها غدًا
+
+It’s due in {0} days
+موعدها بعد {0} من الأيام
+
+You marked it as now
+قلت إن أهميتها كبيرة
+
+{0}, and this is the first open space long enough for {1} minutes.
+{0}، وهذا أول وقت فارغ يتسع لها ({1} د).
+
+Mornings go to focused work first.
+الصباح لما يحتاج إلى تركيز أولًا.
+
+Your work usually takes {0} times what you plan, so it has more room.
+يأخذ عملك عادةً قدر ما تتوقع {0} مرة، فله هنا وقت أوسع.
+
+At the adhan, before {0}
+عند الأذان، قبل {0}
+
+Pray {0} at its adhan, {1}, before this starts.
+صلِّ {0} عند الأذان، {1}، قبل أن يبدأ هذا.
+
+Right after {0}
+بعد {0} مباشرة
+
+Pray {0} right after, at {1}. Its time runs until {2}.
+صلِّ {0} بعده مباشرة، الساعة {1}. ووقتها يمتد إلى {2}.
+
+Step out for {0}. Its time ends at {1}, before this does.
+استأذن قليلًا لصلاة {0}. ينتهي وقتها الساعة {1}، قبل أن ينتهي هذا.
+
+Moved from {0}
+نُقل من {0}
+
+, so {0} comes first
+، وقبله {0}
+
+Head to {0}
+انطلق إلى {0}
+
+Sleep
+النوم
+
+Up for suhoor
+الاستيقاظ للسحور
+
+Suhoor
+السحور
+
+Make wudu
+توضأ
+
+Get up and make wudu
+قم وتوضأ
+
+Eid prayer
+صلاة العيد
+
+Check your masjid for the time
+تحقق من وقتها في مسجدك
+
+Breakfast
+الفطور
+
+Lunch
+الغداء
+
+Midday rest
+القيلولة
+
+Nights are long this month
+ليلك عامر هذا الشهر
+
+Iftar and dinner
+الإفطار والعَشاء
+
+Dinner
+العَشاء
+
+Taraweeh
+التراويح
+
+Wind down
+الاستعداد للنوم
+
+Bedtime adhkar, then sleep
+أذكار النوم، ثم النوم
+
+Up for Fajr
+الاستيقاظ للفجر
+
+Your own daily minimum, still open today.
+من وردك اليومي، وما زال ينتظرك اليوم.
+
+Its usual time passed. This is the next natural one: recovery, not penalty.
+فات وقته المعتاد، وهذا أقرب وقت مناسب بعده. هو تدارك لا عقوبة.
+
+Muharram
+محرم
+
+Safar
+صفر
+
+Rabi al-Awwal
+ربيع الأول
+
+Rabi al-Thani
+ربيع الآخر
+
+Jumada al-Ula
+جمادى الأولى
+
+Jumada al-Akhirah
+جمادى الآخرة
+
+Rajab
+رجب
+
+Sha’ban
+شعبان
+
+Ramadan
+رمضان
+
+Shawwal
+شوال
+
+Dhul Qa’dah
+ذو القعدة
+
+Dhul Hijjah
+ذو الحجة
+
+Day of Arafah
+يوم عرفة
+
+Ashura
+عاشوراء
+
+The day before Ashura
+تاسوعاء، اليوم الذي قبل عاشوراء
+
+One of the white days
+من الأيام البيض
+
+He sought out Mondays
+كان النبي صلى الله عليه وسلم يتحرى صوم الاثنين
+
+He sought out Thursdays
+كان النبي صلى الله عليه وسلم يتحرى صوم الخميس
+
+Eid al-Fitr
+عيد الفطر
+
+Eid al-Adha
+عيد الأضحى
+
+Days of Tashriq, for eating, drinking and remembering Allah
+أيام التشريق، أيام أكل وشرب وذكر لله
+
+The first ten days of Dhul Hijjah
+العشر الأوائل من ذي الحجة
+
+The last ten nights. Tonight is night {0}
+العشر الأواخر. الليلة ليلة {0}
+
+, an odd one
+، وهي ليلة وتر
+
+Ramadan, day {0}
+رمضان، اليوم {0}
+
+, then
+، ثم
+
+Juz {0}
+الجزء {0}
+
+Juz {0} and {1}
+الجزءان {0} و{1}
+
+, page {0}
+، صفحة {0}
+
+, pages {0} to {1}
+، من صفحة {0} إلى {1}
+
+Work due by {0} needs {1}, and only {2} is open before then.
+عمل موعده {0} يحتاج {1}، والمتاح قبله {2} فقط.
+
+Fajr
+الفجر
+
+Dhuhr
+الظهر
+
+Asr
+العصر
+
+Maghrib
+المغرب
+
+Isha
+العشاء
+
+Fast today
+صيام اليوم
+
+{0}. Until Maghrib, {1}
+{0}. حتى المغرب، {1}
+
+Two rakat before Fajr
+ركعتان قبل الفجر
+
+Better than the world and all it holds
+خير من الدنيا وما فيها
+
+Witr
+الوتر
+
+Kept even when travelling
+يُصلّى حتى في السفر
+
+The last third of the night
+الثلث الأخير من الليل
+
+From {0}
+من {0}
+
+Stay until sunrise
+البقاء حتى الشروق
+
+Adhkar and Quran, until {0}
+أذكار وقرآن، حتى {0}
+
+Ghusl for Jumu’ah
+غسل الجمعة
+
+Then go early
+ثم التبكير إليها
+
+Two rakat at the masjid
+ركعتان في المسجد
+
+You’re back. He went there first
+عدت من سفرك، وكان النبي صلى الله عليه وسلم يبدأ بالمسجد
+
+Duha, if you like
+الضحى، إن أحببت
+
+{0}, two rakat
+{0}، ركعتان
+
+Rest before Dhuhr
+راحة قبل الظهر
+
+20 minutes, so the night is easier
+20 دقيقة، ليخفّ عليك قيام الليل
+
+al-Tabarani, discussed
+الطبراني، وفيه كلام
+
+After Jumu’ah
+بعد الجمعة
+
+Four at the masjid, or two at home
+أربع في المسجد، أو ركعتان في البيت
+
+Four before, two after
+أربع قبلها وركعتان بعدها
+
+6 of the day’s 12 rakat
+6 من ركعات اليوم الـ12
+
+Two rakat after, at home
+ركعتان بعدها، في البيت
+
+Two rakat after
+ركعتان بعدها
+
+That makes all 12
+وبها تكتمل الـ12
+
+Standing the nights of Ramadan
+قيام ليالي رمضان
+
+Before you sleep, or late in the night
+قبل أن تنام، أو في آخر الليل
+
+From {0}. Open with two light rakat
+من {0}. ابدأ بركعتين خفيفتين
+
+No voluntary prayer until {0}, while the sun rises
+لا صلاة نافلة حتى {0}، إلى أن ترتفع الشمس
+
+No voluntary prayer from {0} until Dhuhr
+لا صلاة نافلة من {0} حتى الظهر
+
+Suhoor before {0}. There’s barakah in it.
+السحور قبل {0}، وفيه بركة.
+
+On Fridays he recited as-Sajdah and al-Insan in Fajr.
+كان النبي صلى الله عليه وسلم يقرأ في فجر الجمعة السجدة والإنسان.
+
+Eid mubarak. No work today.
+عيدك مبارك. لا عمل اليوم.
+
+The hours he asked barakah for. Hardest work first.
+الساعات التي دعا النبي صلى الله عليه وسلم بالبركة فيها. ابدأ بأصعب أعمالك.
+
+Shorten to two. Join it with Asr if you’re on the move.
+اقصرها إلى ركعتين، واجمعها مع العصر إن كنت في الطريق.
+
+The last hour before Maghrib is where to look for the hour that dua is answered.
+التمس ساعة الإجابة في آخر ساعة قبل المغرب.
+
+No voluntary prayer from here until the sun sets. Dua and dhikr instead.
+لا صلاة نافلة من الآن حتى تغرب الشمس، بل دعاء وذكر.
+
+Break your fast at {0}. This window belongs to your family.
+أفطر الساعة {0}. وهذا الوقت لعائلتك.
+
+Three rakat, never shortened. Isha is two.
+ثلاث ركعات لا تُقصر. والعشاء ركعتان.
+
+This window belongs to your family. Dinner, no work.
+هذا الوقت لعائلتك. عَشاء بلا عمل.
+
+He disliked talk after Isha, and slept early.
+كان النبي صلى الله عليه وسلم يكره الحديث بعد العشاء، وينام مبكرًا.
+
+Doom scrolling
+تصفح بلا هدف
+
+Texting someone
+مراسلة شخص
+
+Work or study
+عمل أو دراسة
+
+Posting for a project
+نشر لمشروع
+
+Looking something up
+بحث عن شيء
+
+# of make up prayer
+قضاء صلاة واحدة | قضاء صلاتين | قضاء # صلوات | قضاء # صلاة
+
+{0} of Quran
+قراءة {0} من القرآن
+
+# of page
+صفحة واحدة | صفحتين | # صفحات | # صفحة
+
+# of focused work block
+جلسة عمل مركّزة | جلستا عمل مركّزتان | # جلسات عمل مركّزة | # جلسة عمل مركّزة
+
+under 1 min
+أقل من دقيقة
+
+{0} min
+{0} د
+
+{0} h
+{0} س
+
+{0} h {1} min
+{0} س {1} د
+
+An idea
+فكرة
+
+What would make this better for you?
+ما الذي يجعل زاوية أنفع لك؟
+
+Something’s wrong
+مشكلة
+
+What happened, and what did you expect?
+ماذا حدث، وماذا كنت تتوقع؟
+
+A hadith or a dua
+حديث أو دعاء
+
+Which one, what’s wrong, and where you saw the right one
+أي نص، وما الخطأ فيه، وأين رأيت الصحيح
+
+My masjid’s times
+أوقات مسجدي
+
+The masjid, its city, and where it posts its times
+اسم المسجد ومدينته، وأين ينشر أوقاته
+
+The prayers
+الصلوات
+
+The twelve rakat
+الركعات الاثنتا عشرة
+
+The morning
+الصباح
+
+Two before Fajr
+ركعتان قبل الفجر
+
+Sitting until sunrise
+الجلوس حتى الشروق
+
+The evening and night
+المساء والليل
+
+After Asr
+بعد العصر
+
+Family
+العائلة
+
+The last third
+الثلث الأخير
+
+Ending with witr
+الختم بالوتر
+
+Small and steady
+قليل دائم
+
+Quran
+القرآن
+
+Friday
+الجمعة
+
+The best day
+خير يوم
+
+Ghusl
+الغسل
+
+Fasting
+الصيام
+
+Mondays and Thursdays
+الاثنين والخميس
+
+The white days
+الأيام البيض
+
+Arafah
+عرفة
+
+Standing its nights
+قيام لياليه
+
+Food
+الطعام
+
+Travel
+السفر
+
+Coming home
+العودة من السفر
+
+Jumu’ah
+الجمعة
+
+Fajr 18°, Isha 15°
+الفجر 18°، العشاء 15°
+
+Muslim World League
+رابطة العالم الإسلامي
+
+Umm al-Qura
+أم القرى
+
+Egypt
+مصر
+
+Karachi
+كراتشي
+
+Moonsighting
+لجنة رؤية الهلال
+
+Zawiya {0} is ready.
+الإصدار {0} من زاوية جاهز.
+
+That’s the version you have.
+هذا هو الإصدار الذي عندك.
+
+That’s an older one, {0}.
+هذا إصدار أقدم، {0}.
+
+That one isn’t signed by Zawiya, so it can’t update this one.
+هذا الملف غير موقّع من زاوية، فلا يمكنه تحديثها.
+
+That’s a different app.
+هذا تطبيق آخر.
+
+That isn’t a finished app file. Try downloading it again.
+ملف التطبيق غير مكتمل. جرّب تنزيله مرة أخرى.
+
+Maps
+الخرائط
+
+Adhkar
+الأذكار
+
+Clock
+الساعة
+
+Calls
+المكالمات
+
+Prayer time
+وقت الصلاة
+
+Adhan
+الأذان
+
+Pick any adhan on your phone as its sound
+اختر أي أذان على هاتفك ليكون صوته
+
+Classes and work
+الدروس والعمل
+
+Before prayer
+قبل الصلاة
+
+Wudu check
+السؤال عن الوضوء
+
+Day report
+تقرير اليوم
+
+Updates
+التحديثات
+
+Prayer log for Unload
+سجل الصلاة لـ Unload
+
+Start, close the phone
+ابدأ وأقفل الهاتف
+
+Still have wudu?
+أما زلت على وضوء؟
+
+Do you have wudu?
+هل أنت على وضوء؟
+
+Yes
+نعم
+
+No
+لا
+
+The day is closing
+يومك يقترب من نهايته
+
+Bed by {0} to be up for Fajr. Then nothing else today.
+نم الساعة {0} لتستيقظ للفجر. ولا شيء آخر عليك اليوم.
+
+Today’s report is ready
+تقرير اليوم جاهز
+
+Where the time went, and who you texted.
+أين ذهب الوقت، ومَن راسلت.
+
+Zawiya prayer log
+سجل الصلاة من زاوية
+
+{0}: masjid or home?
+{0}: في المسجد أم في البيت؟
+
+Adhan is at {0}.
+الأذان الساعة {0}.
+
+Iqamah is at {0}.
+الإقامة الساعة {0}.
+
+Head to the masjid
+انطلق إلى المسجد
+
+{0} iqamah is at {1}.
+إقامة {0} الساعة {1}.
+
+Time for {0}
+حان وقت {0}
+
+Your phone is closed until you’ve prayed.
+هاتفك مقفل حتى تصلي.
+
+{0} is still waiting
+صلاة {0} ما زالت تنتظرك
+
+Its time has passed. Pray it now.
+خرج وقتها. صلّها الآن.
+
+It’s time.
+حان الوقت.
+
+Khutbah at {0}.
+الخطبة الساعة {0}.
+
+Iqamah at {0}.
+الإقامة الساعة {0}.
+
+{0} is at {1}
+{0} الساعة {1}
+
+A good time to finish up and make wudu.
+وقت مناسب لتنهي ما بيدك وتتوضأ.
+
+A good time to finish up.
+وقت مناسب لتنهي ما بيدك.
+
+This is its time, {0} minutes.
+هذا وقتها، {0} د.
+
+Starts at {0}.
+يبدأ الساعة {0}.
+
+So you’re there by {0}.
+لتكون هناك الساعة {0}.
+
+Calendar
+التقويم
+
+Zawiya
+زاوية
+
+Busy
+مشغول
+
+Paste the whole link. It starts with https:// or webcal://
+الصق الرابط كاملًا. يبدأ بـ https:// أو webcal://
+
+That one is already here.
+هذا موجود هنا من قبل.
+
+Couldn’t reach it
+تعذّر الوصول إليه
+
+{0} is in.
+أُضيف {0}.
+
+It answered {0}. Check the link
+جاء الرد {0}. تحقق من الرابط
+
+That calendar is too big
+هذا التقويم كبير جدًّا
+
+That link isn’t a calendar. Look for one ending in .ics
+هذا الرابط ليس تقويمًا. ابحث عن رابط ينتهي بـ .ics
+
+No days in this file
+لا أيام في هذا الملف
+
+Nothing else is due, so that time is open.
+لا شيء آخر مطلوب، فهذا الوقت فارغ.
+
+{0} takes its place, at {1}.
+يحل محلها {0}، الساعة {1}.
+
+Next is {0}, at {1}.
+التالي {0}، الساعة {1}.
+
+Done.
+تمت.
+
+Cleared as already done.
+أُزيلت لأنها تمت من قبل.
+
+Cleared. It won’t come back.
+أُزيلت، ولن تعود.
+
+Cleared.
+أُزيلت.
+
+Not from Unload
+ليس من Unload
+
+let go
+تُركت
+
+Shorts are closed.
+شورتس مغلقة.
+
+Reels are closed.
+ريلز مغلقة.
+
+That one is closed.
+هذا مغلق.
+
+Scrolling apps stay closed during an exit.
+تبقى تطبيقات التصفح مقفلة أثناء خروج الطوارئ.
+
+Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
+الوضع الصارم يعمل. أوقفه من داخل زاوية، فينتهي بعد 24 ساعة.
+
+Zawiya lock
+قفل زاوية
+
+Pick your {0} app in Zawiya, under Apps.
+اختر تطبيق {0} داخل زاوية، في صفحة التطبيقات.
+
+Couldn’t open that app.
+تعذّر فتح هذا التطبيق.
+
+You’re at {0}. Your phone is open.
+وصلت إلى {0}. هاتفك مفتوح الآن.
+
+You’re at {0}. May Allah accept it.
+وصلت إلى {0}. تقبّل الله منك.
+
+Home Assistant got it.
+وصلت إلى Home Assistant.
+
+Couldn’t reach it: {0}
+تعذّر الوصول: {0}
+
+it answered {0}
+جاء الرد {0}
+
+too big
+حجمه كبير جدًّا
+
+Couldn’t look just now. It tries again later.
+تعذّر البحث الآن. ستُعاد المحاولة لاحقًا.
+
+No newer version yet.
+لا إصدار أحدث حتى الآن.
+
+You have the newest.
+عندك أحدث إصدار.
+
+Zawiya {0} is ready
+الإصدار {0} من زاوية جاهز
+
+Tap to update. Everything you have stays.
+اضغط للتحديث، ويبقى كل ما عندك.
+
+It updates once the phone opens.
+يتم التحديث حين يُفتح الهاتف.
+
+Android wouldn’t take it: {0}
+لم يقبله أندرويد: {0}
+
+try again
+جرّب مرة أخرى
+
+Zawiya is ready to update
+زاوية جاهزة للتحديث
+
+Tap to confirm it.
+اضغط للتأكيد.
+
+There isn’t enough room on the phone.
+لا توجد مساحة كافية على الهاتف.
+
+Android wouldn’t take it. Open Updates to try again.
+لم يقبله أندرويد. افتح التحديثات وجرّب مرة أخرى.
+
+Zawiya didn’t update
+لم تُحدَّث زاوية
+
+Zawiya is now {0}
+زاوية الآن بالإصدار {0}
+
+Everything you had is still here.
+كل ما كان عندك ما زال هنا.
+
+Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.
+اضغط للعدّ. وكل ذكر يفتح لك الحديث كاملًا: مَن رواه، وكل لفظ فيه، وما قاله العلماء.
+
+Open {0}
+افتح {0}
+
+Your own adhkar app
+تطبيقك للأذكار
+
+Said today
+قيلت اليوم
+
+{0} of {1} so far
+{0} من {1} حتى الآن
+
+Use your own adhkar app, or none
+اختر تطبيقك للأذكار، أو لا شيء
+
+After {0}
+بعد {0}
+
+{0}. Tap to count, and hold to take one back.
+{0}. اضغط للعدّ، واضغط مطولًا لتنقص واحدة.
+
+Longer than after the other prayers
+أطول مما بعد الصلوات الأخرى
+
+About 5 minutes
+نحو 5 دقائق
+
+All {0} said
+اكتملت الأذكار كلها: {0}
+
+{0} of {1}
+{0} من {1}
+
+{0} kept for today.
+سُجّلت لهذا اليوم: {0}.
+
+{0} adhkar
+أذكار {0}
+
+I’ve said them
+قلتها
+
+Back
+رجوع
+
+Start these over
+ابدأها من جديد
+
+Only after {0}
+بعد {0} فقط
+
+and
+و
+
+The other prayers don’t have these.
+الصلوات الأخرى ليس بعدها هذه.
+
+Scholars differ on these
+أذكار اختلف فيها العلماء
+
+Many people say them, and some scholars call their chains weak. Each one tells you who said what. The ones above don’t depend on them.
+يقولها كثير من الناس، وضعّف بعض العلماء أسانيدها. وعند كل ذكر تجد مَن قال ماذا. أما ما فوقها فلا يعتمد عليها.
+
+Show {0} more
+اعرض الباقي: {0}
+
+Said
+تمّ
+
+Once
+مرة واحدة
+
+{0} times
+المرات: {0}
+
+Three times after Fajr and Maghrib. Once after the others.
+ثلاث مرات بعد الفجر والمغرب، ومرة بعد غيرهما.
+
+After {0}.
+بعد {0}.
+
+Where {0} comes from. {1}, {2}
+مصدر {0}. {1}، {2}
+
+{0}. The words are the Quran. This is the report about saying them at this time.
+{0}. الألفاظ من القرآن. وهذا هو الحديث الوارد في قولها في هذا الوقت.
+
+What it’s worth
+فضله
+
+Who told it
+مَن رواه
+
+The whole report
+الحديث كاملًا
+
+Where it’s written
+أين ورد
+
+What scholars said
+ما قاله العلماء
+
+Good to know
+فائدة
+
+The people it came through
+الإسناد
+
+From the one who wrote it down, back to the one who heard it.
+من الإمام الذي دوّنه، رجوعًا إلى من سمعه.
+
+Sahih means authentic. Hasan means good, a step below, and scholars act on it. Daif means weak. The English is Zawiya’s own, for the meaning.
+الصحيح: الثابت. والحسن: دونه بدرجة، ويعمل به العلماء. والضعيف: ما لم يثبت.
+
+Close
+إغلاق
+
+Something wrong here? Tell us
+وجدت خطأً هنا؟ أخبرنا
+
+of {0}
+من {0}
+
+Your apps
+تطبيقاتك
+
+Say which app is which, and those stay open when the phone is closed.
+حدّد لكل غرض تطبيقه، فتبقى هذه مفتوحة حين يُقفل الهاتف.
+
+Tap to pick yours
+اضغط لتختار تطبيقك
+
+Others that may open
+تطبيقات أخرى مسموحة
+
+None
+لا شيء
+
+In Zawiya
+في زاوية
+
+My own app
+تطبيقي الخاص
+
+Neither
+بدون أذكار
+
+Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.
+تذكّرك زاوية وتفتح {0}، ولا تعرض أذكارها هي.
+
+your app
+تطبيقك
+
+No adhkar anywhere on your day.
+لا أذكار في يومك.
+
+The full Arabic is under Zawiya, and on your day.
+الأذكار كاملة في صفحة زاوية، وفي يومك.
+
+Pick a different app
+اختر تطبيقًا آخر
+
+What fills your day
+ما يملأ يومك
+
+Calendars
+التقاويم
+
+None yet. Classes, work, your masjid
+لا شيء بعد. أضف الدروس أو العمل أو مسجدك
+
+{0} on your day
+في يومك {0}
+
+# of calendar
+تقويم واحد | تقويمان | # تقاويم | # تقويمًا
+
+Bring in tasks
+أضف مهام
+
+Tasks from Unload
+مهام من Unload
+
+Paste a list from anywhere
+الصق قائمة من أي مكان
+
+Last {0}
+آخر مرة {0}
+
+Lock-ins
+الالتزامات
+
+The gym, or anywhere you promised to be
+النادي الرياضي، أو أي مكان وعدت نفسك أن تكون فيه
+
+How it works for you
+على طريقتك
+
+Masjid and prayer times
+المسجد وأوقات الصلاة
+
+No masjid saved yet
+لم تحفظ مسجدًا بعد
+
+Language
+اللغة
+
+The same as your phone
+مثل لغة هاتفك
+
+Your day
+يومك
+
+Sleep, travel, reminders
+النوم والسفر والتذكيرات
+
+Apps it asks about
+تطبيقات تسألك زاوية عنها
+
+{0} for scrolling, {1} for texting
+{0} للتصفح، و{1} للمراسلة
+
+What stays closed
+ما يبقى مغلقًا
+
+Reels and Shorts
+ريلز وشورتس
+
+# of site
+موقع واحد | موقعان | # مواقع | # موقعًا
+
+lowering your gaze
+غض البصر
+
+Nothing extra yet
+لا شيء إضافي بعد
+
+Strict mode
+الوضع الصارم
+
+On
+يعمل
+
+Off
+متوقف
+
+Your things
+ما يخصك
+
+What it learned
+ما تعلّمته زاوية عنك
+
+How long things really take you
+كم تستغرق أعمالك حقًّا
+
+Your data
+بياناتك
+
+Save a copy, bring one back, send a day out
+احفظ نسخة، أو استعد نسخة، أو أرسل يومك
+
+{0} is ready
+الإصدار {0} جاهز
+
+You have {0}
+لديك الإصدار {0}
+
+Add-ons
+الإضافات
+
+Make ups, Friday, wudu, Ramadan, lights
+القضاء، الجمعة، الوضوء، رمضان، الأضواء
+
+Finish setting up
+أكمل الإعداد
+
+{0} left
+بقي {0}
+
+# of thing
+شيء واحد | شيئان | # أشياء | # شيئًا
+
+Made with you
+نبنيها معك
+
+Suggestions
+الاقتراحات
+
+An idea, a problem, or your masjid’s times
+فكرة، أو مشكلة، أو أوقات مسجدك
+
+About Zawiya
+عن زاوية
+
+Free, open, and what it can see
+مجانية ومفتوحة، وما الذي تراه
+
+Zawiya {0}. Nothing about you leaves this phone, except to what you connect yourself.
+زاوية {0}. لا يخرج شيء عنك من هذا الهاتف، إلا إلى ما تربطه بنفسك.
+
+at {0}
+الساعة {0}
+
+This one now
+المختار الآن
+
+{0} is your {1}.
+{0} هو تطبيق {1} لديك.
+
+Which one is your {0}?
+أيّها تطبيق {0} لديك؟
+
+phone app
+المكالمات
+
+Nothing on this phone looks like one. Pick from everything, or install it first.
+لا يوجد على هذا الهاتف ما يشبهه. اختر من كل التطبيقات، أو ثبّته أولًا.
+
+Something else
+غير ذلك
+
+Every app on this phone
+كل التطبيقات على هذا الهاتف
+
+All your apps
+كل تطبيقاتك
+
+Scrolling and texting apps are left out, so they can’t be let in this way.
+تطبيقات التصفح والمراسلة ليست هنا، فلا يُسمح بها بهذه الطريقة.
+
+These open even while the phone is closed. Keep it short: a ride app, your bank, a medical app.
+هذه تُفتح حتى والهاتف مقفل. اجعلها قليلة: تطبيق سيارة أجرة، أو البنك، أو تطبيق طبي.
+
+Scrolling apps ask what you’re doing there. Texting apps ask who it’s with. Both close with the phone.
+تطبيقات التصفح تسألك ماذا تفعل فيها، وتطبيقات المراسلة تسألك من تراسل. وكلها تُقفل مع الهاتف.
+
+Scrolling
+تصفح
+
+Texting
+مراسلة
+
+Leave alone
+اتركه
+
+Set up
+الإعداد
+
+All done.
+اكتمل كل شيء.
+
+The first ones make the lock work. The rest make it yours.
+الأولى تجعل القفل يعمل، والبقية تجعل زاوية كما تحب.
+
+None of these are needed. They make it yours.
+لا شيء من هذه لازم، لكنها تجعل زاوية كما تحب.
+
+Back to my day
+عودة إلى يومي
+
+Classes, meetings and deadlines go on your day, and everything else is fit around them. Zawiya only reads them.
+تظهر الدروس والاجتماعات ومواعيد التسليم في يومك، ويُرتَّب كل شيء آخر حولها. وزاوية تقرؤها فقط.
+
+On this phone
+على هذا الهاتف
+
+Anything your phone’s calendar shows, like Google or your school account.
+كل ما يعرضه تقويم هاتفك، مثل Google أو حسابك الدراسي.
+
+Let Zawiya see them
+اسمح لزاوية أن تراها
+
+There are none on this phone yet.
+لا يوجد أي تقويم على هذا الهاتف بعد.
+
+From a link
+من رابط
+
+Canvas, Outlook, Google and most masjids give one. It usually ends in .ics.
+توفّره Canvas وOutlook وGoogle ومعظم المساجد. وينتهي عادةً بـ .ics.
+
+{0}. Showing the last copy
+{0}. تُعرض آخر نسخة
+
+Updated {0}
+آخر تحديث {0}
+
+Remove {0}
+إزالة {0}
+
+Remove {0}?
+إزالة {0}؟
+
+Its events leave your day. The calendar itself isn’t touched.
+تخرج مواعيده من يومك، ولا يتغير التقويم نفسه.
+
+Remove
+إزالة
+
+Paste a link
+الصق رابطًا
+
+Refresh them now
+حدّثها الآن
+
+Refreshing
+يجري التحديث
+
+Where do I find my link?
+أين أجد الرابط؟
+
+Finding your link
+أين تجد الرابط
+
+Canvas
+Canvas
+
+Open Calendar on the website, then Calendar Feed, near the bottom right.
+في الموقع، افتح Calendar، ثم Calendar Feed قرب أسفل الصفحة على اليمين.
+
+Google Calendar
+تقويم Google
+
+On a computer: Settings, pick the calendar, then “Secret address in iCal format”. Treat it like a password.
+من الكمبيوتر: الإعدادات، ثم اختر التقويم، ثم «العنوان السري بتنسيق iCal». احفظه كما تحفظ كلمة المرور.
+
+Outlook
+Outlook
+
+On the website: Settings, Calendar, Shared calendars, Publish, then copy the ICS link.
+في الموقع: الإعدادات، ثم التقويم، ثم التقاويم المشتركة، ثم نشر، ثم انسخ رابط ICS.
+
+A masjid
+مسجد
+
+Look for “Subscribe” or “Add to calendar” on its events page.
+ابحث عن «اشتراك» أو «إضافة إلى التقويم» في صفحة الفعاليات.
+
+Menus change now and then, so the names may differ a little.
+القوائم تتغير أحيانًا، فقد تختلف الأسماء قليلًا.
+
+Getting to class
+الطريق إلى الدرس
+
+Kept free before anything that has a place.
+وقت يُترك فارغًا قبل كل ما له مكان.
+
+{0} cleared from your calendar
+أُزيل من تقويمك {0}
+
+Paste a calendar link
+الصق رابط تقويم
+
+Add it
+إضافة
+
+Paste the link
+الصق الرابط
+
+Cancel
+إلغاء
+
+Picked for the country you’re in. Check it against your masjid.
+اختيرت بحسب البلد الذي أنت فيه. قارنها بأوقات مسجدك.
+
+Later Asr
+العصر المتأخر
+
+When a shadow is twice its length, as the Hanafi school holds
+حين يبلغ ظل الشيء مثليه، كما في المذهب الحنفي
+
+Prayer times
+أوقات الصلاة
+
+Hold these up against your masjid’s. If one is off by more than a few minutes, try another way below.
+قارنها بأوقات مسجدك. إن اختلف وقت منها بأكثر من بضع دقائق، فجرّب طريقة أخرى بالأسفل.
+
+How they’re worked out
+كيف تُحسب
+
+These are right
+هذه صحيحة
+
+Masjid and times
+المسجد والأوقات
+
+Add the one you pray at. Zawiya knows you’ve arrived by its location.
+أضف المسجد الذي تصلي فيه. ومن موقعه تعرف زاوية أنك وصلت.
+
+Your main one
+مسجدك الأساسي
+
+Opens the phone too
+يفتح الهاتف أيضًا
+
+Add my masjid
+أضف مسجدي
+
+Add another
+أضف مسجدًا آخر
+
+Iqamah
+الإقامة
+
+Without a timetable, iqamah is the adhan plus the minutes below.
+بدون جدول للمسجد، تكون الإقامة بعد الأذان بالدقائق المكتوبة أدناه.
+
+Your timetable covers through {0}. After that it’s the adhan plus the minutes below.
+جدول مسجدك يغطي حتى {0}. وبعده تكون الإقامة بعد الأذان بالدقائق المكتوبة أدناه.
+
+minutes from {0} adhan to iqamah
+الدقائق من أذان {0} إلى الإقامة
+
+Load a timetable file
+حمّل ملف الجدول
+
+From your timetable.
+من جدول مسجدك.
+
+When the khutbah starts.
+وقت بدء الخطبة.
+
+khutbah time
+وقت الخطبة
+
+Set it myself
+أحدده بنفسي
+
+How times are worked out
+كيف تُحسب الأوقات
+
+Used on days your timetable doesn’t cover, and when you travel.
+تُستخدم في الأيام التي لا يغطيها جدول مسجدك، وفي السفر.
+
+Closing before iqamah
+القفل قبل الإقامة
+
+When you’ve said you’re going to the masjid.
+حين تقول إنك ذاهب إلى المسجد.
+
+Getting there
+مدة الطريق
+
+Hijri date
+التاريخ الهجري
+
+A moon sighting near you can be a day off.
+قد تختلف رؤية الهلال في بلدك بيوم.
+
+Bedtime is counted back from getting up for Fajr.
+يُحسب وقت النوم رجوعًا من وقت الاستيقاظ للفجر.
+
+Small things from his day, offered in open time. You can always say not today.
+أعمال صغيرة من الهدي النبوي، تُعرض عليك في أوقات الفراغ. ولك دائمًا أن تقول: ليس اليوم.
+
+Shorter prayers, and joining them. On its own, it follows how far you are from your masjid.
+قصر الصلاة وجمعها. وفي «تلقائيًا» يُعرف سفرك من بُعدك عن مسجدك.
+
+On its own
+تلقائيًا
+
+Travelling
+مسافر
+
+Never
+أبدًا
+
+Before the adhan
+قبل الأذان
+
+Time to finish up and make wudu. Not for Fajr, when you may be asleep.
+وقت لتنهي ما بيدك وتتوضأ. إلا الفجر، فقد تكون نائمًا.
+
+Reminders
+التذكيرات
+
+The adhan
+الأذان
+
+A notification when each prayer comes in
+إشعار عند دخول وقت كل صلاة
+
+Its sound
+صوته
+
+Pick any adhan saved on this phone
+اختر أي أذان محفوظ على هذا الهاتف
+
+Leaving and starting
+الخروج والبدء
+
+When it’s time to go to class, or begin something
+حين يحين وقت الذهاب إلى الدرس، أو بدء عمل
+
+Send each prayer to Unload
+أرسل كل صلاة إلى Unload
+
+A quiet notification your email forwarder can pick up
+إشعار هادئ يمكن لأداة تحويل البريد أن تلتقطه
+
+All day, not only at prayer.
+طوال اليوم، لا وقت الصلاة فقط.
+
+Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work
+يغلقها داخل إنستغرام ويوتيوب وفيسبوك وموقع تيك توك، ويبقى الباقي منها يعمل
+
+It goes by names inside those apps, so an update of theirs can break it.
+يعتمد على أسماء داخل تلك التطبيقات، فقد يعطّله تحديث منها.
+
+Sites
+المواقع
+
+Closed in your browser, by the address bar.
+تُغلق في متصفحك، بحسب شريط العنوان.
+
+Keep it closed
+أبقه مغلقًا
+
+Type a site, like example.com
+اكتب موقعًا، مثل example.com
+
+Lowering the gaze
+غض البصر
+
+Closes adult sites. Turning it off takes as long as you choose now, so it can’t happen in a weak minute. Nothing is counted or saved, not even that it closed something.
+يغلق المواقع الإباحية. وإيقافه يستغرق المدة التي تختارها الآن، حتى لا يحدث في لحظة ضعف. لا يُعدّ شيء ولا يُحفظ، ولا حتى أنه أغلق شيئًا.
+
+1 hour
+ساعة واحدة
+
+3 days
+3 أيام
+
+Turn it on
+شغّله
+
+Turning it off will take {0}
+إيقافه يستغرق {0}
+
+an hour
+ساعة واحدة
+
+{0} hours
+{0} ساعة
+
+On. May Allah make it easy.
+يعمل الآن. يسّر الله لك.
+
+It’s on.
+يعمل الآن.
+
+Ask to turn it off
+اطلب إيقافه
+
+Takes {0}
+يستغرق {0}
+
+It turns off {0}.
+يتوقف {0}.
+
+Keep it on
+اتركه يعمل
+
+For every app, not only the browser
+لكل التطبيقات، لا المتصفح فقط
+
+Your phone’s private DNS can filter all of it
+يمكن لإعداد DNS الخاص في هاتفك أن يحجبها كلها
+
+Filter the whole phone
+الحجب على الهاتف كله
+
+In your phone’s settings, search for Private DNS, choose the hostname option, and type a family filter such as family.cloudflare-dns.com. It covers every app on any network. Zawiya doesn’t change this for you.
+في إعدادات هاتفك، ابحث عن DNS الخاص (Private DNS)، واختر اسم المضيف، ثم اكتب مرشّحًا عائليًا مثل family.cloudflare-dns.com. وهو يشمل كل تطبيق على أي شبكة. ولا تغيّر زاوية هذا نيابة عنك.
+
+Copy that address
+انسخ هذا العنوان
+
+Copied.
+نُسخ.
+
+Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped.
+بكامل قوته. تختفي تطبيقات التصفح ما دام الهاتف مقفلًا، ولا يمكن حذف زاوية ولا إيقافها إجباريًا.
+
+Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.
+يمنعك من صفحات الإعدادات التي قد توقف زاوية. ولتختفي تطبيقات التصفح أيضًا، صِل الهاتف بكمبيوتر مرة واحدة واتبع الدليل.
+
+Turning it off again takes {0} hours
+إيقافه بعد ذلك يستغرق {0} ساعة
+
+Turn on strict mode?
+تشغيل الوضع الصارم؟
+
+You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.
+لن تستطيع إيقاف زاوية فورًا. حين تطلب ذلك يستغرق {0} ساعة. وتبقى المكالمات وخروج الطوارئ متاحة.
+
+Not now
+ليس الآن
+
+Turn it off now
+أوقفه الآن
+
+The wait is over
+انتهى الانتظار
+
+The wait is over. Connect to the internet for a moment, so the time can be checked.
+انتهى الانتظار. اتصل بالإنترنت لحظة، للتحقق من الوقت.
+
+Turns off {0}. Come back then to confirm.
+يتوقف {0}. عُد حينها للتأكيد.
+
+Takes {0} hours
+يستغرق {0} ساعة
+
+Hide scrolling apps completely
+إخفاء تطبيقات التصفح تمامًا
+
+Off greys them out, which keeps their spot on your home screen
+عند إيقافه تصبح باهتة فقط، وتبقى في مكانها على الشاشة الرئيسية
+
+You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.
+لديك الإصدار {0}. تستطيع زاوية أن تثبّت إصدارًا أحدث منها، ويبقى كل ما عندك.
+
+Zawiya closes for a few seconds, and tells you when it’s done.
+تُغلق زاوية بضع ثوانٍ، وتخبرك حين تنتهي.
+
+What’s new
+الجديد
+
+Update now
+حدّث الآن
+
+Updating
+يجري التحديث
+
+Let Zawiya update itself
+اسمح لزاوية بتحديث نفسها
+
+Android asks for this once
+يطلب أندرويد هذا مرة واحدة
+
+Look for a new version
+ابحث عن إصدار جديد
+
+On the project’s page
+في صفحة المشروع
+
+Last looked {0}. {1}
+آخر بحث {0}. {1}
+
+Looking
+يجري البحث
+
+Look twice a day
+ابحث مرتين في اليوم
+
+On Zawiya’s page on GitHub. It sends nothing about you
+في صفحة زاوية على GitHub، ولا يُرسل شيء عنك
+
+Put it in without asking
+ثبّته بلا سؤال
+
+Never while the phone is closed, or while you’re in Zawiya
+لا يحدث أبدًا والهاتف مقفل، أو وأنت داخل زاوية
+
+Update from a file
+التحديث من ملف
+
+It only takes a version signed by Zawiya. Strict mode lets updates through, and still keeps Zawiya from being removed.
+لا يُقبل إلا إصدار موقّع من زاوية. والوضع الصارم يسمح بالتحديثات، ويظل يمنع حذف زاوية.
+
+Plain numbers from things you started and finished here. Nothing else.
+أرقام بسيطة مما بدأته وأنهيته هنا. لا شيء غير ذلك.
+
+Not enough yet
+لم يجتمع ما يكفي بعد
+
+You take about what you plan
+تستغرق أعمالك تقريبًا ما تتوقعه
+
+Things take you {0} times what you plan
+تستغرق أعمالك قدر ما تتوقع {0} مرة
+
+It’s timed {0}. After {1}, it starts sizing your day from them. Tap a task and choose Start to time it.
+قيس حتى الآن: {0}. ومتى بلغت {1} يُضبط يومك عليها. اضغط على مهمة واختر «ابدأ» لقياس وقتها.
+
+So your day gives each one that much room. It goes by the middle of your last {0}.
+فيعطي يومك كل عمل هذا القدر من الوقت، بحسب القيمة الوسطى لآخر {0} من أعمالك.
+
+Your last ones
+آخر أعمالك
+
+Planned {0}
+المتوقع {0}
+
+Took {0}
+الفعلي {0}
+
+Forget all of it
+امحُ كل هذا
+
+Forget what it learned?
+محو ما تعلّمته زاوية؟
+
+Your day goes back to the lengths you type.
+يعود يومك إلى المدد التي تكتبها.
+
+Forget it
+امحُه
+
+It’s all on this phone. A copy is a plain file, so keep it somewhere private. It includes your calendar links.
+كل شيء على هذا الهاتف. والنسخة ملف عادي، فاحفظها في مكان خاص، ففيها روابط تقاويمك.
+
+Save a copy
+احفظ نسخة
+
+Prayers, habits, tasks, places, everything
+الصلوات والعادات والمهام والأماكن، كل شيء
+
+Bring a copy back
+استعد نسخة
+
+For a new phone. It replaces what’s here
+لهاتف جديد. وتحل محل ما هنا
+
+Send today to another calendar
+أرسل اليوم إلى تقويم آخر
+
+A file any calendar app can open
+ملف يفتحه أي تطبيق تقويم
+
+The lights address, strict mode and lowering the gaze aren’t in a copy.
+عنوان الأضواء والوضع الصارم وغض البصر لا تدخل في النسخة.
+
+Lights
+الأضواء
+
+Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.
+عبر Home Assistant. تتغير حين يوشك وقت الصلاة أن ينتهي، وتعود كما كانت بعد أن تصلي.
+
+Webhook address
+عنوان Webhook
+
+Save and test
+احفظ وجرّب
+
+Start with http:// or https://
+يبدأ بـ http:// أو https://
+
+Lights are off.
+الأضواء متوقفة.
+
+The guide has the file to add on the Home Assistant side.
+في الدليل الملف الذي تضيفه إلى Home Assistant.
+
+{0}, {1} today
+{0}، {1} اليوم
+
+This looks like scrolling
+يبدو هذا تصفحًا بلا هدف
+
+You said {0}. What is it really?
+قلت: {0}. فما هو حقًّا؟
+
+something else
+شيء آخر
+
+Still at it?
+أما زلت هنا؟
+
+That’s {0} of {1}.
+مضى {0} في {1}.
+
+What are you doing?
+ماذا تفعل؟
+
+Yes, {0}
+نعم، {0}
+
+# of more minute
+دقيقة أخرى | دقيقتين أخريين | # دقائق أخرى | # دقيقة أخرى
+
+# of minute
+دقيقة واحدة | دقيقتين | # دقائق | # دقيقة
+
+Closes the phone for {0}
+يُقفل الهاتف {0}
+
+I’m done
+انتهيت
+
+Never mind
+غيّرت رأيي
+
+You wanted this one closed
+أردت أن يبقى هذا مغلقًا
+
+A pause
+وقفة
+
+It’s on the list you made.
+هو في القائمة التي وضعتها.
+
+Breathe once. This isn’t saved anywhere.
+خذ نفسًا واحدًا. لا يُحفظ هذا في أي مكان.
+
+Open the Quran
+افتح القرآن
+
+From your day
+من يومك
+
+Go home
+إلى الشاشة الرئيسية
+
+texting {0}
+مراسلة {0}
+
+Who are you texting?
+مَن تراسل؟
+
+Saves the name and the minutes. Never the messages.
+يُحفظ الاسم والدقائق، ولا تُحفظ الرسائل أبدًا.
+
+Name
+الاسم
+
+Type a name
+اكتب اسمًا
+
+{0} today
+{0} اليوم
+
+# of time
+مرة واحدة | مرتين | # مرات | # مرة
+
+Start, {0} minutes
+ابدأ، {0} دقائق
+
+I’m just scrolling through chats
+أتصفح المحادثات فقط
+
+Where are you?
+أين أنت؟
+
+Zawiya builds the day around the prayers, so it starts with where you pray. This stays on your phone, and nothing closes until it knows.
+تبني زاوية اليوم حول الصلوات، فتبدأ من المكان الذي تصلي فيه. يبقى هذا على هاتفك، ولا يُقفل شيء قبل أن تعرفه.
+
+Use my location
+استخدم موقعي
+
+Add my masjid instead
+أضف مسجدي بدلًا من ذلك
+
+By name, link or numbers
+بالاسم أو الرابط أو الإحداثيات
+
+What else it needs
+ما تحتاجه زاوية أيضًا
+
+Week before
+الأسبوع السابق
+
+Week after
+الأسبوع التالي
+
+# of event
+موعد واحد | موعدان | # مواعيد | # موعدًا
+
+, something due
+، وفيه موعد تسليم
+
+Not praying these days
+أيام بلا صلاة
+
+Nothing closes for prayer, and nothing is owed
+لا يُقفل شيء للصلاة، ولا قضاء عليك
+
+I’m praying again
+عدت إلى الصلاة
+
+Make it yours
+اجعلها كما تحب
+
+Open
+افتح
+
+You’re travelling
+أنت مسافر
+
+Four rakat become two, and you can join prayers
+الأربع تصبح ركعتين، ولك أن تجمع
+
+How
+كيف؟
+
+See
+اعرض
+
+Today is over by {0}
+زاد يومك على وقته {0}
+
+Moving {0} makes it fit
+إن نقلت {0} اتسع الوقت
+
+Move
+انقل
+
+Moved to tomorrow.
+نُقلت إلى الغد.
+
+Undo
+تراجع
+
+“{0}” looks stale
+«{0}» تبدو قديمة
+
+{0} things look finished or copied
+مهام تبدو منتهية أو مكررة: {0}
+
+Clean them out so the day is real
+رتّبها ليظهر يومك على حقيقته
+
+Look
+اعرض
+
+Praying on the road
+الصلاة في السفر
+
+Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.
+الظهر والعصر والعشاء ركعتان ركعتان، ويبقى الفجر ركعتين والمغرب ثلاثًا. وإن كنت في الطريق، فاجمع الظهر مع العصر، أو المغرب مع العشاء، في وقت أي منهما. أما إذا نزلت بمكان واستقررت فيه، فقد كان النبي صلى الله عليه وسلم يصلي كل صلاة في وقتها.
+
+Scholars differ on how long a stay still counts as travel. Ask yours.
+اختلف العلماء في مدة الإقامة التي يبقى حكمها حكم السفر. اسأل عالمًا تثق به.
+
+I’m not travelling
+لست مسافرًا
+
+Until you’re home again
+حتى تعود إلى بيتك
+
+In bed by {0}, up at {1}. He slept early, for the end of the night.
+نم الساعة {0}، واستيقظ الساعة {1}. كان النبي صلى الله عليه وسلم ينام أول الليل ليقوم آخره.
+
+Tomorrow
+غدًا
+
+I have to work tonight
+عليّ أن أعمل الليلة
+
+Bedtime moved two hours. Fajr didn’t.
+تأخر وقت النوم ساعتين. والفجر في وقته.
+
+Due today
+موعده اليوم
+
+Due {0}.
+موعده {0}.
+
+Make it a task
+اجعله مهمة
+
+So the day finds time for it
+ليجد له اليوم وقتًا
+
+Clear it
+إزالة
+
+Already handed in, or not yours
+سُلّم من قبل، أو ليس لك
+
+Morning {0}
+الصباح {0}
+
+Sunrise
+الشروق
+
+Khutbah
+الخطبة
+
+{0} in {1}
+{0} بعد {1}
+
+under a minute
+أقل من دقيقة
+
+At the masjid
+في المسجد
+
+Prayed
+صليتها
+
+Prayed late
+صليتها بعد وقتها
+
+Missed. Pray it when you can
+فاتتك. صلّها متى استطعت
+
+You’re there
+وصلت
+
+Before you started here
+قبل أن تبدأ هنا
+
+Joining it with the next one
+تُجمع مع التي بعدها
+
+or
+أو
+
+Until {0}
+حتى {0}
+
+At home
+في البيت
+
+Iqamah about
+الإقامة نحو
+
+Pray {0}
+صلِّ {0}
+
+Adhan at {0}. {1}.
+الأذان {0}. {1}.
+
+I prayed it at the masjid
+صليتها في المسجد
+
+{0} at the masjid.
+{0} في المسجد.
+
+I prayed it at home
+صليتها في البيت
+
+You’re saying this before Allah
+تقول هذا بين يدي الله
+
+{0}, prayed.
+صليت {0}.
+
+I missed it
+فاتتني
+
+No shame in writing it down
+لا حرج في كتابتها
+
+Written down. Make it up when you can.
+كُتبت. اقضها متى استطعت.
+
+I haven’t prayed it yet
+لم أصلّها بعد
+
+Takes the log off
+يمحو ما سُجّل
+
+Taken off.
+مُحي التسجيل.
+
+Adhkar after it
+الأذكار بعدها
+
+Longer after this one
+أطول بعد هذه الصلاة
+
+I prayed one make up {0} too
+صليت معها قضاء {0}
+
+One less. {0} left.
+نقصت واحدة، وبقي {0}.
+
+Wudu
+الوضوء
+
+Since {0}
+منذ {0}
+
+Tap when you have it
+اضغط حين تكون على وضوء
+
+That day isn’t here yet.
+لم يأتِ هذا اليوم بعد.
+
+{0}{1}Optional, always.
+{0}{1}اختياري دائمًا.
+
+Source for this one: {0}
+المصدر: {0}
+
+Set an alarm for {0}
+اضبط منبهًا الساعة {0}
+
+No clock app could take that.
+لم يقبل أي تطبيق ساعة هذا المنبه.
+
+Started {0}
+بدأت {0}
+
+Now
+الآن
+
+Asleep, then {0}
+نوم، ثم {0}
+
+Eid
+العيد
+
+Iftar
+الإفطار
+
+, due today
+، موعدها اليوم
+
+, due tomorrow
+، موعدها غدًا
+
+, was due {0}
+، كان موعدها {0}
+
+, due {0}
+، موعدها {0}
+
+Done: {0}
+تمت: {0}
+
+Now, until {0}
+الآن، حتى {0}
+
+{0} to {1}
+من {0} إلى {1}
+
+. You went
+. ذهبت
+
+. Skipped
+. تخطيته
+
+. Didn’t happen
+. لم يحدث
+
+{0} to {1}. {2}
+من {0} إلى {1}. {2}
+
+Later today
+لاحقًا اليوم
+
+The next open time, clear of every prayer
+أقرب وقت فارغ، بعيدًا عن كل صلاة
+
+There’s no open time left today.
+لم يبق وقت فارغ اليوم.
+
+Moved to {0}.
+نُقل إلى {0}.
+
+I went
+ذهبت
+
+Skip it today
+تخطَّه اليوم
+
+Change this lock-in
+عدّل هذا الالتزام
+
+Days, time, place
+الأيام والوقت والمكان
+
+Not today
+ليس اليوم
+
+Due this day
+موعدها هذا اليوم
+
+Not on today
+ليست ضمن اليوم
+
+Each one moves up when there’s room.
+تنتقل كل واحدة إلى يومك حين يتسع الوقت.
+
+And {0} more
+و{0} غيرها
+
+Put back
+أعدها
+
+Done
+تمت
+
+Cleared
+ما أُزيل
+
+Already done
+تمت من قبل
+
+Not real
+ليست حقيقية
+
+Not needed
+لا حاجة إليها
+
+Fill your day
+املأ يومك
+
+Add what you need to do, or bring in your calendars. Zawiya fits it all around the prayers.
+أضف ما عليك فعله، أو أضف تقاويمك. وترتّب زاوية ذلك كله حول الصلوات.
+
+Add something
+أضف شيئًا
+
+Emergency exit
+خروج الطوارئ
+
+Which one is your {0} app?
+أيّها تطبيق {0} لديك؟
+
+Zawiya remembers it. You can change it under Apps.
+تتذكره زاوية، ويمكنك تغييره من صفحة التطبيقات.
+
+Masjid or home?
+في المسجد أم في البيت؟
+
+Which khutbah are you going to?
+أي خطبة ستحضر؟
+
+Khutbah at {0}
+خطبة الساعة {0}
+
+about
+نحو
+
+Iqamah in {0}
+الإقامة بعد {0}
+
+Iqamah was {0}
+كانت الإقامة {0}
+
+Adhan {0} {1}. Iqamah is at {2}{3}.
+الأذان {0} {1}، والإقامة {2}{3}.
+
+Going to the masjid
+سأذهب إلى المسجد
+
+Praying Dhuhr at home
+سأصلي الظهر في البيت
+
+Praying at home
+سأصلي في البيت
+
+Phone closes at the adhan until you’ve prayed
+يُقفل الهاتف عند الأذان حتى تصلي
+
+Phone stays closed until you’ve prayed
+يبقى الهاتف مقفلًا حتى تصلي
+
+Phone stays closed until you get there
+يبقى الهاتف مقفلًا حتى تصل
+
+Phone closes at {0} until you get there
+يُقفل الهاتف الساعة {0} حتى تصل
+
+{0} is at {1}. Your phone opens when you get there.
+{0} الساعة {1}. ويُفتح هاتفك حين تصل.
+
+It has started
+لقد بدأت
+
+Finding you
+نحدد موقعك
+
+Directions
+الاتجاهات
+
+GPS can’t confirm you’re there. If you are, hold this.
+تعذّر على GPS تأكيد وصولك. إن كنت هناك، فاضغط هنا مطولًا.
+
+Wallahi, I’m at the masjid
+والله أنا في المسجد
+
+I’m praying at home instead
+سأصلي في البيت بدلًا من ذلك
+
+{0} away
+على بعد {0}
+
+Its time ended at {0}
+انتهى وقتها الساعة {0}
+
+Adhan was {0}
+كان الأذان {0}
+
+Pray it now, then carry on with your day.
+صلّها الآن، ثم أكمل يومك.
+
+You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed.
+أنت مسافر، فهي ركعتان. ويُفتح هاتفك بعد أن تصلي.
+
+Your phone stays closed until you’ve prayed.
+يبقى هاتفك مقفلًا حتى تصلي.
+
+You can confirm from {0}.
+يمكنك التأكيد من الساعة {0}.
+
+You’re swearing by Allah, so only hold this once it’s true.
+أنت تحلف بالله، فلا تضغط مطولًا إلا بعد أن تصلي حقًّا.
+
+Wallahi, I have prayed {0}
+والله صليت {0}
+
+Wallahi, {0} and {1} together
+والله صليت {0} و{1} جمعًا
+
+I’ll join it with {0}
+سأجمعها مع {0}
+
+I’m going to the masjid instead
+سأذهب إلى المسجد بدلًا من ذلك
+
+You have wudu.
+أنت على وضوء.
+
+Make wudu first.
+توضأ أولًا.
+
+I lost it
+انتقض وضوئي
+
+I have it
+أنا على وضوء
+
+It starts at {0}.
+يبدأ الساعة {0}.
+
+It started at {0}.
+بدأ الساعة {0}.
+
+{0} Your phone opens when you get to {1}, or at {2}.
+{0} ويُفتح هاتفك حين تصل إلى {1}، أو الساعة {2}.
+
+I’m at {0}
+أنا في {0}
+
+Moves it to the next open time, clear of every prayer
+ينقله إلى أقرب وقت فارغ، بعيدًا عن كل صلاة
+
+Not going today? Hold this.
+لن تذهب اليوم؟ اضغط هنا مطولًا.
+
+You closed the phone to work on this. It opens at {0}.
+أقفلت الهاتف لتعمل على هذا. ويُفتح الساعة {0}.
+
+It’s done
+تمت
+
+Stopping early? Hold this.
+ستتوقف مبكرًا؟ اضغط هنا مطولًا.
+
+Open my phone
+افتح هاتفي
+
+Closed until {0}
+مقفل حتى {0}
+
+You said doom scrolling. Here’s what this time could be instead.
+قلت إنه تصفح بلا هدف. وهذا ما يمكنك أن تفعله في هذا الوقت بدلًا منه.
+
+Time with someone near you
+وقت مع شخص قريب منك
+
+What do you need?
+ماذا تحتاج؟
+
+Phone calls always work, no exit needed. For anything else, wait {0} and the phone opens for 10.
+المكالمات تعمل دائمًا، بلا حاجة إلى الخروج. ولأي شيء آخر، انتظر {0} ويُفتح الهاتف 10 دقائق.
+
+Something urgent
+أمر عاجل
+
+Work or school
+عمل أو دراسة
+
+I’m travelling
+أنا في سفر
+
+I just want my phone
+أريد هاتفي فقط
+
+Keep this screen open. The wait doubles each time you use it today.
+أبقِ هذه الشاشة مفتوحة. ويتضاعف الانتظار كلما استخدمته اليوم.
+
+Stay closed
+أبقه مقفلًا
+
+Day
+اليوم
+
+Phone
+الهاتف
+
+Apps
+التطبيقات
+
+Deprecated in Java
+مهمل في Java
+
+Turn on the prayer lock
+شغّل قفل الصلاة
+
+In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done
+في «تسهيل الاستخدام»، افتح Zawiya prayer lock وشغّله. لا يُقفل شيء قبل ذلك
+
+Allow precise location
+اسمح بالموقع الدقيق
+
+So the phone opens when you reach the masjid
+ليُفتح الهاتف حين تصل إلى المسجد
+
+Allow location all the time
+اسمح بالموقع طوال الوقت
+
+The lock checks from the background, only on the way somewhere and once in a while for prayer times
+يتحقق القفل في الخلفية، فقط وأنت في طريقك إلى مكان، ومن حين لآخر لأوقات الصلاة
+
+Allow notifications
+اسمح بالإشعارات
+
+For the adhan, leaving for class, and the day’s report
+للأذان، والخروج إلى الدرس، وتقرير اليوم
+
+One switch in the phone’s settings. After that, newer versions go in from the phone alone
+مفتاح واحد في إعدادات الهاتف. وبعده تُثبَّت الإصدارات الأحدث من الهاتف نفسه
+
+Keep it from being put to sleep
+لا تدع الهاتف يوقف زاوية
+
+Some phones stop apps to save battery, and then the adhan and the lock come late or not at all
+بعض الهواتف توقف التطبيقات لتوفير البطارية، فيتأخر الأذان والقفل أو لا يأتيان
+
+Check your prayer times
+تحقق من أوقات صلاتك
+
+Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr
+ضُبطت على {0} بحسب مكانك. قارنها بأوقات مسجدك، واختر وقت العصر عندك
+
+Add your masjid
+أضف مسجدك
+
+For iqamah times, and for opening the phone when you arrive
+لأوقات الإقامة، ولفتح الهاتف حين تصل
+
+Bring in your calendars
+أضف تقاويمك
+
+Classes, meetings and deadlines, from your phone or any calendar link
+الدروس والاجتماعات ومواعيد التسليم، من هاتفك أو من أي رابط تقويم
+
+Say which app is which
+عرّف زاوية بتطبيقاتك
+
+Your Quran, maps and clock, so the right one opens
+القرآن والخرائط والساعة، ليُفتح التطبيق الصحيح
+
+Checking that file
+يجري فحص الملف
+
+Brought in {0} from Unload.
+تمت إضافة {0} من Unload.
+
+# of task
+مهمة واحدة | مهمتين | # مهام | # مهمة
+
+There was nothing in that.
+لم يكن فيه شيء.
+
+Zawiya couldn’t read that file.
+لم تستطع زاوية قراءة هذا الملف.
+
+Checking that calendar
+يجري فحص التقويم
+
+Brought in {0}.
+تمت إضافة {0}.
+
+A list with one task on each line.
+قائمة في كل سطر منها مهمة واحدة.
+
+Choose the file
+اختر الملف
+
+Paste what I copied
+الصق ما نسخته
+
+Timetable covers through {0}.
+الجدول يغطي حتى {0}.
+
+That file isn’t a masjid timetable.
+هذا الملف ليس جدول مسجد.
+
+Saved.
+حُفظ.
+
+Couldn’t save it there.
+تعذّر الحفظ هناك.
+
+Replace everything with this copy?
+استبدال كل شيء بهذه النسخة؟
+
+What’s on this phone now goes away, and the copy takes its place.
+يذهب ما على هذا الهاتف الآن، وتحل النسخة محله.
+
+Replace
+استبدال
+
+It’s all back.
+عاد كل شيء.
+
+That isn’t a Zawiya copy. Nothing changed.
+هذه ليست نسخة من زاوية. لم يتغير شيء.
+
+Couldn’t find you. Try again by a window, or add your masjid.
+تعذّر تحديد موقعك. حاول قرب نافذة، أو أضف مسجدك.
+
+Got it. Check the times against your masjid’s.
+تم. قارن الأوقات بأوقات مسجدك.
+
+Zawiya is made with the people who use it. Everything sent here is read, and the best of it gets built.
+تُبنى زاوية مع من يستخدمونها. كل ما يُرسل هنا يُقرأ، وأحسنه يُنفَّذ.
+
+Send it
+أرسلها
+
+Opens GitHub with this written in. It needs a free account
+يفتح GitHub وفيه ما كتبته. ويحتاج إلى حساب مجاني
+
+Write something first
+اكتب شيئًا أولًا
+
+Anyone can read what’s posted there, so leave out names and anything private.{0}
+يمكن لأي أحد أن يقرأ ما يُنشر هناك، فلا تكتب أسماء ولا شيئًا خاصًّا.{0}
+
+Your phone’s model and Zawiya’s version go with it, and you can take them out before posting.
+ويُرسل معه طراز هاتفك وإصدار زاوية، ويمكنك حذفهما قبل النشر.
+
+Vote on what’s next
+صوّت لما هو قادم
+
+Ideas from other people, most wanted first
+أفكار من الآخرين، والأكثر طلبًا أولًا
+
+Zawiya is written in English, and people who speak the others put it into them.
+كُتبت زاوية بالإنجليزية، وينقلها إلى اللغات الأخرى من يتحدثون بها.
+
+Not checked by a native speaker yet
+لم يراجعها متحدث أصلي بعد
+
+Anything that isn’t translated yet shows in English. The Arabic of every dua and hadith is the same in all of them.
+ما لم يُترجم بعد يظهر بالإنجليزية. والنص العربي لكل دعاء وحديث واحد في كل اللغات.
+
+Fix a translation
+صحّح ترجمة
+
+Opens the word files on GitHub
+يفتح ملفات الكلمات على GitHub
+
+The day built around the five prayers. {0}.
+يوم مبني حول الصلوات الخمس. {0}.
+
+Free, all of it
+مجانية كلها
+
+Nothing to buy, now or later, and no ads.
+لا شيء للشراء، لا الآن ولا لاحقًا، ولا إعلانات.
+
+Yours alone
+لك وحدك
+
+No account, and nothing about you is collected. What you put in stays on this phone.
+لا حساب، ولا يُجمع شيء عنك. وما تضعه فيها يبقى على هذا الهاتف.
+
+Anyone can read how it works, change it, or make their own from it.
+يمكن لأي أحد أن يقرأ كيف تعمل، أو يغيّرها، أو يصنع منها نسخته.
+
+Why it asks for so much
+لماذا تطلب كل هذا
+
+Accessibility
+تسهيل الاستخدام
+
+To see which app is open, so it can close the phone at prayer time. It never reads or saves your messages.
+لتعرف أي تطبيق مفتوح، فتقفل الهاتف وقت الصلاة. ولا تقرأ رسائلك ولا تحفظها أبدًا.
+
+Location, all the time
+الموقع، طوال الوقت
+
+To know you reached the masjid, and to follow you when you travel. It isn’t sent anywhere.
+لتعرف أنك وصلت إلى المسجد، وتضبط الأوقات معك في السفر. ولا يُرسل إلى أي مكان.
+
+Internet
+الإنترنت
+
+To look for new versions on GitHub, to read calendar links you add, and to reach your own lights if you connect them.
+للبحث عن إصدارات جديدة على GitHub، وقراءة روابط التقاويم التي تضيفها، والوصول إلى أضوائك إن ربطتها.
+
+Look inside
+من الداخل
+
+The code
+الشفرة المصدرية
+
+On GitHub, for anyone to check
+على GitHub، ليتحقق منها من شاء
+
+What’s reviewed
+ما تمت مراجعته
+
+Where the texts came from, and what a scholar has checked
+من أين جاءت النصوص، وما الذي راجعه عالم
+
+Privacy
+الخصوصية
+
+Everything it touches, in plain words
+كل ما تصل إليه، بكلام واضح
+
+With thanks to
+شكر وتقدير
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Amiri and Alexandria.
+نص القرآن من مشروع تنزيل، tanzil.net، بلا تغيير. والأحاديث من مجموعتي hadith-api وhadith-json. وأوقات الصلاة تُحسب بمكتبة Adhan من Batoul Apps. والخطوط Amiri وAlexandria.
+
+No browser here, so the link is copied.
+لا متصفح هنا، فنُسخ الرابط.
+
+Open Zawiya to set your place
+افتح زاوية لتحديد مكانك
+
+Now: {0}
+الآن: {0}
+
+Phone today
+الهاتف اليوم
+
+Yesterday
+أمس
+
+Day before
+اليوم السابق
+
+Day after
+اليوم التالي
+
+Nothing yet.
+لا شيء بعد.
+
+{0} on it, {1}.
+{0} على الهاتف، {1}.
+
+none of it lost to scrolling
+لم يذهب منها شيء في التصفح
+
+{0} lost to scrolling
+ضاع منها {0} في التصفح
+
+Coral means more than half was scrolling.
+اللون المرجاني يعني أن أكثر من النصف كان تصفحًا بلا هدف.
+
+Most of the scrolling was {0}.
+كان معظم التصفح {0}.
+
+That time could have been any one of these:
+كان يمكن لهذا الوقت أن يكون أيًّا من هذه:
+
+Who you texted
+مَن راسلت
+
+What you said it was for
+ما قلت إنك تفعله
+
+Phone closed
+الهاتف مقفل
+
+You used the emergency exit {0}.
+استخدمت خروج الطوارئ {0}.
+
+Copy this day for Unload
+انسخ هذا اليوم إلى Unload
+
+Copied. Paste it into Unload’s brain dump.
+نُسخ. الصقه في خانة brain dump داخل Unload.
+
+A new place
+مكان جديد
+
+What do you call it?
+ماذا تسميه؟
+
+Address, name, or 33.42, -111.93
+عنوان، أو اسم، أو 33.42, -111.93
+
+Give it a name
+سمِّه
+
+I’m there now
+أنا هناك الآن
+
+Saves this exact spot
+يحفظ هذه النقطة بالضبط
+
+Give it a name first
+سمِّه أولًا
+
+Getting your location
+نحدد موقعك
+
+Couldn’t get a sharp enough fix. Try near a window, or search instead.
+لم يكن الموقع دقيقًا بما يكفي. جرّب قرب نافذة، أو ابحث عن المكان.
+
+Or look it up
+أو ابحث عنه
+
+Type a place
+اكتب اسم مكان
+
+This phone can’t search for places. Paste its numbers from your maps app instead.
+هذا الهاتف لا يستطيع البحث عن الأماكن. الصق الإحداثيات من تطبيق الخرائط.
+
+Nothing found. Add the city, or paste its numbers from your maps app.
+لا نتائج. أضف المدينة، أو الصق الإحداثيات من تطبيق الخرائط.
+
+Search
+ابحث
+
+Every day
+كل يوم
+
+best time that day
+أفضل وقت في اليوم
+
+Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.
+أماكن وعدت نفسك أن تكون فيها. حين يحين وقت الخروج يُقفل الهاتف حتى تصل. والصلاة أولًا دائمًا.
+
+The gym is a good first one
+النادي الرياضي بداية جيدة
+
+Save where it is, pick your days, and Zawiya finds a time that’s clear of every prayer and class.
+احفظ مكانه واختر أيامك، وتجد زاوية وقتًا بعيدًا عن كل صلاة ودرس.
+
+Place removed
+أُزيل المكان
+
+. Phone stays open
+. يبقى الهاتف مفتوحًا
+
+Add one
+أضف التزامًا
+
+Last 30 days
+آخر 30 يومًا
+
+Went {0}, skipped {1}
+ذهبت {0}، وتخطيت {1}
+
+Classes and meetings
+الدروس والاجتماعات
+
+These close the phone until you arrive too.
+وهذه أيضًا تقفل الهاتف حتى تصل.
+
+Stop
+إيقاف
+
+Your places
+أماكنك
+
+Opens the phone within {0}
+يُفتح الهاتف على مسافة {0} منه
+
+Moves it to this exact spot
+ينقله إلى هذه النقطة بالضبط
+
+Couldn’t get a sharp enough fix.
+لم يكن الموقع دقيقًا بما يكفي.
+
+Open from further away
+افتح من مسافة أبعد
+
+For a big building or a parking lot. Now {0}
+لمبنى كبير أو موقف سيارات. الآن {0}
+
+Lock-ins there stop too
+وتتوقف التزاماتك هناك أيضًا
+
+Where do you need to be?
+أين ستكون؟
+
+Change it
+تعديل
+
+Pause it
+أوقفه مؤقتًا
+
+Turn it back on
+أعد تشغيله
+
+Remove it
+إزالة
+
+What is it?
+ما هو؟
+
+What’s at {0}?
+ماذا لديك في {0}؟
+
+Which days?
+أي الأيام؟
+
+One time
+مرة واحدة
+
+Every week
+كل أسبوع
+
+days from now
+عدد الأيام من الآن
+
+What time?
+في أي وقت؟
+
+A set time
+وقت محدد
+
+Zawiya finds it
+تختاره زاوية
+
+Any
+أي وقت
+
+Prayer moves it if they meet
+تنقله الصلاة إن اجتمعا
+
+How long are you there?
+كم تبقى هناك؟
+
+How long to get there?
+كم يستغرق الوصول؟
+
+Close the phone until I’m there
+أقفل الهاتف حتى أصل
+
+Emergency exit still works
+يبقى خروج الطوارئ متاحًا
+
+Lock it in
+ثبّت الالتزام
+
+Save
+حفظ
+
+Pick at least one day.
+اختر يومًا واحدًا على الأقل.
+
+There’s no room for it {0}. Try a shorter time.
+لا متسع له {0}. جرّب مدة أقصر.
+
+{0} is {1} at {2}.{3}
+{0} {1}، الساعة {2}.{3}
+
+Your masjid
+مسجدك
+
+Its name
+اسمه
+
+{0} is saved.
+حُفظ {0}.
+
+Moves it to this exact spot, sharper than the map
+ينقله إلى هذه النقطة بالضبط، أدق من الخريطة
+
+Couldn’t get a sharp enough fix. Try near a window or outside.
+لم يكن الموقع دقيقًا بما يكفي. جرّب قرب نافذة أو في الخارج.
+
+Make it the main one
+اجعله الأساسي
+
+Prayer times and directions follow it
+تتبعه أوقات الصلاة والاتجاهات
+
+The phone won’t open there anymore.
+لن يُفتح الهاتف هناك بعد الآن.
+
+Add
+إضافة
+
+Work
+العمل
+
+Your last {0} days. {1}.
+آخر {0} يومًا. {1}.
+
+# of full star
+نجمة كاملة واحدة | نجمتان كاملتان | # نجوم كاملة | # نجمة كاملة
+
+No time on the phone yet
+لا وقت على الهاتف بعد
+
+none
+لا شيء
+
+Something to do
+مهمة
+
+Goes in the first space that fits
+تأخذ أول وقت يتسع لها
+
+Somewhere to be
+موعد في مكان
+
+The gym, a visit. The phone can stay closed until you’re there
+النادي، أو زيارة. ويمكن أن يبقى الهاتف مقفلًا حتى تصل
+
+Work on one thing now
+اعمل على شيء واحد الآن
+
+Closes the phone while you do it
+يُقفل الهاتف وأنت تعمل عليه
+
+Quran pages
+صفحات القرآن
+
+A daily habit
+عادة يومية
+
+Something from outside
+شيء من خارج زاوية
+
+A calendar, or a list of tasks
+تقويم، أو قائمة مهام
+
+Today’s are done
+تمت صفحات اليوم
+
+{0} left today
+بقي أن تقرأ اليوم {0}
+
+Bring something in
+أضف من خارج زاوية
+
+A calendar
+تقويم
+
+Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid
+اختر واحدًا على هاتفك، أو الصق رابطًا من Canvas أو Google أو Outlook أو مسجدك
+
+A list of tasks
+قائمة مهام
+
+Paste it, one on each line
+الصقها، واحدة في كل سطر
+
+Last on {0}
+آخر مرة {0}
+
+How long?
+كم تستغرق؟
+
+When?
+متى؟
+
+Today
+اليوم
+
+This week
+هذا الأسبوع
+
+Any time
+أي وقت
+
+How much does it matter?
+ما مدى أهميتها؟
+
+A lot
+كبيرة
+
+Normal
+عادية
+
+Whenever
+متى تيسّر
+
+Put it on my day
+ضعها في يومي
+
+Say what it is
+اكتب ما هي
+
+Added. You already have one called “{0}”.
+أُضيفت. ولديك من قبل واحدة اسمها «{0}».
+
+It’s at {0}.
+وقتها الساعة {0}.
+
+There’s no room left today, so it waits below.
+لم يبق متسع اليوم، فهي تنتظر بالأسفل.
+
+Saved for later.
+حُفظت لوقت لاحق.
+
+{0} to {1}.
+من {0} إلى {1}.
+
+Started at {0}.
+بدأت الساعة {0}.
+
+You finished it
+أنهيتها
+
+Start, and close the phone
+ابدأ وأقفل الهاتف
+
+Opens again in {0}, or when it’s done
+يُفتح بعد {0}، أو حين تنتهي
+
+Started. The phone only closes once the prayer lock is on.
+بدأت. ولا يُقفل الهاتف إلا بعد تشغيل قفل الصلاة.
+
+Start with the phone open
+ابدأ والهاتف مفتوح
+
+Times it, so the plan learns how long things take you
+يقيس وقتها، لتتعلم زاوية كم تستغرق أعمالك
+
+Stop for now
+توقف الآن
+
+Keeps it on your day
+تبقى في يومك
+
+Already done, not real, or not needed. Something else takes its place
+تمت من قبل، أو ليست حقيقية، أو لا حاجة إليها. ويحل غيرها محلها
+
+Name, length, day
+الاسم والمدة واليوم
+
+Moves it off today
+ينقلها إلى ما بعد اليوم
+
+I just did it
+أنهيتها للتو
+
+Clear “{0}”
+إزالة «{0}»
+
+It won’t count as work you did today.
+لن تُحسب من عمل اليوم.
+
+What are you working on?
+على ماذا تعمل؟
+
+Work on one thing
+اعمل على شيء واحد
+
+The phone closes until you’re done. Calls, your Quran and maps still open, and prayer still comes first.
+يُقفل الهاتف حتى تنتهي. وتبقى المكالمات والقرآن والخرائط متاحة، والصلاة أولًا دائمًا.
+
+Close the phone
+أقفل الهاتف
+
+One thing
+شيء واحد
+
+The phone only closes once the prayer lock is on.
+لا يُقفل الهاتف إلا بعد تشغيل قفل الصلاة.
+
+{0} to {1}{2}.{3}
+من {0} إلى {1}{2}.{3}
+
+No maps app could open that.
+لم يستطع أي تطبيق خرائط فتح هذا.
+
+Closes until you’re at {0}
+يُقفل حتى تصل إلى {0}
+
+From when it’s time to leave
+من وقت الخروج
+
+Tap to turn it off
+اضغط لإيقافه
+
+Where is {0}?
+أين {0}؟
+
+When should it close?
+متى يُقفل؟
+
+Every time
+كل مرة
+
+All of them, from now on
+كلها، من الآن فصاعدًا
+
+Just this one
+هذه المرة فقط
+
+Clear just this one
+أزِل هذا فقط
+
+Stays in your calendar, and leaves your day
+يبقى في تقويمك، ويخرج من يومك
+
+Clear every one
+أزِلها كلها
+
+For a class that ended, or one that isn’t yours
+لدرس انتهى، أو درس ليس لك
+
+The phone will close when it’s time to leave.
+سيُقفل الهاتف حين يحين وقت الخروج.
+
+Cleared. That time is open now.
+أُزيل. هذا الوقت فارغ الآن.
+
+Clean out
+ترتيب القائمة
+
+Things that look finished, copied or forgotten. Nothing leaves until you tap it.
+ما يبدو منتهيًا أو مكررًا أو منسيًّا. لا يخرج شيء حتى تضغط عليه.
+
+Nothing looks stale. Your list is clean.
+لا شيء يبدو قديمًا. قائمتك مرتبة.
+
+Keep
+أبقِها
+
+Cleared from your calendar
+أُزيل من تقويمك
+
+Every one
+كلها
+
+Just one
+واحد فقط
+
+Bring back
+أعده
+
+Less: {0}
+أقل: {0}
+
+More: {0}
+أكثر: {0}
+
+{0}. Press and hold for three seconds.
+{0}. اضغط مطولًا ثلاث ثوانٍ.
+
+Your corner
+زاويتك
+
+Now: {0}. {1}
+الآن: {0}. {1}
+
+For now
+لهذا الوقت
+
+Prayers
+الصلوات
+
+Habits
+العادات
+
+Library
+المكتبة
+
+Look back
+وقفة مع النفس
+
+Nights
+الليالي
+
+Last two weeks
+آخر أسبوعين
+
+Set the page you’re on first
+حدّد أولًا الصفحة التي وصلت إليها
+
+From page {0}
+من صفحة {0}
+
+A few minutes, then bed by {0}
+بضع دقائق، ثم إلى النوم الساعة {0}
+
+Look back on the day
+وقفة مع يومك
+
+A line or two is plenty
+يكفي سطر أو سطران
+
+He stayed until sunrise, {0}
+كان النبي صلى الله عليه وسلم يجلس حتى الشروق، {0}
+
+Evening adhkar
+أذكار المساء
+
+Until Maghrib, {0}
+حتى المغرب، {0}
+
+For Friday, before Maghrib
+ليوم الجمعة، قبل المغرب
+
+Yesterday’s {0}
+من الأمس: {0}
+
+You can still make it up
+ما زال بإمكانك تداركه
+
+Tap one to fix how it was logged.
+اضغط على صلاة لتصحيح ما سُجّل.
+
+{0} of {1} sunnah rakat
+السنن الرواتب: {0} من {1} ركعة
+
+A house in Paradise is promised for these twelve
+بيت في الجنة وُعد به من صلاها
+
+Tick them on the day, beside each prayer
+علّم عليها في يومك، بجانب كل صلاة
+
+Qibla
+القبلة
+
+Point the phone and turn
+وجّه الهاتف ودُر
+
+Prayer times and your masjid
+أوقات الصلاة ومسجدك
+
+Make ups
+قضاء الصلوات
+
+Lay the phone flat, away from metal, and turn until the Kaaba is at the top.
+ضع الهاتف مستويًا بعيدًا عن المعادن، ودُر حتى تصبح الكعبة في الأعلى.
+
+{0}° from north, clockwise
+{0}° من الشمال، مع عقارب الساعة
+
+If it drifts, move the phone in a figure eight.
+إن انحرف المؤشر، فحرّك الهاتف على شكل الرقم 8.
+
+This phone has no compass, so use the angle with one you trust.
+لا بوصلة في هذا الهاتف، فاستخدم الدرجة مع بوصلة تثق بها.
+
+Use where I am now
+استخدم مكاني الآن
+
+Otherwise it’s from {0}
+وإلا فالحساب من {0}
+
+the last place it knew
+آخر مكان معروف
+
+Couldn’t tell where you are.
+تعذّر تحديد مكانك.
+
+That’s from right here.
+هذا من مكانك الآن.
+
+Give it the page you’re on, and it keeps your place.
+اكتب الصفحة التي وصلت إليها، ويبقى مكانك محفوظًا.
+
+Set my page
+حدّد صفحتي
+
+Page {0} of {1}{2}
+صفحة {0} من {1}{2}
+
+, at {0}
+، عند {0}
+
+{0} of {1} today
+{0} من {1} اليوم
+
+. That finish date has passed
+. مضى موعد الختم
+
+. Finishes {0}, about {1} after each prayer
+. تختم {0}، بنحو {1} من الصفحات بعد كل صلاة
+
+One page back
+صفحة إلى الوراء
+
+Read {0}
+قرأت {0}
+
+You finished the Quran. Alhamdulillah. Back to page 1.
+ختمت القرآن. الحمد لله. والآن من الصفحة 1.
+
+That’s today’s pages.
+تمت صفحات اليوم.
+
+your Quran app
+تطبيق القرآن
+
+Say which app is your Quran first.
+حدّد تطبيق القرآن أولًا.
+
+Change my place
+غيّر مكاني
+
+Page, surah and ayah
+الصفحة والسورة والآية
+
+Finish by a date
+الختم في تاريخ محدد
+
+Or keep {0} a day
+أو اقرأ {0} كل يوم
+
+Memorizing
+الحفظ
+
+New ayat after Fajr, the hour teachers kept for it
+آيات جديدة بعد الفجر، الوقت الذي خصّه المعلمون للحفظ
+
+Where you are, like 67:1
+أين وصلت، مثل 67:1
+
+New each day, like 5 lines
+الجديد كل يوم، مثل 5 أسطر
+
+What you carry
+محفوظك
+
+Today: {0}
+اليوم: {0}
+
+Mark what you’ve memorized, and it comes around to revise
+علّم على ما حفظته، فيعود إليك للمراجعة
+
+{0} juz
+الأجزاء: {0}
+
+For how you feel
+بحسب ما تشعر به
+
+Surahs to turn to when you’re anxious, grateful or stuck
+سور تلجأ إليها عند القلق أو الشكر أو الحيرة
+
+Tap a juz once when you’re working on it, and again when you know it.
+اضغط على الجزء مرة إن كنت تحفظه الآن، ومرة أخرى إذا أتقنته.
+
+To revise today
+مراجعة اليوم
+
+{0}. {1} around within {2}.
+راجع {0}. وبهذا {1} خلال {2}.
+
+All of it comes
+تمر على محفوظك كله
+
+All {0} juz come
+تمر على أجزائك كلها ({0})
+
+Revised today
+تمت مراجعة اليوم
+
+I revised it
+راجعته
+
+Everything comes around in
+مدة المرور على المحفوظ كله، بالأيام
+
+{0} days
+{0}
+
+Three kinds of revising
+ثلاثة أنواع من المراجعة
+
+How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.
+هكذا تعمل حلقات التحفيظ. وهي طريقة وليست سنّة. والسنّة أن تتعاهد ما حفظت.
+
+New, today
+الجديد، اليوم
+
+Set where you are
+حدّد أين وصلت
+
+Recent, every day
+القريب، كل يوم
+
+The last week of new lines, until they’re firm
+ما حفظته في الأسبوع الأخير، حتى يثبت
+
+Recent
+القريب
+
+What you repeat every day for now
+ما تكرره كل يوم في هذه المدة
+
+Old, in turn
+القديم، بالتناوب
+
+Mark a juz above to start
+علّم على جزء بالأعلى لتبدأ
+
+Madani page, 1 to 604
+صفحة مصحف المدينة، من 1 إلى 604
+
+Surah and ayah, like 2:142
+السورة والآية، مثل 2:142
+
+{0} pages a day
+{0} صفحة في اليوم
+
+Finish by when?
+متى تريد أن تختم؟
+
+The end of this Ramadan
+نهاية رمضان هذا
+
+The end of next Ramadan
+نهاية رمضان القادم
+
+In 30 days
+خلال 30 يومًا
+
+In 3 months
+خلال 3 أشهر
+
+Another date
+تاريخ آخر
+
+No date, just steady
+بلا تاريخ، المهم المداومة
+
+Choose how many pages a day
+اختر عدد الصفحات كل يوم
+
+Pages a day
+الصفحات كل يوم
+
+pages a day
+الصفحات كل يوم
+
+Tap what’s closest. Links that come from the text itself or an authentic report come first, and popular habits are marked as that.
+اضغط على الأقرب إليك. ما دلّ عليه النص نفسه أو حديث ثابت يأتي أولًا، وما اعتاده الناس مكتوب عليه ذلك.
+
+{0}, surah {1}
+سورة {0}، {1}
+
+Small and steady. Missing a day resets nothing.
+قليل دائم. وفوات يوم لا يمحو ما مضى.
+
+From yesterday
+من الأمس
+
+When sleep or pain kept him from the night prayer, he made it up by day. Muslim 746
+كان النبي صلى الله عليه وسلم إذا غلبه نوم أو وجع عن قيام الليل، صلى من النهار. مسلم 746
+
+Made up
+تداركته
+
+Let it go
+اتركه
+
+None yet. Add one that’s small enough for your worst day.
+لا شيء بعد. أضف عادة صغيرة تقدر عليها حتى في أصعب أيامك.
+
+{0}, {1} min
+{0}، {1} د
+
+Change {0}
+تعديل {0}
+
+Kept {0} of the last {1}
+حافظت عليها {0} من آخر {1}
+
+On Fridays: {0}.
+يوم الجمعة: {0}.
+
+Add one from his day
+أضف من الهدي النبوي
+
+Add my own
+أضف عادة من عندي
+
+The days you kept stay yours
+الأيام التي حافظت عليها تبقى لك
+
+{0} is off your habits.
+أُزيل من عاداتك: {0}.
+
+{0} is on your day now.
+في يومك الآن: {0}.
+
+From his day
+من الهدي النبوي
+
+All optional.
+كلها اختيارية.
+
+{0}, {1} min. {2}
+{0}، {1} د. {2}
+
+Fridays
+أيام الجمعة
+
+Like witr before sleep
+مثل الوتر قبل النوم
+
+Your own habit
+عادتك أنت
+
+When does it fit?
+متى تناسبك؟
+
+After Fajr
+بعد الفجر
+
+What your day is built on, in Arabic and English, with where each one is from.
+ما بُني عليه يومك، بنصه العربي ومصدر كل واحد.
+
+, and {0} more
+، و{0} غيرها
+
+Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.
+كل نص منقول من الكتاب المذكور تحته. اطلب من عالم تثق به أن يراجعها قبل أن تعلّمها غيرك.
+
+Make it a habit
+اجعلها عادة
+
+On your day
+في يومك
+
+Only on this phone.
+على هذا الهاتف فقط.
+
+Not these days
+ليس هذه الأيام
+
+{0} of 5{1}
+{0} من 5{1}
+
+, {0} at the masjid
+، منها {0} في المسجد
+
+Things done
+المهام المنجزة
+
+Lost to scrolling
+ضاع في التصفح
+
+An exit takes nothing away from what you kept. It’s here so you can be honest with yourself.
+الخروج لا يُنقص شيئًا مما حافظت عليه. هو هنا لتكون صادقًا مع نفسك.
+
+In your words
+بكلماتك
+
+What went well? What will you do differently tomorrow?
+ما الذي سار جيدًا؟ وما الذي ستغيّره غدًا؟
+
+Keep it
+احفظها
+
+Kept.
+حُفظت.
+
+Before
+ما سبق
+
+Each day is a star with eight points. Every part of it you keep lights one up.
+كل يوم نجمة بثمانية رؤوس. وكل جزء تحافظ عليه من يومك يضيء رأسًا منها.
+
+Your first star starts today.
+نجمتك الأولى تبدأ اليوم.
+
+{0} full, {1} points lit in {2}
+النجوم الكاملة: {0}، والرؤوس المضيئة: {1}، خلال {2}
+
+Read, memorized or revised
+قرأت أو حفظت أو راجعت
+
+Finished something
+أنجزت شيئًا
+
+Time with your family
+وقت مع عائلتك
+
+Family lights up when you tick family time on your day.
+يضيء رأس العائلة حين تعلّم على وقت العائلة في يومك.
+
+Extras you can turn on or leave off. The day works without any of them.
+إضافات تشغّلها أو تتركها. ويومك يعمل بدونها كلها.
+
+Places and focus
+الأماكن والتركيز
+
+Reels, Shorts, sites, and lowering your gaze
+ريلز وشورتس والمواقع وغض البصر
+
+Worship
+العبادة
+
+The sunnahs on your day
+السنن في يومك
+
+The twelve rakat, Duha, witr and the last third
+السنن الرواتب والضحى والوتر والثلث الأخير
+
+Friday extras
+إضافات الجمعة
+
+Ghusl, al-Kahf and salawat
+الغسل والكهف والصلاة على النبي
+
+Ramadan days
+أيام رمضان
+
+Suhoor, iftar and Taraweeh, by the Hijri date
+السحور والإفطار والتراويح، بحسب التاريخ الهجري
+
+Asks now and then if you still have it
+يسألك من حين لآخر إن كنت ما زلت على وضوء
+
+Ask every
+اسأل كل
+
+Count down prayers you missed when you were younger
+عدّ الصلوات التي فاتتك في سنوات مضت، حتى تنتهي منها
+
+Open make ups
+افتح قضاء الصلوات
+
+For women
+للنساء
+
+Days without prayer
+أيام بلا صلاة
+
+For a period, or after birth
+للحيض أو النفاس
+
+Turn strict mode off first, then turn this on.
+يجب إيقاف الوضع الصارم أولًا، ثم تشغيل هذا.
+
+I’m not praying these days
+لا أصلي هذه الأيام
+
+Since {0}. Turn it off when you’re praying again
+منذ {0}. ويُوقَف عند العودة إلى الصلاة
+
+Nothing closes for prayer, no adhan, and nothing counts as missed
+لا يُقفل شيء للصلاة، ولا أذان، ولا تُحسب أي صلاة فائتة
+
+Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.
+تبقى الأذكار والدعاء وبقية اليوم كما هي. وإن كانت البداية أو النهاية في وقت صلاة، فليُسأل من يوثق بعلمه عن قضاء تلك الصلاة، فقد اختلف العلماء في ذلك. وما فات من صيام رمضان يُقضى، أما الصلاة فلا تُقضى. البخاري 321، مسلم 335. ويبقى هذا على هاتفك.
+
+They change as a prayer’s time runs out
+تتغير حين يوشك وقت الصلاة أن ينتهي
+
+Connected to Home Assistant
+متصلة بـ Home Assistant
+
+On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.
+في الشاشة الرئيسية، اضغط مطولًا على مكان فارغ، وابحث في التطبيقات المصغّرة عن Zawiya، لترى الصلاة القادمة بنظرة.
+
+One with each prayer is a fine pace. Steady is the goal, not fast.
+واحدة مع كل صلاة قدر حسن. الهدف المداومة لا السرعة.
+
+How many are there?
+كم عددها؟
+
+An honest estimate is enough. You can change it any time.
+يكفي تقدير صادق. ويمكنك تغييره متى شئت.
+
+Work it out
+احسبها
+
+Bring it from Unload
+أحضرها من Unload
+
+left. {0}
+باقية عليك. وما قضيته: {0}
+
+None yet today
+لا شيء اليوم بعد
+
+With one after each prayer, you’d finish around {0}.
+بواحدة بعد كل صلاة، تنتهي تقريبًا في {0}.
+
+At your pace, {0} a day, you’d finish around {1}.
+بمعدلك الآن، {0} في اليوم، تنتهي تقريبًا في {1}.
+
+{0} make ups prayed today
+ما قضيته اليوم من {0}
+
+The number between the buttons is how many you made up today.
+الرقم بين الزرين هو عدد ما قضيته اليوم.
+
+Change how many are left
+غيّر العدد الباقي
+
+About how long did you miss?
+كم المدة التي فاتتك تقريبًا؟
+
+It sets the same number for each of the five. You can fix one prayer on its own below.
+يضع العدد نفسه لكل من الصلوات الخمس. ويمكنك تعديل صلاة وحدها بالأسفل.
+
+Years
+السنوات
+
+Months
+الأشهر
+
+{0} of each, {1} in all
+{0} من كل صلاة، والمجموع {1}
+
+Set them all
+اعتمدها كلها
+
+Set them one by one
+أحددها واحدة واحدة
+
+How many are left?
+كم بقي؟
+
+Juz {0}, {1}
+الجزء {0}، {1}
+
+working on it
+قيد الحفظ
+
+not yet
+ليس بعد
+
+Compass. The qibla is {0} degrees from north
+بوصلة. القبلة على {0} درجة من الشمال
+
+Sunan Abi Dawud
+سنن أبي داود
+
+Jami at-Tirmidhi
+جامع الترمذي
+
+Sunan an-Nasa’i
+سنن النسائي
+
+Sunan Ibn Majah
+سنن ابن ماجه
+
+Bukhari
+البخاري
+
+Muslim
+مسلم
+
+Abu Dawud
+أبو داود
+
+Tirmidhi
+الترمذي
+
+Nasa’i
+النسائي
+
+Ibn Majah
+ابن ماجه
+
+Ahmad
+أحمد
+
+al-Tabarani
+الطبراني
+
+Surah
+سورة
+
+Agreed upon
+متفق عليه
+
+Both al-Bukhari and Muslim have it. That’s the strongest a hadith gets.
+رواه البخاري ومسلم كلاهما، وهذه أعلى درجات الصحة.
+
+Al-Bukhari has it in his Sahih, which scholars hold as the most authentic book after the Quran.
+رواه البخاري في صحيحه، وهو عند العلماء أصح كتاب بعد القرآن.
+
+Muslim has it in his Sahih, which scholars hold as the most authentic collection after al-Bukhari’s.
+رواه مسلم في صحيحه، وهو عند العلماء أصح كتب الحديث بعد صحيح البخاري.
+
+Authentic
+ثابت
+
+It isn’t in the two Sahihs. The scholars named below checked it, and each of them accepts it.
+ليس في الصحيحين. وقد نظر فيه العلماء المذكورون أدناه، وكلهم يقبله.
+
+Scholars differ
+اختلف فيه العلماء
+
+Some accept it and some call it weak. Who said what is below.
+قبله بعضهم وضعّفه بعضهم. وتجد أدناه مَن قال ماذا.
+
+Abdullah ibn Khubayb
+عبد الله بن خبيب رضي الله عنه
+
+Sunan Abi Dawud 5082, in its book of Manners
+سنن أبي داود 5082، كتاب الأدب
+
+Jami at-Tirmidhi 3575
+جامع الترمذي 3575
+
+Sunan an-Nasa’i 5428
+سنن النسائي 5428
+
+An-Nawawi chose it for Riyad as-Salihin
+اختاره النووي في رياض الصالحين
+
+At-Tirmidhi
+الترمذي
+
+Hasan sahih, good to authentic
+حسن صحيح
+
+Al-Albani
+الألباني
+
+Hasan, good
+حسن
+
+Shuayb al-Arna’ut
+شعيب الأرناؤوط
+
+Zubair Ali Zai
+زبير علي زئي
+
+Its chain is hasan
+إسناده حسن
+
+They are enough for you against everything.
+«تَكْفِيكَ مِنْ كُلِّ شَيْءٍ»
+
+Ubayy ibn Ka’b, one of the best reciters among the companions
+أُبيّ بن كعب رضي الله عنه، من أقرأ الصحابة للقرآن
+
+As-Sunan al-Kubra of an-Nasa’i 10730
+السنن الكبرى للنسائي 10730
+
+Sahih Ibn Hibban 784
+صحيح ابن حبان 784
+
+Al-Mu’jam al-Kabir of at-Tabarani 541
+المعجم الكبير للطبراني 541
+
+Al-Mustadrak of al-Hakim 2064
+المستدرك للحاكم 2064
+
+Al-Hakim
+الحاكم
+
+Its chain is sahih
+إسناده صحيح
+
+Al-Mundhiri
+المنذري
+
+At-Tabarani’s chain is good
+إسناد الطبراني جيد
+
+Sahih, authentic
+صحيح
+
+Safe from the jinn until evening, and until morning if you say it in the evening.
+«مَنْ قَالَهَا حِينَ يُمْسِي أُجِيرَ مِنَّا حَتَّى يُصْبِحَ، وَمَنْ قَالَهَا حِينَ يُصْبِحُ أُجِيرَ مِنَّا حَتَّى يُمْسِيَ» أي من الجن.
+
+The wording here is at-Tabarani’s. Some researchers have questioned a link in its chain.
+اللفظ هنا للطبراني. وتكلّم بعض الباحثين في موضع من إسناده.
+
+Abdullah ibn Mas’ud, one of the first to accept Islam
+عبد الله بن مسعود رضي الله عنه، من السابقين إلى الإسلام
+
+Sahih Muslim 2723, in its book of Remembrance and Supplication
+صحيح مسلم 2723، كتاب الذكر والدعاء
+
+Sunan Abi Dawud 5071
+سنن أبي داود 5071
+
+Jami at-Tirmidhi 3390
+جامع الترمذي 3390
+
+The hadith gives the evening words in full and says he said the same in the morning. The morning version here is that text with “day” in place of “night”, the way the books of adhkar print it.
+ورد لفظ المساء في الحديث كاملًا، وفيه أنه كان يقول مثل ذلك في الصباح. ولفظ الصباح هنا هو النص نفسه، وفيه «اليوم» مكان «الليلة»، كما تورده كتب الأذكار.
+
+Abu Hurayrah, who passed on more hadith than any other companion
+أبو هريرة رضي الله عنه، أكثر الصحابة رواية للحديث
+
+Sunan Abi Dawud 5068, in its book of Manners
+سنن أبي داود 5068، كتاب الأدب
+
+Jami at-Tirmidhi 3391
+جامع الترمذي 3391
+
+Sunan Ibn Majah 3868
+سنن ابن ماجه 3868
+
+Al-Adab al-Mufrad of al-Bukhari 1199
+الأدب المفرد للبخاري 1199
+
+The reports differ slightly on the last words. The evening words here are from Ibn Majah and al-Adab al-Mufrad, which end “and to You is the return”.
+تختلف الروايات قليلًا في آخره. ولفظ المساء هنا من ابن ماجه والأدب المفرد، وآخره «وإليك المصير».
+
+Shaddad ibn Aws
+شداد بن أوس رضي الله عنه
+
+Sahih al-Bukhari 6306, in its book of Supplications
+صحيح البخاري 6306، كتاب الدعوات
+
+Jami at-Tirmidhi 3393
+جامع الترمذي 3393
+
+Sunan an-Nasa’i 5522
+سنن النسائي 5522
+
+Al-Adab al-Mufrad of al-Bukhari
+الأدب المفرد للبخاري
+
+Say it with certainty, and if you die that day or that night, you are among the people of Paradise.
+«وَمَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا، فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ، فَهُوَ مِنْ أَهْلِ الْجَنَّةِ، وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهْوَ مُوقِنٌ بِهَا، فَمَاتَ قَبْلَ أَنْ يُصْبِحَ، فَهْوَ مِنْ أَهْلِ الْجَنَّةِ»
+
+Abdullah ibn Umar
+عبد الله بن عمر رضي الله عنهما
+
+Sunan Abi Dawud 5074, in its book of Manners
+سنن أبي داود 5074، كتاب الأدب
+
+Sunan Ibn Majah 3871
+سنن ابن ماجه 3871
+
+He never missed these words, morning or evening.
+«لَمْ يَكُنْ رَسُولُ اللَّهِ صلى الله عليه وسلم يَدَعُ هَؤُلَاءِ الدَّعَوَاتِ حِينَ يُمْسِي وَحِينَ يُصْبِحُ»
+
+Jami at-Tirmidhi 3392, in its book of Supplications
+جامع الترمذي 3392، كتاب الدعوات
+
+Sunan Abi Dawud 5067
+سنن أبي داود 5067
+
+The words he gave Abu Bakr to say every day.
+«قُلْهُ إِذَا أَصْبَحْتَ وَإِذَا أَمْسَيْتَ وَإِذَا أَخَذْتَ مَضْجَعَكَ»
+
+Uthman ibn Affan, the third caliph
+عثمان بن عفان رضي الله عنه، ثالث الخلفاء الراشدين
+
+Jami at-Tirmidhi 3388, in its book of Supplications
+جامع الترمذي 3388، كتاب الدعوات
+
+Sunan Abi Dawud 5088
+سنن أبي داود 5088
+
+Sunan Ibn Majah 3869
+سنن ابن ماجه 3869
+
+Musnad Ahmad 446
+مسند أحمد 446
+
+Nothing will harm you that day or that night.
+«مَا مِنْ عَبْدٍ يَقُولُ فِي صَبَاحِ كُلِّ يَوْمٍ وَمَسَاءِ كُلِّ لَيْلَةٍ بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ ثَلَاثَ مَرَّاتٍ فَيَضُرُّهُ شَيْءٌ»
+
+Abd ar-Rahman ibn Abza
+عبد الرحمن بن أبزى رضي الله عنه
+
+Musnad Ahmad 15363
+مسند أحمد 15363
+
+As-Sunan al-Kubra of an-Nasa’i 10175
+السنن الكبرى للنسائي 10175
+
+Sunan ad-Darimi
+سنن الدارمي
+
+In the evening, the books of adhkar begin it “We have reached the evening”.
+في المساء تبدأ في كتب الأذكار بـ«أمسينا».
+
+Anas ibn Malik, who served him for ten years
+أنس بن مالك رضي الله عنه، خدم النبي صلى الله عليه وسلم عشر سنين
+
+As-Sunan al-Kubra of an-Nasa’i 10330
+السنن الكبرى للنسائي 10330
+
+Al-Mustadrak of al-Hakim
+المستدرك للحاكم
+
+Musnad al-Bazzar 6368
+مسند البزار 6368
+
+His own advice to his daughter Fatimah.
+«مَا يَمْنَعُكِ أَنْ تَسْمَعِي مَا أُوصِيكِ بِهِ؟»
+
+Juwayriyah bint al-Harith, his wife
+جويرية بنت الحارث رضي الله عنها، زوج النبي صلى الله عليه وسلم
+
+Sahih Muslim 2726, in its book of Remembrance and Supplication
+صحيح مسلم 2726، كتاب الذكر والدعاء
+
+Sunan Abi Dawud 1503
+سنن أبي داود 1503
+
+Jami at-Tirmidhi 3555
+جامع الترمذي 3555
+
+Sunan an-Nasa’i 1352
+سنن النسائي 1352
+
+Sunan Ibn Majah 3808
+سنن ابن ماجه 3808
+
+Four phrases that outweigh a whole morning of dhikr.
+«لَقَدْ قُلْتُ بَعْدَكِ أَرْبَعَ كَلِمَاتٍ ثَلَاثَ مَرَّاتٍ لَوْ وُزِنَتْ بِمَا قُلْتِ مُنْذُ الْيَوْمِ لَوَزَنَتْهُنَّ»
+
+Sahih Muslim 2692, in its book of Remembrance and Supplication
+صحيح مسلم 2692، كتاب الذكر والدعاء
+
+Sunan Abi Dawud 5091
+سنن أبي داود 5091
+
+Jami at-Tirmidhi 3469
+جامع الترمذي 3469
+
+No one brings anything better on the Day of Resurrection, except someone who said the same or more.
+«لَمْ يَأْتِ أَحَدٌ يَوْمَ الْقِيَامَةِ بِأَفْضَلَ مِمَّا جَاءَ بِهِ إِلَّا أَحَدٌ قَالَ مِثْلَ مَا قَالَ أَوْ زَادَ عَلَيْهِ»
+
+Sahih al-Bukhari 6405, in its book of Supplications
+صحيح البخاري 6405، كتاب الدعوات
+
+Sahih Muslim 2691
+صحيح مسلم 2691
+
+Sins taken away, even if they are like the foam of the sea.
+«حُطَّتْ خَطَايَاهُ، وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ»
+
+Sahih al-Bukhari 3293, in its book of The Beginning of Creation
+صحيح البخاري 3293، كتاب بدء الخلق
+
+Jami at-Tirmidhi 3468
+جامع الترمذي 3468
+
+Sunan Ibn Majah 3798
+سنن ابن ماجه 3798
+
+A hundred in a day: like freeing ten slaves, a hundred good deeds written, a hundred bad deeds wiped away, and a shield from Shaytan until evening.
+«فِي يَوْمٍ مِائَةَ مَرَّةٍ، كَانَتْ لَهُ عَدْلَ عَشْرِ رِقَابٍ، وَكُتِبَتْ لَهُ مِائَةُ حَسَنَةٍ، وَمُحِيَتْ عَنْهُ مِائَةُ سَيِّئَةٍ، وَكَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ يَوْمَهُ ذَلِكَ حَتَّى يُمْسِيَ»
+
+Ten times is worth freeing four people from the children of Ismail, Sahih Muslim 2693, and al-Bukhari 6404 has it too.
+ومن قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل، صحيح مسلم 2693، وهو عند البخاري 6404 أيضًا.
+
+Abu Ayyash az-Zuraqi
+أبو عياش الزرقي رضي الله عنه
+
+Sunan Abi Dawud 5077, in its book of Manners
+سنن أبي داود 5077، كتاب الأدب
+
+Sunan Ibn Majah 3867
+سنن ابن ماجه 3867
+
+Said once: ten good deeds, ten bad deeds taken away, ten ranks, and shelter from Shaytan until evening.
+«كَانَ لَهُ عِدْلُ رَقَبَةٍ مِنْ وَلَدِ إِسْمَاعِيلَ وَكُتِبَ لَهُ عَشْرُ حَسَنَاتٍ وَحُطَّ عَنْهُ عَشْرُ سَيِّئَاتٍ وَرُفِعَ لَهُ عَشْرُ دَرَجَاتٍ وَكَانَ فِي حِرْزٍ مِنَ الشَّيْطَانِ حَتَّى يُمْسِيَ»
+
+Al-Agharr al-Muzani
+الأغر المزني رضي الله عنه
+
+Sahih Muslim 2702, in its book of Remembrance and Supplication
+صحيح مسلم 2702، كتاب الذكر والدعاء
+
+What he did himself, every day.
+«فَإِنِّي أَتُوبُ فِي الْيَوْمِ إِلَيْهِ مِائَةَ مَرَّةٍ»
+
+Sahih al-Bukhari 6307, in its book of Supplications
+صحيح البخاري 6307، كتاب الدعوات
+
+Sahih Muslim 2709, in its book of Remembrance and Supplication
+صحيح مسلم 2709، كتاب الذكر والدعاء
+
+Sunan Abi Dawud 3898
+سنن أبي داود 3898
+
+Sunan Ibn Majah 3518
+سنن ابن ماجه 3518
+
+Nothing that stings will harm you that night.
+«أَمَا لَوْ قُلْتَ حِينَ أَمْسَيْتَ أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ لَمْ تَضُرُّكَ»
+
+Jami at-Tirmidhi 3604, in its book of Supplications
+جامع الترمذي 3604، كتاب الدعوات
+
+This is where the three times comes from.
+من هنا جاء قولها ثلاث مرات.
+
+Thawban, whom he freed and who stayed with him
+ثوبان رضي الله عنه، مولى النبي صلى الله عليه وسلم، وكان ملازمًا له
+
+Jami at-Tirmidhi 3389, in its book of Supplications
+جامع الترمذي 3389، كتاب الدعوات
+
+Sunan Abi Dawud 5072
+سنن أبي داود 5072
+
+Sunan Ibn Majah 3870
+سنن ابن ماجه 3870
+
+Musnad Ahmad 18967
+مسند أحمد 18967
+
+Hasan gharib, good through one route
+حسن غريب
+
+Daif, weak
+ضعيف
+
+Allah will please you.
+«كَانَ حَقًّا عَلَى اللَّهِ أَنْ يُرْضِيَهُ»
+
+Ibn Baz called it hasan, and it’s three times in Musnad Ahmad. The words themselves are sound without a set time: whoever says them, Paradise is due to him, Abu Dawud 1529, sahih.
+حسّنه ابن باز، وهو في مسند أحمد ثلاث مرات. والألفاظ نفسها ثابتة بلا وقت محدد: من قالها وجبت له الجنة، أبو داود 1529، صحيح.
+
+Abu Bakrah
+أبو بكرة رضي الله عنه
+
+Sunan Abi Dawud 5090, in its book of Manners
+سنن أبي داود 5090، كتاب الأدب
+
+Al-Adab al-Mufrad of al-Bukhari 701
+الأدب المفرد للبخاري 701
+
+Musnad Ahmad 20430
+مسند أحمد 20430
+
+Ibn Baz called its chain hasan.
+حسّن ابن باز إسناده.
+
+Sunan Abi Dawud 5069, in its book of Manners
+سنن أبي داود 5069، كتاب الأدب
+
+Sunan Abi Dawud 5078
+سنن أبي داود 5078
+
+Four times frees you from the Fire.
+«فَإِنْ قَالَهَا أَرْبَعًا أَعْتَقَهُ اللَّهُ مِنَ النَّارِ»
+
+Ibn Baz called the chains of Abu Dawud and an-Nasa’i hasan. The words “alone, without partner” come from the other report, Abu Dawud 5078.
+حسّن ابن باز إسنادي أبي داود والنسائي. وعبارة «وحدك لا شريك لك» من الرواية الأخرى، أبو داود 5078.
+
+Abdullah ibn Ghannam al-Bayadi
+عبد الله بن غنام البياضي رضي الله عنه
+
+Sunan Abi Dawud 5073, in its book of Manners
+سنن أبي داود 5073، كتاب الأدب
+
+The thanks you owe for the whole day.
+«فَقَدْ أَدَّى شُكْرَ يَوْمِهِ»
+
+Ibn Baz called its chain hasan. The three gradings listed all call it weak.
+حسّن ابن باز إسناده. والأحكام الثلاثة المذكورة كلها تضعّفه.
+
+Abu ad-Darda, in his own words
+أبو الدرداء رضي الله عنه، من قوله هو
+
+Sunan Abi Dawud 5081, in its book of Manners
+سنن أبي داود 5081، كتاب الأدب
+
+Mawdu, rejected
+موضوع
+
+Allah is enough for you in whatever worries you.
+«كَفَاهُ اللَّهُ مَا أَهَمَّهُ»
+
+These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
+هذا من كلام الصحابي، لا من كلام النبي صلى الله عليه وسلم. وقبل محققو زاد المعاد إسناده إليه، وحكم الألباني على هذا اللفظ بالوضع. وألفاظ الذكر من القرآن 9:129.
+
+Abu Malik al-Ash’ari
+أبو مالك الأشعري رضي الله عنه
+
+Sunan Abi Dawud 5084, in its book of Manners
+سنن أبي داود 5084، كتاب الأدب
+
+The editors of Zad al-Ma’ad called its chain hasan.
+حسّن محققو زاد المعاد إسناده.
+
+Umm Salamah, his wife
+أم سلمة رضي الله عنها، زوج النبي صلى الله عليه وسلم
+
+Sunan Ibn Majah 925, in its book of Establishing the Prayer
+سنن ابن ماجه 925، كتاب إقامة الصلاة
+
+The man who told it from Umm Salamah isn’t named, which is why some call it weak. The editors of Zad al-Ma’ad called it hasan.
+الراوي عن أم سلمة رضي الله عنها لم يُسمَّ، ولهذا ضعّفه بعضهم. وحسّنه محققو زاد المعاد.
+
+Abu ad-Darda
+أبو الدرداء رضي الله عنه
+
+At-Tabarani
+الطبراني
+
+Al-Haythami
+الهيثمي
+
+One of its two chains is good
+أحد إسناديه جيد
+
+Accepted it first, then called it weak
+قبله أولًا ثم ضعّفه
+
+His intercession on the Day of Resurrection.
+«أَدْرَكَتْهُ شَفَاعَتِي يَوْمَ الْقِيَامَةِ»
+
+Sending blessings on him at any time is sound and rewarded ten times over, Sahih Muslim 408.
+الصلاة على النبي صلى الله عليه وسلم ثابتة في كل وقت، ومن صلى عليه مرة صلى الله عليه بها عشرًا، صحيح مسلم 408.
+
+Muslim ibn al-Harith at-Tamimi
+مسلم بن الحارث التميمي رضي الله عنه
+
+Sunan Abi Dawud 5079, in its book of Manners
+سنن أبي داود 5079، كتاب الأدب
+
+If you die that day or night, protection from the Fire is written for you.
+«فَإِنَّكَ إِذَا قُلْتَ ذَلِكَ ثُمَّ مِتَّ فِي لَيْلَتِكَ كُتِبَ لَكَ جِوَارٌ مِنْهَا وَإِذَا صَلَّيْتَ الصُّبْحَ فَقُلْ كَذَلِكَ فَإِنَّكَ إِنْ مِتَّ فِي يَوْمِكَ كُتِبَ لَكَ جِوَارٌ مِنْهَا»
+
+Ibn Hajar called it hasan.
+حسّنه ابن حجر.
+
+Jabir ibn Abdullah
+جابر بن عبد الله رضي الله عنهما
+
+Jami at-Tirmidhi 3404, in its book of Supplications
+جامع الترمذي 3404، كتاب الدعوات
+
+Jami at-Tirmidhi 2892
+جامع الترمذي 2892
+
+That al-Mulk intercedes for the one who recites it is a separate report, Tirmidhi 2891, which is hasan.
+شفاعة سورة الملك لقارئها حديث آخر، الترمذي 2891، وهو حسن.
+
+Sahih Muslim 591, in its book of Mosques and Places of Prayer
+صحيح مسلم 591، كتاب المساجد ومواضع الصلاة
+
+Sunan Abi Dawud 1513
+سنن أبي داود 1513
+
+Jami at-Tirmidhi 300
+جامع الترمذي 300
+
+Sunan an-Nasa’i 1337
+سنن النسائي 1337
+
+Sunan Ibn Majah 928
+سنن ابن ماجه 928
+
+The first thing he said when his prayer ended.
+«كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا انْصَرَفَ مِنْ صَلَاتِهِ اسْتَغْفَرَ ثَلَاثًا»
+
+Al-Mughirah ibn Shu’bah
+المغيرة بن شعبة رضي الله عنه
+
+Sahih al-Bukhari 844, in its book of Call to Prayer
+صحيح البخاري 844، كتاب الأذان
+
+Sahih Muslim 593
+صحيح مسلم 593
+
+Sunan an-Nasa’i 1341
+سنن النسائي 1341
+
+Abdullah ibn az-Zubayr
+عبد الله بن الزبير رضي الله عنهما
+
+Sahih Muslim 594, in its book of Mosques and Places of Prayer
+صحيح مسلم 594، كتاب المساجد ومواضع الصلاة
+
+Sunan an-Nasa’i 1340
+سنن النسائي 1340
+
+Sahih Muslim 597, in its book of Mosques and Places of Prayer
+صحيح مسلم 597، كتاب المساجد ومواضع الصلاة
+
+Your sins are forgiven, even if they are like the foam of the sea.
+«غُفِرَتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ»
+
+Other counts are authentic too: Allahu akbar 34 times, Muslim 596. Ten of each, al-Bukhari 6329. Twenty five of each with la ilaha illallah, an-Nasa’i 1350.
+وثبتت أعداد أخرى: التكبير 34 مرة، مسلم 596. وعشر من كل منها، البخاري 6329. وخمس وعشرون من كل منها ومن «لا إله إلا الله»، النسائي 1350.
+
+Abu Umamah al-Bahili
+أبو أمامة الباهلي رضي الله عنه
+
+As-Sunan al-Kubra of an-Nasa’i 9848
+السنن الكبرى للنسائي 9848
+
+Al-Mu’jam al-Kabir of at-Tabarani 7532
+المعجم الكبير للطبراني 7532
+
+Ibn Hajar chose it for Bulugh al-Maram
+اختاره ابن حجر في بلوغ المرام
+
+Ibn Hibban
+ابن حبان
+
+Ibn Baz
+ابن باز
+
+No harm in it
+لا بأس به
+
+Nothing stands between you and Paradise but death.
+«لَمْ يَمْنَعْهُ مِنْ دُخُولِ الْجَنَّةِ إِلَّا أَنْ يَمُوتَ»
+
+Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
+أورده ابن الجوزي في الموضوعات، وخالفه في ذلك علماء بعده.
+
+Uqbah ibn Amir
+عقبة بن عامر رضي الله عنه
+
+Sunan Abi Dawud 1523, in its book of Witr
+سنن أبي داود 1523، كتاب الوتر
+
+Sunan an-Nasa’i 1336
+سنن النسائي 1336
+
+Jami at-Tirmidhi 2903
+جامع الترمذي 2903
+
+He told a companion to do this after every prayer.
+«أَمَرَنِي رَسُولُ اللَّهِ صلى الله عليه وسلم أَنْ أَقْرَأَ بِالْمُعَوِّذَاتِ دُبُرَ كُلِّ صَلَاةٍ»
+
+Once after each prayer. Ibn Baz taught to say the three surahs three times after Fajr and Maghrib, because of the morning and evening hadith.
+مرة بعد كل صلاة. وكان ابن باز يعلّم قراءة السور الثلاث ثلاث مرات بعد الفجر والمغرب، لحديث الصباح والمساء.
+
+Mu’adh ibn Jabal
+معاذ بن جبل رضي الله عنه
+
+Sunan Abi Dawud 1522, in its book of Witr
+سنن أبي داود 1522، كتاب الوتر
+
+Sunan an-Nasa’i 1303
+سنن النسائي 1303
+
+Ibn Hajar called its chain strong in Bulugh al-Maram
+قوّى ابن حجر إسناده في بلوغ المرام
+
+His parting advice to someone he told, by Allah, I love you.
+«يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ»
+
+Scholars differ on its place. Ibn Taymiyyah and Ibn Uthaymin put it just before the salam. Ibn Baz preferred that too, and saw no harm in saying it after.
+اختلف العلماء في موضعه. فجعله ابن تيمية وابن عثيمين قبيل السلام. واختار ذلك ابن باز أيضًا، ولم ير بأسًا بقوله بعد السلام.
+
+Al-Bara ibn Azib
+البراء بن عازب رضي الله عنهما
+
+Sahih Muslim 709, in its book of The Prayer of Travelers
+صحيح مسلم 709، كتاب صلاة المسافرين
+
+Abu Ayyub al-Ansari, who the Prophet ﷺ stayed with when he came to Madinah
+أبو أيوب الأنصاري رضي الله عنه، نزل النبي صلى الله عليه وسلم في بيته حين قدم المدينة
+
+Musnad Ahmad 23518
+مسند أحمد 23518
+
+As-Sunan al-Kubra of an-Nasa’i
+السنن الكبرى للنسائي
+
+Sahih Ibn Hibban
+صحيح ابن حبان
+
+Established after Fajr and Maghrib
+ثابت بعد الفجر والمغرب
+
+Like freeing four people, and a guard from Shaytan until evening. After Maghrib, the same until morning.
+«كُنَّ كَعَدْلِ أَرْبَعِ رِقَابٍ، وَكُتِبَ لَهُ بِهِنَّ عَشْرُ حَسَنَاتٍ، وَمُحِيَ عَنْهُ بِهِنَّ عَشْرُ سَيِّئَاتٍ، وَرُفِعَ لَهُ بِهِنَّ عَشْرُ دَرَجَاتٍ، وَكُنَّ لَهُ حَرَسًا مِنَ الشَّيْطَانِ حَتَّى يُمْسِيَ، وَإِذَا قَالَهَا بَعْدَ الْمَغْرِبِ فَمِثْلُ ذَلِكَ»
+
+Only these two prayers have it. Some reports add “He gives life and causes death”, which is how it’s written on the card.
+هذا لهاتين الصلاتين فقط. وتزيد بعض الروايات «يحيي ويميت»، وبهذه الزيادة كُتب في البطاقة.
+
+Umarah ibn Shabib as-Saba’i
+عمارة بن شبيب السبئي
+
+Jami at-Tirmidhi 3534, in its book of Supplications
+جامع الترمذي 3534، كتاب الدعوات
+
+Guards from Allah who protect you from Shaytan until morning.
+«بَعَثَ اللَّهُ لَهُ مَسْلَحَةً يَحْفَظُونَهُ مِنَ الشَّيْطَانِ حَتَّى يُصْبِحَ»
+
+At-Tirmidhi says he doesn’t know of Umarah hearing it from the Prophet himself. Abu Dharr has it after Fajr, Tirmidhi 3474. At-Tirmidhi accepted that one and al-Albani called it weak, so the report above is the stronger one for Fajr.
+ذكر الترمذي أنه لا يعرف لعمارة سماعًا من النبي صلى الله عليه وسلم. وهو عن أبي ذر رضي الله عنه بعد الفجر، الترمذي 3474. وقد قبله الترمذي وضعّفه الألباني، فالحديث الذي فوق هذا أقوى منه في الفجر.
+
+Aishah, his wife
+عائشة رضي الله عنها، زوج النبي صلى الله عليه وسلم
+
+Sahih al-Bukhari 5017, in its book of Virtues of the Quran
+صحيح البخاري 5017، كتاب فضائل القرآن
+
+Sunan Abi Dawud 5056
+سنن أبي داود 5056
+
+Jami at-Tirmidhi 3402
+جامع الترمذي 3402
+
+What he did every night of his life.
+«كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ»
+
+Sahih al-Bukhari 2311, in its book of Representation
+صحيح البخاري 2311، كتاب الوكالة
+
+Sahih al-Bukhari 3275 and 5010
+صحيح البخاري 3275 و5010
+
+A guard from Allah stays with you, and no shaytan comes near you until morning.
+«لَنْ يَزَالَ عَلَيْكَ مِنَ اللَّهِ حَافِظٌ وَلَا يَقْرَبَنَّكَ شَيْطَانٌ حَتَّى تُصْبِحَ»
+
+Abu Mas’ud al-Badri
+أبو مسعود البدري رضي الله عنه
+
+Sahih al-Bukhari 5009, in its book of Virtues of the Quran
+صحيح البخاري 5009، كتاب فضائل القرآن
+
+Sahih Muslim 807
+صحيح مسلم 807
+
+Sunan Abi Dawud 1397
+سنن أبي داود 1397
+
+Jami at-Tirmidhi 2881
+جامع الترمذي 2881
+
+Sunan Ibn Majah 1369
+سنن ابن ماجه 1369
+
+They are enough for you that night.
+«مَنْ قَرَأَ بِالآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ»
+
+Any time in the night, not only at bedtime.
+في أي وقت من الليل، لا عند النوم فقط.
+
+Sahih al-Bukhari 6320, in its book of Supplications
+صحيح البخاري 6320، كتاب الدعوات
+
+Sahih Muslim 2714
+صحيح مسلم 2714
+
+Sunan Abi Dawud 5050
+سنن أبي داود 5050
+
+Jami at-Tirmidhi 3401
+جامع الترمذي 3401
+
+Sunan Ibn Majah 3874
+سنن ابن ماجه 3874
+
+Sahih Muslim 2712, in its book of Remembrance and Supplication
+صحيح مسلم 2712، كتاب الذكر والدعاء
+
+Hafsah, his wife
+حفصة رضي الله عنها، زوج النبي صلى الله عليه وسلم
+
+Sunan Abi Dawud 5045, in its book of Manners
+سنن أبي داود 5045، كتاب الأدب
+
+Jami at-Tirmidhi 3398
+جامع الترمذي 3398
+
+Sunan Ibn Majah 3877
+سنن ابن ماجه 3877
+
+Sahih, through other reports
+صحيح لغيره
+
+Hudhayfah ibn al-Yaman
+حذيفة بن اليمان رضي الله عنهما
+
+Sahih al-Bukhari 6324, in its book of Supplications
+صحيح البخاري 6324، كتاب الدعوات
+
+Jami at-Tirmidhi 3417
+جامع الترمذي 3417
+
+Sahih Muslim 2711 has it from al-Bara ibn Azib
+وهو في صحيح مسلم 2711 عن البراء بن عازب
+
+Ali ibn Abi Talib, his cousin and son in law
+علي بن أبي طالب رضي الله عنه، ابن عم النبي صلى الله عليه وسلم وزوج ابنته فاطمة
+
+Sahih al-Bukhari 5361, in its book of Supporting the Family
+صحيح البخاري 5361، كتاب النفقات
+
+Sahih Muslim 2727
+صحيح مسلم 2727
+
+Sunan Abi Dawud 5062
+سنن أبي داود 5062
+
+Better for you than having someone to help with the work.
+«فَهْوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ»
+
+Ali said he never missed it from that night on, not even on the night of the battle of Siffin, Sahih Muslim 2727.
+قال علي رضي الله عنه إنه لم يتركه منذ تلك الليلة، ولا ليلة صفين، صحيح مسلم 2727.
+
+Sahih Muslim 2713, in its book of Remembrance and Supplication
+صحيح مسلم 2713، كتاب الذكر والدعاء
+
+Sunan Abi Dawud 5051
+سنن أبي داود 5051
+
+Jami at-Tirmidhi 3400
+جامع الترمذي 3400
+
+Sunan Ibn Majah 3873
+سنن ابن ماجه 3873
+
+Sahih Muslim 2715, in its book of Remembrance and Supplication
+صحيح مسلم 2715، كتاب الذكر والدعاء
+
+Sunan Abi Dawud 5053
+سنن أبي داود 5053
+
+Jami at-Tirmidhi 3396
+جامع الترمذي 3396
+
+Nawfal al-Ashja’i
+نوفل الأشجعي رضي الله عنه
+
+Sunan Abi Dawud 5055, in its book of Manners
+سنن أبي داود 5055، كتاب الأدب
+
+Jami at-Tirmidhi 3403
+جامع الترمذي 3403
+
+It frees you from shirk.
+«فَإِنَّهَا بَرَاءَةٌ مِنَ الشِّرْكِ»
+
+At-Tirmidhi notes that its narrators passed the chain on in different ways.
+ذكر الترمذي أن رواته اختلفوا في إسناده.
+
+Sahih al-Bukhari 6311, in its book of Supplications
+صحيح البخاري 6311، كتاب الدعوات
+
+Sahih Muslim 2710
+صحيح مسلم 2710
+
+Sunan Abi Dawud 5046
+سنن أبي داود 5046
+
+Jami at-Tirmidhi 3394
+جامع الترمذي 3394
+
+If you die that night, you die on the natural way of Islam.
+«فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ»
+
+Sahih al-Bukhari 6312, in its book of Supplications
+صحيح البخاري 6312، كتاب الدعوات
+
+Sunan Abi Dawud 5049
+سنن أبي داود 5049
+
+Sunan Ibn Majah 3880
+سنن ابن ماجه 3880
+
+Uqbah ibn Amir, who heard it from Umar
+عقبة بن عامر رضي الله عنه، وسمعه من عمر رضي الله عنه
+
+Sahih Muslim 234, in its book of Purification
+صحيح مسلم 234، كتاب الطهارة
+
+Sunan Abi Dawud 169
+سنن أبي داود 169
+
+Sunan an-Nasa’i 148
+سنن النسائي 148
+
+Sunan Ibn Majah 470
+سنن ابن ماجه 470
+
+The eight gates of Paradise are opened for you.
+«فُتِحَتْ لَهُ أَبْوَابُ الْجَنَّةِ الثَّمَانِيَةُ يَدْخُلُ مِنْ أَيِّهَا شَاءَ»
+
+Abdullah ibn Abbas, his young cousin
+عبد الله بن عباس رضي الله عنهما، ابن عم النبي صلى الله عليه وسلم
+
+Sahih al-Bukhari 6316, in its book of Supplications
+صحيح البخاري 6316، كتاب الدعوات
+
+Sahih Muslim 763
+صحيح مسلم 763
+
+Sunan Abi Dawud 1353
+سنن أبي داود 1353
+
+Sunan an-Nasa’i 1121
+سنن النسائي 1121
+
+The English here is shortened. The Arabic is whole. One of Muslim’s reports has him saying it on his way out to the prayer.
+النص هنا كامل. وفي إحدى روايات مسلم أنه قاله وهو خارج إلى الصلاة.
+
+Abu Humayd, or Abu Usayd
+أبو حميد، أو أبو أسيد، رضي الله عنهما
+
+Sahih Muslim 713, in its book of The Prayer of Travelers
+صحيح مسلم 713، كتاب صلاة المسافرين
+
+Sunan Abi Dawud 465
+سنن أبي داود 465
+
+Sunan an-Nasa’i 729
+سنن النسائي 729
+
+Sunan Ibn Majah 772
+سنن ابن ماجه 772
+
+Umar ibn Abi Salamah, who grew up in his home
+عمر بن أبي سلمة رضي الله عنهما، ربيب النبي صلى الله عليه وسلم
+
+Sahih al-Bukhari 5376, in its book of Food
+صحيح البخاري 5376، كتاب الأطعمة
+
+Sahih Muslim 2022
+صحيح مسلم 2022
+
+Sunan Ibn Majah 3267
+سنن ابن ماجه 3267
+
+Sahih al-Bukhari 5458, in its book of Food
+صحيح البخاري 5458، كتاب الأطعمة
+
+Sunan Abi Dawud 3849
+سنن أبي داود 3849
+
+Sunan Ibn Majah 3284
+سنن ابن ماجه 3284
+
+Sunan Abi Dawud 2357, in its book of Fasting
+سنن أبي داود 2357، كتاب الصوم
+
+Ka’b ibn Ujrah
+كعب بن عجرة رضي الله عنه
+
+Sahih al-Bukhari 3370, in its book of The Prophets
+صحيح البخاري 3370، كتاب أحاديث الأنبياء
+
+Sunan Abi Dawud 976
+سنن أبي داود 976
+
+Jami at-Tirmidhi 483
+جامع الترمذي 483
+
+Sunan an-Nasa’i 1288
+سنن النسائي 1288
+
+Sunan Ibn Majah 904
+سنن ابن ماجه 904
+
+Sahih Muslim 406
+صحيح مسلم 406
+
+Ayat al-Kursi
+آية الكرسي
+
+Al-Ikhlas
+الإخلاص
+
+Al-Falaq
+الفلق
+
+An-Nas
+الناس
+
+Al-Kafirun
+الكافرون
+
+The last two verses of al-Baqarah
+الآيتان الأخيرتان من سورة البقرة
+
+Quran 2:285 to 286
+القرآن 2:285 و286
+
+The dominion belongs to Allah
+الملك لله
+
+By You we reach the morning
+اللهم بك أصبحنا
+
+By You we reach the evening
+اللهم بك أمسينا
+
+The master of seeking forgiveness
+سيد الاستغفار
+
+Cover my faults and calm my fears
+استر عوراتي وآمن روعاتي
+
+What Abu Bakr was given to say
+الدعاء الذي عُلّمه أبو بكر
+
+In the name of Allah, nothing harms
+بسم الله الذي لا يضر مع اسمه شيء
+
+On the natural way of Islam
+على فطرة الإسلام
+
+What Fatimah was given to say
+الدعاء الذي أُوصيت به فاطمة
+
+An-Nasa’i, al-Kubra 10330
+النسائي، الكبرى 10330
+
+Four phrases that outweigh
+أربع كلمات راجحات
+
+A hundred tasbih
+مئة تسبيحة
+
+There is no god but Allah
+لا إله إلا الله
+
+Seeking forgiveness through the day
+الاستغفار طوال اليوم
+
+The perfect words of Allah
+كلمات الله التامات
+
+Pleased with Allah as my Lord
+رضيت بالله ربًّا
+
+Health in my body
+اللهم عافني في بدني
+
+Calling You to witness
+اللهم إني أشهدك
+
+Every blessing is from You
+كل نعمة منك
+
+Allah is enough for me
+حسبي الله
+
+The good of this day
+خير هذا اليوم
+
+The good of this night
+خير هذه الليلة
+
+Knowledge that benefits
+علم نافع
+
+Ten blessings on him
+الصلاة على النبي عشرًا
+
+Seeking forgiveness
+الاستغفار
+
+You are Peace
+اللهم أنت السلام
+
+None can withhold what You give
+لا مانع لما أعطيت
+
+Sincere to Him in religion
+مخلصين له الدين
+
+Subhan Allah
+سبحان الله
+
+Alhamdulillah
+الحمد لله
+
+Allahu akbar
+الله أكبر
+
+It completes the hundred
+تمام المئة
+
+What Mu’adh was told never to leave
+ما أُوصي به معاذ
+
+On the day You raise us
+يوم تبعث عبادك
+
+Ten after Fajr and Maghrib
+عشر بعد الفجر والمغرب
+
+Save me from the Fire
+اللهم أجرني من النار
+
+I lay down my side
+باسمك ربي وضعت جنبي
+
+You created my soul
+اللهم خلقتَ نفسي
+
+With your right hand under your cheek
+ويدك اليمنى تحت خدك
+
+In Your name I die and live
+باسمك أموت وأحيا
+
+The First and the Last
+أنت الأول وأنت الآخر
+
+Who fed us and sheltered us
+الذي أطعمنا وآوانا
+
+As-Sajdah and al-Mulk
+السجدة والملك
+
+The last words before sleep
+آخر ما تقول قبل النوم
+
+Life after sleep
+أحيانا بعد ما أماتنا
+
+After wudu
+بعد الوضوء
+
+Walking to the masjid
+في الطريق إلى المسجد
+
+Going in
+عند الدخول
+
+Going out
+عند الخروج
+
+Before eating
+قبل الطعام
+
+After eating
+بعد الطعام
+
+Breaking a fast
+عند الإفطار
+
+After each prayer
+بعد كل صلاة
+
+Fajr and Maghrib have more
+وبعد الفجر والمغرب زيادة
+
+From Fajr until the sun is up
+من الفجر حتى ترتفع الشمس
+
+Any time through the day.
+في أي وقت من اليوم.
+
+After Fajr.
+بعد الفجر.
+
+From Asr until after sunset
+من العصر حتى ما بعد الغروب
+
+Then early sleep, for Fajr
+ثم النوم مبكرًا، للفجر
+
+Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times.
+اجمع كفيك وانفث فيهما واقرأ السور الثلاث، ثم امسح بهما ما استطعت من جسدك، وابدأ بالرأس والوجه. افعل ذلك كله ثلاث مرات.
+
+On your right side, with wudu. Make these the last thing you say.
+على جنبك الأيمن، وأنت على وضوء. واجعل هذه الكلمات آخر ما تقول.
+
+On waking
+عند الاستيقاظ
+
+Then make wudu
+ثم الوضوء
+
+The masjid
+المسجد
+
+On the way, going in and going out
+في الطريق إليه، وعند الدخول والخروج
+
+With food
+عند الطعام
+
+Before and after
+قبله وبعده
+
+If you were fasting.
+إن كنت صائمًا.
+
+Often on Friday and its night
+أكثِر منها يوم الجمعة وليلتها
+
+Umar ibn al-Khattab
+عمر بن الخطاب
+
+Tirmidhi 1212, hasan
+الترمذي 1212، حسن
+
+Ibn Majah 4251, hasan
+ابن ماجه 4251، حسن
+
+Abu Dawud 2357, hasan
+أبو داود 2357، حسن
+
+Muslim 1342, Quran 43:13
+مسلم 1342، القرآن 43:13
+
+Why prayers never move
+لماذا الصلاة ثابتة في يومك
+
+Praying on time
+الصلاة على وقتها
+
+Why Fajr and Isha get the most help
+لماذا يلقى الفجر والعشاء أكبر عون
+
+Three times with no prayer
+ثلاث ساعات لا صلاة فيها
+
+The early hours
+البكور
+
+What Duha covers
+ما تُجزئ عنه الضحى
+
+Muslim 720, shortened
+مسلم 720، مختصرًا
+
+How he split his time at home
+كيف كان النبي صلى الله عليه وسلم يقسم وقته في بيته
+
+al-Shama’il, from Ali. The chain is discussed
+الشمائل، عن علي. وفي إسناده كلام
+
+Early sleep
+النوم المبكر
+
+The shape of the night
+قسمة الليل
+
+Opening the night prayer
+افتتاح قيام الليل
+
+When the night is missed
+إذا فات قيام الليل
+
+Steady and light
+المداومة والرفق
+
+Religion is easy
+الدين يسر
+
+Everyone’s due
+لكل ذي حق حقه
+
+Your body’s due
+حق جسدك
+
+His own balance
+اعتدال النبي صلى الله عليه وسلم
+
+Looking back
+محاسبة النفس
+
+For tomorrow
+ما تقدّمه لغد
+
+Coming back
+التوبة
+
+It comes for its people
+يأتي شفيعًا لأصحابه
+
+Keep revising
+تعاهد القرآن
+
+Learn and teach
+تعلّمه وتعليمه
+
+If it’s hard for you
+إن كان شاقًّا عليك
+
+Reviewing with Jibril
+عرض القرآن مع جبريل
+
+The hour
+ساعة الإجابة
+
+Three days a month
+ثلاثة أيام من كل شهر
+
+Breaking the fast
+الإفطار
+
+The month
+الشهر
+
+Fasting it
+صيامه
+
+Laylat al-Qadr
+ليلة القدر
+
+He never put food down
+ما عاب طعامًا قط
+
+Shortening
+القصر
+
+Joining
+الجمع
+
+Setting out
+الخروج إلى السفر
+
+Ad-Duha
+الضحى
+
+“Your Lord has not left you, and He is not displeased.”
+المعنى: ما تركك ربك، وما أبغضك.
+
+Revelation had paused, and people told the Prophet he’d been abandoned. This came as the answer.
+انقطع الوحي مدة، فقيل للنبي صلى الله عليه وسلم إن ربه تركه، فنزلت هذه جوابًا.
+
+Ash-Sharh
+الشرح
+
+94:5 to 6
+94:5 و6
+
+“With hardship comes ease. With hardship comes ease.”
+المعنى: مع الشدة فرج، ومع الشدة فرج.
+
+Said twice, to someone carrying a great deal.
+قيلت مرتين، لمن كان يحمل همًّا كبيرًا.
+
+The verse says it plainly
+الآية صريحة في ذلك
+
+Al-Fatihah
+الفاتحة
+
+“You alone we worship, and You alone we ask for help.”
+المعنى: لا نعبد إلا إياك، ولا نستعين إلا بك.
+
+It puts the heart back in order, and a companion recited it for healing with the Prophet’s approval.
+تعيد إلى القلب ترتيبه، وقد رقى بها أحد الصحابة وأقرّه النبي صلى الله عليه وسلم.
+
+Al-Anbiya
+الأنبياء
+
+“There is no god but You. Glory be to You. I was among the wrongdoers.”
+المعنى: لا معبود بحق إلا أنت، تنزهت عن كل نقص، وقد كنت ممن ظلم نفسه.
+
+What Yunus said from inside the whale. The next verse says he was answered, and so are the believers.
+ما قاله يونس عليه السلام وهو في بطن الحوت. وتخبر الآية التي بعدها أن الله استجاب له، وكذلك ينجي المؤمنين.
+
+Az-Zumar
+الزمر
+
+“Do not despair of Allah’s mercy. Allah forgives all sins.”
+المعنى: لا تيأسوا من رحمة الله، فالله يغفر الذنوب كلها.
+
+Spoken to those who went too far against themselves.
+خطاب لمن أسرفوا على أنفسهم.
+
+At-Talaq
+الطلاق
+
+65:2 to 3
+65:2 و3
+
+“Whoever is mindful of Allah, He makes a way out for him, and provides for him from where he never expected.”
+المعنى: من يتق الله يجعل له فرجًا من كل ضيق، ويرزقه من حيث لا يتوقع.
+
+For when there’s no way out that you can see.
+حين لا ترى مخرجًا.
+
+Ar-Ra’d
+الرعد
+
+“It is in the remembrance of Allah that hearts find rest.”
+المعنى: بذكر الله تسكن القلوب وترتاح.
+
+It names what settles a heart.
+تسمّي ما يسكن به القلب.
+
+Al Imran
+آل عمران
+
+“Those who hold back their anger and pardon people.”
+المعنى: الذين يحبسون غضبهم، ويعفون عمن أساء إليهم.
+
+Among the people it praises are those who had anger, and held it.
+ممن تمدحهم الآية قوم غضبوا، فأمسكوا غضبهم.
+
+Ibrahim
+إبراهيم
+
+“If you are thankful, I will surely give you more.”
+المعنى: إن شكرتم الله على نعمه زادكم منها.
+
+A promise tied to thanks.
+وعد مقرون بالشكر.
+
+Al-Baqarah
+البقرة
+
+“O you who believe, seek help through patience and prayer.”
+المعنى: يا أيها المؤمنون، اطلبوا العون بالصبر والصلاة.
+
+Two things you can do right now.
+أمران تستطيعهما الآن.
+
+Yusuf
+يوسف
+
+“I only complain of my grief and sorrow to Allah.”
+المعنى: لا أشكو همي وحزني إلا إلى الله.
+
+One long story of loss, patience and reunion.
+قصة طويلة واحدة، فيها الفقد والصبر واللقاء.
+
+Much loved for grief. No authentic hadith tells you to recite it for that
+محبوبة عند الحزن. ولم يثبت حديث يأمر بقراءتها لذلك
+
+Maryam
+مريم
+
+“Shake the trunk of the palm toward you, and it will drop fresh ripe dates on you.”
+المعنى: حرّكي جذع النخلة نحوك، يتساقط عليك رطب طري.
+
+She was alone, and looked after.
+كانت وحدها، وكان الله يرعاها.
+
+A popular choice for loneliness, by its theme
+اختيار شائع عند الوحدة، لموضوعها
+
+Ar-Rahman
+الرحمن
+
+“Which of your Lord’s favors will you both deny?”
+المعنى: فأي نعم ربكما، أيها الإنس والجن، تنكران؟
+
+It lists gift after gift.
+تعدّد النعم، نعمة بعد نعمة.
+
+A popular choice for gratitude, by its theme
+اختيار شائع عند الشكر، لموضوعها
+
+Al-Mulk
+الملك
+
+“He created death and life to test which of you is best in deeds.”
+المعنى: قدّر الموت والحياة ليختبركم، أيكم أحسن عملًا.
+
+It gives things their real size.
+تعيد الأشياء إلى حجمها الحقيقي.
+
+That it intercedes for its reader is hasan, Tirmidhi 2891. Some other promises about it are weak
+حديث شفاعتها لقارئها حسن، الترمذي 2891. وبعض ما يُروى في فضلها غير ذلك ضعيف
+
+Al-Kahf
+الكهف
+
+“Our Lord, give us mercy from Yourself, and guide us rightly through our affair.”
+المعنى: ربنا أعطنا من عندك رحمة، ويسّر لنا الرشد في أمرنا كله.
+
+Four stories, four tests: faith, wealth, knowledge and power.
+أربع قصص وأربعة ابتلاءات: في الإيمان والمال والعلم والسلطان.
+
+Memorizing its first ten verses guards from the Dajjal, Muslim 809. Using it for confusion is by theme
+حفظ عشر آيات من أولها يعصم من الدجال، مسلم 809. أما قراءتها عند الحيرة فلموضوعها
+
+Ya-Sin
+يس
+
+“Peace, a word from a merciful Lord.”
+المعنى: لهم سلام، قولًا من رب رحيم بهم.
+
+It speaks of mercy and the life after.
+تتحدث عن الرحمة وعن الحياة بعد الموت.
+
+That it’s the heart of the Quran is a weak report
+حديث أنها قلب القرآن ضعيف
+
+Anxious
+قلق
+
+Sad
+حزن
+
+Overwhelmed
+إرهاق
+
+Guilty
+ندم
+
+Alone
+وحدة
+
+Angry
+غضب
+
+Stuck
+حيرة
+
+Grieving
+فقد
+
+Afraid
+خوف
+
+Grateful
+شكر
+
+All healing is from Allah. This is a reminder, and it doesn’t replace talking to someone you trust, a doctor or a counselor.
+الشفاء كله من الله. وهذا تذكير، ولا يغني عن الحديث مع من تثق به، أو مع طبيب أو مختص.
+
+Noon
+قبل الظهر
+
+Late
+آخر الليل
+
+after Fajr
+بعد الفجر
+
+in the morning
+في الصباح
+
+before Dhuhr
+قبل الظهر
+
+after Dhuhr
+بعد الظهر
+
+after Asr
+بعد العصر
+
+after Maghrib
+بعد المغرب
+
+after Isha
+بعد العشاء
+
+after your bedtime
+بعد وقت نومك
+
+Jami at-Tirmidhi 3553, shorter
+جامع الترمذي 3553، مختصرًا
+
+# Below: small words and patterns the code looks up one at a time. tools/words.py doesn't list them (single lower case words, core/Words.kt, patterns with no letters), but without them English or a Latin comma shows inside Arabic sentences.
+
+at
+الساعة
+
+was
+كان الساعة
+
+this
+هذا
+
+already
+من قبل
+
+calls
+المكالمات
+
+memorized
+محفوظ
+
+today
+اليوم
+
+quran
+القرآن
+
+maps
+الخرائط
+
+adhkar
+الأذكار
+
+clock
+الساعة
+
+doom scrolling
+تصفح بلا هدف
+
+texting someone
+مراسلة شخص
+
+work or study
+عمل أو دراسة
+
+posting for a project
+نشر لمشروع
+
+looking something up
+بحث عن شيء
+
+morning adhkar
+أذكار الصباح
+
+quran reading
+ورد القرآن
+
+hifz, new memorization
+الحفظ الجديد من القرآن
+
+duha
+الضحى
+
+qaylulah, a short midday rest
+القيلولة
+
+dua and dhikr
+الدعاء والذكر
+
+murajaah, revise what you know
+مراجعة المحفوظ
+
+family time
+وقت العائلة
+
+bedtime adhkar
+أذكار النوم
+
+{0} feet
+{0} قدم
+
+{0} miles
+{0} ميل
+
+{0} m
+{0} متر
+
+{0} km
+{0} كم
+
+{0}, {1}
+{0}، {1}
+
+, {0}
+، {0}
+
+{0}, {1}{2}
+{0}، {1}{2}
+
+{0}, {1}. {2}
+{0}، {1}. {2}
+

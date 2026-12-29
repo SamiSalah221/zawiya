@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_summary">Namaz vaktinde, sen namazını kılana kadar telefonu kilitler</string>
+    <string name="service_description">Hangi uygulamanın açık olduğunu görür. Böylece namaz vaktinde telefonu kilitleyebilir ve dikkat dağıtan uygulamalarda ne yaptığını sorabilir. Reels, Shorts ya da site kapatmayı açarsan bunlara da bakar ve tarayıcının adres çubuğunu okur. Bunların hiçbirini saklamaz. Mesajlarını asla okumaz, kaydetmez. Sıkı modda, kapatmanı ya da kaldırmanı engellemek için Ayarlar içinde Zawiya’nın kendi sayfalarına da bakar.</string>
+    <string name="widget_about">Sıradaki namaz ve ondan önce ne olduğu</string>
+    <string name="widget_name">Sıradaki namaz</string>
+    <string name="bring_in">Zawiya’ya aktar</string>
+</resources>

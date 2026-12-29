@@ -33,7 +33,7 @@ internal class PhonePage(private val a: MainActivity) {
             val worst = lost.indices.maxBy { lost[it] }
             page.put(card(ink) {
                 put(label(t("Most of the scrolling was {0}.", Parts.WHEN[worst]), 18f, ink.text, BOLD))
-                val could = r.instead.filter { Engine.makeUpsOn() || "make up" !in it }
+                val could = com.samisalah.zawiya.core.Reports.instead(r.lostSecs, Engine.makeUpsOn())
                 if (could.isNotEmpty()) { put(small("That time could have been any one of these:", ink), 6); could.forEach { put(label(it, 16f, ink.gold, MEDIUM), 8) } }
             }, 20)
         }

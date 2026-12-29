@@ -66,7 +66,10 @@ fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight
 }
 
 fun Context.label(s: CharSequence, size: Float, color: Int, face: Typeface = TEXT, f: TextView.() -> Unit = {}): TextView =
-    TextView(this).apply { text = tr(s); textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, 1.15f); f() }
+    TextView(this).apply { text = tr(s); textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, 1.15f); f()
+        // English that isn’t translated yet still starts on the right in Arabic and Urdu
+        if (RTL && textDirection == View.TEXT_DIRECTION_FIRST_STRONG) textDirection = View.TEXT_DIRECTION_RTL
+        if (RTL && textAlignment == View.TEXT_ALIGNMENT_GRAVITY && gravity and Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK == Gravity.START) textAlignment = View.TEXT_ALIGNMENT_VIEW_START }
 
 fun Context.title(s: CharSequence, ink: Ink, size: Float = 28f) =
     label(s, size, ink.text, BOLD) { setLineSpacing(0f, if (RTL) 1.1f else 1.02f); if (!RTL) letterSpacing = -.02f; isAccessibilityHeading = true }

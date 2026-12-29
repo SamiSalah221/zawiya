@@ -279,7 +279,7 @@ class NightsView(c: Context, private val days: List<Set<Int>?>, private val cols
 @SuppressLint("ViewConstructor")
 class PhoneStar(c: Context, private val names: List<String>, private val secs: List<Int>, private val hot: Set<Int>) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
-    init { contentDescription = names.indices.filter { secs[it] >= 60 }.joinToString(". ") { t("{0}, {1}", names[it], Reports.dur(secs[it])) }.ifEmpty { t("No time on the phone yet") } }
+    init { contentDescription = names.indices.filter { secs[it] >= 60 }.joinToString(t(". ")) { t("{0}, {1}", names[it], Reports.dur(secs[it])) }.ifEmpty { t("No time on the phone yet") } }
     override fun onMeasure(w: Int, h: Int) { val ww = MeasureSpec.getSize(w); setMeasuredDimension(ww, (ww * .98f).toInt()) }
     override fun onDraw(g: Canvas) {
         val cx = width / 2f; val cy = height / 2f; val r = width * .355f; val top = maxOf(secs.max(), 1)
