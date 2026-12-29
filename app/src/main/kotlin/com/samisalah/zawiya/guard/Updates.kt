@@ -107,7 +107,7 @@ object Updates {
     /** Once a version is here: puts it in by itself when he's let it and it's a good moment, or tells him once. */
     fun offer(c: Context) {
         val r = ready(c) ?: return; val p = App.prefs
-        if (p.updateSelf && allowed(c)) { if (!looking && Engine.lock() == null && p.updateTried != r.code) { p.updateTried = r.code; install(c) } }
+        if (p.updateSelf && allowed(c)) { if (!looking && Engine.lock() == null && !Stand.active && p.updateTried != r.code) { p.updateTried = r.code; install(c) } }
         else if (p.once("update ${r.code}")) Notes.update(c, t("Zawiya {0} is ready", r.name), "Tap to update. Everything you have stays.")
     }
 

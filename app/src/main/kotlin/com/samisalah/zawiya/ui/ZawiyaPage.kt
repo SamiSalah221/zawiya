@@ -50,6 +50,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private val s get() = a.sheets
     private val today: LocalDate get() = Engine.currentDay()
     private val adhkar = AdhkarPage(a)
+    private val stand = StandPage(a)
     private fun c(i: Int) = POINTS[i].second
     private val whole = Say
 
@@ -111,7 +112,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         when (name.substringBefore(' ')) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
-            "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room()
+            "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room(); "stand" -> stand.draw()
             else -> return false
         }
         return true
@@ -370,7 +371,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
                 put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { setPaddingRelative(0, dp(4), 0, dp(14)) })
             }
         }
-        section("At home"); box { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) }
+        section("At home"); box { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, DoorIcon(this@with, R.drawable.ic_stand, c(7), INK, 44)) { open("stand") }); put(rule(ink), 0, FILL, dp(1)); put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) }
         page.put(small("On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.", ink), 18)
     }
 
