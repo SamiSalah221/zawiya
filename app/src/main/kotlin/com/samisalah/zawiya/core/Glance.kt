@@ -115,15 +115,15 @@ class Glance(
         val day = r.em(day()); val brief = r.em(day(true)); val lead = r.em(lead().replace("%s", digits)) * BOLD
         val all = listOf(true to true, false to true, false to false)
         val said = lines.any { it.with != null || !it.slot.jumuah && it.slot.iqamahs.isNotEmpty() }
-        // a time on its own doesn't say it's the iqamah, so having room for the word comes before larger letters
-        for (word in if (said) listOf(true, false) else listOf(false)) for ((sun, head) in if (word) all.take(1) else all) for (s in sizes(1.35f * r.scale, if (word) r.scale else if (head) .85f * minOf(1f, r.scale) else .6f)) {
+        // a time on its own doesn't say it's the iqamah, so having room for the word, and for every khutbah, comes before larger letters
+        for (want in if (said) 0..2 else 2..2) for ((sun, head) in if (want < 2) all.take(1) else all) for (s in sizes(1.35f * r.scale, if (want < 2) r.scale else if (head) .85f * minOf(1f, r.scale) else .6f)) {
             val n = 15.5f * s; val star = minOf(13 * s, 18f); val room = iw - 16 - star - 7 - name * n - 8 - time * 16.5f * s; if (room < 0) continue
             val d = if (head) minOf(13.5f * s, iw / brief) else 0f; val c = minOf(16 * s, iw / lead)
             if (5 * (r.line * n + 4) + (if (sun) r.line * 12.5f * s + 3 else 0f) + (if (head) r.line * d + 5 else 0f) + r.line * c + 6 > ih) continue
             val q = 12.5f * s
             fun how(l: List<Line>) = (0..2).firstOrNull { h -> l.all { r.em(iqamah(it, h)) * q + 10 <= room } } ?: 3
-            val plain = how(lines.filter { !it.slot.jumuah }); if (word && plain > 0) continue
-            return Five(false, d, day * d > iw, false, c, n, 16.5f * s, q, plain, how(lines.filter { it.slot.jumuah }), if (sun) 12.5f * s else 0f, star, false)
+            val plain = how(lines.filter { !it.slot.jumuah }); val khutbah = how(lines.filter { it.slot.jumuah }); if (want < 2 && plain > 0 || want == 0 && khutbah > 1) continue
+            return Five(false, d, day * d > iw, false, c, n, 16.5f * s, q, plain, khutbah, if (sun) 12.5f * s else 0f, star, false)
         }
         return Five(false, 0f, true, false, minOf(10f, iw / lead), 9f, 9f, 0f, 3, 3, 0f, 8f, false)
     }

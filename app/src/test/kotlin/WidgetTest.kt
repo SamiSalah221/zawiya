@@ -83,9 +83,9 @@ class WidgetTest : Phone() {
         words(small(276f, 102f, "x")).let { assertTrue("$it", "Asr, until 5:29 PM" in it); assertTrue("$it", it.any { s -> s.startsWith("Maghrib in ") }) }
         words(small(130f, 102f, "x")).let { assertTrue("$it", it.any { s -> s.startsWith("Asr, until 5:29") } && "until Maghrib" in it) }
         val v = five(349f, 455f, "x"); words(v).let { assertTrue("$it", it.containsAll(listOf("Tuesday, 20 Rajab 1448", "Fajr", "6:02", "Sunrise", "7:31", "Isha", "6:43", "Iqamah 4:00"))) }; assertTrue(texts(v).any { it == "Asr, 3:11 PM. Until 5:29 PM. Iqamah 4:00" })
-        at("2026-12-29T09:00"); assertTrue(words(small(276f, 102f, "91_morning")).contains("Dhuhr, 12:30 PM")); five(349f, 220f, "90_morning")
-        at("2026-12-30T01:55"); pray("2026-12-29/isha"); assertTrue(words(small(203f, 220f, "91_last_third")).contains("The last third of the night")); five(349f, 220f, "90_night")
-        App.prefs.startedAt = t("2027-01-01T00:00"); at("2027-01-01T12:45"); words(five(276f, 337f, "90_friday_tall")).let { assertTrue("$it", "Jumu’ah" in it && it.any { s -> "12:30, 1:30, 2:40" in s }) }; assertTrue(words(five(349f, 220f, "90_friday")).any { "1:30" in it && "2:40" in it })
+        App.store.putPrayer("2026-12-29/dhuhr", Rec()); at("2026-12-29T09:00"); words(small(276f, 102f, "91_morning")).let { assertTrue("$it", "Dhuhr, 12:30 PM" in it) }; five(349f, 220f, "90_morning")
+        at("2026-12-30T01:55"); pray("2026-12-29/isha"); words(small(203f, 220f, "91_last_third")).let { assertTrue("$it", "The last third of the night" in it) }; five(349f, 220f, "90_night")
+        App.prefs.startedAt = t("2027-01-01T00:00"); at("2027-01-01T12:45"); words(five(276f, 337f, "90_friday_tall")).let { assertTrue("$it", "Jumu’ah" in it && it.any { s -> "12:30, 1:30, 2:40" in s }) }; words(five(349f, 220f, "90_friday")).let { assertTrue("$it", it.any { s -> "1:30" in s && "2:40" in s }) }
     }
 
     @Test fun onAJourneyAndDaysOff() {

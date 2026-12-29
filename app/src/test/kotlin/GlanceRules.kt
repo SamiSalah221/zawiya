@@ -82,6 +82,7 @@ fun glanceRules(timetable: File) {
     fun five(w: Float, h: Float) = real[0].five(Glance.Room(w, h, 1f, 1.18f, ::em))
     eq(listOf(up(3, 2), up(4, 2), up(5, 2), up(4, 3), up(5, 4), side(3, 2), side(5, 4)).map { (w, h) -> five(w, h).wide }, listOf(false, true, true, false, false, true, true), "arches when it's wide, a list when it's tall")
     five(up(5, 2).first, up(5, 2).second).let { eq(it.arch && it.iqamah == 0 && it.day > 12, true, "five by two has the date, arches and iqamahs") }; five(up(5, 4).first, up(5, 4).second).let { eq(it.sun > 0 && it.iqamah == 0, true, "the tall one has sunrise too") }
+    real[2].five(Glance.Room(276f, 337f, 1f, 1.18f, ::em)).let { eq(it.iqamah == 0 && it.khutbah < 2, true, "every khutbah on a Friday") }
     real[0].small(Glance.Room(130f, 102f, 1f, 1.18f, ::em), true).let { eq(it.left > 0 && !it.named && it.plan == 0f, true, "two by one stacks the countdown") }; real[0].small(Glance.Room(276f, 102f, 1f, 1.18f, ::em), true).let { eq(it.named && it.plan > 0, true, "four by one has room for what's planned") }; eq(real[0].small(Glance.Room(269f, 51f, 1f, 1.18f, ::em), true).flat, true, "sideways it's one line")
 
     // ---- reading size ----
