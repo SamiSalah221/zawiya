@@ -3,7 +3,9 @@ package com.samisalah.zawiya.data
 import android.content.Context
 import android.content.SharedPreferences
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Dua
 import com.samisalah.zawiya.core.Item
+import com.samisalah.zawiya.core.Kept
 import com.samisalah.zawiya.core.Library
 import com.samisalah.zawiya.core.LockIn
 import com.samisalah.zawiya.core.Method
@@ -13,6 +15,7 @@ import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Timetable
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.LocalDate
 import java.time.LocalTime
 
 /** A calendar link, and how its last refresh went. */
@@ -241,6 +244,24 @@ class Prefs(ctx: Context) {
         p.edit().putStringSet("once", keep).apply()
         return true
     }
+
+    // the dua list, what stayed from the khutbah, and dhikr through the day. All of it goes in a copy
+    var duas: List<Dua>
+        get() = arr("duas") { Dua(it.getString("id"), it.getString("name"), it.optString("about"), it.optString("until").ifEmpty { null }?.let(LocalDate::parse), it.optLong("made"), it.optLong("up"), it.optLong("said")) }
+        set(v) = put("duas", v) { JSONObject().put("id", it.id).put("name", it.name).put("about", it.about).put("until", it.until?.toString() ?: "").put("made", it.made).put("up", it.up).put("said", it.said) }
+    var khutbahs: List<Kept>
+        get() = arr("khutbahs") { Kept(LocalDate.parse(it.getString("friday")), it.getString("text"), it.optString("back")) }
+        set(v) = put("khutbahs", v) { JSONObject().put("friday", it.friday.toString()).put("text", it.text).put("back", it.back) }
+    /** The Friday he skipped the question. */
+    var khutbahSkip: String get() = p.getString("khutbahSkip", "") ?: ""; set(v) = p.edit().putString("khutbahSkip", v).apply()
+    /** A notification when Friday's line comes back, and the last Friday it was sent for. */
+    var khutbahTell: Boolean get() = flag("khutbahTell", false); set(v) = set("khutbahTell", v)
+    var khutbahTold: String get() = p.getString("khutbahTold", "") ?: ""; set(v) = p.edit().putString("khutbahTold", v).apply()
+    var momentsOn: Boolean get() = flag("momentsOn", false); set(v) = set("momentsOn", v)
+    /** Hours between them. */
+    var momentsEvery: Int get() = p.getInt("momentsEvery", 2); set(v) = p.edit().putInt("momentsEvery", v).apply()
+    var momentAt: Long get() = long("momentAt"); set(v) = put("momentAt", v)
+    var momentLast: String get() = p.getString("momentLast", "") ?: ""; set(v) = p.edit().putString("momentLast", v).apply()
 
     companion object {
         private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since")

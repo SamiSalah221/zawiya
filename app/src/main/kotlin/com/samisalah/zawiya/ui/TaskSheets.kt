@@ -32,6 +32,7 @@ internal class TaskSheets(private val a: MainActivity) {
         Sheets.Row("Work on one thing now", "Closes the phone while you do it", R.drawable.ic_focus, c(5)) { focus() },
         Sheets.Row("Quran pages", pages(), R.drawable.ic_quran, c(1)) { a.go(MainActivity.ZAWIYA); a.open("quran") },
         Sheets.Row("A daily habit", "Small and steady", R.drawable.ic_adhkar, c(0)) { a.go(MainActivity.ZAWIYA); a.open("habits") },
+        Sheets.Row("Someone to make dua for", "They come up between the adhan and the iqamah", R.drawable.ic_heart, c(2)) { a.duas.edit(null) },
         Sheets.Row("Something from outside", "A calendar, or a list of tasks", R.drawable.ic_calendar, c(6)) { outside() }))
 
     private fun pages() = Engine.pagesToday().let { (n, g) -> if (n >= g) "Today’s are done" else t("{0} left today", Reports.plural(g - n, "page")) }
