@@ -83,7 +83,9 @@ fun t(s: String, vararg a: Any?): String {
     while (i < f.length) {
         val e = if (f[i] == '{') f.indexOf('}', i) else -1
         val n = if (e > 0) f.substring(i + 1, e).toIntOrNull() else null
-        if (n != null && n in a.indices) { b.append(a[n].let { if (it is String) apart(Words.find(it)) else it.toString() }); i = e + 1 } else b.append(f[i++])
+        if (n != null && n in a.indices) { b.append(a[n].let { if (it is String) apart(Words.find(it)) else it.toString() }); i = e + 1
+            // something filled in that already ended its sentence
+            if (i < f.length && f[i] in ".۔" && b.isNotEmpty() && b.last() in ".۔؟?!") i++ } else b.append(f[i++])
     }
     // one o'clock is singular in Spanish, and "p. m." already ends with a period
     return if (Words.lang == Lang.ES) b.toString().replace("a las 1:", "a la 1:").replace("m..", "m.") else b.toString()
@@ -110,8 +112,10 @@ object Say {
     fun weekday(d: java.time.DayOfWeek, s: TextStyle = TextStyle.FULL): String = d.getDisplayName(s, Words.lang.locale)
     /** Arabic already says it. Its meaning is only shown under it in the other languages. */
     fun meaning(s: String): Boolean = Words.lang != Lang.AR || Words.has(s)
+    /** Ends a sentence once, with the mark this language uses. */
+    fun stop(s: String): String = if (s.isEmpty() || s.last() in ".۔؟?!") s else s + if (Words.lang == Lang.UR) "۔" else "."
     /** "Muslim 2322" with the book's name in the person's language. The numbers stay. */
-    fun cite(s: String): String { if (Words.lang == Lang.EN || Words.has(s)) return s; var x = s; for (b in BOOKS) if (b in x) x = x.replace(b, t(b)); return x }
+    fun cite(s: String): String { if (Words.lang == Lang.EN || Words.has(s)) return s; var x = s; for (b in BOOKS) if (b in x) x = x.replace(b, t(b)); return if (Words.lang.rtl) x.replace(", ", "، ") else x }
     private val BOOKS = listOf("Sahih al-Bukhari", "Sahih Muslim", "Sunan Abi Dawud", "Jami at-Tirmidhi", "Sunan an-Nasa’i", "Sunan Ibn Majah", "Musnad Ahmad", "Bukhari", "Muslim", "Abu Dawud", "Tirmidhi", "Nasa’i", "Ibn Majah", "Ahmad", "al-Tabarani", "Quran", "Surah")
     /** Set from where the phone is from. */
     var feet = true

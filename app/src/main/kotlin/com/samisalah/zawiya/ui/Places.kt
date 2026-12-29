@@ -117,7 +117,7 @@ internal class Places(private val a: MainActivity) {
 
     fun lockIn(w: LockIn?) {
         if (w == null) return pick("Where do you need to be?") { p -> form(LockIn("l" + App.now().toString(36), p.name, p.id, setOf(1, 3, 5)), p.name, true) }
-        s.list(w.title, when_(w) + ".", listOf(
+        s.list(w.title, Say.stop(when_(w)), listOf(
             Sheets.Row("Change it", "", R.drawable.ic_pen, c(0)) { form(w, App.prefs.spots.firstOrNull { it.id == w.spot }?.name ?: "", false) },
             Sheets.Row(if (w.on) "Pause it" else "Turn it back on", "", R.drawable.ic_clock, c(4)) { put(w.copy(on = !w.on)) },
             Sheets.Row("Remove it", "", R.drawable.ic_broom, c(6)) { App.prefs.lockIns = App.prefs.lockIns.filter { it.id != w.id }; done() }))

@@ -254,7 +254,7 @@ internal class DayPage(private val a: MainActivity) {
     fun prayerSheet(x: Slot) {
         val r = rec(x); val begun = x.adhan <= App.now(); val name = x.label
         fun set(how: String?, said: String) { val was = rec(x); Engine.fix(x, how); a.draw(true); s.say(said, "Undo") { App.store.putPrayer(x.key, was); GuardService.poke(); a.draw(true) } }
-        s.list(t("{0}, {1}", name, Say.short(x.date)), if (begun) state(x) + "." else t("Adhan at {0}. {1}.", Engine.hm(x.adhan), state(x)), listOfNotNull(
+        s.list(t("{0}, {1}", name, Say.short(x.date)), if (begun) Say.stop(state(x)) else t("Adhan at {0}. {1}.", Engine.hm(x.adhan), state(x)), listOfNotNull(
             if (begun && r.how != "mosque") Sheets.Row("I prayed it at the masjid", "", R.drawable.ic_prayers, POINTS[2].second) { set("mosque", t("{0} at the masjid.", name)) } else null,
             if (begun && r.how != "home") Sheets.Row("I prayed it at home", "You’re saying this before Allah", R.drawable.ic_check, POINTS[3].second) { set("home", t("{0}, prayed.", name)) } else null,
             if (begun && r.how != "missed" && App.now() > x.ends) Sheets.Row("I missed it", "No shame in writing it down", R.drawable.ic_pen, POINTS[5].second) { set("missed", "Written down. Make it up when you can.") } else null,
@@ -349,7 +349,7 @@ internal class DayPage(private val a: MainActivity) {
         put(label(e.title, 16f, WHITE, BOLD))
         val line = (if (on) t("Now, until {0}", Engine.hm(e.e)) else t("{0} to {1}", Engine.bare(e.s), Engine.hm(e.e))) + (if (e.place.isNotEmpty() && e.place != e.title) t(", {0}", e.place) else "") + when { went == "there" -> t(". You went"); went == "skipped" -> t(". Skipped"); e.trip != null && gone -> t(". Didn’t happen"); else -> "" }
         put(label(line, 14f, 0xFFC9D1EE.toInt()), 2); contentDescription = t("{0}. {1}", e.title, line) + if (e.note.isEmpty()) "" else t(". {0}", e.note)
-        if (e.note.isNotEmpty()) put(label(e.note + if (e.note.endsWith(".")) "" else ".", 14f, Night.gold), 4)
+        if (e.note.isNotEmpty()) put(label(Say.stop(t(e.note)), 14f, Night.gold), 4)
     } }
 
     private fun trip(e: Entry) {
@@ -364,7 +364,7 @@ internal class DayPage(private val a: MainActivity) {
     /** What it is and where it's from, or why it's being offered again. */
     private fun more(g: Suggestion): String {
         val today = Engine.revise(d)
-        if (g.item.id == "murajaah" && today.isNotEmpty()) return com.samisalah.zawiya.core.Juz.label(today) + "."
+        if (g.item.id == "murajaah" && today.isNotEmpty()) return Say.stop(com.samisalah.zawiya.core.Juz.label(today))
         val i = Library.get(g.item.id) ?: return g.why
         return if (App.prefs.minimums.any { it.id == i.id }) g.why else t("{0} {1}.", i.about, Say.cite(i.cite))
     }
