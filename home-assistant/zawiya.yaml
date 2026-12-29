@@ -1,0 +1,183 @@
+# Zawiya lights for Home Assistant.
+# Lights change as a prayer's time runs out, and go back once the phone says you've prayed.
+#
+# 1. Put this file in your config folder as packages/zawiya.yaml
+# 2. In configuration.yaml, under homeassistant:, add   packages: !include_dir_named packages
+# 3. Replace light.CHANGE_ME below with your Govee light (add more lines for more lights)
+# 4. Restart Home Assistant
+# 5. Change CHANGE_ME_TO_SOMETHING_LONG_AND_RANDOM below. It works like a password, so make it long and keep it to yourself
+# 6. In Zawiya, open Add-ons, Lights, and paste:
+#    http://YOUR_HOME_ASSISTANT_IP:8123/api/webhook/CHANGE_ME_TO_SOMETHING_LONG_AND_RANDOM
+
+light:
+  - platform: group
+    name: Zawiya lights
+    unique_id: zawiya_lights
+    entities:
+      - light.CHANGE_ME
+
+input_boolean:
+  zawiya_fajr_done:
+    name: Fajr prayed or on the way
+    icon: mdi:mosque
+  zawiya_dhuhr_done:
+    name: Dhuhr prayed or on the way
+    icon: mdi:mosque
+  zawiya_asr_done:
+    name: Asr prayed or on the way
+    icon: mdi:mosque
+  zawiya_maghrib_done:
+    name: Maghrib prayed or on the way
+    icon: mdi:mosque
+  zawiya_isha_done:
+    name: Isha prayed or on the way
+    icon: mdi:mosque
+  zawiya_active:
+    name: Zawiya lights are speaking up
+
+input_datetime:
+  zawiya_fajr_ends:
+    name: Fajr time ends
+    has_date: false
+    has_time: true
+  zawiya_dhuhr_ends:
+    name: Dhuhr time ends
+    has_date: false
+    has_time: true
+  zawiya_asr_ends:
+    name: Asr time ends
+    has_date: false
+    has_time: true
+  zawiya_maghrib_ends:
+    name: Maghrib time ends
+    has_date: false
+    has_time: true
+  zawiya_isha_ends:
+    name: Isha time ends
+    has_date: false
+    has_time: true
+  zawiya_day:
+    name: Zawiya times are for
+    has_date: true
+    has_time: false
+
+automation:
+  - id: zawiya_from_phone
+    alias: Zawiya hears from the phone
+    mode: queued
+    max: 40
+    triggers:
+      - trigger: webhook
+        webhook_id: CHANGE_ME_TO_SOMETHING_LONG_AND_RANDOM
+        allowed_methods: [POST]
+        local_only: true
+    actions:
+      - choose:
+          - conditions: "{{ trigger.json.event == 'day' }}"
+            sequence:
+              - if: "{{ states('input_datetime.zawiya_day') != trigger.json.date }}"
+                then:
+                  - action: input_boolean.turn_off
+                    target:
+                      entity_id:
+                        - input_boolean.zawiya_fajr_done
+                        - input_boolean.zawiya_dhuhr_done
+                        - input_boolean.zawiya_asr_done
+                        - input_boolean.zawiya_maghrib_done
+                        - input_boolean.zawiya_isha_done
+              - action: input_datetime.set_datetime
+                target: { entity_id: input_datetime.zawiya_day }
+                data: { date: "{{ trigger.json.date }}" }
+              - repeat:
+                  for_each: [fajr, dhuhr, asr, maghrib, isha]
+                  sequence:
+                    - action: input_datetime.set_datetime
+                      target: { entity_id: "input_datetime.zawiya_{{ repeat.item }}_ends" }
+                      data: { time: "{{ trigger.json.ends[repeat.item] }}" }
+          - conditions: "{{ trigger.json.event in ['prayed', 'leaving'] and trigger.json.date == states('input_datetime.zawiya_day') }}"
+            sequence:
+              - action: input_boolean.turn_on
+                target: { entity_id: "input_boolean.zawiya_{{ trigger.json.prayer }}_done" }
+              - action: script.zawiya_lights_back
+
+  - id: zawiya_closing
+    alias: Zawiya lights when time is running out
+    mode: single
+    triggers:
+      - trigger: time_pattern
+        minutes: "*"
+    conditions: "{{ states('input_datetime.zawiya_day') == now().date() | string }}"
+    actions:
+      - variables:
+          left: >-
+            {% set ns = namespace(v=999) %}
+            {% for p in ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] %}
+              {% if is_state('input_boolean.zawiya_' ~ p ~ '_done', 'off') %}
+                {% set m = ((today_at(states('input_datetime.zawiya_' ~ p ~ '_ends')) - now()).total_seconds() / 60) | round(0, 'floor') | int %}
+                {% if 0 <= m < ns.v %}{% set ns.v = m %}{% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.v }}
+      - choose:
+          # 45 minutes left: settle to a dim warm glow
+          - conditions: "{{ left == 45 }}"
+            sequence:
+              - action: script.zawiya_speak
+                data: { brightness: 30, times: 1 }
+          # 20 minutes left: a slow breath every 5 minutes
+          - conditions: "{{ left in [20, 15, 10] }}"
+            sequence:
+              - action: script.zawiya_speak
+                data: { brightness: 60, times: 3 }
+          # last 8 minutes: brighter, every minute
+          - conditions: "{{ 0 < left <= 8 }}"
+            sequence:
+              - action: script.zawiya_speak
+                data: { brightness: 100, times: 4 }
+          - conditions: "{{ left == 0 }}"
+            sequence:
+              - action: script.zawiya_lights_back
+
+script:
+  zawiya_speak:
+    alias: Zawiya lights speak up
+    mode: restart
+    fields:
+      brightness: { description: Peak brightness percent }
+      times: { description: How many slow breaths }
+    sequence:
+      - if: "{{ is_state('input_boolean.zawiya_active', 'off') }}"
+        then:
+          - action: scene.create
+            data:
+              scene_id: zawiya_before
+              snapshot_entities: [light.zawiya_lights]
+          - action: input_boolean.turn_on
+            target: { entity_id: input_boolean.zawiya_active }
+      - repeat:
+          count: "{{ times }}"
+          sequence:
+            - action: light.turn_on
+              target: { entity_id: light.zawiya_lights }
+              data: { brightness_pct: "{{ brightness }}", rgb_color: [255, 150, 50], transition: 2 }
+            - delay: 3
+            - if: "{{ times > 1 }}"
+              then:
+                - action: light.turn_on
+                  target: { entity_id: light.zawiya_lights }
+                  data: { brightness_pct: 8, rgb_color: [255, 150, 50], transition: 2 }
+                - delay: 3
+
+  zawiya_lights_back:
+    alias: Zawiya lights go back
+    mode: restart
+    sequence:
+      - action: script.turn_off
+        target: { entity_id: script.zawiya_speak }
+      - if: "{{ is_state('input_boolean.zawiya_active', 'on') }}"
+        then:
+          - action: scene.turn_on
+            target: { entity_id: scene.zawiya_before }
+            data: { transition: 2 }
+          - action: input_boolean.turn_off
+            target: { entity_id: input_boolean.zawiya_active }

@@ -1,0 +1,257 @@
+package com.samisalah.zawiya.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Item
+import com.samisalah.zawiya.core.Library
+import com.samisalah.zawiya.core.LockIn
+import com.samisalah.zawiya.core.Method
+import com.samisalah.zawiya.core.Rules
+import com.samisalah.zawiya.core.Seg
+import com.samisalah.zawiya.core.Spot
+import com.samisalah.zawiya.core.Timetable
+import org.json.JSONArray
+import org.json.JSONObject
+import java.time.LocalTime
+
+/** A calendar link, and how its last refresh went. */
+data class Link(val id: String, val url: String, val name: String, val on: Boolean = true, val at: Long = 0, val error: String = "")
+data class Masjid(val name: String, val lat: Double, val lng: Double, val radiusM: Int)
+
+class Prefs(ctx: Context) {
+    private val p: SharedPreferences = ctx.getSharedPreferences("zawiya", Context.MODE_PRIVATE)
+
+    private fun long(k: String) = p.getLong(k, 0L)
+    private fun put(k: String, v: Long) = p.edit().putLong(k, v).apply()
+
+    var startedAt: Long get() = long("startedAt"); set(v) = put("startedAt", v)
+    var exitUntil: Long get() = long("exitUntil"); set(v) = put("exitUntil", v)
+    var scrollUntil: Long get() = long("scrollUntil"); set(v) = put("scrollUntil", v)
+
+    // strict mode: can't be switched off in the moment
+    var strict: Boolean get() = p.getBoolean("strict", false); set(v) = p.edit().putBoolean("strict", v).apply()
+    var releaseAt: Long get() = long("releaseAt"); set(v) = put("releaseAt", v)
+    /** True hides feed apps completely, false greys them out. Needs device owner. */
+    var hideFeeds: Boolean get() = p.getBoolean("hideFeeds", true); set(v) = p.edit().putBoolean("hideFeeds", v).apply()
+
+    // wudu
+    var wudu: Boolean get() = p.getBoolean("wudu", false); set(v) = p.edit().putBoolean("wudu", v).apply()
+    var wuduAt: Long get() = long("wuduAt"); set(v) = put("wuduAt", v)
+    var wuduEveryMin: Int get() = p.getInt("wuduEvery", 60); set(v) = p.edit().putInt("wuduEvery", v).apply()
+
+    var wuduOn: Boolean get() = p.getBoolean("wuduOn", true); set(v) = p.edit().putBoolean("wuduOn", v).apply()
+
+    // add-ons
+    /** Null until he decides. Then it follows whether he already tracks them. */
+    var makeUps: Boolean? get() = if (p.contains("makeUps")) p.getBoolean("makeUps", false) else null; set(v) = p.edit().putBoolean("makeUps", v == true).apply()
+    var fridayOn: Boolean get() = p.getBoolean("fridayOn", true); set(v) = p.edit().putBoolean("fridayOn", v).apply()
+
+    // which app is which
+    fun tool(id: String): String = p.getString("tool-$id", "") ?: ""
+    fun setTool(id: String, pkg: String) = p.edit().putString("tool-$id", pkg).apply()
+    /** Other apps he lets open while the phone is closed. */
+    var extras: Set<String> get() = p.getStringSet("extras", null)?.toSet() ?: emptySet(); set(v) = p.edit().putStringSet("extras", v).apply()
+    /** "own", "zawiya" or "none". */
+    var adhkar: String get() = p.getString("adhkar", "zawiya") ?: "zawiya"; set(v) = p.edit().putString("adhkar", v).apply()
+
+    private fun flag(k: String, d: Boolean) = p.getBoolean(k, d)
+    private fun set(k: String, v: Boolean) = p.edit().putBoolean(k, v).apply()
+    private fun set(k: String): Set<String> = p.getStringSet(k, null)?.toSet() ?: emptySet()
+
+    // calendars: ids he turned on or off himself. The rest follow a sensible guess
+    var calOn: Set<String> get() = set("calOn"); set(v) = p.edit().putStringSet("calOn", v).apply()
+    var calOff: Set<String> get() = set("calOff"); set(v) = p.edit().putStringSet("calOff", v).apply()
+    /** Calendar links he pasted in. */
+    var links: List<Link>
+        get() { val a = JSONArray(p.getString("links", "[]")); return (0 until a.length()).map { i -> a.getJSONObject(i).let { Link(it.getString("id"), it.getString("url"), it.getString("name"), it.getBoolean("on"), it.optLong("at"), it.optString("error")) } } }
+        set(v) { val a = JSONArray(); v.forEach { a.put(JSONObject().put("id", it.id).put("url", it.url).put("name", it.name).put("on", it.on).put("at", it.at).put("error", it.error)) }; p.edit().putString("links", a.toString()).apply() }
+
+    /** Places he saved, and what he promised to be at. */
+    var spots: List<Spot>
+        get() = arr("spots") { Spot(it.getString("id"), it.getString("name"), it.getDouble("lat"), it.getDouble("lng"), it.getInt("r")) }
+        set(v) = put("spots", v) { JSONObject().put("id", it.id).put("name", it.name).put("lat", it.lat).put("lng", it.lng).put("r", it.radiusM) }
+    var lockIns: List<LockIn>
+        get() = arr("lockIns") { o -> LockIn(o.getString("id"), o.getString("title"), o.getString("spot"), o.getJSONArray("days").let { a -> (0 until a.length()).map(a::getInt).toSet() }, o.optString("date").ifEmpty { null },
+            if (o.has("at")) o.getInt("at") else null, o.getInt("part"), o.getInt("mins"), o.getInt("go"), o.getBoolean("closes"), o.getBoolean("on")) }
+        set(v) = put("lockIns", v) { JSONObject().put("id", it.id).put("title", it.title).put("spot", it.spot).put("days", JSONArray(it.days.sorted())).put("date", it.date ?: "").put("at", it.at).put("part", it.part).put("mins", it.mins).put("go", it.goMin).put("closes", it.closes).put("on", it.on) }
+    /** Calendar events that close the phone until he's at a place: one time or every time, to a place id. */
+    var eventSpots: Map<String, String> get() = map("eventSpots"); set(v) = p.edit().putString("eventSpots", JSONObject(v).toString()).apply()
+    /** Lock-ins he moved to another time that day. */
+    var moved: Map<String, String> get() = map("moved"); set(v) = p.edit().putString("moved", JSONObject(v.entries.sortedBy { it.key }.takeLast(20).associate { it.key to it.value }).toString()).apply()
+
+    private fun map(k: String): Map<String, String> = JSONObject(p.getString(k, "{}") ?: "{}").let { o -> o.keys().asSequence().associateWith { o.getString(it) } }
+    private fun <T> arr(k: String, f: (JSONObject) -> T): List<T> { val a = JSONArray(p.getString(k, "[]")); return (0 until a.length()).map { f(a.getJSONObject(it)) } }
+    private fun <T> put(k: String, v: List<T>, f: (T) -> JSONObject) { val a = JSONArray(); v.forEach { a.put(f(it)) }; p.edit().putString(k, a.toString()).apply() }
+
+    // how prayer times and the day are worked out
+    /** Until one is picked, it goes by the country the phone is in. */
+    var method: Method get() = p.getString("method", null)?.let(Method::of) ?: Method.near(App.country); set(v) = p.edit().putString("method", v.id).apply()
+    var laterAsr: Boolean get() = flag("laterAsr", false); set(v) = set("laterAsr", v)
+    /** Minutes from adhan to iqamah, for days no timetable covers. */
+    var gaps: List<Int> get() = p.getString("gaps", null)?.split(',')?.map { it.toInt() } ?: Timetable.GAPS; set(v) = p.edit().putString("gaps", v.joinToString(",")).apply()
+    var jumuahAt: List<LocalTime> get() = (p.getString("jumuahAt", "") ?: "").split(',').filter { it.isNotEmpty() }.map(LocalTime::parse); set(v) = p.edit().putString("jumuahAt", v.joinToString(",")).apply()
+    var hijriShift: Int get() = p.getInt("hijriShift", 0); set(v) = p.edit().putInt("hijriShift", v).apply()
+    var ramadanOn: Boolean get() = flag("ramadanOn", true); set(v) = set("ramadanOn", v)
+    /** The sunnahs and guiding lines on the day. */
+    var sunnahOn: Boolean get() = flag("sunnahOn", true); set(v) = set("sunnahOn", v)
+    /** "auto" follows where he is, or he says "on" or "off". */
+    var travel: String get() = p.getString("travel", "auto") ?: "auto"; set(v) = p.edit().putString("travel", v).apply()
+    var leaveMin: Int get() = p.getInt("leaveMin", 15); set(v) = p.edit().putInt("leaveMin", v).apply()
+    var masjidMin: Int get() = p.getInt("masjidMin", 15); set(v) = p.edit().putInt("masjidMin", v).apply()
+    /** Minutes of warning before each adhan except Fajr. 0 is none. */
+    var before: Int get() = p.getInt("before", 10); set(v) = p.edit().putInt("before", v).apply()
+    /** The day he last got back from a journey. */
+    var backHome: String get() = p.getString("backHome", "") ?: ""; set(v) = p.edit().putString("backHome", v).apply()
+    var adhanOn: Boolean get() = flag("adhanOn", true); set(v) = set("adhanOn", v)
+    /** A nudge when it's time to leave for class or start something. */
+    var nudges: Boolean get() = flag("nudges", true); set(v) = set("nudges", v)
+
+    // focus: the phone closes while he works on one thing
+    var focusUntil: Long get() = long("focusUntil"); set(v) = put("focusUntil", v)
+    var focusTask: String get() = p.getString("focusTask", "") ?: ""; set(v) = p.edit().putString("focusTask", v).apply()
+    var focusTitle: String get() = p.getString("focusTitle", "") ?: ""; set(v) = p.edit().putString("focusTitle", v).apply()
+
+    // what stays closed
+    var reelsOff: Boolean get() = flag("reelsOff", false); set(v) = set("reelsOff", v)
+    var sites: Set<String> get() = set("sites"); set(v) = p.edit().putStringSet("sites", v).apply()
+    var gazeOn: Boolean get() = flag("gazeOn", false); set(v) = set("gazeOn", v)
+    /** Hours between asking to turn it off and it turning off. He picks this himself. */
+    var gazeWait: Int get() = p.getInt("gazeWait", 24); set(v) = p.edit().putInt("gazeWait", v).apply()
+    var gazeEnds: Long get() = long("gazeEnds"); set(v) = put("gazeEnds", v)
+
+    /** Everything except the lights address, which works like a password. */
+    fun dump(): JSONObject = JSONObject().apply { p.all.forEach { (k, v) -> if (k !in PRIVATE) put(k, when (v) { is Set<*> -> JSONObject().put("s", JSONArray(v)); is Int -> JSONObject().put("i", v); is Long -> JSONObject().put("l", v); is Float -> JSONObject().put("f", v.toDouble()); else -> v }) } }
+    fun restore(o: JSONObject) {
+        val e = p.edit(); p.all.keys.filter { it !in PRIVATE }.forEach(e::remove)
+        o.keys().forEach { k -> if (k !in PRIVATE) when (val v = o.get(k)) {
+            is Boolean -> e.putBoolean(k, v); is String -> e.putString(k, v)
+            is JSONObject -> when { v.has("s") -> e.putStringSet(k, v.getJSONArray("s").let { a -> (0 until a.length()).map(a::getString).toSet() }); v.has("i") -> e.putInt(k, v.getInt("i")); v.has("l") -> e.putLong(k, v.getLong("l")); v.has("f") -> e.putFloat(k, v.getDouble("f").toFloat()) }
+        } }
+        e.commit()
+    }
+
+    // home
+    var homeUrl: String get() = p.getString("homeUrl", "") ?: ""; set(v) = p.edit().putString("homeUrl", v.trim()).apply()
+    var unloadNotes: Boolean get() = p.getBoolean("unloadNotes", false); set(v) = p.edit().putBoolean("unloadNotes", v).apply()
+
+    // days without prayer
+    /** Whether the switch for it is shown at all. */
+    var restOn: Boolean get() = p.getBoolean("restOn", false); set(v) = p.edit().putBoolean("restOn", v).apply()
+    /** When it began, or 0 while praying. */
+    var restFrom: Long get() = long("restFrom"); set(v) = put("restFrom", v)
+
+    var lead: Int get() = p.getInt("lead", 40); set(v) = p.edit().putInt("lead", v).apply()
+    /**
+     * Runs once on each phone. Before 0.4 one masjid and one way of working out times were built in, so a phone updating from then keeps
+     * both as its own. A new phone starts with neither.
+     */
+    fun settle(first: () -> Masjid?) {
+        if (p.contains("since")) return
+        if (startedAt != 0L) { if (!p.contains("masajid")) first()?.let { masajid = listOf(it) }; if (!p.contains("method")) method = Method.MASJID }
+        p.edit().putInt("since", 5).apply()
+    }
+
+    val rules: Rules get() = Rules(leadMin = lead)
+
+    // the day
+    var sleepHours: Float get() = p.getFloat("sleepHours", 8f); set(v) = p.edit().putFloat("sleepHours", v).apply()
+    var suggestMax: Int get() = p.getInt("suggestMax", 3); set(v) = p.edit().putInt("suggestMax", v).apply()
+    /** "2026-12-28 1798526400000": the day he's working late, and until when. */
+    var late: String get() = p.getString("late", "") ?: ""; set(v) = p.edit().putString("late", v).apply()
+    var unloadAt: Long get() = long("unloadAt"); set(v) = put("unloadAt", v)
+
+    /** First day minimums were counted, so a new one isn't marked down for days before it existed. */
+    var minimumsFrom: String get() = p.getString("minimumsFrom", "") ?: ""; set(v) = p.edit().putString("minimumsFrom", v).apply()
+
+    var minimums: List<Item>
+        get() {
+            val s = p.getString("minimums", null) ?: return listOf(Library.get("adhkar-am")!!, Library.get("tilawah")!!)
+            val a = JSONArray(s)
+            return (0 until a.length()).map { i ->
+                val o = a.getJSONObject(i)
+                Library.get(o.getString("id")) ?: Item(o.getString("id"), o.getString("title"), Seg.of(o.optString("seg")), o.optInt("m", 15))
+            }
+        }
+        set(v) {
+            val a = JSONArray()
+            v.forEach { a.put(JSONObject().put("id", it.id).put("title", it.title).put("seg", it.seg?.id ?: "").put("m", it.minutes)) }
+            p.edit().putString("minimums", a.toString()).apply()
+        }
+
+    // make up prayers: how many of each were left at the start of [owedFrom]
+    var owedFrom: String get() = p.getString("owedFrom", "") ?: ""; set(v) = p.edit().putString("owedFrom", v).apply()
+    fun owed(prayer: String): Int = p.getInt("owed-$prayer", 0)
+    fun setOwed(prayer: String, n: Int) = p.edit().putInt("owed-$prayer", n).apply()
+
+    // Quran path. Positions are surah and ayah. Pages are the Madani mushaf, 604 pages.
+    fun quran(k: String): String = p.getString("quran-$k", "") ?: ""
+    fun setQuran(k: String, v: String) = p.edit().putString("quran-$k", v.trim()).apply()
+
+    // place
+    var away: Boolean get() = p.getBoolean("away", false); set(v) = p.edit().putBoolean("away", v).apply()
+    /** False until Zawiya knows where this phone is, so nobody is locked by another city's prayer times. */
+    val placed: Boolean get() = p.contains("lat") || masajid.isNotEmpty()
+    val picked: Boolean get() = p.contains("method")
+    var lat: Double get() = p.getString("lat", null)?.toDoubleOrNull() ?: masajid.firstOrNull()?.lat ?: 21.4225; set(v) = p.edit().putString("lat", v.toString()).apply()
+    var lng: Double get() = p.getString("lng", null)?.toDoubleOrNull() ?: masajid.firstOrNull()?.lng ?: 39.8262; set(v) = p.edit().putString("lng", v.toString()).apply()
+
+    var masajid: List<Masjid>
+        get() {
+            val s = p.getString("masajid", null) ?: return emptyList()
+            val a = JSONArray(s)
+            return (0 until a.length()).map { i ->
+                a.getJSONObject(i).let { Masjid(it.getString("name"), it.getDouble("lat"), it.getDouble("lng"), it.getInt("r")) }
+            }
+        }
+        set(v) {
+            val a = JSONArray()
+            v.forEach { a.put(JSONObject().put("name", it.name).put("lat", it.lat).put("lng", it.lng).put("r", it.radiusM)) }
+            p.edit().putString("masajid", a.toString()).apply()
+        }
+
+    var feeds: Set<String> get() = p.getStringSet("feeds", null)?.toSet() ?: FEEDS; set(v) = p.edit().putStringSet("feeds", v).apply()
+    var chats: Set<String> get() = p.getStringSet("chats", null)?.toSet() ?: CHATS; set(v) = p.edit().putStringSet("chats", v).apply()
+
+    // updates
+    /** Looks at the project's page on GitHub for a newer version. */
+    var updateLook: Boolean get() = p.getBoolean("updateLook", true); set(v) = p.edit().putBoolean("updateLook", v).apply()
+    /** What changed in the version that's waiting. */
+    var updateNews: String get() = p.getString("updateNews", "") ?: ""; set(v) = p.edit().putString("updateNews", v).apply()
+    var updateAt: Long get() = long("updateAt"); set(v) = put("updateAt", v)
+    var updateSaid: String get() = p.getString("updateSaid", "") ?: ""; set(v) = p.edit().putString("updateSaid", v).apply()
+    /** The version it already tried to put in by itself, so a failure isn't repeated. */
+    var updateTried: Long get() = long("updateTried"); set(v) = put("updateTried", v)
+    var updateSelf: Boolean get() = p.getBoolean("updateSelf", true); set(v) = p.edit().putBoolean("updateSelf", v).apply()
+
+    /** How far along today's adhkar are. Each day starts empty. */
+    private fun counts(day: String): JSONObject = p.getString("said", null)?.let(::JSONObject)?.takeIf { it.optString("day") == day } ?: JSONObject().put("day", day)
+    fun said(day: String, key: String): Int = counts(day).optInt(key)
+    fun say(day: String, key: String, n: Int) = p.edit().putString("said", counts(day).put(key, n).toString()).apply()
+    fun unsay(day: String, set: String) { val o = counts(day); o.keys().asSequence().filter { it.startsWith("$set ") || it.startsWith("$set-") }.toList().forEach(o::remove); p.edit().putString("said", o.toString()).apply() }
+    /** The count he picked, for one that has a few sound ones. Zero until he picks. */
+    fun times(id: String): Int = p.getInt("times-$id", 0)
+    fun setTimes(id: String, n: Int) = p.edit().putInt("times-$id", n).apply()
+
+    /** Remembers one off things like "asr on Dec 29 was announced". */
+    fun once(key: String): Boolean {
+        val done = p.getStringSet("once", null) ?: emptySet()
+        if (key in done) return false
+        val keep = done.toList().sorted().takeLast(120).toMutableSet().apply { add(key) }
+        p.edit().putStringSet("once", keep).apply()
+        return true
+    }
+
+    companion object {
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since")
+        val FEEDS = setOf(
+            "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
+            "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",
+            "com.netflix.mediaclient", "tv.twitch.android.app", "com.pinterest", "com.linkedin.android",
+        )
+        val CHATS = setOf(
+            "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", "com.google.android.apps.messaging",
+            "com.facebook.orca", "com.discord", "org.thoughtcrime.securesms",
+        )
+    }
+}

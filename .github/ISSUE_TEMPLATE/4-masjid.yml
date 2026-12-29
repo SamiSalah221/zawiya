@@ -1,0 +1,16 @@
+name: My masjid’s times
+description: Add a masjid so its iqamah times are in the app
+title: "Masjid: "
+labels: ["masjid"]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public. Please leave out names and anything private."
+  - type: textarea
+    id: masjid
+    attributes:
+      label: Which masjid?
+      description: Its name, its city, and a link to where it posts its times. If you made the file, paste it here.
+      placeholder: Masjid al Noor, Chicago, and a link
+    validations:
+      required: true

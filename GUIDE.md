@@ -1,0 +1,147 @@
+# How to use Zawiya
+
+The day built around the five prayers, a phone that closes when it should, and the corner in between. To install it, see the [front page](README.md#install-it).
+
+## First things
+
+1. Open **Finish setting up** and go down the list. Nothing locks until the prayer lock is on in Accessibility. If that switch is greyed out, open Settings, Apps, Zawiya, tap the three dots, and choose **Allow restricted settings**.
+2. **Check your prayer times** against your masjid's, and pick your Asr. Nothing closes until Zawiya knows where you are.
+3. **Add your masjid.** At your next visit, open Apps, Masjid and prayer times, tap it, and choose **I'm there now**. It saves the exact spot, which works better than the map.
+
+## Updating
+
+Zawiya looks for a new version twice a day. Open Apps, Updates, and tap **Let Zawiya update itself** once, and new versions go in without asking you again. It never updates while the phone is closed, or while you're in Zawiya. It only takes a version signed with Zawiya's own key.
+
+The installer spells the name Zāwiya, with a line over the a. Early versions closed any installer page that said "Zawiya", and this gets past them.
+
+If the prayer lock was switched off by an update, turn it back on in Settings, Accessibility, Zawiya prayer lock.
+
+## The four places
+
+| Place | What it holds |
+|---|---|
+| **Day** | Prayers, classes, tasks and the sunnahs, in the colors of the sky. Swipe the week strip or tap a day to look ahead |
+| **Zawiya** | Eight doorways: Prayers, Quran, Adhkar, Habits, Library, Look back, Nights, Add-ons |
+| **Phone** | Where the phone took your day, who you texted, and what scrolling cost |
+| **Apps** | Which app is which, calendars, your masjid, suggestions, and every setting |
+
+The doorway in the middle of the bar adds anything. Swipe sideways to move between places, and swipe back to leave a room.
+
+## Tasks
+
+- **Tap the circle** when it's done. If there wasn't time for it to have been done just now, Zawiya clears it as already done and offers "I just did it".
+- **Tap the card, then Clear it** for things that were done before, aren't real, or don't matter anymore. The next thing takes its place.
+- **Start** times it. After five, your day is sized from how long things really take you.
+- **Bring in a list.** Apps, Bring in tasks. Paste it from anywhere, one on each line.
+- **Clean out** shows what looks finished, copied or forgotten.
+- A class or meeting can be cleared once or for good. It stays in your calendar.
+
+- **When its time comes,** the reminder has a button that starts it and closes the phone.
+
+## Quran
+
+Zawiya, Quran keeps your place, your pace and a finish date. **What you carry** is a map of the thirty juz. Tap one when you're working on it, and again when you know it. What you know then comes around to revise, a few pages a day, within the number of days you pick.
+
+## Calendars
+
+Apps, Calendars. Turn on any calendar already on your phone, or paste a link from Canvas, Google, Outlook or your masjid. Zawiya only reads them. A class over an iqamah moves that prayer to just before or just after.
+
+## Lock-ins
+
+Zawiya, Add-ons, Lock-ins. Save where the gym is, pick your days, and either set a time or let Zawiya find one. When it's time to leave, the phone closes until you're there. **Prayer always wins:** a lock-in that would sit on a prayer moves. "Later today" moves it to the next open time, and holding "Skip it today" lets it go.
+
+You can tie a class to a place too: tap it on your day, then "Close the phone until I'm there".
+
+## Reminders
+
+Apps, Your day. A heads up 10 minutes before each adhan except Fajr, the adhan itself, and when to leave for class. You can change the sound to any adhan saved on your phone.
+
+## Adhkar
+
+Zawiya, Adhkar. Each dhikr has its own counter, and each surah counts by itself. Tap anywhere on a card to count, and hold it to take one back. Your place is kept for the day, and the ones after salah start over with each prayer. After Fajr and Maghrib they are longer: the ten, and each of the three surahs three times.
+
+Tap the gold line on a card for the whole source: who told it, the full hadith in Arabic and English, every book that has it, what scholars said about it, and the people it came through.
+
+The main list holds what scholars accept. **Scholars differ on these** sits apart at the bottom, and each one says who accepted it and who didn't.
+
+If something in a text looks wrong, open its source and tap **Something wrong here?**
+
+## Days without prayer
+
+Zawiya, Add-ons, For women. Turn it on once, and then **I'm not praying these days** when they come. The phone doesn't close for prayer, there's no adhan, and nothing counts as missed or goes to make ups. Adhkar and the rest of your day stay. Turn it off when you're praying again, and the prayer whose time it is comes back. It stays on your phone.
+
+If it began or ended during a prayer's time, ask someone you trust whether to make that one up. Scholars differ.
+
+## When the phone closes
+
+1. **Prayer.** It asks masjid or home. For the masjid, it closes 40 minutes before iqamah and opens when you arrive. At home, it closes at the adhan and opens when you swear you've prayed.
+2. **A lock-in,** until you arrive or it's over.
+3. **Focus,** when you closed it yourself to work on one thing.
+4. **Doom scrolling,** when you said that's what it was.
+
+| When | What happens |
+|---|---|
+| Friday | It asks which khutbah |
+| A prayer's time runs out | The phone stays closed until you've prayed it. After a day it counts as missed |
+| You open a scrolling app | "What are you doing?" Doom scrolling closes the phone for 15 minutes, then 30, then 60 |
+| You open a texting app | "Who are you texting?" It asks again after 10 minutes |
+| 10 PM | The day's report |
+
+Calls, your Quran, maps and clock always open. WhatsApp calls may ring without showing the answer button, so ask people to call your number for anything urgent. The emergency exit takes a minute the first time, then 2, 4, 8 and 16 in the same day. It opens the phone for 10 minutes with scrolling apps still closed.
+
+## Kinds of days
+
+- **Travel:** two rakat instead of four, and joining. It starts by itself 50 miles from your masjid. Scholars differ on how long a stay counts, so ask yours.
+- **Ramadan:** suhoor, iftar and Taraweeh.
+- **Eid:** no work on the day.
+- **Coming home:** two rakat at the masjid first, the way he did.
+- **Days he fasted:** Mondays, Thursdays, the white days, Arafah and Ashura.
+
+The Hijri date is calculated, so a moon sighting can be a day off. Fix it under Apps, Masjid and prayer times.
+
+## What stays closed
+
+Zawiya, Add-ons, What stays closed. Reels and Shorts, any site you list, and lowering the gaze. Turning that last one off takes as long as you chose when you turned it on, and nothing about it is counted or saved.
+
+Reels and Shorts are found by names inside Instagram and YouTube, so an update of theirs can break it.
+
+## Strict mode
+
+It keeps you out of the settings pages that could switch Zawiya off. Turning it off takes 24 hours.
+
+**Full strength** also makes scrolling apps vanish during a lock. It makes Zawiya the phone's device owner, and Android only allows that while the phone has no accounts on it:
+
+1. Back up first. Make sure you know your Google password and have a second way to sign in.
+2. Settings, Passwords & accounts: remove every account, including WhatsApp and similar if listed. Your apps stay, but they sign out.
+3. From a computer with adb:
+
+   ```
+   adb shell dpm set-device-owner com.samisalah.zawiya/.guard.OwnerAdmin
+   ```
+
+4. Add your accounts back, then turn on strict mode in Zawiya.
+
+If step 3 says there are still accounts, `adb shell dumpsys account` lists them. Afterward the phone says it's managed by an organization, and that's you. Some work or bank apps may object. Apps that vanish can lose their spot on your home screen, and the switch in Strict mode greys them out instead.
+
+**Way back in.** If a bug ever traps you, plug into a computer and run this. It opens the phone and removes strict mode:
+
+```
+adb shell am broadcast -n com.samisalah.zawiya/.guard.RecoverReceiver
+```
+
+
+
+## Lights
+
+Follow the steps at the top of `home-assistant/zawiya.yaml`, then paste the webhook address in Zawiya, Add-ons, Lights. Keep that address private. The lights glow at 45 minutes left, breathe slowly from 20, get brighter in the last 8, and go back to how they were once you've prayed. The phone has to reach Home Assistant, so this works on your home Wi-Fi.
+
+## Your data
+
+It stays on this phone. **Apps, Your data** saves a copy as a plain file. It holds everything, including calendar links, so keep it somewhere private. The lights address isn't in it.
+
+Zawiya uses the internet for new versions, the calendar links you paste, and your own Home Assistant. [PRIVACY.md](PRIVACY.md) has the whole list.
+
+## Good to know
+
+- A masjid's own timetable is used until it runs out. After that, iqamah is the adhan plus the minutes you set. You can load a new file under Apps, Masjid and prayer times, or [add your masjid for everyone](CONTRIBUTING.md#add-your-masjid).
+- No scholar has reviewed the texts yet. [docs/TEXTS.md](docs/TEXTS.md) keeps track.

@@ -1,0 +1,30 @@
+name: Something is wrong
+description: It broke, or did not do what you expected
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public. Please leave out names and anything private."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: If you can, say what you tapped right before.
+      placeholder: At Asr the phone
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Zawiya version
+      description: At the bottom of the Apps tab
+    validations:
+      required: false
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 9, Android 16
+    validations:
+      required: false

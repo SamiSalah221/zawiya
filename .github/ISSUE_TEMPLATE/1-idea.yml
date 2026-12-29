@@ -1,0 +1,16 @@
+name: An idea
+description: Something you wish Zawiya did
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public. Please leave out names and anything private."
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would make this better for you?
+      description: Say what you need and when you need it. One idea in each post.
+      placeholder: When I am at work, I want
+    validations:
+      required: true

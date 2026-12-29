@@ -1,0 +1,141 @@
+package com.samisalah.zawiya.ui
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.view.WindowInsets
+import android.view.inputmethod.EditorInfo
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.window.OnBackInvokedDispatcher
+import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Kind
+import com.samisalah.zawiya.core.Reports
+import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.guard.Apps
+import com.samisalah.zawiya.guard.Engine
+
+/** "What are you doing?" Shown when a distracting app opens, runs long, or starts to look like scrolling. */
+class AskActivity : Activity() {
+    private lateinit var page: LinearLayout
+    private var pkg = ""
+    private var mode = OPEN
+    private val ink = Night
+
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        page = col()
+        page.setPadding(dp(24), dp(40), dp(24), dp(24))
+        setContentView(ScrollView(this).apply {
+            setBackgroundColor(ink.bg); isFillViewport = true; clipToPadding = false; addView(page)
+            setOnApplyWindowInsetsListener { v, i ->
+                val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
+                v.setPadding(s.left, s.top, s.right, s.bottom); i
+            }
+        })
+        onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { leave() }
+        read(intent)
+    }
+
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); read(i) }
+
+    private fun read(i: Intent) {
+        pkg = i.getStringExtra("pkg") ?: return finish()
+        mode = i.getStringExtra("mode") ?: OPEN
+        when { mode == PAUSE || mode == SITE -> pause(); pkg in App.prefs.chats && mode == OPEN -> who(); else -> what() }
+    }
+
+    private fun name(): String = appName(this, pkg)
+    private fun today(): String = Engine.day().let { d ->
+        val s = App.store.used(d)[pkg] ?: 0
+        if (s < 60) name() else "${name()}, ${Reports.dur(s)} today"
+    }
+
+    private fun head(big: String, more: String?) {
+        page.removeAllViews()
+        page.put(label(today(), 15f, ink.gold, MEDIUM))
+        page.put(title(big, ink, 32f), 6)
+        if (more != null) page.put(body(more, ink), 10)
+    }
+
+    private fun what() {
+        val l = Engine.live
+        when (mode) {
+            SCROLLING -> head("This looks like scrolling", "You said ${l?.kind?.label?.lowercase() ?: "something else"}. What is it really?")
+            AGAIN -> head("Still at it?", "That’s ${Reports.dur(l?.secs ?: 0)} of ${doing(l?.kind, l?.who)}.")
+            else -> head("What are you doing?", null)
+        }
+        if (mode == AGAIN && l != null)
+            page.put(button("Yes, ${Reports.plural(maxOf(l.kind.budgetMin / 2, 1), "more minute")}", ink, true) {
+                l.budgetSecs = l.secs + maxOf(l.kind.budgetMin / 2, 1) * 60; back()
+            }, 24)
+        val lock = Reports.plural(Engine.scrollLockMin(), "minute")
+        page.put(button("Doom scrolling", ink, false, "Closes the phone for $lock") { Engine.start(Kind.SCROLL, null, pkg); home() }, if (mode == AGAIN) 10 else 24)
+        if (mode == AGAIN) { page.put(button("I’m done", ink, false) { leave() }, 10); return }
+        page.put(button("Texting someone", ink, false) { who() }, 10)
+        for (k in listOf(Kind.WORK, Kind.POST, Kind.LOOKUP))
+            page.put(button(k.label, ink, false, Reports.plural(k.budgetMin, "minute")) { go(k, null) }, 10)
+        page.put(link("Never mind", ink) { leave() }, 12)
+    }
+
+    /** Something he asked to keep closed. Nothing about it is saved. */
+    private fun pause() {
+        page.removeAllViews()
+        page.put(MosaicHead(this, sky("isha"), null, 150))
+        page.put(title(if (mode == SITE) "You wanted this one closed" else "A pause", ink, 32f), 20)
+        page.put(body(if (mode == SITE) "It’s on the list you made." else "Breathe once. This isn’t saved anywhere.", ink), 8)
+        if (mode == PAUSE) page.put(col { saying(Texts.glance, ink) }, 22)
+        val t = try { Engine.planDay(Engine.currentDay()).entries.firstOrNull { it.kind == com.samisalah.zawiya.core.Block.TASK } } catch (e: Exception) { null }
+        Apps.intent(this, Apps.Tool.QURAN)?.let { i -> page.put(button("Open the Quran", ink, true) { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish() }, 26) }
+        if (t != null) page.put(button(t.title, ink, false, "From your day") { startActivity(Intent(this, MainActivity::class.java)); finish() }, 10)
+        page.put(button("Go home", ink, false) { home() }, 10)
+    }
+
+    private fun doing(k: Kind?, who: String?): String = when {
+        k == Kind.TEXT && who != null -> "texting $who"
+        k == null -> "this"
+        else -> k.label.lowercase()
+    }
+
+    private fun who() {
+        head("Who are you texting?", "Saves the name and the minutes. Never the messages.")
+        val field = field("", "Name").apply { imeOptions = EditorInfo.IME_ACTION_GO; inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_CAP_WORDS }
+        fun send() { val n = field.text.toString().trim(); if (n.isEmpty()) field.error = "Type a name" else go(Kind.TEXT, n) }
+        field.setOnEditorActionListener { _, _, _ -> send(); true }
+        val known = App.store.people()
+        val counts = App.store.sessions(Engine.day()).filter { it.kind == Kind.TEXT }.groupingBy { it.who?.lowercase() ?: "" }.eachCount()
+        known.forEachIndexed { i, n ->
+            val c = counts[n.lowercase()] ?: 0
+            page.put(button(n, ink, false, if (c == 0) null else "${Reports.plural(c, "time")} today") { go(Kind.TEXT, n) }, if (i == 0) 24 else 8)
+        }
+        page.put(field, 24)
+        page.put(button("Start, ${Kind.TEXT.budgetMin} minutes", ink, true) { send() }, 10)
+        if (pkg in App.prefs.chats) page.put(link("I’m just scrolling through chats", ink) { mode = SCROLLING; Engine.start(Kind.SCROLL, null, pkg); home() }, 12)
+        page.put(link("Never mind", ink) { leave() }, 0)
+    }
+
+    private fun go(k: Kind, who: String?) { Engine.flushLive(); Engine.start(k, who, pkg); back() }
+
+    /** Back into the app he came from. */
+    private fun back() {
+        Engine.live?.seenAt = App.now()
+        packageManager.getLaunchIntentForPackage(pkg)?.let { startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        finish()
+    }
+
+    private fun home() { startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish() }
+    private fun leave() { Engine.flushLive(); Engine.live = null; home() }
+
+    companion object {
+        const val OPEN = "open"
+        const val AGAIN = "again"
+        const val SCROLLING = "scrolling"
+        /** Lowering the gaze, and sites on his own list. */
+        const val PAUSE = "pause"
+        const val SITE = "site"
+    }
+}
+
+fun appName(c: android.content.Context, pkg: String): String = try {
+    c.packageManager.run { getApplicationLabel(getApplicationInfo(pkg, 0)).toString() }
+} catch (e: Exception) { pkg.substringAfterLast('.').replaceFirstChar { it.uppercase() } }

@@ -1,0 +1,342 @@
+package com.samisalah.zawiya.ui
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.KeyEvent
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowManager
+import android.widget.FrameLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Gate
+import com.samisalah.zawiya.core.MIN
+import com.samisalah.zawiya.core.Plan
+import com.samisalah.zawiya.core.Reports
+import com.samisalah.zawiya.core.Road
+import com.samisalah.zawiya.core.Saying
+import com.samisalah.zawiya.core.Slot
+import com.samisalah.zawiya.core.Spot
+import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.guard.Apps
+import com.samisalah.zawiya.guard.Due
+import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Lock
+
+/** The closed phone. Drawn by GuardService over everything else. No typing: a keyboard can't appear above it. */
+@SuppressLint("ViewConstructor")
+class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
+    interface Host {
+        /** Something was answered, so look again at whether the phone should be closed. */
+        fun changed()
+        fun openAllowed(which: Apps.Tool, to: Spot? = null)
+    }
+
+    private var ink = Night
+    private val crown = ctx.col()
+    private val content = ctx.col()
+    private val dock = ctx.row()
+    private var key = ""
+    private var live: () -> Unit = {}
+    private lateinit var lock: Lock
+    private var metres: Float? = null
+    private var since = 0L
+
+    private var reason: String? = null
+    private var choosing = false
+    private var exitAt = 0L
+    /** A tool he tapped before saying which app it is. */
+    private var picking: Apps.Tool? = null
+    private val barTop: Int
+    private val barBottom: Int
+
+    init {
+        isFocusableInTouchMode = true
+        bars().let { barTop = it.first; barBottom = it.second }
+        addView(ctx.col().apply {
+            put(crown)
+            put(ScrollView(ctx).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; addView(content) }, 0, FILL, 0, 1f)
+            put(dock, 6)
+            put(ctx.label("Emergency exit", 15f, WHITE, MEDIUM) { gravity = Gravity.CENTER; minHeight = ctx.dp(52); isClickable = true; isFocusable = true; tag = "exit"; setOnClickListener { choosing = true; redraw() } })
+            setPadding(0, 0, 0, barBottom)
+        }, LayoutParams(FILL, FILL))
+        content.setPadding(ctx.dp(24), ctx.dp(18), ctx.dp(24), ctx.dp(8))
+    }
+
+    private fun bars(): Pair<Int, Int> = try {
+        val i = context.getSystemService(WindowManager::class.java).currentWindowMetrics.windowInsets
+            .getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        i.top to i.bottom
+    } catch (e: Exception) { context.dp(40) to context.dp(24) }
+
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean =
+        if (e.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (e.action == KeyEvent.ACTION_UP && (choosing || reason != null || picking != null)) cancelExit()
+            true
+        } else super.dispatchKeyEvent(e)
+
+    fun update(l: Lock, m: Float?, searchingSince: Long) {
+        lock = l; metres = m; since = searchingSince
+        val k = when {
+            reason != null -> "wait"
+            choosing -> "why"
+            picking != null -> "pick ${picking!!.id}"
+            l is Lock.Scroll -> "scroll ${l.until}"
+            l is Lock.Focus -> "focus ${l.until}"
+            l is Lock.Away -> "away ${l.due.key} ${stuck()}"
+            else -> gateKey((l as Lock.Prayer).gate)
+        }
+        if (k != key) { key = k; crown.removeAllViews(); content.removeAllViews(); live = {}; build(); tools() }
+        live()
+    }
+
+    private fun redraw() { key = ""; update(lock, metres, since) }
+
+    private fun gateKey(g: Gate): String = when (g) {
+        is Gate.Ask -> "ask ${g.slot.key} ${App.now() >= g.slot.adhan}"
+        is Gate.GoToMasjid -> "go ${g.slot.key} ${stuck()}"
+        is Gate.PrayHome -> "home ${g.slot.key} ${App.now() >= g.oathFrom}"
+        is Gate.PrayLate -> "late ${g.slot.key}"
+        is Gate.Open -> "open"
+    }
+
+    /** GPS has had two minutes and still can't confirm it, or it's close but not close enough. */
+    private fun stuck(): Boolean = App.now() - since > 2 * MIN && (metres.let { it == null || it < 500f })
+
+    private fun build() {
+        val l = lock
+        paint(when { l is Lock.Prayer && !choosing && reason == null && picking == null -> sky(name(l.gate)).ink(); else -> Night })
+        when {
+            reason != null -> waiting()
+            choosing -> whyLeave()
+            picking != null -> pick(picking!!)
+            l is Lock.Scroll -> scroll(l.until)
+            l is Lock.Focus -> focus(l)
+            l is Lock.Away -> away(l.due)
+            else -> when (val g = (l as Lock.Prayer).gate) {
+                is Gate.Ask -> ask(g.slot)
+                is Gate.GoToMasjid -> go(g)
+                is Gate.PrayHome -> pray(g.slot, g.oathFrom, false)
+                is Gate.PrayLate -> pray(g.slot, 0L, true)
+                is Gate.Open -> Unit
+            }
+        }
+    }
+
+    private fun name(g: Gate): String = when (g) { is Gate.Ask -> g.slot; is Gate.GoToMasjid -> g.slot; is Gate.PrayHome -> g.slot; is Gate.PrayLate -> g.slot; is Gate.Open -> null }?.prayer?.id ?: "isha"
+
+    private fun paint(i: Ink) {
+        ink = i; setBackgroundColor(i.bg)
+        (findViewWithTag<TextView>("exit"))?.apply { setTextColor(i.soft); visibility = if (choosing || reason != null) INVISIBLE else VISIBLE }
+        dock.visibility = if (choosing || reason != null || picking != null) GONE else VISIBLE
+    }
+
+    /** The apps that open while everything else is closed. */
+    private fun tools() {
+        dock.removeAllViews(); dock.setPadding(context.dp(12), 0, context.dp(12), 0)
+        val all = Apps.dock().map { t -> Triple(t.label, t.icon) { tool(t) } }
+        for ((n, i, f) in all) dock.put(context.col {
+            gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(72)
+            put(DoorIcon(context, i, mix(ink.bg, ink.edge, .45f), WHITE, 50), 0, WRAP); put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; maxLines = 1 }, 3)
+            setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() }
+        }, 0, 0, WRAP, 1f)
+    }
+
+    private fun tool(t: Apps.Tool) {
+        if (Apps.mine(context, t) == null && Apps.candidates(context, t).isNotEmpty()) { picking = t; redraw() }
+        else host.openAllowed(t, (lock as? Lock.Away)?.due?.spot)
+    }
+
+    private fun pick(t: Apps.Tool) {
+        plain("Which one is your ${if (t == Apps.Tool.CALLS) "calls" else t.label} app?", "Zawiya remembers it. You can change it under Apps.")
+        Apps.candidates(context, t).take(6).forEachIndexed { i, (p, n) -> act(context.button(n, ink, false) { Apps.pick(t, p); picking = null; redraw(); host.openAllowed(t, (lock as? Lock.Away)?.due?.spot) }, if (i == 0) 24 else 10) }
+        content.put(context.link("Never mind", ink) { cancelExit() }, 10)
+    }
+
+    /** The mosaic with the prayer's name, and a line under it that can change. */
+    private fun head(s: Slot, line: String): MosaicHead {
+        val m = MosaicHead(context, sky(s.prayer.id), if (s.jumuah) "jumuah" else s.prayer.id, 300)
+        crown.put(m); m.line = line; return m
+    }
+
+    /** Screens that aren't about a prayer. */
+    private fun plain(big: String, more: String): TextView {
+        crown.put(View(context), 0, FILL, barTop + context.dp(26))
+        content.put(context.title(big, ink, 32f))
+        return context.body(more, ink, 17f).also { content.put(it, 10) }
+    }
+
+    private fun act(v: View, top: Int = 12) = content.put(v, top)
+
+    // ---- prayer ----
+
+    private fun ask(s: Slot) {
+        val now = App.now(); val lead = App.prefs.lead * MIN
+        val h = head(s, "")
+        content.put(context.title("Masjid or home?", ink, 30f))
+        if (s.jumuah) {
+            h.line = "Jumu’ah"
+            content.put(context.body("Which khutbah are you going to?", ink, 17f), 6)
+            s.iqamahs.filter { it > now - 30 * MIN }.forEachIndexed { i, t ->
+                act(context.button("Khutbah at ${Engine.hm(t)}", ink, i == 0, closes(t - lead)) { Engine.plan(s, Plan.MASJID, t); host.changed() }, if (i == 0) 20 else 10)
+            }
+        } else {
+            val iq = s.iqamahs.first(); val about = if (s.estimated) "about " else ""
+            live = {
+                val m = (iq - App.now()) / MIN
+                h.line = if (m >= 0) "Iqamah in ${Reports.dur((m * 60).toInt().coerceAtLeast(60))}" else "Iqamah was ${Engine.hm(iq)}"
+            }
+            content.put(context.body("Adhan ${if (now < s.adhan) "at" else "was"} ${Engine.hm(s.adhan)}. Iqamah is at $about${Engine.hm(iq)}.", ink, 17f), 6)
+            act(context.button("Going to the masjid", ink, true, closes(iq - lead)) { Engine.plan(s, Plan.MASJID, iq); host.changed() }, 20)
+        }
+        act(context.button(if (s.jumuah) "Praying Dhuhr at home" else "Praying at home", ink, false, if (now < s.adhan) "Phone closes at the adhan until you’ve prayed" else "Phone stays closed until you’ve prayed") {
+            Engine.plan(s, Plan.HOME); host.changed()
+        }, 10)
+        saying(Texts.onTime)
+    }
+
+    private fun saying(s: Saying) { content.put(context.arabic(s.ar, ink.text, 24f), 20); content.put(context.label("${s.en} ${s.cite}", 14f, ink.soft), 2) }
+
+    private fun closes(at: Long) = if (at <= App.now()) "Phone stays closed until you get there" else "Phone closes at ${Engine.hm(at)} until you get there"
+
+    private fun go(g: Gate.GoToMasjid) {
+        val s = g.slot
+        val h = head(s, "")
+        content.put(context.title("Head to the masjid", ink, 30f))
+        content.put(context.body("${if (s.jumuah) "Khutbah" else "Iqamah"} is at ${Engine.hm(g.iqamah)}. Your phone opens when you get there.", ink, 17f), 6)
+        val where = context.label("", 20f, ink.text, BOLD); content.put(where, 12)
+        live = {
+            val left = g.iqamah - App.now()
+            h.line = if (left > 0) "${Reports.dur((left / 1000).toInt())} left" else "It has started"
+            where.text = metres.let { if (it == null) "Finding you" else away(it) }
+        }
+        act(context.button("Directions", ink, true) { tool(Apps.Tool.MAPS) }, 16)
+        if (stuck()) {
+            content.put(context.body("GPS can’t confirm you’re there. If you are, hold this.", ink), 18)
+            act(HoldButton(context, ink, "Wallahi, I’m at the masjid") { Engine.arrived(s); host.changed() }, 10)
+        }
+        wudu()
+        content.put(context.link("I’m praying at home instead", ink) { Engine.plan(s, Plan.HOME); host.changed() }, 6)
+        if (s.prayer == com.samisalah.zawiya.core.Prayer.FAJR) saying(Texts.light)
+    }
+
+    private fun away(m: Float): String {
+        val miles = m / 1609.34f
+        return if (miles < 0.2f) "${(m * 3.28084f / 10).toInt() * 10} feet away" else String.format(java.util.Locale.US, "%.1f miles away", miles)
+    }
+
+    private fun pray(s: Slot, from: Long, late: Boolean) {
+        val name = if (s.jumuah) "Dhuhr" else s.label
+        val road = Engine.travelling; val next = Road.with(s.prayer)
+        head(s, if (late) "Its time ended at ${Engine.hm(s.ends)}" else "Adhan was ${Engine.hm(s.adhan)}")
+        content.put(context.title(if (late) "$name is still waiting" else "Pray $name", ink, 30f))
+        content.put(context.body(when {
+            late -> "Pray it now, then carry on with your day."
+            road && s.prayer != com.samisalah.zawiya.core.Prayer.FAJR && Road.rakat(s.prayer) == 2 -> "You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed."
+            else -> "Your phone stays closed until you’ve prayed."
+        }, ink, 17f), 6)
+        wudu()
+        if (App.now() < from) content.put(context.body("You can confirm from ${Engine.hm(from)}.", ink), 18)
+        else {
+            content.put(context.body("You’re swearing by Allah, so only hold this once it’s true.", ink), 16)
+            act(HoldButton(context, ink, "Wallahi, I have prayed $name") { Engine.swore(s, late); host.changed() }, 10)
+            if (road && !late && next != null) act(HoldButton(context, ink, "Wallahi, $name and ${next.label} together") { Engine.swore(s, false, true); host.changed() }, 10)
+        }
+        if (road && !late && next != null && rec(s) != Plan.LATER)
+            content.put(context.link("I’ll join it with ${next.label}", ink) { Engine.plan(s, Plan.LATER); host.changed() }, 6)
+        if (!late && s.iqamahs.isNotEmpty() && !s.jumuah)
+            content.put(context.link("I’m going to the masjid instead", ink) { Engine.plan(s, Plan.MASJID); host.changed() }, 6)
+        saying(if (road && next != null) Texts.join else Texts.onTime)
+    }
+
+    private fun rec(s: Slot) = App.store.prayers(s.date.toString())[s.key]?.plan
+
+    private fun wudu() {
+        if (!App.prefs.wuduOn) return
+        val has = App.prefs.wudu
+        content.put(context.row {
+            put(context.body(if (has) "You have wudu." else "Make wudu first.", ink), 0, 0, WRAP, 1f)
+            put(context.link(if (has) "I lost it" else "I have it", ink) { App.prefs.wudu = !has; App.prefs.wuduAt = App.now(); redraw() }, 12, WRAP)
+        }, 10)
+    }
+
+    // ---- somewhere he promised to be ----
+
+    private fun away(d: Due) {
+        crown.put(MosaicHead(context, sky("dhuhr"), null, 170))
+        content.put(context.title("Time for ${d.title}", ink, 30f))
+        val at = if (App.now() < d.s) "It starts at ${Engine.hm(d.s)}." else "It started at ${Engine.hm(d.s)}."
+        content.put(context.body("$at Your phone opens when you get to ${d.spot.name}, or at ${Engine.hm(d.e)}.", ink, 17f), 6)
+        val where = context.label("", 20f, ink.text, BOLD); content.put(where, 12)
+        live = { where.text = metres.let { if (it == null) "Finding you" else away(it) } }
+        act(context.button("Directions", ink, true) { tool(Apps.Tool.MAPS) }, 16)
+        if (stuck()) {
+            content.put(context.body("GPS can’t confirm you’re there. If you are, hold this.", ink), 18)
+            act(HoldButton(context, ink, "I’m at ${d.spot.name}") { Engine.went(d, "there"); host.changed() }, 10)
+        }
+        if (!d.key.startsWith("one|")) act(context.button("Later today", ink, false, "Moves it to the next open time, clear of every prayer") {
+            val t = Engine.tripLater(d.key)
+            if (t == null) { live = {}; where.text = "There’s no open time left today." } else host.changed()
+        }, 10)
+        content.put(context.body("Not going today? Hold this.", ink), 18)
+        act(HoldButton(context, Ink(ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, mix(ink.bg, ink.edge, .5f), WHITE, ink.gold), "Skip it today") { Engine.went(d, "skipped"); host.changed() }, 10)
+    }
+
+    // ---- focus ----
+
+    private fun focus(l: Lock.Focus) {
+        val t = App.store.tasks().firstOrNull { it.id == App.prefs.focusTask }
+        val more = plain(l.title, "")
+        val clock = context.label("", 54f, ink.gold, BOLD); content.addView(clock, 0)
+        live = {
+            val left = ((l.until - App.now()) / 1000).coerceAtLeast(0)
+            clock.text = if (left >= 3600) String.format(java.util.Locale.US, "%d:%02d:%02d", left / 3600, left / 60 % 60, left % 60) else String.format(java.util.Locale.US, "%d:%02d", left / 60, left % 60)
+            more.text = "You closed the phone to work on this. It opens at ${Engine.hm(l.until)}."
+        }
+        act(context.button(if (t == null) "I’m done" else "It’s done", ink, true) { if (t != null) Engine.leave(t, com.samisalah.zawiya.core.Why.DONE) else Engine.stopFocus(); host.changed() }, 26)
+        content.put(context.body("Stopping early? Hold this.", ink), 20)
+        act(HoldButton(context, Ink(ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, mix(ink.bg, ink.edge, .5f), WHITE, ink.gold), "Open my phone") { Engine.stopFocus(); host.changed() }, 10)
+        saying(Texts.early)
+    }
+
+    // ---- doom scrolling ----
+
+    private fun scroll(until: Long) {
+        crown.put(MosaicHead(context, sky("isha"), null, 170, 4))
+        content.put(context.title("Closed until ${Engine.hm(until)}", ink, 32f))
+        content.put(context.body("You said doom scrolling. Here’s what this time could be instead.", ink, 17f), 8)
+        val mins = ((until - App.now()) / MIN).toInt() + 1
+        val list = (App.store.tasks().sortedWith(compareBy({ it.priority }, { it.due })).firstOrNull()?.let { listOf(it.title) } ?: emptyList()) +
+            Reports.instead(mins * 60).filter { Engine.makeUpsOn() || "make up" !in it } + "Time with someone near you"
+        list.forEach { s -> content.put(context.row { put(TickView(context, ink.gold, ink.gold, true).apply { isClickable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, context.dp(30), context.dp(30)); put(context.label(s, 19f, ink.text, MEDIUM), 12, 0, WRAP, 1f) }, 14) }
+        saying(Texts.steady)
+    }
+
+    // ---- way out ----
+
+    private fun whyLeave() {
+        val w = Engine.exitWaitMin()
+        plain("What do you need?", "Phone calls always work, no exit needed. For anything else, wait ${Reports.plural(w, "minute")} and the phone opens for 10.")
+        listOf("Something urgent", "Work or school", "I’m travelling", "I just want my phone").forEachIndexed { i, r ->
+            act(context.button(r, ink, false) { reason = r; exitAt = App.now() + w * MIN; redraw() }, if (i == 0) 24 else 10)
+        }
+        content.put(context.link("Never mind", ink) { cancelExit() }, 12)
+    }
+
+    private fun waiting() {
+        val text = plain("Emergency exit", "Keep this screen open. The wait doubles each time you use it today.")
+        val clock = context.label("", 60f, ink.gold, BOLD); content.addView(clock, 0)
+        live = {
+            val left = ((exitAt - App.now()) / 1000).coerceAtLeast(0)
+            clock.text = String.format(java.util.Locale.US, "%d:%02d", left / 60, left % 60)
+            text.contentDescription = null
+            if (left == 0L) reason?.let { r -> reason = null; choosing = false; Engine.exit(r); post { host.changed() } }
+        }
+        content.put(context.button("Stay closed", ink, true) { cancelExit() }, 28)
+    }
+
+    private fun cancelExit() { reason = null; choosing = false; picking = null; redraw() }
+}

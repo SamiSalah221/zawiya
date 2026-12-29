@@ -1,0 +1,313 @@
+package com.samisalah.zawiya.ui
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.location.Location
+import android.location.LocationManager
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
+import com.samisalah.zawiya.App
+import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Reports
+import com.samisalah.zawiya.core.Suggest
+import com.samisalah.zawiya.core.Task
+import com.samisalah.zawiya.core.Update
+import com.samisalah.zawiya.guard.Apps
+import com.samisalah.zawiya.guard.Beat
+import com.samisalah.zawiya.guard.Calendars
+import com.samisalah.zawiya.guard.Copy
+import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.Updates
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/** Four places along the bottom, rooms inside them, and one doorway to add anything. */
+class MainActivity : Activity() {
+    internal lateinit var page: LinearLayout
+    internal lateinit var sheets: Sheets
+    private lateinit var frame: FrameLayout
+    private lateinit var scroll: ScrollView
+    private lateinit var bar: BottomBar
+    private var tab = DAY
+    private val rooms = ArrayDeque<String>()
+    internal val ink = Night
+    /** The day being looked at. Null means today, whatever today is. */
+    internal var day: LocalDate? = null
+    /** Runs every second while the screen is open. */
+    internal var each: () -> Unit = {}
+    /** Where today's page should open. */
+    internal var nowAt: View? = null
+
+    internal val tasks = TaskSheets(this)
+    internal val places = Places(this)
+    internal val dayPage = DayPage(this)
+    private val zawiya = ZawiyaPage(this)
+    private val phone = PhonePage(this)
+    private val apps = AppsPage(this)
+
+    private val main = Handler(Looper.getMainLooper())
+    private val clock = object : Runnable { override fun run() { each(); main.postDelayed(this, 1000L) } }
+    private val onBack = OnBackInvokedCallback { back() }
+    private var catching = false
+
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        page = col()
+        scroll = ScrollView(this).apply { addView(page); isVerticalScrollBarEnabled = false; isFillViewport = true }
+        bar = BottomBar(this, listOf(Triple(DAY, "Day", R.drawable.ic_day), Triple(ZAWIYA, "Zawiya", R.drawable.ic_prayers), Triple(PHONE, "Phone", R.drawable.ic_phone), Triple(APPS, "Apps", R.drawable.ic_apps)), ::go) { tasks.add() }
+        frame = FrameLayout(this).apply {
+            setBackgroundColor(ink.bg); clipChildren = false
+            addView(scroll, FrameLayout.LayoutParams(FILL, FILL))
+            addView(bar, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
+        }
+        sheets = Sheets(this, frame).apply { onChange = { catchBack() } }
+        frame.setOnApplyWindowInsetsListener { _, i ->
+            val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
+            // with the keyboard up, everything sits above it and the bar steps aside
+            frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0) View.GONE else View.VISIBLE
+            sheets.bottom = if (k > 0) 0 else s.bottom; bar.setPadding(0, 0, 0, s.bottom)
+            (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }
+            scroll.requestLayout(); i
+        }
+        setContentView(frame)
+        window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
+        tab = b?.getString("tab") ?: place(intent.getStringExtra("tab"))
+        b?.getStringArrayList("rooms")?.let(rooms::addAll)
+        if (b == null) { intent.getStringExtra("room")?.let(rooms::addLast); shared(intent) }
+    }
+
+    private fun place(s: String?) = when (s) { "report", PHONE -> PHONE; "settings", APPS -> APPS; ZAWIYA -> ZAWIYA; else -> DAY }
+
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; shared(i) }
+    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); main.removeCallbacks(clock); main.post(clock) }
+    override fun onPause() { super.onPause(); Updates.looking = false; main.removeCallbacks(clock) }
+
+    @Deprecated("Deprecated in Java")
+    override fun onRequestPermissionsResult(c: Int, p: Array<String>, r: IntArray) { Calendars.forget(); GuardService.poke(); draw(true) }
+
+    // ---- moving around ----
+
+    internal fun go(t: String) {
+        sheets.hush(); val same = t == tab && rooms.isEmpty()
+        tab = t; rooms.clear(); if (t == DAY) day = null
+        draw(); if (t == DAY) jump() else scroll.scrollTo(0, 0)
+        if (same) scroll.smoothScrollTo(0, if (t == DAY) nowAt?.top ?: 0 else 0)
+    }
+
+    internal fun open(room: String) { sheets.hush(); rooms.addLast(room); draw(); scroll.scrollTo(0, 0); page.translationX = dp(28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
+
+    internal fun back() {
+        when {
+            sheets.showing -> sheets.close()
+            rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
+            day != null -> { day = null; draw(); jump() }
+            tab != DAY -> go(DAY)
+            else -> finish()
+        }
+    }
+
+    /** Only takes over the back gesture when there's something to go back to. */
+    private fun catchBack() {
+        val want = sheets.showing || rooms.isNotEmpty() || tab != DAY || day != null
+        if (want == catching) return
+        catching = want
+        if (want) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, onBack) else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(onBack)
+    }
+
+    /** Today opens at the present part of the day. */
+    internal fun jump() { if (tab == DAY && rooms.isEmpty() && day == null) scroll.post { nowAt?.let { scroll.scrollTo(0, (it.top - dp(6)).coerceAtLeast(0)) } } }
+
+    /** Brings something on the page near the top. */
+    internal fun show(v: View) = scroll.smoothScrollTo(0, (v.top - dp(14)).coerceAtLeast(0))
+
+    /** [keep] stays at the same place on the page, for small changes. */
+    internal fun draw(keep: Boolean = false) {
+        val y = scroll.scrollY
+        page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.setPadding(0, 0, 0, dp(36))
+        val room = rooms.lastOrNull()
+        if (room != null || tab != DAY) page.setPadding(dp(22), dp(18), dp(22), dp(48))
+        when {
+            room != null -> if (!zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }
+            tab == ZAWIYA -> zawiya.draw()
+            tab == PHONE -> phone.draw()
+            tab == APPS -> apps.draw()
+            else -> dayPage.draw()
+        }
+        each(); catchBack()
+        if (keep) scroll.post { scroll.scrollTo(0, y) }
+    }
+
+    /** The top of a room: back, its name, and one line about it. */
+    internal fun head(title: String, sub: String = "") {
+        page.put(row {
+            put(row {
+                gravity = Gravity.CENTER; background = box(Color.TRANSPARENT, ink.line, 24); isClickable = true; isFocusable = true; contentDescription = "Back"; setOnClickListener { back() }
+                put(icon(R.drawable.ic_back, ink.text, 22), 0, dp(22), dp(22))
+            }, 0, dp(48), dp(48))
+            put(title(title, ink, 27f), 14, 0, WRAP, 1f)
+        })
+        if (sub.isNotEmpty()) page.put(body(sub, ink), 12)
+    }
+
+    internal fun section(s: String, sub: String = "", top: Int = 30) { page.put(label(s, 18f, ink.text, BOLD), top); if (sub.isNotEmpty()) page.put(small(sub, ink), 4) }
+
+    // a sideways swipe moves between the four places
+    private var downX = 0f; private var downY = 0f
+    override fun dispatchTouchEvent(e: MotionEvent): Boolean {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { downX = e.x; downY = e.y }
+            MotionEvent.ACTION_UP -> {
+                val dx = e.x - downX; val dy = e.y - downY; val edge = dp(36)
+                if (!sheets.showing && Math.abs(dx) > dp(110) && Math.abs(dx) > Math.abs(dy) * 2.4f && downX > edge && downX < frame.width - edge) {
+                    val c = MotionEvent.obtain(e).apply { action = MotionEvent.ACTION_CANCEL }; super.dispatchTouchEvent(c); c.recycle()
+                    if (rooms.isNotEmpty()) { if (dx > 0) back() } else ORDER.getOrNull(ORDER.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go)
+                    return true
+                }
+            }
+        }
+        return super.dispatchTouchEvent(e)
+    }
+
+    // ---- setting up ----
+
+    /** Asks Android for something. Strict mode lets the question through, because Zawiya asked it. */
+    internal fun allow(q: Int, vararg p: String) { GuardService.letThrough(); requestPermissions(arrayOf(*p), q) }
+    /** Opens one of the phone's own pages, the same way. */
+    internal fun leave(i: Intent) { GuardService.letThrough(); startActivity(i) }
+    internal fun letUpdate() = leave(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+    internal fun has(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+    private fun serviceOn(): Boolean = (Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "").contains("$packageName/")
+
+    class Todo(val title: String, val sub: String, val must: Boolean, val tap: () -> Unit)
+
+    /** What's still missing, most needed first. */
+    internal fun todo(): List<Todo> = buildList {
+        if (!serviceOn()) add(Todo("Turn on the prayer lock", "In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done", true) { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
+        if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) add(Todo("Allow precise location", "So the phone opens when you reach the masjid", true) { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) })
+        else if (!has(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) add(Todo("Allow location all the time", "The lock checks from the background, only on the way somewhere and once in a while for prayer times", true) { allow(2, Manifest.permission.ACCESS_BACKGROUND_LOCATION) })
+        if (!has(Manifest.permission.POST_NOTIFICATIONS)) add(Todo("Allow notifications", "For the adhan, leaving for class, and the day’s report", true) { allow(3, Manifest.permission.POST_NOTIFICATIONS) })
+        if (!Updates.allowed(this@MainActivity)) add(Todo("Let Zawiya update itself", "One switch in the phone’s settings. After that, newer versions go in from the phone alone", false) { letUpdate() })
+        if (!getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) add(Todo("Keep it from being put to sleep", "Some phones stop apps to save battery, and then the adhan and the lock come late or not at all", true) { @SuppressLint("BatteryLife") val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")); leave(i) })
+        if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", "Set to ${App.prefs.method.label} for where you are. Hold them up against your masjid’s, and pick your Asr", false) { open("times") })
+        if (App.prefs.masajid.isEmpty()) add(Todo("Add your masjid", "For iqamah times, and for opening the phone when you arrive", false) { places.masjid(null) })
+        if (!Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false) { open("calendars") })
+        if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false) { go(APPS) })
+    }
+
+    // ---- bringing things in ----
+
+    /** Something shared to Zawiya from another app: Unload's file, a calendar link, or words that become a task. */
+    private fun shared(i: Intent) {
+        if (i.action != Intent.ACTION_SEND) return
+        i.action = null
+        val text = i.getStringExtra(Intent.EXTRA_TEXT)
+        @Suppress("DEPRECATION") val u = i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+        main.post { if (u != null && i.type == APK) newer(u) else take(if (u != null) read(u) else text, i.getStringExtra(Intent.EXTRA_SUBJECT)) }
+    }
+
+    /** A file that might be a newer Zawiya. */
+    private fun newer(u: Uri) { sheets.say("Checking that file"); Updates.file(this, u) { ans, said -> if (isDestroyed) return@file; go(APPS); open("updates"); sheets.say(said); if (ans == Update.Answer.NEWER) App.prefs.updateTried = 0 } }
+
+    private fun read(u: Uri): String? = try { contentResolver.openInputStream(u)?.bufferedReader()?.use { it.readText() } } catch (e: Exception) { null }
+
+    internal fun take(text: String?, subject: String? = null) {
+        val t = text?.trim() ?: ""
+        try { val n = Engine.fromUnload(t); go(DAY); sheets.say("Brought in ${Reports.plural(n, "task")} from Unload."); return } catch (e: Exception) { }
+        when {
+            t.isEmpty() -> sheets.say("There was nothing in that.")
+            Regex("^(webcal|https?)://\\S+$").matches(t) && (t.startsWith("webcal") || ".ics" in t || "/ical" in t || "/feeds/calendars" in t) -> { go(DAY); open("calendars"); link(t) }
+            '{' in t && "\"tasks\"" in t -> sheets.say("Zawiya couldn’t read that file.")
+            else -> tasks.edit(null, (subject?.takeIf { it.isNotBlank() } ?: t.lineSequence().first()).take(140))
+        }
+    }
+
+    internal fun link(url: String) { sheets.say("Checking that calendar"); Calendars.add(url) { s -> sheets.say(s); if (page.childCount > 0) draw(true) } }
+
+    /** Opens the suggestions box with a start already written. */
+    internal fun suggest(k: Suggest.Kind, first: String) { go(APPS); apps.more.start(k, first); open("suggest") }
+    internal fun version(): String = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
+
+    /** Tasks from somewhere else: one on each line, or Unload's file. */
+    private fun bring(text: String?) {
+        val t = text?.trim() ?: ""
+        if (t.startsWith("{") || "\"tasks\"" in t) { take(t); return }
+        val all = t.lineSequence().map { it.trim().trimStart('-', '*', '•', '[', ']', ' ').take(140) }.filter { it.isNotEmpty() }.take(60).toList()
+        if (all.isEmpty()) { sheets.say("There was nothing in that."); return }
+        val made = all.mapIndexed { i, l -> Task("z${App.now()}-$i", l, null, null, 2, made = App.now()) }.onEach(App.store::putTask)
+        go(DAY); sheets.say("Brought in ${Reports.plural(all.size, "task")}.", "Undo") { made.forEach { App.store.dropTask(it.id) }; draw(true) }
+    }
+
+    internal fun fromUnload() = sheets.list("Bring in tasks", "A list with one task on each line.", listOf(
+        Sheets.Row("Choose the file", icon = R.drawable.ic_apps, color = POINTS[2].second) { file(12, "*/*") },
+        Sheets.Row("Paste what I copied", icon = R.drawable.ic_pen, color = POINTS[5].second) { bring(pasted()) }))
+
+    internal fun pasted(): String? = getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()
+    internal fun copy(s: String, said: String) { getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Zawiya", s)); sheets.say(said) }
+
+    @Suppress("DEPRECATION")
+    internal fun file(q: Int, type: String) = startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type), q)
+    private var saving = ""
+    @Suppress("DEPRECATION")
+    internal fun save(name: String, type: String, text: String) { saving = text; startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE, name), 13) }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(q: Int, r: Int, d: Intent?) {
+        val u: Uri = d?.data ?: return
+        if (r != RESULT_OK) return
+        when (q) {
+            11 -> try { val last = Engine.importTimetable(read(u)!!); sheets.say("Timetable covers through ${last?.format(SHORT)}.") } catch (e: Exception) { sheets.say("That file isn’t a masjid timetable.") }
+            12 -> { bring(read(u)); return }
+            15 -> { newer(u); return }
+            13 -> { val ok = try { contentResolver.openOutputStream(u, "wt")!!.use { it.write(saving.toByteArray()) }; true } catch (e: Exception) { false }; saving = ""; sheets.say(if (ok) "Saved." else "Couldn’t save it there.") }
+            14 -> { val t = read(u); sheets.ask("Replace everything with this copy?", "What’s on this phone now goes away, and the copy takes its place.", "Replace") { try { Copy.bring(t!!); Beat.schedule(this); draw(); sheets.say("It’s all back.") } catch (e: Exception) { sheets.say("That isn’t a Zawiya copy. Nothing changed.") } }; return }
+        }
+        draw(true)
+    }
+
+    /** Learns where the phone is, for someone who hasn't added a masjid. */
+    internal fun locate() {
+        if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION); return }
+        sheets.say("Finding you"); here { l -> if (isDestroyed) return@here; if (l == null) sheets.say("Couldn’t find you. Try again by a window, or add your masjid.") else { App.prefs.lat = l.latitude; App.prefs.lng = l.longitude; Engine.timesChanged(); Beat.schedule(this); GuardService.poke(); draw(true); sheets.say("Got it. Check the times against your masjid’s.") } }
+    }
+
+    /** Where the phone is right now, if it can tell well enough. */
+    @SuppressLint("MissingPermission")
+    internal fun here(f: (Location?) -> Unit) {
+        if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION); f(null); return }
+        val m = getSystemService(LocationManager::class.java)
+        try { m.getCurrentLocation(if (m.hasProvider(LocationManager.FUSED_PROVIDER)) LocationManager.FUSED_PROVIDER else LocationManager.GPS_PROVIDER, null, mainExecutor) { l -> f(l) } } catch (e: Exception) { f(null) }
+    }
+
+    companion object {
+        const val DAY = "today"
+        const val ZAWIYA = "zawiya"
+        const val PHONE = "phone"
+        const val APPS = "apps"
+        private const val APK = "application/vnd.android.package-archive"
+        private val ORDER = listOf(DAY, ZAWIYA, PHONE, APPS)
+        internal val LONG = DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)
+        internal val SHORT = DateTimeFormatter.ofPattern("MMM d", Locale.US)
+    }
+}

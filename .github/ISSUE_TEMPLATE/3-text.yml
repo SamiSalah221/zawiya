@@ -1,0 +1,16 @@
+name: A hadith or a dua
+description: A mistake in a text, a grading, or a translation
+title: "Text: "
+labels: ["text"]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public. Please leave out names and anything private."
+  - type: textarea
+    id: text
+    attributes:
+      label: Which one, and what is wrong?
+      description: Say where you saw the right one, a book and number or a link.
+      placeholder: The dua after wudu, Muslim 234
+    validations:
+      required: true

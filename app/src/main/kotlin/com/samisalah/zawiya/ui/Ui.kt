@@ -1,0 +1,225 @@
+package com.samisalah.zawiya.ui
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.LinearLayout
+import android.widget.TextView
+import com.samisalah.zawiya.App
+
+const val INK = 0xFF0F1B2D.toInt()
+const val WHITE = Color.WHITE
+
+/** One set of colors for words, lines and buttons on a background. */
+class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int)
+
+/** For dialogs and white cards. */
+val Day = Ink(0xFFE3EDF4.toInt(), WHITE, INK, 0xFF3D4B5C.toInt(), 0x260F1B2D, 0xFF5C6B7E.toInt(), INK, WHITE, 0xFF1F5F8C.toInt())
+/** The night sky that everything except the day itself sits on. */
+val Night = Ink(0xFF1B2145.toInt(), 0xFF262D5C.toInt(), WHITE, 0xFFC9D1EE.toInt(), 0xFF353E70.toInt(), 0xFF8E9BE0.toInt(), 0xFFFFD98A.toInt(), INK, 0xFFFFD98A.toInt())
+const val CORAL = 0xFFF0705A.toInt()
+
+const val FILL = ViewGroup.LayoutParams.MATCH_PARENT
+const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
+
+private fun face(name: String): Typeface = try { Typeface.createFromAsset(App.app.assets, "fonts/$name.ttf") } catch (e: Exception) { Typeface.DEFAULT }
+val TEXT: Typeface by lazy { face("text") }
+val MEDIUM: Typeface by lazy { face("medium") }
+val BOLD: Typeface by lazy { face("bold") }
+val ARABIC: Typeface by lazy { face("amiri") }
+
+fun Context.dp(v: Number): Int = (v.toFloat() * resources.displayMetrics.density + .5f).toInt()
+
+fun Context.col(pad: Int = 0, f: LinearLayout.() -> Unit = {}): LinearLayout = LinearLayout(this).apply {
+    orientation = LinearLayout.VERTICAL; dp(pad).let { setPadding(it, it, it, it) }; f()
+}
+
+fun Context.row(f: LinearLayout.() -> Unit = {}): LinearLayout = LinearLayout(this).apply {
+    orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; f()
+}
+
+fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight: Float = 0f): View {
+    addView(v, LinearLayout.LayoutParams(if (weight > 0 && orientation == LinearLayout.HORIZONTAL) 0 else w, h, weight).apply {
+        if (orientation == LinearLayout.VERTICAL) topMargin = context.dp(top) else marginStart = context.dp(top)
+    })
+    return v
+}
+
+fun Context.label(s: CharSequence, size: Float, color: Int, face: Typeface = TEXT, f: TextView.() -> Unit = {}): TextView =
+    TextView(this).apply { text = s; textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, 1.15f); f() }
+
+fun Context.title(s: CharSequence, ink: Ink, size: Float = 28f) =
+    label(s, size, ink.text, BOLD) { setLineSpacing(0f, 1.02f); letterSpacing = -.02f; isAccessibilityHeading = true }
+
+/** Quran, hadith and dua, set large enough to read with every mark. */
+fun Context.arabic(s: CharSequence, color: Int, size: Float = 25f, center: Boolean = false) = label(s, size, color, ARABIC) {
+    textDirection = View.TEXT_DIRECTION_RTL; gravity = if (center) Gravity.CENTER_HORIZONTAL else Gravity.START
+    textAlignment = if (center) View.TEXT_ALIGNMENT_CENTER else View.TEXT_ALIGNMENT_TEXT_START
+    setLineSpacing(0f, 1.05f); textLocale = java.util.Locale("ar"); breakStrategy = android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED
+}
+
+fun Context.body(s: CharSequence, ink: Ink, size: Float = 16f) = label(s, size, ink.soft)
+fun Context.small(s: CharSequence, ink: Ink) = label(s, 14f, ink.soft)
+
+fun Context.box(fill: Int, stroke: Int = 0, r: Int = 18): GradientDrawable = GradientDrawable().apply {
+    setColor(fill); cornerRadius = dp(r).toFloat(); if (stroke != 0) setStroke(dp(1.5f), stroke)
+}
+
+/** [strong] is the main action, otherwise an outlined one. */
+fun Context.button(s: CharSequence, ink: Ink, strong: Boolean, sub: CharSequence? = null, tap: () -> Unit): View = col {
+    val fg = if (strong) ink.onAccent else ink.text
+    minimumHeight = dp(58); gravity = Gravity.CENTER
+    setPadding(dp(22), dp(11), dp(22), dp(11))
+    background = RippleDrawable(ColorStateList.valueOf(0x33808080), box(if (strong) ink.accent else Color.TRANSPARENT, if (strong) 0 else ink.edge, 30), box(Color.WHITE, 0, 30))
+    put(label(s, 17f, fg, MEDIUM) { gravity = Gravity.CENTER })
+    if (sub != null) put(label(sub, 13.5f, if (strong) (fg and 0x00FFFFFF) or 0xD9000000.toInt() else ink.soft) { gravity = Gravity.CENTER }, 2)
+    isClickable = true; isFocusable = true
+    contentDescription = if (sub == null) s else "$s. $sub"
+    setOnClickListener { tap() }
+}
+
+fun Context.link(s: CharSequence, ink: Ink, tap: () -> Unit): TextView = label(s, 15f, ink.text, MEDIUM) {
+    minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; paintFlags = paintFlags or Paint.UNDERLINE_TEXT_FLAG
+    isClickable = true; isFocusable = true; setOnClickListener { tap() }
+}
+
+fun Context.card(ink: Ink, f: LinearLayout.() -> Unit): LinearLayout = col(18) { background = box(ink.panel); f() }
+
+fun Context.rule(ink: Ink): View = View(this).apply { setBackgroundColor(ink.line); layoutParams = LinearLayout.LayoutParams(FILL, dp(1)) }
+
+/** A row that goes somewhere. [end] sits on the right, a chevron when there's nothing else. */
+fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Night, icon: View? = null, end: View? = null, tap: (() -> Unit)? = null): View = row {
+    minimumHeight = dp(64); setPadding(0, dp(9), 0, dp(9))
+    if (icon != null) put(icon, 0, WRAP)
+    put(col {
+        put(label(title, 16f, ink.text, MEDIUM)); if (!sub.isNullOrEmpty()) put(label(sub, 14f, ink.soft), 1)
+    }, if (icon != null) 14 else 0, 0, WRAP, 1f)
+    (end ?: if (tap != null) icon(com.samisalah.zawiya.R.drawable.ic_next, ink.soft, 20) else null)?.let { put(it, 10, WRAP, WRAP) }
+    if (tap != null) { isClickable = true; isFocusable = true; background = press(); contentDescription = if (sub.isNullOrEmpty()) title else "$title. $sub"; setOnClickListener { tap() } }
+}
+
+fun press() = RippleDrawable(ColorStateList.valueOf(0x22FFFFFF), null, android.graphics.drawable.ColorDrawable(Color.WHITE))
+
+fun Context.icon(res: Int, tint: Int, size: Int = 24): View = android.widget.ImageView(this).apply {
+    setImageResource(res); imageTintList = ColorStateList.valueOf(tint); layoutParams = LinearLayout.LayoutParams(dp(size), dp(size)); minimumWidth = dp(size); minimumHeight = dp(size)
+    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+}
+
+/** A setting that's on or off. */
+fun Context.switch(title: CharSequence, sub: CharSequence?, on: Boolean, ink: Ink = Night, set: (Boolean) -> Unit): View {
+    val s = SwitchView(this, on, ink)
+    return (item(title, sub, ink, null, s) { performSwitch(s, set) } as LinearLayout).apply {
+        accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(v: View, i: AccessibilityNodeInfo) { super.onInitializeAccessibilityNodeInfo(v, i); i.className = "android.widget.Switch"; i.isCheckable = true; i.isChecked = s.on }
+        }
+    }
+}
+private fun performSwitch(s: SwitchView, set: (Boolean) -> Unit) { s.on = !s.on; s.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); set(s.on) }
+
+@SuppressLint("ViewConstructor")
+class SwitchView(c: Context, on: Boolean, private val ink: Ink) : View(c) {
+    var on = on; set(v) { field = v; invalidate() }
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(context.dp(56), context.dp(32))
+    override fun onDraw(g: Canvas) {
+        val h = height.toFloat(); val r = h / 2
+        p.color = if (on) ink.accent else mix(ink.panel, ink.edge, .45f); g.drawRoundRect(0f, 0f, width.toFloat(), h, r, r, p)
+        p.color = if (on) ink.onAccent else WHITE; g.drawCircle(if (on) width - r else r, r, r - context.dp(4), p)
+    }
+}
+
+/** Pick one of a few. */
+fun <T> Context.pills(all: List<T>, now: T, name: (T) -> String, ink: Ink = Night, set: (T) -> Unit): View = row {
+    val measure = Paint().apply { typeface = MEDIUM; textSize = 15f * resources.displayMetrics.scaledDensity }
+    all.forEachIndexed { i, v ->
+        val t = name(v)
+        put(label(t, 15f, if (v == now) ink.onAccent else ink.text, MEDIUM) {
+            gravity = Gravity.CENTER; height = dp(48); isClickable = true; isFocusable = true; isSelected = v == now; setPadding(dp(5), 0, dp(5), 0)
+            if (t.length > 14) { maxLines = 2; textSize = 14f; setLineSpacing(0f, .95f) } else { maxLines = 1; setAutoSizeTextTypeUniformWithConfiguration(11, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP) }
+            background = box(if (v == now) ink.accent else Color.TRANSPARENT, if (v == now) 0 else mix(ink.bg, ink.edge, .6f), 24)
+            setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); set(v) }
+        }, if (i == 0) 0 else 7, 0, WRAP, (if (t.length > 14) measure.measureText(t) * .56f else measure.measureText(t)) + dp(34))
+    }
+}
+
+/** A number with a minus and a plus. */
+fun Context.stepper(what: String, value: String, ink: Ink, less: (() -> Unit)?, more: (() -> Unit)?): View = row {
+    fun b(sign: String, d: String, f: (() -> Unit)?) = label(sign, 22f, if (f == null) mix(ink.panel, ink.text, .35f) else ink.text, MEDIUM) {
+        gravity = Gravity.CENTER; minWidth = dp(48); minHeight = dp(48); background = box(Color.TRANSPARENT, if (f == null) ink.line else ink.edge, 24); contentDescription = d; isEnabled = f != null
+        if (f != null) { isClickable = true; isFocusable = true; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() } }
+    }
+    put(b("\u2212", "Less: $what", less), 0, WRAP); put(label(value, 16f, ink.text, MEDIUM) { gravity = Gravity.CENTER; minWidth = dp(64) }, 4, WRAP); put(b("+", "More: $what", more), 4, WRAP)
+}
+
+fun Context.field(v: String, hint: String, ink: Ink = Night, lines: Int = 1) = android.widget.EditText(this).apply {
+    setText(v); setHint(hint); textSize = 17f; typeface = TEXT; isSingleLine = lines == 1; if (lines > 1) { minLines = lines; gravity = Gravity.TOP }
+    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, .75f)); background = box(ink.panel, ink.edge, 14); setPadding(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
+    inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or if (lines > 1) android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
+}
+
+/** Arabic, its meaning, and where it's from. */
+fun LinearLayout.saying(s: com.samisalah.zawiya.core.Saying, ink: Ink, size: Float = 24f) {
+    put(context.arabic(s.ar, ink.text, size)); put(context.label(s.en, 15f, ink.soft), 6); put(context.label(s.cite, 13.5f, ink.gold, MEDIUM), 4)
+}
+
+/** Press and hold for three seconds. Used for the oath, so it can't happen by accident. */
+@SuppressLint("ViewConstructor")
+class HoldButton(c: Context, private val ink: Ink, private val text: String, private val done: () -> Unit) : View(c) {
+    private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val words = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = MEDIUM; textSize = c.resources.displayMetrics.scaledDensity * 17f }
+    private var from = 0L
+    private var fired = false
+
+    init {
+        isClickable = true; isFocusable = true
+        contentDescription = "$text. Press and hold for three seconds."
+        minimumHeight = c.dp(68)
+        accessibilityDelegate = object : AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(v: View, i: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(v, i); i.className = "android.widget.Button"
+            }
+        }
+    }
+
+    override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(MeasureSpec.getSize(w), context.dp(68))
+
+    override fun onTouchEvent(e: MotionEvent): Boolean {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { from = e.eventTime; fired = false; invalidate() }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { from = 0; invalidate() }
+        }
+        return true
+    }
+
+    override fun performClick(): Boolean { super.performClick(); return true }
+
+    override fun onDraw(g: Canvas) {
+        val w = width.toFloat(); val h = height.toFloat(); val r = h / 2
+        val part = if (from == 0L) 0f else ((android.os.SystemClock.uptimeMillis() - from) / HOLD_MS).coerceIn(0f, 1f)
+        fill.color = ink.accent; g.drawRoundRect(0f, 0f, w, h, r, r, fill)
+        fill.color = mix(ink.accent, ink.bg, .35f); g.save(); g.clipRect(0f, 0f, w * part, h); g.drawRoundRect(0f, 0f, w, h, r, r, fill); g.restore()
+        words.color = ink.onAccent
+        var size = context.resources.displayMetrics.scaledDensity * 17f
+        words.textSize = size
+        while (words.measureText(text) > w - context.dp(28) && size > 20) { size -= 1f; words.textSize = size }
+        g.drawText(text, w / 2, h / 2 - (words.descent() + words.ascent()) / 2, words)
+        if (from != 0L && !fired) {
+            if (part >= 1f) { fired = true; performHapticFeedback(HapticFeedbackConstants.CONFIRM); post(done) } else postInvalidateOnAnimation()
+        }
+    }
+
+    private companion object { const val HOLD_MS = 3000f }
+}

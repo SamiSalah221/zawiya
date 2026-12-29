@@ -1,0 +1,59 @@
+<p align="center"><img src="docs/icon.png" width="112" alt="Zawiya's icon, a blue corner of a mosque with two lit doorways"></p>
+
+<h1 align="center">Zawiya زاوية</h1>
+
+<p align="center"><b>The day, built around the five prayers.</b><br>Free, open source, no ads, no account. For Android 13 and up.</p>
+
+<p align="center"><a href="https://github.com/SamiSalah221/zawiya/releases/latest/download/Zawiya.apk"><b>Download Zawiya.apk</b></a> · <a href="GUIDE.md">Guide</a> · <a href="https://github.com/SamiSalah221/zawiya/issues/new/choose">Suggest something</a> · <a href="docs/ROADMAP.md">What's next</a></p>
+
+![The day, the corner, prayer time, adhkar, a counter, the source behind a dhikr, days without prayer, suggestions](docs/screens.png)
+
+I wanted a phone that would not open anything until I had prayed. So I built that first, and then the rest of the day grew around it: the masjid, the classes, the Quran, the adhkar, the hours that go to scrolling. Prayer holds still and everything else moves around it.
+
+It started as an app for one phone, mine. Now it belongs to whoever wants it.
+
+## What it does
+
+- **Closes the phone at prayer time.** It asks if you are going to the masjid or praying at home. If you say masjid, it opens when you get there. If you say home, it opens when you swear by Allah that you prayed.
+- **Plans the day around prayer.** Your calendars, classes and tasks fill the space between the prayers, and a class that lands on an iqamah moves the prayer to just before or just after.
+- **Adhkar with a counter on each one,** for after every prayer (longer after Fajr and Maghrib), morning, evening, before sleep and more. Tap the gold line on any of them for the whole hadith, who told it, and what scholars said about it. The ones scholars differ on sit apart and say so.
+- **Asks what you are doing** when you open a scrolling app, and shows you at night where the time went.
+- **Days without prayer,** for a period or after birth. Nothing closes, and nothing counts as missed.
+- Quran pace and revision, qibla, travel, Ramadan, make ups, lock ins for the gym, a home screen widget, and lights through Home Assistant.
+
+Calls, maps, your Quran and the clock always open. There is an emergency exit too.
+
+## Install it
+
+1. On your phone, download [Zawiya.apk](https://github.com/SamiSalah221/zawiya/releases/latest/download/Zawiya.apk) and open it.
+2. Android will ask if it may install apps from your browser. Say yes. If Play Protect warns you, choose More details, then Install anyway. It warns about any app that is not from the Play Store.
+3. Open Zawiya and go through Finish setting up. If the accessibility switch is greyed out, open Settings, Apps, Zawiya, tap the three dots, and choose Allow restricted settings.
+4. **Hold the prayer times up against your masjid's before you trust them.** If they are off, pick another method under Apps, Masjid and prayer times.
+
+After that it looks here for new versions and can put them in by itself.
+
+## Where it stands
+
+This is early. It has more than 12,000 checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most.
+
+It asks for strong permissions, and you should know why before you give them. [PRIVACY.md](PRIVACY.md) says what each one is for and everything the app touches. The short version: nothing about you leaves your phone.
+
+## Help build it
+
+You do not need to write code. Send an idea, a problem, a mistake in a text, or your masjid's timetable, from the app (Apps, Suggestions) or [here](https://github.com/SamiSalah221/zawiya/issues/new/choose). Vote with a 👍 on [the ideas that are open](https://github.com/SamiSalah221/zawiya/issues?q=is%3Aissue+is%3Aopen+label%3Avote+sort%3Areactions-%2B1-desc). I read all of it, and I am the one who puts it in.
+
+If you do write code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Build it
+
+```
+git clone https://github.com/SamiSalah221/zawiya
+cd zawiya
+./gradlew :app:assembleDebug
+```
+
+You need JDK 17 and the Android SDK (platform 36). It is Kotlin and plain Android views, and the app has no outside libraries. `./gradlew :app:testDebugUnitTest` runs every test and saves a picture of each screen in `app/build/shots`. `./run-core-tests.sh` runs the prayer and planning rules on their own, without Android.
+
+## License
+
+[MIT](LICENSE). Use it, change it, make your own from it. The fonts, the Quran text and the prayer time library belong to other people and keep their own terms, listed in [licenses/](licenses/README.md).
