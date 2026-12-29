@@ -539,7 +539,7 @@ Sources: [At-Tabarani](#src-salawat-ten)
 
 ## Before sleep
 
-**Al-Ikhlas.** 3 times. Quran 112. _Cup your palms, recite all three, blow into them and wipe over your body, head and face first. Then do it all again, three times._
+**Al-Ikhlas.** 3 times. Quran 112. _Bring your palms together, blow into them and recite all three into them, then wipe over your body, head and face first. Then do it all again, three times._
 
 <p dir="rtl" align="right">قُلْ هُوَ اللَّهُ أَحَدٌ ۝١ اللَّهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝٤</p>
 
@@ -795,7 +795,7 @@ Authentic or good, by the scholars named. Told by Ubayy ibn Ka’b, one of the b
 
 <p dir="rtl" align="right">أَنَّهُ كَانَ لَهُ جُرْنٌ مِنْ تَمْرٍ فَكَانَ يَنْقُصُ، فَحَرَسَهُ ذَاتَ لَيْلَةٍ فَإِذَا هُوَ بِدَابَّةٍ شِبْهِ الْغُلَامِ الْمُحْتَلِمِ، فَسَلَّمَ عَلَيْهِ فَرَدَّ عَلَيْهِ السَّلَامَ، فَقَالَ: مَا أَنْتَ؟ جِنِّيٌّ أَمْ إِنْسِيٌّ؟ قَالَ: جِنِّيٌّ. قَالَ: فَنَاوِلْنِي يَدَكَ، فَنَاوَلَهُ يَدَهُ فَإِذَا يَدُهُ يَدُ كَلْبٍ وَشَعْرُهُ شَعْرُ كَلْبٍ، قَالَ: هَذَا خَلْقُ الْجِنِّ؟ قَالَ: قَدْ عَلِمَتِ الْجِنُّ أَنَّ مَا فِيهِمْ رَجُلًا أَشَدُّ مِنِّي. قَالَ: فَمَا جَاءَ بِكَ؟ قَالَ: بَلَغَنَا أَنَّكَ تُحِبُّ الصَّدَقَةَ فَجِئْنَا نُصِيبُ مِنْ طَعَامِكَ. قَالَ: فَمَا يُنْجِينَا مِنْكُمْ؟ قَالَ: هَذِهِ الْآيَةُ الَّتِي فِي سُورَةِ الْبَقَرَةِ ﴿اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ﴾، مَنْ قَالَهَا حِينَ يُمْسِي أُجِيرَ مِنَّا حَتَّى يُصْبِحَ، وَمَنْ قَالَهَا حِينَ يُصْبِحُ أُجِيرَ مِنَّا حَتَّى يُمْسِيَ. فَلَمَّا أَصْبَحَ أَتَى رَسُولَ اللَّهِ صلى الله عليه وسلم فَذَكَرَ ذَلِكَ لَهُ، فَقَالَ: «صَدَقَ الْخَبِيثُ».</p>
 
-Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He asked what had brought it. It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
+Ubayy ibn Ka’b had a place where he dried his dates, and they kept running short. One night he kept watch, and there was a creature like a boy near manhood. It greeted him, and he answered. He asked, “What are you, jinn or human?” It said, “Jinn.” He said, “Give me your hand,” and its hand was a dog’s paw with a dog’s fur. He said, “Is this how the jinn are made?” It said, “The jinn know there is no man among them stronger than me.” He said, “What brought you?” It said, “We heard you love to give charity, so we came to have some of your food.” He asked, “What keeps us safe from you?” It said, “This verse in Surah al-Baqarah: Allah, there is no god but Him, the Ever Living, the One who sustains all. Whoever says it in the evening is kept safe from us until morning, and whoever says it in the morning is kept safe from us until evening.” In the morning he went to the Messenger of Allah ﷺ and told him, and he said: “The wicked one told the truth.”
 
 Also in: Sahih Ibn Hibban 784; Al-Mu’jam al-Kabir of at-Tabarani 541; Al-Mustadrak of al-Hakim 2064.
 
@@ -1137,9 +1137,9 @@ Scholars differ. Told by Abu ad-Darda, in his own words.
 
 Abu ad-Darda said: Whoever says in the morning and the evening, Allah is enough for me. There is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne, seven times, Allah is enough for him in whatever worries him, whether he is truthful in it or not.
 
-What scholars said: Al-Albani: mawdu, rejected; Zubair Ali Zai: its chain is hasan.
+What scholars said: Al-Albani: mawdu, made up; Zubair Ali Zai: its chain is hasan.
 
-Good to know: These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani rejected this wording. The words of the dhikr are from the Quran, 9:129.
+Good to know: These are a companion’s words, not the Prophet’s. The editors of Zad al-Ma’ad accept the chain to him. Al-Albani judged this wording to be made up. The words of the dhikr are from the Quran, 9:129.
 
 <p dir="rtl" align="right"><sub>حَدَّثَنَا يَزِيدُ بْنُ مُحَمَّدٍ الدِّمَشْقِيُّ، حَدَّثَنَا عَبْدُ الرَّزَّاقِ بْنُ مُسْلِمٍ الدِّمَشْقِيُّ، - وَكَانَ مِنْ ثِقَاتِ الْمُسْلِمِينَ مِنَ الْمُتَعَبِّدِينَ - قَالَ حَدَّثَنَا مُدْرِكُ بْنُ سَعْدٍ - قَالَ يَزِيدُ شَيْخٌ ثِقَةٌ - عَنْ يُونُسَ بْنِ مَيْسَرَةَ بْنِ حَلْبَسٍ عَنْ أُمِّ الدَّرْدَاءِ عَنْ أَبِي الدَّرْدَاءِ رضي الله عنه</sub></p>
 
@@ -1297,7 +1297,7 @@ Also in: Al-Mu’jam al-Kabir of at-Tabarani 7532; Ibn Hajar chose it for Bulugh
 
 What scholars said: Ibn Hibban: sahih, authentic; Al-Albani: sahih, authentic; Ibn Baz: no harm in it.
 
-Good to know: Ibn al-Jawzi listed it among rejected reports, and later scholars disagreed with him.
+Good to know: Ibn al-Jawzi listed it among the made up reports, and later scholars disagreed with him.
 
 <p dir="rtl" align="right"><sub>أخبرنا الحسين بن بشر، بطرسوس، كتبنا عنه قال: حدثنا محمد بن حمير قال: حدثنا محمد بن زياد، عن أبي أمامة</sub></p>
 
@@ -1373,7 +1373,7 @@ Authentic or good, by the scholars named. Told by Umarah ibn Shabib as-Saba’i.
 
 <p dir="rtl" align="right">قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم «مَنْ قَالَ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. عَشْرَ مَرَّاتٍ عَلَى إِثْرِ الْمَغْرِبِ بَعَثَ اللَّهُ لَهُ مَسْلَحَةً يَحْفَظُونَهُ مِنَ الشَّيْطَانِ حَتَّى يُصْبِحَ وَكَتَبَ اللَّهُ لَهُ بِهَا عَشْرَ حَسَنَاتٍ مُوجِبَاتٍ وَمَحَا عَنْهُ عَشْرَ سَيِّئَاتٍ مُوبِقَاتٍ وَكَانَتْ لَهُ بِعَدْلِ عَشْرِ رِقَابٍ مُؤْمِنَاتٍ»</p>
 
-The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes ten good deeds for him and wipes away ten bad ones, and it is worth freeing ten believing slaves.”
+The Messenger of Allah ﷺ said: “Whoever says after Maghrib, ten times, There is no god but Allah, alone, without partner, His is the dominion and His is the praise, He gives life and causes death, and He is able to do all things, Allah sends guards for him who protect him from Shaytan until morning. Allah writes for him ten good deeds that make His reward due, wipes away ten bad deeds that would ruin him, and it is worth freeing ten believing slaves.”
 
 What scholars said: At-Tirmidhi: hasan gharib, good through one route; Al-Albani: hasan sahih, good to authentic; Zubair Ali Zai: hasan, good.
 
@@ -1406,6 +1406,8 @@ In Sahih al-Bukhari. Told by Abu Hurayrah, who passed on more hadith than any ot
 Abu Hurayrah said: The Messenger of Allah ﷺ put me in charge of guarding the charity of Ramadan. Someone came and began scooping up the food. I caught him and said, “By Allah, I’ll take you to the Messenger of Allah.” He said he was in need, with a family to feed, so I let him go. In the morning the Prophet ﷺ asked, “Abu Hurayrah, what did your prisoner do last night?” I told him, and he said, “He lied to you, and he’ll be back.” It happened again, and the Prophet ﷺ said the same. The third time I said, “This is the last of three times you’ve said you won’t come back.” He said, “Let me go, and I’ll teach you words Allah will benefit you with. When you go to your bed, recite Ayat al-Kursi to the end of the verse. A guard from Allah will stay with you, and no shaytan will come near you until morning.” So I let him go. In the morning I told the Prophet ﷺ, and he said: “He told you the truth, though he is a liar. Do you know who you’ve been talking to for three nights, Abu Hurayrah?” I said no. He said: “That was a shaytan.”
 
 Also in: Sahih al-Bukhari 3275 and 5010.
+
+Good to know: The Arabic is the whole report. The English leaves out what he and his prisoner said the second time.
 
 <p dir="rtl" align="right"><sub>وَقَالَ عُثْمَانُ بْنُ الْهَيْثَمِ أَبُو عَمْرٍو حَدَّثَنَا عَوْفٌ، عَنْ مُحَمَّدِ بْنِ سِيرِينَ، عَنْ أَبِي هُرَيْرَةَ رضي الله عنه</sub></p>
 

@@ -1,5 +1,31 @@
 # What changed
 
+## 0.5.0, December 29, 2026
+
+**At the masjid**
+- **Iqamah times, followed live.** Every masjid sets its own and moves them through the year, so Zawiya now asks the masjid twice a day when it posts its times on Masjidal or Athan+, and tells you when one moves. Each prayer can also be set by hand, as a set time or as minutes after the adhan.
+- **Getting there sets things off.** The dua for going in, a countdown to iqamah, and silence if you want it. Leaving brings back the sound and the dua for going out.
+- **A reminder before iqamah,** and a city search for anyone who would rather keep location off.
+
+**When the phone closes**
+- **Three ways to close:** full, gentle (it opens by itself after a while), or only a reminder.
+- **Plain words.** You can say "I have prayed" in place of swearing by Allah. It still starts with the oath, and the setting is under How the phone closes.
+- **A test for the adhan and the lock,** and a note when an adhan came late, with what held it back.
+- Its own sound for Fajr, and skipping only the next adhan.
+
+**The rest of the day**
+- **The semester check.** Every class held up against every prayer for the whole term, with a way through for each one that is tight, and an email to the professor for you to finish.
+- **The prayer stand.** Set your phone in it to pray and it goes dark and quiet until you pick it up. The [print files](stand) are free, and it works without a stand too.
+- **The dua list.** The people who asked for your dua, a few at a time, between the adhan and the iqamah.
+- **What stayed with you.** One line from the khutbah, and it comes back midweek.
+- **Dhikr through the day,** as often as you choose, without a sound.
+
+**How it reads**
+- **Arabic, Turkish, Spanish and Urdu,** next to English. No native speaker has checked them yet, so please [fix what sounds wrong](CONTRIBUTING.md#fix-a-translation).
+- A size for the Arabic and one for its meaning, a widget with all five prayers, and room for the largest text size on your phone.
+- Corrections to a few hadith notes, where the English said a little more or less than the Arabic.
+- Prayer times no longer stop where the sun does not set for weeks. They go by the nearest place where it does.
+
 ## 0.4.0, December 29, 2026
 
 The first version for everyone.

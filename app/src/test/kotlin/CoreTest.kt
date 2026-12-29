@@ -304,7 +304,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     }
     for ((k, s) in Adhkar.sources) { n++
         check(s.who.isNotEmpty() && s.ar.length > 20 && s.story.length > 20 && s.at.isNotEmpty()) { k }; check(s.ar.count { it == '«' } == s.ar.count { it == '»' }) { "$k: quotes" }
-        val weak = s.grades.any { "weak" in it.second || "rejected" in it.second }; eq(weak, s.level == Level.DIFFER, "$k: graded as it says"); if (s.level == Level.BOTH) check((listOf(s.at) + s.also).let { l -> l.any { "Bukhari" in it } && l.any { "Sahih Muslim" in it } }) { "$k: both" }
+        val weak = s.grades.any { "weak" in it.second || "made up" in it.second }; eq(weak, s.level == Level.DIFFER, "$k: graded as it says"); if (s.level == Level.BOTH) check((listOf(s.at) + s.also).let { l -> l.any { "Bukhari" in it } && l.any { "Sahih Muslim" in it } }) { "$k: both" }
         check(listOf(s.who, s.story, s.promise, s.note, s.at).none { "\u2014" in it || "\u2013" in it }) { "$k: dashes" }
     }
     fun set(id: String) = Adhkar.sets.first { it.id == id }

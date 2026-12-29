@@ -2668,8 +2668,8 @@ Everything it touches, in plain words
 With thanks to
 ان سب کا شکریہ
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Amiri and Alexandria.
-قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر Amiri اور Alexandria فونٹ میں ہے۔
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic and Noto Nastaliq Urdu.
+قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر Alexandria، Amiri، IBM Plex Sans Arabic اور Noto Nastaliq Urdu فونٹ میں ہے۔
 
 No browser here, so the link is copied.
 یہاں کوئی براؤزر نہیں، اس لیے لنک کاپی کر دیا گیا۔

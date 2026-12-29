@@ -108,7 +108,7 @@ abstract class Phone {
     /** The top thing on the screen wins, the way a finger would find it. */
     protected fun tap(v: View, s: String): Boolean {
         if (v is ViewGroup && (v.childCount - 1 downTo 0).any { tap(v.getChildAt(it), s) }) return true
-        return v.isClickable && (v.contentDescription?.startsWith(s) == true || (v as? TextView)?.text?.toString() == s) && v.performClick()
+        return v.isClickable && (v.contentDescription?.trimStart('\u2068')?.startsWith(s) == true || (v as? TextView)?.text?.toString() == s) && v.performClick()
     }
     protected fun find(v: View, f: (View) -> Boolean): View? = if (f(v)) v else (v as? ViewGroup)?.let { g -> (g.childCount - 1 downTo 0).firstNotNullOfOrNull { find(g.getChildAt(it), f) } }
 
