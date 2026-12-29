@@ -71,6 +71,7 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
             put("k", key); put("plan", r.plan.name); put("iqamah", r.iqamah)
             put("arrived", r.arrivedAt); put("done", r.doneAt); put("how", r.how)
         }, SQLiteDatabase.CONFLICT_REPLACE)
+        com.samisalah.zawiya.guard.Glances.soon()
     }
 
     // make ups

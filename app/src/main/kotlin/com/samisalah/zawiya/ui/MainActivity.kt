@@ -38,6 +38,7 @@ import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Calendars
 import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Glances
 import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.Updates
 import java.time.LocalDate
@@ -96,15 +97,19 @@ class MainActivity : Activity() {
         window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
         tab = b?.getString("tab") ?: place(intent.getStringExtra("tab"))
         b?.getStringArrayList("rooms")?.let(rooms::addAll)
-        if (b == null) { intent.getStringExtra("room")?.let(rooms::addLast); shared(intent) }
+        if (b == null) { intent.getStringExtra("room")?.let(rooms::addLast); shared(intent); if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) tapped = intent.getStringExtra("prayer") }
     }
 
     private fun place(s: String?) = when (s) { "report", PHONE -> PHONE; "settings", APPS -> APPS; ZAWIYA -> ZAWIYA; else -> DAY }
 
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; shared(i) }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); main.removeCallbacks(clock); main.post(clock) }
-    override fun onPause() { super.onPause(); Updates.looking = false; main.removeCallbacks(clock) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
+    override fun onPause() { super.onPause(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
+
+    /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
+    private var tapped: String? = null
+    private fun tapped() { val k = tapped ?: return; tapped = null; if (App.prefs.placed && tab == DAY) runCatching { Engine.slots(LocalDate.parse(k.substringBefore('/'))).first { it.key == k } }.getOrNull()?.let(dayPage::prayerSheet) }
 
     @Deprecated("Deprecated in Java")
     override fun onRequestPermissionsResult(c: Int, p: Array<String>, r: IntArray) { Calendars.forget(); GuardService.poke(); draw(true) }

@@ -368,6 +368,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     }
     eq((1..604).map(Mushaf::surah).distinct().size > 80, true, "surah of a page"); eq(Mushaf.valid, true, "mushaf table")
     // each part of the app can keep its rules in a file of its own, next to this one
+    glanceRules(File(args[0]))
 
     println("$n checks passed")
 }

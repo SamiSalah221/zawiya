@@ -221,7 +221,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     private fun hearts(): Unit = with(a) {
         head("For how you feel", "Tap what’s closest. Links that come from the text itself or an authentic report come first, and popular habits are marked as that.")
-        Hearts.all.chunked(2).forEachIndexed { i, two -> page.put(row { two.forEachIndexed { k, (f, turns) -> put(label(f, 17f, ink.text, MEDIUM) {
+        Hearts.all.chunked(if (big > 1.4f) 1 else 2).forEachIndexed { i, two -> page.put(row { two.forEachIndexed { k, (f, turns) -> put(label(f, 17f, ink.text, MEDIUM) {
             gravity = Gravity.CENTER; minHeight = dp(64); background = box(ink.panel, 0, 20); isClickable = true; isFocusable = true
             setOnClickListener { s.show {
                 put(title(f, ink, 24f), 18)
@@ -309,7 +309,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         page.put(col { saying(Texts.account, ink) }, 20)
         page.put(card(ink) {
             setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
-            fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM), 12, WRAP) }) }
+            fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM) { maxWidth = resources.displayMetrics.widthPixels / 2 }, 12, WRAP) }) }
             if (excused) n("Prayers", "Not these days", true) else n("Prayers", t("{0} of 5{1}", pr.size, pr.count { it.value.how == "mosque" }.let { if (it > 0) t(", {0} at the masjid", it) else "" }), true)
             if (mins.isNotEmpty()) n("Habits", t("{0} of {1}", mins.count { it.id in kept }, mins.size))
             n("Quran", Engine.pagesToday(d).let { t("{0} of {1}", it.first, Reports.plural(it.second, "page")) }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))

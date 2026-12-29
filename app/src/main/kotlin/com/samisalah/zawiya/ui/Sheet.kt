@@ -108,7 +108,7 @@ class BottomBar(private val a: Activity, private val places: List<Triple<String,
         places.forEachIndexed { i, (id, name, icon) ->
             if (i == 2) row.put(View(a), 0, 0, FILL, 1f)
             val im = a.icon(icon, Night.soft) as android.widget.ImageView
-            val tx = a.label(name, 12.5f, Night.soft) { gravity = Gravity.CENTER; maxLines = 1 }
+            val tx = a.label(name, 12.5f, Night.soft) { gravity = Gravity.CENTER; snug() }
             cells[id] = im to tx
             row.put(a.col { gravity = Gravity.CENTER; put(im, 0, a.dp(24), a.dp(24)); put(tx, 3); isClickable = true; isFocusable = true; contentDescription = t(name); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); go(id) } }, 0, 0, FILL, 1f)
         }
@@ -141,7 +141,7 @@ class Arcade(c: Context, private val doors: List<Door>) : ViewGroup(c) {
     class Door(val name: String, val icon: Int, val color: Int, val dark: Boolean, val tap: () -> Unit)
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
     private val icons = doors.map { c.getDrawable(it.icon)!!.mutate().apply { setTint(if (it.dark) INK else WHITE) } }
-    private val cols = 4; private val doorH get() = context.dp(124); private val rowH get() = context.dp(164)
+    private val cols = 4; private val doorH get() = context.dp(124); private val large = c.big.coerceAtMost(1.6f); private val rowH get() = context.dp(142 + 22 * large)
 
     init {
         setWillNotDraw(false)
@@ -156,14 +156,14 @@ class Arcade(c: Context, private val doors: List<Door>) : ViewGroup(c) {
     }
 
     override fun onDraw(g: Canvas) {
-        val cw = width / cols.toFloat(); val dp = context.dp(1).toFloat(); val sp = resources.displayMetrics.scaledDensity
+        val cw = width / cols.toFloat(); val dp = context.dp(1).toFloat(); val sp = minOf(resources.displayMetrics.scaledDensity, 1.6f * dp)
         val w = minOf(cw - 6 * dp, 92 * dp); val h = doorH.toFloat(); val stripes = intArrayOf(0xFF56629F.toInt(), 0xFF333C73.toInt())
         doors.forEachIndexed { i, d ->
             val cx = (col(i) + .5f) * cw; val name = t(d.name); val y = (i / cols) * rowH.toFloat(); val base = y + h
             Niche.door(g, p, path, cx, base, w, h - 2 * dp, 9.5f * dp, 13.6f * dp, stripes[0], stripes[1], d.color, dp)
             val s = (15 * dp).toInt(); val iy = (base - 38 * dp).toInt(); icons[i].setBounds(cx.toInt() - s, iy - s, cx.toInt() + s, iy + s); icons[i].draw(g)
             p.color = WHITE; p.textAlign = Paint.Align.CENTER; p.typeface = MEDIUM; p.textSize = 14f * sp; while (p.measureText(name) > cw - 4 * dp && p.textSize > 18) p.textSize -= 1f
-            g.drawText(name, cx, base + 21 * dp, p)
+            g.drawText(name, cx, base + 21 * large * dp, p)
         }
     }
 }

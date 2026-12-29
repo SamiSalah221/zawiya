@@ -464,7 +464,7 @@ class PhoneTest : Phone() {
         App.app.pick(Lang.TR); assertEquals(Lang.TR, App.app.picked); App.app.pick(null); assertNull(App.app.picked); assertEquals(Lang.EN, Words.lang)
     }
 
-    @Test fun theWidget() { classes(); val v = NextWidget.view(App.app).apply(App.app, android.widget.FrameLayout(App.app)); assertTrue(texts(v).any { it.startsWith("Asr, 3:") }) }
+    @Test fun theWidget() { classes(); val v = NextWidget.view(App.app).apply(App.app, android.widget.FrameLayout(App.app)); assertTrue(texts(v).any { it.startsWith("Dhuhr, until 3:") }) }
 
     private companion object {
         /** The storage exactly as versions 0.1 and 0.2 made it. */

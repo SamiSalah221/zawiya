@@ -112,7 +112,7 @@ internal class DayPage(private val a: MainActivity) {
                     contentDescription = Say.long(x) + (if (n > 0) t(", {0}", Reports.plural(n, "event")) else "") + if (due) t(", something due") else ""
                     setOnClickListener { go(x) }
                     val c = if (on) INK else WHITE
-                    put(label(Say.weekday(x.dayOfWeek, TextStyle.SHORT), 13f, c) { gravity = Gravity.CENTER }); put(label("${x.dayOfMonth}", 17f, c, BOLD) { gravity = Gravity.CENTER })
+                    put(label(Say.weekday(x.dayOfWeek, TextStyle.SHORT), 13f, c) { gravity = Gravity.CENTER; snug() }); put(label("${x.dayOfMonth}", 17f, c, BOLD) { gravity = Gravity.CENTER; snug() })
                     put(row { gravity = Gravity.CENTER; for (k in 0 until minOf(n, 3)) put(View(a).apply { background = box(if (on) INK else 0xFF7DBDE0.toInt(), 0, 3) }, if (k == 0) 0 else 3, dp(5), dp(5)); if (due) put(View(a).apply { background = box(if (on) 0xFFB5452A.toInt() else CORAL, 0, 3) }, if (n == 0) 0 else 3, dp(5), dp(5)) }, 3, FILL, dp(6))
                 }, if (i == 0L) 0 else 3, 0, WRAP, 1f)
             }
@@ -125,7 +125,7 @@ internal class DayPage(private val a: MainActivity) {
         page.put(row {
             setPaddingRelative(dp(16), dp(8), dp(14), dp(8)); put(DoorIcon(a, icon, color, INK, 40), 0, WRAP)
             put(col { put(label(t, 15.5f, WHITE, MEDIUM)); if (sub.isNotEmpty()) put(label(sub, 13.5f, Night.soft), 1) }, 12, 0, WRAP, 1f)
-            put(label(act, 14.5f, INK, MEDIUM) { gravity = Gravity.CENTER; minHeight = dp(44); background = box(Night.gold, 0, 22); setPaddingRelative(dp(16), 0, dp(16), 0); isClickable = true; isFocusable = true; contentDescription = t("{0}: {1}", act, t); setOnClickListener { tap() } }, 10, WRAP)
+            put(label(act, 14.5f, INK, MEDIUM) { gravity = Gravity.CENTER; minHeight = dp(44); if (big > 1.2f) maxWidth = resources.displayMetrics.widthPixels * 2 / 5; background = box(Night.gold, 0, 22); setPaddingRelative(dp(16), 0, dp(16), 0); isClickable = true; isFocusable = true; contentDescription = t("{0}: {1}", act, t); setOnClickListener { tap() } }, 10, WRAP)
         })
     }
 

@@ -2,6 +2,7 @@ package com.samisalah.zawiya.ui
 
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.Say
+import com.samisalah.zawiya.core.Sizes
 import com.samisalah.zawiya.core.t
 import android.annotation.SuppressLint
 import android.content.Context
@@ -59,6 +60,8 @@ fun Context.row(f: LinearLayout.() -> Unit = {}): LinearLayout = LinearLayout(th
 }
 
 fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight: Float = 0f): View {
+    // plain text right under the Arabic is what it means, and that has a size of its own
+    if (v is TextView && v.typeface === TEXT && (getChildAt(childCount - 1) as? TextView)?.typeface === ARABIC) v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Sizes.meaning(v.textSize, App.prefs.meaningStep))
     addView(v, LinearLayout.LayoutParams(if (weight > 0 && orientation == LinearLayout.HORIZONTAL) 0 else w, h, weight).apply {
         if (orientation == LinearLayout.VERTICAL) topMargin = context.dp(top) else marginStart = context.dp(top)
     })
@@ -72,11 +75,17 @@ fun Context.title(s: CharSequence, ink: Ink, size: Float = 28f) =
     label(s, size, ink.text, BOLD) { setLineSpacing(0f, if (RTL) 1.1f else 1.02f); if (!RTL) letterSpacing = -.02f; isAccessibilityHeading = true }
 
 /** Quran, hadith and dua, set large enough to read with every mark. */
-fun Context.arabic(s: CharSequence, color: Int, size: Float = 25f, center: Boolean = false) = label(s, size, color, ARABIC) {
+fun Context.arabic(s: CharSequence, color: Int, size: Float = 25f, center: Boolean = false) = label(s, Sizes.arabic(size, App.prefs.arabicStep), color, ARABIC) {
     textDirection = View.TEXT_DIRECTION_RTL; gravity = if (center) Gravity.CENTER_HORIZONTAL else Gravity.START
     textAlignment = if (center) View.TEXT_ALIGNMENT_CENTER else View.TEXT_ALIGNMENT_TEXT_START
-    setLineSpacing(0f, 1.05f); textLocale = java.util.Locale("ar"); breakStrategy = android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED
+    setLineSpacing(0f, Sizes.space(App.prefs.arabicStep)); textLocale = java.util.Locale("ar"); breakStrategy = android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED
 }
+
+/** The phone's own text size, and 1 when it's plain. */
+val Context.big: Float get() = resources.configuration.fontScale.coerceAtLeast(1f)
+
+/** One line that gets smaller rather than being cut, for the few places that can't grow. */
+fun TextView.snug() { maxLines = 1; val top = textSize.toInt(); setAutoSizeTextTypeUniformWithPresetSizes(IntArray(top - top / 2 + 1) { top / 2 + it }, android.util.TypedValue.COMPLEX_UNIT_PX) }
 
 fun Context.body(s: CharSequence, ink: Ink, size: Float = 16f) = label(s, size, ink.soft)
 fun Context.small(s: CharSequence, ink: Ink) = label(s, 14f, ink.soft)
@@ -89,7 +98,7 @@ fun Context.box(fill: Int, stroke: Int = 0, r: Int = 18): GradientDrawable = Gra
 fun Context.button(s: CharSequence, ink: Ink, strong: Boolean, sub: CharSequence? = null, tap: () -> Unit): View = col {
     val fg = if (strong) ink.onAccent else ink.text
     minimumHeight = dp(58); gravity = Gravity.CENTER
-    setPaddingRelative(dp(22), dp(11), dp(22), dp(11))
+    setPaddingRelative(dp(if (big > 1.4f) 12 else 22), dp(11), dp(if (big > 1.4f) 12 else 22), dp(11))
     background = RippleDrawable(ColorStateList.valueOf(0x33808080), box(if (strong) ink.accent else Color.TRANSPARENT, if (strong) 0 else ink.edge, 30), box(Color.WHITE, 0, 30))
     put(label(s, 17f, fg, MEDIUM) { gravity = Gravity.CENTER })
     if (sub != null) put(label(sub, 13.5f, if (strong) (fg and 0x00FFFFFF) or 0xD9000000.toInt() else ink.soft) { gravity = Gravity.CENTER }, 2)
@@ -155,8 +164,9 @@ fun <T> Context.pills(all: List<T>, now: T, name: (T) -> String, ink: Ink = Nigh
     all.forEachIndexed { i, v ->
         val t = tr(name(v)).toString()
         put(label(t, 15f, if (v == now) ink.onAccent else ink.text, MEDIUM) {
-            gravity = Gravity.CENTER; height = dp(48); isClickable = true; isFocusable = true; isSelected = v == now; setPaddingRelative(dp(5), 0, dp(5), 0)
-            if (t.length > 14) { maxLines = 2; textSize = 14f; setLineSpacing(0f, .95f) } else { maxLines = 1; setAutoSizeTextTypeUniformWithConfiguration(11, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP) }
+            gravity = Gravity.CENTER; height = dp(maxOf(48f, 36 * big)); isClickable = true; isFocusable = true; isSelected = v == now; setPaddingRelative(dp(5), 0, dp(5), 0)
+            val long = t.length > 14; if (long) { maxLines = 2; textSize = 14f; setLineSpacing(0f, .95f) } else maxLines = 1
+            setAutoSizeTextTypeUniformWithConfiguration((11 / big).toInt(), if (long) 14 else 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
             background = box(if (v == now) ink.accent else Color.TRANSPARENT, if (v == now) 0 else mix(ink.bg, ink.edge, .6f), 24)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); set(v) }
         }, if (i == 0) 0 else 7, 0, WRAP, (if (t.length > 14) measure.measureText(t) * .56f else measure.measureText(t)) + dp(34))
@@ -169,7 +179,7 @@ fun Context.stepper(what: String, value: String, ink: Ink, less: (() -> Unit)?, 
         gravity = Gravity.CENTER; minWidth = dp(48); minHeight = dp(48); background = box(Color.TRANSPARENT, if (f == null) ink.line else ink.edge, 24); contentDescription = d; isEnabled = f != null
         if (f != null) { isClickable = true; isFocusable = true; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() } }
     }
-    put(b("\u2212", t("Less: {0}", what), less), 0, WRAP); put(label(value, 16f, ink.text, MEDIUM) { gravity = Gravity.CENTER; minWidth = dp(64) }, 4, WRAP); put(b("+", t("More: {0}", what), more), 4, WRAP)
+    put(b("\u2212", t("Less: {0}", what), less), 0, WRAP); put(label(value, 16f, ink.text, MEDIUM) { gravity = Gravity.CENTER; minWidth = dp(64); maxWidth = dp(100) }, 4, WRAP); put(b("+", t("More: {0}", what), more), 4, WRAP)
 }
 
 fun Context.field(v: String, hint: String, ink: Ink = Night, lines: Int = 1) = android.widget.EditText(this).apply {

@@ -142,7 +142,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val all = Apps.dock().map { t -> Triple(t.label, t.icon) { tool(t) } }
         for ((n, i, f) in all) dock.put(context.col {
             gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(72)
-            put(DoorIcon(context, i, mix(ink.bg, ink.edge, .45f), WHITE, 50), 0, WRAP); put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; maxLines = 1 }, 3)
+            put(DoorIcon(context, i, mix(ink.bg, ink.edge, .45f), WHITE, 50), 0, WRAP); put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug() }, 3)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() }
         }, 0, 0, WRAP, 1f)
     }
@@ -160,7 +160,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     /** The mosaic with the prayer's name, and a line under it that can change. */
     private fun head(s: Slot, line: String): MosaicHead {
-        val m = MosaicHead(context, sky(s.prayer.id), if (s.jumuah) "jumuah" else s.prayer.id, 300)
+        val m = MosaicHead(context, sky(s.prayer.id), if (s.jumuah) "jumuah" else s.prayer.id, minOf(300, resources.configuration.screenHeightDp * 3 / 8))
         crown.put(m); m.line = line; return m
     }
 

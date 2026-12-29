@@ -30,7 +30,7 @@ class App : Application() {
         Beat.schedule(this)
     }
 
-    override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); speak(); if (Words.lang != named) { named = Words.lang; Notes.channels(this); NextWidget.update(this) } }
+    override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); speak(); NextWidget.update(this); if (Words.lang != named) { named = Words.lang; Notes.channels(this) } }
     private var named = Lang.EN
 
     /** The language picked for Zawiya, or the first one of the phone's that it speaks. Android remembers the pick, so it also shows in the phone's own language settings. */
