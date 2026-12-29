@@ -113,6 +113,7 @@ object Beat {
 
     @SuppressLint("ScheduleExactAlarm")
     fun schedule(c: Context) {
+        Glances.soon()
         val now = App.now()
         val recs = App.store.prayers(Engine.date(now).minusDays(1).toString())
         val lead = App.prefs.lead

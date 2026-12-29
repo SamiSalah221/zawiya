@@ -11,6 +11,7 @@ import com.samisalah.zawiya.core.LockIn
 import com.samisalah.zawiya.core.Method
 import com.samisalah.zawiya.core.Rules
 import com.samisalah.zawiya.core.Seg
+import com.samisalah.zawiya.core.Sizes
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Timetable
 import org.json.JSONArray
@@ -287,6 +288,17 @@ class Prefs(ctx: Context) {
     companion object {
         private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since",
             "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone")
+    // widgets and reading size
+    /** "night" is solid, "clear" lets the wallpaper through, and "phone" is light by day and dark by night. */
+    var widgetLook: String get() = p.getString("widgetLook", "night") ?: "night"; set(v) = p.edit().putString("widgetLook", v).apply()
+    /** Which version and language the picture in the widget picker was made for. */
+    var widgetShown: String get() = p.getString("widgetShown", "") ?: ""; set(v) = p.edit().putString("widgetShown", v).apply()
+    /** Steps from Sizes, for the Arabic and for the meaning under it. */
+    var arabicStep: Int get() = p.getInt("arabicStep", Sizes.START); set(v) = p.edit().putInt("arabicStep", v).apply()
+    var meaningStep: Int get() = p.getInt("meaningStep", Sizes.START); set(v) = p.edit().putInt("meaningStep", v).apply()
+
+    companion object {
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "widgetShown")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

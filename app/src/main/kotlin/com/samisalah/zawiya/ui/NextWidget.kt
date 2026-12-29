@@ -1,37 +1,40 @@
 package com.samisalah.zawiya.ui
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
-import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
-import android.os.SystemClock
+import android.os.Bundle
+import android.util.SizeF
 import android.widget.RemoteViews
-import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
-import com.samisalah.zawiya.core.Block
+import com.samisalah.zawiya.core.Glance
 import com.samisalah.zawiya.core.t
-import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Glances
 
-/** The next prayer on the home screen, counting down, and what's planned before it. */
+/** The prayer that's on now, the next one counting down, and what's planned before it. */
 class NextWidget : AppWidgetProvider() {
-    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) { m.updateAppWidget(ids, view(c)) }
+    override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) = Glances.update(c)
+    override fun onAppWidgetOptionsChanged(c: Context, m: AppWidgetManager, id: Int, o: Bundle?) = Glances.update(c)
 
     companion object {
-        fun update(c: Context) = try {
-            val m = AppWidgetManager.getInstance(c); val ids = m.getAppWidgetIds(ComponentName(c, NextWidget::class.java))
-            if (ids.isNotEmpty()) m.updateAppWidget(ids, view(c)) else Unit
-        } catch (e: Exception) { Unit }
+        /** What launchers give it, for the ones that don't say: two to five cells wide on a phone held up, and sideways. */
+        private val SIZES = listOf(130f to 102f, 203f to 102f, 276f to 102f, 349f to 102f, 203f to 220f, 276f to 220f, 269f to 51f, 412f to 51f, 554f to 51f).map { (w, h) -> SizeF(w, h) }
 
-        fun view(c: Context): RemoteViews {
-            val now = App.now(); val s = Engine.around(now).first { it.adhan > now }
-            val next = try { Engine.planDay(Engine.currentDay(now), now).entries.firstOrNull { it.e > now && (it.kind == Block.EVENT || it.kind == Block.TASK) } } catch (e: Exception) { null }
-            return RemoteViews(c.packageName, R.layout.next_widget).apply {
-                setTextViewText(R.id.w_name, if (App.prefs.placed) t("{0}, {1}", s.label, Engine.hm(s.adhan)) else t("Open Zawiya to set your place"))
-                setChronometer(R.id.w_count, SystemClock.elapsedRealtime() + (s.adhan - now), null, true)
-                setTextViewText(R.id.w_more, if (next == null) "" else if (next.s <= now) t("Now: {0}", next.title) else t("{0} {1}", Engine.hm(next.s), next.title))
-                setOnClickPendingIntent(R.id.w_root, PendingIntent.getActivity(c, 90, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE))
+        fun update(@Suppress("UNUSED_PARAMETER") c: Context) = Glances.soon()
+
+        fun view(c: Context, sizes: List<SizeF> = emptyList(), g: Glance? = Glances.now(), plan: String = Glances.plan()): RemoteViews = Widgets.sized(sizes.ifEmpty { SIZES }) { one(c, g, plan, it) }
+
+        private fun one(c: Context, g: Glance?, plan: String, size: SizeF): RemoteViews {
+            if (g == null) return Widgets.ask(c, size)
+            val more = if (g.third) t("The last third of the night") else plan; val f = g.small(Widgets.room(c, g, size), more.isNotEmpty()); val look = Widgets.look()
+            return RemoteViews(c.packageName, if (f.flat) R.layout.next_widget_line else R.layout.next_widget).apply {
+                Widgets.root(this, c, size, look)
+                Widgets.text(this, R.id.w_name, g.line(f.short), f.now, look) { it.text }
+                setTextViewCompoundDrawablesRelative(R.id.w_name, if (g.now?.prayed == true) R.drawable.widget_star else 0, 0, 0, 0)
+                setContentDescription(R.id.w_name, g.line() + if (g.now?.prayed == true) ". " + t("Prayed") else "")
+                Widgets.count(this, R.id.w_count, g, f.count, if (f.named) g.lead() else null, look)
+                Widgets.text(this, R.id.w_left, g.left(), f.left, look) { it.soft }
+                Widgets.text(this, R.id.w_more, more, f.plan, look) { it.soft }
             }
         }
     }

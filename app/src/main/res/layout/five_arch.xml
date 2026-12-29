@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One prayer in its arch. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/five_one" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1"
+    android:background="@drawable/widget_arch" android:gravity="center_horizontal" android:orientation="vertical" android:paddingStart="3dp" android:paddingEnd="3dp">
+    <ImageView android:id="@+id/five_star" android:layout_width="13dp" android:layout_height="13dp" android:importantForAccessibility="no" android:src="@drawable/widget_star" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+        <TextView android:id="@+id/five_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <TextView android:id="@+id/five_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/five_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:maxLines="5" android:textColor="#C9D1EE" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

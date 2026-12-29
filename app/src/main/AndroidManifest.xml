@@ -131,6 +131,29 @@
                 android:resource="@xml/next_widget" />
         </receiver>
 
+        <receiver
+            android:name=".ui.FiveWidget"
+            android:exported="false"
+            android:label="@string/widget_five">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/five_widget" />
+        </receiver>
+
+        <!-- The widgets' colors, opened by the home screen itself. -->
+        <activity
+            android:name=".ui.WidgetActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Way back in if a bug ever traps the phone. Only a computer with adb can send this. -->
         <receiver
             android:name=".guard.RecoverReceiver"

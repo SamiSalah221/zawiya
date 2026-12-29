@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same on one line, for a widget that's one row high on a phone held sideways. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp">
+    <TextView android:id="@+id/w_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:drawablePadding="6dp" android:ellipsize="end" android:gravity="start|center_vertical" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="14sp" />
+    <Chronometer android:id="@+id/w_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:countDown="true" android:maxLines="1" android:textColor="#FFD98A" android:textSize="15sp" android:textStyle="bold" />
+</LinearLayout>

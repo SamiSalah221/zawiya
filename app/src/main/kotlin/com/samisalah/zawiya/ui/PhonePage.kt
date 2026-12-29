@@ -47,7 +47,7 @@ internal class PhonePage(private val a: MainActivity) {
     private fun rows(name: String, all: List<Pair<String, String>>): Unit = with(a) {
         if (all.isEmpty()) return@with
         section(name)
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); all.forEachIndexed { i, (x, y) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(52); put(label(x, 16f, ink.text), 0, 0, WRAP, 1f); put(label(y, 15f, ink.soft), 12, WRAP) }) } }, 10)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); all.forEachIndexed { i, (x, y) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(52); put(label(x, 16f, ink.text), 0, 0, WRAP, 1f); put(label(y, 15f, ink.soft) { maxWidth = resources.displayMetrics.widthPixels / 2 }, 12, WRAP) }) } }, 10)
     }
 
     private fun copyDay(d: LocalDate) = a.copy("Zawiya prayer log\n" + JSONObject().put(d.toString(), Engine.unloadDay(d)).toString(1), "Copied. Paste it into Unload’s brain dump.")

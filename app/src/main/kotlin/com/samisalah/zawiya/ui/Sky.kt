@@ -283,7 +283,8 @@ class PhoneStar(c: Context, private val names: List<String>, private val secs: L
     override fun onMeasure(w: Int, h: Int) { val ww = MeasureSpec.getSize(w); setMeasuredDimension(ww, (ww * .98f).toInt()) }
     override fun onDraw(g: Canvas) {
         val cx = width / 2f; val cy = height / 2f; val r = width * .355f; val top = maxOf(secs.max(), 1)
-        val sp = resources.displayMetrics.scaledDensity
+        // the names stand around the star, so they can only grow a little
+        val sp = resources.displayMetrics.let { minOf(it.scaledDensity, 1.3f * it.density) }
         for (i in 0 until 8) {
             Star.piece(path, cx, cy, r - context.dp(2), i, .3f); p.color = 0xFF2B3363.toInt(); g.drawPath(path, p)
             if (secs[i] >= 60) { Star.piece(path, cx, cy, r - context.dp(2), i, .3f, maxOf(.1f, secs[i].toFloat() / top)); p.color = if (i in hot) CORAL else COLORS[i]; g.drawPath(path, p) }

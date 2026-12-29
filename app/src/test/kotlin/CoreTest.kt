@@ -370,6 +370,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     // each part of the app can keep its rules in a file of its own, next to this one
     heartRules()
     lockRules(tt)
+    glanceRules(File(args[0]))
 
     println("$n checks passed")
 }

@@ -7,7 +7,9 @@
     <string name="service_name" translatable="false">Zawiya prayer lock</string>
     <string name="service_summary">Closes the phone at prayer time until you\'ve prayed</string>
     <string name="service_description">Sees which app is open so it can close the phone at prayer time and ask what you\'re doing in distracting apps. If you turn on closing Reels, Shorts or sites, it also checks for those and reads your browser\'s address bar. It keeps none of it. It never reads or saves your messages. In strict mode it also looks for Zawiya\'s own pages in Settings, to keep you from switching it off or removing it.</string>
-    <string name="widget_about">The next prayer, and what comes before it</string>
+    <string name="widget_about">The prayer that\'s on now, and the next one counting down</string>
     <string name="widget_name">Next prayer</string>
+    <string name="widget_five">The five prayers</string>
+    <string name="widget_five_about">Today\'s five with their times, and the ones you\'ve prayed</string>
     <string name="bring_in">Bring into Zawiya</string>
 </resources>

@@ -382,6 +382,7 @@ class GuardService : AccessibilityService(), LockView.Host {
                 App.prefs.away = d > AWAY_M
                 if (d > AWAY_M) { App.prefs.lat = l.latitude; App.prefs.lng = l.longitude }
                 else App.prefs.masajid.first().let { App.prefs.lat = it.lat; App.prefs.lng = it.lng; if (App.prefs.travel == "off") App.prefs.travel = "auto" }
+                Beat.schedule(this) // the next adhan, and the widgets, go by the new place
                 check()
             }
         }
