@@ -85,6 +85,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     fun update(l: Lock, m: Float?, searchingSince: Long) {
         lock = l; metres = m; since = searchingSince
+        if (rests { host.changed() }) { reason = null; choosing = false; picking = null; key = ""; return }
         val k = when {
             reason != null -> "wait"
             choosing -> "why"
@@ -271,6 +272,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             else -> "Your phone stays closed until you’ve prayed."
         }, ink, 17f), 6)
         wudu()
+        context.phoneDown(ink) { host.changed() }?.let { act(it, 16) }
         if (App.now() < from) content.put(context.body(t("You can confirm from {0}.", Engine.hm(from)), ink), 18)
         else {
             content.put(context.body(oath("You’re swearing by Allah, so only hold this once it’s true.", "Only hold this once it’s true."), ink), 16)

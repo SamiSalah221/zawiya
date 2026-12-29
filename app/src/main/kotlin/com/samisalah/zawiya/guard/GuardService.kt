@@ -73,6 +73,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         override fun onReceive(c: Context, i: Intent) {
             if (i.action == Intent.ACTION_SCREEN_OFF) { flush(); hide(); listen(false) }
             lastTick = App.now()
+            Stand.turned(i.action)
             check()
         }
     }
@@ -208,6 +209,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         }
         hide()
         if (App.prefs.strict && guardSettings()) return
+        Stand.follow(this)
         if (exiting && app in App.prefs.feeds) { home(); toast("Scrolling apps stay closed during an exit."); return }
         doing(now)
     }

@@ -131,6 +131,7 @@ object Beat {
         if (App.prefs.nudges) nudge(now).map { it.s }.filter { it > now }.minOrNull()?.let(times::add)
         for (t in listOf(App.prefs.focusUntil, App.prefs.scrollUntil)) if (t > now) times += t
         Closing.next(now)?.let(times::add)
+        Stand.ends?.let { if (it > now) times += it }
         times += windAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
         times += Heart.times(now)
         // keeps the hidden apps right even if the lock service was switched off
@@ -160,6 +161,7 @@ object Beat {
 
     fun run(c: Context) {
         val now = App.now()
+        Stand.tidy() // first, so a phone that was resting can hear the adhan
         val day = Engine.day(now)
         if (App.prefs.once("$day day")) House.sendDay(now)
         House.flush()

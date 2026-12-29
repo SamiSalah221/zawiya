@@ -19,6 +19,11 @@
     <!-- Looks for new versions on GitHub, fetches the calendar links you paste, and tells your own Home Assistant when you've prayed. Nothing else. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <!-- The prayer stand: reading and writing its sticker, and silence while the phone rests in it. Phones without NFC do without the sticker. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
 
     <queries>
         <intent>
@@ -82,6 +87,31 @@
             android:launchMode="singleTask"
             android:taskAffinity=""
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- What the stand's sticker opens. The permission belongs to the phone's own NFC service, so no other app can open it and pretend. -->
+        <activity
+            android:name=".ui.StandActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:permission="android.permission.DISPATCH_NFC_MESSAGE"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="zawiya" android:host="stand" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.RestActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
         <service
             android:name=".guard.GuardService"

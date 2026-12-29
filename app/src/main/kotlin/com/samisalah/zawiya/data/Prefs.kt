@@ -304,8 +304,20 @@ class Prefs(ctx: Context) {
     var arabicStep: Int get() = p.getInt("arabicStep", Sizes.START); set(v) = p.edit().putInt("arabicStep", v).apply()
     var meaningStep: Int get() = p.getInt("meaningStep", Sizes.START); set(v) = p.edit().putInt("meaningStep", v).apply()
 
+    // the prayer stand
+    var standOn: Boolean get() = flag("standOn", false); set(v) = set("standOn", v)
+    /** Every stand this phone answers to. */
+    var stands: Set<String> get() = set("stands"); set(v) = p.edit().putStringSet("stands", v).apply()
+    /** What this phone writes on a new sticker. Made once, so all of its own are the same. */
+    val standId: String get() = p.getString("standId", null) ?: com.samisalah.zawiya.core.Sticker.make().also { p.edit().putString("standId", it).apply() }
+    /** What the phone is doing in it right now, so nothing is left hanging if the app stops. */
+    var standNow: String get() = p.getString("standNow", "") ?: ""; set(v) = p.edit().putString("standNow", v).apply()
+    /** Who wants the phone silent right now, and the mode Android made for it. */
+    var quietFor: Set<String> get() = set("quietFor"); set(v) = p.edit().putStringSet("quietFor", v).apply()
+    var quietRule: String get() = p.getString("quietRule", "") ?: ""; set(v) = p.edit().putString("quietRule", v).apply()
+
     companion object {
-        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried")
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

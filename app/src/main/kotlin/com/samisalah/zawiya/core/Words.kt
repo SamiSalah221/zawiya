@@ -85,7 +85,7 @@ fun t(s: String, vararg a: Any?): String {
         val n = if (e > 0) f.substring(i + 1, e).toIntOrNull() else null
         if (n != null && n in a.indices) { b.append(a[n].let { if (it is String) apart(Words.find(it)) else it.toString() }); i = e + 1
             // something filled in that already ended its sentence
-            if (i < f.length && f[i] in ".۔" && b.isNotEmpty() && b.last() in ".۔؟?!") i++ } else b.append(f[i++])
+            if (i < f.length && f[i] in ".۔" && (b.lastOrNull { it != '\u2069' } ?: ' ') in ".۔؟?!") i++ } else b.append(f[i++])
     }
     // one o'clock is singular in Spanish, and "p. m." already ends with a period
     return if (Words.lang == Lang.ES) b.toString().replace("a las 1:", "a la 1:").replace("m..", "m.") else b.toString()
