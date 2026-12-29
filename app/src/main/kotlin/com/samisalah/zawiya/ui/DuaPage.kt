@@ -37,7 +37,7 @@ internal class DuaPage(private val a: MainActivity) {
     }
 
     /** Under the doors, once there's someone on it. */
-    fun front() { if (Duas.on(App.prefs.duas, today).isNotEmpty()) page.put(a.card(ink) { setPaddingRelative(a.dp(18), a.dp(4), a.dp(18), a.dp(4)); put(item(46)) }, 22) }
+    fun front() { if (Duas.on(App.prefs.duas, today).isNotEmpty()) page.put(a.card(ink) { pad(a.dp(18), a.dp(4), a.dp(18), a.dp(4)); put(item(46)) }, 22) }
 
     /** The way in, from anywhere. */
     fun item(size: Int): View {
@@ -49,7 +49,7 @@ internal class DuaPage(private val a: MainActivity) {
         val all = App.prefs.duas; val on = Duas.on(all, today); val past = Duas.past(all, today)
         head("The dua list", "The people you make dua for. They come up a few at a time between the adhan and the iqamah, on your day and on the closed phone.")
         page.put(button(if (on.isEmpty()) "Add someone" else "Add someone else", ink, on.isEmpty()) { edit(null) }, 22)
-        fun people(l: List<Dua>, sub: (Dua) -> String) = page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); l.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.name, sub(x), ink) { edit(x) }) } }, 14)
+        fun people(l: List<Dua>, sub: (Dua) -> String) = page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); l.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.name, sub(x), ink) { edit(x) }) } }, 14)
         if (on.isNotEmpty()) people(on) { x -> listOfNotNull(x.about.ifEmpty { null }, x.until?.let { t("until {0}", Say.short(it)) }).joinToString(", ") }
         page.put(col { saying(HeartTexts.answered, ink) }, 26); page.put(col { saying(HeartTexts.ameen, ink) }, 22)
         if (past.isNotEmpty()) { section("Past", "Their day has gone by. Tap one to bring it back."); people(past) { x -> listOfNotNull(x.about.ifEmpty { null }, Say.full(x.until!!)).joinToString(", ") } }
@@ -88,7 +88,7 @@ internal class DuaPage(private val a: MainActivity) {
 @SuppressLint("ViewConstructor")
 class DuaCard(c: Context, private val ink: Ink, private val span: Span) : LinearLayout(c) {
     init {
-        orientation = VERTICAL; background = c.box(Color.TRANSPARENT, ink.edge, 16); setPaddingRelative(c.dp(14), c.dp(12), c.dp(14), c.dp(12)); fill()
+        orientation = VERTICAL; background = c.box(Color.TRANSPARENT, ink.edge, 16); pad(c.dp(14), c.dp(12), c.dp(14), c.dp(12)); fill()
     }
 
     private fun fill() {

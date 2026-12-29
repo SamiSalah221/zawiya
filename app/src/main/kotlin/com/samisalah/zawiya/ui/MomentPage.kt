@@ -26,7 +26,7 @@ internal class MomentPage(private val a: MainActivity) {
         })
         if (p.momentsOn) box.put(col {
             put(small("One every", ink)); put(pills(Moments.EVERY, p.momentsEvery, { t("{0} h", it) }) { p.momentsEvery = it; Beat.schedule(this@with); draw(true) }, 6)
-            put(link("See which ones", ink) { open("dhikr") }, 4, WRAP); setPaddingRelative(0, 0, 0, dp(8))
+            put(link("See which ones", ink) { open("dhikr") }, 4, WRAP); pad(0, 0, 0, dp(8))
         })
     }
 
@@ -35,6 +35,6 @@ internal class MomentPage(private val a: MainActivity) {
     /** All of them, in the order they come around. */
     fun all(): Unit = with(a) {
         head("Dhikr through the day", "The ones that come around, each with its source. None of them is tied to a time or a place.")
-        page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); HeartTexts.all.forEachIndexed { i, y -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(y.name, y.en, ink) { open("dhikr ${y.id}") }) } }, 20)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); HeartTexts.all.forEachIndexed { i, y -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(y.name, y.en, ink) { open("dhikr ${y.id}") }) } }, 20)
     }
 }

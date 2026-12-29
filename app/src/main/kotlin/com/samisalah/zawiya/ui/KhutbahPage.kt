@@ -24,7 +24,7 @@ internal class KhutbahPage(private val a: MainActivity) {
     /** On the day: the question beside Friday's prayer, or the line coming back midweek in the present part of the day. */
     fun now(box: LinearLayout, b: Band, cur: Boolean, i: Ink) {
         val quiet = Ink(i.bg, i.panel, i.soft, i.soft, i.line, i.edge, i.accent, i.onAccent, i.gold)
-        fun card(f: LinearLayout.() -> Unit) = box.put(a.col { background = a.box(Color.TRANSPARENT, i.edge, 16); setPaddingRelative(a.dp(14), a.dp(12), a.dp(14), a.dp(6)); f() }, 11)
+        fun card(f: LinearLayout.() -> Unit) = box.put(a.col { background = a.box(Color.TRANSPARENT, i.edge, 16); pad(a.dp(14), a.dp(12), a.dp(14), a.dp(6)); f() }, 11)
         if (b == Band.DHUHR && Heart.asks()) card {
             val f = today
             put(a.label("What stayed with you from the khutbah?", 16f, i.text, MEDIUM))
@@ -46,7 +46,7 @@ internal class KhutbahPage(private val a: MainActivity) {
         head("What stayed with you", "One line from each khutbah. Midweek it comes back once, in your own words.")
         if (all.none { it.friday == f }) page.put(button(t("Write one for {0}", Say.long(f)), ink, all.isEmpty()) { write(f) }, 22)
         if (all.isNotEmpty()) page.put(card(ink) {
-            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
+            pad(dp(18), dp(4), dp(18), dp(4))
             all.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.text, if (x.friday.year == today.year) Say.long(x.friday) else Say.full(x.friday), ink) { write(x.friday) }) }
         }, 16)
         page.put(switch("Remind me midweek", "One quiet notification on Tuesday evening. Your words aren’t in it", p.khutbahTell) { on -> p.khutbahTell = on; if (on) told(); Beat.schedule(this) }, 20)
