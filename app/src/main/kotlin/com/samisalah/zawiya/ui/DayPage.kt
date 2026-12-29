@@ -197,6 +197,7 @@ internal class DayPage(private val a: MainActivity) {
             background = BandTiles(a, l.bg, l.tile, laid); setPaddingRelative(dp(104), dp(15), dp(18), dp(16)); minimumHeight = dp(136)
             if (slot != null) prayer(slot, l) else put(col { put(label(t("Morning {0}", Engine.bare(shape.sunrise)), 19f, l.fg, BOLD)); put(label("Sunrise", 14f, l.soft), 1) })
             if (cur) { val t = label("", 29f, l.fg, BOLD) { setLineSpacing(0f, .98f) }; put(t, 10); count(t) }
+            if (live) Ink(l.bg, l.bg, l.fg, l.soft, l.line, l.line, l.fg, l.bg, l.fg).let { i -> if (cur) a.duas.now(this, i); a.khutbah.now(this, b, cur, i) }
             val rows = ArrayList<Pair<Long, () -> View>>()
             for (e in plan.entries) if (shape.band(e.s.coerceAtLeast(sp.s.takeIf { b == Band.FAJR } ?: e.s)) == b) entry(e, l)?.let { rows += e.s to it }
             val shown = plan.entries.mapNotNull { it.item }.toSet()

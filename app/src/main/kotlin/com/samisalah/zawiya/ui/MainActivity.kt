@@ -63,6 +63,9 @@ class MainActivity : Activity() {
 
     internal val tasks = TaskSheets(this)
     internal val places = Places(this)
+    internal val duas = DuaPage(this)
+    internal val khutbah = KhutbahPage(this)
+    internal val moments = MomentPage(this)
     internal val dayPage = DayPage(this)
     private val zawiya = ZawiyaPage(this)
     private val phone = PhonePage(this)

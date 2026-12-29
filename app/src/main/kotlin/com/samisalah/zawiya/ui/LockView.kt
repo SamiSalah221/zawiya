@@ -26,6 +26,7 @@ import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Due
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Heart
 import com.samisalah.zawiya.guard.Lock
 
 /** The closed phone. Drawn by GuardService over everything else. No typing: a keyboard can't appear above it. */
@@ -89,7 +90,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             l is Lock.Scroll -> "scroll ${l.until}"
             l is Lock.Focus -> "focus ${l.until}"
             l is Lock.Away -> "away ${l.due.key} ${stuck()}"
-            else -> gateKey((l as Lock.Prayer).gate)
+            else -> gateKey((l as Lock.Prayer).gate) + Heart.key()
         }
         if (k != key) { key = k; crown.removeAllViews(); content.removeAllViews(); live = {}; build(); tools() }
         live()
@@ -197,8 +198,11 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         act(context.button(if (s.jumuah) "Praying Dhuhr at home" else "Praying at home", ink, false, if (now < s.adhan) "Phone closes at the adhan until you’ve prayed" else "Phone stays closed until you’ve prayed") {
             Engine.plan(s, Plan.HOME); host.changed()
         }, 10)
-        saying(Texts.onTime)
+        dua(); saying(Texts.onTime)
     }
+
+    /** Between the adhan and the iqamah, a few names to make dua for, under everything he has to do. */
+    private fun dua() { Heart.between()?.let { content.put(DuaCard(context, ink, it), 20) } }
 
     private fun saying(s: Saying) { content.put(context.arabic(s.ar, ink.text, 24f), 20); content.put(context.label(if (Say.meaning(s.en)) t("{0} {1}", s.en, Say.cite(s.cite)) else Say.cite(s.cite), 14f, ink.soft), 2) }
 
@@ -222,7 +226,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         }
         wudu()
         content.put(context.link("I’m praying at home instead", ink) { Engine.plan(s, Plan.HOME); host.changed() }, 6)
-        if (s.prayer == com.samisalah.zawiya.core.Prayer.FAJR) saying(Texts.light)
+        dua(); if (s.prayer == com.samisalah.zawiya.core.Prayer.FAJR) saying(Texts.light)
     }
 
     private fun away(m: Float): String {
@@ -250,7 +254,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             content.put(context.link(t("I’ll join it with {0}", next.label), ink) { Engine.plan(s, Plan.LATER); host.changed() }, 6)
         if (!late && s.iqamahs.isNotEmpty() && !s.jumuah)
             content.put(context.link("I’m going to the masjid instead", ink) { Engine.plan(s, Plan.MASJID); host.changed() }, 6)
-        saying(if (road && next != null) Texts.join else Texts.onTime)
+        dua(); saying(if (road && next != null) Texts.join else Texts.onTime)
     }
 
     private fun rec(s: Slot) = App.store.prayers(s.date.toString())[s.key]?.plan

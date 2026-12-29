@@ -77,6 +77,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             door("Adhkar", R.drawable.ic_adhkar, 0xFF2F7FB5, false, "adhkar"), door("Habits", R.drawable.ic_check, 0xFFF2BC55, true, "habits"),
             door("Library", R.drawable.ic_library, 0xFFE57B52, true, "library"), door("Look back", R.drawable.ic_pen, 0xFFB8577A, false, "back"),
             door("Nights", R.drawable.ic_moon, 0xFF39427C, false, "nights"), door("Add-ons", R.drawable.ic_add, 0xFFFFD98A, true, "addons"))), 26)
+        duas.front()
         section("Last two weeks", top = 24)
         page.put(NightsView(this, Engine.nights(14), 7).apply { isClickable = true; isFocusable = true; setOnClickListener { open("nights") } }, 12)
         val q = Texts.daily[Math.floorMod(d.toEpochDay(), Texts.daily.size.toLong()).toInt()]
@@ -112,6 +113,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
             "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room()
+            "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
             else -> return false
         }
         return true
@@ -350,12 +352,13 @@ internal class ZawiyaPage(private val a: MainActivity) {
         section("Worship")
         box {
             put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { p.sunnahOn = it }); put(rule(ink), 0, FILL, dp(1))
-            put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { p.fridayOn = it }); put(rule(ink), 0, FILL, dp(1))
+            put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { p.fridayOn = it; draw(true) }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { p.ramadanOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with) }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { p.wuduOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) })
             if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); setPaddingRelative(0, 0, 0, dp(14)) })
             put(rule(ink), 0, FILL, dp(1)); put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { p.makeUps = it; draw(true) })
             if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
+            moments.worship(this)
         }
         section("For women")
         box {
