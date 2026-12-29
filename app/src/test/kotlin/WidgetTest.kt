@@ -13,6 +13,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Adhkar
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Rec
@@ -125,9 +126,9 @@ class WidgetTest : Phone() {
     private fun arabic(v: View) = seen(v).filterIsInstance<TextView>().filter { it.typeface === ARABIC }
 
     @Test fun readingSize() {
-        val was = main(room = "adhkar morning").let { arabic(it.window.decorView)[0].textSize }; val a = main(MainActivity.APPS); a.press("Reading size"); shot(a, "94_reading", 1.2f)
+        val was = main(room = "adhkar morning").let { arabic(it.window.decorView)[0].textSize }; val a = main(MainActivity.APPS); a.press("Reading size"); shot(a, "94_reading", 1.2f); val words = Adhkar.sets.first { it.id == "morning" }.all.first { it.id == "noharm" }.en
         fun step(n: Int) = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() == "Largest" }[n].performClick()
-        fun meaning() = seen(a.window.decorView).filterIsInstance<TextView>().first { it.text.startsWith("In the name of Allah") }.textSize
+        fun meaning() = seen(a.window.decorView).filterIsInstance<TextView>().first { it.text.toString() == words }.textSize
         val before = arabic(a.window.decorView)[0].textSize; val small = meaning(); step(0); settle(); assertEquals(3, App.prefs.arabicStep); assertTrue("the example grows", arabic(a.window.decorView)[0].textSize > before * 1.4f); assertEquals("the meaning stays", small, meaning())
         step(1); settle(); assertEquals(3, App.prefs.meaningStep); assertTrue(meaning() > small * 1.3f); shot(a, "94_reading_largest", 1.6f); val b = main(room = "adhkar morning"); assertTrue("and so do the adhkar", arabic(b.window.decorView)[0].textSize > was * 1.4f); shot(b, "95_largest_adhkar", 2.4f)
     }
