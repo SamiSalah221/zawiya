@@ -367,6 +367,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
             for ((k, v) in Words.parse(f.readText())) { n++; check(k.startsWith(Words.COUNT) || holes(k) == holes(v)) { "${f.name}: \"$k\" lost a {0}" } } }
     }
     eq((1..604).map(Mushaf::surah).distinct().size > 80, true, "surah of a page"); eq(Mushaf.valid, true, "mushaf table")
+    iqamahRules(tt)
     // each part of the app can keep its rules in a file of its own, next to this one
     heartRules()
     lockRules(tt)

@@ -90,7 +90,10 @@ object Engine {
         val mine = if (f.exists()) runCatching { Timetable.parse(f.readText()) }.getOrNull() else null
         // a timetable that ships with the app only fits the masjid it came from
         val theirs = shipped.firstOrNull { (m, _) -> App.prefs.masajid.any { Math.abs(it.lat - m.lat) < .01 && Math.abs(it.lng - m.lng) < .01 } }?.second
-        (mine ?: theirs?.let(Timetable::parse) ?: Timetable.NONE).also { table = it }
+        val kept = theirs?.let(Timetable::parse)
+        // what the masjid posts now comes before the copy that ships with the app
+        val live = MasjidTimes.table(kept)
+        (mine ?: live ?: kept ?: Timetable.NONE).also { table = it }
     }
 
     fun timesChanged() { table = null; cacheKey = "" }
@@ -106,12 +109,12 @@ object Engine {
 
     fun slots(d: LocalDate): List<Slot> {
         val p = App.prefs
-        return timetable().day(d, zone, p.lat, p.lng, !p.away && p.masajid.isNotEmpty(), p.method, p.laterAsr, p.gaps, p.jumuahAt)
+        return timetable().day(d, zone, p.lat, p.lng, !p.away && p.masajid.isNotEmpty(), p.method, p.laterAsr, p.gaps, p.jumuahAt, p.iqamahMine)
     }
 
     fun around(now: Long): List<Slot> {
         val d = date(now)
-        val key = App.prefs.run { "$d/${zone.id}/$away/$lat/$lng/${method.id}/$laterAsr/$gaps/$jumuahAt/${masajid.size}" }
+        val key = App.prefs.run { "$d/${zone.id}/$away/$lat/$lng/${method.id}/$laterAsr/$gaps/$jumuahAt/$iqamahMine/$liveAt/$liveOff/${masajid.size}" }
         if (key != cacheKey) { cache = (-1L..1L).flatMap { slots(d.plusDays(it)) }; cacheKey = key }
         return cache
     }

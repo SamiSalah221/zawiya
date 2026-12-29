@@ -21,7 +21,8 @@ import java.time.LocalTime
 
 /** A calendar link, and how its last refresh went. */
 data class Link(val id: String, val url: String, val name: String, val on: Boolean = true, val at: Long = 0, val error: String = "")
-data class Masjid(val name: String, val lat: Double, val lng: Double, val radiusM: Int)
+/** [live] is where it posts its iqamah times, like "masjidal AbCdEfGh". Empty when there's nothing to follow. */
+data class Masjid(val name: String, val lat: Double, val lng: Double, val radiusM: Int, val live: String = "")
 
 class Prefs(ctx: Context) {
     private val p: SharedPreferences = ctx.getSharedPreferences("zawiya", Context.MODE_PRIVATE)
@@ -205,12 +206,12 @@ class Prefs(ctx: Context) {
             val s = p.getString("masajid", null) ?: return emptyList()
             val a = JSONArray(s)
             return (0 until a.length()).map { i ->
-                a.getJSONObject(i).let { Masjid(it.getString("name"), it.getDouble("lat"), it.getDouble("lng"), it.getInt("r")) }
+                a.getJSONObject(i).let { Masjid(it.getString("name"), it.getDouble("lat"), it.getDouble("lng"), it.getInt("r"), it.optString("live")) }
             }
         }
         set(v) {
             val a = JSONArray()
-            v.forEach { a.put(JSONObject().put("name", it.name).put("lat", it.lat).put("lng", it.lng).put("r", it.radiusM)) }
+            v.forEach { a.put(JSONObject().put("name", it.name).put("lat", it.lat).put("lng", it.lng).put("r", it.radiusM).put("live", it.live)) }
             p.edit().putString("masajid", a.toString()).apply()
         }
 
@@ -236,6 +237,15 @@ class Prefs(ctx: Context) {
     /** The count he picked, for one that has a few sound ones. Zero until he picks. */
     fun times(id: String): Int = p.getInt("times-$id", 0)
     fun setTimes(id: String, n: Int) = p.edit().putInt("times-$id", n).apply()
+
+    // iqamah times
+    /** What he set himself for each prayer: null follows the masjid. */
+    var iqamahMine: List<com.samisalah.zawiya.core.IqRule?> get() = (p.getString("iqamahMine", "") ?: "").split(',').let { l -> List(5) { i -> l.getOrNull(i)?.let(com.samisalah.zawiya.core.IqRule::of) } }; set(v) = p.edit().putString("iqamahMine", v.joinToString(",") { it?.toString() ?: "" }).apply()
+    /** When the masjid's times were last read, and what came of the last try. */
+    var liveAt: Long get() = long("liveAt"); set(v) = put("liveAt", v)
+    var liveTried: Long get() = long("liveTried"); set(v) = put("liveTried", v)
+    var liveOff: Boolean get() = flag("liveOff", false); set(v) = set("liveOff", v)
+    var iqamahNews: Boolean get() = flag("iqamahNews", true); set(v) = set("iqamahNews", v)
 
     /** Remembers one off things like "asr on Dec 29 was announced". */
     fun once(key: String): Boolean {
@@ -299,6 +309,7 @@ class Prefs(ctx: Context) {
 
     companion object {
         private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "widgetShown")
+        private val PRIVATE = setOf("homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "liveAt", "liveTried")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",
