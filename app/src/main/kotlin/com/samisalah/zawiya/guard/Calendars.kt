@@ -67,6 +67,12 @@ object Calendars {
         return if (hidden.isEmpty()) all else all.filter { one(it) !in hidden && every(it) !in hidden }
     }
 
+    /** The same, read now and kept nowhere, for a whole term away from the main thread. */
+    fun fresh(c: Context, from: Long, to: Long): List<Event> {
+        val hidden = App.store.hidden().map { it.first }.toSet()
+        return (fromPhone(c, from, to) + fromLinks(from, to)).ifEmpty { if (any(c)) emptyList() else App.store.events(from, to) }.distinctBy { it.title.trim().lowercase() to it.s }.filter { one(it) !in hidden && every(it) !in hidden }
+    }
+
     fun one(e: Event) = "one|${com.samisalah.zawiya.core.Clear.plain(e.title)}|${e.s}"
     fun every(e: Event) = "all|${com.samisalah.zawiya.core.Clear.plain(e.title)}"
 

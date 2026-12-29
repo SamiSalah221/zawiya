@@ -41,6 +41,7 @@ internal class AppsPage(private val a: MainActivity) {
     private val s get() = a.sheets
     private fun c(i: Int) = POINTS[i].second
     val more = MorePages(a)
+    private val semester = SemesterPage(a)
     private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
     private fun LinearLayout.line() = put(a.rule(ink), 0, FILL, a.dp(1))
 
@@ -89,6 +90,7 @@ internal class AppsPage(private val a: MainActivity) {
     }
 
     fun room(name: String): Boolean {
+        if (semester.room(name)) return true
         when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); else -> return false }
         return true
     }
@@ -155,6 +157,7 @@ internal class AppsPage(private val a: MainActivity) {
                 .forEach { (t, x) -> put(label(t, 16f, ink.text, MEDIUM), 16); put(small(x, ink), 2) }
             put(small("Menus change now and then, so the names may differ a little.", ink), 16); put(button("Close", ink, false) { s.close() }, 16)
         } }, 0, WRAP)
+        section("Your whole term"); page.put(button("Check my semester", ink, false, "Where classes meet the prayers, before they do") { open("semester") }, 12)
         section("Getting to class"); page.put(pills(listOf(5, 10, 15, 20, 30), p.leaveMin, { t("{0} min", it) }) { p.leaveMin = it; Engine.tripsChanged(); Beat.schedule(this); draw(true) }, 10); page.put(small("Kept free before anything that has a place.", ink), 8)
         val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link(t("{0} cleared from your calendar", Reports.plural(gone.size, "thing")), ink) { open("clean") }, 14, WRAP)
     }

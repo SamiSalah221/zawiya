@@ -61,7 +61,7 @@ object Words {
 
     /** "1 page", "3 pages", with as many forms as the language needs: one | two | 3 to 10 | 11 and up in Arabic, one | many elsewhere. */
     fun count(n: Int, w: String): String {
-        val f = map["$COUNT$w"]?.split('|')?.map { it.trim() } ?: return if (n == 1) "1 $w" else "$n ${w}s"
+        val f = map["$COUNT$w"]?.split('|')?.map { it.trim() } ?: return if (n == 1) "1 $w" else "$n $w${if (w.endsWith("s")) "es" else "s"}"
         val i = if (f.size == 4) { val r = n % 100; when { n == 1 -> 0; n == 2 -> 1; r in 3..10 -> 2; else -> 3 } } else if (n == 1) 0 else f.lastIndex
         return f[i.coerceAtMost(f.lastIndex)].replace("#", "$n")
     }
