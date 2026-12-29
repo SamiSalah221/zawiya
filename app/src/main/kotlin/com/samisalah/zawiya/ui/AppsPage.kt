@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.HOUR
 import com.samisalah.zawiya.core.Learn
 import com.samisalah.zawiya.core.MIN
@@ -18,6 +19,7 @@ import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Sites
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.Update
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Calendars
@@ -39,7 +41,7 @@ internal class AppsPage(private val a: MainActivity) {
     private val s get() = a.sheets
     private fun c(i: Int) = POINTS[i].second
     val more = MorePages(a)
-    private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { setPadding(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
+    private fun box(f: LinearLayout.() -> Unit): View = with(a) { page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); f() }, 12) }
     private fun LinearLayout.line() = put(a.rule(ink), 0, FILL, a.dp(1))
 
     fun draw(): Unit = with(a) {
@@ -51,21 +53,22 @@ internal class AppsPage(private val a: MainActivity) {
         }
         section("Adhkar")
         page.put(pills(listOf("zawiya", "own", "none"), p.adhkar, { when (it) { "zawiya" -> "In Zawiya"; "own" -> "My own app"; else -> "Neither" } }) { p.adhkar = it; Apps.forget(); if (it == "own" && Apps.mine(this, Apps.Tool.ADHKAR) == null) which(Apps.Tool.ADHKAR); draw(true) }, 12)
-        page.put(small(when (p.adhkar) { "own" -> "Zawiya reminds you and opens ${Apps.mine(this, Apps.Tool.ADHKAR)?.let { appName(this, it) } ?: "your app"}. Its own adhkar stay out of the way."; "none" -> "No adhkar anywhere on your day."; else -> "The full Arabic is under Zawiya, and on your day." }, ink), 10)
+        page.put(small(when (p.adhkar) { "own" -> t("Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.", Apps.mine(this, Apps.Tool.ADHKAR)?.let { appName(this, it) } ?: "your app"); "none" -> "No adhkar anywhere on your day."; else -> "The full Arabic is under Zawiya, and on your day." }, ink), 10)
         if (p.adhkar == "own") page.put(link("Pick a different app", ink) { which(Apps.Tool.ADHKAR) }, 0, WRAP)
 
         section("What fills your day")
         box {
             val n = p.links.count { it.on } + Calendars.phone(this@with).count { it.on }
-            put(item("Calendars", if (n == 0) "None yet. Classes, work, your masjid" else "${Reports.plural(n, "calendar")} on your day", ink, DoorIcon(this@with, R.drawable.ic_calendar, c(6), WHITE, 46)) { open("calendars") }); line()
-            put(item(if (p.unloadAt == 0L) "Bring in tasks" else "Tasks from Unload", if (p.unloadAt == 0L) "Paste a list from anywhere" else "Last ${dayAnd(p.unloadAt)}", ink, DoorIcon(this@with, R.drawable.ic_pen, c(5), INK, 46)) { fromUnload() }); line()
+            put(item("Calendars", if (n == 0) "None yet. Classes, work, your masjid" else t("{0} on your day", Reports.plural(n, "calendar")), ink, DoorIcon(this@with, R.drawable.ic_calendar, c(6), WHITE, 46)) { open("calendars") }); line()
+            put(item(if (p.unloadAt == 0L) "Bring in tasks" else "Tasks from Unload", if (p.unloadAt == 0L) "Paste a list from anywhere" else t("Last {0}", dayAnd(p.unloadAt)), ink, DoorIcon(this@with, R.drawable.ic_pen, c(5), INK, 46)) { fromUnload() }); line()
             put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(", ") { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 46)) { open("lock-ins") })
         }
         section("How it works for you")
         box {
             put(item("Masjid and prayer times", p.masajid.firstOrNull()?.name ?: "No masjid saved yet", ink, DoorIcon(this@with, R.drawable.ic_prayers, c(0), INK, 46)) { open("masjid") }); line()
+            put(item("Language", App.app.picked?.label ?: "The same as your phone", ink, DoorIcon(this@with, R.drawable.ic_language, c(1), INK, 46)) { open("language") }); line()
             put(item("Your day", "Sleep, travel, reminders", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 46)) { open("day") }); line()
-            put(item("Apps it asks about", "${p.feeds.count(::installed)} for scrolling, ${p.chats.count(::installed)} for texting", ink, DoorIcon(this@with, R.drawable.ic_phone, c(3), INK, 46)) { open("ask") }); line()
+            put(item("Apps it asks about", t("{0} for scrolling, {1} for texting", p.feeds.count(::installed), p.chats.count(::installed)), ink, DoorIcon(this@with, R.drawable.ic_phone, c(3), INK, 46)) { open("ask") }); line()
             put(item("What stays closed", listOfNotNull(if (p.reelsOff) "Reels and Shorts" else null, if (p.sites.isEmpty()) null else Reports.plural(p.sites.size, "site"), if (p.gazeOn) "lowering your gaze" else null).joinToString(", ").ifEmpty { "Nothing extra yet" }, ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 46)) { open("closed") }); line()
             put(item("Strict mode", if (p.strict) "On" else "Off", ink, DoorIcon(this@with, R.drawable.ic_shut, c(6), WHITE, 46)) { open("strict") })
         }
@@ -73,33 +76,33 @@ internal class AppsPage(private val a: MainActivity) {
         box {
             put(item("What it learned", "How long things really take you", ink, DoorIcon(this@with, R.drawable.ic_clock, c(7), INK, 46)) { open("learned") }); line()
             put(item("Your data", "Save a copy, bring one back, send a day out", ink, DoorIcon(this@with, R.drawable.ic_library, c(1), INK, 46)) { open("data") }); line()
-            put(item("Updates", Updates.ready(this@with)?.let { "${it.name} is ready" } ?: "You have ${version()}", ink, DoorIcon(this@with, R.drawable.ic_update, c(3), INK, 46)) { open("updates") }); line()
+            put(item("Updates", Updates.ready(this@with)?.let { t("{0} is ready", it.name) } ?: t("You have {0}", version()), ink, DoorIcon(this@with, R.drawable.ic_update, c(3), INK, 46)) { open("updates") }); line()
             put(item("Add-ons", "Make ups, Friday, wudu, Ramadan, lights", ink, DoorIcon(this@with, R.drawable.ic_add, c(4), INK, 46)) { open("addons") })
-            if (todo().isNotEmpty()) { line(); put(item("Finish setting up", "${Reports.plural(todo().size, "thing")} left", ink, DoorIcon(this@with, R.drawable.ic_gear, ink.gold, INK, 46)) { open("setup") }) }
+            if (todo().isNotEmpty()) { line(); put(item("Finish setting up", t("{0} left", Reports.plural(todo().size, "thing")), ink, DoorIcon(this@with, R.drawable.ic_gear, ink.gold, INK, 46)) { open("setup") }) }
         }
         section("Made with you")
         box {
             put(item("Suggestions", "An idea, a problem, or your masjid’s times", ink, DoorIcon(this@with, R.drawable.ic_pen, c(4), INK, 46)) { open("suggest") }); line()
             put(item("About Zawiya", "Free, open, and what it can see", ink, DoorIcon(this@with, R.drawable.ic_zawiya, c(0), INK, 46)) { open("about") })
         }
-        page.put(small("Zawiya ${version()}. Nothing about you leaves this phone, except to what you connect yourself.", ink), 26)
+        page.put(small(t("Zawiya {0}. Nothing about you leaves this phone, except to what you connect yourself.", version()), ink), 26)
     }
 
     fun room(name: String): Boolean {
-        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); else -> return false }
+        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); else -> return false }
         return true
     }
 
     private fun version() = a.version()
     private fun installed(p: String) = try { a.packageManager.getApplicationInfo(p, 0); true } catch (e: Exception) { false }
-    private fun dayAnd(t: Long): String = Engine.date(t).let { val n = Engine.date(); if (it == n) "today" else if (it == n.plusDays(1)) "tomorrow" else if (it == n.minusDays(1)) "yesterday" else it.format(MainActivity.SHORT) } + " at ${Engine.hm(t)}"
+    private fun dayAnd(t: Long): String = Engine.date(t).let { val n = Engine.date(); if (it == n) "today" else if (it == n.plusDays(1)) "tomorrow" else if (it == n.minusDays(1)) "yesterday" else Say.short(it) } + t(" at {0}", Engine.hm(t))
 
     // ---- which app is which ----
 
     private fun which(t: Apps.Tool) {
         val likely = Apps.candidates(a, t); val now = Apps.mine(a, t); val rest = if (t == Apps.Tool.CALLS) emptyList() else Apps.installed(a).filter { x -> likely.none { it.first == x.first } }
-        fun rows(l: List<Pair<String, String>>) = l.map { (p, n) -> Sheets.Row(n, if (p == now) "This one now" else "", if (p == now) R.drawable.ic_check else t.icon, c(if (p == now) 4 else 3)) { Apps.pick(t, p); GuardService.poke(); a.draw(true); s.say("$n is your ${t.label.lowercase()}.") } }
-        s.list("Which one is your ${if (t == Apps.Tool.CALLS) "phone app" else t.label}?", if (likely.isEmpty()) "Nothing on this phone looks like one. Pick from everything, or install it first." else "", rows(likely) + if (rest.isEmpty()) emptyList() else listOf(Sheets.Row("Something else", "Every app on this phone", R.drawable.ic_apps, c(7)) { s.list("All your apps", "Scrolling and texting apps are left out, so they can’t be let in this way.", rows(rest)) }))
+        fun rows(l: List<Pair<String, String>>) = l.map { (p, n) -> Sheets.Row(n, if (p == now) "This one now" else "", if (p == now) R.drawable.ic_check else t.icon, c(if (p == now) 4 else 3)) { Apps.pick(t, p); GuardService.poke(); a.draw(true); s.say(t("{0} is your {1}.", n, t.label.lowercase())) } }
+        s.list(t("Which one is your {0}?", if (t == Apps.Tool.CALLS) "phone app" else t.label), if (likely.isEmpty()) "Nothing on this phone looks like one. Pick from everything, or install it first." else "", rows(likely) + if (rest.isEmpty()) emptyList() else listOf(Sheets.Row("Something else", "Every app on this phone", R.drawable.ic_apps, c(7)) { s.list("All your apps", "Scrolling and texting apps are left out, so they can’t be let in this way.", rows(rest)) }))
     }
 
     private fun extras(): Unit = with(a) {
@@ -141,8 +144,8 @@ internal class AppsPage(private val a: MainActivity) {
         }
         section("From a link", "Canvas, Outlook, Google and most masjids give one. It usually ends in .ics.")
         p.links.forEach { l -> page.put(row {
-            put(switch(l.name, if (l.error.isNotEmpty()) "${l.error}. Showing the last copy" else "Updated ${dayAnd(l.at)}", l.on) { Calendars.turn(l, it); Engine.tripsChanged() }, 0, 0, WRAP, 1f)
-            put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = "Remove ${l.name}"; background = press(); setOnClickListener { s.ask("Remove ${l.name}?", "Its events leave your day. The calendar itself isn’t touched.", "Remove") { Calendars.remove(l); draw(true) } }; put(icon(R.drawable.ic_close, ink.soft, 20), 0, dp(20), dp(20)) }, 6, dp(48), dp(48))
+            put(switch(l.name, if (l.error.isNotEmpty()) t("{0}. Showing the last copy", l.error) else t("Updated {0}", dayAnd(l.at)), l.on) { Calendars.turn(l, it); Engine.tripsChanged() }, 0, 0, WRAP, 1f)
+            put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Remove {0}", l.name); background = press(); setOnClickListener { s.ask(t("Remove {0}?", l.name), "Its events leave your day. The calendar itself isn’t touched.", "Remove") { Calendars.remove(l); draw(true) } }; put(icon(R.drawable.ic_close, ink.soft, 20), 0, dp(20), dp(20)) }, 6, dp(48), dp(48))
         }, 6) }
         page.put(button("Paste a link", ink, p.links.isEmpty()) { paste() }, 14)
         if (p.links.isNotEmpty()) page.put(link("Refresh them now", ink) { s.say("Refreshing"); Calendars.refresh(true) { x -> s.say(x); draw(true) } }, 6, WRAP)
@@ -152,8 +155,8 @@ internal class AppsPage(private val a: MainActivity) {
                 .forEach { (t, x) -> put(label(t, 16f, ink.text, MEDIUM), 16); put(small(x, ink), 2) }
             put(small("Menus change now and then, so the names may differ a little.", ink), 16); put(button("Close", ink, false) { s.close() }, 16)
         } }, 0, WRAP)
-        section("Getting to class"); page.put(pills(listOf(5, 10, 15, 20, 30), p.leaveMin, { "$it min" }) { p.leaveMin = it; Engine.tripsChanged(); Beat.schedule(this); draw(true) }, 10); page.put(small("Kept free before anything that has a place.", ink), 8)
-        val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link("${Reports.plural(gone.size, "thing")} cleared from your calendar", ink) { open("clean") }, 14, WRAP)
+        section("Getting to class"); page.put(pills(listOf(5, 10, 15, 20, 30), p.leaveMin, { t("{0} min", it) }) { p.leaveMin = it; Engine.tripsChanged(); Beat.schedule(this); draw(true) }, 10); page.put(small("Kept free before anything that has a place.", ink), 8)
+        val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link(t("{0} cleared from your calendar", Reports.plural(gone.size, "thing")), ink) { open("clean") }, 14, WRAP)
     }
 
     private fun paste() {
@@ -163,7 +166,6 @@ internal class AppsPage(private val a: MainActivity) {
 
     // ---- masjid and times ----
 
-    private val hm = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
     private fun again() { Engine.timesChanged(); Beat.schedule(a); GuardService.poke(); a.draw(true) }
 
     private fun methods(): Unit = with(a) {
@@ -187,15 +189,15 @@ internal class AppsPage(private val a: MainActivity) {
         p.masajid.forEachIndexed { i, m -> page.put(item(m.name, if (i == 0) "Your main one" else "Opens the phone too", ink, DoorIcon(this, R.drawable.ic_prayers, c(if (i == 0) 4 else 0), INK, 46)) { places.masjid(m) }, if (i == 0) 16 else 2) }
         page.put(button(if (p.masajid.isEmpty()) "Add my masjid" else "Add another", ink, p.masajid.isEmpty()) { places.masjid(null) }, 12)
         section("Iqamah"); val last = Engine.timetable().lastDay
-        page.put(small(if (last == null) "Without a timetable, iqamah is the adhan plus the minutes below." else "Your timetable covers through ${last.format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.US))}. After that it’s the adhan plus the minutes below.", ink), 4)
-        page.put(card(ink) { setPadding(dp(18), dp(6), dp(12), dp(6)); Prayer.entries.forEachIndexed { i, x -> if (i > 0) line(); put(row { minimumHeight = dp(62); put(label(x.label, 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun by(n: Int) { p.gaps = p.gaps.toMutableList().also { it[i] = (it[i] + n).coerceIn(0, 90) }; again() }; put(stepper("minutes from ${x.label} adhan to iqamah", "${p.gaps[i]} min", ink, { by(-1) }) { by(1) }, 8, WRAP) }) } }, 12)
+        page.put(small(if (last == null) "Without a timetable, iqamah is the adhan plus the minutes below." else t("Your timetable covers through {0}. After that it’s the adhan plus the minutes below.", Say.full(last)), ink), 4)
+        page.put(card(ink) { setPaddingRelative(dp(18), dp(6), dp(12), dp(6)); Prayer.entries.forEachIndexed { i, x -> if (i > 0) line(); put(row { minimumHeight = dp(62); put(label(x.label, 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun by(n: Int) { p.gaps = p.gaps.toMutableList().also { it[i] = (it[i] + n).coerceIn(0, 90) }; again() }; put(stepper(t("minutes from {0} adhan to iqamah", x.label), t("{0} min", p.gaps[i]), ink, { by(-1) }) { by(1) }, 8, WRAP) }) } }, 12)
         page.put(link("Load a timetable file", ink) { file(11, "*/*") }, 6, WRAP)
         section("Jumu’ah", if (p.jumuahAt.isEmpty() && last != null) "From your timetable." else "When the khutbah starts.")
-        p.jumuahAt.forEachIndexed { i, t -> page.put(row { put(label(t.format(hm), 17f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun to(x: LocalTime?) { p.jumuahAt = p.jumuahAt.toMutableList().also { if (x == null) it.removeAt(i) else it[i] = x }.sorted(); again() }; put(stepper("khutbah time", "", ink, { to(t.minusMinutes(5)) }) { to(t.plusMinutes(5)) }, 8, WRAP); put(link("Remove", ink) { to(null) }, 12, WRAP) }, 8) }
+        p.jumuahAt.forEachIndexed { i, t -> page.put(row { put(label(Say.clock(t), 17f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun to(x: LocalTime?) { p.jumuahAt = p.jumuahAt.toMutableList().also { if (x == null) it.removeAt(i) else it[i] = x }.sorted(); again() }; put(stepper("khutbah time", "", ink, { to(t.minusMinutes(5)) }) { to(t.plusMinutes(5)) }, 8, WRAP); put(link("Remove", ink) { to(null) }, 12, WRAP) }, 8) }
         page.put(link(if (p.jumuahAt.isEmpty()) "Set it myself" else "Add another", ink) { p.jumuahAt = (p.jumuahAt + (p.jumuahAt.lastOrNull()?.plusHours(1) ?: LocalTime.of(13, 0))).sorted(); again() }, 4, WRAP)
         section("How times are worked out", "Used on days your timetable doesn’t cover, and when you travel."); methods()
-        section("Closing before iqamah", "When you’ve said you’re going to the masjid."); page.put(pills(listOf(20, 30, 40, 50), p.lead, { "$it min" }) { p.lead = it; GuardService.poke(); draw(true) }, 10)
-        section("Getting there"); page.put(pills(listOf(5, 10, 15, 20, 30), p.masjidMin, { "$it min" }) { p.masjidMin = it; again() }, 10)
+        section("Closing before iqamah", "When you’ve said you’re going to the masjid."); page.put(pills(listOf(20, 30, 40, 50), p.lead, { t("{0} min", it) }) { p.lead = it; GuardService.poke(); draw(true) }, 10)
+        section("Getting there"); page.put(pills(listOf(5, 10, 15, 20, 30), p.masjidMin, { t("{0} min", it) }) { p.masjidMin = it; again() }, 10)
         section("Hijri date", "A moon sighting near you can be a day off."); page.put(row { put(label(Engine.kind(Engine.currentDay()).hijri?.label ?: "", 17f, ink.text, MEDIUM), 0, 0, WRAP, 1f); put(stepper("days", if (p.hijriShift == 0) "0" else String.format(Locale.US, "%+d", p.hijriShift), ink, if (p.hijriShift > -2) ({ p.hijriShift--; again() }) else null, if (p.hijriShift < 2) ({ p.hijriShift++; again() }) else null), 8, WRAP) }, 10)
     }
 
@@ -203,10 +205,10 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun day(): Unit = with(a) {
         val p = App.prefs; head("Your day")
-        section("Sleep", "Bedtime is counted back from getting up for Fajr."); page.put(pills(listOf(6f, 6.5f, 7f, 7.5f, 8f), p.sleepHours, { if (it % 1f == 0f) "${it.toInt()} h" else "$it h" }) { p.sleepHours = it; again() }, 10)
+        section("Sleep", "Bedtime is counted back from getting up for Fajr."); page.put(pills(listOf(6f, 6.5f, 7f, 7.5f, 8f), p.sleepHours, { if (it % 1f == 0f) t("{0} h", it.toInt()) else t("{0} h", it) }) { p.sleepHours = it; again() }, 10)
         section("Suggestions", "Small things from his day, offered in open time. You can always say not today."); page.put(pills(listOf(0, 1, 2, 3), p.suggestMax, { if (it == 0) "None" else "$it" }) { p.suggestMax = it; draw(true) }, 10)
         section("Travel", "Shorter prayers, and joining them. On its own, it follows how far you are from your masjid."); page.put(pills(listOf("auto", "on", "off"), p.travel, { when (it) { "auto" -> "On its own"; "on" -> "Travelling"; else -> "Never" } }) { p.travel = it; again() }, 10)
-        section("Before the adhan", "Time to finish up and make wudu. Not for Fajr, when you may be asleep."); page.put(pills(listOf(0, 5, 10, 20), p.before, { if (it == 0) "None" else "$it min" }) { p.before = it; Beat.schedule(this); draw(true) }, 10)
+        section("Before the adhan", "Time to finish up and make wudu. Not for Fajr, when you may be asleep."); page.put(pills(listOf(0, 5, 10, 20), p.before, { if (it == 0) "None" else t("{0} min", it) }) { p.before = it; Beat.schedule(this); draw(true) }, 10)
         section("Reminders")
         box {
             put(switch("The adhan", "A notification when each prayer comes in", p.adhanOn) { p.adhanOn = it; Beat.schedule(this@with) }); line()
@@ -232,11 +234,11 @@ internal class AppsPage(private val a: MainActivity) {
         if (p.gazeOn && end != 0L && App.now() >= end) { p.gazeOn = false; p.gazeEnds = 0L }
         if (!p.gazeOn) {
             page.put(small("Closes adult sites. Turning it off takes as long as you choose now, so it can’t happen in a weak minute. Nothing is counted or saved, not even that it closed something.", ink), 16)
-            page.put(pills(listOf(1, 12, 24, 72), p.gazeWait, { if (it == 1) "1 hour" else if (it == 72) "3 days" else "$it h" }) { p.gazeWait = it; draw(true) }, 12)
-            page.put(button("Turn it on", ink, true, "Turning it off will take ${if (p.gazeWait == 1) "an hour" else if (p.gazeWait == 72) "3 days" else "${p.gazeWait} hours"}") { p.gazeOn = true; p.gazeEnds = 0L; GuardService.poke(); draw(true); s.say("On. May Allah make it easy.") }, 14)
+            page.put(pills(listOf(1, 12, 24, 72), p.gazeWait, { if (it == 1) "1 hour" else if (it == 72) "3 days" else t("{0} h", it) }) { p.gazeWait = it; draw(true) }, 12)
+            page.put(button("Turn it on", ink, true, t("Turning it off will take {0}", if (p.gazeWait == 1) "an hour" else if (p.gazeWait == 72) "3 days" else t("{0} hours", p.gazeWait))) { p.gazeOn = true; p.gazeEnds = 0L; GuardService.poke(); draw(true); s.say("On. May Allah make it easy.") }, 14)
         } else if (p.gazeEnds == 0L) {
-            page.put(label("It’s on.", 17f, ink.gold, MEDIUM), 16); page.put(button("Ask to turn it off", ink, false, "Takes ${Reports.dur(p.gazeWait * 3600)}") { p.gazeEnds = App.now() + p.gazeWait * HOUR; draw(true) }, 12)
-        } else { page.put(label("It turns off ${dayAnd(p.gazeEnds)}.", 17f, ink.text, MEDIUM), 16); page.put(button("Keep it on", ink, true) { p.gazeEnds = 0L; draw(true) }, 12) }
+            page.put(label("It’s on.", 17f, ink.gold, MEDIUM), 16); page.put(button("Ask to turn it off", ink, false, t("Takes {0}", Reports.dur(p.gazeWait * 3600))) { p.gazeEnds = App.now() + p.gazeWait * HOUR; draw(true) }, 12)
+        } else { page.put(label(t("It turns off {0}.", dayAnd(p.gazeEnds)), 17f, ink.text, MEDIUM), 16); page.put(button("Keep it on", ink, true) { p.gazeEnds = 0L; draw(true) }, 12) }
         page.put(item("For every app, not only the browser", "Your phone’s private DNS can filter all of it", ink) { s.show {
             put(title("Filter the whole phone", ink, 22f), 18); put(body("In your phone’s settings, search for Private DNS, choose the hostname option, and type a family filter such as family.cloudflare-dns.com. It covers every app on any network. Zawiya doesn’t change this for you.", ink), 8)
             put(button("Copy that address", ink, true) { s.close(); copy("family.cloudflare-dns.com", "Copied.") }, 18); put(button("Close", ink, false) { s.close() }, 10)
@@ -249,10 +251,10 @@ internal class AppsPage(private val a: MainActivity) {
     private fun strict(): Unit = with(a) {
         val p = App.prefs; val owner = Owner.active(this)
         head("Strict mode", if (owner) "Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped." else "Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.")
-        if (!p.strict) page.put(button("Turn it on", ink, true, "Turning it off again takes ${Engine.RELEASE_HOURS} hours") { s.ask("Turn on strict mode?", "You won’t be able to switch Zawiya off right away. When you ask, it takes ${Engine.RELEASE_HOURS} hours. Calls and the emergency exit still work.", "Turn it on", "Not now") { p.strict = true; p.releaseAt = 0L; Owner.harden(this, true); draw() } }, 22)
+        if (!p.strict) page.put(button("Turn it on", ink, true, t("Turning it off again takes {0} hours", Engine.RELEASE_HOURS)) { s.ask("Turn on strict mode?", t("You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.", Engine.RELEASE_HOURS), "Turn it on", "Not now") { p.strict = true; p.releaseAt = 0L; Owner.harden(this, true); draw() } }, 22)
         else if (Engine.releaseReady()) { page.put(button("Turn it off now", ink, false, "The wait is over") { Engine.release(); draw() }, 22); page.put(button("Keep it on", ink, true) { p.releaseAt = 0L; draw() }, 10) }
-        else if (p.releaseAt != 0L) { page.put(label(if (App.now() >= p.releaseAt) "The wait is over. Connect to the internet for a moment, so the time can be checked." else "Turns off ${dayAnd(p.releaseAt)}. Come back then to confirm.", 17f, ink.text, MEDIUM), 22); page.put(button("Keep it on", ink, true) { p.releaseAt = 0L; draw() }, 14) }
-        else page.put(button("Ask to turn it off", ink, false, "Takes ${Engine.RELEASE_HOURS} hours") { Engine.askRelease(); draw() }, 22)
+        else if (p.releaseAt != 0L) { page.put(label(if (App.now() >= p.releaseAt) "The wait is over. Connect to the internet for a moment, so the time can be checked." else t("Turns off {0}. Come back then to confirm.", dayAnd(p.releaseAt)), 17f, ink.text, MEDIUM), 22); page.put(button("Keep it on", ink, true) { p.releaseAt = 0L; draw() }, 14) }
+        else page.put(button("Ask to turn it off", ink, false, t("Takes {0} hours", Engine.RELEASE_HOURS)) { Engine.askRelease(); draw() }, 22)
         if (owner) page.put(switch("Hide scrolling apps completely", "Off greys them out, which keeps their spot on your home screen", p.hideFeeds) { p.hideFeeds = it; GuardService.poke() }, 18)
     }
 
@@ -260,14 +262,14 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun updates(): Unit = with(a) {
         val p = App.prefs; val r = Updates.ready(this); val may = Updates.allowed(this)
-        head("Updates", "You have ${version()}. Zawiya can put in a newer version of itself, and everything you have stays.")
+        head("Updates", t("You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.", version()))
         if (r != null) page.put(card(ink) {
-            put(label("${r.name} is ready", 19f, ink.text, BOLD)); put(small("Zawiya closes for a few seconds, and tells you when it’s done.", ink), 4)
+            put(label(t("{0} is ready", r.name), 19f, ink.text, BOLD)); put(small("Zawiya closes for a few seconds, and tells you when it’s done.", ink), 4)
             if (p.updateNews.isNotEmpty()) { put(label("What’s new", 15f, ink.gold, BOLD), 16); put(label(p.updateNews, 15.5f, ink.text), 5) }
             put(button("Update now", ink, true) { if (Updates.allowed(this@with)) { s.say("Updating"); Updates.install(this@with) { s.say(it) } } else letUpdate() }, 16)
         }, 20)
         if (!may) page.put(button("Let Zawiya update itself", ink, r == null, "Android asks for this once") { letUpdate() }, 20)
-        page.put(button("Look for a new version", ink, may && r == null, if (p.updateAt == 0L) "On the project’s page" else "Last looked ${dayAnd(p.updateAt)}. ${p.updateSaid}".trim()) { s.say("Looking"); Updates.check(this, true) { said -> if (!isDestroyed) { draw(true); s.say(said) } } }, if (may) 20 else 12)
+        page.put(button("Look for a new version", ink, may && r == null, if (p.updateAt == 0L) "On the project’s page" else t("Last looked {0}. {1}", dayAnd(p.updateAt), p.updateSaid).trim()) { s.say("Looking"); Updates.check(this, true) { said -> if (!isDestroyed) { draw(true); s.say(said) } } }, if (may) 20 else 12)
         page.put(switch("Look twice a day", "On Zawiya’s page on GitHub. It sends nothing about you", p.updateLook) { p.updateLook = it }, 18)
         page.put(switch("Put it in without asking", "Never while the phone is closed, or while you’re in Zawiya", p.updateSelf) { p.updateSelf = it }, 2)
         page.put(link("Update from a file", ink) { file(15, "*/*") }, 10, WRAP)
@@ -278,9 +280,9 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun learned(): Unit = with(a) {
         val all = App.store.timed(); val pace = Learn.pace(all); head("What it learned", "Plain numbers from things you started and finished here. Nothing else.")
-        page.put(label(if (all.size < Learn.ENOUGH) "Not enough yet" else if (pace == 1.0) "You take about what you plan" else "Things take you $pace times what you plan", 22f, ink.text, BOLD), 24)
-        page.put(body(if (all.size < Learn.ENOUGH) "It’s timed ${Reports.plural(all.size, "thing")}. After ${Learn.ENOUGH}, it starts sizing your day from them. Tap a task and choose Start to time it." else "So your day gives each one that much room. It goes by the middle of your last ${minOf(all.size, 20)}.", ink), 8)
-        if (all.isNotEmpty()) { section("Your last ones"); all.takeLast(8).reversed().forEach { page.put(row { minimumHeight = dp(44); put(label("Planned ${Reports.dur(it.planned * 60)}", 16f, ink.text), 0, 0, WRAP, 1f); put(label("Took ${Reports.dur(it.took * 60)}", 16f, ink.gold, MEDIUM), 12, WRAP) }) }; page.put(button("Forget all of it", ink, false) { s.ask("Forget what it learned?", "Your day goes back to the lengths you type.", "Forget it") { App.store.forgetTimed(); draw() } }, 20) }
+        page.put(label(if (all.size < Learn.ENOUGH) "Not enough yet" else if (pace == 1.0) "You take about what you plan" else t("Things take you {0} times what you plan", pace), 22f, ink.text, BOLD), 24)
+        page.put(body(if (all.size < Learn.ENOUGH) t("It’s timed {0}. After {1}, it starts sizing your day from them. Tap a task and choose Start to time it.", Reports.plural(all.size, "thing"), Learn.ENOUGH) else t("So your day gives each one that much room. It goes by the middle of your last {0}.", minOf(all.size, 20)), ink), 8)
+        if (all.isNotEmpty()) { section("Your last ones"); all.takeLast(8).reversed().forEach { page.put(row { minimumHeight = dp(44); put(label(t("Planned {0}", Reports.dur(it.planned * 60)), 16f, ink.text), 0, 0, WRAP, 1f); put(label(t("Took {0}", Reports.dur(it.took * 60)), 16f, ink.gold, MEDIUM), 12, WRAP) }) }; page.put(button("Forget all of it", ink, false) { s.ask("Forget what it learned?", "Your day goes back to the lengths you type.", "Forget it") { App.store.forgetTimed(); draw() } }, 20) }
     }
 
     private fun data(): Unit = with(a) {
@@ -293,7 +295,7 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun lights(): Unit = with(a) {
         val p = App.prefs; head("Lights", "Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.")
-        val f = field(p.homeUrl, "http://homeassistant.local:8123/api/webhook/…").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; textSize = 15f; contentDescription = "Webhook address" }
+        val f = field(p.homeUrl, "http://homeassistant.local:8123/api/webhook/…").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; textSize = 15f; contentDescription = t("Webhook address") }
         page.put(label("Webhook address", 15f, ink.soft, MEDIUM), 22); page.put(f, 6)
         page.put(button("Save and test", ink, true) { val u = f.text.toString().trim(); if (u.isNotEmpty() && !u.startsWith("http://") && !u.startsWith("https://")) { f.error = "Start with http:// or https://"; return@button }; p.homeUrl = u; if (u.isEmpty()) s.say("Lights are off.") else { House.sendDay(App.now()); House.flush { r -> runOnUiThread { s.say(r) } } } }, 14)
         page.put(small("The guide has the file to add on the Home Assistant side.", ink), 12)

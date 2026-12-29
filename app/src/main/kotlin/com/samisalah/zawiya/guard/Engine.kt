@@ -1,6 +1,7 @@
 package com.samisalah.zawiya.guard
 
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Block
 import com.samisalah.zawiya.core.Clear
 import com.samisalah.zawiya.core.DayKind
@@ -31,6 +32,7 @@ import com.samisalah.zawiya.core.Timetable
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Trip
 import com.samisalah.zawiya.core.Why
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.data.Masjid
 import com.samisalah.zawiya.data.Prefs
 import org.json.JSONArray
@@ -40,8 +42,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /** Why the phone is closed. */
 sealed interface Lock {
@@ -65,7 +65,6 @@ data class Due(val key: String, val title: String, val spot: Spot, val leave: Lo
 
 object Engine {
     const val EXCUSED = "excused"
-    private val hmFmt = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
     private var table: Timetable? = null
     private var cacheKey = ""
     private var cache: List<Slot> = emptyList()
@@ -74,7 +73,9 @@ object Engine {
     val zone: ZoneId get() = ZoneId.systemDefault()
     fun date(now: Long = App.now()): LocalDate = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
     fun day(now: Long = App.now()): String = date(now).toString()
-    fun hm(t: Long): String = Instant.ofEpochMilli(t).atZone(zone).format(hmFmt)
+    fun hm(t: Long): String = Say.clock(t, zone)
+    /** The same without AM or PM. */
+    fun bare(t: Long): String = Say.bare(t, zone)
 
     // ---- times ----
 
@@ -317,7 +318,7 @@ object Engine {
     private fun filler(from: Long): String {
         val d = currentDay(); val p = planDay(d)
         val t = p.entries.firstOrNull { it.kind == Block.TASK && it.e > maxOf(from, App.now()) } ?: return if (p.entries.any { it.kind == Block.TASK }) "" else "Nothing else is due, so that time is open."
-        return if (t.s <= maxOf(from, App.now()) + 10 * MIN) "${t.title} takes its place, at ${hm(t.s)}." else "Next is ${t.title}, at ${hm(t.s)}."
+        return if (t.s <= maxOf(from, App.now()) + 10 * MIN) t("{0} takes its place, at {1}.", t.title, hm(t.s)) else t("Next is {0}, at {1}.", t.title, hm(t.s))
     }
 
     private fun spot(t: Task): Long = planDay(currentDay()).entries.firstOrNull { it.task?.id == t.id }?.s ?: App.now()
@@ -332,7 +333,7 @@ object Engine {
         App.store.finishTask(t.id, currentDay().toString(), why)
         if (App.prefs.focusTask == t.id) stopFocus()
         val head = when (why) { Why.DONE -> "Done."; Why.BEFORE -> "Cleared as already done."; Why.UNREAL -> "Cleared. It won’t come back."; Why.DROPPED -> "Cleared." }
-        return "$head ${filler(at)}".trim()
+        return t("{0} {1}", head, filler(at)).trim()
     }
 
     fun stale(): List<Clear.Stale> = currentDay().let { d -> Clear.stale(App.store.tasks(), App.store.finishedSince(d.minusDays(30).toString()), d) }

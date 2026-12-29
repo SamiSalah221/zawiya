@@ -1,3 +1,4 @@
+import com.samisalah.zawiya.core.t as say
 import com.samisalah.zawiya.core.*
 import java.io.File
 import java.time.*
@@ -350,6 +351,20 @@ END:VCALENDAR""".replace("\n", "\r\n")
         eq(leave(ask, "x.GrantPermissionsActivity", false, "Allow Zāwiya to read your calendar?"), false, "questions Zawiya asks"); eq(leave(ask, "x.ManagePermissionsActivity", false, "Zāwiya", "Location"), true, "taking permissions away"); eq(leave(ask, "x.ManagePermissionsActivity", true, "Zāwiya", "Allow all the time"), false, "unless Zawiya sent him")
         for (sent in listOf(true, false)) { eq(leave(set, "SubSettings", sent, "Zawiya prayer lock", "Off"), true, "the lock's own switch, $sent"); eq(leave(set, "SpaActivity", sent, "Zāwiya", "Open", "Uninstall", "Force stop"), true, "its app page, $sent") }
         eq(leave(set, "SpaActivity", true, "Zāwiya", "Allow from this source"), false, "letting it update itself"); eq(leave(set, "SpaActivity", false, "Zāwiya", "Allow from this source"), true, "found by himself"); eq(leave(set, "Settings", false, "Wi-Fi", "Display"), false, "the rest of settings"); eq(leave("com.android.chrome", "Main", false, "Zawiya", "uninstall"), false, "any other app")
+    }
+
+    // ---- other languages ----
+    run {
+        val w = "# a note\nPray {0}\nصلِّ {0}\n\nAsr\nالعصر\n\n# of page\nصفحة واحدة | صفحتان | # صفحات | # صفحة\n\nand\nو\n"
+        eq(Words.parse(w).size, 4, "notes aren't phrases"); eq(say("Pray {0}", "Asr") to Reports.plural(3, "page"), "Pray Asr" to "3 pages", "English needs no file")
+        Words.use(Lang.AR, w); eq(say("Pray {0}", "Asr"), "صلِّ العصر", "what's filled in is translated too"); eq(say(" and "), " و ", "spaces stay"); eq(say("Not there {0}", 5), "Not there 5", "English when it's missing")
+        eq(listOf(1, 2, 3, 10, 11, 100, 103).map { Reports.plural(it, "page") }, listOf("صفحة واحدة", "صفحتان", "3 صفحات", "10 صفحات", "11 صفحة", "100 صفحة", "103 صفحات"), "Arabic counts"); eq(Reports.plural(2, "task"), "2 tasks", "a word nobody translated")
+        val z = ZoneId.of("UTC"); val one = LocalDate.parse("2026-12-29").atTime(13, 5).atZone(z).toInstant().toEpochMilli(); eq(Say.clock(one, z).filter { it.isDigit() || it == ':' }, "1:05", "digits stay 0 to 9")
+        Words.use(Lang.TR, null); eq(Say.clock(one, z), "13:05", "a day of 24 hours"); Words.h24 = false; eq(Say.clock(one, z).startsWith("1:05"), true, "unless the phone says 12"); Words.h24 = null
+        Words.use(Lang.EN, null); eq(Say.clock(one, z) to Say.bare(one, z), "1:05 PM" to "1:05", "English again"); eq(Say.far(1450f), "0.9 miles", "miles"); Say.feet = false; eq(Say.far(1450f) to Say.far(433f), "1.5 km" to "430 m", "meters elsewhere"); Say.feet = true
+        for (f in File(args[0]).parentFile.resolveSibling("words").listFiles().orEmpty()) { val l = Lang.of(f.name.removeSuffix(".txt")); check(l != null && l != Lang.EN) { "${f.name}: not a language Zawiya knows" }
+            fun holes(s: String) = Regex("\\{\\d\\}").findAll(s).map { it.value }.toSortedSet()
+            for ((k, v) in Words.parse(f.readText())) { n++; check(k.startsWith(Words.COUNT) || holes(k) == holes(v)) { "${f.name}: \"$k\" lost a {0}" } } }
     }
     eq((1..604).map(Mushaf::surah).distinct().size > 80, true, "surah of a page"); eq(Mushaf.valid, true, "mushaf table")
     println("$n checks passed")

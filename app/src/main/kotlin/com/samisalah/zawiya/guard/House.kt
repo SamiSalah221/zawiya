@@ -2,6 +2,7 @@ package com.samisalah.zawiya.guard
 
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Prayer
+import com.samisalah.zawiya.core.t
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -43,7 +44,7 @@ object House {
             val r = try {
                 for ((id, body) in App.store.outbox()) { post(url, body); App.store.sent(id) }
                 "Home Assistant got it."
-            } catch (e: Exception) { "Couldn’t reach it: ${e.message ?: e.javaClass.simpleName}" }
+            } catch (e: Exception) { t("Couldn’t reach it: {0}", e.message ?: e.javaClass.simpleName) }
             done?.invoke(r)
         }
     }
@@ -54,7 +55,7 @@ object House {
             c.requestMethod = "POST"; c.connectTimeout = 5000; c.readTimeout = 5000; c.doOutput = true
             c.setRequestProperty("Content-Type", "application/json")
             c.outputStream.use { it.write(body.toByteArray()) }
-            check(c.responseCode in 200..299) { "it answered ${c.responseCode}" }
+            check(c.responseCode in 200..299) { t("it answered {0}", c.responseCode) }
         } finally { c.disconnect() }
     }
 }

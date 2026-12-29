@@ -214,15 +214,15 @@ object Planner {
         if (m <= 90) return listOf(Part(t, m, t.id, ""))
         val n = (m + 89) / 90
         val each = (m / n + 4) / 5 * 5
-        return (1..n).map { Part(t, each, "${t.id}#$it", "Part $it of $n") }
+        return (1..n).map { Part(t, each, "${t.id}#$it", t("Part {0} of {1}", it, n)) }
     }
 
     private fun why(p: Part, s: Seg, today: LocalDate, pace: Double): String {
         val t = p.task
         val n = t.daysLeft(today)
-        val a = when { t.doing -> "You already started it"; n == 0L -> "It’s due today"; n == 1L -> "It’s due tomorrow"; n != null -> "It’s due in $n days"; else -> "You marked it as now" }
-        return "$a, and this is the first open space long enough for ${p.minutes} minutes." + (if (s == Seg.BARAKAH || s == Seg.MORNING) " Mornings go to focused work first." else "") +
-            if (pace != 1.0) " Your work usually takes $pace times what you plan, so it has more room." else ""
+        val a = when { t.doing -> "You already started it"; n == 0L -> "It’s due today"; n == 1L -> "It’s due tomorrow"; n != null -> t("It’s due in {0} days", n); else -> "You marked it as now" }
+        return t("{0}, and this is the first open space long enough for {1} minutes.", a, p.minutes) + (if (s == Seg.BARAKAH || s == Seg.MORNING) t(" Mornings go to focused work first.") else "") +
+            if (pace != 1.0) t(" Your work usually takes {0} times what you plan, so it has more room.", pace) else ""
     }
 
     private fun prayerBlock(s: Slot, r: Rec?, d: DayShape): Entry {
@@ -231,7 +231,7 @@ object Planner {
         return Entry(Block.PRAYER, s.label, t - (if (home) 0 else d.travelMin) * MIN, t + (if (s.jumuah && !home) 35 else 15) * MIN, slot = s)
     }
 
-    private fun hm(t: Long, d: DayShape) = java.time.Instant.ofEpochMilli(t).atZone(d.zone).format(java.time.format.DateTimeFormatter.ofPattern("h:mm", java.util.Locale.US))
+    private fun hm(t: Long, d: DayShape) = Say.bare(t, d.zone)
 
     /** A class over the iqamah moves the prayer to the start or the end of its time, whichever is open. It never drops it. */
     private fun around(b: Entry, evs: List<Event>, d: DayShape): Pair<Entry, String> {
@@ -240,11 +240,11 @@ object Planner {
         if (hit.isEmpty()) return b to ""
         fun open(t: Long) = evs.none { Span(it.s, it.e).hits(Span(t, t + 15 * MIN)) }
         if (hit.minOf { it.s } - s.adhan >= 15 * MIN && open(s.adhan))
-            return b.copy(s = s.adhan, e = s.adhan + 15 * MIN, note = "At the adhan, before ${hit.first().title}") to "Pray ${s.label} at its adhan, ${hm(s.adhan, d)}, before this starts."
+            return b.copy(s = s.adhan, e = s.adhan + 15 * MIN, note = t("At the adhan, before {0}", hit.first().title)) to t("Pray {0} at its adhan, {1}, before this starts.", s.label, hm(s.adhan, d))
         var t = maxOf(hit.maxOf { it.e }, s.adhan)
         repeat(4) { evs.firstOrNull { Span(it.s, it.e).hits(Span(t, t + 15 * MIN)) }?.let { t = it.e } }
-        if (t + 15 * MIN <= s.ends) return b.copy(s = t, e = t + 15 * MIN, note = "Right after ${hit.last().title}") to "Pray ${s.label} right after, at ${hm(t, d)}. Its time runs until ${hm(s.ends, d)}."
-        return b to "Step out for ${s.label}. Its time ends at ${hm(s.ends, d)}, before this does."
+        if (t + 15 * MIN <= s.ends) return b.copy(s = t, e = t + 15 * MIN, note = t("Right after {0}", hit.last().title)) to t("Pray {0} right after, at {1}. Its time runs until {2}.", s.label, hm(t, d), hm(s.ends, d))
+        return b to t("Step out for {0}. Its time ends at {1}, before this does.", s.label, hm(s.ends, d))
     }
 
     /** The way there and the time there, as one. Null when the day has no room. */
@@ -258,7 +258,7 @@ object Planner {
             if (s != null && s != t.want) {
                 val hit = taken.filter { Span(it.s, it.e).hits(Span(t.want - go, t.want + len)) }
                 val first = hit.firstOrNull { it.kind == Block.PRAYER } ?: hit.firstOrNull()
-                note = "Moved from ${hm(t.want, d)}" + (first?.let { ", so ${it.title} comes first" } ?: "")
+                note = t("Moved from {0}", hm(t.want, d)) + (first?.let { t(", so {0} comes first", it.title) } ?: "")
             }
         } else {
             val sl = d.slots
@@ -269,7 +269,7 @@ object Planner {
                 ?: order.asSequence().flatMap { r -> generateSequence(up(r.s) + go) { it + 5 * MIN }.takeWhile { it < r.e } }.firstOrNull(::clear)
         }
         if (s == null) return null
-        return listOfNotNull(if (go > 0) Entry(Block.ROUTINE, "Head to ${t.place}", s - go, s, place = t.place, trip = t.key) else null, Entry(Block.EVENT, w.title, s, s + len, note, place = t.place, trip = t.key))
+        return listOfNotNull(if (go > 0) Entry(Block.ROUTINE, t("Head to {0}", t.place), s - go, s, place = t.place, trip = t.key) else null, Entry(Block.EVENT, w.title, s, s + len, note, place = t.place, trip = t.key))
     }
 
     /** Where each lock-in landed. The same all day, whatever time it is now. */
@@ -295,7 +295,7 @@ object Planner {
             val note = plain.indices.filter { Span(plain[it].s, plain[it].e).hits(Span(e.s, e.e)) }.map { moved[it].second }.firstOrNull { it.isNotEmpty() } ?: ""
             out += Entry(Block.EVENT, e.title, e.s, e.e, note, place = e.where)
         }
-        for (e in evs) if (e.where.isNotEmpty() && p.leaveMin > 0) Entry(Block.ROUTINE, "Head to ${e.where}", e.s - p.leaveMin * MIN, e.s, place = e.where).let { if (clear(it)) out += it }
+        for (e in evs) if (e.where.isNotEmpty() && p.leaveMin > 0) Entry(Block.ROUTINE, t("Head to {0}", e.where), e.s - p.leaveMin * MIN, e.s, place = e.where).let { if (clear(it)) out += it }
         for (t in p.trips.filter { it.want != null }) place(t, d, out)?.let { out += it }
         for (a in p.added) out += Entry(Block.ADDED, a.title, a.s, a.e, item = a.item, added = a.rowId)
         val fajr = pr[0]

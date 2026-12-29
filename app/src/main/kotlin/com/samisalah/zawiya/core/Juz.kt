@@ -30,6 +30,6 @@ object Juz {
     fun label(p: List<Int>): String {
         val runs = ArrayList<IntRange>()
         for (x in p) if (runs.isNotEmpty() && runs.last().last == x - 1) runs[runs.lastIndex] = runs.last().first..x else runs += x..x
-        return runs.joinToString(", then ") { r -> val a = of(r.first); val b = of(r.last); (if (a == b) "Juz $a" else "Juz $a and $b") + if (r.first == r.last) ", page ${r.first}" else ", pages ${r.first} to ${r.last}" }
+        return runs.joinToString(t(", then ")) { r -> val a = of(r.first); val b = of(r.last); (if (a == b) t("Juz {0}", a) else t("Juz {0} and {1}", a, b)) + if (r.first == r.last) t(", page {0}", r.first) else t(", pages {0} to {1}", r.first, r.last) }
     }
 }

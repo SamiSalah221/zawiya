@@ -27,10 +27,12 @@ import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Suggest
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.core.Update
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Calendars
@@ -77,7 +79,7 @@ class MainActivity : Activity() {
         scroll = ScrollView(this).apply { addView(page); isVerticalScrollBarEnabled = false; isFillViewport = true }
         bar = BottomBar(this, listOf(Triple(DAY, "Day", R.drawable.ic_day), Triple(ZAWIYA, "Zawiya", R.drawable.ic_prayers), Triple(PHONE, "Phone", R.drawable.ic_phone), Triple(APPS, "Apps", R.drawable.ic_apps)), ::go) { tasks.add() }
         frame = FrameLayout(this).apply {
-            setBackgroundColor(ink.bg); clipChildren = false
+            setBackgroundColor(ink.bg); clipChildren = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             addView(scroll, FrameLayout.LayoutParams(FILL, FILL))
             addView(bar, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
         }
@@ -86,7 +88,7 @@ class MainActivity : Activity() {
             val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
             // with the keyboard up, everything sits above it and the bar steps aside
             frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0) View.GONE else View.VISIBLE
-            sheets.bottom = if (k > 0) 0 else s.bottom; bar.setPadding(0, 0, 0, s.bottom)
+            sheets.bottom = if (k > 0) 0 else s.bottom; bar.setPaddingRelative(0, 0, 0, s.bottom)
             (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }
             scroll.requestLayout(); i
         }
@@ -116,7 +118,7 @@ class MainActivity : Activity() {
         if (same) scroll.smoothScrollTo(0, if (t == DAY) nowAt?.top ?: 0 else 0)
     }
 
-    internal fun open(room: String) { sheets.hush(); rooms.addLast(room); draw(); scroll.scrollTo(0, 0); page.translationX = dp(28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
+    internal fun open(room: String) { sheets.hush(); rooms.addLast(room); draw(); scroll.scrollTo(0, 0); page.translationX = dp(if (RTL) -28 else 28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
 
     internal fun back() {
         when {
@@ -145,9 +147,9 @@ class MainActivity : Activity() {
     /** [keep] stays at the same place on the page, for small changes. */
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
-        page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.setPadding(0, 0, 0, dp(36))
+        page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.setPaddingRelative(0, 0, 0, dp(36))
         val room = rooms.lastOrNull()
-        if (room != null || tab != DAY) page.setPadding(dp(22), dp(18), dp(22), dp(48))
+        if (room != null || tab != DAY) page.setPaddingRelative(dp(22), dp(18), dp(22), dp(48))
         when {
             room != null -> if (!zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }
             tab == ZAWIYA -> zawiya.draw()
@@ -163,7 +165,7 @@ class MainActivity : Activity() {
     internal fun head(title: String, sub: String = "") {
         page.put(row {
             put(row {
-                gravity = Gravity.CENTER; background = box(Color.TRANSPARENT, ink.line, 24); isClickable = true; isFocusable = true; contentDescription = "Back"; setOnClickListener { back() }
+                gravity = Gravity.CENTER; background = box(Color.TRANSPARENT, ink.line, 24); isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { back() }
                 put(icon(R.drawable.ic_back, ink.text, 22), 0, dp(22), dp(22))
             }, 0, dp(48), dp(48))
             put(title(title, ink, 27f), 14, 0, WRAP, 1f)
@@ -179,7 +181,7 @@ class MainActivity : Activity() {
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> { downX = e.x; downY = e.y }
             MotionEvent.ACTION_UP -> {
-                val dx = e.x - downX; val dy = e.y - downY; val edge = dp(36)
+                val dx = (e.x - downX) * if (RTL) -1 else 1; val dy = e.y - downY; val edge = dp(36)
                 if (!sheets.showing && Math.abs(dx) > dp(110) && Math.abs(dx) > Math.abs(dy) * 2.4f && downX > edge && downX < frame.width - edge) {
                     val c = MotionEvent.obtain(e).apply { action = MotionEvent.ACTION_CANCEL }; super.dispatchTouchEvent(c); c.recycle()
                     if (rooms.isNotEmpty()) { if (dx > 0) back() } else ORDER.getOrNull(ORDER.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go)
@@ -210,7 +212,7 @@ class MainActivity : Activity() {
         if (!has(Manifest.permission.POST_NOTIFICATIONS)) add(Todo("Allow notifications", "For the adhan, leaving for class, and the day’s report", true) { allow(3, Manifest.permission.POST_NOTIFICATIONS) })
         if (!Updates.allowed(this@MainActivity)) add(Todo("Let Zawiya update itself", "One switch in the phone’s settings. After that, newer versions go in from the phone alone", false) { letUpdate() })
         if (!getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) add(Todo("Keep it from being put to sleep", "Some phones stop apps to save battery, and then the adhan and the lock come late or not at all", true) { @SuppressLint("BatteryLife") val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")); leave(i) })
-        if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", "Set to ${App.prefs.method.label} for where you are. Hold them up against your masjid’s, and pick your Asr", false) { open("times") })
+        if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", t("Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr", App.prefs.method.label), false) { open("times") })
         if (App.prefs.masajid.isEmpty()) add(Todo("Add your masjid", "For iqamah times, and for opening the phone when you arrive", false) { places.masjid(null) })
         if (!Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false) { open("calendars") })
         if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false) { go(APPS) })
@@ -234,7 +236,7 @@ class MainActivity : Activity() {
 
     internal fun take(text: String?, subject: String? = null) {
         val t = text?.trim() ?: ""
-        try { val n = Engine.fromUnload(t); go(DAY); sheets.say("Brought in ${Reports.plural(n, "task")} from Unload."); return } catch (e: Exception) { }
+        try { val n = Engine.fromUnload(t); go(DAY); sheets.say(t("Brought in {0} from Unload.", Reports.plural(n, "task"))); return } catch (e: Exception) { }
         when {
             t.isEmpty() -> sheets.say("There was nothing in that.")
             Regex("^(webcal|https?)://\\S+$").matches(t) && (t.startsWith("webcal") || ".ics" in t || "/ical" in t || "/feeds/calendars" in t) -> { go(DAY); open("calendars"); link(t) }
@@ -256,7 +258,7 @@ class MainActivity : Activity() {
         val all = t.lineSequence().map { it.trim().trimStart('-', '*', '•', '[', ']', ' ').take(140) }.filter { it.isNotEmpty() }.take(60).toList()
         if (all.isEmpty()) { sheets.say("There was nothing in that."); return }
         val made = all.mapIndexed { i, l -> Task("z${App.now()}-$i", l, null, null, 2, made = App.now()) }.onEach(App.store::putTask)
-        go(DAY); sheets.say("Brought in ${Reports.plural(all.size, "task")}.", "Undo") { made.forEach { App.store.dropTask(it.id) }; draw(true) }
+        go(DAY); sheets.say(t("Brought in {0}.", Reports.plural(all.size, "task")), "Undo") { made.forEach { App.store.dropTask(it.id) }; draw(true) }
     }
 
     internal fun fromUnload() = sheets.list("Bring in tasks", "A list with one task on each line.", listOf(
@@ -277,7 +279,7 @@ class MainActivity : Activity() {
         val u: Uri = d?.data ?: return
         if (r != RESULT_OK) return
         when (q) {
-            11 -> try { val last = Engine.importTimetable(read(u)!!); sheets.say("Timetable covers through ${last?.format(SHORT)}.") } catch (e: Exception) { sheets.say("That file isn’t a masjid timetable.") }
+            11 -> try { val last = Engine.importTimetable(read(u)!!); sheets.say(t("Timetable covers through {0}.", Say.short(last!!))) } catch (e: Exception) { sheets.say("That file isn’t a masjid timetable.") }
             12 -> { bring(read(u)); return }
             15 -> { newer(u); return }
             13 -> { val ok = try { contentResolver.openOutputStream(u, "wt")!!.use { it.write(saving.toByteArray()) }; true } catch (e: Exception) { false }; saving = ""; sheets.say(if (ok) "Saved." else "Couldn’t save it there.") }
@@ -307,7 +309,5 @@ class MainActivity : Activity() {
         const val APPS = "apps"
         private const val APK = "application/vnd.android.package-archive"
         private val ORDER = listOf(DAY, ZAWIYA, PHONE, APPS)
-        internal val LONG = DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)
-        internal val SHORT = DateTimeFormatter.ofPattern("MMM d", Locale.US)
     }
 }

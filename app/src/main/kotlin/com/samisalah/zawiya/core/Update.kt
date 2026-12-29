@@ -17,9 +17,9 @@ object Update {
     }
 
     fun say(a: Answer, f: Found?): String = when (a) {
-        Answer.NEWER -> "Zawiya ${f?.name} is ready."
+        Answer.NEWER -> t("Zawiya {0} is ready.", f?.name)
         Answer.SAME -> "That’s the version you have."
-        Answer.OLDER -> "That’s an older one, ${f?.name}."
+        Answer.OLDER -> t("That’s an older one, {0}.", f?.name)
         Answer.OTHER_KEY -> "That one isn’t signed by Zawiya, so it can’t update this one."
         Answer.OTHER_APP -> "That’s a different app."
         Answer.BROKEN -> "That isn’t a finished app file. Try downloading it again."

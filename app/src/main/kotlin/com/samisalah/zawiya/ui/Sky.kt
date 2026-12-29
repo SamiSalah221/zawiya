@@ -14,6 +14,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Reports
+import com.samisalah.zawiya.core.t
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -174,7 +175,7 @@ class BandTiles(private val c: Context, private val bg: Int, private val tile: I
         val cell = c.dp(CELL).toFloat(); val rows = maxOf(1, (b.height() / cell).roundToInt()); val ch = b.height().toFloat() / rows
         p.color = tile; p.strokeWidth = c.dp(1.4f).toFloat()
         for (i in 0 until rows * 2) {
-            val x = b.left + (i % 2 + .5f) * cell; val y = b.top + (i / 2 + 1) * ch - c.dp(2.5f)
+            val x = (i % 2 + .5f) * cell.let { if (RTL) -it else it } + if (RTL) b.right else b.left; val y = b.top + (i / 2 + 1) * ch - c.dp(2.5f)
             if ((i + .5f) / (rows * 2) < laid) Niche.carve(g, p, path, x, y, cell - c.dp(6), ch - c.dp(5), tile)
             else { p.style = Paint.Style.STROKE; p.color = tile; Niche.path(path, x, y, cell - c.dp(6), ch - c.dp(5)); g.drawPath(path, p) }
         }
@@ -262,12 +263,12 @@ class DoorIcon(c: Context, icon: Int, private val fill: Int, tint: Int, private 
 @SuppressLint("ViewConstructor")
 class NightsView(c: Context, private val days: List<Set<Int>?>, private val cols: Int = 7) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = Night.bg; strokeWidth = c.dp(1.2f).toFloat() }; private val path = Path()
-    init { contentDescription = "Your last ${days.size} days. ${Reports.plural(days.count { it?.size == 8 }, "full star")}." }
+    init { contentDescription = t("Your last {0} days. {1}.", days.size, Reports.plural(days.count { it?.size == 8 }, "full star")) }
     override fun onMeasure(w: Int, h: Int) { val ww = MeasureSpec.getSize(w); setMeasuredDimension(ww, ((days.size + cols - 1) / cols) * ww / cols) }
     override fun onDraw(g: Canvas) {
         val cell = width / cols.toFloat(); edge.strokeWidth = context.dp(if (cols > 7) .7f else 1.2f).toFloat()
         days.forEachIndexed { d, kept -> for (i in 0 until 8) {
-            Star.piece(path, (d % cols + .5f) * cell, (d / cols + .5f) * cell, cell * .485f, i, .26f)
+            Star.piece(path, ((if (RTL) cols - 1 - d % cols else d % cols) + .5f) * cell, (d / cols + .5f) * cell, cell * .485f, i, .26f)
             p.color = if (kept == null) 0xFF222852.toInt() else if (i in kept) POINTS[i].second else 0xFF343D74.toInt()
             g.drawPath(path, p); g.drawPath(path, edge)
         } }
@@ -278,7 +279,7 @@ class NightsView(c: Context, private val days: List<Set<Int>?>, private val cols
 @SuppressLint("ViewConstructor")
 class PhoneStar(c: Context, private val names: List<String>, private val secs: List<Int>, private val hot: Set<Int>) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
-    init { contentDescription = names.indices.filter { secs[it] >= 60 }.joinToString(". ") { "${names[it]}, ${Reports.dur(secs[it])}" }.ifEmpty { "No time on the phone yet" } }
+    init { contentDescription = names.indices.filter { secs[it] >= 60 }.joinToString(". ") { t("{0}, {1}", names[it], Reports.dur(secs[it])) }.ifEmpty { t("No time on the phone yet") } }
     override fun onMeasure(w: Int, h: Int) { val ww = MeasureSpec.getSize(w); setMeasuredDimension(ww, (ww * .98f).toInt()) }
     override fun onDraw(g: Canvas) {
         val cx = width / 2f; val cy = height / 2f; val r = width * .355f; val top = maxOf(secs.max(), 1)
@@ -291,7 +292,7 @@ class PhoneStar(c: Context, private val names: List<String>, private val secs: L
         for (i in 0 until 8) { Star.piece(path, cx, cy, r, i, .3f); g.drawPath(path, p) }
         p.style = Paint.Style.FILL; p.textAlign = Paint.Align.CENTER; p.textSize = 13.5f * sp
         for (i in 0 until 8) {
-            val on = secs[i] >= 60; val a = names[i]; val b = if (on) Reports.dur(secs[i]) else "none"
+            val on = secs[i] >= 60; val a = t(names[i]); val b = if (on) Reports.dur(secs[i]) else t("none")
             p.typeface = MEDIUM; val half = maxOf(p.measureText(a), p.measureText(b)) / 2 + context.dp(2)
             val out = r + context.dp(if (i % 4 == 0) 24 else if (i % 4 == 2) 34 else 30)
             val x = Star.at(cx, out, i, true).coerceIn(half, width - half); val y = Star.at(cy, out, i, false)
@@ -312,7 +313,7 @@ class DotsView(c: Context, private val days: List<Boolean?>) : View(c) {
         val w = (width - paddingLeft - paddingRight) / days.size.toFloat(); val r = minOf(w * .48f, height / 2f)
         days.forEachIndexed { i, d ->
             p.color = when (d) { true -> Night.gold; false -> 0xFF4A5594.toInt(); else -> Night.line }
-            val k = if (d == true) 1f else .72f; Niche.path(path, paddingLeft + w * (i + .5f), height / 2f + r * k, r * 1.7f * k, r * 2 * k); g.drawPath(path, p)
+            val k = if (d == true) 1f else .72f; Niche.path(path, paddingLeft + w * ((if (RTL) days.size - 1 - i else i) + .5f), height / 2f + r * k, r * 1.7f * k, r * 2 * k); g.drawPath(path, p)
         }
     }
 }

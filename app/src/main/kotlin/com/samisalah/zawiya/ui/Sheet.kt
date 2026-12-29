@@ -17,6 +17,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.R
 
 /** Panels that slide up from the bottom, and the short messages that sit above the bar. */
@@ -33,7 +34,7 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         close(false); hush()
         val box = a.col {
             background = GradientDrawable().apply { setColor(Night.bg); val r = a.dp(28).toFloat(); cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }
-            setPadding(a.dp(22), a.dp(10), a.dp(22), bottom + a.dp(18)); isClickable = true
+            setPaddingRelative(a.dp(22), a.dp(10), a.dp(22), bottom + a.dp(18)); isClickable = true
             put(View(a).apply { background = a.box(Night.edge, 0, 3) }, 0, a.dp(40), a.dp(4)).let { (it.layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL }
             build()
         }
@@ -41,7 +42,7 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
             override fun onMeasure(w: Int, h: Int) = super.onMeasure(w, MeasureSpec.makeMeasureSpec((MeasureSpec.getSize(h) * .9f).toInt(), MeasureSpec.AT_MOST))
         }.apply { addView(box); isVerticalScrollBarEnabled = false }
         val all = FrameLayout(a).apply {
-            setBackgroundColor(0xA60A0E24.toInt()); isClickable = true; contentDescription = "Close"; setOnClickListener { close() }
+            setBackgroundColor(0xA60A0E24.toInt()); isClickable = true; contentDescription = t("Close"); setOnClickListener { close() }
             addView(scroll, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
         }
         root.addView(all, FrameLayout.LayoutParams(FILL, FILL)); open = all
@@ -83,9 +84,9 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
     fun say(text: String, act: String? = null, f: (() -> Unit)? = null) {
         hush()
         val v = a.row {
-            background = a.box(WHITE, 0, 18); setPadding(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
+            background = a.box(WHITE, 0, 18); setPaddingRelative(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
             put(a.label(text, 15f, INK, MEDIUM), 0, 0, WRAP, 1f)
-            if (act != null) put(a.label(act, 15f, 0xFF1F5F8C.toInt(), BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); setPadding(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
+            if (act != null) put(a.label(act, 15f, 0xFF1F5F8C.toInt(), BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); setPaddingRelative(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + a.dp(100)) }); note = v
@@ -109,9 +110,9 @@ class BottomBar(private val a: Activity, private val places: List<Triple<String,
             val im = a.icon(icon, Night.soft) as android.widget.ImageView
             val tx = a.label(name, 12.5f, Night.soft) { gravity = Gravity.CENTER; maxLines = 1 }
             cells[id] = im to tx
-            row.put(a.col { gravity = Gravity.CENTER; put(im, 0, a.dp(24), a.dp(24)); put(tx, 3); isClickable = true; isFocusable = true; contentDescription = name; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); go(id) } }, 0, 0, FILL, 1f)
+            row.put(a.col { gravity = Gravity.CENTER; put(im, 0, a.dp(24), a.dp(24)); put(tx, 3); isClickable = true; isFocusable = true; contentDescription = t(name); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); go(id) } }, 0, 0, FILL, 1f)
         }
-        addView(PlusDoor(a).apply { isClickable = true; isFocusable = true; contentDescription = "Add"; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL).apply { topMargin = a.dp(4) })
+        addView(PlusDoor(a).apply { isClickable = true; isFocusable = true; contentDescription = t("Add"); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL).apply { topMargin = a.dp(4) })
     }
 
     override fun dispatchDraw(g: Canvas) { p.color = Night.bg; g.drawRect(0f, a.dp(22).toFloat(), width.toFloat(), height.toFloat(), p); super.dispatchDraw(g) }
@@ -144,24 +145,25 @@ class Arcade(c: Context, private val doors: List<Door>) : ViewGroup(c) {
 
     init {
         setWillNotDraw(false)
-        doors.forEach { q -> addView(View(c).apply { isClickable = true; isFocusable = true; contentDescription = q.name; background = press(); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); q.tap() } }) }
+        doors.forEach { q -> addView(View(c).apply { isClickable = true; isFocusable = true; contentDescription = t(q.name); background = press(); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); q.tap() } }) }
     }
 
+    private fun col(i: Int) = if (RTL) cols - 1 - i % cols else i % cols
     override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(MeasureSpec.getSize(w), rowH * ((doors.size + cols - 1) / cols) - context.dp(10))
     override fun onLayout(ch: Boolean, l: Int, t: Int, r: Int, b: Int) {
         val cw = width / cols
-        for (i in 0 until childCount) getChildAt(i).layout(i % cols * cw, i / cols * rowH, (i % cols + 1) * cw, i / cols * rowH + rowH - context.dp(10))
+        for (i in 0 until childCount) { val x = col(i) * cw; getChildAt(i).layout(x, i / cols * rowH, x + cw, i / cols * rowH + rowH - context.dp(10)) }
     }
 
     override fun onDraw(g: Canvas) {
         val cw = width / cols.toFloat(); val dp = context.dp(1).toFloat(); val sp = resources.displayMetrics.scaledDensity
         val w = minOf(cw - 6 * dp, 92 * dp); val h = doorH.toFloat(); val stripes = intArrayOf(0xFF56629F.toInt(), 0xFF333C73.toInt())
         doors.forEachIndexed { i, d ->
-            val cx = (i % cols + .5f) * cw; val y = (i / cols) * rowH.toFloat(); val base = y + h
+            val cx = (col(i) + .5f) * cw; val name = t(d.name); val y = (i / cols) * rowH.toFloat(); val base = y + h
             Niche.door(g, p, path, cx, base, w, h - 2 * dp, 9.5f * dp, 13.6f * dp, stripes[0], stripes[1], d.color, dp)
             val s = (15 * dp).toInt(); val iy = (base - 38 * dp).toInt(); icons[i].setBounds(cx.toInt() - s, iy - s, cx.toInt() + s, iy + s); icons[i].draw(g)
-            p.color = WHITE; p.textAlign = Paint.Align.CENTER; p.typeface = MEDIUM; p.textSize = 14f * sp; while (p.measureText(d.name) > cw - 4 * dp && p.textSize > 18) p.textSize -= 1f
-            g.drawText(d.name, cx, base + 21 * dp, p)
+            p.color = WHITE; p.textAlign = Paint.Align.CENTER; p.typeface = MEDIUM; p.textSize = 14f * sp; while (p.measureText(name) > cw - 4 * dp && p.textSize > 18) p.textSize -= 1f
+            g.drawText(name, cx, base + 21 * dp, p)
         }
     }
 }

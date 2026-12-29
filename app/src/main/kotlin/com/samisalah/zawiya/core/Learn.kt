@@ -1,8 +1,6 @@
 package com.samisalah.zawiya.core
 
 import java.time.LocalDate
-import java.time.format.TextStyle
-import java.util.Locale
 
 /** One task he timed: what he planned, and what it took. */
 data class Timed(val planned: Int, val took: Int)
@@ -22,7 +20,7 @@ object Learn {
 /** Deadlines that don't fit in the open time left before them. */
 object Risk {
     data class Late(val task: Task, val needMin: Int, val freeMin: Int, val by: LocalDate) {
-        val text: String get() = "Work due by ${by.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.US)} needs ${Reports.dur(needMin * 60)}, and only ${Reports.dur(maxOf(freeMin, 1) * 60)} is open before then."
+        val text: String get() = t("Work due by {0} needs {1}, and only {2} is open before then.", Say.weekday(by.dayOfWeek), Reports.dur(needMin * 60), Reports.dur(maxOf(freeMin, 1) * 60))
     }
 
     /** The first deadline that can't be met, or null. [free] is the open minutes on a day. */

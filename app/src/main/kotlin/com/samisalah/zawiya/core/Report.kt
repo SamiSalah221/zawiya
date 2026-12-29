@@ -42,20 +42,20 @@ object Reports {
         val m = secs / 60
         val out = ArrayList<String>()
         if (m >= 5) out += plural(m / 5, "make up prayer")
-        if (m >= 2) out += plural(m / 2, "page") + " of Quran"
+        if (m >= 2) out += t("{0} of Quran", plural(m / 2, "page"))
         if (m >= 25) out += plural(m / 25, "focused work block")
         return out
     }
 
-    fun plural(n: Int, w: String) = if (n == 1) "1 $w" else "$n ${w}s"
+    fun plural(n: Int, w: String) = Words.count(n, w)
 
     fun dur(secs: Int): String {
         val m = (secs + 30) / 60
         return when {
-            secs in 1..59 -> "under 1 min"
-            m < 60 -> "$m min"
-            m % 60 == 0 -> "${m / 60} h"
-            else -> "${m / 60} h ${m % 60} min"
+            secs in 1..59 -> t("under 1 min")
+            m < 60 -> t("{0} min", m)
+            m % 60 == 0 -> t("{0} h", m / 60)
+            else -> t("{0} h {1} min", m / 60, m % 60)
         }
     }
 }

@@ -49,8 +49,8 @@ object Clear {
             when {
                 t.doing -> Unit
                 k in seen -> out += Stale(t, Why.UNREAL, "A copy of one you already have")
-                before != null -> out += Stale(t, Why.BEFORE, "You finished one like it on ${day(LocalDate.parse(before.second))}")
-                late != null && late < -2 -> out += Stale(t, Why.BEFORE, "Its date passed ${Reports.plural(-late.toInt(), "day")} ago")
+                before != null -> out += Stale(t, Why.BEFORE, t("You finished one like it on {0}", day(LocalDate.parse(before.second))))
+                late != null && late < -2 -> out += Stale(t, Why.BEFORE, t("Its date passed {0} ago", Reports.plural(-late.toInt(), "day")))
                 late == null && t.priority == 3 && t.made > 0 && ChronoUnit.DAYS.between(java.time.Instant.ofEpochMilli(t.made).atZone(java.time.ZoneId.systemDefault()).toLocalDate(), today) >= 21 ->
                     out += Stale(t, Why.DROPPED, "No date, and it’s been here three weeks")
             }
@@ -59,5 +59,5 @@ object Clear {
         return out
     }
 
-    private fun day(d: LocalDate) = d.format(java.time.format.DateTimeFormatter.ofPattern("MMM d", java.util.Locale.US))
+    private fun day(d: LocalDate) = Say.short(d)
 }

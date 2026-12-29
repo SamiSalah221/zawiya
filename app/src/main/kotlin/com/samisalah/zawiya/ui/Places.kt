@@ -7,9 +7,11 @@ import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.LockIn
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Spot
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.data.Masjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
@@ -77,9 +79,9 @@ internal class Places(private val a: MainActivity) {
     // ---- lock-ins ----
 
     private fun when_(w: LockIn): String = listOf(
-        if (w.date != null) LocalDate.parse(w.date).format(MainActivity.SHORT) else if (w.days.size == 7) "Every day" else w.days.sorted().joinToString(" ") { DayOfWeek.of(it).getDisplayName(TextStyle.SHORT, Locale.US) },
+        if (w.date != null) Say.short(LocalDate.parse(w.date)) else if (w.days.size == 7) "Every day" else w.days.sorted().joinToString(" ") { Say.weekday(DayOfWeek.of(it), TextStyle.SHORT) },
         w.at?.let { clock(it) } ?: listOf("best time that day", "morning", "afternoon", "evening")[w.part], Reports.dur(w.mins * 60)).joinToString(", ")
-    private fun clock(m: Int) = java.time.LocalTime.of(m / 60, m % 60).format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", Locale.US))
+    private fun clock(m: Int) = Say.clock(java.time.LocalTime.of(m / 60, m % 60))
 
     fun room() = with(a) {
         head("Lock-ins", "Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.")
@@ -89,12 +91,12 @@ internal class Places(private val a: MainActivity) {
             put(small("Save where it is, pick your days, and Zawiya finds a time that’s clear of every prayer and class.", ink), 4)
         }, 24)
         for (w in all) page.put(card(ink) {
-            setPadding(dp(18), dp(6), dp(18), dp(6))
-            put(item(w.title, "${when_(w)}. ${spots[w.spot]?.name ?: "Place removed"}${if (w.closes) "" else ". Phone stays open"}", ink, DoorIcon(a, R.drawable.ic_maps, if (w.on) c(4) else ink.line, if (w.on) INK else ink.soft, 46)) { lockIn(w) })
+            setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
+            put(item(w.title, t("{0}. {1}{2}", when_(w), spots[w.spot]?.name ?: "Place removed", if (w.closes) "" else t(". Phone stays open")), ink, DoorIcon(a, R.drawable.ic_maps, if (w.on) c(4) else ink.line, if (w.on) INK else ink.soft, 46)) { lockIn(w) })
         }, 12)
         page.put(button("Add one", ink, true) { lockIn(null) }, 20)
         val went = App.store.wentSince(Engine.currentDay().minusDays(29).toString())
-        if (went.isNotEmpty()) { section("Last 30 days"); went.groupBy { it.first }.forEach { (t, l) -> page.put(item(t, "Went ${Reports.plural(l.count { it.second == "there" }, "time")}, skipped ${l.count { it.second == "skipped" }}", ink), 2) } }
+        if (went.isNotEmpty()) { section("Last 30 days"); went.groupBy { it.first }.forEach { (t, l) -> page.put(item(t, t("Went {0}, skipped {1}", Reports.plural(l.count { it.second == "there" }, "time"), l.count { it.second == "skipped" }), ink), 2) } }
         val tied = App.prefs.eventSpots
         if (tied.isNotEmpty()) {
             section("Classes and meetings", "These close the phone until you arrive too.")
@@ -102,7 +104,7 @@ internal class Places(private val a: MainActivity) {
         }
         if (spots.isNotEmpty()) {
             section("Your places")
-            spots.values.forEach { p -> page.put(item(p.name, "Opens the phone within ${(p.radiusM * 3.28084 / 10).toInt() * 10} feet", ink) { place(p) }, 2) }
+            spots.values.forEach { p -> page.put(item(p.name, t("Opens the phone within {0}", Say.far(p.radiusM.toFloat())), ink) { place(p) }, 2) }
         }
     }
 
@@ -110,7 +112,7 @@ internal class Places(private val a: MainActivity) {
 
     private fun place(p: Spot) = s.list(p.name, rows = listOf(
         Sheets.Row("I’m there now", "Moves it to this exact spot", R.drawable.ic_maps, c(4)) { a.here { l -> if (l == null || l.accuracy > 60f) s.say("Couldn’t get a sharp enough fix.") else { App.prefs.spots = App.prefs.spots.map { if (it.id == p.id) it.copy(lat = l.latitude, lng = l.longitude) else it }; done(); s.say("Saved.") } } },
-        Sheets.Row("Open from further away", "For a big building or a parking lot. Now ${(p.radiusM * 3.28084 / 10).toInt() * 10} feet", R.drawable.ic_focus, c(3)) { App.prefs.spots = App.prefs.spots.map { if (it.id == p.id) it.copy(radiusM = if (it.radiusM >= 480) 120 else it.radiusM * 2) else it }; done() },
+        Sheets.Row("Open from further away", t("For a big building or a parking lot. Now {0}", Say.far(p.radiusM.toFloat())), R.drawable.ic_focus, c(3)) { App.prefs.spots = App.prefs.spots.map { if (it.id == p.id) it.copy(radiusM = if (it.radiusM >= 480) 120 else it.radiusM * 2) else it }; done() },
         Sheets.Row("Remove", "Lock-ins there stop too", R.drawable.ic_broom, c(6)) { App.prefs.spots = App.prefs.spots.filter { it.id != p.id }; App.prefs.lockIns = App.prefs.lockIns.filter { it.spot != p.id }; App.prefs.eventSpots = App.prefs.eventSpots.filterValues { it != p.id }; done() }))
 
     fun lockIn(w: LockIn?) {
@@ -126,23 +128,23 @@ internal class Places(private val a: MainActivity) {
     private fun form(first: LockIn, where: String, new: Boolean) {
         var w = first; val name = a.field(w.title, "What is it?")
         s.show {
-            put(a.title(if (new) "What’s at $where?" else "Change it", ink, 22f), 18); put(name, 14)
+            put(a.title(if (new) t("What’s at {0}?", where) else "Change it", ink, 22f), 18); put(name, 14)
             val box = a.col(); put(box)
             fun fill() { box.removeAllViews(); with(box) {
-                fun t(x: String) = put(a.label(x, 15f, ink.soft, MEDIUM), 18)
+                fun head(x: String) = put(a.label(x, 15f, ink.soft, MEDIUM), 18)
                 t("Which days?")
                 put(a.pills(listOf(false, true), w.date != null, { if (it) "One time" else "Every week" }) { one -> w = if (one) w.copy(date = Engine.currentDay().toString()) else w.copy(date = null); fill() }, 8)
-                if (w.date == null) put(a.row { for (d in 1..7) put(a.label(DayOfWeek.of(d).getDisplayName(TextStyle.NARROW, Locale.US), 15f, if (d in w.days) ink.onAccent else ink.text, MEDIUM) {
-                    gravity = android.view.Gravity.CENTER; minHeight = a.dp(46); isClickable = true; isFocusable = true; isSelected = d in w.days; contentDescription = DayOfWeek.of(d).getDisplayName(TextStyle.FULL, Locale.US)
+                if (w.date == null) put(a.row { for (d in 1..7) put(a.label(Say.weekday(DayOfWeek.of(d), TextStyle.NARROW), 15f, if (d in w.days) ink.onAccent else ink.text, MEDIUM) {
+                    gravity = android.view.Gravity.CENTER; minHeight = a.dp(46); isClickable = true; isFocusable = true; isSelected = d in w.days; contentDescription = Say.weekday(DayOfWeek.of(d))
                     background = a.box(if (d in w.days) ink.accent else 0, if (d in w.days) 0 else mix(ink.bg, ink.edge, .6f), 23); setOnClickListener { w = w.copy(days = if (d in w.days) w.days - d else w.days + d); fill() }
                 }, if (d == 1) 0 else 6, 0, WRAP, 1f) }, 10)
-                else put(a.row { put(a.body(LocalDate.parse(w.date).format(MainActivity.LONG), ink), 0, 0, WRAP, 1f); put(a.stepper("days from now", "", ink, if (LocalDate.parse(w.date).isAfter(Engine.currentDay())) ({ w = w.copy(date = LocalDate.parse(w.date).minusDays(1).toString()); fill() }) else null) { w = w.copy(date = LocalDate.parse(w.date).plusDays(1).toString()); fill() }, 8, WRAP) }, 10)
+                else put(a.row { put(a.body(Say.long(LocalDate.parse(w.date)), ink), 0, 0, WRAP, 1f); put(a.stepper("days from now", "", ink, if (LocalDate.parse(w.date).isAfter(Engine.currentDay())) ({ w = w.copy(date = LocalDate.parse(w.date).minusDays(1).toString()); fill() }) else null) { w = w.copy(date = LocalDate.parse(w.date).plusDays(1).toString()); fill() }, 8, WRAP) }, 10)
                 t("What time?")
                 put(a.pills(listOf(false, true), w.at != null, { if (it) "A set time" else "Zawiya finds it" }) { set -> w = w.copy(at = if (set) 17 * 60 else null); fill() }, 8)
                 if (w.at == null) put(a.pills(listOf(0, 1, 2, 3), w.part, { listOf("Any", "Morning", "Afternoon", "Evening")[it] }) { w = w.copy(part = it); fill() }, 10)
                 else put(a.row { put(a.body("Prayer moves it if they meet", ink), 0, 0, WRAP, 1f); put(a.stepper("time", clock(w.at!!), ink, { w = w.copy(at = (w.at!! - 15).coerceAtLeast(0)); fill() }) { w = w.copy(at = (w.at!! + 15).coerceAtMost(23 * 60 + 45)); fill() }, 8, WRAP) }, 10)
-                t("How long are you there?"); put(a.pills(listOf(30, 45, 60, 90, 120), w.mins, { if (it % 60 == 0) "${it / 60} h" else "$it" }) { w = w.copy(mins = it); fill() }, 8)
-                t("How long to get there?"); put(a.pills(listOf(5, 10, 15, 20, 30), w.goMin, { "$it" }) { w = w.copy(goMin = it); fill() }, 8)
+                head("How long are you there?"); put(a.pills(listOf(30, 45, 60, 90, 120), w.mins, { if (it % 60 == 0) t("{0} h", it / 60) else "$it" }) { w = w.copy(mins = it); fill() }, 8)
+                head("How long to get there?"); put(a.pills(listOf(5, 10, 15, 20, 30), w.goMin, { "$it" }) { w = w.copy(goMin = it); fill() }, 8)
                 put(a.switch("Close the phone until I’m there", "Emergency exit still works", w.closes) { w = w.copy(closes = it) }, 14)
             } }
             fill()
@@ -151,21 +153,21 @@ internal class Places(private val a: MainActivity) {
                 w = w.copy(title = name.text.toString().trim().ifEmpty { where }); s.close(); put(w)
                 val d = (0L..7L).map { Engine.currentDay().plusDays(it) }.firstOrNull { w.on(it) } ?: return@button
                 val e = Engine.planDay(d).entries.firstOrNull { it.trip == "$d/${w.id}" && it.title == w.title }
-                s.say(if (e == null) "There’s no room for it ${name(d)}. Try a shorter time." else "${w.title} is ${name(d)} at ${Engine.hm(e.s)}.${if (e.note.isNotEmpty()) " ${e.note}." else ""}")
+                s.say(if (e == null) t("There’s no room for it {0}. Try a shorter time.", name(d)) else t("{0} is {1} at {2}.{3}", w.title, name(d), Engine.hm(e.s), if (e.note.isNotEmpty()) t(" {0}.", e.note) else ""))
             }, 18)
             put(a.button("Cancel", ink, false) { s.close() }, 10)
         }
     }
-    private fun name(d: LocalDate) = if (d == Engine.currentDay()) "today" else d.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.US)
+    private fun name(d: LocalDate) = if (d == Engine.currentDay()) "today" else Say.weekday(d.dayOfWeek)
 
     // ---- masjids ----
 
     fun masjid(m: Masjid?) {
-        if (m == null) return find("Your masjid", "Its name", "") { n, lat, lng -> saved(App.prefs.masajid + Masjid(n, lat, lng, 120)); s.say("$n is saved.") }
+        if (m == null) return find("Your masjid", "Its name", "") { n, lat, lng -> saved(App.prefs.masajid + Masjid(n, lat, lng, 120)); s.say(t("{0} is saved.", n)) }
         s.list(m.name, rows = listOfNotNull(
             Sheets.Row("I’m there now", "Moves it to this exact spot, sharper than the map", R.drawable.ic_maps, c(4)) { a.here { l -> if (l == null || l.accuracy > 60f) s.say("Couldn’t get a sharp enough fix. Try near a window or outside.") else { saved(App.prefs.masajid.map { if (it == m) it.copy(lat = l.latitude, lng = l.longitude) else it }); s.say("Saved.") } } },
             if (App.prefs.masajid.firstOrNull() != m) Sheets.Row("Make it the main one", "Prayer times and directions follow it", R.drawable.ic_check, c(3)) { saved(listOf(m) + App.prefs.masajid.filter { it != m }) } else null,
-            Sheets.Row("Remove", "", R.drawable.ic_broom, c(6)) { s.ask("Remove ${m.name}?", "The phone won’t open there anymore.", "Remove") { saved(App.prefs.masajid.filter { it != m }) } }))
+            Sheets.Row("Remove", "", R.drawable.ic_broom, c(6)) { s.ask(t("Remove {0}?", m.name), "The phone won’t open there anymore.", "Remove") { saved(App.prefs.masajid.filter { it != m }) } }))
     }
 
     private fun saved(all: List<Masjid>) {

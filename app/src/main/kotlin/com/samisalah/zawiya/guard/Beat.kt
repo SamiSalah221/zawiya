@@ -16,6 +16,7 @@ import com.samisalah.zawiya.core.Entry
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.WuduPolicy
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.NextWidget
 
@@ -41,14 +42,14 @@ object Notes {
     private fun nm(c: Context) = c.getSystemService(NotificationManager::class.java)
 
     fun channels(c: Context) = nm(c).createNotificationChannels(listOf(
-        NotificationChannel(PRAYER, "Prayer time", NotificationManager.IMPORTANCE_HIGH),
-        NotificationChannel(ADHAN, "Adhan", NotificationManager.IMPORTANCE_HIGH).apply { description = "Pick any adhan on your phone as its sound" },
-        NotificationChannel(DAY, "Classes and work", NotificationManager.IMPORTANCE_DEFAULT),
-        NotificationChannel(BEFORE, "Before prayer", NotificationManager.IMPORTANCE_DEFAULT),
-        NotificationChannel(WUDU, "Wudu check", NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
-        NotificationChannel(REPORT, "Day report", NotificationManager.IMPORTANCE_DEFAULT),
-        NotificationChannel(UPDATE, "Updates", NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
-        NotificationChannel(LOG, "Prayer log for Unload", NotificationManager.IMPORTANCE_LOW),
+        NotificationChannel(PRAYER, t("Prayer time"), NotificationManager.IMPORTANCE_HIGH),
+        NotificationChannel(ADHAN, t("Adhan"), NotificationManager.IMPORTANCE_HIGH).apply { description = t("Pick any adhan on your phone as its sound") },
+        NotificationChannel(DAY, t("Classes and work"), NotificationManager.IMPORTANCE_DEFAULT),
+        NotificationChannel(BEFORE, t("Before prayer"), NotificationManager.IMPORTANCE_DEFAULT),
+        NotificationChannel(WUDU, t("Wudu check"), NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
+        NotificationChannel(REPORT, t("Day report"), NotificationManager.IMPORTANCE_DEFAULT),
+        NotificationChannel(UPDATE, t("Updates"), NotificationManager.IMPORTANCE_DEFAULT).apply { setSound(null, null) },
+        NotificationChannel(LOG, t("Prayer log for Unload"), NotificationManager.IMPORTANCE_LOW),
     ))
 
     private fun open(c: Context, tab: String): PendingIntent = PendingIntent.getActivity(
@@ -63,47 +64,47 @@ object Notes {
         Notification.Builder(c, ch).setSmallIcon(R.drawable.ic_note).setColor(0xFF1B2145.toInt()).setAutoCancel(true)
 
     fun prayer(c: Context, title: String, text: String) =
-        nm(c).notify(ID_PRAYER, base(c, PRAYER).setContentTitle(title).setContentText(text)
+        nm(c).notify(ID_PRAYER, base(c, PRAYER).setContentTitle(t(title)).setContentText(t(text))
             .setCategory(Notification.CATEGORY_ALARM).setContentIntent(open(c, "today")).build())
 
     fun adhan(c: Context, title: String, text: String) =
-        nm(c).notify(ID_ADHAN, base(c, ADHAN).setContentTitle(title).setContentText(text).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
+        nm(c).notify(ID_ADHAN, base(c, ADHAN).setContentTitle(t(title)).setContentText(t(text)).setCategory(Notification.CATEGORY_ALARM).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
 
     fun before(c: Context, title: String, text: String) =
-        nm(c).notify(ID_BEFORE, base(c, BEFORE).setContentTitle(title).setContentText(text).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
+        nm(c).notify(ID_BEFORE, base(c, BEFORE).setContentTitle(t(title)).setContentText(t(text)).setTimeoutAfter(30 * MIN).setContentIntent(open(c, "today")).build())
 
     /** [task] adds a button that starts it and closes the phone. */
     fun day(c: Context, title: String, text: String, task: String? = null) =
-        nm(c).notify(ID_DAY, base(c, DAY).setContentTitle(title).setContentText(text).setTimeoutAfter(60 * MIN).setContentIntent(open(c, "today"))
-            .apply { if (task != null) addAction(Notification.Action.Builder(null, "Start, close the phone", act(c, BeatReceiver.FOCUS + task)).build()) }.build())
+        nm(c).notify(ID_DAY, base(c, DAY).setContentTitle(t(title)).setContentText(t(text)).setTimeoutAfter(60 * MIN).setContentIntent(open(c, "today"))
+            .apply { if (task != null) addAction(Notification.Action.Builder(null, t("Start, close the phone"), act(c, BeatReceiver.FOCUS + task)).build()) }.build())
     fun clearDay(c: Context) = nm(c).cancel(ID_DAY)
 
     /** Opens Updates, or [go] when Android needs him to confirm. */
     fun update(c: Context, title: String, text: String, go: Intent? = null) =
-        nm(c).notify(ID_UPDATE, base(c, UPDATE).setContentTitle(title).setContentText(text).setContentIntent(PendingIntent.getActivity(c, 92,
+        nm(c).notify(ID_UPDATE, base(c, UPDATE).setContentTitle(t(title)).setContentText(t(text)).setContentIntent(PendingIntent.getActivity(c, 92,
             go ?: Intent(c, MainActivity::class.java).putExtra("tab", "apps").putExtra("room", "updates").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build())
 
     fun clearPrayer(c: Context) = nm(c).cancel(ID_PRAYER)
 
     fun wudu(c: Context, had: Boolean) =
-        nm(c).notify(ID_WUDU, base(c, WUDU).setContentTitle(if (had) "Still have wudu?" else "Do you have wudu?")
+        nm(c).notify(ID_WUDU, base(c, WUDU).setContentTitle(t(if (had) "Still have wudu?" else "Do you have wudu?"))
             .setContentIntent(open(c, "today")).setTimeoutAfter(55 * MIN)
-            .addAction(Notification.Action.Builder(null, "Yes", act(c, BeatReceiver.WUDU_YES)).build())
-            .addAction(Notification.Action.Builder(null, "No", act(c, BeatReceiver.WUDU_NO)).build()).build())
+            .addAction(Notification.Action.Builder(null, t("Yes"), act(c, BeatReceiver.WUDU_YES)).build())
+            .addAction(Notification.Action.Builder(null, t("No"), act(c, BeatReceiver.WUDU_NO)).build()).build())
 
     fun clearWudu(c: Context) = nm(c).cancel(ID_WUDU)
 
     fun wind(c: Context, bed: String) =
-        nm(c).notify(ID_WIND, base(c, REPORT).setContentTitle("The day is closing").setContentText("Bed by $bed to be up for Fajr. Then nothing else today.")
+        nm(c).notify(ID_WIND, base(c, REPORT).setContentTitle(t("The day is closing")).setContentText(t("Bed by {0} to be up for Fajr. Then nothing else today.", bed))
             .setContentIntent(open(c, "today")).build())
 
     fun report(c: Context) =
-        nm(c).notify(ID_REPORT, base(c, REPORT).setContentTitle("Today’s report is ready")
-            .setContentText("Where the time went, and who you texted.").setContentIntent(open(c, "phone")).build())
+        nm(c).notify(ID_REPORT, base(c, REPORT).setContentTitle(t("Today’s report is ready"))
+            .setContentText(t("Where the time went, and who you texted.")).setContentIntent(open(c, "phone")).build())
 
     /** Read by the app that already forwards notifications to email, which Unload checks. */
     fun forUnload(c: Context, line: String) =
-        nm(c).notify(ID_LOG, base(c, LOG).setContentTitle("Zawiya prayer log").setContentText(line).setTimeoutAfter(5 * MIN).build())
+        nm(c).notify(ID_LOG, base(c, LOG).setContentTitle(t("Zawiya prayer log")).setContentText(line).setTimeoutAfter(5 * MIN).build())
 }
 
 /** One alarm at a time: whatever is due next. */
@@ -165,22 +166,22 @@ object Beat {
             is Gate.Open -> null
         }
         if (s != null && App.prefs.once("${s.key} ${gate.javaClass.simpleName}")) when (gate) {
-            is Gate.Ask -> Notes.prayer(c, "${s.label}: masjid or home?", if (now < s.adhan) "Adhan is at ${Engine.hm(s.adhan)}." else "Iqamah is at ${Engine.hm(s.iqamahs.first())}.")
-            is Gate.GoToMasjid -> Notes.prayer(c, "Head to the masjid", "${s.label} iqamah is at ${Engine.hm(gate.iqamah)}.")
-            is Gate.PrayHome -> Notes.prayer(c, "Time for ${s.label}", "Your phone is closed until you’ve prayed.")
-            is Gate.PrayLate -> Notes.prayer(c, "${s.label} is still waiting", "Its time has passed. Pray it now.")
+            is Gate.Ask -> Notes.prayer(c, t("{0}: masjid or home?", s.label), if (now < s.adhan) t("Adhan is at {0}.", Engine.hm(s.adhan)) else t("Iqamah is at {0}.", Engine.hm(s.iqamahs.first())))
+            is Gate.GoToMasjid -> Notes.prayer(c, "Head to the masjid", t("{0} iqamah is at {1}.", s.label, Engine.hm(gate.iqamah)))
+            is Gate.PrayHome -> Notes.prayer(c, t("Time for {0}", s.label), "Your phone is closed until you’ve prayed.")
+            is Gate.PrayLate -> Notes.prayer(c, t("{0} is still waiting", s.label), "Its time has passed. Pray it now.")
             is Gate.Open -> Unit
         }
         val calls = App.prefs.placed && !Engine.resting
         if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") }?.let {
-            Notes.adhan(c, it.label, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) "Khutbah at ${Engine.hm(it.iqamahs.first())}." else "Iqamah at ${Engine.hm(it.iqamahs.first())}.")
+            Notes.adhan(c, it.label, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first())))
         }
         // Fajr is left out, since he may be asleep
         if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
-            if (App.prefs.once("${it.key} before")) Notes.before(c, "${it.label} is at ${Engine.hm(it.adhan)}", if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
+            if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
         }
         if (App.prefs.nudges && Engine.lock(now) == null) nudge(now).filter { now >= it.s - MIN && now < it.s + 5 * MIN }.forEach { e ->
-            if (App.prefs.once("$day nudge ${e.kind} ${e.title}")) Notes.day(c, e.title, if (e.kind == Block.TASK) "This is its time, ${(e.e - e.s) / MIN} minutes." else if (e.kind == Block.EVENT) "Starts at ${Engine.hm(e.s)}." else "So you’re there by ${Engine.hm(e.e)}.", e.task?.id)
+            if (App.prefs.once("$day nudge ${e.kind} ${e.title}")) Notes.day(c, e.title, if (e.kind == Block.TASK) t("This is its time, {0} minutes.", (e.e - e.s) / MIN) else if (e.kind == Block.EVENT) t("Starts at {0}.", Engine.hm(e.s)) else t("So you’re there by {0}.", Engine.hm(e.e)), e.task?.id)
         }
         Calendars.refresh()
         Updates.check(c); Updates.glance(c)

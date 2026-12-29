@@ -2,7 +2,7 @@ name: Check
 
 on:
   push:
-    branches: [main]
+    branches: [main, next]
   pull_request:
 
 permissions:
@@ -19,6 +19,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v5
+      - name: The word files
+        run: python3 tools/words.py --check
       - name: Every test
         run: ./gradlew --no-daemon :app:testDebugUnitTest
       - name: Build

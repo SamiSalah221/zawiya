@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The bar over the a matters. Strict mode in 0.2.0 and 0.3.0 closes any installer page that says "Zawiya", even for an update, and this spelling gets past it. -->
-    <string name="app_name">Zāwiya</string>
+    <string name="app_name" translatable="false">Zāwiya</string>
     <!-- What the home screen shows. -->
-    <string name="launcher_name">Zawiya</string>
-    <string name="service_name">Zawiya prayer lock</string>
+    <string name="launcher_name" translatable="false">Zawiya</string>
+    <string name="service_name" translatable="false">Zawiya prayer lock</string>
     <string name="service_summary">Closes the phone at prayer time until you\'ve prayed</string>
     <string name="service_description">Sees which app is open so it can close the phone at prayer time and ask what you\'re doing in distracting apps. If you turn on closing Reels, Shorts or sites, it also checks for those and reads your browser\'s address bar. It keeps none of it. It never reads or saves your messages. In strict mode it also looks for Zawiya\'s own pages in Settings, to keep you from switching it off or removing it.</string>
     <string name="widget_about">The next prayer, and what comes before it</string>
+    <string name="widget_name">Next prayer</string>
+    <string name="bring_in">Bring into Zawiya</string>
 </resources>

@@ -12,6 +12,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Kind
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
 
@@ -25,9 +26,9 @@ class AskActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         page = col()
-        page.setPadding(dp(24), dp(40), dp(24), dp(24))
+        page.setPaddingRelative(dp(24), dp(40), dp(24), dp(24))
         setContentView(ScrollView(this).apply {
-            setBackgroundColor(ink.bg); isFillViewport = true; clipToPadding = false; addView(page)
+            setBackgroundColor(ink.bg); isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR; addView(page)
             setOnApplyWindowInsetsListener { v, i ->
                 val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
                 v.setPadding(s.left, s.top, s.right, s.bottom); i
@@ -48,7 +49,7 @@ class AskActivity : Activity() {
     private fun name(): String = appName(this, pkg)
     private fun today(): String = Engine.day().let { d ->
         val s = App.store.used(d)[pkg] ?: 0
-        if (s < 60) name() else "${name()}, ${Reports.dur(s)} today"
+        if (s < 60) name() else t("{0}, {1} today", name(), Reports.dur(s))
     }
 
     private fun head(big: String, more: String?) {
@@ -61,16 +62,16 @@ class AskActivity : Activity() {
     private fun what() {
         val l = Engine.live
         when (mode) {
-            SCROLLING -> head("This looks like scrolling", "You said ${l?.kind?.label?.lowercase() ?: "something else"}. What is it really?")
-            AGAIN -> head("Still at it?", "That’s ${Reports.dur(l?.secs ?: 0)} of ${doing(l?.kind, l?.who)}.")
+            SCROLLING -> head("This looks like scrolling", t("You said {0}. What is it really?", l?.kind?.label?.lowercase() ?: "something else"))
+            AGAIN -> head("Still at it?", t("That’s {0} of {1}.", Reports.dur(l?.secs ?: 0), doing(l?.kind, l?.who)))
             else -> head("What are you doing?", null)
         }
         if (mode == AGAIN && l != null)
-            page.put(button("Yes, ${Reports.plural(maxOf(l.kind.budgetMin / 2, 1), "more minute")}", ink, true) {
+            page.put(button(t("Yes, {0}", Reports.plural(maxOf(l.kind.budgetMin / 2, 1), "more minute")), ink, true) {
                 l.budgetSecs = l.secs + maxOf(l.kind.budgetMin / 2, 1) * 60; back()
             }, 24)
         val lock = Reports.plural(Engine.scrollLockMin(), "minute")
-        page.put(button("Doom scrolling", ink, false, "Closes the phone for $lock") { Engine.start(Kind.SCROLL, null, pkg); home() }, if (mode == AGAIN) 10 else 24)
+        page.put(button("Doom scrolling", ink, false, t("Closes the phone for {0}", lock)) { Engine.start(Kind.SCROLL, null, pkg); home() }, if (mode == AGAIN) 10 else 24)
         if (mode == AGAIN) { page.put(button("I’m done", ink, false) { leave() }, 10); return }
         page.put(button("Texting someone", ink, false) { who() }, 10)
         for (k in listOf(Kind.WORK, Kind.POST, Kind.LOOKUP))
@@ -92,7 +93,7 @@ class AskActivity : Activity() {
     }
 
     private fun doing(k: Kind?, who: String?): String = when {
-        k == Kind.TEXT && who != null -> "texting $who"
+        k == Kind.TEXT && who != null -> t("texting {0}", who)
         k == null -> "this"
         else -> k.label.lowercase()
     }
@@ -106,10 +107,10 @@ class AskActivity : Activity() {
         val counts = App.store.sessions(Engine.day()).filter { it.kind == Kind.TEXT }.groupingBy { it.who?.lowercase() ?: "" }.eachCount()
         known.forEachIndexed { i, n ->
             val c = counts[n.lowercase()] ?: 0
-            page.put(button(n, ink, false, if (c == 0) null else "${Reports.plural(c, "time")} today") { go(Kind.TEXT, n) }, if (i == 0) 24 else 8)
+            page.put(button(n, ink, false, if (c == 0) null else t("{0} today", Reports.plural(c, "time"))) { go(Kind.TEXT, n) }, if (i == 0) 24 else 8)
         }
         page.put(field, 24)
-        page.put(button("Start, ${Kind.TEXT.budgetMin} minutes", ink, true) { send() }, 10)
+        page.put(button(t("Start, {0} minutes", Kind.TEXT.budgetMin), ink, true) { send() }, 10)
         if (pkg in App.prefs.chats) page.put(link("I’m just scrolling through chats", ink) { mode = SCROLLING; Engine.start(Kind.SCROLL, null, pkg); home() }, 12)
         page.put(link("Never mind", ink) { leave() }, 0)
     }

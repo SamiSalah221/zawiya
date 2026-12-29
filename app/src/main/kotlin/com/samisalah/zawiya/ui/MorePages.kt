@@ -5,9 +5,13 @@ import android.net.Uri
 import android.os.Build
 import android.text.Editable
 import android.text.TextWatcher
+import com.samisalah.zawiya.core.Lang
+import com.samisalah.zawiya.App
+import android.widget.LinearLayout
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Suggest
 import com.samisalah.zawiya.core.Update
+import com.samisalah.zawiya.core.t
 
 /** The suggestions box, and what Zawiya is. */
 internal class MorePages(private val a: MainActivity) {
@@ -33,12 +37,25 @@ internal class MorePages(private val a: MainActivity) {
             if (words.isBlank()) { f.error = "Write something first"; return@button }
             web(Suggest.link(kind, words, version(), "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"))
         }, 14)
-        page.put(small("Anyone can read what’s posted there, so leave out names and anything private.${if (kind == Suggest.Kind.WRONG) " Your phone’s model and Zawiya’s version go with it, and you can take them out before posting." else ""}", ink), 10)
+        page.put(small(t("Anyone can read what’s posted there, so leave out names and anything private.{0}", if (kind == Suggest.Kind.WRONG) t(" Your phone’s model and Zawiya’s version go with it, and you can take them out before posting.") else ""), ink), 10)
         page.put(button("Vote on what’s next", ink, false, "Ideas from other people, most wanted first") { web(Suggest.VOTES) }, 22)
     }
 
+    fun language(): Unit = with(a) {
+        head("Language", "Zawiya is written in English, and people who speak the others put it into them.")
+        val now = App.app.picked
+        page.put(card(ink) {
+            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
+            fun one(l: Lang?, name: String, sub: String) = put(item(name, sub, ink, null, TickView(this@with, ink.gold, ink.edge, now == l, true).apply { isClickable = false; layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)); minimumWidth = dp(40); minimumHeight = dp(40) }) { if (now != l) { App.app.pick(l); recreate() } })
+            one(null, "The same as your phone", "")
+            Lang.entries.forEach { put(rule(ink), 0, FILL, dp(1)); one(it, it.label, if (it.checked) "" else "Not checked by a native speaker yet") }
+        }, 20)
+        page.put(small("Anything that isn’t translated yet shows in English. The Arabic of every dua and hadith is the same in all of them.", ink), 14)
+        page.put(button("Fix a translation", ink, false, "Opens the word files on GitHub") { web("${Update.HOME}/tree/main/app/src/main/assets/words") }, 20)
+    }
+
     fun about(): Unit = with(a) {
-        head("About Zawiya", "The day built around the five prayers. ${version()}.")
+        head("About Zawiya", t("The day built around the five prayers. {0}.", version()))
         page.put(card(ink) {
             listOf("Free, all of it" to "Nothing to buy, now or later, and no ads.", "Yours alone" to "No account, and nothing about you is collected. What you put in stays on this phone.",
                 "Open" to "Anyone can read how it works, change it, or make their own from it.").forEachIndexed { i, (t, w) -> put(label(t, 18f, ink.text, BOLD), if (i == 0) 0 else 18); put(label(w, 15.5f, ink.soft), 3) }
@@ -50,7 +67,7 @@ internal class MorePages(private val a: MainActivity) {
         }, 12)
         section("Look inside")
         page.put(card(ink) {
-            setPadding(dp(18), dp(4), dp(18), dp(4))
+            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
             fun go(t: String, sub: String, icon: Int, i: Int, url: String) = put(item(t, sub, ink, DoorIcon(this@with, icon, POINTS[i].second, INK, 46)) { web(url) })
             go("The code", "On GitHub, for anyone to check", R.drawable.ic_library, 1, Update.HOME); put(rule(ink), 0, FILL, dp(1))
             go("What’s reviewed", "Where the texts came from, and what a scholar has checked", R.drawable.ic_check, 3, "${Update.HOME}/blob/main/docs/TEXTS.md"); put(rule(ink), 0, FILL, dp(1))

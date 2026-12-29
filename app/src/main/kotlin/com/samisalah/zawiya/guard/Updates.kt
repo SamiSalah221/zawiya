@@ -12,6 +12,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.HOUR
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Update
+import com.samisalah.zawiya.core.t
 import java.io.File
 import java.io.InputStream
 import java.net.HttpURLConnection
@@ -77,7 +78,7 @@ object Updates {
             try { h.connectTimeout = 15_000; h.readTimeout = 60_000; h.instanceFollowRedirects = follow; return f(h) } finally { h.disconnect() }
         }
         override fun latest() = ask(Update.LATEST, false) { h -> h.requestMethod = "HEAD"; h.responseCode; h.getHeaderField("Location") }
-        override fun <T> open(url: String, f: (InputStream) -> T) = ask(url, true) { h -> check(h.responseCode == 200) { "it answered ${h.responseCode}" }; h.inputStream.use(f) }
+        override fun <T> open(url: String, f: (InputStream) -> T) = ask(url, true) { h -> check(h.responseCode == 200) { t("it answered {0}", h.responseCode) }; h.inputStream.use(f) }
     }
 
     /** Looks for a newer version twice a day at most, and only downloads when there is one. */
@@ -93,7 +94,7 @@ object Updates {
 
     private fun fetch(c: Context): String {
         val tag = Update.tag(net.latest()) ?: return "No newer version yet."
-        if (!Update.later(tag, ready(c)?.name ?: mine(c).name)) return ready(c)?.let { "Zawiya ${it.name} is ready." } ?: "You have the newest."
+        if (!Update.later(tag, ready(c)?.name ?: mine(c).name)) return ready(c)?.let { t("Zawiya {0} is ready.", it.name) } ?: "You have the newest."
         val (a, f) = net.open(Update.file(tag)) { i -> take(c) { i } }
         if (a == Update.Answer.NEWER) App.prefs.updateNews = runCatching { net.open(Update.news(tag)) { it.readBytes().decodeToString().trim().take(1500) } }.getOrDefault("")
         return if (a == Update.Answer.SAME || a == Update.Answer.OLDER) "You have the newest." else Update.say(a, f)
@@ -107,7 +108,7 @@ object Updates {
     fun offer(c: Context) {
         val r = ready(c) ?: return; val p = App.prefs
         if (p.updateSelf && allowed(c)) { if (!looking && Engine.lock() == null && p.updateTried != r.code) { p.updateTried = r.code; install(c) } }
-        else if (p.once("update ${r.code}")) Notes.update(c, "Zawiya ${r.name} is ready", "Tap to update. Everything you have stays.")
+        else if (p.once("update ${r.code}")) Notes.update(c, t("Zawiya {0} is ready", r.name), "Tap to update. Everything you have stays.")
     }
 
     private var glanced = 0L
@@ -130,7 +131,7 @@ object Updates {
                     s.openWrite("zawiya", 0, f.length()).use { o -> f.inputStream().use { it.copyTo(o) }; s.fsync(o) }
                     s.commit(PendingIntent.getBroadcast(c, 91, Intent(c, BeatReceiver::class.java).setAction(BeatReceiver.UPDATE), PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT).intentSender)
                 }
-            } catch (e: Exception) { Log.w("Zawiya", "install", e); going = false; App.app.mainExecutor.execute { said("Android wouldn’t take it: ${e.message ?: "try again"}") } }
+            } catch (e: Exception) { Log.w("Zawiya", "install", e); going = false; App.app.mainExecutor.execute { said(t("Android wouldn’t take it: {0}", e.message ?: "try again")) } }
         }
     }
 
@@ -155,6 +156,6 @@ object Updates {
     /** Runs in the new version, right after it replaced the old one. */
     fun done(c: Context) {
         going = false; file(c).delete(); known = null; App.prefs.updateTried = 0; App.prefs.updateSaid = ""; App.prefs.updateNews = ""
-        Notes.update(c, "Zawiya is now ${mine(c).name}", "Everything you had is still here.")
+        Notes.update(c, t("Zawiya is now {0}", mine(c).name), "Everything you had is still here.")
     }
 }

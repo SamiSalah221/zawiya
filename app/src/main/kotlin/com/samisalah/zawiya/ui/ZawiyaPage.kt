@@ -18,6 +18,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Hearts
 import com.samisalah.zawiya.core.Hijri
 import com.samisalah.zawiya.core.Item
@@ -30,6 +31,7 @@ import com.samisalah.zawiya.core.Prophetic
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
 import java.text.NumberFormat
@@ -49,7 +51,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private val today: LocalDate get() = Engine.currentDay()
     private val adhkar = AdhkarPage(a)
     private fun c(i: Int) = POINTS[i].second
-    private val whole = NumberFormat.getIntegerInstance(Locale.US)
+    private val whole = Say
 
     // ---- the front ----
 
@@ -63,7 +65,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         })
         step()?.let { (t, sub, icon, go) ->
             page.put(row {
-                background = box(ink.panel, 0, 22); setPadding(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = "Now: $t. $sub"; setOnClickListener { go() }
+                background = box(ink.panel, 0, 22); setPaddingRelative(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
                 put(DoorIcon(this@with, icon, ink.gold, INK, 48), 0, WRAP)
                 put(col { put(label("For now", 13.5f, ink.gold, MEDIUM)); put(label(t, 18f, ink.text, BOLD), 1); if (sub.isNotEmpty()) put(label(sub, 14.5f, ink.soft), 1) }, 14, 0, WRAP, 1f)
                 put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20))
@@ -89,15 +91,15 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val now = App.now(); val d = today; val sh = Engine.shape(d); val kept = App.store.kept(d.toString()); val x = sh.slots
         val mine = App.prefs.adhkar == "zawiya"; val (read, goal) = Engine.pagesToday(d)
         fun adhkar(id: String, t: String, sub: String) = Step(t, sub, R.drawable.ic_adhkar) { a.open("adhkar $id") }
-        val quran = if (read < goal) Step("${Reports.plural(goal - read, "page")} of Quran", (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else "From page $it" }, R.drawable.ic_quran) { a.open("quran") } else null
+        val quran = if (read < goal) Step(t("{0} of Quran", Reports.plural(goal - read, "page")), (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else t("From page {0}", it) }, R.drawable.ic_quran) { a.open("quran") } else null
         val owed = App.store.kept(d.minusDays(1).toString()).let { k -> App.prefs.minimums.firstOrNull { App.prefs.minimumsFrom.isNotEmpty() && App.prefs.minimumsFrom <= d.minusDays(1).toString() && !it.friday && it.id !in Engine.off() && it.id !in k } }
         return when {
-            Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", "A few minutes, then bed by ${Engine.hm(sh.bed)}") else if (App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
-            now in x[0].adhan until sh.duha.s && mine && "adhkar-am" !in kept -> adhkar("morning", "Morning adhkar", "He stayed until sunrise, ${Engine.hm(sh.sunrise)}")
-            now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", "Until Maghrib, ${Engine.hm(x[3].adhan)}")
+            Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", t("A few minutes, then bed by {0}", Engine.hm(sh.bed))) else if (App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
+            now in x[0].adhan until sh.duha.s && mine && "adhkar-am" !in kept -> adhkar("morning", "Morning adhkar", t("He stayed until sunrise, {0}", Engine.hm(sh.sunrise)))
+            now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))
             sh.friday && App.prefs.fridayOn && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
             quran != null -> quran
-            owed != null -> Step("Yesterday’s ${owed.title.replaceFirstChar { it.lowercase() }}", "You can still make it up", R.drawable.ic_check) { a.open("habits") }
+            owed != null -> Step(t("Yesterday’s {0}", owed.title.replaceFirstChar { it.lowercase() }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
             else -> null
         }
     }
@@ -122,23 +124,23 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val now = App.now(); val d = looking?.takeIf { !it.isAfter(today) } ?: today; val first = Engine.date(App.prefs.startedAt)
         head("Prayers"); dayPage.look(d)
         page.put(row {
-            put(label(if (d == today) "Today" else d.format(MainActivity.LONG), 18f, ink.text, BOLD), 0, 0, WRAP, 1f)
-            fun arrow(i: Int, what: String, on: Boolean, to: LocalDate) = put(row { gravity = Gravity.CENTER; contentDescription = what; alpha = if (on) 1f else .3f; if (on) { isClickable = true; isFocusable = true; background = press(); setOnClickListener { looking = to; draw(true) } }; put(icon(i, ink.text, 20), 0, dp(20), dp(20)) }, 0, dp(48), dp(48))
+            put(label(if (d == today) "Today" else Say.long(d), 18f, ink.text, BOLD), 0, 0, WRAP, 1f)
+            fun arrow(i: Int, what: String, on: Boolean, to: LocalDate) = put(row { gravity = Gravity.CENTER; contentDescription = t(what); alpha = if (on) 1f else .3f; if (on) { isClickable = true; isFocusable = true; background = press(); setOnClickListener { looking = to; draw(true) } }; put(icon(i, ink.text, 20), 0, dp(20), dp(20)) }, 0, dp(48), dp(48))
             arrow(R.drawable.ic_back, "Day before", d.isAfter(first), d.minusDays(1)); arrow(R.drawable.ic_next, "Day after", d.isBefore(today), d.plusDays(1))
         }, 14)
         page.put(card(ink) {
-            setPadding(dp(18), dp(4), dp(18), dp(4))
+            setPaddingRelative(dp(18), dp(4), dp(18), dp(4))
             Engine.slots(d).forEachIndexed { i, x ->
                 if (i > 0) put(rule(ink), 0, FILL, dp(1))
-                put(item("${x.label} ${Engine.hm(x.adhan)}", dayPage.state(x), ink, KhattView(this@with, if (x.jumuah) "jumuah" else x.prayer.id, if (x.adhan <= now) ink.gold else ink.edge, 38, 58, true)) { dayPage.prayerSheet(x) })
+                put(item(t("{0} {1}", x.label, Engine.hm(x.adhan)), dayPage.state(x), ink, KhattView(this@with, if (x.jumuah) "jumuah" else x.prayer.id, if (x.adhan <= now) ink.gold else ink.edge, 38, 58, true)) { dayPage.prayerSheet(x) })
             }
         }, 10)
         page.put(small("Tap one to fix how it was logged.", ink), 8)
         val n = Prophetic.twelve(App.store.kept(d.toString()).keys)
-        if (App.prefs.sunnahOn && !Engine.resting) page.put(item("$n of ${Prophetic.TWELVE} sunnah rakat", if (n == Prophetic.TWELVE) "A house in Paradise is promised for these twelve" else "Tick them on the day, beside each prayer", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 44)) { s.show { put(title("The twelve rakat", ink, 22f), 18); put(col { saying(Texts.behind.flatMap { it.second }.first { it.first == "The twelve rakat" }.second, ink) }, 16); put(button("Close", ink, false) { s.close() }, 20) } }, 18)
+        if (App.prefs.sunnahOn && !Engine.resting) page.put(item(t("{0} of {1} sunnah rakat", n, Prophetic.TWELVE), if (n == Prophetic.TWELVE) "A house in Paradise is promised for these twelve" else "Tick them on the day, beside each prayer", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 44)) { s.show { put(title("The twelve rakat", ink, 22f), 18); put(col { saying(Texts.behind.flatMap { it.second }.first { it.first == "The twelve rakat" }.second, ink) }, 16); put(button("Close", ink, false) { s.close() }, 20) } }, 18)
         page.put(item("Qibla", "Point the phone and turn", ink, DoorIcon(this, R.drawable.ic_kaaba, c(4), INK, 44)) { open("qibla") }, 2)
         page.put(item("Prayer times and your masjid", if (App.prefs.masajid.isEmpty()) "No masjid saved yet" else App.prefs.masajid[0].name, ink, DoorIcon(this, R.drawable.ic_clock, c(0), INK, 44)) { open("masjid") }, 2)
-        if (Engine.makeUpsOn()) page.put(item("Make ups", "${whole.format(Engine.owed().values.sum())} left", ink, DoorIcon(this, R.drawable.ic_add, c(7), INK, 44)) { open("makeups") }, 2)
+        if (Engine.makeUpsOn()) page.put(item("Make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink, DoorIcon(this, R.drawable.ic_add, c(7), INK, 44)) { open("makeups") }, 2)
     }
 
     private fun qibla(): Unit = with(a) {
@@ -146,9 +148,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
         head("Qibla", "Lay the phone flat, away from metal, and turn until the Kaaba is at the top.")
         val v = QiblaView(this, b, p.lat, p.lng)
         page.put(v, 28)
-        page.put(label("${Math.round(b)}° from north, clockwise", 17f, ink.text, MEDIUM) { gravity = Gravity.CENTER }, 18)
+        page.put(label(t("{0}° from north, clockwise", Math.round(b)), 17f, ink.text, MEDIUM) { gravity = Gravity.CENTER }, 18)
         page.put(small(if (v.works) "If it drifts, move the phone in a figure eight." else "This phone has no compass, so use the angle with one you trust.", ink).apply { gravity = Gravity.CENTER }, 6)
-        page.put(button("Use where I am now", ink, false, "Otherwise it’s from ${if (!p.away && p.masajid.isNotEmpty()) p.masajid[0].name else "the last place it knew"}") { here { l -> if (l == null) s.say("Couldn’t tell where you are.") else { page.removeView(v); page.addView(QiblaView(this, Qibla.bearing(l.latitude, l.longitude), l.latitude, l.longitude), 2, v.layoutParams); s.say("That’s from right here.") } } }, 24)
+        page.put(button("Use where I am now", ink, false, t("Otherwise it’s from {0}", if (!p.away && p.masajid.isNotEmpty()) p.masajid[0].name else "the last place it knew")) { here { l -> if (l == null) s.say("Couldn’t tell where you are.") else { page.removeView(v); page.addView(QiblaView(this, Qibla.bearing(l.latitude, l.longitude), l.latitude, l.longitude), 2, v.layoutParams); s.say("That’s from right here.") } } }, 24)
     }
 
     // ---- Quran ----
@@ -158,23 +160,23 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val p = App.prefs; val at = p.quran("page").toIntOrNull() ?: 0; val d = today; val (read, goal) = Engine.pagesToday(d)
         page.put(card(ink) {
             if (at == 0) { put(label("Where are you?", 20f, ink.text, BOLD)); put(small("Give it the page you’re on, and it keeps your place.", ink), 4); put(button("Set my page", ink, true) { place() }, 14); return@card }
-            put(arabic(Mushaf.surah(at), ink.gold, 30f)); put(label("Page $at of ${Khatmah.PAGES}${p.quran("pos").let { if (it.isEmpty()) "" else ", at $it" }}", 17f, ink.text, MEDIUM), 2)
+            put(arabic(Mushaf.surah(at), ink.gold, 30f)); put(label(t("Page {0} of {1}{2}", at, Khatmah.PAGES, p.quran("pos").let { if (it.isEmpty()) "" else t(", at {0}", it) }), 17f, ink.text, MEDIUM), 2)
             put(Bar(this@with, at / Khatmah.PAGES.toFloat()), 12, FILL, dp(6))
             val by = runCatching { LocalDate.parse(p.quran("by")) }.getOrNull(); val per = by?.let { Khatmah.perDay(at, d, it) }
-            put(label("$read of ${Reports.plural(goal, "page")} today" + when { by == null -> ""; per == null -> ". That finish date has passed"; else -> ". Finishes ${by.format(MainActivity.SHORT)}, about ${Math.ceil(goal / 5.0).toInt()} after each prayer" }, 15f, ink.soft), 12)
+            put(label(t("{0} of {1} today", read, Reports.plural(goal, "page")) + when { by == null -> ""; per == null -> t(". That finish date has passed"); else -> t(". Finishes {0}, about {1} after each prayer", Say.short(by), Math.ceil(goal / 5.0).toInt()) }, 15f, ink.soft), 12)
             put(row {
                 listOf(-1, 1, 2, 5, 10).forEachIndexed { i, n -> put(label(if (n < 0) "\u22121" else "+$n", 16f, ink.text, MEDIUM) {
-                    gravity = Gravity.CENTER; minHeight = dp(48); isClickable = true; isFocusable = true; background = box(0, ink.edge, 24); contentDescription = if (n < 0) "One page back" else "Read ${Reports.plural(n, "page")}"
+                    gravity = Gravity.CENTER; minHeight = dp(48); isClickable = true; isFocusable = true; background = box(0, ink.edge, 24); contentDescription = if (n < 0) t("One page back") else t("Read {0}", Reports.plural(n, "page"))
                     setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); if (Engine.readPages(n)) s.say("You finished the Quran. Alhamdulillah. Back to page 1.") else if (n > 0 && read < goal && read + n >= goal) s.say("That’s today’s pages."); draw(true) }
                 }, if (i == 0) 0 else 7, 0, WRAP, 1f) }
             }, 12)
-            put(button("Open ${Apps.mine(this@with, Apps.Tool.QURAN)?.let { x -> appName(this@with, x) } ?: "your Quran app"}", ink, true) { val i = Apps.intent(this@with, Apps.Tool.QURAN); if (i == null) { go(MainActivity.APPS); s.say("Say which app is your Quran first.") } else startActivity(i) }, 14)
+            put(button(t("Open {0}", Apps.mine(this@with, Apps.Tool.QURAN)?.let { x -> appName(this@with, x) } ?: "your Quran app"), ink, true) { val i = Apps.intent(this@with, Apps.Tool.QURAN); if (i == null) { go(MainActivity.APPS); s.say("Say which app is your Quran first.") } else startActivity(i) }, 14)
         }, 22)
         page.put(item("Change my place", "Page, surah and ayah", ink, DoorIcon(this, R.drawable.ic_pen, c(1), INK, 44)) { place() }, 14)
-        page.put(item("Finish by a date", p.quran("by").let { x -> if (x.isEmpty()) "Or keep ${Reports.plural(goal, "page")} a day" else LocalDate.parse(x).format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.US)) }, ink, DoorIcon(this, R.drawable.ic_calendar, c(4), INK, 44)) { finishBy() }, 2)
+        page.put(item("Finish by a date", p.quran("by").let { x -> if (x.isEmpty()) t("Or keep {0} a day", Reports.plural(goal, "page")) else Say.full(LocalDate.parse(x)) }, ink, DoorIcon(this, R.drawable.ic_calendar, c(4), INK, 44)) { finishBy() }, 2)
         page.put(item("Memorizing", listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { "New ayat after Fajr, the hour teachers kept for it" }, ink, DoorIcon(this, R.drawable.ic_quran, c(3), INK, 44)) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 2)
         val rev = Engine.revise(d); val held = Juz.carried(p.quran("juz"))
-        page.put(item("What you carry", if (rev.isNotEmpty()) "Today: ${Juz.label(rev)}" else p.quran("revising").ifEmpty { "Mark what you’ve memorized, and it comes around to revise" }, ink, DoorIcon(this, R.drawable.ic_quran, c(7), INK, 44), if (held > 0) label("$held juz", 15f, ink.gold, MEDIUM) else null) { open("revise") }, 2)
+        page.put(item("What you carry", if (rev.isNotEmpty()) t("Today: {0}", Juz.label(rev)) else p.quran("revising").ifEmpty { "Mark what you’ve memorized, and it comes around to revise" }, ink, DoorIcon(this, R.drawable.ic_quran, c(7), INK, 44), if (held > 0) label(t("{0} juz", held), 15f, ink.gold, MEDIUM) else null) { open("revise") }, 2)
         page.put(item("For how you feel", "Surahs to turn to when you’re anxious, grateful or stuck", ink, DoorIcon(this, R.drawable.ic_heart, c(6), WHITE, 44)) { open("hearts") }, 2)
         page.put(col { saying(Texts.refresh, ink) }, 26)
     }
@@ -185,10 +187,10 @@ internal class ZawiyaPage(private val a: MainActivity) {
         head("What you carry", "Tap a juz once when you’re working on it, and again when you know it.")
         page.put(JuzView(this, map) { n -> p.setQuran("juz", Juz.turn(map, n)); draw(true) }, 20)
         if (held > 0) page.put(card(ink) {
-            put(label("To revise today", 14f, ink.gold, MEDIUM)); put(label(Juz.label(rev), 19f, ink.text, BOLD), 2); put(small("${Reports.plural(rev.size, "page")}. ${if (held == 1) "All of it comes" else "All $held juz come"} around within ${Reports.plural(every, "day")}.", ink), 4)
+            put(label("To revise today", 14f, ink.gold, MEDIUM)); put(label(Juz.label(rev), 19f, ink.text, BOLD), 2); put(small(t("{0}. {1} around within {2}.", Reports.plural(rev.size, "page"), if (held == 1) "All of it comes" else t("All {0} juz come", held), Reports.plural(every, "day")), ink), 4)
             put(button(if (done) "Revised today" else "I revised it", ink, !done) { Engine.keep(today, "murajaah", if (done) null else "done"); draw(true) }, 14)
         }, 20)
-        section("Everything comes around in"); page.put(pills(listOf(7, 15, 30, 60), every, { "$it days" }) { p.setQuran("every", "$it"); draw(true) }, 10)
+        section("Everything comes around in"); page.put(pills(listOf(7, 15, 30, 60), every, { t("{0} days", it) }) { p.setQuran("every", "$it"); draw(true) }, 10)
         section("Three kinds of revising", "How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.")
         val new = listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(", ")
         page.put(item("New, today", new.ifEmpty { "Set where you are" }, ink) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 8)
@@ -201,7 +203,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     private fun edit(t: String, vararg fields: Pair<String, String>) = s.show {
         put(a.title(t, ink, 22f), 18)
-        val v = fields.map { (k, hint) -> put(a.label(hint, 15f, ink.soft, MEDIUM), 16); k to a.field(App.prefs.quran(k), "").apply { contentDescription = hint; if (k == "page") inputType = InputType.TYPE_CLASS_NUMBER }.also { put(it, 6) } }
+        val v = fields.map { (k, hint) -> put(a.label(hint, 15f, ink.soft, MEDIUM), 16); k to a.field(App.prefs.quran(k), "").apply { contentDescription = t(hint); if (k == "page") inputType = InputType.TYPE_CLASS_NUMBER }.also { put(it, 6) } }
         put(a.button("Save", ink, true) { v.forEach { (k, f) -> val x = f.text.toString().trim(); App.prefs.setQuran(k, if (k == "page") x.toIntOrNull()?.coerceIn(1, Khatmah.PAGES)?.toString() ?: "" else x) }; s.close(); a.draw(true) }, 22)
         put(a.button("Cancel", ink, false) { s.close() }, 10)
     }
@@ -209,7 +211,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private fun finishBy() {
         val d = today; fun set(x: LocalDate?) { App.prefs.setQuran("by", x?.toString() ?: ""); a.draw(true) }
         val h = Hijri.of(d, App.prefs.hijriShift); val end = (0L..400L).map { d.plusDays(it) }.first { x -> Hijri.of(x, App.prefs.hijriShift).let { it.m == 10 && it.d == 1 } }.minusDays(1)
-        val at = App.prefs.quran("page").toIntOrNull() ?: 1; fun pace(x: LocalDate) = Khatmah.perDay(at, d, x)?.let { String.format(Locale.US, "%.1f pages a day", it) } ?: ""
+        val at = App.prefs.quran("page").toIntOrNull() ?: 1; fun pace(x: LocalDate) = Khatmah.perDay(at, d, x)?.let { t("{0} pages a day", String.format(Locale.US, "%.1f", it)) } ?: ""
         s.list("Finish by when?", rows = listOf(
             Sheets.Row(if (h.ramadan) "The end of this Ramadan" else "The end of next Ramadan", pace(end), R.drawable.ic_moon, c(7)) { set(end) }, Sheets.Row("In 30 days", pace(d.plusDays(30)), R.drawable.ic_calendar, c(1)) { set(d.plusDays(30)) }, Sheets.Row("In 3 months", pace(d.plusMonths(3)), R.drawable.ic_calendar, c(3)) { set(d.plusMonths(3)) },
             Sheets.Row("Another date", "", R.drawable.ic_calendar, c(4)) { val x = d.plusDays(60); DatePickerDialog(a, { _, y, m, n -> set(LocalDate.of(y, m + 1, n)) }, x.year, x.monthValue - 1, x.dayOfMonth).show() },
@@ -224,8 +226,8 @@ internal class ZawiyaPage(private val a: MainActivity) {
             setOnClickListener { s.show {
                 put(title(f, ink, 24f), 18)
                 turns.forEach { t -> put(col {
-                    put(label("${t.name}, surah ${t.surah}", 17f, ink.text, BOLD)); put(small(t.why, ink), 2); put(arabic(t.ar, ink.text, 24f), 10); put(label(t.en, 15f, ink.soft), 6)
-                    put(label("${t.verse}. ${t.note}", 13.5f, if (t.firm) ink.gold else ink.soft, MEDIUM), 4)
+                    put(label(t("{0}, surah {1}", t.name, t.surah), 17f, ink.text, BOLD)); put(small(t.why, ink), 2); put(arabic(t.ar, ink.text, 24f), 10); put(label(t.en, 15f, ink.soft), 6)
+                    put(label(t("{0}. {1}", t.verse, t.note), 13.5f, if (t.firm) ink.gold else ink.soft, MEDIUM), 4)
                 }, 22) }
                 put(small(Hearts.CARE, ink), 22); put(button("Close", ink, false) { s.close() }, 16)
             } }
@@ -248,25 +250,25 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val now = all.filter { !it.friday || d.dayOfWeek.value == 5 }
         if (all.isEmpty()) page.put(body("None yet. Add one that’s small enough for your worst day.", ink), 22)
         for (m in now) page.put(card(ink) {
-            setPadding(dp(8), dp(10), dp(16), dp(16)); val (n, dots) = Engine.consistency(m.id, d); val lived = dots.count { it != null }
+            setPaddingRelative(dp(8), dp(10), dp(16), dp(16)); val (n, dots) = Engine.consistency(m.id, d); val lived = dots.count { it != null }
             put(row {
-                put(TickView(this@with, ink.gold, ink.edge, m.id in kept).apply { contentDescription = m.title; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONFIRM); Engine.keep(d, m.id, if (m.id in kept) null else "done"); draw(true) } }, 0, dp(48), dp(48))
-                put(col { put(label(m.title, 17f, ink.text, MEDIUM)); put(small("${m.seg?.label ?: "Any time"}, ${m.minutes} min", ink), 1) }, 4, 0, WRAP, 1f)
-                put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = "Change ${m.title}"; background = press(); setOnClickListener { change(m) }; put(icon(R.drawable.ic_gear, ink.soft, 20), 0, dp(20), dp(20)) }, 4, dp(48), dp(48))
+                put(TickView(this@with, ink.gold, ink.edge, m.id in kept).apply { contentDescription = t(m.title); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONFIRM); Engine.keep(d, m.id, if (m.id in kept) null else "done"); draw(true) } }, 0, dp(48), dp(48))
+                put(col { put(label(m.title, 17f, ink.text, MEDIUM)); put(small(t("{0}, {1} min", m.seg?.label ?: "Any time", m.minutes), ink), 1) }, 4, 0, WRAP, 1f)
+                put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Change {0}", m.title); background = press(); setOnClickListener { change(m) }; put(icon(R.drawable.ic_gear, ink.soft, 20), 0, dp(20), dp(20)) }, 4, dp(48), dp(48))
             })
-            put(DotsView(this@with, dots).apply { contentDescription = "Kept $n of the last ${Reports.plural(lived, "day")}"; setPadding(dp(8), 0, 0, 0) }, 8, FILL, dp(12)); put(small("Kept $n of the last ${Reports.plural(lived, "day")}", ink).apply { setPadding(dp(8), 0, 0, 0) }, 6)
+            put(DotsView(this@with, dots).apply { contentDescription = t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")); setPaddingRelative(dp(8), 0, 0, 0) }, 8, FILL, dp(12)); put(small(t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")), ink).apply { setPaddingRelative(dp(8), 0, 0, 0) }, 6)
         }, 12)
-        val later = all.filter { it.friday && d.dayOfWeek.value != 5 }; if (later.isNotEmpty()) page.put(small("On Fridays: ${later.joinToString(" and ") { it.title }}.", ink), 14)
+        val later = all.filter { it.friday && d.dayOfWeek.value != 5 }; if (later.isNotEmpty()) page.put(small(t("On Fridays: {0}.", later.joinToString(t(" and ")) { it.title }), ink), 14)
         page.put(button("Add one from his day", ink, true) { pick() }, 22); page.put(button("Add my own", ink, false) { own() }, 10)
     }
 
     private fun change(m: Item) = s.list(m.title, m.about, listOf(
-        Sheets.Row("Remove it", "The days you kept stay yours", R.drawable.ic_broom, c(6)) { val was = App.prefs.minimums; App.prefs.minimums = was.filter { it.id != m.id }; a.draw(true); s.say("${m.title} is off your habits.", "Undo") { App.prefs.minimums = was; a.draw(true) } }),
+        Sheets.Row("Remove it", "The days you kept stay yours", R.drawable.ic_broom, c(6)) { val was = App.prefs.minimums; App.prefs.minimums = was.filter { it.id != m.id }; a.draw(true); s.say(t("{0} is off your habits.", m.title), "Undo") { App.prefs.minimums = was; a.draw(true) } }),
         more = Texts.library[m.id]?.let { x -> { put(a.col { saying(x, ink) }, 16) } })
 
-    private fun addHabit(i: Item) { App.prefs.minimums = App.prefs.minimums + i; if (App.prefs.minimumsFrom.isEmpty()) App.prefs.minimumsFrom = today.toString(); a.draw(true); s.say("${i.title} is on your day now.") }
+    private fun addHabit(i: Item) { App.prefs.minimums = App.prefs.minimums + i; if (App.prefs.minimumsFrom.isEmpty()) App.prefs.minimumsFrom = today.toString(); a.draw(true); s.say(t("{0} is on your day now.", i.title)) }
 
-    private fun pick() { val mine = App.prefs.minimums.map { it.id }; s.list("From his day", "All optional.", Library.all.filter { it.id !in mine && it.id !in Engine.off() }.map { i -> Sheets.Row(i.title, "${if (i.friday) "Fridays" else i.seg?.label ?: "Any time"}, ${i.minutes} min. ${i.about}", R.drawable.ic_add, c(3)) { addHabit(i) } }) }
+    private fun pick() { val mine = App.prefs.minimums.map { it.id }; s.list("From his day", "All optional.", Library.all.filter { it.id !in mine && it.id !in Engine.off() }.map { i -> Sheets.Row(i.title, t("{0}, {1} min. {2}", if (i.friday) "Fridays" else i.seg?.label ?: "Any time", i.minutes, i.about), R.drawable.ic_add, c(3)) { addHabit(i) } }) }
 
     private fun own() {
         val name = a.field("", "Like witr before sleep"); var seg: Seg? = null; var mins = 10
@@ -287,7 +289,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private fun library(): Unit = with(a) {
         head("Library", "What your day is built on, in Arabic and English, with where each one is from.")
         val icons = mapOf("The prayers" to R.drawable.ic_prayers, "The morning" to R.drawable.ic_day, "The evening and night" to R.drawable.ic_moon, "Quran" to R.drawable.ic_quran, "Friday" to R.drawable.ic_zawiya, "Ramadan" to R.drawable.ic_moon, "Fasting" to R.drawable.ic_heart, "Food" to R.drawable.ic_heart, "Travel" to R.drawable.ic_plane)
-        page.put(card(ink) { setPadding(dp(18), dp(4), dp(18), dp(4)); Texts.behind.forEachIndexed { i, (t, l) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val k = listOf(0, 4, 7, 3, 1, 5, 6, 2)[i % 8]; put(item(t, "${l.take(2).joinToString(", ") { it.first }}${if (l.size > 2) ", and ${l.size - 2} more" else ""}", ink, DoorIcon(this@with, icons[t] ?: R.drawable.ic_library, c(k), if (k == 2 || k == 6) WHITE else INK, 46)) { open("library $t") }) } }, 20)
+        page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); Texts.behind.forEachIndexed { i, (t, l) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val k = listOf(0, 4, 7, 3, 1, 5, 6, 2)[i % 8]; put(item(t, "${l.take(2).joinToString(", ") { it.first }}${if (l.size > 2) t(", and {0} more", l.size - 2) else ""}", ink, DoorIcon(this@with, icons[t] ?: R.drawable.ic_library, c(k), if (k == 2 || k == 6) WHITE else INK, 46)) { open("library $t") }) } }, 20)
         page.put(small("Each one is quoted from the collection named under it. Have a scholar you trust look them over before you teach from them.", ink), 14)
     }
 
@@ -295,7 +297,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         head(x.first)
         x.second.forEachIndexed { i, (t, y) -> page.put(col { put(label(t, 18f, ink.text, BOLD)); put(col { saying(y, ink) }, 10) }, if (i == 0) 24 else 22); if (i < x.second.lastIndex) page.put(View(this), 22, FILL, dp(1)).setBackgroundColor(ink.line) }
         val mine = App.prefs.minimums.map { it.id }; val segs = mapOf("The morning" to listOf("adhkar-am", "duha", "qaylulah"), "The evening and night" to listOf("dua-asr", "adhkar-pm"), "Quran" to listOf("tilawah", "hifz", "murajaah"), "Friday" to listOf("kahf", "salawat"))[x.first] ?: return@with
-        section("Make it a habit"); segs.mapNotNull(Library::get).forEach { i -> page.put(item(i.title, if (i.id in mine) "On your day" else "${i.minutes} min", ink, null, if (i.id in mine) icon(R.drawable.ic_check, ink.gold, 22) else link("Add", ink) { addHabit(i) }), 2) }
+        section("Make it a habit"); segs.mapNotNull(Library::get).forEach { i -> page.put(item(i.title, if (i.id in mine) "On your day" else t("{0} min", i.minutes), ink, null, if (i.id in mine) icon(R.drawable.ic_check, ink.gold, 22) else link("Add", ink) { addHabit(i) }), 2) }
     }
 
     // ---- looking back ----
@@ -306,12 +308,12 @@ internal class ZawiyaPage(private val a: MainActivity) {
         head("Look back", "Only on this phone.")
         page.put(col { saying(Texts.account, ink) }, 20)
         page.put(card(ink) {
-            setPadding(dp(18), dp(6), dp(18), dp(6))
+            setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
             fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM), 12, WRAP) }) }
-            if (excused) n("Prayers", "Not these days", true) else n("Prayers", "${pr.size} of 5${pr.count { it.value.how == "mosque" }.let { if (it > 0) ", $it at the masjid" else "" }}", true)
-            if (mins.isNotEmpty()) n("Habits", "${mins.count { it.id in kept }} of ${mins.size}")
-            n("Quran", Engine.pagesToday(d).let { "${it.first} of ${Reports.plural(it.second, "page")}" }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))
-            val ex = App.store.exits(Engine.day()); if (ex > 0) n("Emergency exit", if (ex == 1) "Once" else "$ex times")
+            if (excused) n("Prayers", "Not these days", true) else n("Prayers", t("{0} of 5{1}", pr.size, pr.count { it.value.how == "mosque" }.let { if (it > 0) t(", {0} at the masjid", it) else "" }), true)
+            if (mins.isNotEmpty()) n("Habits", t("{0} of {1}", mins.count { it.id in kept }, mins.size))
+            n("Quran", Engine.pagesToday(d).let { t("{0} of {1}", it.first, Reports.plural(it.second, "page")) }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))
+            val ex = App.store.exits(Engine.day()); if (ex > 0) n("Emergency exit", if (ex == 1) "Once" else t("{0} times", ex))
         }, 24)
         if (App.store.exits(Engine.day()) > 0) page.put(small("An exit takes nothing away from what you kept. It’s here so you can be honest with yourself.", ink), 8)
         val was = App.store.reflection(day)
@@ -321,7 +323,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         f.addTextChangedListener(object : android.text.TextWatcher { override fun afterTextChanged(e: android.text.Editable) { draft = day to e.toString() }; override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = Unit; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = Unit })
         page.put(button("Keep it", ink, true) { App.store.reflect(day, f.text.toString().trim()); draft = null; (getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).hideSoftInputFromWindow(f.windowToken, 0); draw(true); s.say("Kept.") }, 12)
         val old = App.store.reflections().filter { it.first != day }
-        if (old.isNotEmpty()) { section("Before"); old.forEach { (x, w) -> page.put(label(LocalDate.parse(x).format(MainActivity.LONG), 14f, ink.gold, MEDIUM), 16); page.put(label(w, 16f, ink.text), 3) } }
+        if (old.isNotEmpty()) { section("Before"); old.forEach { (x, w) -> page.put(label(Say.long(LocalDate.parse(x)), 14f, ink.gold, MEDIUM), 16); page.put(label(w, 16f, ink.text), 3) } }
     }
 
     private var draft: Pair<String, String>? = null
@@ -329,7 +331,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private fun nights(): Unit = with(a) {
         val all = Engine.nights(28); head("Nights", "Each day is a star with eight points. Every part of it you keep lights one up.")
         page.put(NightsView(this, all), 24)
-        val lit = all.filterNotNull(); page.put(label(if (lit.isEmpty()) "Your first star starts today." else "${lit.count { it.size == 8 }} full, ${lit.sumOf { it.size }} points lit in ${Reports.plural(lit.size, "day")}", 16f, ink.text, MEDIUM), 16)
+        val lit = all.filterNotNull(); page.put(label(if (lit.isEmpty()) "Your first star starts today." else t("{0} full, {1} points lit in {2}", lit.count { it.size == 8 }, lit.sumOf { it.size }, Reports.plural(lit.size, "day")), 16f, ink.text, MEDIUM), 16)
         val why = listOf("Prayed", "Read, memorized or revised", "Prayed", "Finished something", "Prayed", "Prayed", "Time with your family", "Prayed")
         page.put(col { POINTS.forEachIndexed { i, (n, k) -> put(row { minimumHeight = dp(40); put(View(this@with).apply { background = box(k, 0, 7) }, 0, dp(14), dp(14)); put(label(n, 15.5f, ink.text, MEDIUM), 12, dp(92)); put(label(why[i], 15f, ink.soft), 0, 0, WRAP, 1f) }) } }, 18)
         page.put(small("Family lights up when you tick family time on your day.", ink), 10)
@@ -339,7 +341,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     private fun addons(): Unit = with(a) {
         val p = App.prefs; head("Add-ons", "Extras you can turn on or leave off. The day works without any of them.")
-        fun box(f: LinearLayout.() -> Unit) = page.put(card(ink) { setPadding(dp(18), dp(4), dp(18), dp(4)); f() }, 14)
+        fun box(f: LinearLayout.() -> Unit) = page.put(card(ink) { setPaddingRelative(dp(18), dp(4), dp(18), dp(4)); f() }, 14)
         section("Places and focus", top = 26)
         box {
             put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(", ") { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }); put(rule(ink), 0, FILL, dp(1))
@@ -351,9 +353,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
             put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { p.fridayOn = it }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { p.ramadanOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with) }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { p.wuduOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) })
-            if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) "${it / 60} h" else "$it min" }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); setPadding(0, 0, 0, dp(14)) })
+            if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); setPaddingRelative(0, 0, 0, dp(14)) })
             put(rule(ink), 0, FILL, dp(1)); put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { p.makeUps = it; draw(true) })
-            if (Engine.makeUpsOn()) put(item("Open make ups", "${whole.format(Engine.owed().values.sum())} left", ink) { open("makeups") })
+            if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
         }
         section("For women")
         box {
@@ -364,8 +366,8 @@ internal class ZawiyaPage(private val a: MainActivity) {
             })
             if (p.restOn) {
                 put(rule(ink), 0, FILL, dp(1))
-                put(switch("I’m not praying these days", if (Engine.resting) "Since ${Engine.date(p.restFrom).format(MainActivity.SHORT)}. Turn it off when you’re praying again" else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting) { Engine.setRest(it); draw(true) })
-                put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { setPadding(0, dp(4), 0, dp(14)) })
+                put(switch("I’m not praying these days", if (Engine.resting) t("Since {0}. Turn it off when you’re praying again", Say.short(Engine.date(p.restFrom))) else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting) { Engine.setRest(it); draw(true) })
+                put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { setPaddingRelative(0, dp(4), 0, dp(14)) })
             }
         }
         section("At home"); box { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) }
@@ -378,12 +380,12 @@ internal class ZawiyaPage(private val a: MainActivity) {
         if (left.isEmpty() || total == 0 && App.prefs.owedFrom.isEmpty()) {
             page.put(card(ink) { put(label("How many are there?", 19f, ink.text, BOLD)); put(small("An honest estimate is enough. You can change it any time.", ink), 4); put(button("Work it out", ink, true) { estimate() }, 16); if (App.prefs.unloadAt != 0L) put(button("Bring it from Unload", ink, false) { fromUnload() }, 10) }, 22); return@with
         }
-        page.put(label(whole.format(total), 46f, ink.text, BOLD), 20); page.put(label("left. ${if (done.values.sum() == 0) "None yet today" else "${done.values.sum()} today"}", 16f, ink.soft))
+        page.put(label(whole.number(total), 46f, ink.text, BOLD), 20); page.put(label(t("left. {0}", if (done.values.sum() == 0) "None yet today" else t("{0} today", done.values.sum())), 16f, ink.soft))
         val days = (29 downTo 0).map { App.store.qada(today.minusDays(it.toLong()).toString()).values.sum() }; val per = days.sum() / 30.0
-        if (total > 0) page.put(small(if (per < .5) "With one after each prayer, you’d finish around ${today.plusDays((left.values.max()).toLong()).format(MONTH)}." else "At your pace, ${String.format(Locale.US, "%.0f", per)} a day, you’d finish around ${today.plusDays((total / per).toLong()).format(MONTH)}.", ink), 6)
-        page.put(card(ink) { setPadding(dp(18), dp(6), dp(12), dp(6)); left.entries.forEachIndexed { i, (x, n) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(66)
-            put(col { put(label(x.label, 17f, ink.text, MEDIUM)); put(small("${whole.format(n)} left", ink), 1) }, 0, 0, WRAP, 1f)
-            put(stepper("${x.label} make ups prayed today", "${done[x.id] ?: 0}", ink, if ((done[x.id] ?: 0) > 0) ({ Engine.giveBack(x); draw(true) }) else null, if (n > 0) ({ Engine.madeUp(x); draw(true) }) else null), 8, WRAP) }) } }, 20)
+        if (total > 0) page.put(small(if (per < .5) t("With one after each prayer, you’d finish around {0}.", Say.month(today.plusDays((left.values.max()).toLong()))) else t("At your pace, {0} a day, you’d finish around {1}.", String.format(Locale.US, "%.0f", per), Say.month(today.plusDays((total / per).toLong()))), ink), 6)
+        page.put(card(ink) { setPaddingRelative(dp(18), dp(6), dp(12), dp(6)); left.entries.forEachIndexed { i, (x, n) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(66)
+            put(col { put(label(x.label, 17f, ink.text, MEDIUM)); put(small(t("{0} left", whole.number(n)), ink), 1) }, 0, 0, WRAP, 1f)
+            put(stepper(t("{0} make ups prayed today", x.label), "${done[x.id] ?: 0}", ink, if ((done[x.id] ?: 0) > 0) ({ Engine.giveBack(x); draw(true) }) else null, if (n > 0) ({ Engine.madeUp(x); draw(true) }) else null), 8, WRAP) }) } }, 20)
         page.put(small("The number between the buttons is how many you made up today.", ink), 8)
         page.put(col { saying(Texts.steady, ink) }, 24); page.put(link("Change how many are left", ink) { estimate() }, 14, WRAP)
     }
@@ -395,7 +397,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             fun n() = Math.round(y * 365.25 + m * 30.4).toInt()
             fun fill() { b.removeAllViews(); with(b) {
                 put(a.row { put(a.label("Years", 16f, ink.text), 0, 0, WRAP, 1f); put(a.stepper("years", "$y", ink, if (y > 0) ({ y--; fill() }) else null) { y++; fill() }, 0, WRAP) }); put(a.row { put(a.label("Months", 16f, ink.text), 0, 0, WRAP, 1f); put(a.stepper("months", "$m", ink, if (m > 0) ({ m--; fill() }) else null, if (m < 11) ({ m++; fill() }) else null), 0, WRAP) }, 10)
-                put(a.label("${whole.format(n())} of each, ${whole.format(n() * 5)} in all", 17f, ink.gold, MEDIUM), 14)
+                put(a.label(t("{0} of each, {1} in all", whole.number(n()), whole.number(n() * 5)), 17f, ink.gold, MEDIUM), 14)
             } }
             fill(); put(a.button("Set them all", ink, true) { val k = n(); Prayer.entries.forEach { Engine.setLeft(it, k) }; App.prefs.makeUps = true; s.close(); a.draw(true) }, 20)
             put(a.button("Set them one by one", ink, false) { each5() }, 10); put(a.button("Cancel", ink, false) { s.close() }, 10)
@@ -406,12 +408,11 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val now = Engine.owed()
         s.show {
             put(a.title("How many are left?", ink, 22f), 18)
-            val v = Prayer.entries.map { p -> val f = a.field("${now[p] ?: 0}", p.label).apply { inputType = InputType.TYPE_CLASS_NUMBER; contentDescription = p.label }; put(a.row { put(a.label(p.label, 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f); put(f, 12, a.dp(140)) }, 10); p to f }
+            val v = Prayer.entries.map { p -> val f = a.field("${now[p] ?: 0}", p.label).apply { inputType = InputType.TYPE_CLASS_NUMBER; contentDescription = t(p.label) }; put(a.row { put(a.label(p.label, 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f); put(f, 12, a.dp(140)) }, 10); p to f }
             put(a.button("Save", ink, true) { v.forEach { (p, f) -> f.text.toString().trim().toIntOrNull()?.let { Engine.setLeft(p, it.coerceIn(0, 99_999)) } }; App.prefs.makeUps = true; s.close(); a.draw(true) }, 20); put(a.button("Cancel", ink, false) { s.close() }, 10)
         }
     }
 
-    private companion object { val MONTH: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US) }
 }
 
 /** Thirty doorways, one for each juz: empty, half lit while he works on it, and full once he knows it. */
@@ -420,7 +421,7 @@ class JuzView(c: Context, private val map: String, private val tap: (Int) -> Uni
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path(); private val cols = 6
     init {
         setWillNotDraw(false)
-        for (n in 1..30) addView(View(c).apply { isClickable = true; isFocusable = true; background = press(); contentDescription = "Juz $n, ${when (map[n - 1]) { '#' -> "memorized"; '-' -> "working on it"; else -> "not yet" }}"; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); tap(n) } })
+        for (n in 1..30) addView(View(c).apply { isClickable = true; isFocusable = true; background = press(); contentDescription = t("Juz {0}, {1}", n, when (map[n - 1]) { '#' -> "memorized"; '-' -> "working on it"; else -> "not yet" }); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); tap(n) } })
     }
     private val rowH get() = context.dp(64)
     override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(MeasureSpec.getSize(w), rowH * 5)
@@ -460,7 +461,7 @@ class QiblaView(c: Context, private val bearing: Double, lat: Double, lng: Doubl
     private val off = GeomagneticField(lat.toFloat(), lng.toFloat(), 0f, System.currentTimeMillis()).declination
     private var north = 0f; private var near = false; private val m = FloatArray(9); private val o = FloatArray(3)
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path(); private val kaaba = c.getDrawable(R.drawable.ic_kaaba)!!.mutate()
-    init { contentDescription = "Compass. The qibla is ${Math.round(bearing)} degrees from north" }
+    init { contentDescription = t("Compass. The qibla is {0} degrees from north", Math.round(bearing)) }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); sensor?.let { sm.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) } }
     override fun onDetachedFromWindow() { super.onDetachedFromWindow(); sm.unregisterListener(this) }
     override fun onAccuracyChanged(s: Sensor?, a: Int) = Unit

@@ -34,6 +34,7 @@ import com.samisalah.zawiya.core.ScrollDetector
 import com.samisalah.zawiya.core.Sites
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.StrictPages
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.ui.AskActivity
 import com.samisalah.zawiya.ui.LockView
 
@@ -309,13 +310,13 @@ class GuardService : AccessibilityService(), LockView.Host {
     }
 
     private fun home() = performGlobalAction(GLOBAL_ACTION_HOME)
-    private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_LONG).show()
+    private fun toast(s: String) = Toast.makeText(this, t(s), Toast.LENGTH_LONG).show()
 
     // LockView.Host
     override fun changed() = check()
 
     override fun openAllowed(which: Apps.Tool, to: Spot?) {
-        val i = Apps.intent(this, which, to) ?: return toast("Pick your ${which.label} app in Zawiya, under Apps.")
+        val i = Apps.intent(this, which, to) ?: return toast(t("Pick your {0} app in Zawiya, under Apps.", which.label))
         graceUntil = App.now() + 2500
         hide()
         try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { toast("Couldn’t open that app.") }
@@ -345,7 +346,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         val away = (Engine.lock() as? Lock.Away)?.due
         if (away != null) {
             Location.distanceBetween(l.latitude, l.longitude, away.spot.lat, away.spot.lng, out); metres = out[0]
-            if (out[0] <= away.spot.radiusM + minOf(l.accuracy, 50f)) { Engine.went(away, "there"); toast("You’re at ${away.spot.name}. Your phone is open.") }
+            if (out[0] <= away.spot.radiusM + minOf(l.accuracy, 50f)) { Engine.went(away, "there"); toast(t("You’re at {0}. Your phone is open.", away.spot.name)) }
             check(); return
         }
         val near = App.prefs.masajid.map { m ->
@@ -355,7 +356,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         val g = (Engine.lock() as? Lock.Prayer)?.gate as? Gate.GoToMasjid ?: return
         if (near.second <= near.first.radiusM + minOf(l.accuracy, 50f)) {
             Engine.arrived(g.slot)
-            toast("You’re at ${near.first.name}. May Allah accept it.")
+            toast(t("You’re at {0}. May Allah accept it.", near.first.name))
             check()
         } else check()
     }

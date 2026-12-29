@@ -7,7 +7,7 @@ import java.time.temporal.ChronoField
 
 /** A date on the Umm al-Qura calendar. A local moon sighting can differ by a day, so it can be shifted. */
 data class Hijri(val y: Int, val m: Int, val d: Int) {
-    val label: String get() = "$d ${MONTHS[m - 1]} $y"
+    val label: String get() = t("{0} {1} {2}", d, MONTHS[m - 1], y)
     val ramadan: Boolean get() = m == 9
     /** The day of Eid itself. */
     val eid: Boolean get() = (m == 10 && d == 1) || (m == 12 && d == 10)
@@ -48,8 +48,8 @@ object Islamic {
         h.m == 12 && h.d == 9 -> "Day of Arafah"
         h.m == 12 && h.d < 9 -> "The first ten days of Dhul Hijjah"
         h.m == 1 && h.d == 10 -> "Ashura"
-        h.ramadan && h.d >= 20 -> "The last ten nights. Tonight is night ${h.d + 1}" + if ((h.d + 1) % 2 == 1) ", an odd one" else ""
-        h.ramadan -> "Ramadan, day ${h.d}"
+        h.ramadan && h.d >= 20 -> t("The last ten nights. Tonight is night {0}", h.d + 1) + if ((h.d + 1) % 2 == 1) t(", an odd one") else ""
+        h.ramadan -> t("Ramadan, day {0}", h.d)
         else -> null
     }
 }

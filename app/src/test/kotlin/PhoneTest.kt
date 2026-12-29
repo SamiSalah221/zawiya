@@ -11,6 +11,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Block
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.Kind
+import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.LockIn
 import com.samisalah.zawiya.core.Method
 import com.samisalah.zawiya.core.Plan
@@ -23,6 +24,7 @@ import com.samisalah.zawiya.core.Adhkar
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.Update
 import com.samisalah.zawiya.core.Why
+import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.data.Link
 import com.samisalah.zawiya.data.Masjid
 import com.samisalah.zawiya.data.Store
@@ -75,7 +77,7 @@ class PhoneTest {
         for (p in listOf("fajr", "dhuhr")) pray("2026-12-29/$p")
     }
 
-    @After fun tearDown() { App.fixedNow = null; Engine.live = null; Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget() }
+    @After fun tearDown() { App.app.speak(Lang.EN); App.fixedNow = null; Engine.live = null; Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget() }
 
     private fun at(s: String) { App.fixedNow = t(s); Engine.tripsChanged() }
     private fun pray(k: String, how: String = "mosque") = App.store.putPrayer(k, Rec(if (how == "mosque") Plan.MASJID else Plan.HOME, doneAt = App.now(), how = how))
@@ -502,6 +504,22 @@ class PhoneTest {
         App.prefs.strict = true; Engine.askRelease(); assertFalse(Engine.releaseReady())
         at("2026-12-30T13:59"); assertFalse(Engine.releaseReady()); at("2026-12-30T14:00"); assertTrue(Engine.releaseReady())
         Engine.release(); assertFalse(App.prefs.strict)
+    }
+
+    // ---- languages ----
+
+    /** The main screens and the closed phone in every other language, with a picture of each. */
+    @Test fun languages() {
+        classes()
+        for (l in Lang.entries.drop(1)) {
+            App.app.speak(l); assertEquals(l, Words.lang); at("2026-12-29T14:00"); Engine.timesChanged()
+            val a = main(); assertEquals(if (l.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR, find(a.window.decorView) { it is android.widget.ScrollView }!!.layoutDirection)
+            shot(a, "${l.id}_day", 2f); shot(main(MainActivity.ZAWIYA), "${l.id}_zawiya", 1.6f); shot(main(MainActivity.PHONE), "${l.id}_phone"); shot(main(MainActivity.APPS), "${l.id}_apps", 2f)
+            shot(main(MainActivity.ZAWIYA, "adhkar after"), "${l.id}_adhkar", 1.6f); shot(main(MainActivity.APPS, "masjid"), "${l.id}_masjid", 1.6f); shot(main(MainActivity.APPS, "language"), "${l.id}_language")
+            at("2026-12-29T15:12"); lockShot("${l.id}_lock"); App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:25"); lockShot("${l.id}_oath"); App.store.putPrayer("2026-12-29/asr", Rec())
+        }
+        // a picked language is remembered by Android, and going back to the phone's own works
+        App.app.pick(Lang.TR); assertEquals(Lang.TR, App.app.picked); App.app.pick(null); assertNull(App.app.picked); assertEquals(Lang.EN, Words.lang)
     }
 
     @Test fun theWidget() { classes(); val v = NextWidget.view(App.app).apply(App.app, android.widget.FrameLayout(App.app)); assertTrue(texts(v).any { it.startsWith("Asr, 3:") }) }

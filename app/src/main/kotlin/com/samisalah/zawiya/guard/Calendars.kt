@@ -11,6 +11,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Event
 import com.samisalah.zawiya.core.HOUR
 import com.samisalah.zawiya.core.Ical
+import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.data.Link
 import java.io.File
 import java.net.HttpURLConnection
@@ -127,7 +128,7 @@ object Calendars {
                 val name = l.name.ifEmpty { Ical.name(text) ?: URL(l.url).host }
                 val ok = l.copy(name = name, at = System.currentTimeMillis(), error = "")
                 App.prefs.links = if (new) App.prefs.links + ok else App.prefs.links.map { if (it.id == l.id) ok.copy(on = it.on) else it }
-                forget(); done("$name is in.")
+                forget(); done(t("{0} is in.", name))
             }
         }
     }
@@ -136,7 +137,7 @@ object Calendars {
         val c = URL(url).openConnection() as HttpURLConnection
         try {
             c.connectTimeout = 15_000; c.readTimeout = 30_000
-            check(c.responseCode == 200) { "It answered ${c.responseCode}. Check the link" }
+            check(c.responseCode == 200) { t("It answered {0}. Check the link", c.responseCode) }
             val b = c.inputStream.use { it.readNBytes(LIMIT + 1) }
             check(b.size <= LIMIT) { "That calendar is too big" }
             return b.toString(Charsets.UTF_8).also { check(Ical.isCalendar(it)) { "That link isn’t a calendar. Look for one ending in .ics" } }
