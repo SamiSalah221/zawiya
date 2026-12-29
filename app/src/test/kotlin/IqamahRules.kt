@@ -21,6 +21,7 @@ fun iqamahRules(tt: Timetable) {
     eq(hm(own[1].iqamahs[0]) to own[1].estimated, "13:30" to false, "set by hand"); eq(own[2].iqamahs[0] - own[2].adhan, 25 * MIN, "minutes by hand"); eq(own[0].estimated, true, "the rest is a guess")
     eq(listOf("13:00", "+7", "", "x").map { IqRule.of(it)?.toString() }, listOf("13:00", "+7", null, null), "kept and read back")
     eq(Timetable(emptyMap(), listOf(at("12:30"))).day(day("2027-01-01"), Z, LAT, LNG, true, jumuahAt = listOf(at("13:15")))[1].iqamahs.map(::hm), listOf("13:15"), "khutbahs set by hand come first")
+    eq(tt.day(day("2026-12-29"), Z, LAT, LNG, true, mine = mine).map { hm(it.iqamahs[0]) }.take(3), listOf("06:30", "13:30", "15:36"), "what he set himself comes before a timetable")
     // ---- moving ----
     val a = tt.rows
     eq(Iqamah.moves(a, day("2027-01-14")).map { "${it.prayer.id} ${it.from} ${it.to}" }, listOf("isha 19:00 19:15"), "Isha moves"); eq(Iqamah.moves(a, day("2027-01-13")), emptyList<Iqamah.Move>(), "Maghrib following the sunset isn't a move")

@@ -132,7 +132,7 @@ class LockTest : Phone() {
     @Test fun tryingTheAdhan() {
         shadowOf(App.app as android.app.Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         val a = main(MainActivity.APPS, "try"); shot(a, "96_try", 1.4f); a.press("Play the adhan now"); assertEquals("Zawiya sounds like this when a prayer comes in.", said()["This is a test"]); assertEquals("the real one's channel", "adhan", shadowOf(real).allNotifications.first { it.extras.getString("android.title") == "This is a test" }.channelId); assertEquals("a test isn't written down", 0, Calls.log().size)
-        assertTrue(main(MainActivity.APPS, "setup").shows("Test the adhan and the lock")); assertTrue(main(MainActivity.APPS, "day").shows("Test the adhan and the lock"))
+        assertTrue(main(MainActivity.APPS, "setup").shows("Test the adhan and the lock")); assertTrue(main(MainActivity.APPS, "adhan").shows("Test the adhan and the lock"))
     }
 
     @Test fun tryingTheLock() {

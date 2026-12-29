@@ -95,8 +95,9 @@ class Timetable(val rows: Map<LocalDate, Row>, val jumuah: List<LocalTime>) {
         val ends = listOf(sunrise, a[2], a[3], a[4], nextFajr); val odd = HashSet<Int>()
         val iq: List<List<Long>> = when {
             !nearMasjid -> List(5) { emptyList() }
-            // the newest thing the masjid said, unless the adhan has caught up with it
-            row != null -> row.iqamah.mapIndexed { i, t -> at(date, t, zone).let { x -> if (x >= a[i] + Iqamah.LEAST * MIN || i == 3 && x >= a[i]) x else { odd += i; Iqamah.step(a[i], i) } }.let(::listOf) }
+            // what someone set himself, then the newest thing the masjid said, unless the adhan has caught up with it
+            row != null -> row.iqamah.mapIndexed { i, t -> val own = mine.getOrNull(i); if (own != null) return@mapIndexed Iqamah.on(own, i, a[i], ends[i], date, zone).let { (x, off) -> if (off) odd += i; listOf(x) }
+                at(date, t, zone).let { x -> if (x >= a[i] + Iqamah.LEAST * MIN || i == 3 && x >= a[i]) x else { odd += i; Iqamah.step(a[i], i) } }.let(::listOf) }
             else -> a.mapIndexed { i, t -> val r = mine.getOrNull(i) ?: rules?.get(i)
                 if (r == null) listOf(roundTo5(t + gaps[i] * MIN, i)) else Iqamah.on(r, i, t, ends[i], date, zone).let { (x, off) -> if (off) odd += i; listOf(x) } }
         }
