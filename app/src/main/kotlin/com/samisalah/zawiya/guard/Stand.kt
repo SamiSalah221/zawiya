@@ -176,6 +176,7 @@ object Stand {
     private val carried = object : TriggerEventListener() { override fun onTrigger(e: TriggerEvent) { armed = null; main.post { handled() } } }
     private var armed: Sensor? = null
     private fun dark() {
+        rest?.let { set(it.slept(App.now())) }
         if (armed != null || rest?.phase != Rest.Phase.RESTING) return
         val s = sensors?.getDefaultSensor(Sensor.TYPE_MOTION_DETECT, true) ?: sensors?.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION) ?: return
         if (runCatching { sensors?.requestTriggerSensor(carried, s) }.getOrNull() == true) armed = s

@@ -82,6 +82,9 @@ data class Rest(
     /** The sticker was read again, or the button tapped again, while it's already going. */
     fun again(now: Long): Rest = tick(now).let { if (it.early) it.copy(phase = Phase.PLACED, down = now, lifted = 0, still = 0, moved = 0) else it }
 
+    /** The screen went off. The motion sensor stops with it, so turning it off right after setting the phone down counts as lying still. */
+    fun slept(now: Long): Rest = tick(now).let { if (it.phase == Phase.PLACED) it.dark() else it }
+
     /** The phone was unlocked, or a sensor that works while it sleeps says it's being carried. */
     fun handled(now: Long): Rest = tick(now).let { if (it.phase == Phase.RESTING) it.up(now) else it }
 

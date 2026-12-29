@@ -95,6 +95,7 @@ fun standRules() {
     eq(going.tap(at + 250 * S).asks, true, "a tap does the same"); eq(going.tap(at + 60 * S).early, true, "and can be too soon as well"); eq(going.handled(at + 250 * S).asks, true, "so does unlocking it")
     eq(rest().tap(at + 2 * S).phase, P, "a finger that brushed it on the way down"); eq(rest().tap(at + 6 * S).early, true, "a tap after that is meant"); eq(rest().handled(at + S).phase, P, "unlocking just before setting it down isn't picking it up")
     Bench(rest()).sits(60.0).let { b -> b.r = b.r.tap(b.now); b.sits(8.0); eq(b.r.early, true, "time to read it"); b.sits(4.0); eq(b.phase, RESTING, "then dark again, since it never moved") }
+    rest().slept(at + S).let { eq(it.phase, RESTING, "he set it down and turned the screen off"); eq(it.handled(at + 250 * S).asks, true, "and it asks when he unlocks it"); eq(it.slept(at + 9 * S), it, "once is enough") }; eq(going.copy(phase = LIFTED, lifted = at + 250 * S).slept(at + 260 * S).asks, true, "a question outlasts the screen going off")
     // a phone with no motion sensor
     rest().let { r -> eq(r.tick(at + 2 * S, false).phase, P, "no sensor, settling"); val x = r.tick(at + 3 * S, false); eq(x.phase, RESTING, "it rests by the clock"); val y = x.tap(at + 260 * S); eq(y.asks, true, "a tap asks"); eq(y.tick(at + 300 * S, false).asks, true, "it waits"); eq(y.tick(at + 321 * S, false).phase, RESTING, "and goes dark"); eq(x.tap(at + 30 * S).tick(at + 41 * S, false).phase, RESTING, "too soon, and dark again") }
 

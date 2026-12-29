@@ -79,6 +79,11 @@ class StandTest : Phone() {
         at("2026-12-29T15:18"); Stand.handled(); settle(); shot(b, "s7_asks_without_a_lock"); assertTrue(b.shows("Did you pray Asr?")); b.press("Not yet"); assertTrue(b.isFinishing); assertNull(asr()?.doneAt); assertEquals(Plan.MASJID, asr()?.plan)
     }
 
+    @Test fun turningTheScreenOffByHand() {
+        at("2026-12-29T15:20"); sticker(); App.fixedNow = App.fixedNow!! + 1000; Stand.turned(Intent.ACTION_SCREEN_OFF); assertEquals("that counts as set down", Rest.Phase.RESTING, Stand.rest?.phase); assertTrue("stand" in App.prefs.quietFor)
+        at("2026-12-29T15:26"); Stand.turned(Intent.ACTION_USER_PRESENT); assertTrue("unlocking it asks", Stand.rest!!.asks); assertNull(asr()?.doneAt)
+    }
+
     @Test fun onAJourney() {
         App.prefs.travel = "on"; Engine.timesChanged(); App.store.putPrayer("2026-12-29/dhuhr", com.samisalah.zawiya.core.Rec()); at("2026-12-29T13:00"); assertNotNull(Engine.lock())
         Stand.put(App.app); settles(); assertEquals(2 * 60_000L, Stand.rest!!.needs); at("2026-12-29T13:03"); Stand.handled(); val v = lockShot("s8_together"); assertNotNull(find(v) { it is HoldButton && it.contentDescription.startsWith("Wallahi, Dhuhr and Asr together") })

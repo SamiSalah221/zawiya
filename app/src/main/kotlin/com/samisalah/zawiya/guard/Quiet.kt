@@ -26,6 +26,9 @@ object Quiet {
     fun on(reason: String) { App.prefs.quietFor = App.prefs.quietFor + reason; turn() }
     fun off(reason: String) { if (reason in App.prefs.quietFor) { App.prefs.quietFor = App.prefs.quietFor - reason; turn() } }
 
+    /** Takes the mode out of the phone's settings, once nothing uses it. */
+    fun drop() { if (!on && App.prefs.quietRule.isNotEmpty()) { runCatching { nm.removeAutomaticZenRule(App.prefs.quietRule) }; App.prefs.quietRule = "" } }
+
     private fun turn() {
         if (!allowed()) return
         val want = on
