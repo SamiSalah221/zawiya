@@ -366,6 +366,8 @@ class GuardService : AccessibilityService(), LockView.Host {
     @SuppressLint("MissingPermission")
     private fun updatePlace() {
         if (!mayLocate()) return
+        // he typed his city and has no masjid to arrive at, so there's nothing to look for
+        if (App.prefs.place.isNotEmpty() && App.prefs.masajid.isEmpty()) return
         val p = LocationManager.FUSED_PROVIDER
         if (!location.hasProvider(p)) return
         runCatching {

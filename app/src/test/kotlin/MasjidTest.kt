@@ -146,14 +146,14 @@ class MasjidTest : Phone() {
 
     @Test fun pickingACity() {
         App.app.getSharedPreferences("zawiya", 0).edit().remove("masajid").remove("method").remove("lat").remove("lng").commit(); Engine.timesChanged()
-        val a = main(); shot(a, "97_welcome"); a.press("Type my city"); a.type("istanb"); wait("the list") { a.shows("Türkiye") || a.shows("Turkey") }; shot(a, "98_city"); a.press("Istanbul"); assertEquals("TR", Where.city?.cc); assertEquals("Diyanet's times for Turkey", Method.TURKEY, App.prefs.method); assertEquals(41.01, App.prefs.lat, .02)
+        val a = main(); shot(a, "97_welcome"); a.press("Type my city"); a.type("istanb"); wait("the list") { a.shows("Türkiye") || a.shows("Turkey") }; shot(a, "98_city"); a.press("Istanbul"); assertEquals("TR", Where.city?.cc); assertEquals("Diyanet's times for Turkey", Method.TURKEY, App.prefs.method); assertEquals("in Istanbul", 41.01, App.prefs.lat, .02)
         assertTrue("the day is there", a.shows("Fajr")); assertTrue("and it says why times look off", a.shows("Your phone’s clock isn’t on Istanbul’s time")); shot(a, "99_other_clock")
         a.open("masjid"); settle(); shot(a, "99_where", 1.6f); assertTrue(a.shows("You picked this one")); a.press("Change the city"); a.type("غزه"); wait("Arabic letters") { a.shows("غزة") }; assertTrue(a.shows("Palestine")); shot(a, "98_city_arabic"); a.press("غزة"); assertEquals("PS", Where.city?.cc)
         Where.follow(Location("test").apply { latitude = ICC.lat; longitude = ICC.lng }); assertNull(Where.city); assertFalse(main().shows("Your phone’s clock isn’t on")); assertTrue(main(MainActivity.APPS, "masjid").shows("Prayer times follow your phone"))
     }
 
     @Test fun aCityAndAMasjid() {
-        val all = Where.read(App.app); Where.pick(all.find("Tempe").first()); assertFalse("close to his masjid, so its times hold", App.prefs.away); assertEquals(ICC.lat, App.prefs.lat, .0001); assertTrue(asr().iqamahs.isNotEmpty())
+        val all = Where.read(App.app); Where.pick(all.find("Tempe").first()); assertFalse("close to his masjid, so its times hold", App.prefs.away); assertEquals("at the masjid itself", ICC.lat, App.prefs.lat, .0001); assertTrue(asr().iqamahs.isNotEmpty())
         at("2026-12-29T15:45"); look(40f); assertNotNull("and arriving is still noticed", AtMasjid.here())
         Where.pick(all.find("Lahore").first()); assertTrue(App.prefs.away); assertTrue("far from it there's no iqamah", asr().iqamahs.isEmpty()); assertEquals("a method he picked stays", Method.MASJID, App.prefs.method)
         App.app.speak(Lang.TR); App.app.getSharedPreferences("zawiya", 0).edit().remove("method").commit(); assertEquals("Turkish speakers start on Diyanet's", Method.TURKEY, App.prefs.method); App.app.speak(Lang.EN); assertEquals(Method.KARACHI, App.prefs.method)

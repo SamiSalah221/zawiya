@@ -71,6 +71,7 @@ internal class MasjidPage(private val a: MainActivity) {
         page.put(small("Scholars differ on praying these two rakat at some times, like while the khutbah is being given. Ask yours.", ink), 14)
         section("How often it looks")
         page.put(small("Around a prayer it looks at where you are every 5 minutes, and less often when you’re far away. It starts 45 minutes before iqamah and stops 30 minutes after. On Friday it starts an hour before the khutbah. The rest of the day it’s once an hour, the same as always. None of it is sent anywhere.", ink), 6)
+        page.put(small("If your home is right next to the masjid, your phone can’t always tell one from the other.", ink), 10)
     }
 
     private fun quietly(yes: Boolean) {

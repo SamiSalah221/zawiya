@@ -158,7 +158,7 @@ object AtMasjid {
     }
 
     /** The switch in "At the masjid". */
-    fun quietly(c: Context, yes: Boolean) { p.quietOn = yes; if (yes) again(c) else loud(c) }
+    fun quietly(c: Context, yes: Boolean) { p.quietOn = yes; if (!yes) return loud(c); here()?.let { save(it.copy(hushed = false)) }; again(c) }
     /** For when it was only just allowed, while he's already there. */
     fun again(c: Context) = hush(c, App.now())
 
