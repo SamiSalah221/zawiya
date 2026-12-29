@@ -1,6 +1,6 @@
 # What's next
 
-This changes with what people ask for. Each idea here has its own post, so put a 👍 on [the ones you want](https://github.com/SamiSalah221/zawiya/issues?q=is%3Aissue+is%3Aopen+label%3Avote+sort%3Areactions-%2B1-desc), or [add yours](https://github.com/SamiSalah221/zawiya/issues/new/choose).
+This changes with what people ask for. Put a 👍 on [the ideas you want](https://github.com/SamiSalah221/zawiya/issues?q=is%3Aissue+is%3Aopen+label%3Avote+sort%3Areactions-%2B1-desc). If one below has no post yet, or you have your own, [start it](https://github.com/SamiSalah221/zawiya/issues/new/choose).
 
 ## Just built, now it has to hold up
 
