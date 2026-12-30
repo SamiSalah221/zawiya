@@ -100,7 +100,7 @@ minbar=[r('m:873.02','عن أم هشام','خطب الناس',[50],True,"Umm His
 night=[
     r('m:772','عن حذيفة','تعوذ تعوذ',[2,4,3],False,"Hudhayfah said: I prayed with the Prophet ﷺ one night. He began al-Baqarah. I thought he would bow at a hundred verses, but he went on. I thought he would pray it through in one rakah, but he went on. I thought he would bow with it. Then he began an-Nisa and recited it, then he began Al Imran and recited it. He recited slowly. At a verse that glorifies Allah he glorified Him, at a verse with something to ask for he asked, and at a verse about seeking refuge he sought refuge."),
     r('d:873','عن عوف','سورة سورة',[2,3],False,"Awf ibn Malik said: I stood with the Messenger of Allah ﷺ one night. He stood and recited Surah al-Baqarah, stopping to ask at every verse of mercy and to seek refuge at every verse of punishment. Then he bowed as long as he had stood, saying: Glory be to the Owner of might, dominion, greatness and majesty. Then he prostrated as long as he had stood and said the same. Then he stood and recited Al Imran, and then one surah after another."),
-    r('b:183','أن عبد الله بن عباس','سورة آل عمران',[3],False,"Ibn Abbas spent a night at the house of his aunt Maymunah, the wife of the Prophet ﷺ. He lay across the pillow, and the Messenger of Allah ﷺ and his wife lay along it. The Messenger of Allah ﷺ slept until the middle of the night, or a little before or after. Then he woke, sat up wiping the sleep from his face with his hand, and recited the last ten verses of Surah Al Imran.",verses='3:190-200',also=['b:4569','b:4570'])]
+    r('b:183','أن عبد الله بن عباس','سورة آل عمران',[3],False,"On waking in the night. Ibn Abbas spent a night at the house of his aunt Maymunah, the wife of the Prophet ﷺ. He lay across the pillow, and the Messenger of Allah ﷺ and his wife lay along it. The Messenger of Allah ﷺ slept until the middle of the night, or a little before or after. Then he woke, sat up wiping the sleep from his face with his hand, and recited the last ten verses of Surah Al Imran.",verses='3:190-200',also=['b:4569','b:4570'])]
 fajr=[
     r('m:458.01','إن النبي','المجيد',[50],True,"The Prophet ﷺ used to recite Qaf, by the glorious Quran, in Fajr.",also=['m:457.01']),
     r('m:456','عن عمرو بن حريث','عسعس',[81],False,"Amr ibn Hurayth heard the Prophet ﷺ recite in Fajr: By the night as it departs."),
@@ -137,7 +137,7 @@ occ('fajr','Fajr','Nothing is fixed for Fajr. He recited different surahs.',fajr
 occ('friday_fajr','Fajr on Friday','For Fajr on Friday, he used to recite these two.',friday_fajr,brief='As-Sajdah and Al-Insan'),
 occ('dhuhr','Dhuhr','Nothing is fixed for Dhuhr. He recited different surahs.',dhuhr,[verses,longer_first,his_like]),
 occ('asr','Asr','Nothing is fixed for Asr. He recited different surahs.',asr,[verses,longer_first,his_like]),
-occ('maghrib','Maghrib','Nothing is fixed for Maghrib. He recited short surahs and long ones.',maghrib,[zayd,his_like]),
+occ('maghrib','Maghrib','Nothing is fixed for Maghrib. He recited different surahs, some of them long.',maghrib,[zayd,his_like]),
 occ('isha','Isha','Nothing is fixed for Isha. He recited different surahs.',isha,[his_like]),
 occ('jumuah','Jumu’ah','For Jumu’ah, he used to recite one of these pairs.',jumuah,brief='He had pairs he used to recite'),
 occ('eid','The Eid prayers','At both Eids, he used to recite one of these pairs.',eid,brief='He had pairs he used to recite'),
