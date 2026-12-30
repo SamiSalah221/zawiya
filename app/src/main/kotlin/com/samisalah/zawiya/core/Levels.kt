@@ -31,6 +31,7 @@ object Levels {
         always("data", "Your data"); always("about", "About Zawiya"); always("feedback", "Suggestions")
 
         add(Stage.NEW, "day", "Your day"); add(Stage.NEW, "qibla", "Qibla")
+        add(Stage.NEW, "learn", "Al-Fatihah and short surahs")
 
         add(Stage.ON_TIME, "strict", "Strict mode", "lock"); add(Stage.ON_TIME, "closed", "What stays closed", "lock")
         add(Stage.FULL, "lockins", "Lock-ins", "lock"); add(Stage.FULL, "focus", "Work on one thing", "lock")
@@ -102,6 +103,7 @@ object Levels {
         on("nudges", yes("nudges")); on("lookback", "reflection" in tables)
         on("quran", set("quran-page") || set("quran-pos") || set("quran-goal") || set("quran-juz"))
         on("hifz", set("quran-hifz") || set("quran-juz") || set("quran-revising")); on("khatmah", set("quran-by"))
+        on("learn", set("learn"))
         on("habits", "minimums" in prefs && set("minimums"))
 
         val habits = Library.all.mapTo(HashSet()) { it.id }

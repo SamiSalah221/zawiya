@@ -42,6 +42,7 @@ import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Glances
 import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.Updates
+import com.samisalah.zawiya.guard.Voice
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -55,6 +56,8 @@ class MainActivity : Activity() {
     private lateinit var bar: BottomBar
     private var tab = DAY
     private val rooms = ArrayDeque<String>()
+    /** The room on top, or null on one of the four places. */
+    internal val top: String? get() = rooms.lastOrNull()
     internal val ink = Night
     /** The day being looked at. Null means today, whatever today is. */
     internal var day: LocalDate? = null
@@ -110,7 +113,7 @@ class MainActivity : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
     override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
-    override fun onPause() { super.onPause(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
+    override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
     private var tapped: String? = null
@@ -159,6 +162,7 @@ class MainActivity : Activity() {
         val y = scroll.scrollY
         page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
         val room = rooms.lastOrNull()
+        Voice.stopUnless(room)
         if (room != null || tab != DAY) page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
             room != null -> if (!zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }

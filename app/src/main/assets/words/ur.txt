@@ -2638,8 +2638,8 @@ Everything it touches, in plain words
 With thanks to
 ان سب کا شکریہ
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر Alexandria، Amiri، IBM Plex Sans Arabic، Noto Nastaliq Urdu اور Vazirmatn فونٹ میں ہے۔
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ سورتوں کی تلاوت Aaqib Azeez کی ہے، جو CC0 کے تحت سب کے لیے آزاد ہے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر Alexandria، Amiri، IBM Plex Sans Arabic، Noto Nastaliq Urdu اور Vazirmatn فونٹ میں ہے۔
 
 No browser here, so the link is copied.
 یہاں کوئی براؤزر نہیں، اس لیے لنک کاپی کر دیا گیا۔
@@ -8066,3 +8066,376 @@ The Arabic written in your own letters, under it
 
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 دہرا حرفِ علت، جیسے aa، لمبا پڑھا جاتا ہے۔ حرف کے نیچے نقطے کا مطلب ہے کہ اسے منہ میں پیچھے سے ادا کریں۔ ‘ اور ’ حلق میں ہلکی سی رکاوٹ ہیں۔
+
+Al-Fatihah and short surahs
+سورۂ فاتحہ اور چھوٹی سورتیں
+
+Al-Kawthar
+سورۂ کوثر
+
+Al-Asr
+سورۂ عصر
+
+An-Nasr
+سورۂ نصر
+
+Quraysh
+سورۂ قریش
+
+Al-Fil
+سورۂ فیل
+
+Al-Ma’un
+سورۂ ماعون
+
+The Opening
+آغاز
+
+Purity of faith
+عقیدے کا خالص ہونا
+
+Abundance
+بہت زیادہ بھلائی
+
+Time
+زمانہ
+
+Help
+مدد
+
+Daybreak
+صبح
+
+People
+لوگ
+
+The tribe of Quraysh
+قبیلہ قریش
+
+The Elephant
+ہاتھی
+
+Small kindnesses
+چھوٹی چھوٹی مدد
+
+Those who disbelieve
+انکار کرنے والے
+
+No prayer without it. Learn this first.
+اس کے بغیر نماز نہیں۔ پہلے اسے سیکھیں۔
+
+Four short lines with one rhyme. It says who Allah is, and it equals a third of the Quran (al-Bukhari 5013).
+ایک ہی قافیے کی چار چھوٹی سطریں۔ یہ بتاتی ہے کہ اللہ کون ہے، اور یہ قرآن کے ایک تہائی کے برابر ہے (بخاری 5013)۔
+
+The shortest surah in the Quran, three lines.
+قرآن کی سب سے چھوٹی سورت، تین سطریں۔
+
+Three lines that sum up what a good life is.
+تین سطریں جو اچھی زندگی کا خلاصہ ہیں۔
+
+Three lines, and it ends by asking forgiveness.
+تین سطریں، اور اس کا اختتام بخشش مانگنے پر ہوتا ہے۔
+
+Also said after prayer and before sleep, so it gets practised daily.
+نماز کے بعد اور سونے سے پہلے بھی پڑھی جاتی ہے، اس لیے روز دہرائی جاتی ہے۔
+
+Pairs with al-Falaq and shares its rhythm.
+سورۂ فلق کی ساتھی ہے اور اسی کے آہنگ پر ہے۔
+
+Four short lines about being fed and kept safe.
+رزق اور امن ملنے کے بارے میں چار چھوٹی سطریں۔
+
+A story that is easy to picture, which helps memory.
+ایک واقعہ جس کا تصور آسان ہے، اس سے یاد کرنے میں مدد ملتی ہے۔
+
+About caring for others and not praying only to be seen.
+دوسروں کا خیال رکھنے اور صرف دکھاوے کی نماز نہ پڑھنے کے بارے میں۔
+
+Last, because its lines repeat with small changes and are easy to mix up.
+سب سے آخر میں، کیونکہ اس کی سطریں تھوڑے فرق سے دہرائی جاتی ہیں اور آسانی سے گڈمڈ ہو جاتی ہیں۔
+
+In the name of Allah, the Most Merciful, the Giver of mercy.
+اللہ کے نام سے، جو بڑا مہربان، نہایت رحم والا ہے۔
+
+All praise is for Allah, Lord of all worlds.
+سب تعریف اللہ کے لیے ہے، جو سارے جہانوں کا رب ہے۔
+
+The Most Merciful, the Giver of mercy.
+بڑا مہربان، نہایت رحم والا۔
+
+Master of the Day of Judgment.
+بدلے کے دن کا مالک۔
+
+You alone we worship, and You alone we ask for help.
+ہم صرف تیری ہی عبادت کرتے ہیں اور صرف تجھ ہی سے مدد مانگتے ہیں۔
+
+Guide us on the straight path,
+ہمیں سیدھا راستہ دکھا،
+
+the path of those You have blessed, not of those who earned anger, nor of those who went astray.
+ان لوگوں کا راستہ جن پر تو نے انعام کیا، نہ ان کا جن پر غضب ہوا اور نہ گمراہوں کا۔
+
+Say: He is Allah, the One.
+کہو: وہ اللہ ایک ہے۔
+
+Allah, the One everything depends on.
+اللہ بے نیاز ہے، سب اسی کے محتاج ہیں۔
+
+He has no child and was not born.
+نہ اس کی کوئی اولاد ہے اور نہ وہ کسی سے پیدا ہوا۔
+
+And there is nothing equal to Him.
+اور کوئی اس کے برابر نہیں۔
+
+We have given you abundant good.
+ہم نے تمہیں بہت زیادہ بھلائی عطا کی ہے۔
+
+So pray to your Lord and sacrifice.
+پس اپنے رب کے لیے نماز پڑھو اور قربانی کرو۔
+
+The one who hates you is the one cut off.
+تمہارا دشمن ہی بے نام و نشان ہے۔
+
+By time.
+زمانے کی قسم۔
+
+People are surely in loss,
+بے شک انسان خسارے میں ہے،
+
+except those who believe, do good, and urge one another to truth and to patience.
+سوائے ان کے جو ایمان لائے، نیک کام کیے، اور ایک دوسرے کو حق اور صبر کی تلقین کی۔
+
+When Allah’s help comes, and the victory,
+جب اللہ کی مدد اور فتح آ جائے،
+
+and you see people entering Allah’s religion in crowds,
+اور تم لوگوں کو فوج در فوج اللہ کے دین میں داخل ہوتے دیکھو،
+
+then glorify your Lord with praise and ask His forgiveness. He always accepts those who turn back.
+تو اپنے رب کی تعریف کے ساتھ اس کی پاکی بیان کرو اور اس سے بخشش مانگو۔ وہ ہمیشہ توبہ قبول کرنے والا ہے۔
+
+Say: I seek refuge with the Lord of daybreak,
+کہو: میں صبح کے رب کی پناہ مانگتا ہوں،
+
+from the evil of what He created,
+اس کی پیدا کی ہوئی چیزوں کے شر سے،
+
+from the evil of darkness when it settles,
+اندھیرے کے شر سے جب وہ چھا جائے،
+
+from the evil of those who blow on knots,
+گرہوں میں پھونکنے والوں کے شر سے،
+
+and from the evil of an envier when he envies.
+اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔
+
+Say: I seek refuge with the Lord of people,
+کہو: میں لوگوں کے رب کی پناہ مانگتا ہوں،
+
+the King of people,
+لوگوں کے بادشاہ کی،
+
+the God of people,
+لوگوں کے معبود کی،
+
+from the evil of the whisperer who slips away,
+وسوسہ ڈال کر چھپ جانے والے کے شر سے،
+
+who whispers into the hearts of people,
+جو لوگوں کے دلوں میں وسوسہ ڈالتا ہے،
+
+from among jinn and people.
+وہ جنوں میں سے ہو یا انسانوں میں سے۔
+
+For the safety of Quraysh,
+قریش کی سلامتی کے لیے،
+
+their safety on the winter and summer journeys,
+سردی اور گرمی کے سفر میں ان کی سلامتی کے لیے،
+
+let them worship the Lord of this House,
+انہیں چاہیے کہ اس گھر کے رب کی عبادت کریں،
+
+who fed them against hunger and made them safe from fear.
+جس نے انہیں بھوک میں کھلایا اور خوف سے امن دیا۔
+
+Have you not seen how your Lord dealt with the people of the elephant?
+کیا تم نے نہیں دیکھا کہ تمہارے رب نے ہاتھی والوں کے ساتھ کیا کیا؟
+
+Did He not turn their plot to nothing?
+کیا اس نے ان کی چال کو ناکام نہیں کر دیا؟
+
+He sent against them birds in flocks,
+اس نے ان پر جھنڈ کے جھنڈ پرندے بھیجے،
+
+pelting them with stones of baked clay,
+جو ان پر پکی ہوئی مٹی کے پتھر مارتے تھے،
+
+and made them like eaten straw.
+تو انہیں کھائے ہوئے بھوسے جیسا کر دیا۔
+
+Have you seen the one who denies the Judgment?
+کیا تم نے اسے دیکھا جو بدلے کے دن کو جھٹلاتا ہے؟
+
+That is the one who pushes the orphan away,
+یہی ہے جو یتیم کو دھکے دیتا ہے،
+
+and does not urge the feeding of the poor.
+اور مسکین کو کھانا کھلانے کی ترغیب نہیں دیتا۔
+
+So woe to those who pray
+تو خرابی ہے ان نمازیوں کے لیے
+
+but are heedless of their prayer,
+جو اپنی نماز سے غافل ہیں،
+
+those who do it to be seen,
+جو دکھاوا کرتے ہیں،
+
+and hold back small help.
+اور معمولی سی مدد بھی روک لیتے ہیں۔
+
+Say: You who disbelieve,
+کہو: اے انکار کرنے والو،
+
+I do not worship what you worship,
+میں ان کی عبادت نہیں کرتا جن کی تم عبادت کرتے ہو،
+
+and you do not worship what I worship.
+اور نہ تم اس کی عبادت کرتے ہو جس کی میں عبادت کرتا ہوں۔
+
+I will not worship what you have worshipped,
+اور نہ میں ان کی عبادت کرنے والا ہوں جن کی تم نے عبادت کی،
+
+and you will not worship what I worship.
+اور نہ تم اس کی عبادت کرنے والے ہو جس کی میں عبادت کرتا ہوں۔
+
+For you is your religion, and for me is mine.
+تمہارے لیے تمہارا دین، اور میرے لیے میرا دین۔
+
+This recording has no clear pause between every line, so only the whole surah can be played.
+اس ریکارڈنگ میں ہر سطر کے درمیان واضح وقفہ نہیں، اس لیے صرف پوری سورت سنی جا سکتی ہے۔
+
+Turn up the media volume to hear it.
+سننے کے لیے میڈیا کی آواز بڑھائیں۔
+
+One line at a time, about ten minutes a day.
+ایک وقت میں ایک سطر، روزانہ تقریباً دس منٹ۔
+
+No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
+ابھی تک کسی عالم نے اسے نہ سنا ہے نہ پڑھا ہے۔ تلاوت Aaqib Azeez کی ہے، اور ترجمہ Zawiya کا اپنا ہے۔
+
+Good to see you. Let’s start with one you know.
+آپ کو دیکھ کر خوشی ہوئی۔ چلیں اس سے شروع کریں جو آپ کو یاد ہے۔
+
+Say what you know
+جو یاد ہے وہ سنائیں
+
+All of {0}
+پوری {0}
+
+Start
+شروع کریں
+
+The rest can wait.
+باقی انتظار کر سکتا ہے۔
+
+Your new line
+آپ کی نئی سطر
+
+Learn it
+اسے سیکھیں
+
+That’s enough for today
+آج کے لیے اتنا کافی ہے
+
+What you learned comes back on its own days.
+جو آپ نے سیکھا وہ اپنے دنوں پر دوبارہ آئے گا۔
+
+Learn one more line
+ایک اور سطر سیکھیں
+
+Say what you have, from the start
+جو یاد ہے اسے شروع سے سنائیں
+
+Your surahs
+آپ کی سورتیں
+
+One is enough to pray with. Take your time.
+نماز کے لیے ایک ہی کافی ہے۔ آرام سے سیکھیں۔
+
+Learned
+یاد ہو گئی
+
+{0} of {1} lines
+{1} میں سے {0} سطریں
+
+Longer surahs
+لمبی سورتیں
+
+Read and learn those in your own Quran app.
+انہیں اپنی قرآن ایپ میں پڑھیں اور یاد کریں۔
+
+Open your Quran app
+اپنی قرآن ایپ کھولیں
+
+{0}, line {1}
+{0}، سطر {1}
+
+Line {0} of {1}
+سطر {0}، کل {1}
+
+Say it, then check.
+پہلے سنائیں، پھر دیکھیں۔
+
+Listen, and say it with the reciter. Then hide it and say it alone.
+سنیں اور قاری کے ساتھ دہرائیں۔ پھر چھپا کر خود سنائیں۔
+
+Show it
+دکھائیں
+
+Hide it
+چھپائیں
+
+I know this one
+یہ مجھے آتی ہے
+
+All of it, from the start
+پوری، شروع سے
+
+It comes after this line
+یہ اس سطر کے بعد آتی ہے
+
+I had it
+مجھے یاد تھی
+
+Not quite
+پوری طرح نہیں
+
+Now say what you have, from the start, once.
+اب جو یاد ہے اسے شروع سے ایک بار سنائیں۔
+
+Listen to the whole surah
+پوری سورت سنیں
+
+Listen
+سنیں
+
+Learn this surah
+یہ سورت سیکھیں
+
+Carry on learning it
+اسے سیکھنا جاری رکھیں
+
+I already know this surah
+یہ سورت مجھے پہلے سے آتی ہے
+
+It will come back in a few days.
+یہ چند دن بعد دوبارہ آئے گی۔
+
+Can’t play it right now.
+ابھی چلایا نہیں جا سکتا۔
+
+Learn them a line at a time, with the voice
+آواز کے ساتھ ایک ایک سطر سیکھیں
+
