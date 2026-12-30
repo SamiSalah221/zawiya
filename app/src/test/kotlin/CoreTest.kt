@@ -376,6 +376,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     masjidRules(File(args[0]).absoluteFile.parentFile.parentFile)
     semesterRules()
     afterRules()
+    recitedRules()
 
     println("$n checks passed")
 }

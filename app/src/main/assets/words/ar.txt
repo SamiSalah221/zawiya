@@ -7055,3 +7055,175 @@ How long after iqamah
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 في المسجد لا تُصدر صوتًا أبدًا. تجدها في الإشعارات، وتظهر على الشاشة حين تمسك هاتفك. ويوم الجمعة تنتظر حتى تنتهي الصلاة التي بعد الخطبة.
+
+An-Nisa
+النساء
+
+Al-A’raf
+الأعراف
+
+Al-Isra
+الإسراء
+
+Al-Mu’minun
+المؤمنون
+
+As-Sajdah
+السجدة
+
+Qaf
+ق
+
+At-Tur
+الطور
+
+Al-Qamar
+القمر
+
+Al-Jumu’ah
+الجمعة
+
+Al-Munafiqun
+المنافقون
+
+Al-Insan
+الإنسان
+
+Al-Mursalat
+المرسلات
+
+At-Takwir
+التكوير
+
+Al-Buruj
+البروج
+
+At-Tariq
+الطارق
+
+Al-A’la
+الأعلى
+
+Al-Ghashiyah
+الغاشية
+
+Ash-Shams
+الشمس
+
+Al-Layl
+الليل
+
+At-Tin
+التين
+
+Az-Zalzalah
+الزلزلة
+
+Nothing is fixed for Fajr. He recited different surahs.
+ليس للفجر سورة محددة. كان يقرأ سورًا مختلفة.
+
+Nothing is fixed for this prayer
+ليس لهذه الصلاة سورة محددة
+
+Fajr on Friday
+فجر الجمعة
+
+For Fajr on Friday, he used to recite these two.
+في فجر الجمعة كان يقرأ هاتين السورتين.
+
+As-Sajdah and Al-Insan
+السجدة والإنسان
+
+Nothing is fixed for Dhuhr. He recited different surahs.
+ليس للظهر سورة محددة. كان يقرأ سورًا مختلفة.
+
+Nothing is fixed for Asr. He recited different surahs.
+ليس للعصر سورة محددة. كان يقرأ سورًا مختلفة.
+
+Nothing is fixed for Maghrib. He recited short surahs and long ones.
+ليس للمغرب سورة محددة. قرأ سورًا قصيرة وطويلة.
+
+Nothing is fixed for Isha. He recited different surahs.
+ليس للعشاء سورة محددة. كان يقرأ سورًا مختلفة.
+
+For Jumu’ah, he used to recite one of these pairs.
+في الجمعة كان يقرأ إحدى هذه الأزواج.
+
+He had pairs he used to recite
+كان له أزواج من السور يقرأ بها
+
+The Eid prayers
+صلاة العيدين
+
+At both Eids, he used to recite one of these pairs.
+في العيدين كان يقرأ إحدى هذه الأزواج.
+
+In the two light rakat before Fajr, these are reported.
+في ركعتي الفجر الخفيفتين رُوي ما يلي.
+
+Two rakat after Maghrib
+ركعتان بعد المغرب
+
+Nothing is fixed for the two rakat after Maghrib. Scholars differ on the reports that name surahs, so they’re left out.
+ليس للركعتين بعد المغرب سورة محددة. اختلف العلماء في الروايات التي تسمي سورًا، فتُركت.
+
+In witr of three rakat, he used to recite these, one in each.
+في الوتر بثلاث ركعات كان يقرأ هذه، سورة في كل ركعة.
+
+Night prayer
+صلاة الليل
+
+Nothing is fixed for the night prayer.
+ليس لصلاة الليل سورة محددة.
+
+Two rakat after tawaf
+ركعتا الطواف
+
+In the two rakat after tawaf, these are reported.
+في ركعتي الطواف رُوي ما يلي.
+
+Before sleeping
+قبل النوم
+
+Before sleeping, he used to recite these.
+قبل النوم كان يقرأ هذه.
+
+On Friday, from the minbar
+يوم الجمعة على المنبر
+
+In his Friday khutbah, he used to recite this.
+في خطبة الجمعة كان يقرأ هذه.
+
+What the Prophet ﷺ recited
+ماذا قرأ النبي ﷺ
+
+What he recited
+ماذا كان يقرأ
+
+By prayer and by time, as the reports have it.
+حسب الصلاة والوقت، كما جاء في الروايات.
+
+In the six books Zawiya searched, no report gives each day of the week its own surah.
+في الكتب الستة التي بحثت فيها زاوية، لا توجد رواية تجعل لكل يوم من الأسبوع سورة خاصة.
+
+Behind an imam you don’t choose. This is only what’s reported, so you know it when you hear it.
+خلف الإمام لا تختار أنت. هذا فقط ما رُوي، لتعرفه إذا سمعته.
+
+How long he recited
+مقدار قراءته
+
+Every prayer and time
+كل الصلوات والأوقات
+
+Verses {0}
+الآيات {0}
+
+Reported as something he used to do
+رُوي على أنه كان من عادته
+
+Reported as something he did, not as a habit
+رُوي على أنه فِعْل فعله، لا على أنه عادة
+
+Weak and disputed reports are left out. The English is Zawiya’s own, for the meaning. No scholar has checked this page yet.
+تُركت الروايات الضعيفة والمختلف فيها. لم يراجع هذه الصفحة عالم بعد.
+

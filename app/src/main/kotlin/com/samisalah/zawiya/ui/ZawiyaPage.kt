@@ -118,7 +118,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
             "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room(); "stand" -> stand.draw()
-            "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
+            "recited" -> return RecitedPage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
             else -> return false
         }
         return true
