@@ -390,6 +390,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     setupRules()
     learnRules(File(args[0]).absoluteFile.parentFile.parentFile)
     dayLevelRules()
+    guideRules()
 
     println("$n checks passed")
 }

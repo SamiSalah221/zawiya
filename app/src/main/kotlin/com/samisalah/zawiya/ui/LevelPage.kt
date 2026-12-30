@@ -118,7 +118,7 @@ internal class LevelPage(private val a: MainActivity) {
             val t = label("", 27f, ink.text, BOLD) { gravity = Gravity.CENTER }; put(t, 8); dayPage.count(t)
         })
         if (first) {
-            section("Your prayers today", if (exists("guide pray")) "There are five. Zawiya walks you through each one." else "There are five.", 14)
+            section("Your prayers today", "There are five. Zawiya walks you through each one.", 14)
         }
         val recs = App.store.prayers(today.toString())
         val mine = shape.slots
@@ -180,14 +180,13 @@ internal class LevelPage(private val a: MainActivity) {
         return t("Your phone closes at {0}, for {1}.", Engine.hm(at), next.label)
     }
 
-    /** The first lessons. A row shows only once its page is there. */
+    /** The first lessons. */
     private fun learn(): Unit = with(a) {
         val rows = listOf(
             Triple("learn", "Learn Al-Fatihah", "The part you say in every prayer"),
-            Triple("guide pray", "Walk me through a prayer", "Practice, nothing is counted"),
+            Triple("guide pray", "Walk me through a prayer", "The one whose time it is"),
             Triple("guide wudu", "How to make wudu", "Washing before you pray"),
-        ).filter { exists(it.first) }
-        if (rows.isEmpty()) return
+        )
         section("Ten minutes, when you have them", top = 24)
         page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); rows.forEachIndexed { i, (room, name, sub) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(name, sub, ink) { open(room) }) } }, 10)
     }

@@ -125,7 +125,7 @@ def main(path):
     out += ['    val all: List<Surah> by lazy { listOf(%s) }' % ', '.join('s%d()' % s[0] for s in SURAHS),
             '    fun get(n: Int): Surah? = all.firstOrNull { it.n == n }', '}', '']
     open(OUT, 'w', encoding='utf8', newline='\n').write('\n'.join(out))
-    note = ['The Quran verses in app/src/main/kotlin/com/samisalah/zawiya/core/Surahs.kt are copied from this text. Its own notice:', ''] + notice
+    note = ['The Quran verses in app/src/main/kotlin/com/samisalah/zawiya/core, in Surahs.kt and GuideText.kt, are copied from this text. Its own notice:', ''] + notice
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../licenses/Tanzil.txt'), 'w', encoding='utf8', newline='\n').write('\n'.join(note) + '\n')
     made = re.findall(r'Verse\((\d+), (\d+), "([^"]*)"', open(OUT, encoding='utf8').read())
     for s, a, ar in made: assert ar == verse(text, int(s), int(a)), (s, a, 'differs from the source')

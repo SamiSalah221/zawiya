@@ -107,7 +107,8 @@ class DayLevelTest : Phone() {
         val a = main(); shot(a, "level1_day", 1.6f)
         assertTrue(a.shows("Your prayers today")); assertTrue(a.shows("After noon, 4 rakat") || a.shows("Prayed at the masjid") || a.shows("At the masjid"))
         for (no in listOf("Morning adhkar", "Quran reading", "Duha", "sunnah")) assertFalse(no, a.shows(no))
-        for ((room, row) in listOf("learn" to "Learn Al-Fatihah", "guide pray" to "Walk me through a prayer", "guide wudu" to "How to make wudu")) assertEquals(row, a.exists(room), a.shows(row))
+        for (row in listOf("Learn Al-Fatihah", "Walk me through a prayer", "How to make wudu", "Zawiya walks you through each one")) assertTrue(row, a.shows(row))
+        assertNull("looking at the day opens nothing", a.cover); assertFalse("and answers nothing", p.guideAsked)
         val z = main(MainActivity.ZAWIYA)
         val doors = texts(z.window.decorView)   // whole words: the hadith of the day may speak of the Quran
         for (no in listOf("Quran", "Adhkar", "Habits", "Library")) assertFalse(no, no in doors)

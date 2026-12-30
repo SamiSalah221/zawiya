@@ -46,6 +46,7 @@ import com.samisalah.zawiya.guard.LevelStart
 import com.samisalah.zawiya.guard.SetupGate
 import com.samisalah.zawiya.guard.Updates
 import com.samisalah.zawiya.guard.Voice
+import com.samisalah.zawiya.guard.Walk
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -58,6 +59,10 @@ class MainActivity : Activity() {
     internal lateinit var scroll: ScrollView
     internal lateinit var bar: BottomBar
     private var tab = DAY
+    /** The guide, over the whole screen while it's open. */
+    internal var cover: GuideView? = null; private set
+    private var clearTop = 0
+    private var clearBottom = 0
     private val rooms = ArrayDeque<String>()
     /** The room on top, or null on one of the four places. */
     internal val top: String? get() = rooms.lastOrNull()
@@ -106,7 +111,8 @@ class MainActivity : Activity() {
             setup.insets(s.top, if (k > 0) 0 else s.bottom)
             sheets.bottom = if (k > 0) 0 else s.bottom; bar.pad(0, 0, 0, s.bottom)
             (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }
-            scroll.requestLayout(); i
+            scroll.requestLayout()
+            clearTop = s.top; clearBottom = s.bottom; cover?.setPadding(0, clearTop, 0, clearBottom); i
         }
         setContentView(frame)
         window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
@@ -146,7 +152,15 @@ class MainActivity : Activity() {
 
     // ---- moving around ----
 
+    internal fun cover(v: GuideView?) {
+        cover?.let(frame::removeView); cover = v
+        val under = if (v == null) View.VISIBLE else View.INVISIBLE
+        scroll.visibility = under; bar.visibility = under
+        if (v != null) { v.setPadding(0, clearTop, 0, clearBottom); v.setBackgroundColor(ink.bg); v.isClickable = true; frame.addView(v, FrameLayout.LayoutParams(FILL, FILL)) }
+    }
+
     internal fun go(t: String) {
+        Walk.page = null
         sheets.hush(); val same = t == tab && rooms.isEmpty()
         tab = t; rooms.clear(); if (t == DAY) day = null
         draw(); if (t == DAY) jump() else scroll.scrollTo(0, 0)
@@ -159,6 +173,7 @@ class MainActivity : Activity() {
         when {
             sheets.showing -> sheets.close()
             setup.up -> setup.goBack()
+            cover != null -> cover!!.back()
             rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
             day != null -> { day = null; draw(); jump() }
             tab != DAY -> go(DAY)
@@ -183,6 +198,7 @@ class MainActivity : Activity() {
     /** [keep] stays at the same place on the page, for small changes. */
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
+        cover(null)
         val shows = App.prefs::shows
         if (tab == PHONE && !shows("report")) tab = DAY
         bar.only(if (shows("report")) emptySet() else setOf(PHONE), listOf("tasks", "lockins", "focus", "habits", "duas").any(shows))
@@ -337,13 +353,6 @@ class MainActivity : Activity() {
         sheets.say("Finding you"); here { l -> if (isDestroyed) return@here; if (l == null) sheets.say("Couldn’t find you. Try again by a window, or add your masjid.") else { App.prefs.place = ""; App.prefs.lat = l.latitude; App.prefs.lng = l.longitude; Engine.timesChanged(); Beat.schedule(this); GuardService.poke(); draw(true); sheets.say("Got it. Check the times against your masjid’s.") } }
     }
 
-    /** Whether a page by this name exists. It's drawn somewhere off screen to see, and remembered. */
-    private val pages = HashMap<String, Boolean>()
-    internal fun exists(room: String): Boolean = pages.getOrPut(room) {
-        val was = page; val ran = each; val at = nowAt; page = col()
-        val yes = runCatching { levels.room(room) || zawiya.room(room) || apps.room(room) }.getOrDefault(false)
-        page = was; each = ran; nowAt = at; yes
-    }
 
     /** Where the phone is right now, if it can tell well enough. */
     @SuppressLint("MissingPermission")

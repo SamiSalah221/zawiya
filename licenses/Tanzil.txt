@@ -1,4 +1,4 @@
-The Quran verses in app/src/main/kotlin/com/samisalah/zawiya/core/Surahs.kt are copied from this text. Its own notice:
+The Quran verses in app/src/main/kotlin/com/samisalah/zawiya/core, in Surahs.kt and GuideText.kt, are copied from this text. Its own notice:
 
 # PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
 #====================================================================

@@ -77,6 +77,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             }, 20)
         }
         fun door(n: String, icon: Int, color: Long, dark: Boolean, room: String) = Arcade.Door(n, icon, color.toInt(), dark) { open(room) }
+        if (App.prefs.level == 1) page.put(guideRow(this), 16)
         page.put(Arcade(this, listOf<Arcade.Door>(
             door("Prayers", R.drawable.ic_prayers, 0xFF6C82C4, false, "prayers"), door("Quran", R.drawable.ic_quran, 0xFFBFDDED, true, "quran"),
             door("Adhkar", R.drawable.ic_adhkar, 0xFF2F7FB5, false, "adhkar"), door("Habits", R.drawable.ic_check, 0xFFF2BC55, true, "habits"),
@@ -130,7 +131,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
             "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room(); "stand" -> stand.draw()
-            "rest" -> restOnly(); "recited" -> return RecitedPage(a).room(part); "learn" -> return learn.room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
+            "rest" -> restOnly(); "recited" -> return RecitedPage(a).room(part); "learn" -> return learn.room(part); "guide" -> return GuidePage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
             else -> return false
         }
         return true
@@ -366,8 +367,10 @@ internal class ZawiyaPage(private val a: MainActivity) {
             "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }) },
             "closed" gives { put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") }) },
         )
-        if (listOf("sunnah", "friday", "ramadan", "wudu", "makeups", "duas", "khutbah", "dhikr").any(p::shows)) section("Worship")
-        rows(14,
+        // at level 1 it has its own row at the top of the Zawiya page
+        val guide = if (p.level != 1) arrayOf<Pair<String?, LinearLayout.() -> Unit>>("guide" gives { put(guideRow(this@with)) }) else emptyArray()
+        if (guide.isNotEmpty() || listOf("sunnah", "friday", "ramadan", "wudu", "makeups", "duas", "khutbah", "dhikr").any(p::shows)) section("Worship")
+        rows(14, *guide,
             "sunnah" gives { put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { on -> turn("sunnah", on) { p.sunnahOn = on } }) },
             "friday" gives { put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { on -> turn("friday", on) { p.fridayOn = on; draw(true) } }) },
             "ramadan" gives { put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { on -> turn("ramadan", on) { p.ramadanOn = on; com.samisalah.zawiya.guard.Beat.schedule(this@with) } }) },
