@@ -29,6 +29,8 @@ data class Move(
 
 object Guide {
     val FIRST = listOf("welcome", "one-thing", "private", "guide", "start-now")
+    /** What to know before washing and before praying. They can all be skipped with one tap. */
+    val CARDS = listOf("full-bath", "breaks-sure", "clothes-men", "clothes-women")
     val WUDU = listOf("intention", "bismillah", "hands", "mouth", "face", "arms", "head", "feet", "after-wudu")
     /** The whole of wudu as one part. It fades as a list. */
     const val WHOLE_WUDU = "wudu"
@@ -44,6 +46,10 @@ object Guide {
     private fun step(id: String): GuideStep = GuideText.steps.getValue(id)
     private fun move(id: String, pose: Pose, part: String = id, said: List<Said> = step(id).said, title: String = step(id).title, text: String = step(id).text) =
         Move(id, part, pose, title, text, said)
+
+    /** The cards for who the pictures show, "man" or "woman". Until that's said, what to wear is there for both. */
+    fun cards(who: String): List<Move> = CARDS.filter { !(who == "man" && it == "clothes-women" || who == "woman" && it == "clothes-men") }
+        .map { move(it, Pose.STILL, said = emptyList()) }
 
     /** The first day's short cards. */
     fun first(): List<Move> = FIRST.map { move(it, Pose.STILL, said = emptyList()) }
@@ -62,24 +68,25 @@ object Guide {
                 add(move("p-intend", Pose.STILL)); add(move("p-open", Pose.OPEN)); add(move("p-hands", Pose.FOLD))
                 add(move("p-start", Pose.FOLD)); add(move("p-refuge", Pose.FOLD))
             } else if (r == 2) add(move("p-second", Pose.STILL))
-            else add(move("p-second", Pose.STILL, said = takbir, title = "Stand up", text = "Say Allahu akbar and stand. This rakah has al-Fatihah alone."))
+            else add(move("p-second", Pose.STILL, said = takbir, title = "Stand up",
+                text = if (notYet) "Say Allahu akbar and stand." else "Say Allahu akbar and stand. This rakah has al-Fatihah alone."))
 
             val loud = loud(p, r)
             if (notYet) add(move("p-not-yet", Pose.FOLD).copy(loud = loud))
             else {
-                // the first rakah says bismillah just before, with seeking refuge
-                val said = if (r == 1) step("p-fatihah").said else listOf(GuideText.bismillah) + step("p-fatihah").said
-                add(move("p-fatihah", Pose.FOLD, said = said).copy(loud = loud))
+                // the first rakah says bismillah just before, with seeking refuge. Later ones say it on its own, quietly
+                if (r > 1) add(move("p-refuge", Pose.FOLD, said = listOf(GuideText.bismillah), title = "Say bismillah", text = "").copy(loud = false))
+                add(move("p-fatihah", Pose.FOLD).copy(loud = loud))
                 add(move("p-amin", Pose.FOLD))
                 if (r <= 2) add(move("p-surah", Pose.FOLD).copy(loud = loud))
             }
             add(move("p-ruku", Pose.BOW)); add(move("p-rise", Pose.STILL)); add(move("p-sujud", Pose.DOWN))
             add(move("p-between", Pose.SIT)); add(move("p-sujud-2", Pose.DOWN, part = "p-sujud"))
 
-            if (r == 2 && n > 2) add(move("p-tashahhud", Pose.SIT, text = "After the second rakah, say Allahu akbar and sit. Say the tashahhud only, then stand."))
+            if (r == 2 && n > 2) add(move("p-tashahhud", Pose.SIT, text = "After the second rakah, say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud only, then stand."))
             if (r == n) {
                 add(if (n == 2) move("p-tashahhud", Pose.SIT)
-                    else move("p-tashahhud", Pose.SIT, title = "The last sitting", text = "Say Allahu akbar and sit. Say the tashahhud again, with your right index finger raised."))
+                    else move("p-tashahhud", Pose.SIT, title = "The last sitting", text = "Say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud again."))
                 add(move("p-salawat", Pose.SIT)); add(move("p-dua", Pose.SIT)); add(move("p-salam", Pose.SALAM))
             }
         }
@@ -88,7 +95,7 @@ object Guide {
 }
 
 /** The screens after the last step. */
-enum class End { /** Who the pictures show. */ WHO, /** Show less of one part? */ ASK, /** Did you pray? */ PRAYED, DONE }
+enum class End { /** Show less of one part? */ ASK, /** Did you pray? */ PRAYED, DONE }
 
 /** Where someone is in the guide. It lives outside the screen, so a call or a redraw doesn't lose their place. */
 class Run(val name: String, moves: List<Move>, /** The prayer it walks through, if it does. */ val prayer: Prayer? = null) {
@@ -97,6 +104,8 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
     /** The short screen within one move. */
     var page = 0
     var why = false
+    /** Asking who the pictures show, before the first of them. */
+    var who = false
     var end: End? = null
     var ask: String? = null
     /** It has been written down how this go went, so it isn't counted twice. */
@@ -111,7 +120,7 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
     fun parts(m: Move = move): List<String> = if (m.wudu) listOf(Guide.WHOLE_WUDU) else listOf(m.part) + m.said.map { it.id }
     fun revealed(): Boolean = at in opened
     /** Something here is shown smaller than in full. */
-    fun hides(help: (String) -> Int): Boolean = !revealed() && parts().any { help(it) > Fade.FULL }
+    fun hides(help: (String) -> Int): Boolean = !revealed() && move.step !in Guide.CARDS && parts().any { help(it) > Fade.FULL }
 
     /** A tap for help. The faded list of wudu opens into its steps. */
     fun reveal(help: (String) -> Int) {
@@ -126,6 +135,16 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
 
     /** Past wudu, for someone who already has it. */
     fun skipWudu() { seen.remove(Guide.WHOLE_WUDU); val i = moves.indexOfFirst { it.rakah > 0 }; if (i >= 0) { at = i; page = 0 } else at = moves.lastIndex }
+
+    /** Past the cards with one tap. False when nothing comes after them. */
+    fun skipCards(): Boolean {
+        val i = (at..moves.lastIndex).firstOrNull { moves[it].step !in Guide.CARDS }
+        at = i ?: moves.lastIndex; page = 0
+        return i != null
+    }
+
+    /** Takes out a card that turned out to be for someone else. */
+    fun drop(step: String) { val before = moves.take(at).count { it.step == step }; moves = moves.filter { it.step != step }; at = (at - before).coerceIn(0, moves.lastIndex) }
 
     /** The same place with other words, when they say whether they know al-Fatihah. */
     fun swap(new: List<Move>) {

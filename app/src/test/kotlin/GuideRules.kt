@@ -6,8 +6,8 @@ fun guideRules() {
     fun of(n: Int) = Guide.prayer(listOf(Prayer.FAJR, Prayer.MAGHRIB, Prayer.DHUHR)[n - 2])
 
     val opening = "intend open hands start refuge fatihah amin surah ruku rise sujud between sujud-2"
-    val second = "second fatihah amin surah ruku rise sujud between sujud-2"
-    val later = "second fatihah amin ruku rise sujud between sujud-2"
+    val second = "second refuge fatihah amin surah ruku rise sujud between sujud-2"
+    val later = "second refuge fatihah amin ruku rise sujud between sujud-2"
     val end = "tashahhud salawat dua salam"
     eq(names(of(2)), "$opening $second $end", "two rakat, one sitting")
     eq(names(of(3)), "$opening $second tashahhud $later $end", "three rakat, sitting after two and at the end")
@@ -26,7 +26,9 @@ fun guideRules() {
         eq(names(travel), names(of(travel.first().of)), "$p on a journey is the short order")
         val loud = p == Prayer.FAJR || p == Prayer.MAGHRIB || p == Prayer.ISHA
         eq(all.filter { it.step == "p-fatihah" }.map { it.loud }, List(n) { loud && it < 2 }, "what's said out loud in $p")
-        eq(all.all { (it.loud == null) == (it.step != "p-fatihah" && it.step != "p-surah") }, true, "only reciting is loud or quiet")
+        eq(all.all { (it.loud == null) == (it.step != "p-fatihah" && it.step != "p-surah" && !(it.step == "p-refuge" && it.rakah > 1)) }, true, "only reciting is loud or quiet")
+        eq(all.filter { it.step == "p-refuge" && it.rakah > 1 }.map { Triple(it.loud, it.title, it.said.map { s -> s.id }) }, List(n - 1) { Triple(false, "Say bismillah", listOf(GuideText.bismillah.id)) }, "bismillah on its own, quietly, in the later rakat of $p")
+        eq(all.filter { it.step == "p-fatihah" }.none { m -> m.said.any { it.id == GuideText.bismillah.id } }, true, "so it isn't under Out loud")
 
         val short = Guide.prayer(p, notYet = true)
         eq(short.count { it.step == "p-not-yet" }, n, "the short words in every rakah of $p")
@@ -34,15 +36,51 @@ fun guideRules() {
     }
     val four = of(4)
     eq(four.first { it.rakah == 1 && it.step == "p-fatihah" }.said.size, 1, "the first rakah has said bismillah just before")
-    eq(four.first { it.rakah == 3 && it.step == "p-fatihah" }.said.first().id, GuideText.bismillah.id, "later ones say it here")
-    eq(four.none { it.rakah > 1 && (it.step == "p-start" || it.step == "p-refuge") }, true, "the opening is once")
+    eq(four.none { it.rakah > 1 && it.step == "p-start" }, true, "the opening praise is once")
+
+    // the words of each step, not only its name. Every screen says what the content says, but for the ones written out here
+    val hands = "Rest your hands on your thighs or knees and raise your right index finger."
+    eq(hands in GuideText.steps.getValue("p-tashahhud").text, true, "the sentence is the content's")
+    val own = mapOf(
+        "3 p-second" to ("Stand up" to "Say Allahu akbar and stand. This rakah has al-Fatihah alone."),
+        "4 p-second" to ("Stand up" to "Say Allahu akbar and stand. This rakah has al-Fatihah alone."),
+        "middle" to ("Sit and say the tashahhud" to "After the second rakah, say Allahu akbar and sit. $hands Say the tashahhud only, then stand."),
+        "last" to ("The last sitting" to "Say Allahu akbar and sit. $hands Say the tashahhud again."),
+    )
+    for (p in Prayer.entries) {
+        val all = Guide.prayer(p)
+        for (m in all) {
+            val key = when {
+                m.step == "p-tashahhud" && m.of > 2 -> if (m.rakah == 2) "middle" else "last"
+                m.step == "p-second" && m.rakah > 2 -> "${m.rakah} p-second"
+                else -> null
+            }
+            val step = GuideText.steps.getValue(m.step)
+            val want = own[key] ?: if (m.step == "p-refuge" && m.rakah > 1) "Say bismillah" to "" else step.title to step.text
+            eq(m.title to m.text, want, "${m.step} in rakah ${m.rakah} of $p")
+        }
+        eq(all.filter { it.step == "p-tashahhud" }.all { hands in it.text }, true, "both sittings of $p say where the hands go")
+        eq(Guide.prayer(p, notYet = true).filter { it.step == "p-second" && it.rakah > 2 }.all { "al-Fatihah" !in it.text }, true, "without al-Fatihah it isn't promised")
+    }
+    eq(GuideText.steps.getValue("p-loud").text, "On your own, reading the loud ones quietly is fine.", "under Out loud")
+
+    // the cards
+    eq(Guide.cards("man").map { it.step }, listOf("full-bath", "breaks-sure", "clothes-men"), "his cards")
+    eq(Guide.cards("woman").map { it.step }, listOf("full-bath", "breaks-sure", "clothes-women"), "her cards")
+    eq(Guide.cards("").map { it.step }, Guide.CARDS, "both until it's said")
+    for (m in Guide.cards("")) { val s = GuideText.steps.getValue(m.step); eq(m.text == s.text && s.text.isNotEmpty() && s.cited.isNotEmpty(), true, "${m.step} has its words and its source") }
+    val carded = Run("closed", Guide.cards("") + Guide.wudu() + of(2), Prayer.FAJR)
+    eq(carded.hides { Fade.ALONE }, false, "a card that shows, shows in full")
+    carded.drop("clothes-men"); eq(carded.moves.take(4).map { it.step }, listOf("full-bath", "breaks-sure", "clothes-women", "intention"), "the other card goes")
+    eq(carded.skipCards() && carded.move.step == "intention" && carded.seen.isEmpty(), true, "one tap past them, and nothing counted")
+    Run("first", Guide.first() + Guide.cards("man")).let { r -> r.at = 5; eq(r.skipCards() to r.at, false to r.moves.lastIndex, "with nothing after, they finish it") }
 
     eq(Guide.wudu().map { it.step }, Guide.WUDU, "wudu in order"); eq(Guide.WUDU.size, Guide.NAMES.size, "a name for each")
     eq(Guide.wudu(2).map { it.step }, listOf("wudu"), "faded it's one screen")
     eq(Guide.first().map { it.step }, listOf("welcome", "one-thing", "private", "guide", "start-now"), "the five cards")
 
     // every step it walks through has a source to show, or says there is none, and every word can be spelled
-    val every = Guide.first() + Guide.wudu() + Prayer.entries.flatMap { Guide.prayer(it) + Guide.prayer(it, notYet = true) }
+    val every = Guide.first() + Guide.cards("") + Guide.wudu() + Prayer.entries.flatMap { Guide.prayer(it) + Guide.prayer(it, notYet = true) }
     for (m in every) eq(GuideText.steps[m.step] != null, true, "${m.step} has its words")
     for (s in every.flatMap { it.said }.distinctBy { it.id }) {
         eq(s.chunks.isNotEmpty(), true, "${s.id} says something")

@@ -18,6 +18,8 @@ FIRST = ['welcome', 'one-thing', 'private', 'guide', 'start-now']
 WUDU = ['intention', 'bismillah', 'hands', 'mouth', 'face', 'arms', 'head', 'feet', 'after-wudu']
 PRAYER = ['p-intend', 'p-open', 'p-hands', 'p-start', 'p-refuge', 'p-fatihah', 'p-not-yet', 'p-amin', 'p-surah', 'p-ruku', 'p-rise',
           'p-sujud', 'p-between', 'p-sujud-2', 'p-second', 'p-tashahhud', 'p-salawat', 'p-dua', 'p-salam', 'p-three', 'p-four', 'p-loud']
+# what to wear, when a full bath is needed and what breaks wudu
+CARDS = ['full-bath', 'breaks-sure', 'clothes-men', 'clothes-women']
 SURAHS = [1, 112]
 
 # Long words that aren't a list of verses are shown in short pieces. Each piece is a number of whole words, with its share of the meaning.
@@ -47,7 +49,7 @@ def take(path):
     d = json.load(open(path, encoding='utf-8'))
     steps = {s['id']: s for sec in d['sections'] for s in sec['steps']}
     out = {'quran': {k: d['quran'][k] for k in ('text', 'license', 'sha256', 'notice')}, 'steps': {}, 'surahs': {}}
-    for i in FIRST + WUDU + PRAYER:
+    for i in FIRST + CARDS + WUDU + PRAYER:
         s = steps[i]
         out['steps'][i] = {
             'title': s['title'], 'do': s['do'], 'differ': s['differ'],
@@ -188,7 +190,11 @@ def kotlin(src, data):
         if i == 'p-surah':  # the content asks for bismillah and a short surah, and al-Ikhlas is the one it starts them on
             said = [saying(surah(1)[:1], 1), saying(surah(112), 1)]
         if i in ('p-three', 'p-four', 'p-loud'):  # only their reports are shown, so their other words aren't put in front of anyone
-            s = dict(s, title='', do='', differ='')
+            only = ''
+            if i == 'p-loud':  # and the one sentence that shows under "Out loud"
+                only = s['do'].split('. ')[-1]
+                assert only == 'On your own, reading the loud ones quietly is fine.', only
+            s = dict(s, title='', do=only, differ='')
             said = []
         refs = ', '.join(f"Cited({q(cite(r['ref']))}, {q(r['says'])}{', true' if r['grade'].startswith('Scholars differ') else ''})" for r in s['refs'])
         steps.append(f"        step({q(i)}, {q(re.sub(r'^\d+\. ', '', s['title']))}, {q(s['do'])},\n"

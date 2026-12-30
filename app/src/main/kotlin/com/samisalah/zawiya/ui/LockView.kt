@@ -49,7 +49,8 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     private val crown = ctx.col()
     private val content = ctx.col()
     private val dock = ctx.row()
-    private val scroll = ScrollView(ctx).apply { isVerticalScrollBarEnabled = false; isFillViewport = true }
+    // the soft edge shows there's more under it
+    private val scroll = ScrollView(ctx).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(ctx.dp(28)) }
     private lateinit var whole: LinearLayout
     /** The prayer guide, in the place of everything between the top of the screen and the apps that stay open. */
     private var guide: GuideView? = null
@@ -98,21 +99,23 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     override fun dispatchKeyEvent(e: KeyEvent): Boolean =
         if (e.keyCode == KeyEvent.KEYCODE_BACK) {
-            if (e.action == KeyEvent.ACTION_UP && guide != null) guide?.back()
+            if (e.action == KeyEvent.ACTION_UP && guide != null) { Walk.touch(); guide?.back() }
             else if (e.action == KeyEvent.ACTION_UP && (choosing || reason != null || picking != null || visiting != null)) cancelExit()
             true
         } else super.dispatchKeyEvent(e)
 
-    fun update(l: Lock, m: Float?, searchingSince: Long) {
-        lock = l; metres = m; since = searchingSince
+    fun update(real: Lock, m: Float?, searchingSince: Long) {
+        lock = real; metres = m; since = searchingSince
         if (rests { host.changed() }) { reason = null; choosing = false; picking = null; visiting = null; key = ""; return }
         // the prayer on screen moved on, so what they were about to say is dropped
-        if (visiting != null && (l as? Lock.Prayer)?.gate?.slot.let { it == null || it.key != visiting || !OtherMasjid.may(it) }) { visiting = null; told = null }
+        if (visiting != null && (real as? Lock.Prayer)?.gate?.slot.let { it == null || it.key != visiting || !OtherMasjid.may(it) }) { visiting = null; told = null }
+        Walk.aside = choosing || reason != null
+        // the next prayer waits while they're in the guide
+        val l = Walk.over(real) ?: real
         val here = (l as? Lock.Prayer)?.gate?.slot
         // it moved on to another prayer
-        if (l is Lock.Prayer && Walk.slot.let { it != null && it.key != here?.key }) Walk.end()
-        Walk.aside = choosing || reason != null
-        val walking = here != null && Walk.slot?.key == here.key && !choosing && reason == null && picking == null && visiting == null
+        if (!Walk.aside && l is Lock.Prayer && Walk.slot.let { it != null && it.key != here?.key }) Walk.end()
+        val walking = here != null && Walk.slot?.key == here.key && !Walk.away && !choosing && reason == null && picking == null && visiting == null
         val k = if (walking) "guide ${here!!.key}" else when {
             reason != null -> "wait"
             choosing -> "why"
@@ -139,7 +142,9 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         paint(Night)
         crown.put(View(context), 0, FILL, barTop)
         val v = GuideView(context, Walk.closed!!, Walk.slot, object : GuideView.Host {
-            override fun leave() { Walk.end(); redraw(); host.changed() }
+            override val keeps = true
+            override fun leave() { Walk.leave(); redraw(); host.changed() }
+            override fun prayed() { Walk.end(); redraw(); host.changed() }
             override fun touched() = Walk.touch()
         })
         guide = v; scroll.visibility = GONE
@@ -315,7 +320,12 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val road = Engine.travelling; val next = Road.with(s.prayer)
         head(s, if (late) t("Its time ended at {0}", Engine.hm(s.ends)) else t("Adhan was {0}", Engine.hm(s.adhan)))
         content.put(context.title(if (late) t("{0} is still waiting", name) else t("Pray {0}", name), ink, 30f))
-        if (App.prefs.level == 1) act(context.button("Walk me through it", ink, true, "Wudu first, then each step") { Walk.start(s); redraw() }, 14)
+        if (App.prefs.level == 1) {
+            if (Walk.slot?.key == s.key) {
+                act(context.button("Go on where you were", ink, true) { Walk.resume(); redraw() }, 14)
+                content.put(context.link("Start again", ink) { Walk.start(s); redraw() }, 6)
+            } else act(context.button("Walk me through it", ink, true, "Wudu first, then each step") { Walk.start(s); redraw() }, 14)
+        }
         content.put(context.body(when {
             late -> "Pray it now, then carry on with your day."
             road && s.prayer != com.samisalah.zawiya.core.Prayer.FAJR && Road.rakat(s.prayer) == 2 -> "You’re travelling, so it’s two rakat. Your phone opens once you’ve prayed."

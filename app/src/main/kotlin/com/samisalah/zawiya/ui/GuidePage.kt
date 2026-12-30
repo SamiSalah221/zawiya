@@ -29,13 +29,13 @@ internal class GuidePage(private val a: MainActivity) {
         val now = App.now()
         // the prayer whose time it is, or the next one once that time is over
         val current = Engine.around(now).filter { it.adhan <= now }.maxByOrNull { it.adhan }?.takeIf { now < it.ends }
-        val run = Walk.page?.takeIf { it.name == what } ?: when (part[0]) {
-            "first" -> Run(what, Guide.first())
-            "wudu" -> Run(what, Guide.wudu(Fade.Memory.read(App.prefs.guideFade).help(Guide.WHOLE_WUDU)))
-            "pray" -> {
-                val p = named ?: current?.prayer ?: Engine.around(now).filter { it.adhan > now }.minByOrNull { it.adhan }?.prayer ?: Prayer.FAJR
-                Run(what, Guide.prayer(p, Engine.travelling, App.prefs.guideNotYet), p)
-            }
+        // the prayer a `guide pray` is about. A page left open moves to it, unless they're in the middle
+        val p = if (part[0] != "pray") null else named ?: current?.prayer ?: Engine.around(now).filter { it.adhan > now }.minByOrNull { it.adhan }?.prayer ?: Prayer.FAJR
+        val who = App.prefs.guideWho
+        val run = Walk.page?.takeIf { it.name == what && (p == null || it.prayer == p || Walk.recent(now)) } ?: when (part[0]) {
+            "first" -> Run(what, Guide.first() + Guide.cards(who))
+            "wudu" -> Run(what, Guide.cards(who) + Guide.wudu(Fade.Memory.read(App.prefs.guideFade).help(Guide.WHOLE_WUDU)))
+            "pray" -> Run(what, Guide.prayer(p!!, Engine.travelling, App.prefs.guideNotYet), p)
             else -> return false
         }
         Walk.page = run
@@ -45,6 +45,7 @@ internal class GuidePage(private val a: MainActivity) {
         a.head(if (part[0] == "first") "Your first day" else "The prayer guide")
         a.cover(GuideView(a, run, slot, object : GuideView.Host {
             override fun leave() { Walk.page = null; a.cover(null); a.back() }
+            override fun touched() = Walk.touch()
             override fun open(room: String) { Walk.page = null; a.cover(null); a.back(); a.open(room) }
         }))
         return true
@@ -56,7 +57,7 @@ internal class GuidePage(private val a: MainActivity) {
         page.put(small("No scholar has read this yet.", ink), 8)
         page.put(card(ink) {
             pad(dp(18), dp(4), dp(18), dp(4))
-            put(item("Your first day", "Five short cards", ink) { open("guide first") }); put(rule(ink), 0, FILL, dp(1))
+            put(item("Your first day", "Short cards to start with", ink) { open("guide first") }); put(rule(ink), 0, FILL, dp(1))
             put(item("How to make wudu", "Washing before you pray", ink) { open("guide wudu") }); put(rule(ink), 0, FILL, dp(1))
             put(item("Walk me through a prayer", "The one whose time it is", ink) { open("guide pray") })
         }, 16)

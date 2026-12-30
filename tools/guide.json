@@ -99,6 +99,73 @@
     }
    ]
   },
+  "full-bath": {
+   "title": "When you need a full bath instead",
+   "do": "After sex or a release of fluid in sleep or awake, and when a period or the bleeding after birth ends, take a full bath (ghusl) before praying.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "q:5:6",
+     "says": "If you are in a state of major impurity, purify yourselves.",
+     "grade": "Quran"
+    }
+   ]
+  },
+  "breaks-sure": {
+   "title": "What breaks wudu",
+   "do": "After the toilet, passing wind or deep sleep, make wudu again before praying. If you only doubt it, your wudu still counts.",
+   "differ": "Scholars differ on how deep a sleep must be to break it.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:135",
+     "says": "Passing wind breaks wudu.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "b:177",
+     "says": "Do not leave your prayer over a doubt, unless you hear a sound or smell something.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "d:203",
+     "says": "Whoever sleeps should make wudu.",
+     "grade": "Scholars differ: Al-Albani Hasan, Shuayb al-Arna’ut Daif, Zubair Ali Zai Daif"
+    }
+   ]
+  },
+  "clothes-men": {
+   "title": "What to wear: men",
+   "do": "Clean clothes that cover at least from the navel to the knees, with something over the shoulders.",
+   "differ": "Scholars differ on whether covering the shoulders is required or recommended.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:359",
+     "says": "None of you should pray in one cloth with nothing on the shoulders.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "q:7:31",
+     "says": "Dress well at every place of prayer.",
+     "grade": "Quran"
+    }
+   ]
+  },
+  "clothes-women": {
+   "title": "What to wear: women",
+   "do": "Loose clothes that cover the whole body and hair. The face and hands stay uncovered.",
+   "differ": "Most scholars say the feet are covered too. The Hanafi school does not require it.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "d:641",
+     "says": "Allah does not accept the prayer of a grown woman without a head cover.",
+     "grade": "Al-Albani Sahih, Zubair Ali Zai Sahih"
+    }
+   ]
+  },
   "intention": {
    "title": "1. Intend it",
    "do": "Know in your heart that you are washing for prayer. Nothing is said for this.",
