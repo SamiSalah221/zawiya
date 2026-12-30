@@ -64,7 +64,7 @@ class LockTest : Phone() {
     @Test fun gentleAsksBeforeTheAdhanWithoutClosing() {
         App.prefs.closing = "gentle"; pray("2026-12-29/asr"); at("2026-12-29T16:57"); assertNull("Maghrib closes nothing before its adhan", Engine.lock()); Beat.run(App.app)
         assertEquals("Adhan is at 5:29 PM.", said()["Maghrib: masjid or home?"]); val s = Engine.around(App.now()).first { it.key == "2026-12-29/maghrib" }
-        val n = shadowOf(real).allNotifications.first { it.extras.getString("android.title") == "Maghrib: masjid or home?" }; assertEquals(listOf("Going to the masjid", "Praying at home"), n.actions.map { it.title.toString() })
+        val n = shadowOf(real).allNotifications.first { it.extras.getString("android.title") == "Maghrib: masjid or home?" }; assertEquals(listOf("Going to the masjid", "Praying at home", "I’m already at a masjid"), n.actions.map { it.title.toString() })
         BeatReceiver().onReceive(App.app, Closing.intents(App.app, s)[1]); assertEquals(Plan.HOME, rec("maghrib")?.plan); assertFalse("answered", "Maghrib: masjid or home?" in said()); assertNull(Engine.lock())
         BeatReceiver().onReceive(App.app, Closing.intents(App.app, s)[0]); assertEquals(Plan.MASJID, rec("maghrib")?.plan); assertNotNull("40 minutes before iqamah has passed, so it closes", Engine.lock())
     }

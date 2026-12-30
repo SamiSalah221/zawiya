@@ -378,6 +378,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     afterRules()
     levelRules()
     suggestRules()
+    elsewhereRules(tt)
 
     println("$n checks passed")
 }

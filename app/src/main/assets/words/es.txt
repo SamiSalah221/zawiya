@@ -7711,3 +7711,71 @@ En {0} de los últimos {1} hubo tiempo libre antes de Dhuhr.
 {0} of the last {1} had half an hour open. A small daily portion fits.
 En {0} de los últimos {1} hubo media hora libre. Cabe una pequeña porción diaria.
 
+Saving a masjid
+Guardar una mezquita
+
+Save this masjid?
+¿Guardar esta mezquita?
+
+Next time your phone can open there by itself.
+La próxima vez tu teléfono puede abrirse allí solo.
+
+I’m already at a masjid
+Ya estoy en una mezquita
+
+One you haven’t saved
+Una que no has guardado
+
+I’m not there after all
+Al final no estoy allí
+
+Takes back that you’re at a masjid
+Retira que estás en una mezquita
+
+At another masjid
+En otra mezquita
+
+The khutbah starts at {0}.
+La jutba empieza a las {0}.
+
+The khutbah time there isn’t known, so about {0}.
+No se sabe la hora de la jutba allí, así que sobre las {0}.
+
+Iqamah there isn’t known, so about {0}.
+No se sabe la iqamah allí, así que sobre las {0}.
+
+Your phone opens now. It’s logged at the masjid a little after it starts.
+Tu teléfono se abre ahora. Se anota como en la mezquita un poco después de que empiece.
+
+It starts at
+Empieza a las
+
+Wallahi, I’m at a masjid
+Wallahi, estoy en una mezquita
+
+I’m at a masjid
+Estoy en una mezquita
+
+Praying {0} and {1} together there? Hold this one instead.
+¿Vas a rezar allí el {0} y el {1} juntos? Entonces mantén pulsado este.
+
+Wallahi, I’m at a masjid for {0} and {1}
+Wallahi, estoy en la mezquita: {0} y {1}
+
+I’m at a masjid for {0} and {1}
+En la mezquita: {0} y {1}
+
+Next time your phone can open there by itself. It uses where your phone was when you said you’re there.
+La próxima vez tu teléfono puede abrirse allí solo. Se usa el lugar donde estaba tu teléfono cuando dijiste que estabas allí.
+
+It’s your first one, so prayer times and iqamah will go by it.
+Es tu primera, así que las horas de rezo y la iqamah irán según ella.
+
+Save it
+Guardarla
+
+No, thanks
+No, gracias
+
+Zawiya won’t ask about this place again
+Zawiya no volverá a preguntar por este lugar

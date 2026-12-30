@@ -2318,7 +2318,7 @@ You can confirm from {0}.
 Saat {0} olunca onaylayabilirsin.
 
 You’re swearing by Allah, so only hold this once it’s true.
-Allah adına yemin ediyorsun, bu yüzden buna ancak gerçekten kıldıysan basılı tut.
+Allah adına yemin ediyorsun, bu yüzden buna ancak doğruysa basılı tut.
 
 Wallahi, I have prayed {0}
 Vallahi {0} namazını kıldım
@@ -6824,7 +6824,7 @@ Your phone opens once you’ve prayed.
 Namazını kılınca telefonun açılır.
 
 Only hold this once it’s true.
-Buna ancak gerçekten kıldıysan basılı tut.
+Buna ancak doğruysa basılı tut.
 
 I have prayed {0} and {1} together
 {0} ve {1} namazlarını birlikte kıldım
@@ -7711,3 +7711,71 @@ Son {1} içinde {0} gün öğleden önce boş vaktin vardı.
 {0} of the last {1} had half an hour open. A small daily portion fits.
 Son {1} içinde {0} gün yarım saat boşluk vardı. Küçük bir günlük okuma sığar.
 
+Saving a masjid
+Cami kaydetme
+
+Save this masjid?
+Bu camiyi kaydedeyim mi?
+
+Next time your phone can open there by itself.
+Gelecek sefer telefonun orada kendiliğinden açılabilir.
+
+I’m already at a masjid
+Zaten bir camideyim
+
+One you haven’t saved
+Kaydetmediğin bir cami
+
+I’m not there after all
+Aslında orada değilim
+
+Takes back that you’re at a masjid
+Camide olduğunu söylemeni geri alır
+
+At another masjid
+Başka bir camide
+
+The khutbah starts at {0}.
+Hutbenin başlangıç saati {0}.
+
+The khutbah time there isn’t known, so about {0}.
+Oradaki hutbe saati bilinmiyor, yaklaşık {0}.
+
+Iqamah there isn’t known, so about {0}.
+Oradaki kamet saati bilinmiyor, yaklaşık {0}.
+
+Your phone opens now. It’s logged at the masjid a little after it starts.
+Telefonun şimdi açılır. Namaz başladıktan biraz sonra camide kılındı olarak kaydedilir.
+
+It starts at
+Başlangıç saati
+
+Wallahi, I’m at a masjid
+Vallahi bir camideyim
+
+I’m at a masjid
+Bir camideyim
+
+Praying {0} and {1} together there? Hold this one instead.
+{0} ve {1} namazlarını orada birlikte mi kılacaksın? O zaman buna basılı tut.
+
+Wallahi, I’m at a masjid for {0} and {1}
+Vallahi {0} ve {1} için camideyim
+
+I’m at a masjid for {0} and {1}
+{0} ve {1} için camideyim
+
+Next time your phone can open there by itself. It uses where your phone was when you said you’re there.
+Gelecek sefer telefonun orada kendiliğinden açılabilir. Orada olduğunu söylediğin anda telefonunun bulunduğu yer kullanılır.
+
+It’s your first one, so prayer times and iqamah will go by it.
+Bu ilk camin, bu yüzden namaz ve kamet saatleri ona göre olacak.
+
+Save it
+Kaydet onu
+
+No, thanks
+Hayır, teşekkürler
+
+Zawiya won’t ask about this place again
+Zawiya bu yeri bir daha sormaz

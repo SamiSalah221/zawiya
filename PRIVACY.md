@@ -28,6 +28,8 @@ Nothing about you leaves your phone unless you connect it to something yourself.
 
 In the app's own storage on your phone, which other apps cannot read. Android's cloud backup is turned off for it. You can save a copy as a file under Apps, Your data, and that file holds everything, so keep it somewhere private. Uninstalling Zawiya deletes all of it.
 
+If you say you’re at a masjid you haven’t saved while location is on, where your phone was is kept until you answer whether to save it, for a day or so at most. A place you turn down is remembered, so you aren’t asked there again. Neither one goes into a saved copy.
+
 "Days without prayer", the names on your dua list and what you wrote about a khutbah are kept the same way, on your phone only. No notification ever shows a name from the list. The city search and the semester check run on the phone too, and an email to a professor only goes out when you send it yourself.
 
 While the phone rests in the stand, Zawiya feels for it being picked up with the motion sensor. That runs only then, and none of it is saved.

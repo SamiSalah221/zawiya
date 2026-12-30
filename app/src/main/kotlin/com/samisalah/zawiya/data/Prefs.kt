@@ -371,8 +371,14 @@ class Prefs(ctx: Context) {
     /** Every setting as stored, for working out what was in use before there were levels. */
     val stored: Map<String, Any?> get() = p.all
 
+    // a masjid that isn't saved
+    /** What they said about being at one, and where the phone was, until there's nothing left to ask. See core/Elsewhere.kt. */
+    var elsewhere: String get() = p.getString("elsewhere", "") ?: ""; set(v) = p.edit().putString("elsewhere", v).apply()
+    /** The places they didn't want saved. */
+    var elsewhereNo: String get() = p.getString("elsewhereNo", "") ?: ""; set(v) = p.edit().putString("elsewhereNo", v).apply()
+
     companion object {
-        private val PRIVATE = setOf("afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
+        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",
