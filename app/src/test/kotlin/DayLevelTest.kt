@@ -1,4 +1,5 @@
 import android.app.NotificationManager
+import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.DayLevels
 import com.samisalah.zawiya.core.Explains
@@ -84,7 +85,8 @@ class DayLevelTest : Phone() {
         for (no in listOf("Morning adhkar", "Quran reading", "Duha", "sunnah")) assertFalse(no, a.shows(no))
         for ((room, row) in listOf("learn" to "Learn Al-Fatihah", "guide pray" to "Walk me through a prayer", "guide wudu" to "How to make wudu")) assertEquals(row, a.exists(room), a.shows(row))
         val z = main(MainActivity.ZAWIYA)
-        for (no in listOf("Quran", "Adhkar", "Habits", "Library")) assertFalse(no, z.shows(no))
+        val doors = texts(z.window.decorView)   // whole words: the hadith of the day may speak of the Quran
+        for (no in listOf("Quran", "Adhkar", "Habits", "Library")) assertFalse(no, no in doors)
         assertTrue(z.shows("More in Zawiya")); shot(z, "level1_zawiya")
         val apps = main(MainActivity.APPS); assertTrue(apps.shows("Days without prayer")); assertFalse(apps.shows("Strict mode")); shot(apps, "level1_apps", 2.2f)
 
@@ -94,6 +96,21 @@ class DayLevelTest : Phone() {
             App.fixedNow = from + i * 15 * MIN; Beat.run(App.app)
             val said = nm.allNotifications.map { "${it.extras.getString("android.title")} ${it.extras.getString("android.text")}" }
             for (no in listOf("wudu", "adhkar", "Adhkar", "Kahf", "khutbah", "bed", "report")) assertFalse("$no in $said", said.any { no in it })
+        }
+    }
+
+    /** Nothing on the day touches the side of the screen, in either direction. */
+    @Test fun theDayKeepsItsMargin() {
+        fun check(where: String, name: String) {
+            val a = main(); settle(); val root = a.window.decorView; val v = find(root) { it is TextView && it.text.toString() == name }
+            assertTrue("$name is on $where", v != null)
+            val at = IntArray(2); v!!.getLocationInWindow(at); val edge = (16 * root.resources.displayMetrics.density).toInt()
+            assertTrue("$name on $where starts at ${at[0]}", at[0] >= edge && at[0] + v.width <= root.width - edge)
+        }
+        for (l in listOf(Lang.EN, Lang.AR)) {
+            App.app.speak(l)
+            for (n in 1..3) { p.level = n; check("level $n in $l", com.samisalah.zawiya.core.t("More in Zawiya")) }
+            p.level = 1; check("level 1 in $l", com.samisalah.zawiya.core.t("Your prayers today"))
         }
     }
 

@@ -84,6 +84,13 @@ internal class LevelPage(private val a: MainActivity) {
 
     // ---- the day at levels 1 and 2 ----
 
+    /** The day runs to the edges of the screen for its colors. What's added here keeps the margin every other page has. */
+    fun inset(content: () -> Unit) {
+        val whole = a.page; val inner = a.col { pad(a.dp(22), 0, a.dp(22), 0) }
+        whole.put(inner); a.page = inner
+        try { content() } finally { a.page = whole }
+    }
+
     fun simple(): Boolean = p.level in 1..2 && DayLevels.simple(p.level, p::shows, Calendars.any(a))
 
     private val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "After noon, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
@@ -92,6 +99,10 @@ internal class LevelPage(private val a: MainActivity) {
     fun day(today: LocalDate, shape: DayShape): Unit = with(a) {
         val now = App.now(); val first = p.level == Stage.NEW.n
         masjidPage.onDay(); saveMasjidCard(); dayPage.notices(today)
+        inset { simpleDay(today, shape, now, first) }
+    }
+
+    private fun simpleDay(today: LocalDate, shape: DayShape, now: Long, first: Boolean): Unit = with(a) {
         val next = Engine.around(now).first { it.adhan > now }
         page.put(col {
             gravity = Gravity.CENTER_HORIZONTAL; pad(dp(20), dp(12), dp(20), dp(8))

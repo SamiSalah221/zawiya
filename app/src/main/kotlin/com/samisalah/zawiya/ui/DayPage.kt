@@ -80,10 +80,10 @@ internal class DayPage(private val a: MainActivity) {
             // near bedtime the page opens on what's left to do, not on the prayer that's done
             if (b == cur && closing) { val n = page.childCount; wind(today); a.nowAt = page.getChildAt(n) }
             val v = band(b, b == cur); if (b == cur && !closing) a.nowAt = v
-            if (b == cur) a.levels.offerCard(page)
+            if (b == cur) a.levels.inset { a.levels.offerCard(page) }
         }
         after(today)
-        a.levels.moreRow()
+        a.levels.inset { a.levels.moreRow() }
     }
 
     /** Before Zawiya knows where this is, any prayer time would be wrong, so it asks first and shows none. */

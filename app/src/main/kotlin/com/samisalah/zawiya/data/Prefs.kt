@@ -375,7 +375,7 @@ class Prefs(ctx: Context) {
 
     // what each level shows. See core/DayLevels.kt
     /** Whether they used Zawiya before there were levels. Null until that's been looked at, once. */
-    var hadBefore: Boolean? get() = if (p.contains("hadBefore")) p.getBoolean("hadBefore", false) else null; set(v) = p.edit().putBoolean("hadBefore", v == true).apply()
+    var hadBefore: Boolean? get() = if (p.contains("hadBefore")) p.getBoolean("hadBefore", false) else null; set(v) = p.edit().run { if (v == null) remove("hadBefore") else putBoolean("hadBefore", v) }.apply()
     /** What has said what it does, so it doesn't say it again. */
     var explained: Set<String> get() = set("explained"); set(v) = p.edit().putStringSet("explained", v).apply()
     /** How often the one screen for picking a level was put up, and when. */
