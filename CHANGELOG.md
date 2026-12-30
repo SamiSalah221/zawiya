@@ -1,8 +1,8 @@
 # What changed
 
-## 0.5.9, a test version, December 30, 2026
+## 0.6.0, December 30, 2026
 
-For trying what comes in 0.6.0. Phones don't pick this one up by themselves.
+Most of this came from watching someone set Zawiya up for the first time, and from asking what a person who is new to Islam would need. Everything you had stays. It asks you once which level fits you.
 
 **Starting out**
 - **A new setup,** one step at a time, with the reason for each one. Nothing closes until you finish it.

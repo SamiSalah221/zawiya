@@ -22,6 +22,9 @@ If you studied hadith, fiqh or Arabic and can look at any part of this, even one
 10. **At the masjid.** The duas for going in and out, and the two rakat before sitting.
 11. **Far north.** Above 48 degrees, Fajr and Isha are kept within a seventh of the night. Where the sun does not set or rise for weeks, times go by 65 degrees north.
 12. **The short surahs to learn.** The meaning of each verse in [`tools/learn.py`](../tools/learn.py) was written for Zawiya. The [recitation](../licenses/Recitation.md) is Mahmoud Khalil Al-Hussary’s teaching recording, a file for each verse, downloaded from the Quran Foundation. Nothing was cut or changed, and nobody here has checked by ear that each file is its whole verse and nothing else.
+13. **The prayer guide,** in [`tools/guide.json`](../tools/guide.json). Wudu, the full bath, what to wear, and every motion and word of the prayer. It teaches one way and says where scholars differ. The first question is whether someone who is learning may follow a phone while they pray.
+14. **What the Prophet ﷺ recited,** in [`tools/recited.py`](../tools/recited.py). Whether each report is read right, and whether "he used to" and "he did" are told apart.
+15. **How to say it.** The Arabic spelled in English, Turkish and Spanish letters, made by rules in [`core/Spell.kt`](../app/src/main/kotlin/com/samisalah/zawiya/core/Spell.kt).
 
 ## How they were gathered
 

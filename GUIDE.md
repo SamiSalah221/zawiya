@@ -4,11 +4,46 @@ The day built around the five prayers, a phone that closes when it should, and t
 
 ## First things
 
-1. Open **Finish setting up** and go down the list. Nothing locks until the prayer lock is on in Accessibility. If that switch is greyed out, open Settings, Apps, Zawiya, tap the three dots, and choose **Allow restricted settings**.
+1. **Follow the setup.** One question at a time: your level, where you are, how the phone should close, and the switches Android needs, each with its reason. Nothing closes until you finish it. If you skip something, it waits under Apps, **Finish setting up**. If the accessibility switch is greyed out, open Settings, Apps, Zawiya, tap the three dots, and choose **Allow restricted settings**.
 2. **Check your prayer times** against your masjid's, and pick your Asr. Nothing closes until Zawiya knows where you are.
 3. **Add your masjid.** At your next visit, open Apps, Masjid and prayer times, tap it, and choose **I'm there now**. It saves the exact spot, which works better than the map.
 4. **Pick your language** under Apps, Language. Zawiya starts in your phone's own when it knows it: English, Arabic, Turkish, Spanish, Urdu or Persian.
 5. **Test it.** Apps, Adhan and reminders, Test the adhan and the lock. It plays a real adhan, closes the phone for ten seconds, and shows what could hold either one back.
+
+## Levels
+
+Apps, Level. It decides what you see, and you can change it any day.
+
+| Level | What's there |
+|---|---|
+| **I am new to Islam** | Your five prayers, wudu and the prayer step by step, and al-Fatihah |
+| **Just pray on time** | The five prayers and a phone that closes for them |
+| **Prayers plus sunnah and adhkar** | The extra prayers too, and what to say after each one |
+| **The full day** | Your tasks and classes as well, fit around prayer |
+
+Anything you turned on or used stays, whatever you pick. The rest is under **More in Zawiya**, at the bottom of your day. Tap one to read what it does, then turn it on or leave it.
+
+If you start out new to Islam, your phone opens by itself after 10 minutes. If you switch to it later, Zawiya asks if you want that.
+
+Now and then your day has one suggestion, with its reason. Nothing changes unless you say yes.
+
+## Learn to pray
+
+At the first level it's at the top of Zawiya. At the others it's in Add-ons. Stand the phone where you can see it, and tap when you're ready for the next step. **Why** shows the reports behind a step, and where scholars differ. When you know a part, it shows less of it.
+
+No scholar has read it yet. Go over it with someone you trust, or at your masjid.
+
+**How to say it** is written under the Arabic in English, Turkish and Spanish letters. It only gets you close, so listen too. Turn it off under Apps, Reading size.
+
+## Al-Fatihah and short surahs
+
+Zawiya, Quran. One line at a time, and lines you know come back so they stay.
+
+**Get the recitation** downloads Mahmoud Khalil Al-Hussary's teaching recitation from the Quran Foundation, about 8 MB. He reads slowly and leaves room to say it back. It works without internet for up to a week. In a week when you listened, it's fetched again over Wi-Fi. Otherwise it's deleted, and one tap brings it back.
+
+## What he recited
+
+Tap a prayer on your day, then **What the Prophet ﷺ recited**. It shows a surah only where a sound report ties it to that prayer, like as-Sajdah and al-Insan at Fajr on Friday. For the rest it says nothing is fixed.
 
 ## Updating
 
@@ -23,7 +58,7 @@ If the prayer lock was switched off by an update, turn it back on in Settings, A
 | Place | What it holds |
 |---|---|
 | **Day** | Prayers, classes, tasks and the sunnahs, in the colors of the sky. Swipe the week strip or tap a day to look ahead |
-| **Zawiya** | Eight doorways: Prayers, Quran, Adhkar, Habits, Library, Look back, Nights, Add-ons |
+| **Zawiya** | Doorways, as many as your level needs. At the full day there are eight: Prayers, Quran, Adhkar, Habits, Library, Look back, Nights, Add-ons |
 | **Phone** | Where the phone took your day, who you texted, and what scrolling cost |
 | **Apps** | Which app is which, calendars, your masjid, suggestions, and every setting |
 
@@ -69,6 +104,10 @@ Apps, Masjid and prayer times, Iqamah times. Every masjid sets its own, and most
 - **If your masjid posts its times on Masjidal or Athan+,** Zawiya follows them. It looks twice a day, keeps the last ones for when there's no internet, and tells you the evening before one moves. Paste your masjid's website or the link to its times and tap **Find it**.
 - **If it doesn't,** tap a prayer and set it once: a time that stays, like Dhuhr at 1:00, or minutes after the adhan, like Maghrib.
 - What you set yourself always wins.
+
+## At a masjid you haven't saved
+
+When it asks masjid or home, tap **I'm already at a masjid**. The phone opens, and after the prayer it asks once if you want to save the place.
 
 ## At the masjid
 
@@ -191,7 +230,7 @@ Follow the steps at the top of `home-assistant/zawiya.yaml`, then paste the webh
 
 It stays on this phone. **Apps, Your data** saves a copy as a plain file. It holds everything, including calendar links, so keep it somewhere private. The lights address isn't in it.
 
-Zawiya uses the internet for new versions, your masjid's iqamah times, the calendar links you paste, and your own Home Assistant. [PRIVACY.md](PRIVACY.md) has the whole list.
+Zawiya uses the internet for new versions, your masjid's iqamah times, the calendar links you paste, your own Home Assistant, and the recitation if you download it. [PRIVACY.md](PRIVACY.md) has the whole list.
 
 ## Reading size, and widgets
 
