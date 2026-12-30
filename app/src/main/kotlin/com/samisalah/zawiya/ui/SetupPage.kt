@@ -380,7 +380,7 @@ internal class SetupPage(private val a: MainActivity) {
     private fun held(c: LinearLayout, b: LinearLayout) {
         c.heading("Android is holding it back")
         c.words("That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.")
-        c.put(DotsView(a), 16)
+        c.put(MenuDotsView(a), 16)
         c.put(a.small(t("On that page the name is {0}.", a.getString(R.string.app_name)), ink), 10)
         b.main("Open that page") { info() }
         b.other("I didn’t see a warning") { move(Step.SWITCHON) }
@@ -451,7 +451,7 @@ internal class SetupPage(private val a: MainActivity) {
 
 /** Where the three dots are on the app's own page in the phone's settings. */
 @SuppressLint("ViewConstructor")
-private class DotsView(c: Context) : View(c) {
+private class MenuDotsView(c: Context) : View(c) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val title = t("App info")
     private val menu = t("Allow restricted settings")
