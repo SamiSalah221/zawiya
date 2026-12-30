@@ -1,14 +1,14 @@
 import android.app.Activity
+import android.app.KeyguardManager
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
+import android.os.PowerManager
 import android.widget.EditText
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Kind
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.ui.AskActivity
-import com.samisalah.zawiya.ui.MainActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
@@ -42,6 +42,16 @@ class TypingTest : Phone() {
         c.pause().newIntent(ask("org.telegram.messenger")).resume(); settle(); assertNotSame(box, a.box()); assertEquals("a name for one app isn't for the next", "", a.box()?.text?.toString().orEmpty())
     }
 
+    /** Reading the question isn't time in the app behind it. */
+    @Test fun waitingToAnswerIsNotTimeInTheApp() {
+        val s = Robolectric.buildService(GuardService::class.java).get(); fun f(n: String) = GuardService::class.java.getDeclaredField(n).apply { isAccessible = true }
+        f("power").set(s, App.app.getSystemService(PowerManager::class.java)); f("keyguard").set(s, App.app.getSystemService(KeyguardManager::class.java)); f("app").set(s, "com.whatsapp")
+        val count = GuardService::class.java.getDeclaredMethod("count").apply { isAccessible = true }; @Suppress("UNCHECKED_CAST") val pending = f("pending").get(s) as Map<String, Int>
+        fun after(secs: Long) { f("lastTick").set(s, App.now()); App.fixedNow = App.now() + secs * 1000; count.invoke(s) }
+        AskActivity.up = null; after(5); assertEquals(5, pending["com.whatsapp"])
+        AskActivity.up = "com.whatsapp" to AskActivity.OPEN; after(5); assertEquals("still five", 5, pending["com.whatsapp"]); AskActivity.up = null
+    }
+
     /** The one watching the phone doesn't ask what is already being asked. */
     @Test fun itIsAskedOnce() {
         AskActivity.up = null // other tests leave the question on the screen
@@ -50,13 +60,5 @@ class TypingTest : Phone() {
         assertNotNull("the first time", asked()); val c = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup()
         assertNull("it's on the screen", asked()); assertNotNull("a different question still comes", asked(AskActivity.SCROLLING))
         c.pause(); assertNotNull("he went back to the app without answering", asked())
-    }
-
-    /** Going to copy a link and coming back. */
-    @Test fun aBoxOnAPageKeepsItsWords() {
-        App.prefs.liveOff = true
-        val c = Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", MainActivity.APPS)).setup(); val a = c.get(); a.open("iqamah"); settle()
-        val box = a.box()!!; box.requestFocus(); a.type("mymasjid.org"); c.pause().stop().restart().start().resume(); settle(); assertSame(box, a.box()); assertEquals("mymasjid.org", a.box()!!.text.toString())
-        c.pause().newIntent(Intent().putExtra("tab", MainActivity.DAY)).resume(); settle(); assertNull("a widget still goes where it says", find(a.window.decorView) { it is EditText && it.visibility == View.VISIBLE })
     }
 }

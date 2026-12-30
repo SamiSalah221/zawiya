@@ -107,12 +107,9 @@ class MainActivity : Activity() {
 
     private fun place(s: String?) = when (s) { "report", PHONE -> PHONE; "settings", APPS -> APPS; ZAWIYA -> ZAWIYA; else -> DAY }
 
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); moved = i.hasExtra("tab") || i.hasExtra("prayer"); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; tapped = i.getStringExtra("prayer"); shared(i) }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; if (!typing()) { draw(); jump() }; tapped(); main.removeCallbacks(clock); main.post(clock) }
-    private var moved = false
-    /** Halfway through a box on the page, like leaving to copy a link. Coming back must not empty it. */
-    private fun typing(): Boolean { val f = currentFocus as? android.widget.EditText; val go = moved; moved = false; return !go && f != null && f.text.isNotEmpty() && generateSequence(f.parent) { it.parent }.any { it === page } }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */

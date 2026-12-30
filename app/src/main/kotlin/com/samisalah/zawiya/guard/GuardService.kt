@@ -247,7 +247,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         val s = ((now - lastTick) / 1000).toInt()
         if (s <= 0) return
         lastTick = now
-        if (s > 30 || !usable() || view != null || app.isEmpty() || app == packageName || app == launcher()) return
+        if (s > 30 || !usable() || view != null || app.isEmpty() || app == packageName || app == launcher() || AskActivity.up != null) return
         pending[app] = (pending[app] ?: 0) + s
         Engine.live?.let { if (it.pkg == app) { it.secs += s; it.seenAt = now } }
         if (now - pendingAt > 15_000) flush()
