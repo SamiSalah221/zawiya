@@ -2318,7 +2318,7 @@ You can confirm from {0}.
 يمكنك التأكيد من الساعة {0}.
 
 You’re swearing by Allah, so only hold this once it’s true.
-أنت تحلف بالله، فلا تضغط مطولًا إلا بعد أن تصلي حقًّا.
+أنت تحلف بالله، فلا تضغط مطولًا إلا إذا كان ذلك صحيحًا.
 
 Wallahi, I have prayed {0}
 والله صليت {0}
@@ -6241,7 +6241,7 @@ Your phone opens once you’ve prayed.
 يُفتح هاتفك بعد أن تصلي.
 
 Only hold this once it’s true.
-لا تضغط مطولًا إلا بعد أن تصلي حقًّا.
+لا تضغط مطولًا إلا إذا كان ذلك صحيحًا.
 
 I have prayed {0} and {1} together
 صليت {0} و{1} جمعًا

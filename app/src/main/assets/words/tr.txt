@@ -2318,7 +2318,7 @@ You can confirm from {0}.
 Saat {0} olunca onaylayabilirsin.
 
 You’re swearing by Allah, so only hold this once it’s true.
-Allah adına yemin ediyorsun, bu yüzden buna ancak gerçekten kıldıysan basılı tut.
+Allah adına yemin ediyorsun, bu yüzden buna ancak doğruysa basılı tut.
 
 Wallahi, I have prayed {0}
 Vallahi {0} namazını kıldım
@@ -6824,7 +6824,7 @@ Your phone opens once you’ve prayed.
 Namazını kılınca telefonun açılır.
 
 Only hold this once it’s true.
-Buna ancak gerçekten kıldıysan basılı tut.
+Buna ancak doğruysa basılı tut.
 
 I have prayed {0} and {1} together
 {0} ve {1} namazlarını birlikte kıldım

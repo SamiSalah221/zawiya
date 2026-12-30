@@ -12,6 +12,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Prayer
+import com.samisalah.zawiya.core.Rec
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
@@ -118,6 +119,42 @@ class ElsewhereTest : Phone() {
         assertNull("tapping the notification logs nothing", rec("maghrib")?.arrivedAt)
         hold(a.window.decorView, "Wallahi, I’m at a masjid"); assertNotNull(rec("maghrib")?.arrivedAt)
         at("2026-12-29T17:29"); assertNull("and nothing closes at the adhan", Engine.lock())
+    }
+
+    @Test fun aJoinedPairLogsTogether() {
+        App.prefs.travel = "on"; App.store.putPrayer("2026-12-29/dhuhr", Rec()); at("2026-12-29T12:45")
+        assertTrue(OtherMasjid.take(App.app, Engine.slots(today).first { it.prayer == Prayer.DHUHR }, both = true))
+        at("2026-12-29T13:20"); Engine.gate(); assertEquals("mosque", rec("dhuhr")?.how); assertEquals("before its own adhan", "mosque", rec()?.how)
+    }
+
+    @Test fun onlyAFreshStillFix() {
+        at("2026-12-29T15:20")
+        for ((what, change) in listOf<Pair<String, Location.() -> Unit>>("from a minute ago" to { elapsedRealtimeNanos -= 60_000_000_000L }, "on the road" to { speed = 12f })) {
+            App.store.putPrayer("2026-12-29/asr", Rec()); here()
+            val lm = App.app.getSystemService(LocationManager::class.java)
+            shadowOf(lm).setLastKnownLocation(LocationManager.GPS_PROVIDER, Location(lm.getLastKnownLocation(LocationManager.GPS_PROVIDER)!!).apply(change))
+            assertTrue(OtherMasjid.take(App.app, asr())); assertNull(what, OtherMasjid.said?.lat)
+        }
+        OtherMasjid.place(Location(LocationManager.GPS_PROVIDER).apply { latitude = 33.5; longitude = -112.1; accuracy = 20f; speed = 12f }); assertNull("nor a later one on the road", OtherMasjid.said?.lat)
+    }
+
+    @Test fun noAdhanOnceTheyAreThere() {
+        pray("2026-12-29/asr"); at("2026-12-29T17:00"); val maghrib = Engine.slots(today).first { it.prayer == Prayer.MAGHRIB }
+        assertTrue(OtherMasjid.take(App.app, maghrib)); at("2026-12-29T17:29"); Beat.run(App.app); assertFalse("Maghrib" in said())
+        OtherMasjid.undo(); assertEquals("taken back, so it can call again", "", App.prefs.skipAdhan)
+    }
+
+    @Test fun notForOneFromBeforeSetup() {
+        App.prefs.startedAt = t("2026-12-29T16:00"); at("2026-12-29T16:05")
+        assertFalse(OtherMasjid.may(asr())); assertFalse(OtherMasjid.take(App.app, asr())); assertNull(rec()?.arrivedAt)
+    }
+
+    @Test fun jumuahIsNotJoined() {
+        for (k in listOf("2026-12-31/asr", "2026-12-31/maghrib", "2026-12-31/isha", "2027-01-01/fajr")) pray(k)
+        App.prefs.travel = "on"; at("2027-01-01T12:45"); assertTrue(Engine.slots(Engine.date()).first { it.prayer == Prayer.DHUHR }.jumuah)
+        val (_, v) = closed(); assertTrue(tap(v, "I’m already at a masjid")); settle()
+        assertNotNull(find(v) { it is HoldButton && it.contentDescription.startsWith("Wallahi, I’m at a masjid.") })
+        assertNull(find(v) { it is HoldButton && it.contentDescription.startsWith("Wallahi, I’m at a masjid for") })
     }
 
     @Test fun inArabic() {

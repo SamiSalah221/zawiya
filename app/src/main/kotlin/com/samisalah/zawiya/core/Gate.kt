@@ -57,7 +57,7 @@ object GateKeeper {
             if (s.adhan < startedAt) continue
             val r = recs[s.key] ?: Rec()
             if (r.doneAt != null) continue
-            if (now < s.opensAt(rules.leadMin)) { if (next == null) next = s; continue }
+            if (r.arrivedAt == null && now < s.opensAt(rules.leadMin)) { if (next == null) next = s; continue }
 
             if (now - s.adhan > rules.backlogHours * HOUR && now > s.ends) {
                 settle[s.key] = r.copy(doneAt = now, how = "missed"); continue

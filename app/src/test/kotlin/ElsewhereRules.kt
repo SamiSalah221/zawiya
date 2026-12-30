@@ -84,6 +84,7 @@ fun elsewhereRules(tt: Timetable) {
     val one = Elsewhere.take(at("12:45"), Rec(), at("13:01"))
     val both = upTo(Prayer.DHUHR, away) + (ad.key to one) + (aa.key to one)
     eq(ev(at("12:45"), both, away).gate is Gate.Open, true, "both: open now")
+    ev(at("13:11"), both, away).settle.let { eq(it[ad.key]?.how to it[aa.key]?.how, "mosque" to "mosque", "both logged together, not at the second's own time") }
     eq(ev(aa.adhan + MIN, both, away).gate is Gate.Open, true, "both: and nothing closes for the second")
     ev(aa.adhan + MIN, both, away).settle.let { eq(it[ad.key]?.how to it[aa.key]?.how, "mosque" to "mosque", "both logged") }
     val joined = upTo(Prayer.DHUHR, away) + (ad.key to Rec(Plan.LATER))

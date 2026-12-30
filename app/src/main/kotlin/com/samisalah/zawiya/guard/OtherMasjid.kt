@@ -34,12 +34,14 @@ object OtherMasjid {
     const val ID = 70
     private const val CHANNEL = "elsewhere"
     private const val RADIUS = 120
+    /** How old a fix can be and still be where they are: 30 seconds. */
+    private const val FRESH_NS = 30_000_000_000L
     private val p get() = App.prefs
 
     private fun rec(s: Slot): Rec = App.store.prayers(s.date.toString())[s.key] ?: Rec()
     val said: Elsewhere.Said? get() = Elsewhere.Said.of(p.elsewhere)
 
-    fun may(s: Slot, now: Long = App.now()): Boolean = !Engine.resting && Elsewhere.may(now, s, rec(s), p.lead)
+    fun may(s: Slot, now: Long = App.now()): Boolean = !Engine.resting && s.adhan >= p.startedAt && Elsewhere.may(now, s, rec(s), p.lead)
 
     /** They held the button. [told] is the time they tapped for when it starts, and [both] is for a journey, praying it with the one after. */
     fun take(c: Context, s: Slot, told: Long? = null, both: Boolean = false): Boolean {
@@ -49,6 +51,8 @@ object OtherMasjid {
         val all = listOfNotNull(s, next)
         all.forEach { App.store.putPrayer(it.key, Elsewhere.take(now, rec(it), at)) }
         p.elsewhere = Elsewhere.Said(all.map { it.key }, at, s.jumuah, now).pack()
+        // no quiet can be set at a place that isn't saved, so the adhan still to come is skipped
+        if (now < s.adhan) p.skipAdhan = s.key
         Closing.answered(s, Plan.MASJID)
         Notes.clearPrayer(App.app); clear(App.app)
         Beat.schedule(App.app); GuardService.poke()
@@ -63,10 +67,14 @@ object OtherMasjid {
         val x = said ?: return
         val all = App.store.prayers(x.keys.minOf { it.substringBefore('/') })
         x.keys.forEach { k -> all[k]?.let { if (it.doneAt == null) App.store.putPrayer(k, Elsewhere.back(it)) } }
+        if (p.skipAdhan in x.keys) p.skipAdhan = ""
         forget(); Beat.schedule(App.app); GuardService.poke()
     }
 
     // ---- where that was ----
+
+    /** A fix taken on the road would save the road as the masjid. */
+    private fun still(l: Location) = !(l.hasSpeed() && l.speed > 2f)
 
     /** Only when location is allowed and on. A recent fix will do, and otherwise it asks for one. */
     @SuppressLint("MissingPermission")
@@ -76,7 +84,7 @@ object OtherMasjid {
         if (!lm.isLocationEnabled) return
         val up = SystemClock.elapsedRealtimeNanos()
         val last = listOf(LocationManager.FUSED_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
-            .filter { lm.hasProvider(it) }.mapNotNull { lm.getLastKnownLocation(it) }.filter { up - it.elapsedRealtimeNanos in 0..2 * MIN * 1_000_000 && it.accuracy <= Elsewhere.SHARP_M }.minByOrNull { it.accuracy }
+            .filter { lm.hasProvider(it) }.mapNotNull { lm.getLastKnownLocation(it) }.filter { up - it.elapsedRealtimeNanos in 0..FRESH_NS && still(it) && it.accuracy <= Elsewhere.SHARP_M }.minByOrNull { it.accuracy }
         if (last != null) return place(last)
         if (lm.hasProvider(LocationManager.FUSED_PROVIDER)) lm.getCurrentLocation(LocationManager.FUSED_PROVIDER, null, c.mainExecutor) { l -> l?.let(::place) }
     }
@@ -85,7 +93,7 @@ object OtherMasjid {
     internal fun place(l: Location) {
         val x = said ?: return
         // a fix that comes much later could be from anywhere
-        if (x.lat != null || App.now() - x.tapped > 3 * MIN || l.accuracy > Elsewhere.SHARP_M) return
+        if (x.lat != null || App.now() - x.tapped > 3 * MIN || !still(l) || l.accuracy > Elsewhere.SHARP_M) return
         if (Elsewhere.worth(l.latitude, l.longitude, saved(), Elsewhere.places(p.elsewhereNo))) p.elsewhere = x.copy(lat = l.latitude, lng = l.longitude).pack()
         Beat.schedule(App.app)
     }
