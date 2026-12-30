@@ -7638,3 +7638,76 @@ How long after iqamah
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 مسجد میں یہ کبھی آواز نہیں کرتا۔ یہ آپ کی اطلاعات میں ہوتا ہے، اور فون اٹھانے پر اسکرین پر آ جاتا ہے۔ جمعہ کو یہ خطبے کے بعد والی نماز ختم ہونے کا انتظار کرتا ہے۔
+
+I am new to Islam
+میں اسلام میں نیا ہوں
+
+Just pray on time
+بس وقت پر نماز
+
+Prayers plus sunnah and adhkar
+نمازیں، سنتیں اور اذکار
+
+The full day, built around the Prophet’s way
+پورا دن، نبی ﷺ کے طریقے پر
+
+Which app is which
+کون سی ایپ کس کام کی
+
+Widgets
+ویجیٹس
+
+In your open time
+آپ کے فارغ وقت میں
+
+An alarm for Fajr
+فجر کے لیے الارم
+
+A reminder for {0}
+{0} کے لیے یاد دہانی
+
+{0} was hard to reach in time on {1} of the last {2}. A little more notice may help.
+پچھلے {2} میں {1} بار {0} وقت پر پڑھنا مشکل رہا۔ ذرا پہلے خبر مل جائے تو مدد ہو سکتی ہے۔
+
+Let {0} rest
+{0} کو کچھ دن آرام دیں
+
+It hasn’t been ticked in {0}. It can rest for now, and the days you kept stay yours.
+{0} سے اس پر نشان نہیں لگا۔ ابھی یہ آرام کر سکتی ہے، اور جو دن آپ نے نبھائے وہ آپ ہی کے ہیں۔
+
+It was ticked on {0} of the last {1}. Setting it down leaves more room for the prayers.
+پچھلے {1} میں {0} بار اس پر نشان لگا۔ اسے ابھی رکھ دینے سے نمازوں کے لیے زیادہ جگہ بنتی ہے۔
+
+You prayed {0} on time on {1} of the last {2}.
+پچھلے {2} میں آپ نے {1} بار {0} وقت پر پڑھی۔
+
+It’s Ramadan, and {0} of the last {1} had half an hour open.
+رمضان ہے، اور پچھلے {1} میں {0} دن آدھا گھنٹہ فارغ تھا۔
+
+You were at the masjid for Isha on {0} of the last {1}.
+پچھلے {1} میں {0} بار آپ عشاء کے لیے مسجد میں تھے۔
+
+Your prayers have been on time for {0}. A few minutes of dhikr can follow each one.
+{0} سے آپ کی نمازیں وقت پر ہیں۔ ہر نماز کے بعد چند منٹ ذکر ہو سکتا ہے۔
+
+Let your phone go quiet at the masjid
+مسجد میں فون خود خاموش ہو جائے
+
+You prayed at the masjid {0} in the last {1}.
+پچھلے {1} میں آپ نے {0} مسجد میں نماز پڑھی۔
+
+Two rakat after Maghrib
+مغرب کے بعد دو رکعتیں
+
+Two rakat after Isha
+عشاء کے بعد دو رکعتیں
+
+Four before Dhuhr, two after
+ظہر سے پہلے چار، بعد میں دو
+
+{0} of the last {1} had open time before Dhuhr.
+پچھلے {1} میں {0} دن ظہر سے پہلے فارغ وقت تھا۔
+
+{0} of the last {1} had half an hour open. A small daily portion fits.
+پچھلے {1} میں {0} دن آدھا گھنٹہ فارغ تھا۔ روزانہ کا تھوڑا سا حصہ اس میں آ سکتا ہے۔
+

@@ -7055,3 +7055,76 @@ How long after iqamah
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 في المسجد لا تُصدر صوتًا أبدًا. تجدها في الإشعارات، وتظهر على الشاشة حين تمسك هاتفك. ويوم الجمعة تنتظر حتى تنتهي الصلاة التي بعد الخطبة.
+
+I am new to Islam
+أنا جديد على الإسلام
+
+Just pray on time
+أريد الصلاة في وقتها فقط
+
+Prayers plus sunnah and adhkar
+الصلوات مع السنن والأذكار
+
+The full day, built around the Prophet’s way
+اليوم كله على هدي النبي ﷺ
+
+Which app is which
+أي تطبيق لأي شيء
+
+Widgets
+الأدوات المصغرة
+
+In your open time
+في وقت فراغك
+
+An alarm for Fajr
+منبّه للفجر
+
+A reminder for {0}
+تذكير لصلاة {0}
+
+{0} was hard to reach in time on {1} of the last {2}. A little more notice may help.
+لم يكن سهلًا أداء {0} في وقتها {1} مرات في آخر {2}. قد ينفعك تنبيه أبكر قليلًا.
+
+Let {0} rest
+أرِح {0} قليلًا
+
+It hasn’t been ticked in {0}. It can rest for now, and the days you kept stay yours.
+لم تُعلَّم منذ {0}. يمكن أن ترتاح الآن، وتبقى لك الأيام التي حافظت عليها.
+
+It was ticked on {0} of the last {1}. Setting it down leaves more room for the prayers.
+عُلِّمت {0} مرات في آخر {1}. تركها الآن يفسح مجالًا أكبر للصلوات.
+
+You prayed {0} on time on {1} of the last {2}.
+صلّيت {0} في وقتها {1} مرة في آخر {2}.
+
+It’s Ramadan, and {0} of the last {1} had half an hour open.
+إنه رمضان، وفي {0} من آخر {1} كان لديك نصف ساعة فارغة.
+
+You were at the masjid for Isha on {0} of the last {1}.
+كنت في المسجد لصلاة العشاء {0} مرات في آخر {1}.
+
+Your prayers have been on time for {0}. A few minutes of dhikr can follow each one.
+صلواتك في وقتها منذ {0}. يمكن أن تتبع كل صلاة دقائق من الذكر.
+
+Let your phone go quiet at the masjid
+دع هاتفك يصمت في المسجد
+
+You prayed at the masjid {0} in the last {1}.
+صلّيت في المسجد {0} في آخر {1}.
+
+Two rakat after Maghrib
+ركعتان بعد المغرب
+
+Two rakat after Isha
+ركعتان بعد العشاء
+
+Four before Dhuhr, two after
+أربع قبل الظهر وركعتان بعدها
+
+{0} of the last {1} had open time before Dhuhr.
+في {0} من آخر {1} كان لديك وقت فارغ قبل الظهر.
+
+{0} of the last {1} had half an hour open. A small daily portion fits.
+في {0} من آخر {1} كان لديك نصف ساعة فارغة. يتسع ذلك لورد يومي صغير.
+
