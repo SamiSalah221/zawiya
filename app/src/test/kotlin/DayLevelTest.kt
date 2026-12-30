@@ -50,8 +50,8 @@ class DayLevelTest : Phone() {
 
     @Test fun whatTheyHadStays() {
         old(); assertEquals(true, p.hadBefore)
-        // what Zawiya writes down for itself: the level, what's in view, since when it has seen each habit, and since when the adhan is called for
-        fun theirs() = p.stored.filterKeys { !it.startsWith("level") && it !in setOf("opened", "explained", "offers", "callsFrom", "callsBy") }
+        // what Zawiya writes down for itself: the level, what's in view, since when it has seen each habit, since when the adhan is called for, and that they need no setup
+        fun theirs() = p.stored.filterKeys { !it.startsWith("level") && it !in setOf("opened", "explained", "offers", "callsFrom", "callsBy", "setup") }
         val before = theirs()
         val a = main()
         assertTrue("asked once", a.shows("Pick what fits you")); shot(a, "level_pick")
@@ -235,6 +235,9 @@ class DayLevelTest : Phone() {
         // every sunnah of the day is there to tick
         val shape = Engine.shape(today)
         for (x in Prophetic.rows(shape)) assertTrue(x.id, a.shows(com.samisalah.zawiya.core.t(x.title)))
+        // and each says which prayer it goes with, since "Two rakat after" alone doesn’t
+        val names = texts(a.window.decorView)
+        for (b in Prophetic.rows(shape).map { it.band.label }.toSet()) { val i = names.lastIndexOf(b); assertTrue(b, i > names.indexOf("Beside them, if you like")) }
         p.opened = setOf("habits"); assertFalse("habits keep the whole day", main().shows("Beside them, if you like"))
         p.opened = emptySet(); p.hadBefore = true; p.levelAsks = 2; assertFalse("so does having been here before", main().shows("Beside them, if you like"))
     }
@@ -302,8 +305,7 @@ class DayLevelTest : Phone() {
 
     @Test fun arabic() {
         App.app.speak(Lang.AR)
-        old(); shot(main(), "ar_level_pick", 1.4f)
-        val a = main(); a.press(com.samisalah.zawiya.core.t("Keep going")); shot(a, "ar_level_picked"); p.hadBefore = false
+        old(); val a = main(); shot(a, "ar_level_pick", 1.4f); a.press(com.samisalah.zawiya.core.t("Keep going")); shot(a, "ar_level_picked"); p.hadBefore = false
         p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "ar_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "ar_level_more", 3f)
         p.level = Stage.ON_TIME.n; shot(main(), "ar_level2_day", 1.4f)
         p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(main(), "ar_level3_day", 2.2f)

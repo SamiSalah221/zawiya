@@ -36,7 +36,14 @@ android {
     // keeps the download small
     packaging { dex { useLegacyPackaging = true } }
     // a failed test says why in the log
-    testOptions { unitTests.isIncludeAndroidResources = true; unitTests.all { it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            // each test file in its own process, three at a time, where there's memory for it
+            if (System.getenv("CI") != null) it.maxParallelForks = 3
+        }
+    }
     lint { abortOnError = false; checkReleaseBuilds = false; disable += setOf("OldTargetApi", "GradleDependency", "HardcodedText", "SetTextI18n") }
 }
 

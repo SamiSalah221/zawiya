@@ -233,11 +233,13 @@ internal class DayPage(private val a: MainActivity) {
     private fun sunnahRows(): List<Sunnah> = if (!sunnahsOn()) emptyList() else
         Prophetic.rows(shape, App.prefs.fridayOn && App.prefs.shows("friday"), App.prefs.backHome == d.toString()).filter { App.prefs.shows(DayLevels.row(it.id)) && (it.id != "s-sit" || App.prefs.adhkar != "none") }
 
-    /** The day's sunnahs as rows to tick, and Friday's two readings, for the day that starts from the five prayers. */
+    /** Friday's two readings, then the day's sunnahs under the name of their time, for the day that starts from the five prayers. */
     fun extras(): List<View> {
         val l = looks.getValue(Band.ISHA)
         val friday = plan.entries.filter { it.item == "kahf" || it.item == "salawat" }.mapNotNull { entry(it, l) }.map { it() }
-        return sunnahRows().map { sunnah(it, l) } + friday
+        return friday + sunnahRows().groupBy { it.band }.toSortedMap().flatMap { (b, all) ->
+            listOf(a.small(b.label, Night).apply { isAccessibilityHeading = true; setPadding(0, a.dp(8), 0, 0) }) + all.map { sunnah(it, l) }
+        }
     }
 
     /** What comes next, big enough to read from across the desk. */

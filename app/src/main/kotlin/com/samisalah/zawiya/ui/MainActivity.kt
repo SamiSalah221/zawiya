@@ -138,10 +138,11 @@ class MainActivity : Activity() {
     /** Someone who was here before there were levels is asked once which fits them, and once more if they left it. */
     private fun askLevel() {
         val p = App.prefs; val now = App.now()
-        if (p.hadBefore != true || p.level != 0 || setup.up) return
+        // where they are comes first: without it there are no prayer times at all
+        if (p.hadBefore != true || p.level != 0 || setup.up || !p.placed) return
         // the slots around now, only worked out while there's still something to ask
         val closed = Engine.lock() != null
-        val busy = p.placed && runCatching { DayLevels.busy(Engine.around(now), App.store.prayers(Engine.date(now).minusDays(1).toString()), now) }.getOrDefault(true)
+        val busy = runCatching { DayLevels.busy(Engine.around(now), App.store.prayers(Engine.date(now).minusDays(1).toString()), now) }.getOrDefault(true)
         // it was left up, and now isn't the moment: it goes away by itself
         if (rooms.lastOrNull() == "pick-level") { if (closed || busy) back(); return }
         if (isFinishing || isDestroyed || rooms.isNotEmpty() || tab != DAY || sheets.showing) return

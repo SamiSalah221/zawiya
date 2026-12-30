@@ -117,9 +117,7 @@ internal class LevelPage(private val a: MainActivity) {
             put(KhattView(a, next.prayer.id, ink.gold, 64, 180), 0, WRAP)
             val t = label("", 27f, ink.text, BOLD) { gravity = Gravity.CENTER }; put(t, 8); dayPage.count(t)
         })
-        if (first) {
-            section("Your prayers today", "There are five. Zawiya walks you through each one.", 14)
-        }
+        section("Your prayers today", if (first) "There are five. Zawiya walks you through each one." else "", 14)
         val recs = App.store.prayers(today.toString())
         val mine = shape.slots
         val present = mine.lastOrNull { it.adhan <= now && now < it.ends && recs[it.key]?.doneAt == null } ?: mine.firstOrNull { it.adhan > now }
