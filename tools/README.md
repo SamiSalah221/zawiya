@@ -17,6 +17,8 @@ python3 tools/adhkar.py path/to/that/folder
 
 `heart.py` is run the same way and writes `core/HeartTexts.kt`: the short dhikr for through the day, and the reports behind the dua list. It uses the same functions, so run it again if you change how `adhkar.py` cuts.
 
+`recited.py` is run the same way (with `python3 -X utf8` on Windows) and writes `core/Recited.kt`: what he is reported to have recited, by prayer. It stops if a report does not hold the surahs it is listed under, or a grader calls it weak.
+
 `look.py` prints any hadith with its gradings: from inside that folder, `python3 path/to/look.py bukhari:6306 muslim:2723`.
 
 # How the city list is made
