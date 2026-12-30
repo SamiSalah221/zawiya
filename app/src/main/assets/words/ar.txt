@@ -7429,8 +7429,8 @@ Small kindnesses
 Those who disbelieve
 الكافرون
 
-No prayer without it. Learn this first.
-لا صلاة بدونها. ابدأ بها.
+No prayer without it (al-Bukhari 756). Learn this first.
+لا صلاة بدونها (البخاري 756). ابدأ بها.
 
 Four short lines with one rhyme. It says who Allah is, and it equals a third of the Quran (al-Bukhari 5013).
 أربع آيات قصيرة على فاصلة واحدة. تعرّف بالله، وتعدل ثلث القرآن (البخاري 5013).
@@ -7444,8 +7444,8 @@ Three lines that sum up what a good life is.
 Three lines, and it ends by asking forgiveness.
 ثلاث آيات، وتختم بالاستغفار.
 
-Also said after prayer and before sleep, so it gets practised daily.
-تُقرأ أيضًا بعد الصلاة وقبل النوم، فتتكرر كل يوم.
+Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.
+تُقرأ أيضًا بعد الصلاة (أبو داود 1523) وقبل النوم (البخاري 5017)، فتتكرر كل يوم.
 
 Pairs with al-Falaq and shares its rhythm.
 قرينة سورة الفلق وعلى إيقاعها.
@@ -7587,4 +7587,10 @@ Can’t play it right now.
 
 Learn them a line at a time, with the voice
 احفظها آية آية مع الصوت
+
+The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
+يستعيذ القارئ بالله من الشيطان أولًا، ثم يبدأ بالآية 1.
+
+The reciter says these words before verse 1.
+يقول القارئ هذه الكلمات قبل الآية 1.
 

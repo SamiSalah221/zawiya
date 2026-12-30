@@ -15,7 +15,7 @@ import com.samisalah.zawiya.core.t
 
 /**
  * Plays the recitation that ships with the app, one thing at a time, on the media volume. It lets go of the sound as soon as the
- * page it was started on is left, the app goes to the back, a call or another app takes the sound, headphones come out, or the
+ * page it was started on is left, the app goes to the back, a prayer comes in, a call or another app takes the sound, headphones come out, or the
  * phone closes for prayer.
  */
 object Voice {
@@ -32,6 +32,9 @@ object Voice {
     /** What's playing, by the name it was started with, or null. */
     var playing: String? = null
         private set
+
+    /** What happens when a call or another app takes the sound. */
+    val lost = AudioManager.OnAudioFocusChangeListener { change -> if (change < 0) stop() }
 
     private const val BREATH = 700L
     private var room: String? = null
@@ -56,7 +59,7 @@ object Voice {
         val context = c.applicationContext
         val manager = context.getSystemService(AudioManager::class.java)
         val asked = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attributes())
-            .setOnAudioFocusChangeListener({ change -> if (change < 0) stop() }, main).build()
+            .setOnAudioFocusChangeListener(lost, main).build()
         // refused during a call, and nothing should talk over one
         if (manager.requestAudioFocus(asked) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
         if (manager.getStreamVolume(AudioManager.STREAM_MUSIC) == 0) Toast.makeText(context, t("Turn up the media volume to hear it."), Toast.LENGTH_LONG).show()
@@ -73,7 +76,7 @@ object Voice {
         val file = queue.getOrNull(at++) ?: return stop()
         val s = open(c, file) ?: return stop()
         sound = s
-        s.start { if (sound === s) main.postDelayed(on, if (gap) s.ms + BREATH else 0L) }
+        s.start { if (sound === s) main.postDelayed(on, if (gap && at < queue.size) s.ms + BREATH else 0L) }
     }
 
     fun stop() {

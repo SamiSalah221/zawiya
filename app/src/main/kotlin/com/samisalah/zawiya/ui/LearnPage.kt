@@ -28,6 +28,8 @@ internal class LearnPage(private val a: MainActivity) {
     private var hidden = false
     /** They said they already know the line in front of them. */
     private var knew = false
+    /** They've had it hidden once, so the two answers stay while they look. */
+    private var tried = false
     /** They asked for one more line than today's. */
     private var more = false
 
@@ -115,7 +117,7 @@ internal class LearnPage(private val a: MainActivity) {
         page.put(button("Back", ink, true) { back() }, 24)
     }
 
-    private fun starts(what: String, hide: Boolean) { if (shown != what) { shown = what; hidden = hide; knew = false; Voice.stop() } }
+    private fun starts(what: String, hide: Boolean) { if (shown != what) { shown = what; hidden = hide; knew = false; tried = false; Voice.stop() } }
 
     private fun line(v: Verse): Unit = with(a) {
         starts("new ${v.id}", false)
@@ -126,15 +128,15 @@ internal class LearnPage(private val a: MainActivity) {
             page.put(small("Listen, and say it with the reciter. Then hide it and say it alone.", ink), 12)
             verse(v, 30f)
         }
-        listen("line ${v.id}", listOfNotNull(Voices.line(s.n, v.ayah)), Voices.why(s.n), true)
-        page.put(button(if (hidden) "Show it" else "Hide it", ink, !hidden) { hidden = !hidden; draw(true) }, 11)
-        if (hidden) {
+        hear("line ${v.id}", s, listOfNotNull(Voices.line(s.n, v.ayah)), true)
+        page.put(button(if (hidden) "Show it" else "Hide it", ink, !hidden && !tried) { hidden = !hidden; if (hidden) tried = true; draw(true) }, 11)
+        if (hidden || tried) {
             answers({
                 val had = knew
                 known = SurahPath.learned(known, v.id, dayNow, had); more = false; shown = ""; Voice.stop()
                 if (!had && s.verses.count { it.id in known } > 1) { back(); open("learn sofar ${s.n}") } else { draw(); show(page) }
-            }, { hidden = false; knew = false; draw(true) })
-        } else page.put(link("I know this one", ink) { knew = true; hidden = true; draw(true) }, 8, WRAP)
+            }, { hidden = false; knew = false; tried = false; draw(true) })
+        } else page.put(link("I know this one", ink) { knew = true; hidden = true; tried = true; draw(true) }, 8, WRAP)
     }
 
     private fun review(r: SurahPath.Review): Unit = with(a) {
@@ -145,8 +147,8 @@ internal class LearnPage(private val a: MainActivity) {
             page.put(body("Say it, then check.", ink), 40)
             if (!r.whole && lines.first().ayah > 1) { page.put(small("It comes after this line", ink), 20); page.put(arabic(s.verses[lines.first().ayah - 2].ar, ink.soft, 22f), 6) }
         } else lines.forEach { verse(it, if (r.whole) 26f else 30f) }
-        val sound = lines.map { Voices.line(s.n, it.ayah) }
-        listen("review ${r.ids.first()}", if (r.whole) Voices.whole(s.n) else sound.filterNotNull(), if (r.whole) null else Voices.why(s.n), !r.whole)
+        val name = "review ${r.ids.first()}"
+        if (r.whole) { listen(name, Voices.whole(s.n), false); opening(s) } else hear(name, s, lines.mapNotNull { Voices.line(s.n, it.ayah) }, true)
         if (hidden) page.put(button("Show it", ink, true) { hidden = false; draw(true) }, 11)
         else {
             fun said(had: Boolean) { known = SurahPath.answer(known, r.ids, had, dayNow); shown = ""; Voice.stop(); draw(); show(page) }
@@ -166,7 +168,7 @@ internal class LearnPage(private val a: MainActivity) {
         head(s.name, "Now say what you have, from the start, once.")
         if (hidden) page.put(body("Say it, then check.", ink), 40) else lines.forEach { verse(it, 26f) }
         val sound = lines.mapNotNull { Voices.line(s.n, it.ayah) }
-        listen("sofar ${s.n}", if (sound.size == lines.size) sound else emptyList(), Voices.why(s.n), false)
+        hear("sofar ${s.n}", s, if (sound.size == lines.size) sound else emptyList(), false)
         page.put(button(if (hidden) "Show it" else "Hide it", ink, false) { hidden = !hidden; draw(true) }, 11)
         page.put(button("Done", ink, true) { shown = ""; back() }, 11)
     }
@@ -175,8 +177,9 @@ internal class LearnPage(private val a: MainActivity) {
         val m = known; val left = s.verses.count { it.id !in m }
         head(s.name, s.means)
         page.put(small(s.why, ink), 8)
-        listen("surah ${s.n}", Voices.whole(s.n), null, false, "Listen to the whole surah")
+        listen("surah ${s.n}", Voices.whole(s.n), false, "Listen to the whole surah")
         Voices.why(s.n)?.let { page.put(small(it, ink), 8) }
+        opening(s)
         s.verses.forEach { v ->
             verse(v, 26f)
             Voices.line(s.n, v.ayah)?.let { file ->
@@ -202,9 +205,24 @@ internal class LearnPage(private val a: MainActivity) {
         }, 22)
     }
 
-    /** Listen, how many times over, or why there's nothing to hear. */
-    private fun listen(name: String, files: List<String>, why: String?, times: Boolean, says: String = "Listen") {
-        if (files.isEmpty()) { if (why != null) page.put(a.small(why, ink), 18); return }
+    /** Listen to [lines]. Where single lines have no sound, the whole surah is offered, and why. */
+    private fun hear(name: String, s: Surah, lines: List<String>, times: Boolean) {
+        if (lines.isNotEmpty()) { listen(name, lines, times); return }
+        listen(name, Voices.whole(s.n), false, "Listen to the whole surah")
+        Voices.why(s.n)?.let { page.put(a.small(it, ink), 8) }
+        opening(s)
+    }
+
+    /** What a whole surah starts with, so it isn't taken for verse 1. */
+    private fun opening(s: Surah) {
+        if (s.n == 1) { page.put(a.small("The reciter first seeks refuge with Allah from Satan, and then begins verse 1.", ink), 14); return }
+        val first = Surahs.get(1)!!.verses.first().ar
+        page.put(a.small("The reciter says these words before verse 1.", ink), 14)
+        page.put(a.col { put(a.arabic(first, ink.soft, 22f)); spelled(first, ink) }, 4)
+    }
+
+    /** Listen, and how many times over. */
+    private fun listen(name: String, files: List<String>, times: Boolean, says: String = "Listen") {
         val n = if (times) App.prefs.learnTimes else 1
         page.put(a.button(if (Voice.playing == name) "Stop" else says, ink, false) { toggle(name, files, n, times) }, 22)
         if (times) page.put(a.pills(listOf(1, 3, 5), n, { Reports.plural(it, "time") }) { App.prefs.learnTimes = it; Voice.stop(); a.draw(true) }, 10)

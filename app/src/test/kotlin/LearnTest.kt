@@ -1,8 +1,13 @@
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
+import android.os.Looper
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.SurahPath
+import com.samisalah.zawiya.guard.Beat
+import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.Voice
 import com.samisalah.zawiya.ui.MainActivity
 import org.junit.After
@@ -14,15 +19,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 
 /** The short surahs, a line at a time, and the voice letting go of the sound. */
 class LearnTest : Phone() {
     /** Stands in for the phone's player, and remembers what was opened and let go. */
     private class Sound(val file: String) : Voice.Sound {
         var released = false
+        var finish: () -> Unit = {}
         override val ms = 2000
-        override fun start(done: () -> Unit) = Unit
+        override fun start(done: () -> Unit) { finish = done }
         override fun release() { released = true }
     }
     private val opened = mutableListOf<Sound>()
@@ -68,6 +76,63 @@ class LearnTest : Phone() {
         c.pause(); settle(); letGo()
         c.resume(); settle(); a.press("Listen to the whole surah"); a.open("learn surah 1"); settle(); letGo()
         assertNull(Voice.playing)
+    }
+
+    private fun idle(ms: Long = 0) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+    private fun MainActivity.awake() = find(window.decorView) { it.keepScreenOn } != null
+
+    @Test fun aLineRepeatsWithRoomToSayItAndNoWaitAtTheEnd() {
+        quiet()
+        val a = main(MainActivity.ZAWIYA, "learn"); a.press("Learn it"); assertFalse(a.awake())
+        a.press("Listen"); assertTrue("the screen stays on while it plays", a.awake())
+        for (n in 1..2) { opened.last().finish(); idle(2600); assertEquals("room to say it", n, opened.size); idle(200); assertEquals(n + 1, opened.size) }
+        opened.last().finish(); idle(); letGo(); settle()
+        assertEquals(List(3) { "voice/001_1.ogg" }, opened.map { it.file }); assertTrue(a.shows("Listen") && !a.shows("Stop")); assertFalse("and lets go after", a.awake())
+    }
+
+    @Test fun aWholeSurahPlaysInOrder() {
+        quiet()
+        val a = main(MainActivity.ZAWIYA, "learn surah 112"); assertTrue(a.shows("The reciter says these words before verse 1.")); a.press("Listen to the whole surah")
+        repeat(5) { opened.last().finish(); idle() }
+        assertEquals(List(5) { "voice/112_$it.ogg" }, opened.map { it.file }); letGo(); settle(); assertFalse(a.shows("Stop"))
+        assertTrue(main(MainActivity.ZAWIYA, "learn surah 1").shows("seeks refuge"))
+    }
+
+    @Test fun aSurahWithOnlyAWholeRecordingStillHasSomethingToHear() {
+        quiet(); App.prefs.learnAt = 103
+        val a = main(MainActivity.ZAWIYA, "learn"); a.press("Learn it"); assertTrue(a.shows("say it with the reciter")); a.press("Listen to the whole surah"); assertEquals("voice/103.ogg", opened.last().file); shot(a, "learn_line_whole_only", 1.8f)
+        Voice.stop()
+        App.prefs.learn = SurahPath.write(SurahPath.learned(SurahPath.learned(emptyMap(), "103:1", today.toEpochDay() - 1), "103:2", today.toEpochDay()))
+        for (room in listOf("learn go", "learn sofar 103")) { val b = main(MainActivity.ZAWIYA, room); b.press("Listen to the whole surah"); assertEquals("voice/103.ogg", opened.last().file); Voice.stop() }
+    }
+
+    @Test fun theAnswersStayOnceItWasHidden() {
+        val a = main(MainActivity.ZAWIYA, "learn"); a.press("Learn it"); assertFalse(a.shows("I had it"))
+        a.press("Hide it"); a.press("Show it"); assertTrue(a.shows("In the name of Allah") && a.shows("I had it") && a.shows("Not quite"))
+        a.press("Not quite"); assertFalse(a.shows("I had it"))
+        a.press("I know this one"); a.press("Show it"); a.press("I had it"); assertEquals(2, SurahPath.read(App.prefs.learn).getValue("1:1").rung)
+    }
+
+    private fun listening(): MainActivity { quiet(); return main(MainActivity.ZAWIYA, "learn surah 112").also { it.press("Listen to the whole surah"); assertNotNull(Voice.playing) } }
+
+    @Test fun anotherTabStopsIt() { val a = listening(); a.go(MainActivity.DAY); settle(); letGo() }
+
+    @Test fun anotherAppTakingTheSoundStopsIt() { listening(); Voice.lost.onAudioFocusChange(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT); settle(); letGo() }
+
+    @Test fun headphonesComingOutStopIt() {
+        listening(); RuntimeEnvironment.getApplication().sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY)); settle(); letGo()
+    }
+
+    @Test fun aPrayerComingInStopsIt() {
+        Beat.run(App.app); listening()
+        App.fixedNow = Engine.around(App.now()).first { it.adhan > App.now() }.adhan; Engine.tripsChanged()
+        Beat.run(App.app); idle(); letGo()
+    }
+
+    @Test fun thePhoneClosingStopsIt() {
+        val s = Robolectric.buildService(GuardService::class.java).get()
+        GuardService::class.java.getDeclaredMethod("onServiceConnected").apply { isAccessible = true }.invoke(s)
+        listening(); at("2026-12-29T15:12"); assertNotNull(Engine.lock()); s.check(); idle(); letGo(); s.onDestroy()
     }
 
     @Test fun everyFileThatShipsOpens() {

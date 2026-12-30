@@ -8121,8 +8121,8 @@ Küçük iyilikler
 Those who disbelieve
 İnkâr edenler
 
-No prayer without it. Learn this first.
-Onsuz namaz olmaz. Önce bunu öğren.
+No prayer without it (al-Bukhari 756). Learn this first.
+Onsuz namaz olmaz (Buhârî 756). Önce bunu öğren.
 
 Four short lines with one rhyme. It says who Allah is, and it equals a third of the Quran (al-Bukhari 5013).
 Aynı sesle biten dört kısa satır. Allah’ın kim olduğunu anlatır ve Kur’an’ın üçte birine denktir (Buhârî 5013).
@@ -8136,8 +8136,8 @@ Three lines that sum up what a good life is.
 Three lines, and it ends by asking forgiveness.
 Üç satır, bağışlanma dilemekle biter.
 
-Also said after prayer and before sleep, so it gets practised daily.
-Namazdan sonra ve uyumadan önce de okunur, böylece her gün tekrar edilir.
+Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.
+Namazdan sonra (Ebû Dâvûd 1523) ve uyumadan önce (Buhârî 5017) de okunur, böylece her gün tekrar edilir.
 
 Pairs with al-Falaq and shares its rhythm.
 Felak ile birlikte okunur, ritmi de aynıdır.
@@ -8438,4 +8438,10 @@ Can’t play it right now.
 
 Learn them a line at a time, with the voice
 Ses eşliğinde satır satır öğren
+
+The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
+Okuyucu önce şeytandan Allah’a sığınır, sonra 1. ayete başlar.
+
+The reciter says these words before verse 1.
+Okuyucu 1. ayetten önce bu sözleri söyler.
 

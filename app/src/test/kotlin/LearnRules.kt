@@ -11,6 +11,13 @@ fun learnRules(dir: File) {
         eq(Triple(v.surah, v.ayah, v.ar.isNotBlank() && v.en.isNotBlank()), Triple(s.n, i + 1, true), "${v.id} has its Arabic and its meaning")
         for (l in listOf(Lang.EN, Lang.ES, Lang.TR)) eq(Spell.say(v.ar, l) != null, true, "${v.id} can be spelled in $l")
     }
+    // not a letter or a mark may change. tools/learn.py compared these with Tanzil when the hash was taken
+    val verses = Surahs.all.flatMap { it.verses }.joinToString("\n") { "${it.id}|${it.ar}" }
+    eq(java.security.MessageDigest.getInstance("SHA-256").digest(verses.toByteArray()).joinToString("") { "%02x".format(it) }, "253ce315923b38e13c4b886f8e5c4b289b332058931ab6e2802566ad51fc2fe7", "the 53 verses are the ones checked")
+    eq("al-Bukhari 756" in Surahs.get(1)!!.why && "Abu Dawud 1523" in Surahs.get(113)!!.why && "al-Bukhari 5017" in Surahs.get(113)!!.why, true, "what's said of a surah has its reference")
+    val credit = File(dir, "../../../../licenses/Recitation.md").readText()
+    eq("Uploaded to Wikimedia Commons by Atcovi" in credit && "wiki/User_talk:Atcovi" in credit && "person who recited" !in credit, true, "the credit says who uploaded and who recites, and no more")
+    for (f in File(dir, "words").listFiles().orEmpty()) eq(f.readLines().filter { l -> l.any { it == '!' || it == '¡' || it == '！' } }, emptyList<String>(), "${f.name} has no exclamation marks")
     // the sound, or why there isn't one
     for (s in Surahs.all) {
         val why = Voices.why(s.n)

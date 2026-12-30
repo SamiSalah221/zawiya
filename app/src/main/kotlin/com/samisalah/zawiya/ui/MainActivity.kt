@@ -163,6 +163,7 @@ class MainActivity : Activity() {
         page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
         val room = rooms.lastOrNull()
         Voice.stopUnless(room)
+        page.keepScreenOn = Voice.playing != null
         if (room != null || tab != DAY) page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
             room != null -> if (!zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }

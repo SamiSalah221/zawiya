@@ -165,7 +165,8 @@ def main(folder, ffmpeg):
     open(os.path.join(CORE, 'Voices.kt'), 'w', encoding='utf8', newline='\n').write('\n'.join(kt))
 
     md = ['# The recitation in `app/src/main/assets/voice`', '',
-          'Recited by **Aaqib Azeez** in the murattal style, and released by the person who recited it under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) on Wikimedia Commons.',
+          'Uploaded to Wikimedia Commons by Atcovi under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), recitation by **Aaqib Azeez**, in the murattal style.',
+          'On [their Commons talk page](https://commons.wikimedia.org/wiki/User_talk:Atcovi) the uploader confirms that the recordings are their own: "I\'ve already confirmed that these are my own recordings".',
           'CC0 asks for nothing. The name is here with thanks. Each recording was made mono Opus, and most were cut at the silences between verses by `tools/voice.py`.', '',
           'Each file\'s own page was read before it was used:', '', '| Surah | Page | Uploaded | Licence | Read on | SHA-1 of the file |', '|---|---|---|---|---|---|']
     for n, r in sorted(files.items()):

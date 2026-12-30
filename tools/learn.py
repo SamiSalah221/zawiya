@@ -16,7 +16,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../app/src/main/
 
 # number, name, what the name means, why it comes where it does, and the meaning of each verse in plain words
 SURAHS = [
-    (1, 'Al-Fatihah', 'The Opening', 'No prayer without it. Learn this first.', [
+    (1, 'Al-Fatihah', 'The Opening', 'No prayer without it (al-Bukhari 756). Learn this first.', [
         'In the name of Allah, the Most Merciful, the Giver of mercy.',
         'All praise is for Allah, Lord of all worlds.',
         'The Most Merciful, the Giver of mercy.',
@@ -41,7 +41,7 @@ SURAHS = [
         'When Allah’s help comes, and the victory,',
         'and you see people entering Allah’s religion in crowds,',
         'then glorify your Lord with praise and ask His forgiveness. He always accepts those who turn back.']),
-    (113, 'Al-Falaq', 'Daybreak', 'Also said after prayer and before sleep, so it gets practised daily.', [
+    (113, 'Al-Falaq', 'Daybreak', 'Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.', [
         'Say: I seek refuge with the Lord of daybreak,',
         'from the evil of what He created,',
         'from the evil of darkness when it settles,',

@@ -44,7 +44,7 @@ class Surah(val n: Int, val name: String, val means: String, val why: String, va
  */
 object Surahs {
     private fun s1() = Surah(1, "Al-Fatihah", "The Opening",
-        "No prayer without it. Learn this first.",
+        "No prayer without it (al-Bukhari 756). Learn this first.",
         listOf(
             Verse(1, 1, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
                 "In the name of Allah, the Most Merciful, the Giver of mercy."),
@@ -109,7 +109,7 @@ object Surahs {
         ))
 
     private fun s113() = Surah(113, "Al-Falaq", "Daybreak",
-        "Also said after prayer and before sleep, so it gets practised daily.",
+        "Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.",
         listOf(
             Verse(113, 1, "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
                 "Say: I seek refuge with the Lord of daybreak,"),
