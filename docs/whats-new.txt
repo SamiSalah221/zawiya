@@ -1,2 +1,2 @@
-Fixes the adhan not coming, and the battery and data it used, if you follow your masjid’s iqamah times.
-Everyone should update.
+A name stays while you type it when Zawiya asks who you are texting.
+If your last version was older than 0.5.2, this also fixes the adhan not coming.

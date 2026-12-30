@@ -1,5 +1,10 @@
 # What changed
 
+## 0.5.3, December 29, 2026
+
+- **A name stays while you type it.** When a texting app said it opened twice, "Who are you texting?" started over and emptied the box. Now it asks once.
+- If you leave Zawiya to copy a link and come back, what you had typed on the page is still there.
+
 ## 0.5.2, December 29, 2026
 
 - **The adhan comes again.** If you follow your masjid's iqamah times, 0.5.0 and 0.5.1 kept downloading them over and over. That used up battery and data, and it held back the adhan and the other reminders. Now it looks twice a day, the way it was meant to.

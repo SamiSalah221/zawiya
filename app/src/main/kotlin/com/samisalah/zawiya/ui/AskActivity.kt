@@ -3,6 +3,8 @@ package com.samisalah.zawiya.ui
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
@@ -23,9 +25,13 @@ class AskActivity : Activity() {
     private var pkg = ""
     private var mode = OPEN
     private val ink = Night
+    /** A name on its way in. It stays if the page is drawn again. */
+    private var typed = ""
+    private var away = false
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        typed = b?.getString("typed").orEmpty()
         page = col()
         page.pad(dp(24), dp(40), dp(24), dp(24))
         setContentView(ScrollView(this).apply {
@@ -39,7 +45,18 @@ class AskActivity : Activity() {
         read(intent)
     }
 
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); read(i) }
+    /** Many apps say they opened more than once. The same question, already up, stays as it is, or it would wipe a name as it's typed. */
+    override fun onNewIntent(i: Intent) {
+        super.onNewIntent(i); val p = i.getStringExtra("pkg")
+        if (!away && p == pkg && (i.getStringExtra("mode") ?: OPEN) == mode) return
+        if (p != pkg) typed = ""
+        setIntent(i); read(i)
+    }
+
+    override fun onResume() { super.onResume(); away = false; up = pkg to mode }
+    override fun onPause() { super.onPause(); up = null }
+    override fun onStop() { super.onStop(); away = true }
+    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("typed", typed) }
 
     private fun read(i: Intent) {
         pkg = i.getStringExtra("pkg") ?: return finish()
@@ -101,7 +118,8 @@ class AskActivity : Activity() {
 
     private fun who() {
         head("Who are you texting?", "Saves the name and the minutes. Never the messages.")
-        val field = field("", "Name").apply { imeOptions = EditorInfo.IME_ACTION_GO; inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_CAP_WORDS }
+        val field = field(typed, "Name").apply { imeOptions = EditorInfo.IME_ACTION_GO; inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_CAP_WORDS; setSelection(text.length)
+            addTextChangedListener(object : TextWatcher { override fun afterTextChanged(e: Editable) { typed = e.toString() }; override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) = Unit; override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) = Unit }) }
         fun send() { val n = field.text.toString().trim(); if (n.isEmpty()) field.error = "Type a name" else go(Kind.TEXT, n) }
         field.setOnEditorActionListener { _, _, _ -> send(); true }
         val known = App.store.people()
@@ -129,6 +147,8 @@ class AskActivity : Activity() {
     private fun leave() { Engine.flushLive(); Engine.live = null; home() }
 
     companion object {
+        /** The app being asked about and why, while the question is on the screen. */
+        internal var up: Pair<String, String>? = null
         const val OPEN = "open"
         const val AGAIN = "again"
         const val SCROLLING = "scrolling"

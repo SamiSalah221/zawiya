@@ -234,7 +234,7 @@ class GuardService : AccessibilityService(), LockView.Host {
 
     private fun ask(pkg: String, mode: String) {
         val now = App.now()
-        if (now - askedAt < 1500) return
+        if (now - askedAt < 1500 || AskActivity.up == pkg to mode) return
         askedAt = now
         flush()
         startActivity(Intent(this, AskActivity::class.java).putExtra("pkg", pkg).putExtra("mode", mode)
