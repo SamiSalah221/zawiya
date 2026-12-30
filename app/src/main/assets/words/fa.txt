@@ -13,7 +13,7 @@ Salawat
 صلوات
 
 Morning
-صبح
+صبحگاه
 
 Evening
 شام
@@ -5743,7 +5743,7 @@ All healing is from Allah. This is a reminder, and it doesn’t replace talking 
 همه‌ی شفا از خداست. این یک یادآوری است و جای حرف زدن با کسی که به او اعتماد داری، پزشک یا مشاور را نمی‌گیرد.
 
 Noon
-ظهر
+پیش‌ازظهر
 
 Late
 دیروقت

@@ -369,7 +369,8 @@ END:VCALENDAR""".replace("\n", "\r\n")
         eq(Say.long(LocalDate.parse("2026-12-29")).filter { it.isDigit() }, "29", "and in a date"); Words.use(Lang.EN, null)
         for (f in File(args[0]).parentFile.resolveSibling("words").listFiles().orEmpty()) { val l = Lang.of(f.name.removeSuffix(".txt")); check(l != null && l != Lang.EN) { "${f.name}: not a language Zawiya knows" }
             fun holes(s: String) = Regex("\\{\\d\\}").findAll(s).map { it.value }.toSortedSet()
-            for ((k, v) in Words.parse(f.readText())) { n++; check(k.startsWith(Words.COUNT) || holes(k) == holes(v)) { "${f.name}: \"$k\" lost a {0}" } } }
+            for ((k, v) in Words.parse(f.readText())) { n++; check(k.startsWith(Words.COUNT) || holes(k) == holes(v)) { "${f.name}: \"$k\" lost a {0}" } }
+            Words.use(l, f.readText()); Parts.NAMES.map { say(it) }.let { names -> n++; check(names.distinct().size == names.size) { "${f.name}: two parts of the day share a name, $names" } }; Words.use(Lang.EN, null) }
     }
     eq((1..604).map(Mushaf::surah).distinct().size > 80, true, "surah of a page"); eq(Mushaf.valid, true, "mushaf table")
     iqamahRules(tt)
