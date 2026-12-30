@@ -8069,3 +8069,1914 @@ Reported as something he did, not as a habit
 
 Weak and disputed reports are left out. The English is Zawiya’s own, for the meaning. No scholar has checked this page yet.
 گزارش‌های ضعیف و محل بحث کنار گذاشته شده‌اند. ترجمه از خود زاویه است، برای رساندن معنا. هنوز هیچ عالمی این صفحه را بررسی نکرده.
+
+It uses notifications.
+از اعلان استفاده می‌کند.
+
+It uses Accessibility.
+از دسترس‌پذیری استفاده می‌کند.
+
+It uses your location all the time.
+همیشه از مکان تو استفاده می‌کند.
+
+These go beside the five prayers, and they’re not one of the five.
+این‌ها کنار پنج نماز می‌آیند و جزو آن پنج تا نیستند.
+
+Shows the five prayers and when each one starts.
+پنج نماز و وقت شروع هر کدام را نشان می‌دهد.
+
+Tap one if you prayed it and forgot to say.
+اگر خواندی و یادت رفت بگویی، رویش بزن.
+
+It uses your location or your city.
+از مکان تو یا شهرت استفاده می‌کند.
+
+Opens your phone when you get to your masjid.
+وقتی به مسجدت برسی گوشی را باز می‌کند.
+
+Save your masjid once.
+مسجدت را یک بار ذخیره کن.
+
+Shows the travel way of praying when you’re far from home.
+وقتی از خانه دوری، شیوه‌ی نماز مسافر را نشان می‌دهد.
+
+Scholars differ on parts of it, so ask yours.
+عالمان درباره‌ی بخش‌هایی از آن اختلاف دارند، پس از عالم خودت بپرس.
+
+It uses your location.
+از مکان تو استفاده می‌کند.
+
+Choose how firm Zawiya is at prayer time.
+انتخاب کن زاویه وقت نماز چقدر سخت بگیرد.
+
+Your choice starts with the next prayer.
+انتخابت از نماز بعدی شروع می‌شود.
+
+Calls stay open when your phone is closed.
+وقتی گوشی قفل است، تماس‌ها باز می‌مانند.
+
+Answer them as you always do.
+مثل همیشه جوابشان را بده.
+
+Your way out, at the bottom of the closed screen.
+راه خروجت، پایین صفحه‌ی قفل.
+
+The wait grows each time in a day.
+در طول یک روز، انتظار هر بار طولانی‌تر می‌شود.
+
+Keeps which prayers you prayed.
+نگه می‌دارد کدام نمازها را خوانده‌ای.
+
+It stays on your phone.
+روی گوشی خودت می‌ماند.
+
+Closes your phone for 10 seconds, so you see what it does.
+گوشی را 10 ثانیه قفل می‌کند تا ببینی چه می‌کند.
+
+It opens by itself, and nothing counts.
+خودش باز می‌شود و چیزی حساب نمی‌شود.
+
+Says which app is your Quran, maps and clock, so those stay open.
+مشخص می‌کند کدام برنامه قرآن، نقشه و ساعت توست تا باز بمانند.
+
+Pick each one once.
+هر کدام را یک بار انتخاب کن.
+
+Apps that open even while your phone is closed.
+برنامه‌هایی که حتی وقتی گوشی قفل است باز می‌شوند.
+
+Keep the list short.
+فهرست را کوتاه نگه دار.
+
+For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
+برای روزهایی که نماز نمی‌خوانی. روشنش کن، بعد «این روزها نماز نمی‌خوانم» را بزن.
+
+Turn it off when you pray again.
+وقتی دوباره نماز خواندی خاموشش کن.
+
+Tells you when each prayer starts.
+شروع وقت هر نماز را خبر می‌دهد.
+
+It uses your phone’s usual sound until you pick an adhan.
+تا وقتی اذان انتخاب نکنی، از صدای معمول گوشی استفاده می‌کند.
+
+Lists what Zawiya still needs from your phone.
+چیزهایی را که زاویه هنوز از گوشی‌ات لازم دارد فهرست می‌کند.
+
+Do them one at a time.
+یکی‌یکی انجامشان بده.
+
+Choose what’s easy to read.
+آنچه خواندنش آسان است انتخاب کن.
+
+The whole app changes.
+کل برنامه عوض می‌شود.
+
+Makes the Arabic and its meaning larger.
+متن عربی و معنایش را بزرگ‌تر می‌کند.
+
+It changes right away.
+همان لحظه عوض می‌شود.
+
+Gets new versions of Zawiya.
+نسخه‌های تازه‌ی زاویه را می‌گیرد.
+
+Allow it once, and later ones go in alone.
+یک بار اجازه بده، بعدی‌ها خودشان نصب می‌شوند.
+
+It uses the internet.
+از اینترنت استفاده می‌کند.
+
+Saves everything to a file, for a new phone.
+همه چیز را در یک فایل ذخیره می‌کند، برای گوشی تازه.
+
+Pick where it goes, and keep it private.
+جایش را انتخاب کن و خصوصی نگهش دار.
+
+What Zawiya is, and what it can see.
+زاویه چیست و چه چیزهایی را می‌بیند.
+
+Read it any time.
+هر وقت خواستی بخوانش.
+
+Send an idea or a problem.
+پیشنهاد یا مشکلی بفرست.
+
+It opens in your browser.
+در مرورگرت باز می‌شود.
+
+Puts your prayers and your day on one page.
+نمازها و روزت را در یک صفحه می‌گذارد.
+
+It opens when you open Zawiya.
+وقتی زاویه را باز کنی باز می‌شود.
+
+Points toward the Kaaba.
+سمت کعبه را نشان می‌دهد.
+
+Lay your phone flat and turn until the Kaaba is at the top.
+گوشی را صاف بگذار و بچرخ تا کعبه بالا قرار بگیرد.
+
+It uses the compass.
+از قطب‌نما استفاده می‌کند.
+
+Makes Zawiya hard to switch off in a weak moment.
+کاری می‌کند که در یک لحظه‌ی سستی، خاموش کردن زاویه سخت باشد.
+
+Asking to turn it off takes 24 hours.
+درخواست خاموش کردن 24 ساعت طول می‌کشد.
+
+Keeps Reels, Shorts and sites you pick closed all day.
+ریلز، شورتس و سایت‌هایی را که انتخاب کنی تمام روز بسته نگه می‌دارد.
+
+It backs you out when you open one.
+وقتی یکی را باز کنی، تو را برمی‌گرداند.
+
+Closes your phone until you reach a place you promised to be.
+گوشی را قفل می‌کند تا به جایی که قرار گذاشته‌ای برسی.
+
+Save a place and pick the days.
+یک مکان ذخیره کن و روزها را انتخاب کن.
+
+Closes your phone while you work on one thing.
+وقتی روی یک کار تمرکز داری گوشی را قفل می‌کند.
+
+Calls and prayer still come first.
+تماس‌ها و نماز همچنان اول‌اند.
+
+Shows the next prayer on your home screen.
+نماز بعدی را روی صفحه‌ی اصلی گوشی نشان می‌دهد.
+
+Hold your home screen, tap Widgets, and find Zawiya.
+صفحه‌ی اصلی را نگه دار، ویجت‌ها را بزن و زاویه را پیدا کن.
+
+Shows the duas and the time to iqamah at your masjid, and can silence your phone there.
+دعاها و زمان مانده تا اقامه را در مسجدت نشان می‌دهد و می‌تواند آنجا گوشی را بی‌صدا کند.
+
+It shows the next time you arrive.
+دفعه‌ی بعد که برسی نشان داده می‌شود.
+
+It can use Do Not Disturb.
+می‌تواند از «مزاحم نشوید» استفاده کند.
+
+Your phone goes dark and quiet while you set it down to pray.
+وقتی گوشی را زمین می‌گذاری که نماز بخوانی، تاریک و بی‌صدا می‌شود.
+
+Pick it up and it asks if you prayed.
+برش دار، می‌پرسد نماز خواندی یا نه.
+
+It uses motion, and a sticker if you have one.
+از حسگر حرکت استفاده می‌کند، و از برچسب اگر داشته باشی.
+
+Changes your lights as a prayer’s time runs out.
+وقتی وقت نماز رو به تمام شدن است، چراغ‌هایت را تغییر می‌دهد.
+
+Connect it to your Home Assistant.
+آن را به Home Assistant خودت وصل کن.
+
+Counts down old prayers you missed, to pay them back slowly.
+نمازهای قدیمی از دست رفته را می‌شمارد تا کم‌کم جبرانشان کنی.
+
+Put in an honest guess, and tick one whenever you pray it.
+یک حدس صادقانه بزن، و هر وقت یکی را خواندی علامت بزن.
+
+Asks now and then if you still have wudu.
+گاهی می‌پرسد هنوز وضو داری یا نه.
+
+Tap yes or no on the alert.
+روی اعلان بله یا نه را بزن.
+
+Shows suhoor, iftar and Taraweeh on your day in Ramadan.
+در رمضان، سحری، افطار و تراویح را روی روزت نشان می‌دهد.
+
+Check the times against your masjid.
+وقت‌ها را با مسجدت مقایسه کن.
+
+Puts your classes and meetings on your day. Zawiya only reads them.
+کلاس‌ها و جلسه‌هایت را روی روزت می‌گذارد. زاویه فقط آن‌ها را می‌خواند.
+
+Pick which calendars.
+تقویم‌ها را انتخاب کن.
+
+It reads your calendar.
+تقویمت را می‌خواند.
+
+Checks a term’s classes against every prayer.
+کلاس‌های یک ترم را با همه‌ی نمازها مقایسه می‌کند.
+
+See the weeks that are tight.
+هفته‌های فشرده را ببین.
+
+Asks what for when you open a scrolling or texting app.
+وقتی برنامه‌ای برای پیمایش بی‌پایان یا پیام باز می‌کنی، می‌پرسد برای چه کاری.
+
+See the list and take any off.
+فهرست را ببین و هر کدام را خواستی بردار.
+
+Shows where your phone time went. Only you can see it.
+نشان می‌دهد وقتت با گوشی کجا رفته. فقط خودت می‌بینی.
+
+It fills as you use your phone.
+با استفاده از گوشی کم‌کم پر می‌شود.
+
+A star for each day, so you see yourself being steady.
+برای هر روز یک ستاره، تا پایداری خودت را ببینی.
+
+Today’s star starts with your next prayer.
+ستاره‌ی امروز از نماز بعدی‌ات شروع می‌شود.
+
+Writes the Arabic in your own letters, under it, so you can say it.
+متن عربی را با حروف خودت زیرش می‌نویسد تا بتوانی بگویی‌اش.
+
+You can turn it off under Reading size.
+می‌توانی در «اندازه‌ی خواندن» خاموشش کنی.
+
+For a masjid you haven’t saved. Zawiya takes your word and opens your phone.
+برای مسجدی که ذخیره نکرده‌ای. زاویه حرفت را قبول می‌کند و گوشی را باز می‌کند.
+
+After you pray, it asks once if you want to save it.
+بعد از نماز، یک بار می‌پرسد می‌خواهی ذخیره‌اش کنی یا نه.
+
+Walks you through wudu and the prayer, one step at a time, with the words to say.
+وضو و نماز را قدم به قدم، با ذکرهایی که باید گفت، همراهت پیش می‌برد.
+
+Stand the phone in front of you and tap to go on. After a few times it asks if you’d like to see less.
+گوشی را جلویت بگذار و برای رفتن به مرحله‌ی بعد رویش بزن. بعد از چند بار می‌پرسد می‌خواهی کمتر ببینی یا نه.
+
+The screen stays on while it’s open.
+تا وقتی باز است صفحه روشن می‌ماند.
+
+Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
+فاتحه و ده سوره‌ی کوتاه را خط به خط، با صدای یک قاری یاد می‌دهد.
+
+It shows your first line. Lines you learn come back on later days so they stay with you.
+خط اولت را نشان می‌دهد. خط‌هایی که یاد می‌گیری روزهای بعد برمی‌گردند تا در ذهنت بمانند.
+
+It plays sound when you tap Listen.
+وقتی «گوش کن» را بزنی صدا پخش می‌شود.
+
+Words to say after prayer, morning and night, with counters and where each is from.
+ذکرهای بعد از نماز، صبح و شب، با شمارنده و منبع هر کدام.
+
+Tap a card to count.
+برای شمردن روی کارت بزن.
+
+Brings up the adhkar once you’ve prayed.
+بعد از اینکه نماز خواندی اذکار را می‌آورد.
+
+Tap Not now any time.
+هر وقت خواستی «الان نه» را بزن.
+
+One short dhikr now and then, with no sound.
+گاه‌گاهی یک ذکر کوتاه، بدون صدا.
+
+The first one comes in a few hours.
+اولی تا چند ساعت دیگر می‌آید.
+
+Keeps the people you want to make dua for.
+کسانی را که می‌خواهی برایشان دعا کنی نگه می‌دارد.
+
+Their names show between the adhan and the iqamah.
+نامشان بین اذان و اقامه نشان داده می‌شود.
+
+Tick the ones you do.
+آن‌هایی را که می‌خوانی علامت بزن.
+
+Tick them on your day when you pray them.
+وقتی خواندی، روی روزت علامت بزن.
+
+Scholars differ on witr, so ask yours.
+عالمان درباره‌ی وتر اختلاف دارند، پس از عالم خودت بپرس.
+
+It shows in the morning.
+صبح نشان داده می‌شود.
+
+A prayer of your own in the last part of the night. It isn’t one of the five.
+نمازی برای خودت در آخر شب. جزو پنج نماز نیست.
+
+It shows on your day, with an alarm if you want one.
+روی روزت نشان داده می‌شود، اگر بخواهی با زنگ.
+
+The night prayer of Ramadan. It isn’t one of the five.
+نماز شب رمضان. جزو پنج نماز نیست.
+
+It shows on your day in Ramadan.
+در رمضان روی روزت نشان داده می‌شود.
+
+Marks the days of optional fasting.
+روزهای روزه‌ی مستحب را علامت می‌زند.
+
+They show on your day, with an alarm if you want one.
+روی روزت نشان داده می‌شوند، اگر بخواهی با زنگ.
+
+Shows Friday’s extras, like ghusl, al-Kahf and salawat.
+کارهای ویژه‌ی جمعه را نشان می‌دهد، مثل غسل، سوره‌ی کهف و صلوات.
+
+They show on Fridays only.
+فقط جمعه‌ها نشان داده می‌شوند.
+
+Small daily things with dots, for steadiness.
+کارهای کوچک روزانه با نقطه‌ها، برای پایداری.
+
+Pick one small thing and tick it when you do it.
+یک کار کوچک انتخاب کن و وقتی انجامش دادی علامت بزن.
+
+Keeps your page, your pace and your finish date.
+صفحه، سرعت و تاریخ تمام کردنت را نگه می‌دارد.
+
+Tell Zawiya your page.
+صفحه‌ات را به زاویه بگو.
+
+Surahs to turn to for how you feel.
+سوره‌هایی برای حالی که داری.
+
+Tap the closest feeling.
+روی نزدیک‌ترین حس بزن.
+
+Shows where each thing in Zawiya comes from.
+نشان می‌دهد هر چیز زاویه از کجا آمده.
+
+Tap a topic.
+روی یک موضوع بزن.
+
+Keeps one line from Friday’s khutbah, and brings it back once midweek.
+یک خط از خطبه‌ی جمعه را نگه می‌دارد و وسط هفته یک بار یادآوری می‌کند.
+
+Write it after Friday prayer.
+بعد از نماز جمعه بنویسش.
+
+Fits the things you need to do between your prayers.
+کارهایی را که باید انجام دهی بین نمازها جا می‌دهد.
+
+Add one, and Zawiya finds a time clear of prayer.
+یکی اضافه کن، زاویه وقتی پیدا می‌کند که با نماز تداخل نداشته باشد.
+
+Brings in the tasks you share from Unload.
+کارهایی را که از Unload هم‌رسانی می‌کنی می‌آورد.
+
+Share them to Zawiya.
+آن‌ها را با زاویه هم‌رسانی کن.
+
+Offers a small good thing when you have free time.
+وقتی وقت آزاد داری، یک کار خوب کوچک پیشنهاد می‌دهد.
+
+Saying not today is always fine.
+گفتن «امروز نه» همیشه اشکالی ندارد.
+
+Counts bedtime back from Fajr.
+وقت خواب را از صبح رو به عقب حساب می‌کند.
+
+Say how long you sleep.
+بگو چقدر می‌خوابی.
+
+Tells you when to leave for class or start something.
+می‌گوید کی برای کلاس راه بیفتی یا کاری را شروع کنی.
+
+It comes as a notification.
+به شکل اعلان می‌آید.
+
+Sends today’s plan to another calendar.
+برنامه‌ی امروز را به تقویم دیگری می‌فرستد.
+
+Save the file and open it there.
+فایل را ذخیره کن و آنجا بازش کن.
+
+Brings around what you memorized, so you don’t lose it.
+آنچه حفظ کرده‌ای را دوباره می‌آورد تا فراموشش نکنی.
+
+Mark the parts you know.
+بخش‌هایی را که بلدی علامت بزن.
+
+Works out how much to read each day to finish by a date.
+حساب می‌کند هر روز چقدر بخوانی تا در تاریخی تمام شود.
+
+Pick the date.
+تاریخ را انتخاب کن.
+
+One or two lines about your day, only on this phone.
+یک دو خط درباره‌ی روزت، فقط روی همین گوشی.
+
+Write them tonight.
+امشب بنویسشان.
+
+Times what you do, so your day gets honest.
+کارهایت را زمان می‌گیرد تا برنامه‌ی روزت واقعی‌تر شود.
+
+After five, your plan gets better.
+بعد از پنج بار، برنامه‌ات بهتر می‌شود.
+
+Intention
+نیت
+
+Bismillah
+بسم الله
+
+Hands
+دست‌ها
+
+Mouth and nose
+دهان و بینی
+
+Face
+صورت
+
+Arms
+ساعدها
+
+Head
+سر
+
+Feet
+پاها
+
+Shahadah
+شهادتین
+
+Stand up
+بایست
+
+Say Allahu akbar and stand.
+الله اکبر بگو و بایست.
+
+Say Allahu akbar and stand. This rakah has al-Fatihah alone.
+الله اکبر بگو و بایست. این رکعت فقط فاتحه دارد.
+
+Say bismillah
+بسم الله بگو
+
+After the second rakah, say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud only, then stand.
+بعد از رکعت دوم، الله اکبر بگو و بنشین. دست‌ها را روی ران‌ها یا زانوها بگذار و انگشت اشاره‌ی راست را بالا بیاور. فقط تشهد را بگو، بعد بایست.
+
+The last sitting
+نشستن آخر
+
+Say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud again.
+الله اکبر بگو و بنشین. دست‌ها را روی ران‌ها یا زانوها بگذار و انگشت اشاره‌ی راست را بالا بیاور. دوباره تشهد را بگو.
+
+In the name of Allah, the Most Merciful, the Giver of mercy.
+به نام خدا، بخشنده‌ی مهربان.
+
+You are starting clean
+از نو و پاک شروع می‌کنی
+
+Nothing from before is held against you. You do not make up any prayer from before you became Muslim.
+هیچ چیز از قبل به حسابت نیست. نمازهای پیش از مسلمان شدنت را قضا نمی‌کنی.
+
+The Prophet ﷺ told a man that Islam wipes out what came before it.
+پیامبر ﷺ به مردی گفت که اسلام آنچه پیش از آن بوده را پاک می‌کند.
+
+One thing at a time
+هر بار یک چیز
+
+The shahadah comes first, then the five prayers. The rest is learned after, step by step.
+اول شهادتین است، بعد پنج نماز. بقیه را بعدش قدم به قدم یاد می‌گیری.
+
+When the Prophet ﷺ sent Mu’adh to teach people, he told him to start with the shahadah, then tell them of five prayers each day and night.
+وقتی پیامبر ﷺ معاذ را برای آموزش مردم فرستاد، به او گفت با شهادتین شروع کند و بعد از پنج نماز در هر شبانه‌روز بگوید.
+
+The Prophet ﷺ said the religion is ease, and whoever makes it too hard for himself will be overcome. So aim for what is right, come close, and be glad.
+پیامبر ﷺ فرمود دین آسان است، و هر کس آن را بر خودش سخت بگیرد از پا درمی‌آید. پس درستی را هدف بگیر، نزدیک شو و دلشاد باش.
+
+Your safety comes first
+امنیت تو مقدم است
+
+If telling people could put you in danger or cost you your home, you may keep it to yourself for now. Turn the sounds off and pray somewhere quiet.
+اگر گفتن به دیگران ممکن است تو را به خطر بیندازد یا خانه‌ات را از دستت بگیرد، فعلا می‌توانی پیش خودت نگهش داری. صداها را خاموش کن و جای آرامی نماز بخوان.
+
+Abu Dharr accepted Islam in Makkah at a dangerous time, and the Prophet ﷺ told him to keep it quiet and go home for now.
+ابوذر در زمانی خطرناک در مکه اسلام آورد، و پیامبر ﷺ به او گفت فعلا پنهانش کند و به خانه برگردد.
+
+You may follow a guide while you learn
+در حال یادگیری می‌توانی از راهنما پیروی کنی
+
+Pray with the words in front of you, on a phone or paper where you can see them. You will need them less each week.
+متن را جلویت داشته باش، روی گوشی یا کاغذی که ببینی‌اش. هر هفته کمتر لازمش خواهی داشت.
+
+Scholars differ on reading during prayer, mostly on holding a copy of the Quran. Many allow it when there is a need.
+عالمان درباره‌ی خواندن از روی متن در نماز اختلاف دارند، بیشتر درباره‌ی در دست گرفتن قرآن. بسیاری هنگام نیاز اجازه می‌دهند.
+
+Start with the next prayer
+از نماز بعدی شروع کن
+
+When the next prayer time comes, pray it as well as you can. You do not have to know everything first.
+وقتی وقت نماز بعدی رسید، تا جایی که می‌توانی خوب بخوانش. لازم نیست اول همه چیز را بدانی.
+
+Allah does not ask of a soul more than it can carry.
+خدا از کسی بیش از توانش نمی‌خواهد.
+
+When you need a full bath instead
+وقتی به جایش غسل کامل لازم است
+
+After sex or a release of fluid in sleep or awake, and when a period or the bleeding after birth ends, take a full bath (ghusl) before praying.
+بعد از رابطه‌ی جنسی یا خروج منی در خواب یا بیداری، و وقتی قاعدگی یا خونریزی بعد از زایمان تمام شد، پیش از نماز غسل کن.
+
+If you are in a state of major impurity, purify yourselves.
+اگر جنب هستید، خود را پاک کنید.
+
+What breaks wudu
+چه چیز وضو را باطل می‌کند
+
+After the toilet, passing wind or deep sleep, make wudu again before praying. If you only doubt it, your wudu still counts.
+بعد از دستشویی، خروج باد یا خواب عمیق، پیش از نماز دوباره وضو بگیر. اگر فقط شک داری، وضویت هنوز درست است.
+
+Scholars differ on how deep a sleep must be to break it.
+عالمان اختلاف دارند که خواب چقدر باید عمیق باشد تا وضو را باطل کند.
+
+Passing wind breaks wudu.
+خروج باد وضو را باطل می‌کند.
+
+Do not leave your prayer over a doubt, unless you hear a sound or smell something.
+نمازت را به خاطر شک رها نکن، مگر صدایی بشنوی یا بویی حس کنی.
+
+Whoever sleeps should make wudu.
+هر کس خوابید، وضو بگیرد.
+
+What to wear: men
+چه بپوشیم: مردان
+
+Clean clothes that cover at least from the navel to the knees, with something over the shoulders.
+لباس تمیزی که دست‌کم از ناف تا زانو را بپوشاند، و چیزی روی شانه‌ها.
+
+Scholars differ on whether covering the shoulders is required or recommended.
+عالمان اختلاف دارند که پوشاندن شانه‌ها واجب است یا مستحب.
+
+None of you should pray in one cloth with nothing on the shoulders.
+هیچ کدام از شما در یک پارچه که چیزی روی شانه‌ها نیست نماز نخواند.
+
+Dress well at every place of prayer.
+در هر جای نماز خوب لباس بپوشید.
+
+What to wear: women
+چه بپوشیم: زنان
+
+Loose clothes that cover the whole body and hair. The face and hands stay uncovered.
+لباس گشادی که همه‌ی بدن و مو را بپوشاند. صورت و دست‌ها باز می‌مانند.
+
+Most scholars say the feet are covered too. The Hanafi school does not require it.
+بیشتر عالمان می‌گویند پاها هم پوشیده شود. مذهب حنفی آن را لازم نمی‌داند.
+
+Allah does not accept the prayer of a grown woman without a head cover.
+خدا نماز زن بالغ را بدون پوشش سر نمی‌پذیرد.
+
+Intend it
+نیت کن
+
+Know in your heart that you are washing for prayer. Nothing is said for this.
+در دلت بدان که برای نماز وضو می‌گیری. برای این چیزی گفته نمی‌شود.
+
+The Hanafi school holds wudu is valid without the intention, though it is better with it.
+مذهب حنفی می‌گوید وضو بدون نیت هم درست است، هرچند با نیت بهتر است.
+
+Deeds are by their intentions.
+کارها به نیت‌هاست.
+
+Say it once before you start.
+پیش از شروع یک بار بگو.
+
+The Hanbali school holds it is required when you remember. Most others hold it is recommended.
+مذهب حنبلی می‌گوید وقتی یادت باشد واجب است. بیشتر دیگران مستحب می‌دانند.
+
+In the name of Allah.
+به نام خدا.
+
+There is no wudu for the one who does not mention Allah’s name over it.
+کسی که نام خدا را بر وضو نبرد، وضو ندارد.
+
+Wash your hands
+دست‌هایت را بشوی
+
+Wash both hands to the wrists, between the fingers too. Three times.
+هر دو دست را تا مچ بشوی، بین انگشت‌ها هم. سه بار.
+
+Uthman washed this way, step by step, and said he saw the Prophet ﷺ make wudu like it.
+عثمان همین‌طور قدم به قدم وضو گرفت و گفت دیده پیامبر ﷺ همین‌گونه وضو می‌گیرد.
+
+Rinse your mouth and nose
+دهان و بینی را بشوی
+
+Take water into your mouth and spit it out. Sniff a little into your nose and blow it out, up to three times each.
+آب در دهان بگیر و بیرون بریز. کمی آب به بینی بکش و بیرون بده، هر کدام تا سه بار.
+
+The Hanbali school holds rinsing the mouth and nose is required. Most others hold it is recommended.
+مذهب حنبلی شستن دهان و بینی را واجب می‌داند. بیشتر دیگران مستحب می‌دانند.
+
+Part of the same report.
+بخشی از همان روایت.
+
+Wash your face
+صورتت را بشوی
+
+From the hairline to the chin, and from ear to ear. Once is enough, three times is better.
+از رستنگاه مو تا چانه، و از گوش تا گوش. یک بار بس است، سه بار بهتر است.
+
+Wash your faces.
+صورت‌هایتان را بشویید.
+
+Wash your arms
+دست‌ها را تا آرنج بشوی
+
+Right arm then left, from the fingertips to past the elbow. Once is enough, three times is better.
+اول دست راست، بعد چپ، از نوک انگشتان تا بالاتر از آرنج. یک بار بس است، سه بار بهتر است.
+
+Wipe your head
+سرت را مسح کن
+
+With wet hands, wipe once from the front of your head to the back and return. Then wipe inside and behind your ears.
+با دست خیس، یک بار از جلوی سر تا پشت بکش و برگرد. بعد داخل و پشت گوش‌ها را مسح کن.
+
+Scholars differ on how much of the head must be wiped, and on whether wiping the ears is required.
+عالمان اختلاف دارند که چه اندازه از سر باید مسح شود و مسح گوش‌ها واجب است یا نه.
+
+The Prophet ﷺ wiped his head from the front to the back and returned.
+پیامبر ﷺ سرش را از جلو تا پشت مسح کرد و برگشت.
+
+Wash your feet
+پاهایت را بشوی
+
+Right foot then left, up over the ankles, between the toes too. Once is enough, three times is better.
+اول پای راست، بعد چپ، تا بالای قوزک، بین انگشت‌ها هم. یک بار بس است، سه بار بهتر است.
+
+Finish with the shahadah
+با شهادتین تمام کن
+
+Say these words after you finish.
+بعد از تمام شدن این کلمات را بگو.
+
+I bear witness that there is no god but Allah,
+گواهی می‌دهم که معبودی جز خدا نیست،
+
+and that Muhammad is the servant of Allah and His Messenger.
+و محمد بنده و فرستاده‌ی خداست.
+
+Whoever makes wudu well and then says this, the gates of Paradise are opened to him.
+هر کس خوب وضو بگیرد و بعد این را بگوید، درهای بهشت برایش باز می‌شود.
+
+Stand and intend
+بایست و نیت کن
+
+Stand facing the qiblah and know which prayer you are about to pray. Nothing is said for this.
+رو به قبله بایست و بدان کدام نماز را می‌خوانی. برای این چیزی گفته نمی‌شود.
+
+Raise your hands and begin
+دست‌ها را بالا ببر و شروع کن
+
+Raise your hands to shoulder height and say the words. The prayer has started, so do not talk or eat until the end.
+دست‌ها را تا شانه بالا ببر و این کلمات را بگو. نماز شروع شده، پس تا آخر حرف نزن و چیزی نخور.
+
+The Prophet ﷺ taught a man: when you stand to pray, say the takbir.
+پیامبر ﷺ به مردی آموخت: وقتی برای نماز ایستادی، تکبیر بگو.
+
+He raised his hands level with his shoulders when he opened the prayer.
+هنگام شروع نماز دست‌هایش را تا برابر شانه‌ها بالا می‌برد.
+
+Ordinary talk does not belong in the prayer.
+حرف‌های معمولی در نماز جایی ندارد.
+
+Fold your hands
+دست‌ها را ببند
+
+Put your right hand over your left hand or forearm, on your body. Look at the spot where your forehead will go.
+دست راست را روی دست یا ساعد چپ، روی بدنت بگذار. به جایی که پیشانی‌ات خواهد رسید نگاه کن.
+
+Scholars differ on where the hands rest, and many Malikis leave them at the sides.
+عالمان درباره‌ی جای دست‌ها اختلاف دارند، و بسیاری از مالکی‌ها دست‌ها را در دو طرف رها می‌کنند.
+
+People were told to place the right hand on the left forearm in prayer.
+به مردم گفته می‌شد در نماز دست راست را روی ساعد چپ بگذارند.
+
+An opening praise
+ستایش آغاز نماز
+
+Say this quietly, in the first rakah only.
+این را آهسته، فقط در رکعت اول بگو.
+
+Other opening words are reported too, and the Maliki school does not say one in obligatory prayers.
+عبارت‌های آغاز دیگری هم روایت شده، و مذهب مالکی در نماز واجب چیزی نمی‌گوید.
+
+Glory be to You, O Allah, and praise be to You.
+خدایا، تو پاکی و ستایش از آن توست.
+
+Blessed is Your name, high is Your majesty,
+نامت پربرکت است، شکوهت بلند است،
+
+and there is no god but You.
+و معبودی جز تو نیست.
+
+This is what the Prophet ﷺ said when he opened the prayer.
+این را پیامبر ﷺ هنگام شروع نماز می‌گفت.
+
+Seek refuge and name Allah
+پناه بخواه و نام خدا را ببر
+
+Before reciting, say these two lines quietly.
+پیش از قرائت، این دو خط را آهسته بگو.
+
+Scholars differ on whether the second line is a verse of al-Fatihah, and whether it is said aloud.
+عالمان اختلاف دارند که خط دوم آیه‌ای از فاتحه است یا نه، و بلند گفته می‌شود یا نه.
+
+I seek refuge in Allah from the rejected devil.
+از شیطان رانده‌شده به خدا پناه می‌برم.
+
+When you recite the Quran, seek refuge in Allah from the rejected devil.
+وقتی قرآن می‌خوانی، از شیطان رانده‌شده به خدا پناه ببر.
+
+Recite al-Fatihah
+فاتحه را بخوان
+
+Recite it standing, in every rakah. Take your time, one line at a time.
+ایستاده و در هر رکعت بخوانش. عجله نکن، خط به خط.
+
+Scholars differ on whether someone praying behind an imam recites it too.
+عالمان اختلاف دارند که کسی که پشت امام نماز می‌خواند هم آن را بخواند یا نه.
+
+All praise is for Allah, Lord of all worlds.
+ستایش همه از آن خداست، پروردگار جهانیان.
+
+The Most Merciful, the Giver of mercy.
+بخشنده‌ی مهربان.
+
+Master of the Day of Judgment.
+صاحب روز جزا.
+
+You alone we worship, and You alone we ask for help.
+تنها تو را می‌پرستیم و تنها از تو یاری می‌خواهیم.
+
+Guide us on the straight path,
+ما را به راه راست هدایت کن،
+
+the path of those You have blessed, not of those who earned anger, nor of those who went astray.
+راه کسانی که به آنان نعمت دادی، نه آنان که خشم بر خود خریدند، و نه گمراهان.
+
+There is no prayer for the one who does not recite al-Fatihah.
+کسی که فاتحه نخواند، نماز ندارد.
+
+If you do not know al-Fatihah yet
+اگر هنوز فاتحه را بلد نیستی
+
+Until you learn it, say these words in its place. Start learning al-Fatihah today.
+تا وقتی یادش بگیری، به جایش این‌ها را بگو. از همین امروز یادگیری فاتحه را شروع کن.
+
+Some scholars also say: if you know even one verse of al-Fatihah, repeat it.
+برخی عالمان هم می‌گویند: اگر حتی یک آیه از فاتحه را بلدی، تکرارش کن.
+
+There is no god but Allah.
+معبودی جز خدا نیست.
+
+There is no power and no strength except with Allah.
+هیچ توان و نیرویی جز به کمک خدا نیست.
+
+A man said he could not memorise anything from the Quran, and the Prophet ﷺ gave him these words to say instead.
+مردی گفت نمی‌تواند چیزی از قرآن حفظ کند، و پیامبر ﷺ این کلمات را به او داد تا به جایش بگوید.
+
+Teaching a man how to pray, the Prophet ﷺ said: if you know some Quran, recite it, and if not, praise Allah, say He is the greatest, and say there is no god but Him.
+پیامبر ﷺ هنگام آموزش نماز به مردی فرمود: اگر چیزی از قرآن بلدی بخوان، وگرنه خدا را ستایش کن، بگو او بزرگ‌تر است، و بگو معبودی جز او نیست.
+
+Say amin
+آمین بگو
+
+After al-Fatihah, say amin.
+بعد از فاتحه، آمین بگو.
+
+Some schools say it aloud in the loud prayers, others quietly.
+برخی مذاهب در نمازهای بلند آن را بلند می‌گویند، برخی آهسته.
+
+O Allah, answer.
+خدایا، اجابت کن.
+
+When the imam says amin, say amin.
+وقتی امام آمین گفت، آمین بگو.
+
+A surah or some verses
+سوره‌ای یا چند آیه
+
+In the first two rakat, say bismillah quietly, then a short surah or a few verses. Until you know one, al-Fatihah alone is enough.
+در دو رکعت اول، آهسته بسم الله بگو، بعد یک سوره‌ی کوتاه یا چند آیه بخوان. تا وقتی بلد نیستی، فاتحه به تنهایی کافی است.
+
+The Hanafi school holds that adding some verses is required.
+مذهب حنفی افزودن چند آیه را واجب می‌داند.
+
+Say: He is Allah, the One.
+بگو: او خدای یگانه است.
+
+Allah, the One everything depends on.
+خدایی که همه چیز به او وابسته است.
+
+He has no child and was not born.
+نه فرزندی دارد و نه زاده شده.
+
+And there is nothing equal to Him.
+و هیچ چیز همتای او نیست.
+
+The Prophet ﷺ recited al-Fatihah and a surah in each of the first two rakat.
+پیامبر ﷺ در هر یک از دو رکعت اول، فاتحه و یک سوره می‌خواند.
+
+Abu Hurayrah said that if you add nothing to al-Fatihah, it is enough.
+ابوهریره گفت اگر چیزی به فاتحه اضافه نکنی، کافی است.
+
+Bow
+رکوع کن
+
+Say Allahu akbar and bow, back flat and hands on your knees. Stay still and say the words, three times is good.
+الله اکبر بگو و خم شو، کمر صاف و دست‌ها روی زانوها. آرام بمان و ذکر را بگو، سه بار خوب است.
+
+Saying it once is required in the Hanbali school. Others hold it is recommended. The stillness is required for most.
+یک بار گفتنش در مذهب حنبلی واجب است. دیگران مستحب می‌دانند. آرام ماندن را بیشتر آنان لازم می‌دانند.
+
+Glory be to my Lord, the Most Great.
+پاک است پروردگار بزرگم.
+
+Bow until you are still in your bowing.
+رکوع کن تا در رکوع آرام بگیری.
+
+This is what the Prophet ﷺ said while bowing.
+این را پیامبر ﷺ در رکوع می‌گفت.
+
+Abu Hurayrah said Allahu akbar as he moved through the prayer, as the Prophet ﷺ did.
+ابوهریره در جابه‌جایی‌های نماز الله اکبر می‌گفت، همان‌گونه که پیامبر ﷺ می‌گفت.
+
+Rise from bowing
+از رکوع برخیز
+
+Say the first line as you come up. Stand fully straight and still, then say the second.
+هنگام بلند شدن خط اول را بگو. کاملا صاف و آرام بایست، بعد خط دوم را بگو.
+
+Allah hears the one who praises Him.
+خدا کسی را که ستایشش کند می‌شنود.
+
+O Allah, our Lord, and Yours is all praise.
+خدایا، پروردگارا، و همه‌ی ستایش از آن توست.
+
+Rise until you stand straight.
+برخیز تا صاف بایستی.
+
+These are the Prophet’s ﷺ words on rising.
+این‌ها سخنان پیامبر ﷺ هنگام برخاستن است.
+
+Prostrate
+سجده کن
+
+Say Allahu akbar and go down on your forehead and nose, palms, knees and toes, elbows off the floor. Stay still and say the words.
+الله اکبر بگو و بر پیشانی و بینی، کف دست‌ها، زانوها و انگشتان پا سجده کن، آرنج‌ها دور از زمین. آرام بمان و ذکر را بگو.
+
+Scholars differ on whether hands or knees go down first, and many teach women to stay more closed in.
+عالمان اختلاف دارند که اول دست‌ها به زمین برسد یا زانوها، و بسیاری به زنان می‌آموزند جمع‌تر سجده کنند.
+
+Glory be to my Lord, the Most High.
+پاک است پروردگار بلندمرتبه‌ام.
+
+Prostrate on seven bones: the forehead and nose, the hands, the knees and the ends of the feet.
+بر هفت استخوان سجده کنید: پیشانی و بینی، دست‌ها، زانوها و نوک پاها.
+
+This is what the Prophet ﷺ said while prostrating.
+این را پیامبر ﷺ در سجده می‌گفت.
+
+Sit between the two
+بین دو سجده بنشین
+
+Say Allahu akbar, sit up on your left foot and rest still. Then say the words.
+الله اکبر بگو، روی پای چپ بنشین و آرام بگیر. بعد ذکر را بگو.
+
+The sitting is required. Saying these words is required in the Hanbali school and recommended for others.
+این نشستن واجب است. گفتن این کلمات در مذهب حنبلی واجب و برای دیگران مستحب است.
+
+My Lord, forgive me. My Lord, forgive me.
+پروردگارا، مرا بیامرز. پروردگارا، مرا بیامرز.
+
+Rise until you sit still.
+برخیز تا آرام بنشینی.
+
+This is what the Prophet ﷺ said between the two prostrations.
+این را پیامبر ﷺ بین دو سجده می‌گفت.
+
+Prostrate again
+دوباره سجده کن
+
+Say Allahu akbar and prostrate a second time, the same as before. That completes one rakah.
+الله اکبر بگو و بار دوم سجده کن، مثل قبل. یک رکعت کامل شد.
+
+Then do that in your whole prayer.
+بعد همین را در همه‌ی نمازت انجام بده.
+
+Stand for the second rakah
+برای رکعت دوم بایست
+
+Say Allahu akbar, stand, and do it all again from al-Fatihah to the second prostration. Leave out the opening praise.
+الله اکبر بگو، بایست و همه را از فاتحه تا سجده‌ی دوم دوباره انجام بده. ستایش آغاز را نگو.
+
+The second rakah also has al-Fatihah and a surah, a little shorter.
+رکعت دوم هم فاتحه و یک سوره دارد، کمی کوتاه‌تر.
+
+Sit and say the tashahhud
+بنشین و تشهد بگو
+
+After the second rakah, say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger.
+بعد از رکعت دوم، الله اکبر بگو و بنشین. دست‌ها را روی ران‌ها یا زانوها بگذار و انگشت اشاره‌ی راست را بالا بیاور.
+
+Other wordings are sound too. Scholars differ on moving the finger, and on how the feet are placed.
+عبارت‌های دیگری هم درست است. عالمان درباره‌ی حرکت دادن انگشت و جای گذاشتن پاها اختلاف دارند.
+
+All greetings,
+همه‌ی درودها،
+
+prayers and good words are for Allah.
+نمازها و سخنان پاک از آن خداست.
+
+Peace be on you, O Prophet, and the mercy of Allah and His blessings.
+سلام بر تو ای پیامبر، و رحمت خدا و برکت‌هایش.
+
+Peace be on us and on the good servants of Allah.
+سلام بر ما و بر بندگان شایسته‌ی خدا.
+
+and I bear witness that Muhammad is His servant and His Messenger.
+و گواهی می‌دهم که محمد بنده و فرستاده‌ی اوست.
+
+The Prophet ﷺ taught his companions to say these words when sitting in prayer.
+پیامبر ﷺ به یارانش آموخت این کلمات را هنگام نشستن در نماز بگویند.
+
+He placed his hands on his thighs and pointed with his finger.
+دست‌هایش را روی ران‌ها گذاشت و با انگشت اشاره کرد.
+
+Ask blessings on the Prophet
+بر پیامبر درود بفرست
+
+In the last sitting, after the tashahhud, say this.
+در نشستن آخر، بعد از تشهد، این را بگو.
+
+The Shafi’i and Hanbali schools hold it is required. The Hanafi and Maliki schools hold it is recommended.
+مذهب شافعی و حنبلی آن را واجب می‌دانند. مذهب حنفی و مالکی مستحب می‌دانند.
+
+O Allah, send blessings on Muhammad
+خدایا، بر محمد درود فرست
+
+and on the family of Muhammad,
+و بر خاندان محمد،
+
+as You sent blessings on Ibrahim and on the family of Ibrahim.
+چنان که بر ابراهیم و خاندان ابراهیم درود فرستادی.
+
+You are Praised, Glorious.
+تو ستوده و بزرگواری.
+
+O Allah, bless Muhammad
+خدایا، بر محمد برکت ده
+
+and the family of Muhammad,
+و خاندان محمد،
+
+as You blessed Ibrahim
+چنان که برکت دادی بر ابراهیم
+
+and the family of Ibrahim.
+و خاندان ابراهیم.
+
+The companions asked how to send blessings on him, and he taught them these words.
+یاران پرسیدند چگونه بر او درود بفرستند، و او این کلمات را به آنان آموخت.
+
+Ask for protection
+پناه بخواه
+
+Before the end, you may say this, and then ask Allah for anything in your own words.
+پیش از پایان، می‌توانی این را بگویی، بعد هر چه می‌خواهی با زبان خودت از خدا بخواهی.
+
+Scholars differ on making your own dua in a language other than Arabic inside the prayer.
+عالمان درباره‌ی دعای خود گفتن به زبانی غیر از عربی در نماز اختلاف دارند.
+
+O Allah, I seek refuge in You from the punishment of Hell,
+خدایا، از عذاب جهنم به تو پناه می‌برم،
+
+from the punishment of the grave,
+از عذاب قبر،
+
+from the trials of life and death,
+از آزمون‌های زندگی و مرگ،
+
+and from the evil of the trial of the false messiah.
+و از شر آزمون مسیح دروغین.
+
+When one of you finishes the tashahhud, let him seek refuge from four things.
+وقتی یکی از شما تشهد را تمام کرد، از چهار چیز پناه بخواهد.
+
+Give the salam
+سلام بده
+
+Turn your head to the right and say it, then to the left and say it again. Your prayer is complete.
+سرت را به راست بچرخان و سلام بگو، بعد به چپ و دوباره بگو. نمازت کامل شد.
+
+Most scholars hold the first salam is the required one. Some hold both are.
+بیشتر عالمان سلام اول را واجب می‌دانند. برخی هر دو را.
+
+Peace be on you, and the mercy of Allah.
+سلام و رحمت خدا بر شما.
+
+The Prophet ﷺ gave salam to his right and his left with these words.
+پیامبر ﷺ با همین کلمات به راست و چپ سلام می‌داد.
+
+In the later rakat the Prophet ﷺ recited al-Fatihah only.
+در رکعت‌های بعدی، پیامبر ﷺ فقط فاتحه می‌خواند.
+
+A companion described the Prophet’s ﷺ sitting after two rakat and at the end.
+یکی از یاران، نشستن پیامبر ﷺ بعد از دو رکعت و در پایان را وصف کرده است.
+
+In the later two rakat the Prophet ﷺ recited al-Fatihah only.
+در دو رکعت آخر، پیامبر ﷺ فقط فاتحه می‌خواند.
+
+On your own, reading the loud ones quietly is fine.
+وقتی تنها هستی، آهسته خواندن نمازهای بلند هم اشکالی ندارد.
+
+Every prayer has recitation. What the Prophet ﷺ let them hear, they recite aloud, and what he kept quiet, they keep quiet.
+هر نمازی قرائت دارد. آنچه پیامبر ﷺ به گوششان رساند، بلند می‌خوانند، و آنچه آهسته خواند، آهسته می‌خوانند.
+
+The prayer guide
+راهنمای نماز
+
+Al-Fatihah and short surahs
+فاتحه و سوره‌های کوتاه
+
+Already at a masjid
+الان در مسجد هستم
+
+Abdullah ibn as-Sa’ib said: The Prophet ﷺ led us in Fajr in Makkah. He began Surah al-Mu’minin, and when he reached the mention of Musa and Harun, or of Isa, a cough took him, so he bowed.
+عبدالله بن سائب گفت: پیامبر ﷺ در مکه در نماز صبح امام ما بود. سوره‌ی مؤمنون را شروع کرد، و وقتی به یاد موسی و هارون، یا عیسی، رسید سرفه‌اش گرفت و رکوع کرد.
+
+In the first two rakat of Dhuhr the Prophet ﷺ used to recite al-Fatihah and two surahs, making the first rakah longer and the second shorter, and sometimes he let a verse be heard. In Asr he used to recite al-Fatihah and two surahs, and made the first rakah longer. He used to lengthen the first rakah of Fajr and shorten the second.
+پیامبر ﷺ در دو رکعت اول ظهر، فاتحه و دو سوره می‌خواند، رکعت اول را بلندتر و دوم را کوتاه‌تر می‌کرد، و گاهی آیه‌ای را به گوش می‌رساند. در عصر فاتحه و دو سوره می‌خواند و رکعت اول را بلندتر می‌کرد. رکعت اول صبح را طولانی و دوم را کوتاه می‌کرد.
+
+Nothing is fixed for Maghrib. He recited different surahs, some of them long.
+برای مغرب چیز ثابتی تعیین نشده است. سوره‌های گوناگونی خوانده، برخی بلند.
+
+Hudhayfah said: I prayed with the Prophet ﷺ one night. He began al-Baqarah. I thought he would bow at a hundred verses, but he went on. I thought he would pray it through in one rakah, but he went on. I thought he would bow with it. Then he began an-Nisa and recited it, then he began Al Imran and recited it. He recited slowly. At a verse that glorifies Allah he glorified Him, at a verse with something to ask for he asked, and at a verse about seeking refuge he sought refuge.
+حذیفه گفت: شبی با پیامبر ﷺ نماز خواندم. بقره را شروع کرد. فکر کردم در آیه‌ی صدم رکوع می‌کند، اما ادامه داد. فکر کردم آن را در یک رکعت تمام می‌کند، اما ادامه داد. فکر کردم با آن رکوع می‌کند. بعد نساء را شروع کرد و خواند، بعد آل عمران را شروع کرد و خواند. آرام و شمرده می‌خواند. در آیه‌ای که تسبیح خدا بود تسبیح می‌گفت، در آیه‌ای که درخواستی داشت درخواست می‌کرد، و در آیه‌ی پناه خواستن پناه می‌خواست.
+
+Awf ibn Malik said: I stood with the Messenger of Allah ﷺ one night. He stood and recited Surah al-Baqarah, stopping to ask at every verse of mercy and to seek refuge at every verse of punishment. Then he bowed as long as he had stood, saying: Glory be to the Owner of might, dominion, greatness and majesty. Then he prostrated as long as he had stood and said the same. Then he stood and recited Al Imran, and then one surah after another.
+عوف بن مالک گفت: شبی با رسول خدا ﷺ به نماز ایستادم. ایستاد و سوره‌ی بقره را خواند، در هر آیه‌ی رحمت درنگ می‌کرد و می‌خواست و در هر آیه‌ی عذاب پناه می‌جست. بعد به اندازه‌ی ایستادنش رکوع کرد و می‌گفت: پاک است صاحب قدرت و فرمانروایی و بزرگی و شکوه. بعد به اندازه‌ی ایستادنش سجده کرد و همان را گفت. بعد برخاست و آل عمران را خواند، و سپس سوره‌ای پس از سوره‌ای.
+
+On waking in the night. Ibn Abbas spent a night at the house of his aunt Maymunah, the wife of the Prophet ﷺ. He lay across the pillow, and the Messenger of Allah ﷺ and his wife lay along it. The Messenger of Allah ﷺ slept until the middle of the night, or a little before or after. Then he woke, sat up wiping the sleep from his face with his hand, and recited the last ten verses of Surah Al Imran.
+هنگام بیدار شدن در شب. ابن عباس شبی در خانه‌ی خاله‌اش میمونه، همسر پیامبر ﷺ، ماند. او در عرض بالش خوابید، و رسول خدا ﷺ و همسرش در طول آن. رسول خدا ﷺ تا نیمه‌ی شب، یا کمی پیش یا پس از آن، خوابید. سپس بیدار شد، نشست و با دستش خواب را از چهره زدود، و ده آیه‌ی آخر سوره‌ی آل عمران را خواند.
+
+Umm Hisham said: For two years, or a year and part of one, our oven and the oven of the Messenger of Allah ﷺ were one. I learned Qaf, by the glorious Quran, from nowhere but the tongue of the Messenger of Allah ﷺ. He recited it every Friday on the minbar when he spoke to the people.
+ام هشام گفت: دو سال، یا یک سال و بخشی از سال، تنور ما و تنور رسول خدا ﷺ یکی بود. سوره‌ی قاف، سوگند به قرآن باشکوه، را جز از زبان رسول خدا ﷺ نیاموختم. او هر جمعه روی منبر هنگام خطبه برای مردم آن را می‌خواند.
+
+The Opening
+گشاینده
+
+No prayer without it (al-Bukhari 756). Learn this first.
+بدون آن نماز نیست (بخاری 756). اول این را یاد بگیر.
+
+Purity of faith
+پاکی ایمان
+
+Four short lines with one rhyme. It says who Allah is, and it equals a third of the Quran (al-Bukhari 5013).
+چهار خط کوتاه با یک قافیه. می‌گوید خدا کیست، و برابر یک سوم قرآن است (بخاری 5013).
+
+Al-Kawthar
+کوثر
+
+Abundance
+فراوانی
+
+The shortest surah in the Quran, three lines.
+کوتاه‌ترین سوره‌ی قرآن، سه خط.
+
+We have given you abundant good.
+ما به تو خیر فراوان دادیم.
+
+So pray to your Lord and sacrifice.
+پس برای پروردگارت نماز بخوان و قربانی کن.
+
+The one who hates you is the one cut off.
+همان که دشمن توست، بریده و بی‌دنباله است.
+
+Al-Asr
+عصر
+
+Time
+زمان
+
+Three lines that sum up what a good life is.
+سه خط که خلاصه‌ی زندگی خوب است.
+
+By time.
+سوگند به زمان.
+
+People are surely in loss,
+که انسان در زیان است،
+
+except those who believe, do good, and urge one another to truth and to patience.
+مگر کسانی که ایمان آوردند، کار نیک کردند، و یکدیگر را به حق و به صبر سفارش کردند.
+
+An-Nasr
+نصر
+
+Help
+یاری
+
+Three lines, and it ends by asking forgiveness.
+سه خط، و پایانش طلب آمرزش است.
+
+When Allah’s help comes, and the victory,
+وقتی یاری خدا و پیروزی برسد،
+
+and you see people entering Allah’s religion in crowds,
+و ببینی مردم گروه گروه به دین خدا درمی‌آیند،
+
+then glorify your Lord with praise and ask His forgiveness. He always accepts those who turn back.
+پس پروردگارت را با ستایش تسبیح کن و از او آمرزش بخواه. او همیشه توبه‌کنندگان را می‌پذیرد.
+
+Daybreak
+سپیده‌دم
+
+Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.
+بعد از نماز (ابوداود 1523) و پیش از خواب (بخاری 5017) هم گفته می‌شود، پس هر روز تمرین می‌شود.
+
+Say: I seek refuge with the Lord of daybreak,
+بگو: پناه می‌برم به پروردگار سپیده‌دم،
+
+from the evil of what He created,
+از شر آنچه آفریده،
+
+from the evil of darkness when it settles,
+از شر تاریکی وقتی فرا گیرد،
+
+from the evil of those who blow on knots,
+از شر دمندگان در گره‌ها،
+
+and from the evil of an envier when he envies.
+و از شر حسود وقتی حسد ورزد.
+
+People
+مردم
+
+Pairs with al-Falaq and shares its rhythm.
+همراه سوره‌ی فلق است و همان آهنگ را دارد.
+
+Say: I seek refuge with the Lord of people,
+بگو: پناه می‌برم به پروردگار مردم،
+
+the King of people,
+فرمانروای مردم،
+
+the God of people,
+معبود مردم،
+
+from the evil of the whisperer who slips away,
+از شر وسوسه‌گر پنهان‌شونده،
+
+who whispers into the hearts of people,
+که در دل مردم وسوسه می‌کند،
+
+from among jinn and people.
+از جن و از مردم.
+
+Quraysh
+قریش
+
+The tribe of Quraysh
+قبیله‌ی قریش
+
+Four short lines about being fed and kept safe.
+چهار خط کوتاه درباره‌ی روزی و امنیت.
+
+For the safety of Quraysh,
+برای ایمنی قریش،
+
+their safety on the winter and summer journeys,
+ایمنی‌شان در سفرهای زمستان و تابستان،
+
+let them worship the Lord of this House,
+پس پروردگار این خانه را بپرستند،
+
+who fed them against hunger and made them safe from fear.
+همان که از گرسنگی سیرشان کرد و از ترس ایمنشان داشت.
+
+Al-Fil
+فیل
+
+The Elephant
+پیل
+
+A story that is easy to picture, which helps memory.
+داستانی که راحت در ذهن تصویر می‌شود و به حفظ کردن کمک می‌کند.
+
+Have you not seen how your Lord dealt with the people of the elephant?
+آیا ندیدی پروردگارت با اصحاب فیل چه کرد؟
+
+Did He not turn their plot to nothing?
+آیا نقشه‌شان را بی‌اثر نکرد؟
+
+He sent against them birds in flocks,
+پرندگانی دسته دسته بر سرشان فرستاد،
+
+pelting them with stones of baked clay,
+که سنگ‌هایی از گل پخته بر آنان می‌زدند،
+
+and made them like eaten straw.
+و آنان را مانند کاه خورده‌شده کرد.
+
+Al-Ma’un
+ماعون
+
+Small kindnesses
+کمک‌های کوچک
+
+About caring for others and not praying only to be seen.
+درباره‌ی مراقبت از دیگران و نماز نخواندن فقط برای دیده شدن.
+
+Have you seen the one who denies the Judgment?
+آیا دیدی کسی که روز جزا را دروغ می‌شمارد؟
+
+That is the one who pushes the orphan away,
+همان است که یتیم را از خود می‌راند،
+
+and does not urge the feeding of the poor.
+و به غذا دادن به نیازمند تشویق نمی‌کند.
+
+So woe to those who pray
+پس وای بر نمازگزارانی
+
+but are heedless of their prayer,
+که از نمازشان غافل‌اند،
+
+those who do it to be seen,
+آنان که برای دیده شدن عمل می‌کنند،
+
+and hold back small help.
+و کمک کوچک را دریغ می‌کنند.
+
+Those who disbelieve
+کافران
+
+Last, because its lines repeat with small changes and are easy to mix up.
+آخر از همه، چون خط‌هایش با تغییرهای کوچک تکرار می‌شوند و راحت با هم اشتباه می‌شوند.
+
+Say: You who disbelieve,
+بگو: ای کافران،
+
+I do not worship what you worship,
+آنچه شما می‌پرستید من نمی‌پرستم،
+
+and you do not worship what I worship.
+و آنچه من می‌پرستم شما نمی‌پرستید.
+
+I will not worship what you have worshipped,
+من آنچه شما پرستیده‌اید نخواهم پرستید،
+
+and you will not worship what I worship.
+و شما آنچه من می‌پرستم نخواهید پرستید.
+
+For you is your religion, and for me is mine.
+دین شما برای خودتان، و دین من برای خودم.
+
+This recording has no clear pause between every line, so only the whole surah can be played.
+این ضبط بین همه‌ی خط‌ها مکث روشنی ندارد، پس فقط کل سوره پخش می‌شود.
+
+Your phone won’t close yet.
+گوشی‌ات هنوز قفل نمی‌شود.
+
+It’s on. Press back until you see Zawiya.
+روشن شد. برگشت را بزن تا زاویه را ببینی.
+
+Turn up the media volume to hear it.
+صدای رسانه را زیاد کن تا بشنوی.
+
+Level
+سطح
+
+On now
+الان روشن
+
+Ask what you’re doing
+بپرس برای چه کاری
+
+When you open one of them
+وقتی یکی از آن‌ها را باز می‌کنی
+
+A person standing
+کسی که ایستاده
+
+A person raising both hands
+کسی که هر دو دست را بالا برده
+
+A person standing with hands folded
+کسی که با دست‌های بسته ایستاده
+
+A person bowing
+کسی در رکوع
+
+A person prostrating
+کسی در سجده
+
+A person sitting
+کسی که نشسته
+
+A person turning their head to give the salam
+کسی که برای سلام سرش را می‌چرخاند
+
+Learn to pray
+نماز خواندن را یاد بگیر
+
+Wudu and the prayer, step by step
+وضو و نماز، قدم به قدم
+
+Your first day
+اولین روز تو
+
+Wudu and the prayer, one step at a time. Stand the phone in front of you.
+وضو و نماز، هر بار یک قدم. گوشی را جلویت بگذار.
+
+No scholar has read this yet.
+هنوز هیچ عالمی این را نخوانده است.
+
+Short cards to start with
+کارت‌های کوتاه برای شروع
+
+How to make wudu
+چطور وضو بگیریم
+
+Washing before you pray
+شست‌وشو پیش از نماز
+
+Walk me through a prayer
+یک نماز را با من بخوان
+
+The one whose time it is
+نمازی که وقتش است
+
+Any of the five
+هر یک از پنج نماز
+
+{0} rakat
+{0} رکعت
+
+The person in the pictures
+آدم توی تصویرها
+
+A man
+مرد
+
+A woman
+زن
+
+Show which rakah it is
+نشان بده کدام رکعت است
+
+Show everything again
+همه را دوباره نشان بده
+
+Rakah {0} of {1}
+رکعت {0} از {1}
+
+Next
+بعدی
+
+Back to the step
+برگشت به همین قدم
+
+Skip these
+از این‌ها رد شو
+
+Show me
+نشانم بده
+
+Why
+چرا
+
+Who should the pictures show?
+تصویرها چه کسی را نشان بدهند؟
+
+You can change this any time.
+هر وقت خواستی می‌توانی عوضش کنی.
+
+{0} times
+{0} بار
+
+I already have wudu
+وضو دارم
+
+Out loud
+بلند
+
+Quietly
+آهسته
+
+You’re travelling, so the longer prayers are two rakat.
+در سفری، پس نمازهای چهار رکعتی دو رکعت است.
+
+I can’t say al-Fatihah yet
+هنوز نمی‌توانم فاتحه بخوانم
+
+I know al-Fatihah
+فاتحه را بلدم
+
+What it means
+معنایش
+
+Scholars differ on whether this report is sound.
+عالمان درباره‌ی درستی این روایت اختلاف دارند.
+
+No report is written down for this step.
+برای این قدم روایتی نوشته نشده.
+
+Where scholars differ
+جاهایی که عالمان اختلاف دارند
+
+Ask your own imam.
+از امام خودت بپرس.
+
+Quran text from the Tanzil Project, tanzil.net
+متن قرآن از پروژه‌ی تنزیل، tanzil.net
+
+Show less of these words?
+این کلمات کمتر نشان داده شوند؟
+
+Try “{0}” with less on the screen?
+«{0}» را با متن کمتر امتحان می‌کنی؟
+
+You’ve done it a few times without needing help. It comes back with one tap.
+چند بار بدون کمک انجامش داده‌ای. با یک ضربه برمی‌گردد.
+
+You’re ready to pray.
+برای نماز آماده‌ای.
+
+That’s the whole prayer.
+این کل نماز بود.
+
+One line at a time, about ten minutes a day.
+هر بار یک خط، روزی حدود ده دقیقه.
+
+No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
+هنوز هیچ عالمی این را نشنیده یا نخوانده است. قرائت از Aaqib Azeez است و معناها از خود زاویه.
+
+Good to see you. Let’s start with one you know.
+خوش آمدی. با یکی که بلدی شروع کنیم.
+
+Say what you know
+آنچه بلدی بگو
+
+All of {0}
+همه‌ی {0}
+
+Start
+شروع
+
+The rest can wait.
+بقیه می‌تواند منتظر بماند.
+
+Your new line
+خط تازه‌ات
+
+Learn it
+یادش بگیر
+
+That’s enough for today
+برای امروز کافی است
+
+What you learned comes back on its own days.
+آنچه یاد گرفتی در روزهای خودش برمی‌گردد.
+
+Learn one more line
+یک خط دیگر یاد بگیر
+
+Say what you have, from the start
+آنچه داری از اول بگو
+
+Your surahs
+سوره‌هایت
+
+One is enough to pray with. Take your time.
+یکی برای نماز خواندن کافی است. عجله نکن.
+
+Learned
+یاد گرفته
+
+{0} of {1} lines
+{0} از {1} خط
+
+Longer surahs
+سوره‌های بلندتر
+
+Read and learn those in your own Quran app.
+آن‌ها را در برنامه‌ی قرآن خودت بخوان و یاد بگیر.
+
+Open your Quran app
+برنامه‌ی قرآنت را باز کن
+
+{0}, line {1}
+{0}، خط {1}
+
+Line {0} of {1}
+خط {0} از {1}
+
+Say it, then check.
+بگو، بعد ببین.
+
+Listen, and say it with the reciter. Then hide it and say it alone.
+گوش کن و همراه قاری بگو. بعد پنهانش کن و تنها بگو.
+
+Show it
+نشانش بده
+
+Hide it
+پنهانش کن
+
+I know this one
+این را بلدم
+
+All of it, from the start
+همه‌اش، از اول
+
+It comes after this line
+بعد از این خط می‌آید
+
+I had it
+بلد بودم
+
+Not quite
+نه کاملا
+
+Now say what you have, from the start, once.
+حالا آنچه داری یک بار از اول بگو.
+
+Listen to the whole surah
+کل سوره را گوش کن
+
+Listen
+گوش کن
+
+Learn this surah
+این سوره را یاد بگیر
+
+Carry on learning it
+یادگیری‌اش را ادامه بده
+
+I already know this surah
+این سوره را از قبل بلدم
+
+It will come back in a few days.
+چند روز دیگر برمی‌گردد.
+
+The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
+قاری اول از شیطان به خدا پناه می‌برد، بعد آیه‌ی 1 را شروع می‌کند.
+
+The reciter says these words before verse 1.
+قاری این کلمات را پیش از آیه‌ی 1 می‌گوید.
+
+Can’t play it right now.
+الان نمی‌شود پخشش کرد.
+
+It walks you through wudu and the prayer, a little at a time.
+وضو و نماز را کم‌کم همراهت پیش می‌برد.
+
+Five prayers and a phone that closes for them. Nothing else.
+پنج نماز و گوشی‌ای که برایشان قفل می‌شود. همین.
+
+The extra prayers, and what to say after each one.
+نمازهای بیشتر، و آنچه بعد از هر کدام می‌گویی.
+
+Your tasks and classes too, fit around prayer.
+کارها و کلاس‌هایت هم، دور نماز جا داده می‌شوند.
+
+Before sunrise, 2 rakat
+پیش از طلوع آفتاب، 2 رکعت
+
+Midday, 4 rakat
+هنگام ظهر، 4 رکعت
+
+Afternoon, 4 rakat
+عصرگاه، 4 رکعت
+
+At sunset, 3 rakat
+هنگام غروب، 3 رکعت
+
+At night, 4 rakat
+شب، 4 رکعت
+
+Your prayers today
+نمازهای امروزت
+
+There are five. Zawiya walks you through each one.
+پنج تاست. زاویه یکی‌یکی همراهت می‌آید.
+
+Next, {0}
+بعدی، {0}
+
+Suhoor ends at {0}. Iftar is at {1}.
+سحری تا {0}. افطار ساعت {1}.
+
+Beside them, if you like
+کنارشان، اگر دوست داری
+
+Extra prayers. They are not one of the five.
+نمازهای بیشتر. جزو پنج نماز نیستند.
+
+Short words to say, with their source
+ذکرهای کوتاه، همراه منبعشان
+
+Your phone closes at {0}, for {1}.
+گوشی‌ات ساعت {0} برای {1} قفل می‌شود.
+
+Learn Al-Fatihah
+فاتحه را یاد بگیر
+
+The part you say in every prayer
+بخشی که در هر نماز می‌گویی
+
+Ten minutes, when you have them
+ده دقیقه، وقتی داشته باشی
+
+Not picked yet
+هنوز انتخاب نشده
+
+Pick what fits you
+آنچه به تو می‌خورد انتخاب کن
+
+Everything you use stays as it is. This only decides what else you see.
+هر چه استفاده می‌کنی همان‌طور می‌ماند. این فقط تعیین می‌کند چه چیزهای دیگری ببینی.
+
+Keep going
+ادامه بده
+
+Done. You can change it any day.
+انجام شد. هر روزی خواستی عوضش کن.
+
+That’s it
+همین بود
+
+One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
+یک چیز که هیچ‌وقت استفاده نکردی کنار رفت. اگر بخواهی، پایین روزت زیر «بیشتر در زاویه» است.
+
+{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
+{0} چیز که هیچ‌وقت استفاده نکردی کنار رفتند. اگر بخواهی، پایین روزت زیر «بیشتر در زاویه» هستند.
+
+Go to today
+برو به امروز
+
+More in Zawiya
+بیشتر در زاویه
+
+What’s out of the way for now
+آنچه فعلا کنار است
+
+Turn one on and it stays, whatever your level.
+یکی را روشن کن، هر سطحی که داشته باشی می‌ماند.
+
+{0} is in view now.
+{0} حالا در دید است.
+
+One small step?
+یک قدم کوچک؟
+
+Where it comes from
+منبعش
+
+Yes, let it rest
+بله، کنار بماند
+
+Yes, add it
+بله، اضافه‌اش کن
+
+That’s fine. It won’t ask again for a long while.
+اشکالی ندارد. تا مدتی طولانی دوباره نمی‌پرسد.
+
+Your adhkar will come up after each prayer.
+اذکار بعد از هر نماز بالا می‌آید.
+
+Your phone will go quiet at the masjid.
+گوشی‌ات در مسجد بی‌صدا می‌شود.
+
+When it’s time to pray, your phone closes like this. Calls are here, and the emergency exit is at the bottom.
+وقتی وقت نماز است، گوشی‌ات این‌طور قفل می‌شود. تماس‌ها همین‌جاست و خروج اضطراری پایین است.
+
+Go on where you were
+از همان‌جا که بودی ادامه بده
+
+Start again
+از اول شروع کن
+
+Walk me through it
+همراهم پیش ببر
+
+Wudu first, then each step
+اول وضو، بعد هر قدم
+
+A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.
+حرف دوتایی، مثل aa، کشیده‌تر گفته می‌شود. ‘ و ’ گیرهای کوچک در گلو هستند.
+
+Your phone wouldn’t open that page.
+گوشی‌ات آن صفحه را باز نکرد.
+
+Welcome to Zawiya
+به زاویه خوش آمدی
+
+Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.
+زاویه کمکت می‌کند سر وقت نماز بخوانی. وقت نماز می‌تواند گوشی‌ات را تا وقتی نماز بخوانی قفل کند.
+
+Continue
+ادامه
+
+I have a saved copy
+نسخه‌ی ذخیره‌شده دارم
+
+What fits you today?
+امروز چه چیزی به تو می‌خورد؟
+
+You can change this any time. Nothing is lost.
+هر وقت خواستی می‌توانی عوضش کنی. چیزی از دست نمی‌رود.
+
+Prayer times depend on where you are. This stays on your phone.
+وقت‌های نماز به جایی که هستی بستگی دارد. این روی گوشی‌ات می‌ماند.
+
+Couldn’t find you. Try by a window, or type your city.
+پیدایت نکرد. کنار پنجره امتحان کن، یا شهرت را بنویس.
+
+Type your city
+شهرت را بنویس
+
+That’s fine. Type your city instead.
+اشکالی ندارد. به جایش شهرت را بنویس.
+
+Use this city
+این شهر را بگذار
+
+Type a few letters, then tap your city.
+چند حرف بنویس، بعد روی شهرت بزن.
+
+Do these look right?
+این‌ها درست به نظر می‌رسند؟
+
+Today in {0}. If you know a masjid nearby, compare with its times.
+امروز در {0}. اگر مسجدی نزدیک می‌شناسی، با وقت‌هایش مقایسه کن.
+
+Today where you are. If you know a masjid nearby, compare with its times.
+امروز در جایی که هستی. اگر مسجدی نزدیک می‌شناسی، با وقت‌هایش مقایسه کن.
+
+These look right
+درست‌اند
+
+They’re off
+درست نیستند
+
+If one is off by more than a few minutes, try another way.
+اگر یکی بیش از چند دقیقه فرق دارد، راه دیگری امتحان کن.
+
+When it’s time to pray
+وقتی وقت نماز است
+
+Calls, maps, your Quran and the clock stay open. There’s always an emergency exit.
+تماس‌ها، نقشه، قرآنت و ساعت باز می‌مانند. همیشه خروج اضطراری هست.
+
+Close my phone until I’ve prayed
+گوشی را قفل کن تا نماز بخوانم
+
+Close it, then open by itself after {0}
+قفلش کن، بعد خودش بعد از {0} باز شود
+
+One switch lets Zawiya close your phone
+با یک کلید زاویه می‌تواند گوشی‌ات را قفل کند
+
+Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.
+اندروید به آن «دسترس‌پذیری» می‌گوید. زاویه با آن می‌بیند کدام برنامه باز است تا وقت نماز ببنددش. هیچ‌وقت پیام‌هایت را نمی‌خواند.
+
+Android will warn you in strong words. That is normal for any app that can do this.
+اندروید با کلمات تند هشدار می‌دهد. برای هر برنامه‌ای که این کار را بتواند، عادی است.
+
+Open Accessibility
+دسترس‌پذیری را باز کن
+
+Android is holding it back
+اندروید جلویش را گرفته
+
+That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.
+برای برنامه‌هایی که از فروشگاه نیامده‌اند این پیش می‌آید. صفحه‌ی زاویه را باز کن، سه نقطه‌ی بالا را بزن و «مجاز کردن تنظیمات محدودشده» را انتخاب کن.
+
+On that page the name is {0}.
+در آن صفحه، اسمش {0} است.
+
+I didn’t see a warning
+هشداری ندیدم
+
+Now switch it on
+حالا روشنش کن
+
+Open Accessibility, tap {0}, switch it on, and choose Allow.
+دسترس‌پذیری را باز کن، روی {0} بزن، روشنش کن و «اجازه دادن» را انتخاب کن.
+
+Show me the three dots again
+سه نقطه را دوباره نشانم بده
+
+Hear when it’s time
+وقتش را بشنو
+
+Zawiya can tell you when each prayer starts.
+زاویه می‌تواند شروع هر نماز را خبرت کند.
+
+Allow alerts
+اجازه‌ی اعلان بده
+
+Skip
+رد شو
+
+Keep Zawiya on time
+زاویه را سر وقت نگه دار
+
+Some phones put apps to sleep to save battery, and then the lock comes late.
+برخی گوشی‌ها برای صرفه‌جویی باتری برنامه‌ها را می‌خوابانند و آن وقت قفل دیر می‌آید.
+
+Allow
+اجازه بده
+
+See what closing looks like
+ببین قفل شدن چه شکلی است
+
+This takes ten seconds. It opens by itself, and nothing counts.
+این ده ثانیه طول می‌کشد. خودش باز می‌شود و چیزی حساب نمی‌شود.
+
+The switch is on but not running. Turn it off and on again.
+کلید روشن است ولی کار نمی‌کند. خاموش و دوباره روشنش کن.
+
+The test was cut short.
+آزمایش نیمه‌کاره ماند.
+
+Try again
+دوباره امتحان کن
+
+Go on
+ادامه بده
+
+Close my phone for {0} seconds
+گوشی را {0} ثانیه قفل کن
+
+You’re ready
+آماده‌ای
+
+{0} is on now. Zawiya starts with {1}, at {2}.
+{0} حالا روشن است. زاویه با {1} در ساعت {2} شروع می‌کند.
+
+Your phone closes next at {0}, for {1}.
+قفل بعدی گوشی ساعت {0} برای {1} است.
+
+Zawiya will only remind you
+زاویه فقط یادآوری می‌کند
+
+Your phone won’t close
+گوشی‌ات قفل نمی‌شود
+
+Your phone won’t close. You can turn that on any time under Apps.
+گوشی‌ات قفل نمی‌شود. هر وقت خواستی زیر «برنامه‌ها» روشنش کن.
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
+وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی زیر «برنامه‌ها» روشن کن.
+
+App info
+اطلاعات برنامه
+
+Allow restricted settings
+مجاز کردن تنظیمات محدودشده
+
+The three dots are at the top of the page.
+سه نقطه بالای صفحه است.
+
+Learn them a line at a time, with the voice
+خط به خط، همراه صدا یادشان بگیر
+
+Nothing changes until you switch on “I’m not praying these days”.
+تا «این روزها نماز نمی‌خوانم» را روشن نکنی، چیزی عوض نمی‌شود.

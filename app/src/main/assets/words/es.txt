@@ -8119,8 +8119,8 @@ Escribe unas letras y toca tu ciudad.
 Before sunrise, 2 rakat
 Antes del amanecer, 2 rakat
 
-After noon, 4 rakat
-Pasado el mediodía, 4 rakat
+Midday, 4 rakat
+Al mediodía, 4 rakat
 
 Afternoon, 4 rakat
 Por la tarde, 4 rakat

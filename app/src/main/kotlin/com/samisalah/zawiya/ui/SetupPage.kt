@@ -361,7 +361,7 @@ internal class SetupPage(private val a: MainActivity) {
                 if (i > 0) line()
                 // on a short screen all five have to show, so the line under each is left out
                 val sub = if (p.level != Stage.NEW.n || short) null else when (x.prayer) {
-                    Prayer.FAJR -> "Before sunrise, 2 rakat"; Prayer.DHUHR -> "After noon, 4 rakat"; Prayer.ASR -> "Afternoon, 4 rakat"
+                    Prayer.FAJR -> "Before sunrise, 2 rakat"; Prayer.DHUHR -> "Midday, 4 rakat"; Prayer.ASR -> "Afternoon, 4 rakat"
                     Prayer.MAGHRIB -> "At sunset, 3 rakat"; Prayer.ISHA -> "At night, 4 rakat"
                 }
                 put(a.row {

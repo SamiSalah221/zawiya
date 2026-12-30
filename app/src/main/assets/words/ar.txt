@@ -7428,11 +7428,11 @@ Type a few letters, then tap your city.
 Before sunrise, 2 rakat
 قبل الشروق، ركعتان
 
-After noon, 4 rakat
-بعد الزوال، 4 ركعات
+Midday, 4 rakat
+وقت الظهيرة، 4 ركعات
 
 Afternoon, 4 rakat
-بعد الظهر، 4 ركعات
+وقت العصر، 4 ركعات
 
 At sunset, 3 rakat
 عند الغروب، 3 ركعات

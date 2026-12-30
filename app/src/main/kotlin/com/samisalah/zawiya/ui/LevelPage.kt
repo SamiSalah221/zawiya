@@ -101,7 +101,7 @@ internal class LevelPage(private val a: MainActivity) {
     private fun beside(): Boolean = DayLevels.beside(p.level, p.hadBefore == true, p.opened, p.stored.keys,
         App.store.tasks().isNotEmpty() || p.lockIns.isNotEmpty() || p.eventSpots.isNotEmpty() || Calendars.any(a))
 
-    private val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "After noon, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
+    private val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "Midday, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
         Prayer.MAGHRIB to "At sunset, 3 rakat", Prayer.ISHA to "At night, 4 rakat")
 
     fun day(today: LocalDate, shape: DayShape): Unit = with(a) {

@@ -8116,8 +8116,8 @@ Birkaç harf yaz, sonra şehrine dokun.
 Before sunrise, 2 rakat
 Güneş doğmadan önce, 2 rekât
 
-After noon, 4 rakat
-Öğleden sonra, 4 rekât
+Midday, 4 rakat
+Öğle vakti, 4 rekât
 
 Afternoon, 4 rakat
 İkindi vakti, 4 rekât
