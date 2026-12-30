@@ -98,7 +98,7 @@ object Recited {
             "Nasa’i 983", listOf<Pair<String, String>>("Al-Albani" to "Sahih, authentic", "Zubair Ali Zai" to "Hasan, good"))))
 
     private fun maghrib() = Recital("maghrib", "Maghrib",
-        "Nothing is fixed for Maghrib. He recited short surahs and long ones.",
+        "Nothing is fixed for Maghrib. He recited different surahs, some of them long.",
         "Nothing is fixed for this prayer",
         listOf<Told>(Told(listOf<Int>(52), "", false,
             "عَنْ مُحَمَّدِ بْنِ جُبَيْرِ بْنِ مُطْعِمٍ، عَنْ أَبِيهِ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم قَرَأَ فِي الْمَغْرِبِ بِالطُّورِ",
@@ -204,7 +204,7 @@ object Recited {
             "Awf ibn Malik said: I stood with the Messenger of Allah ﷺ one night. He stood and recited Surah al-Baqarah, stopping to ask at every verse of mercy and to seek refuge at every verse of punishment. Then he bowed as long as he had stood, saying: Glory be to the Owner of might, dominion, greatness and majesty. Then he prostrated as long as he had stood and said the same. Then he stood and recited Al Imran, and then one surah after another.",
             "Abu Dawud 873", listOf<Pair<String, String>>("Al-Albani" to "Sahih, authentic", "Zubair Ali Zai" to "Its chain is sahih")), Told(listOf<Int>(3), "3:190-200", false,
             "أَنَّ عَبْدَ اللَّهِ بْنَ عَبَّاسٍ، أَخْبَرَهُ أَنَّهُ، بَاتَ لَيْلَةً عِنْدَ مَيْمُونَةَ زَوْجِ النَّبِيِّ صلى الله عليه وسلم وَهِيَ خَالَتُهُ فَاضْطَجَعْتُ فِي عَرْضِ الْوِسَادَةِ، وَاضْطَجَعَ رَسُولُ اللَّهِ صلى الله عليه وسلم وَأَهْلُهُ فِي طُولِهَا، فَنَامَ رَسُولُ اللَّهِ صلى الله عليه وسلم حَتَّى إِذَا انْتَصَفَ اللَّيْلُ، أَوْ قَبْلَهُ بِقَلِيلٍ أَوْ بَعْدَهُ بِقَلِيلٍ، اسْتَيْقَظَ رَسُولُ اللَّهِ صلى الله عليه وسلم فَجَلَسَ يَمْسَحُ النَّوْمَ عَنْ وَجْهِهِ بِيَدِهِ، ثُمَّ قَرَأَ الْعَشْرَ الآيَاتِ الْخَوَاتِمَ مِنْ سُورَةِ آلِ عِمْرَانَ",
-            "Ibn Abbas spent a night at the house of his aunt Maymunah, the wife of the Prophet ﷺ. He lay across the pillow, and the Messenger of Allah ﷺ and his wife lay along it. The Messenger of Allah ﷺ slept until the middle of the night, or a little before or after. Then he woke, sat up wiping the sleep from his face with his hand, and recited the last ten verses of Surah Al Imran.",
+            "On waking in the night. Ibn Abbas spent a night at the house of his aunt Maymunah, the wife of the Prophet ﷺ. He lay across the pillow, and the Messenger of Allah ﷺ and his wife lay along it. The Messenger of Allah ﷺ slept until the middle of the night, or a little before or after. Then he woke, sat up wiping the sleep from his face with his hand, and recited the last ten verses of Surah Al Imran.",
             "Bukhari 183, 4569, 4570", listOf<Pair<String, String>>())),
         listOf<Told>())
 
