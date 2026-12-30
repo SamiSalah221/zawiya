@@ -67,7 +67,7 @@ class WidgetTest : Phone() {
 
     @Test fun everySizeInThreeLanguages() {
         at("2026-12-29T16:20"); val bad = ArrayList<String>()
-        for (l in listOf(Lang.EN, Lang.AR, Lang.UR)) {
+        for (l in listOf(Lang.EN, Lang.AR, Lang.UR, Lang.FA)) {
             App.app.speak(l); Engine.timesChanged(); val side = if (l.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             // side by side or a list, depending on the letters
             for ((w, h) in fives) { val v = five(w, h, "90_five_${l.id}_${w.toInt()}x${h.toInt()}"); cut(v).mapTo(bad) { "five ${w.toInt()}x${h.toInt()} ${l.id}: $it" }; assertEquals(side, v.layoutDirection)

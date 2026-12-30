@@ -7,7 +7,7 @@ The day built around the five prayers, a phone that closes when it should, and t
 1. Open **Finish setting up** and go down the list. Nothing locks until the prayer lock is on in Accessibility. If that switch is greyed out, open Settings, Apps, Zawiya, tap the three dots, and choose **Allow restricted settings**.
 2. **Check your prayer times** against your masjid's, and pick your Asr. Nothing closes until Zawiya knows where you are.
 3. **Add your masjid.** At your next visit, open Apps, Masjid and prayer times, tap it, and choose **I'm there now**. It saves the exact spot, which works better than the map.
-4. **Pick your language** under Apps, Language. Zawiya starts in your phone's own when it knows it: English, Arabic, Turkish, Spanish or Urdu.
+4. **Pick your language** under Apps, Language. Zawiya starts in your phone's own when it knows it: English, Arabic, Turkish, Spanish, Urdu or Persian.
 5. **Test it.** Apps, Adhan and reminders, Test the adhan and the lock. It plays a real adhan, closes the phone for ten seconds, and shows what could hold either one back.
 
 ## Updating

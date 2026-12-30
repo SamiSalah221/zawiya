@@ -12,7 +12,8 @@ Zawiya's own code is [MIT](../LICENSE). These belong to other people, with thank
 | Amiri, for the Quran, the hadith and Arabic titles | The Amiri Project Authors | [SIL Open Font License](Amiri-OFL.txt) |
 | Zawiya Arabic Text, for small Arabic words, made from IBM Plex Sans Arabic | IBM Corp. | [SIL Open Font License](IBM-Plex-OFL.txt) |
 | Noto Nastaliq Urdu | The Noto Project Authors | [SIL Open Font License](Noto-Nastaliq-Urdu-OFL.txt) |
+| Vazirmatn, for Persian | The Vazirmatn Project Authors | [SIL Open Font License](Vazirmatn-OFL.txt) |
 
-The Arabic and Urdu letters are cut down to what the app uses and sized to sit next to Alexandria.
+The Arabic, Urdu and Persian letters are cut down to what the app uses and sized to sit next to Alexandria.
 
 The English meanings of the Quran and the hadith are Zawiya's own. The prayer names in calligraphy were made for Zawiya.

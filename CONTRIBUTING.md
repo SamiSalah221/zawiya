@@ -13,7 +13,7 @@ Zawiya is driven by the people who use it. I decide what goes in and I put out t
 
 ## Fix a translation
 
-Every phrase in the app is in one plain file per language, in [`app/src/main/assets/words`](app/src/main/assets/words): `ar.txt`, `tr.txt`, `es.txt` and `ur.txt`. Each one holds the English line, the translation under it, then an empty line.
+Every phrase in the app is in one plain file per language, in [`app/src/main/assets/words`](app/src/main/assets/words): `ar.txt`, `tr.txt`, `es.txt`, `ur.txt` and `fa.txt`. Each one holds the English line, the translation under it, then an empty line.
 
 1. Open your language's file here and look for the words you saw in the app.
 2. Tap the pencil, change the line under the English, and propose it. GitHub makes the copy for you.

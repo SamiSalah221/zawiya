@@ -14,7 +14,7 @@ If you studied hadith, fiqh or Arabic and can look at any part of this, even one
 2. **What counts as accepted and what counts as differed on.** 10 reports are marked as ones scholars differ on, and the app keeps them apart from the rest.
 3. **The English,** which was written for Zawiya and not taken from a published translation.
 4. **The hadith around the app,** in [`core/Texts.kt`](../app/src/main/kotlin/com/samisalah/zawiya/core/Texts.kt), like the ones for travel, fasting and hard days. The seven short dhikr that come through the day, and the two reports behind the dua list, are in [`core/HeartTexts.kt`](../app/src/main/kotlin/com/samisalah/zawiya/core/HeartTexts.kt).
-5. **The same meanings in Turkish, Spanish and Urdu,** in [the word files](../app/src/main/assets/words). Nobody who grew up with those languages has read them yet.
+5. **The same meanings in Turkish, Spanish, Urdu and Persian,** in [the word files](../app/src/main/assets/words). Nobody who grew up with those languages has read them yet.
 6. **Days without prayer.** What it says, and what it does when it starts or ends in the middle of a prayer's time.
 7. **Travel.** When it shortens, and how it joins two prayers.
 8. **Swearing by Allah to open the phone.** Whether that is right to ask of people. The plain words "I have prayed" are a choice now, and the question is which one it should start with.
