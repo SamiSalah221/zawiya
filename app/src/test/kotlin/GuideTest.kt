@@ -28,6 +28,7 @@ import com.samisalah.zawiya.guard.Closing
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Lock
 import com.samisalah.zawiya.guard.Walk
+import com.samisalah.zawiya.ui.GuideFigure
 import com.samisalah.zawiya.ui.GuideView
 import com.samisalah.zawiya.ui.LockView
 import com.samisalah.zawiya.ui.MainActivity
@@ -128,6 +129,13 @@ class GuideTest : Phone() {
     @Test fun looksWithLess() = walkThrough(3, "guide_less")
 
     private val done get() = App.store.prayers("2026-12-29")["2026-12-29/asr"]?.doneAt
+
+    @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun aPictureComesWithItsName() {
+        val l = closed(); val g = guide(l)
+        g.run.at = g.run.moves.indexOfFirst { it.step == "p-fatihah" }; g.run.page = 0; g.draw(); lay(l)
+        assertTrue("there’s a picture", g.pager.pages[0].any { it is GuideFigure })
+        assertTrue("and what it is", g.pager.pages[0].any { it is TextView && it.text.toString() == "Recite al-Fatihah" })
+    }
 
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun tappingReachesTheEndOfWhyAndOfTheQuestion() {
         App.prefs.arabicStep = 3; App.prefs.meaningStep = 3

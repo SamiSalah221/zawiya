@@ -168,7 +168,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         }
     }
 
-    private fun link(s: String, f: () -> Unit) = context.link(s, ink) { tapped(f) }.apply { gravity = Gravity.CENTER }
+    private fun link(s: String, f: () -> Unit) = context.link(s, ink) { tapped(f) }.apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }
 
     private fun buttons() {
         val c = context
@@ -227,13 +227,13 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
 
     // ---- what's on a screen ----
 
-    private fun words(s: String, size: Float, color: Int, top: Int = 8, face: android.graphics.Typeface? = null) =
-        Bit.Words(t(s), top) { context.label(it, size, color, face ?: TEXT) { gravity = Gravity.CENTER_HORIZONTAL; textAlignment = View.TEXT_ALIGNMENT_CENTER } }
+    private fun words(s: String, size: Float, color: Int, top: Int = 8, face: android.graphics.Typeface? = null, head: Boolean = false) =
+        Bit.Words(t(s), top, head) { context.label(it, size, color, face ?: TEXT) { gravity = Gravity.CENTER_HORIZONTAL; textAlignment = View.TEXT_ALIGNMENT_CENTER } }
 
-    private fun heading(s: String) = words(s, 24f, ink.text, 6, BOLD)
+    private fun heading(s: String) = words(s, 24f, ink.text, 6, BOLD, true)
 
     /** Something small to tap inside a step. */
-    private fun choice(s: String, f: () -> Unit): Bit = Bit.Words(t(s), 4) { link(it, f).apply { textAlignment = View.TEXT_ALIGNMENT_CENTER } }
+    private fun choice(s: String, f: () -> Unit): Bit = Bit.Words(t(s), 4) { link(it, f) }
 
     private fun unread() = words("No scholar has read this yet.", 14f, ink.soft, 4)
 

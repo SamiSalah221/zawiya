@@ -13,8 +13,9 @@ import android.widget.TextView
 internal sealed class Bit {
     /** A picture, which shrinks to leave room for what comes with it. */
     class Art(val make: () -> View) : Bit()
-    /** Words. They're cut between words only when one screen can't hold them. [top] is the space above. */
-    class Words(val text: String, val top: Int, val make: (String) -> TextView) : Bit()
+    /** Words. They're cut between words only when one screen can't hold them. [top] is the space above, and [head] is the
+     * name of the step, which stays with its picture. */
+    class Words(val text: String, val top: Int, val head: Boolean = false, val make: (String) -> TextView) : Bit()
 }
 
 /**
@@ -77,8 +78,11 @@ internal class GuidePager(c: Context) : ViewGroup(c) {
             if (first is Bit.Art) {
                 turn()
                 // as tall as leaves room for the next two things under it, when that's still worth looking at
-                val after = groups.drop(i + 1).take(2).sumOf { g -> g.sumOf { b -> if (b is Bit.Words) context.dp(b.top) + b.make(b.text).also { measure(it, width) }.measuredHeight else 0 } }
-                val high = (room - after).let { if (it < least) minOf(most, room) else minOf(most, it) }
+                fun tall(l: List<Bit>) = l.sumOf { b -> if (b is Bit.Words) context.dp(b.top) + b.make(b.text).also { measure(it, width) }.measuredHeight else 0 }
+                val next = groups.drop(i + 1).take(2).flatten()
+                // with large letters it leaves room for the name alone, so a picture never comes without saying what it is
+                val named = next.take(next.indexOfFirst { it is Bit.Words && it.head } + 1)
+                val high = listOf(next, named).map { room - tall(it) }.firstOrNull { it >= least }.let { minOf(most, it ?: room) }
                 art = first.make(); add(art, 0); measure(art, width, high); now.add(art); used = high
                 continue
             }
@@ -86,8 +90,12 @@ internal class GuidePager(c: Context) : ViewGroup(c) {
             fun high(v: View) = v.measuredHeight + tops.getValue(v)
             val all = views.sumOf { high(it) }
             if (all <= room) {
-                if (used + all > room) turn()
-                for (v in views) { now.add(v); used += high(v) }
+                var rest = views
+                if (used + all > room) {
+                    if ((group.first() as? Bit.Words)?.head == true && art != null && art in now && used + high(views[0]) <= room) { now.add(views[0]); rest = views.drop(1) }
+                    turn()
+                }
+                for (v in rest) { now.add(v); used += high(v) }
             } else for (v in views) {
                 if (used + high(v) > room) turn()
                 now.add(v); used += if (now.size == 1) v.measuredHeight else high(v)
