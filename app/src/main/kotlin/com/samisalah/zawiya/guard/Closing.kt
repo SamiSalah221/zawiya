@@ -15,6 +15,7 @@ import com.samisalah.zawiya.core.Late
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Rec
 import com.samisalah.zawiya.core.Reports
+import com.samisalah.zawiya.core.Setup
 import com.samisalah.zawiya.core.Slot
 import com.samisalah.zawiya.core.Style
 import com.samisalah.zawiya.core.Verdict
@@ -34,7 +35,7 @@ object Closing {
 
     /** Stands where the plain question to GateKeeper stood, and in the full way it is that question. */
     fun evaluate(now: Long, slots: List<Slot>, recs: Map<String, Rec>): Verdict {
-        val l = Closes.evaluate(now, slots, recs, p.rules, p.startedAt, how()); look = l
+        val l = Closes.evaluate(now, slots, recs, p.rules, p.countFrom, how()); look = l
         l.let.forEach { open(it, now) }
         return Verdict(l.gate, l.settle)
     }
@@ -85,10 +86,11 @@ object Closing {
         val now = App.now(); var spared = emptySet<String>()
         if (p.placed) {
             Engine.gate(now)
-            spared = Closes.spared(now, Engine.around(now), App.store.prayers(Engine.date(now).minusDays(2).toString()), p.rules, p.startedAt, how(), how().copy(style = to, minutes = next.minutes))
+            spared = Closes.spared(now, Engine.around(now), App.store.prayers(Engine.date(now).minusDays(2).toString()), p.rules, p.countFrom, how(), how().copy(style = to, minutes = next.minutes))
             if (spared.isNotEmpty()) note(spared.associateWith { Closes.LET })
         }
         p.closing = to.id; p.gentleMin = next.minutes; held.forget(); look = null
+        if (p.setupEnded && to != Style.REMIND && enabled(App.app)) p.closedBefore = true
         Engine.gate(now); Beat.schedule(App.app); GuardService.poke()
         return if (spared.isEmpty()) Said.DONE else Said.NEXT
     }
@@ -124,7 +126,7 @@ object Closing {
     fun beat(c: Context, now: Long) {
         // with the lock off nobody sees the closed screen, so the count can't wait for that
         if (gentle && !GuardService.running) look?.let { start(it, now) }
-        if (!p.placed || Engine.resting) return
+        if (!p.placed || p.settingUp || Engine.resting) return
         val all = Engine.around(now); fun rec(s: Slot) = App.store.prayers(s.date.toString())[s.key] ?: Rec()
         if (gentle) all.firstOrNull { s -> !s.jumuah && now >= s.opensAt(p.lead) && now < s.adhan && rec(s).let { it.doneAt == null && it.arrivedAt == null && it.plan == Plan.NONE } }?.let { if (p.once("${it.key} asked")) Tell.question(c, it) }
         val here = all.firstOrNull { now >= it.adhan && now < it.adhan + Late.GONE } ?: return
@@ -139,7 +141,10 @@ object Closing {
     fun enabled(c: Context): Boolean = (Settings.Secure.getString(c.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "").contains("${c.packageName}/")
 
     /** The lock just started. */
-    fun on() { p.lockWas = true; p.lockGone = 0; Tell.clearOff(App.app) }
+    fun on() {
+        if (Setup.firstClose(p.setupEnded, p.closedBefore, reminds)) { p.closeFrom = App.now(); p.closedBefore = true }
+        p.lockWas = true; p.lockGone = 0; Tell.clearOff(App.app)
+    }
 
     /** Before this was kept, only the lock counted time in apps, so any of that means it was on. */
     private fun had(now: Long): Boolean = p.lockWas ?: (0L..7L).any { App.store.used(Engine.date(now).minusDays(it).toString()).isNotEmpty() }.also { p.lockWas = it }

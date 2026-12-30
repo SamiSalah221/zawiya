@@ -16,7 +16,9 @@ object Copy {
     fun bring(text: String) {
         val o = JSONObject(text)
         require(o.optInt("zawiyaCopy") == 1) { "Not a Zawiya copy" }
-        val was = Closing.how(); App.store.restore(o.getJSONObject("data")); App.prefs.restore(o.getJSONObject("prefs")); Closing.restored(was)
+        // both halves have to be there before either one is written
+        val data = o.getJSONObject("data"); val prefs = o.getJSONObject("prefs")
+        val was = Closing.how(); App.store.restore(data); App.prefs.restore(prefs); Closing.restored(was)
         Apps.forget(); Calendars.forget(); Calendars.refresh(true); Beat.schedule(App.app)
     }
 

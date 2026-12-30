@@ -41,6 +41,7 @@ import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Glances
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.SetupGate
 import com.samisalah.zawiya.guard.Updates
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -50,9 +51,9 @@ import java.util.Locale
 class MainActivity : Activity() {
     internal lateinit var page: LinearLayout
     internal lateinit var sheets: Sheets
-    private lateinit var frame: FrameLayout
-    private lateinit var scroll: ScrollView
-    private lateinit var bar: BottomBar
+    internal lateinit var frame: FrameLayout
+    internal lateinit var scroll: ScrollView
+    internal lateinit var bar: BottomBar
     private var tab = DAY
     private val rooms = ArrayDeque<String>()
     internal val ink = Night
@@ -70,6 +71,7 @@ class MainActivity : Activity() {
     internal val moments = MomentPage(this)
     internal val masjidPage = MasjidPage(this)
     internal val dayPage = DayPage(this)
+    internal val setup = SetupPage(this)
     private val zawiya = ZawiyaPage(this)
     private val phone = PhonePage(this)
     private val apps = AppsPage(this)
@@ -81,6 +83,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        SetupGate.decide()
         page = col()
         scroll = ScrollView(this).apply { addView(page); isVerticalScrollBarEnabled = false; isFillViewport = true }
         bar = BottomBar(this, listOf(Triple(DAY, "Day", R.drawable.ic_day), Triple(ZAWIYA, "Zawiya", R.drawable.ic_prayers), Triple(PHONE, "Phone", R.drawable.ic_phone), Triple(APPS, "Apps", R.drawable.ic_apps)), ::go) { tasks.add() }
@@ -93,7 +96,8 @@ class MainActivity : Activity() {
         frame.setOnApplyWindowInsetsListener { _, i ->
             val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
             // with the keyboard up, everything sits above it and the bar steps aside
-            frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0) View.GONE else View.VISIBLE
+            frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0 || setup.up) View.GONE else View.VISIBLE
+            setup.insets(s.top, if (k > 0) 0 else s.bottom)
             sheets.bottom = if (k > 0) 0 else s.bottom; bar.pad(0, 0, 0, s.bottom)
             (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }
             scroll.requestLayout(); i
@@ -109,15 +113,15 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
     private var tapped: String? = null
-    private fun tapped() { val k = tapped ?: return; tapped = null; if (App.prefs.placed && tab == DAY) runCatching { Engine.slots(LocalDate.parse(k.substringBefore('/'))).first { it.key == k } }.getOrNull()?.let(dayPage::prayerSheet) }
+    private fun tapped() { val k = tapped ?: return; tapped = null; if (App.prefs.placed && !setup.up && tab == DAY) runCatching { Engine.slots(LocalDate.parse(k.substringBefore('/'))).first { it.key == k } }.getOrNull()?.let(dayPage::prayerSheet) }
 
     @Deprecated("Deprecated in Java")
-    override fun onRequestPermissionsResult(c: Int, p: Array<String>, r: IntArray) { Calendars.forget(); GuardService.poke(); draw(true) }
+    override fun onRequestPermissionsResult(c: Int, p: Array<String>, r: IntArray) { Calendars.forget(); GuardService.poke(); if (setup.up) setup.answered(c, r); draw(true) }
 
     // ---- moving around ----
 
@@ -133,6 +137,7 @@ class MainActivity : Activity() {
     internal fun back() {
         when {
             sheets.showing -> sheets.close()
+            setup.up -> setup.goBack()
             rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
             day != null -> { day = null; draw(); jump() }
             tab != DAY -> go(DAY)
@@ -142,7 +147,7 @@ class MainActivity : Activity() {
 
     /** Only takes over the back gesture when there's something to go back to. */
     private fun catchBack() {
-        val want = sheets.showing || rooms.isNotEmpty() || tab != DAY || day != null
+        val want = sheets.showing || if (setup.up) setup.canGoBack else rooms.isNotEmpty() || tab != DAY || day != null
         if (want == catching) return
         catching = want
         if (want) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, onBack) else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(onBack)
@@ -158,6 +163,7 @@ class MainActivity : Activity() {
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
         page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
+        if (setup.render()) { catchBack(); return }
         val room = rooms.lastOrNull()
         if (room != null || tab != DAY) page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
@@ -192,7 +198,7 @@ class MainActivity : Activity() {
             MotionEvent.ACTION_DOWN -> { downX = e.x; downY = e.y }
             MotionEvent.ACTION_UP -> {
                 val dx = (e.x - downX) * if (RTL) -1 else 1; val dy = e.y - downY; val edge = dp(36)
-                if (!sheets.showing && Math.abs(dx) > dp(110) && Math.abs(dx) > Math.abs(dy) * 2.4f && downX > edge && downX < frame.width - edge) {
+                if (!sheets.showing && !setup.up && Math.abs(dx) > dp(110) && Math.abs(dx) > Math.abs(dy) * 2.4f && downX > edge && downX < frame.width - edge) {
                     val c = MotionEvent.obtain(e).apply { action = MotionEvent.ACTION_CANCEL }; super.dispatchTouchEvent(c); c.recycle()
                     if (rooms.isNotEmpty()) { if (dx > 0) back() } else ORDER.getOrNull(ORDER.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go)
                     return true
@@ -292,6 +298,7 @@ class MainActivity : Activity() {
             11 -> try { val last = Engine.importTimetable(read(u)!!); sheets.say(t("Timetable covers through {0}.", Say.short(last!!))) } catch (e: Exception) { sheets.say("That file isn’t a masjid timetable.") }
             12 -> { bring(read(u)); return }
             15 -> { newer(u); return }
+            16 -> { setup.brought(read(u)); return }
             13 -> { val ok = try { contentResolver.openOutputStream(u, "wt")!!.use { it.write(saving.toByteArray()) }; true } catch (e: Exception) { false }; saving = ""; sheets.say(if (ok) "Saved." else "Couldn’t save it there.") }
             14 -> { val t = read(u); sheets.ask("Replace everything with this copy?", "What’s on this phone now goes away, and the copy takes its place.", "Replace") { try { Copy.bring(t!!); Beat.schedule(this); draw(); sheets.say("It’s all back.") } catch (e: Exception) { sheets.say("That isn’t a Zawiya copy. Nothing changed.") } }; return }
         }

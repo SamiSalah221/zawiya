@@ -86,7 +86,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         audio = getSystemService(AudioManager::class.java)
         location = getSystemService(LocationManager::class.java)
         me = this
-        Trial.end(); Closing.on()
+        Trial.end(); SetupGate.decide(); Closing.on()
         registerReceiver(screen, IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_USER_PRESENT)
         }, Context.RECEIVER_NOT_EXPORTED)
@@ -96,6 +96,7 @@ class GuardService : AccessibilityService(), LockView.Host {
         updatePlace()
         Beat.run(this)
         main.post(tick)
+        SetupGate.switchedOn(this)
     }
 
     override fun onDestroy() {
@@ -141,7 +142,7 @@ class GuardService : AccessibilityService(), LockView.Host {
             AccessibilityEvent.TYPE_WINDOWS_CHANGED -> check()
             AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
                 val l = Engine.live
-                if (view == null && l != null && pkg == l.pkg && pkg in App.prefs.feeds && l.kind != Kind.SCROLL && flicks.flick(App.now()))
+                if (view == null && l != null && App.prefs.askOn && pkg == l.pkg && pkg in App.prefs.feeds && l.kind != Kind.SCROLL && flicks.flick(App.now()))
                     ask(pkg, AskActivity.SCROLLING)
             }
         }
@@ -220,6 +221,7 @@ class GuardService : AccessibilityService(), LockView.Host {
     // ---- what are you doing? ----
 
     private fun doing(now: Long) {
+        if (!App.prefs.askOn) return
         val feed = app in App.prefs.feeds
         if (!feed && app !in App.prefs.chats) return
         val l = Engine.live

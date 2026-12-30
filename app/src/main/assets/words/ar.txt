@@ -6225,9 +6225,6 @@ It opens by itself at {0}.
 This is a test
 هذه تجربة
 
-When it’s time to pray, your phone closes like this. Nothing here counts.
-حين يحين وقت الصلاة، يُقفل هاتفك هكذا. ولا يُحسب شيء هنا.
-
 Opens in {0}
 يُفتح بعد {0}
 
@@ -7374,3 +7371,213 @@ The Arabic written in your own letters, under it
 
 A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.
 الحرف المكرر مثل aa يُمد. و ‘ و ’ وقفتان قصيرتان في الحلق.
+A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
+الحرف المكرر مثل aa يُمد. والنقطة تحت الحرف تعني أن مخرجه أعمق في الفم. و ‘ و ’ وقفتان قصيرتان في الحلق.
+
+It’s on. Press back until you see Zawiya.
+يعمل الآن. اضغط رجوع حتى ترى زاوية.
+
+Ask what you’re doing
+اسأل ماذا تفعل
+
+When you open one of them
+عند فتح أحدها
+
+When it’s time to pray, your phone closes like this. Calls are here, and the emergency exit is at the bottom.
+عندما يحين وقت الصلاة يُقفل هاتفك هكذا. المكالمات هنا، وخروج الطوارئ في الأسفل.
+
+Your phone wouldn’t open that page.
+لم يفتح هاتفك تلك الصفحة.
+
+Welcome to Zawiya
+أهلًا بك في زاوية
+
+Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.
+زاوية تعينك على الصلاة في وقتها. وعند وقت الصلاة يمكنها أن تقفل هاتفك حتى تصلي.
+
+Continue
+متابعة
+
+What fits you today?
+ما الذي يناسبك اليوم؟
+
+You can change this any time. Nothing is lost.
+يمكنك تغيير هذا في أي وقت. ولا يضيع شيء.
+
+Prayer times depend on where you are. This stays on your phone.
+أوقات الصلاة تتبع مكانك. ويبقى هذا على هاتفك.
+
+Couldn’t find you. Try by a window, or type your city.
+لم نتمكن من تحديد مكانك. جرّب قرب نافذة، أو اكتب مدينتك.
+
+Type your city
+اكتب مدينتك
+
+That’s fine. Type your city instead.
+لا بأس. اكتب مدينتك بدلًا من ذلك.
+
+Use this city
+استخدم هذه المدينة
+
+Type a few letters, then tap your city.
+اكتب بضعة أحرف، ثم اختر مدينتك.
+
+Before sunrise, 2 rakat
+قبل الشروق، ركعتان
+
+After noon, 4 rakat
+بعد الزوال، 4 ركعات
+
+Afternoon, 4 rakat
+العصر، 4 ركعات
+
+At sunset, 3 rakat
+عند الغروب، 3 ركعات
+
+At night, 4 rakat
+بالليل، 4 ركعات
+
+Do these look right?
+هل تبدو هذه صحيحة؟
+
+Today in {0}. If you know a masjid nearby, compare with its times.
+اليوم في {0}. إن كنت تعرف مسجدًا قريبًا، فقارنها بأوقاته.
+
+Today where you are. If you know a masjid nearby, compare with its times.
+اليوم حيث أنت. إن كنت تعرف مسجدًا قريبًا، فقارنها بأوقاته.
+
+These look right
+تبدو صحيحة
+
+They’re off
+فيها خطأ
+
+If one is off by more than a few minutes, try another way.
+إن اختلف وقت بأكثر من بضع دقائق، فجرّب طريقة أخرى.
+
+When it’s time to pray
+عندما يحين وقت الصلاة
+
+Calls, maps, your Quran and the clock stay open. There’s always an emergency exit.
+المكالمات والخرائط ومصحفك والساعة تبقى مفتوحة. وهناك دائمًا خروج طوارئ.
+
+Close my phone until I’ve prayed
+أقفل هاتفي حتى أصلي
+
+Close it, then open by itself after {0}
+أقفله، ثم يُفتح وحده بعد {0}
+
+One switch lets Zawiya close your phone
+مفتاح واحد يتيح لزاوية قفل هاتفك
+
+Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.
+يسميه أندرويد تسهيل الاستخدام. تستخدمه زاوية لتعرف أي تطبيق مفتوح، فتغلقه وقت الصلاة. ولا تقرأ رسائلك أبدًا.
+
+Android will warn you in strong words. That is normal for any app that can do this.
+سيحذرك أندرويد بعبارات شديدة. وهذا معتاد مع أي تطبيق يستطيع فعل ذلك.
+
+Open Accessibility
+افتح تسهيل الاستخدام
+
+Android is holding it back
+أندرويد يمنعه
+
+That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.
+يحدث هذا مع التطبيقات التي لا تأتي من المتجر. افتح صفحة زاوية، واضغط النقاط الثلاث في الأعلى، واختر السماح بالإعدادات المحظورة.
+
+On that page the name is {0}.
+اسمها في تلك الصفحة {0}.
+
+I didn’t see a warning
+لم يظهر لي تحذير
+
+Now switch it on
+شغّله الآن
+
+Open Accessibility, tap {0}, switch it on, and choose Allow.
+افتح تسهيل الاستخدام، واضغط {0}، وشغّله، ثم اختر السماح.
+
+Show me the three dots again
+أرني النقاط الثلاث مرة أخرى
+
+Hear when it’s time
+اسمع حين يحين الوقت
+
+Zawiya can tell you when each prayer starts.
+يمكن لزاوية أن تخبرك بدخول وقت كل صلاة.
+
+Allow alerts
+اسمح بالتنبيهات
+
+Skip
+تخطَّ
+
+Keep Zawiya on time
+أبقِ زاوية في وقتها
+
+Some phones put apps to sleep to save battery, and then the lock comes late.
+بعض الهواتف توقف التطبيقات لتوفير البطارية، فيتأخر القفل.
+
+Allow
+اسمح
+
+See what closing looks like
+شاهد كيف يكون القفل
+
+This takes ten seconds. It opens by itself, and nothing counts.
+يستغرق هذا عشر ثوانٍ. يُفتح وحده، ولا يُحتسب شيء.
+
+The switch is on but not running. Turn it off and on again.
+المفتاح مشغّل لكنه لا يعمل. أطفئه ثم شغّله من جديد.
+
+Close my phone for {0} seconds
+اقفل هاتفي لمدة {0} ثوانٍ
+
+You’re ready
+أنت جاهز
+
+{0} is on now. Zawiya starts with {1}, at {2}.
+وقت {0} الآن. تبدأ زاوية من {1}، عند {2}.
+
+Your phone closes next at {0}, for {1}.
+يُقفل هاتفك تاليًا عند {0}، لصلاة {1}.
+
+Go to today
+اذهب إلى يومك
+
+Zawiya will only remind you
+ستكتفي زاوية بتذكيرك
+
+Your phone won’t close
+لن يُقفل هاتفك
+
+Your phone won’t close. You can turn that on any time under Apps.
+لن يُقفل هاتفك. يمكنك تشغيل ذلك في أي وقت من التطبيقات.
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
+سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من التطبيقات.
+
+App info
+معلومات التطبيق
+
+Allow restricted settings
+السماح بالإعدادات المحظورة
+
+The three dots are at the top of the page.
+النقاط الثلاث في أعلى الصفحة.
+
+Your phone won’t close yet.
+لن يُغلق هاتفك بعد.
+
+I have a saved copy
+لديّ نسخة محفوظة
+
+The test was cut short.
+انقطعت التجربة قبل نهايتها.
+
+Try again
+حاول مرة أخرى
+
+Go on
+تابع
+

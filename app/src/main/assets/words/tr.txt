@@ -6808,9 +6808,6 @@ Saat {0} olunca kendiliğinden açılır.
 This is a test
 Bu bir deneme
 
-When it’s time to pray, your phone closes like this. Nothing here counts.
-Namaz vakti gelince telefonun böyle kilitlenir. Burada hiçbir şey sayılmaz.
-
 Opens in {0}
 {0} sonra açılır
 
@@ -8066,3 +8063,211 @@ Arapçanın altında, kendi harflerinle yazılışı
 
 A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.
 Şapkalı harfler uzun okunur. ’ işareti boğazda kısa bir duruştur.
+
+It’s on. Press back until you see Zawiya.
+Açıldı. Zawiya’yı görene kadar geri tuşuna bas.
+
+Ask what you’re doing
+Ne yaptığını sor
+
+When you open one of them
+Bunlardan birini açtığında
+
+When it’s time to pray, your phone closes like this. Calls are here, and the emergency exit is at the bottom.
+Namaz vakti gelince telefonun böyle kilitlenir. Aramalar burada, acil çıkış da en altta.
+
+Your phone wouldn’t open that page.
+Telefonun o sayfayı açmadı.
+
+Welcome to Zawiya
+Zawiya’ya hoş geldin
+
+Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.
+Zawiya namazını vaktinde kılmana yardım eder. Namaz vakti gelince, sen kılana kadar telefonunu kilitleyebilir.
+
+Continue
+Devam
+
+What fits you today?
+Bugün sana hangisi uyar?
+
+You can change this any time. Nothing is lost.
+Bunu istediğin zaman değiştirebilirsin. Hiçbir şey kaybolmaz.
+
+Prayer times depend on where you are. This stays on your phone.
+Namaz vakitleri bulunduğun yere göre değişir. Bu bilgi telefonunda kalır.
+
+Couldn’t find you. Try by a window, or type your city.
+Yerin bulunamadı. Pencere kenarında dene ya da şehrini yaz.
+
+Type your city
+Şehrini yaz
+
+That’s fine. Type your city instead.
+Sorun değil. Onun yerine şehrini yaz.
+
+Use this city
+Bu şehri kullan
+
+Type a few letters, then tap your city.
+Birkaç harf yaz, sonra şehrine dokun.
+
+Before sunrise, 2 rakat
+Güneş doğmadan önce, 2 rekât
+
+After noon, 4 rakat
+Öğleden sonra, 4 rekât
+
+Afternoon, 4 rakat
+İkindi vakti, 4 rekât
+
+At sunset, 3 rakat
+Gün batımında, 3 rekât
+
+At night, 4 rakat
+Gece, 4 rekât
+
+Do these look right?
+Bunlar doğru görünüyor mu?
+
+Today in {0}. If you know a masjid nearby, compare with its times.
+Bugün, {0}. Yakında bildiğin bir cami varsa vakitlerini onunkilerle karşılaştır.
+
+Today where you are. If you know a masjid nearby, compare with its times.
+Bugün, bulunduğun yerde. Yakında bildiğin bir cami varsa vakitlerini onunkilerle karşılaştır.
+
+These look right
+Doğru görünüyor
+
+They’re off
+Tutmuyor
+
+If one is off by more than a few minutes, try another way.
+Biri birkaç dakikadan fazla farklıysa başka bir yöntem dene.
+
+When it’s time to pray
+Namaz vakti gelince
+
+Calls, maps, your Quran and the clock stay open. There’s always an emergency exit.
+Aramalar, haritalar, Kur’an uygulaman ve saat açık kalır. Her zaman bir acil çıkış vardır.
+
+Close my phone until I’ve prayed
+Namazımı kılana kadar telefonumu kilitle
+
+Close it, then open by itself after {0}
+Kilitle, {0} sonra kendiliğinden açılsın
+
+One switch lets Zawiya close your phone
+Tek bir ayar, Zawiya’nın telefonunu kilitlemesini sağlar
+
+Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.
+Android buna Erişilebilirlik der. Zawiya bununla hangi uygulamanın açık olduğunu görür ve namaz vakti onu kapatır. Mesajlarını asla okumaz.
+
+Android will warn you in strong words. That is normal for any app that can do this.
+Android seni sert sözlerle uyaracak. Bunu yapabilen her uygulamada bu olağandır.
+
+Open Accessibility
+Erişilebilirlik’i aç
+
+Android is holding it back
+Android buna izin vermiyor
+
+That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.
+Mağazadan gelmeyen uygulamalarda böyle olur. Zawiya’nın sayfasını aç, üstteki üç noktaya dokun ve Kısıtlanmış ayarlara izin ver’i seç.
+
+On that page the name is {0}.
+O sayfada adı {0} olarak geçer.
+
+I didn’t see a warning
+Uyarı görmedim
+
+Now switch it on
+Şimdi aç
+
+Open Accessibility, tap {0}, switch it on, and choose Allow.
+Erişilebilirlik’i aç, {0} seçeneğine dokun, anahtarı aç ve İzin ver’i seç.
+
+Show me the three dots again
+Üç noktayı tekrar göster
+
+Hear when it’s time
+Vakit girince duy
+
+Zawiya can tell you when each prayer starts.
+Zawiya her namazın vakti girince sana haber verebilir.
+
+Allow alerts
+Uyarılara izin ver
+
+Skip
+Atla
+
+Keep Zawiya on time
+Zawiya gecikmesin
+
+Some phones put apps to sleep to save battery, and then the lock comes late.
+Bazı telefonlar pil tasarrufu için uygulamaları uyutur, o zaman kilit geç gelir.
+
+Allow
+İzin ver
+
+See what closing looks like
+Kilitlenme nasıl görünür, bak
+
+This takes ten seconds. It opens by itself, and nothing counts.
+On saniye sürer. Kendiliğinden açılır ve hiçbir şey sayılmaz.
+
+The switch is on but not running. Turn it off and on again.
+Ayar açık ama çalışmıyor. Kapatıp yeniden aç.
+
+Close my phone for {0} seconds
+Telefonumu {0} saniye kilitle
+
+You’re ready
+Hazırsın
+
+{0} is on now. Zawiya starts with {1}, at {2}.
+Şu an {0} vakti. Zawiya {1} ile başlıyor, saat: {2}.
+
+Your phone closes next at {0}, for {1}.
+Telefonun bir sonraki sefer saat {0} olunca kilitlenecek: {1}.
+
+Go to today
+Bugüne git
+
+Zawiya will only remind you
+Zawiya yalnızca hatırlatacak
+
+Your phone won’t close
+Telefonun kilitlenmeyecek
+
+Your phone won’t close. You can turn that on any time under Apps.
+Telefonun kilitlenmeyecek. Bunu istediğin zaman Uygulamalar’dan açabilirsin.
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
+Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman Uygulamalar’dan açabilirsin.
+
+App info
+Uygulama bilgisi
+
+Allow restricted settings
+Kısıtlanmış ayarlara izin ver
+
+The three dots are at the top of the page.
+Üç nokta sayfanın üstünde.
+
+Your phone won’t close yet.
+Telefonun henüz kapanmayacak.
+
+I have a saved copy
+Kayıtlı bir kopyam var
+
+The test was cut short.
+Deneme yarıda kesildi.
+
+Try again
+Tekrar dene
+
+Go on
+Devam et
+

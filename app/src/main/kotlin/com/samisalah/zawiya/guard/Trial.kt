@@ -32,11 +32,14 @@ object Trial {
     @Volatile private var began = 0L
     val on: Boolean get() = view != null
 
+    /** Whether the last one was seen: it ran its full time, or they tapped something on it. A call or the screen going off doesn't count. */
+    var seen = false; private set
+    private fun done() { if (on) seen = true; end() }
     private val host = object : LockView.Host {
-        override fun changed() = end()
-        override fun openAllowed(which: Apps.Tool, to: Spot?) = end()
+        override fun changed() = done()
+        override fun openAllowed(which: Apps.Tool, to: Spot?) = done()
     }
-    private val down = Runnable { end() }
+    private val down = Runnable { done() }
     private var step: Runnable? = null
 
     /** The prayer it shows as an example. */
@@ -44,7 +47,7 @@ object Trial {
 
     @SuppressLint("InlinedApi")
     fun start(s: GuardService): Boolean {
-        end()
+        end(); seen = false
         try {
             val lock = Shown(example(), SystemClock.elapsedRealtime()); val v = LockView(s, host).apply { update(lock, null, 0L) }
             val lp = WindowManager.LayoutParams(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
@@ -63,7 +66,7 @@ object Trial {
     private fun last(mine: Long) = Thread { SystemClock.sleep(Trying.SECS * 1000L + 8000); if (view != null && began == mine) Process.killProcess(Process.myPid()) }.apply { isDaemon = true }.start()
 
     /** [free] is anything that should win over a test, like a call. */
-    fun look(free: Boolean) { if (on && (free || Trying.over(began, SystemClock.elapsedRealtime()))) end() }
+    fun look(free: Boolean) { if (!on) return; if (Trying.over(began, SystemClock.elapsedRealtime())) done() else if (free) end() }
 
     fun end() {
         main.removeCallbacks(down); step?.let(main::removeCallbacks); step = null
