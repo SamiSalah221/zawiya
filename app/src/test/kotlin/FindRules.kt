@@ -21,8 +21,9 @@ fun findRules(assets: File) {
     fun top(q: String, words: Map<String, String> = emptyMap(), k: Int = 2) = Find.find(q, everything, words).take(k).map { it.id }
     fun finds(q: String, id: String, words: Map<String, String> = emptyMap()) { val got = top(q, words); n++; check(id in got) { "\"$q\" should find $id first or second, got ${top(q, words, 5)} (${Words.lang})" } }
 
-    for ((q, id) in listOf("wash" to "wudu", "period" to "rest", "make it louder" to "adhan", "stop scrolling" to "reels", "bigger text" to "reading", "text bigger" to "reading",
-        "i missed fajr" to "prayers", "kaaba" to "qibla", "mosque" to "masjid", "arabic" to "language", "convert" to "guide", "how to pray" to "guide")) finds(q, id)
+    val must = listOf("wash" to "wudu", "period" to "rest", "make it louder" to "adhan", "stop scrolling" to "reels", "bigger text" to "reading", "text bigger" to "reading",
+        "i missed fajr" to "prayers", "kaaba" to "qibla", "mosque" to "masjid", "arabic" to "language", "convert" to "guide", "how to pray" to "guide")
+    for ((q, id) in must) finds(q, id)
     eq(top("bank", k = 9), emptyList<String>(), "nothing for a bank")
     eq(Find.asTask(" bank "), "Add “bank” as a task", "so it is offered as a task"); eq(Find.asTask("Prayers"), "Add “Prayers” as a task", "in their own words"); eq(Find.asTask("  "), null, "but not an empty one")
     eq(top("", k = 9) + top("   ", k = 9) + top("?!", k = 9), emptyList<String>(), "nothing typed, nothing found")
@@ -30,7 +31,10 @@ fun findRules(assets: File) {
     // the order: the name, a word of the name, the other words, the plain words
     finds("Qibla", "qibla"); finds("QIBLA", "qibla"); finds("qib", "qibla"); finds("qibal", "qibla"); finds("wudhu", "wudu"); finds("habbits", "habits"); finds("habit", "habits"); finds("updat", "updates")
     eq(top("how to make wudu", k = 1), listOf("wudu"), "its whole name"); eq(top("quran", k = 1), listOf("quran"), "a name before a mention of it")
-    eq(top("lock", k = 1), listOf("lockins"), "a name that starts with it comes before the other words")
+    eq(top("lock", k = 1), listOf("lockins"), "the start of a name, as whole words or not")
+    // a whole word, in the name or the other words, beats the start of a longer one, so "pray" leads with the guide and not "Prayers"
+    eq(top("pray", k = 4), listOf("guide", "duas", "times", "prayers"), "whole words first, then names that start with it")
+    eq(top("pra", k = 1), listOf("times"), "half typed, a name that starts with it leads")
     eq(top("the", k = 1).size, 1, "filler alone is still looked for")
     finds("how do i turn off the adhan", "adhan"); finds("travel", "travel"); finds("focus", "focus"); finds("backup", "data"); finds("adult", "gaze"); finds("unlock", "exit"); finds("todo", "tasks")
     eq(top("zzzzzz", k = 9), emptyList<String>(), "nonsense finds nothing")
@@ -65,7 +69,9 @@ fun findRules(assets: File) {
         for ((q, id) in list) finds(q, id, words)
         // their names for things, and English still works
         for (h in Find.all) if (say(h.name) != h.name) { n++; check(h.id in top(say(h.name), words, 3)) { "${l.id}: ${say(h.name)} should find ${h.id}, got ${top(say(h.name), words, 5)}" } }
-        finds("qibla", "qibla", words); finds("wash", "wudu", words); finds("how to pray", "guide", words)
+        // the English ones still hold beside their words, and a bank is still nothing to open
+        for ((q, id) in must) finds(q, id, words)
+        eq(top("bank", words, 9) + top(mapOf(Lang.AR to "البنك", Lang.TR to "banka", Lang.ES to "banco", Lang.UR to "بینک", Lang.FA to "بانک").getValue(l), words, 9), emptyList<String>(), "${l.id}: nothing for a bank")
         Words.use(Lang.EN, null)
     }
 }
