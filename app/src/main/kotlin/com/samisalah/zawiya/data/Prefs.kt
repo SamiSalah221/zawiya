@@ -361,6 +361,16 @@ class Prefs(ctx: Context) {
     var afterShown: Long get() = p.getLong("afterShown", 0L); set(v) = p.edit().putLong("afterShown", v).apply()
     var afterRead: Long get() = p.getLong("afterRead", 0L); set(v) = p.edit().putLong("afterRead", v).apply()
 
+    // levels and habit suggestions. All of it goes in a copy
+    /** 1 to 4, and 0 until they pick. See core/Levels.kt. */
+    var level: Int get() = p.getInt("level", 0); set(v) = p.edit().putInt("level", v).apply()
+    /** What they asked for or turned on. It stays in view at every level. */
+    var opened: Set<String> get() = set("opened"); set(v) = p.edit().putStringSet("opened", v).apply()
+    /** What was suggested and what they said, as Memory in core/Offers.kt packs it. */
+    var offers: String get() = p.getString("offers", "") ?: ""; set(v) = p.edit().putString("offers", v).apply()
+    /** Every setting as stored, for working out what was in use before there were levels. */
+    val stored: Map<String, Any?> get() = p.all
+
     companion object {
         private val PRIVATE = setOf("afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(

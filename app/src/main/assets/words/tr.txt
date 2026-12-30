@@ -7638,3 +7638,76 @@ Kametten ne kadar sonra
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 Camide hiç ses çıkarmaz. Bildirimlerinde durur, telefonu eline alınca da ekrana gelir. Cuma günü, hutbeden sonraki namazın bitmesini bekler.
+
+I am new to Islam
+İslam’da yeniyim
+
+Just pray on time
+Sadece namazı vaktinde kılmak
+
+Prayers plus sunnah and adhkar
+Namazlar, sünnetler ve zikirler
+
+The full day, built around the Prophet’s way
+Peygamber’in ﷺ yoluna göre bütün gün
+
+Which app is which
+Hangi uygulama ne için
+
+Widgets
+Widget’lar
+
+In your open time
+Boş vaktinde
+
+An alarm for Fajr
+Sabah namazı için alarm
+
+A reminder for {0}
+{0} için hatırlatma
+
+{0} was hard to reach in time on {1} of the last {2}. A little more notice may help.
+Son {2} içinde {1} kez {0} namazına vaktinde yetişmek zor oldu. Biraz daha erken haber işine yarayabilir.
+
+Let {0} rest
+{0} biraz dinlensin
+
+It hasn’t been ticked in {0}. It can rest for now, and the days you kept stay yours.
+{0} boyunca işaretlenmedi. Şimdilik dinlenebilir, tuttuğun günler yine senin.
+
+It was ticked on {0} of the last {1}. Setting it down leaves more room for the prayers.
+Son {1} içinde {0} kez işaretlendi. Şimdilik bırakmak namazlara daha çok yer açar.
+
+You prayed {0} on time on {1} of the last {2}.
+Son {2} içinde {1} kez {0} namazını vaktinde kıldın.
+
+It’s Ramadan, and {0} of the last {1} had half an hour open.
+Ramazan ayındayız ve son {1} içinde {0} gün yarım saat boşluk vardı.
+
+You were at the masjid for Isha on {0} of the last {1}.
+Son {1} içinde {0} kez yatsıda camideydin.
+
+Your prayers have been on time for {0}. A few minutes of dhikr can follow each one.
+{0} boyunca namazların vaktinde. Her birinin ardından birkaç dakika zikir olabilir.
+
+Let your phone go quiet at the masjid
+Telefonun camide sessize geçsin
+
+You prayed at the masjid {0} in the last {1}.
+Son {1} içinde {0} camide namaz kıldın.
+
+Two rakat after Maghrib
+Akşamdan sonra iki rekât
+
+Two rakat after Isha
+Yatsıdan sonra iki rekât
+
+Four before Dhuhr, two after
+Öğleden önce dört, sonra iki
+
+{0} of the last {1} had open time before Dhuhr.
+Son {1} içinde {0} gün öğleden önce boş vaktin vardı.
+
+{0} of the last {1} had half an hour open. A small daily portion fits.
+Son {1} içinde {0} gün yarım saat boşluk vardı. Küçük bir günlük okuma sığar.
+

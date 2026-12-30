@@ -7638,3 +7638,76 @@ Cuánto después de la iqamah
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 En la mezquita nunca hace ruido. Está en tus notificaciones, y en la pantalla cuando tomas el teléfono. El viernes espera a que termine la oración que sigue a la jutba.
+
+I am new to Islam
+Soy nuevo en el islam
+
+Just pray on time
+Solo rezar a su hora
+
+Prayers plus sunnah and adhkar
+Las oraciones, la sunna y los adhkar
+
+The full day, built around the Prophet’s way
+El día entero, según el camino del Profeta
+
+Which app is which
+Qué app es cada cosa
+
+Widgets
+Widgets
+
+In your open time
+En tu tiempo libre
+
+An alarm for Fajr
+Una alarma para Fajr
+
+A reminder for {0}
+Un recordatorio para {0}
+
+{0} was hard to reach in time on {1} of the last {2}. A little more notice may help.
+En {1} de los últimos {2}, costó llegar a tiempo a {0}. Un aviso un poco antes puede ayudar.
+
+Let {0} rest
+Deja descansar {0}
+
+It hasn’t been ticked in {0}. It can rest for now, and the days you kept stay yours.
+No se ha marcado en {0}. Puede descansar por ahora, y los días que cumpliste siguen siendo tuyos.
+
+It was ticked on {0} of the last {1}. Setting it down leaves more room for the prayers.
+Se marcó en {0} de los últimos {1}. Dejarla por ahora da más espacio a las oraciones.
+
+You prayed {0} on time on {1} of the last {2}.
+Rezaste {0} a su hora en {1} de los últimos {2}.
+
+It’s Ramadan, and {0} of the last {1} had half an hour open.
+Es Ramadán, y en {0} de los últimos {1} hubo media hora libre.
+
+You were at the masjid for Isha on {0} of the last {1}.
+Estuviste en la mezquita para Isha en {0} de los últimos {1}.
+
+Your prayers have been on time for {0}. A few minutes of dhikr can follow each one.
+Tus oraciones han sido a su hora durante {0}. Unos minutos de dhikr pueden seguir a cada una.
+
+Let your phone go quiet at the masjid
+Deja que tu teléfono se silencie en la mezquita
+
+You prayed at the masjid {0} in the last {1}.
+Rezaste en la mezquita {0} en los últimos {1}.
+
+Two rakat after Maghrib
+Dos rakat después de Maghrib
+
+Two rakat after Isha
+Dos rakat después de Isha
+
+Four before Dhuhr, two after
+Cuatro antes de Dhuhr, dos después
+
+{0} of the last {1} had open time before Dhuhr.
+En {0} de los últimos {1} hubo tiempo libre antes de Dhuhr.
+
+{0} of the last {1} had half an hour open. A small daily portion fits.
+En {0} de los últimos {1} hubo media hora libre. Cabe una pequeña porción diaria.
+
