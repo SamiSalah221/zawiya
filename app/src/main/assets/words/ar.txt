@@ -7900,3 +7900,18 @@ Your adhkar will come up after each prayer.
 Your phone will go quiet at the masjid.
 سيصمت هاتفك في المسجد.
 
+Writes the Arabic in your own letters, under it, so you can say it.
+يكتب العربية بحروف لغتك تحتها، لتستطيع نطقها.
+
+You can turn it off under Reading size.
+يمكنك إيقافه من حجم القراءة.
+
+For a masjid you haven’t saved. Zawiya takes your word and opens your phone.
+لمسجد لم تحفظه. يصدقك زاوية ويفتح هاتفك.
+
+After you pray, it asks once if you want to save it.
+بعد أن تصلي، يسألك مرة إن كنت تريد حفظه.
+
+Already at a masjid
+أنا في مسجد
+

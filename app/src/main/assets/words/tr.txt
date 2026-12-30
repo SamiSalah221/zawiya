@@ -8592,3 +8592,18 @@ Zikirlerin her namazdan sonra gelecek.
 Your phone will go quiet at the masjid.
 Telefonun camide sessize geçecek.
 
+Writes the Arabic in your own letters, under it, so you can say it.
+Arapçayı altına senin harflerinle yazar, okuyabilesin diye.
+
+You can turn it off under Reading size.
+Okuma boyutu bölümünden kapatabilirsin.
+
+For a masjid you haven’t saved. Zawiya takes your word and opens your phone.
+Kaydetmediğin bir cami için. Zawiya sözüne güvenir ve telefonunu açar.
+
+After you pray, it asks once if you want to save it.
+Namazdan sonra kaydetmek isteyip istemediğini bir kez sorar.
+
+Already at a masjid
+Zaten camideyim
+

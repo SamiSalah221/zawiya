@@ -8592,3 +8592,18 @@ Your adhkar will come up after each prayer.
 Your phone will go quiet at the masjid.
 مسجد میں آپ کا فون خاموش ہو جائے گا۔
 
+Writes the Arabic in your own letters, under it, so you can say it.
+عربی کو نیچے آپ کے حروف میں لکھتا ہے تاکہ آپ پڑھ سکیں۔
+
+You can turn it off under Reading size.
+آپ اسے پڑھنے کے سائز میں بند کر سکتے ہیں۔
+
+For a masjid you haven’t saved. Zawiya takes your word and opens your phone.
+ایسی مسجد کے لیے جو محفوظ نہیں۔ زاویہ آپ کی بات مان کر فون کھول دیتا ہے۔
+
+After you pray, it asks once if you want to save it.
+نماز کے بعد ایک بار پوچھتا ہے کہ کیا اسے محفوظ کرنا ہے۔
+
+Already at a masjid
+پہلے ہی مسجد میں
+

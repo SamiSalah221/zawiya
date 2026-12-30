@@ -8591,3 +8591,18 @@ Tus adhkar aparecerán después de cada oración.
 Your phone will go quiet at the masjid.
 Tu teléfono se silenciará en la mezquita.
 
+Writes the Arabic in your own letters, under it, so you can say it.
+Escribe el árabe con tus letras debajo, para que puedas decirlo.
+
+You can turn it off under Reading size.
+Puedes desactivarlo en Tamaño de lectura.
+
+For a masjid you haven’t saved. Zawiya takes your word and opens your phone.
+Para una mezquita que no has guardado. Zawiya confía en tu palabra y abre tu teléfono.
+
+After you pray, it asks once if you want to save it.
+Después de rezar, pregunta una vez si quieres guardarla.
+
+Already at a masjid
+Ya en una mezquita
+
