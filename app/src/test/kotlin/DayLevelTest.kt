@@ -35,12 +35,15 @@ class DayLevelTest : Phone() {
 
     @Test fun whatTheyHadStays() {
         old(); assertEquals(true, p.hadBefore)
-        val before = p.stored.filterKeys { !it.startsWith("level") && it != "opened" && it != "explained" }
+        // what Zawiya writes down for itself: the level, what's in view, and since when it has seen each habit
+        fun theirs() = p.stored.filterKeys { !it.startsWith("level") && it !in setOf("opened", "explained", "offers") }
+        val before = theirs()
         val a = main()
         assertTrue("asked once", a.shows("Pick what fits you")); shot(a, "level_pick")
         a.press("Just pray on time"); a.press("Keep going")
         assertEquals(2, p.level)
-        assertEquals("no setting of theirs changed", before, p.stored.filterKeys { !it.startsWith("level") && it != "opened" && it != "explained" })
+        assertEquals("no setting of theirs changed", before, theirs())
+        assertFalse("nothing is suggested the moment they pick", a.shows("One small step?"))
         assertEquals("all still in view", emptyList<String>(), mine.filter { !p.shows(it) })
         val z = main(MainActivity.ZAWIYA)
         for (door in listOf("Quran", "Adhkar", "Habits")) assertTrue(door, z.shows(door))
