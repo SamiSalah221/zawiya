@@ -65,6 +65,7 @@ public class CalendarUtil {
     Calendar calendar = GregorianCalendar.getInstance(TimeZone.getTimeZone("UTC"));
     //noinspection MagicConstant
     calendar.set(year, month - 1, day, 0, 0, 0);
+    calendar.set(Calendar.MILLISECOND, 0);
     return calendar.getTime();
   }
 }

@@ -35,6 +35,7 @@ public class TimeComponents {
     calendar.set(Calendar.HOUR_OF_DAY, 0);
     calendar.set(Calendar.MINUTE, minutes);
     calendar.set(Calendar.SECOND, seconds);
+    calendar.set(Calendar.MILLISECOND, 0);
     calendar.add(Calendar.HOUR_OF_DAY, hours);
     return calendar.getTime();
   }

@@ -7,9 +7,13 @@ fun heartRules() {
     val home = Place("America/Phoenix", LAT, LNG)
     val places = listOf(home, Place("Asia/Riyadh", 24.47, 39.61), Place("Europe/London", 51.51, -0.13), Place("Pacific/Auckland", -36.85, 174.76), Place("America/New_York", 40.71, -74.0), Place("Asia/Karachi", 24.86, 67.0), Place("America/St_Johns", 47.56, -52.71))
     val jum = listOf(LocalTime.of(13, 0), LocalTime.of(14, 0))
-    fun slots(d: String, near: Boolean = true, at: List<LocalTime> = jum, p: Place = home) = Timetable.NONE.day(LocalDate.parse(d), ZoneId.of(p.zone), p.lat, p.lng, near, jumuahAt = at).map { x -> x.copy(adhan = x.adhan / 1000 * 1000, iqamahs = x.iqamahs.map { it / 1000 * 1000 }) }
+    fun slots(d: String, near: Boolean = true, at: List<LocalTime> = jum, p: Place = home) = Timetable.NONE.day(LocalDate.parse(d), ZoneId.of(p.zone), p.lat, p.lng, near, jumuahAt = at)
     fun near(d: String, near: Boolean = true, p: Place = home) = LocalDate.parse(d).let { x -> (-1L..1L).flatMap { slots(x.plusDays(it).toString(), near, p = p) } }
     fun shape(d: LocalDate, p: Place = home, near: Boolean = true) = DayShape(d, slots(d.toString(), near, p = p), slots(d.plusDays(1).toString(), near, p = p), 8.0, ZoneId.of(p.zone))
+
+    // the milliseconds of the moment it was worked out must not be left in a time. They pushed a guessed iqamah that fell right on a 5 minute mark to the next one
+    for (p in places) for (i in 0L until 60L) for (x in slots(LocalDate.parse("2026-12-29").plusDays(i * 6).toString(), p = p))
+        eq((listOf(x.adhan, x.ends) + x.iqamahs).all { it % MIN == 0L }, true, "${p.zone} ${x.key}: whole minutes")
 
     // ---- the dua list: when ----
     run {
