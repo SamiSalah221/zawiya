@@ -99,7 +99,7 @@ def load(lang):
 
 def check():
     bad = []
-    for lang in ('ar', 'tr', 'es', 'ur'):
+    for lang in ('ar', 'tr', 'es', 'ur', 'fa'):
         seen = set()
         for k, v in load(lang):
             if k in seen: bad.append(f'{lang}: twice: {k}')
@@ -123,6 +123,6 @@ if __name__ == '__main__':
             if k not in have: print(k + '\n\n')
         sys.exit()
     print(len(need), 'phrases in the code')
-    for lang in ('ar', 'tr', 'es', 'ur'):
+    for lang in ('ar', 'tr', 'es', 'ur', 'fa'):
         have = {k for k, _ in load(lang)}
         print(f'{lang}: {len(have & set(need))} translated, {len(set(need) - have)} to go, {len(have - set(need))} no longer used')

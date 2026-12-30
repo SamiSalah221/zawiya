@@ -362,9 +362,15 @@ END:VCALENDAR""".replace("\n", "\r\n")
         val z = ZoneId.of("UTC"); val one = LocalDate.parse("2026-12-29").atTime(13, 5).atZone(z).toInstant().toEpochMilli(); eq(Say.clock(one, z).filter { it.isDigit() || it == ':' }, "1:05", "digits stay 0 to 9")
         Words.use(Lang.TR, null); eq(Say.clock(one, z), "13:05", "a day of 24 hours"); Words.h24 = false; eq(Say.clock(one, z).startsWith("1:05"), true, "unless the phone says 12"); Words.h24 = null
         Words.use(Lang.EN, null); eq(Say.clock(one, z) to Say.bare(one, z), "1:05 PM" to "1:05", "English again"); eq(Say.far(1450f), "0.9 miles", "miles"); Say.feet = false; eq(Say.far(1450f) to Say.far(433f), "1.5 km" to "430 m", "meters elsewhere"); Say.feet = true
+        val fa = "Pray {0}\n{0} \u0631\u0627 \u0628\u062e\u0648\u0627\u0646\n\nAsr\n\u0639\u0635\u0631\n\n# of page\n# \u0635\u0641\u062d\u0647\n"
+        Words.use(Lang.FA, fa); eq(Lang.of("fa") to Lang.FA.rtl, Lang.FA to true, "Persian reads right to left"); eq(say("Pray {0}", "Asr"), "\u0639\u0635\u0631 \u0631\u0627 \u0628\u062e\u0648\u0627\u0646", "a prayer fills in, in Persian")
+        eq(listOf(1, 5).map { Reports.plural(it, "page") }, listOf("1 \u0635\u0641\u062d\u0647", "5 \u0635\u0641\u062d\u0647"), "Persian counts with one form"); eq(say(", ") + Say.stop("x"), "\u060c x.", "its comma, and an ordinary full stop")
+        eq(Say.clock(one, z), "13:05", "a day of 24 hours in Persian"); Words.h24 = false; eq(Say.clock(one, z).startsWith("1:05"), true, "digits stay 0 to 9 with AM and PM"); Words.h24 = null
+        eq(Say.long(LocalDate.parse("2026-12-29")).filter { it.isDigit() }, "29", "and in a date"); Words.use(Lang.EN, null)
         for (f in File(args[0]).parentFile.resolveSibling("words").listFiles().orEmpty()) { val l = Lang.of(f.name.removeSuffix(".txt")); check(l != null && l != Lang.EN) { "${f.name}: not a language Zawiya knows" }
             fun holes(s: String) = Regex("\\{\\d\\}").findAll(s).map { it.value }.toSortedSet()
-            for ((k, v) in Words.parse(f.readText())) { n++; check(k.startsWith(Words.COUNT) || holes(k) == holes(v)) { "${f.name}: \"$k\" lost a {0}" } } }
+            for ((k, v) in Words.parse(f.readText())) { n++; check(k.startsWith(Words.COUNT) || holes(k) == holes(v)) { "${f.name}: \"$k\" lost a {0}" } }
+            Words.use(l, f.readText()); Parts.NAMES.map { say(it) }.let { names -> n++; check(names.distinct().size == names.size) { "${f.name}: two parts of the day share a name, $names" } }; Words.use(Lang.EN, null) }
     }
     eq((1..604).map(Mushaf::surah).distinct().size > 80, true, "surah of a page"); eq(Mushaf.valid, true, "mushaf table")
     iqamahRules(tt)

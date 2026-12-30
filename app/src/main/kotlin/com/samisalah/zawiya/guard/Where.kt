@@ -40,9 +40,9 @@ object Where {
     /** Whether the phone's clock is on another time than the picked city's. */
     fun clockOff(now: Long = App.now()): Boolean = city?.off(Engine.zone, now) == true
 
-    fun name(x: City, arabic: Boolean = Words.lang == Lang.AR || Words.lang == Lang.UR) = x.called(arabic)
+    fun name(x: City, arabic: Boolean = Words.lang == Lang.AR || Words.lang == Lang.UR || Words.lang == Lang.FA) = x.called(arabic)
 
-    /** What tells it apart from others with its name. GeoNames writes regions in Latin letters, so in Arabic and Urdu one only shows when it's needed, or [full] asks for it. */
+    /** What tells it apart from others with its name. GeoNames writes regions in Latin letters, so in Arabic, Urdu and Persian one only shows when it's needed, or [full] asks for it. */
     fun about(x: City, full: Boolean = !Words.lang.rtl || x.ar.isEmpty()): String {
         // GeoNames files this one under one side. Zawiya doesn't say whose it is
         if (x.cc == "IL" && x.name == "Jerusalem") return ""

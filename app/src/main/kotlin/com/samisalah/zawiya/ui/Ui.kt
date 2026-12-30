@@ -35,7 +35,7 @@ class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: I
 
 /** For dialogs and white cards. */
 val Day = Ink(0xFFE3EDF4.toInt(), WHITE, INK, 0xFF3D4B5C.toInt(), 0x260F1B2D, 0xFF5C6B7E.toInt(), INK, WHITE, 0xFF1F5F8C.toInt())
-/** Right to left, for Arabic and Urdu. */
+/** Right to left, for Arabic, Urdu and Persian. */
 val RTL: Boolean get() = Words.lang.rtl
 /** Padding from the side a line starts on. Android’s own can settle on left before a view knows which way it reads. */
 fun View.pad(start: Int, top: Int, end: Int, bottom: Int) = if (RTL) setPadding(end, top, start, bottom) else setPadding(start, top, end, bottom)
@@ -52,17 +52,17 @@ const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private fun file(name: String): Typeface = try { Typeface.createFromAsset(App.app.assets, "fonts/$name.ttf") } catch (e: Exception) { Typeface.DEFAULT }
 
 /**
- * Each script in a hand that belongs with the lettering: Amiri for Arabic titles, a clear face for its small text, Nastaliq for Urdu.
+ * Each script in a hand that belongs with the lettering: Amiri for Arabic titles, a clear face for its small text, Nastaliq for Urdu, Vazirmatn for Persian.
  * Numbers and Latin letters always come from [latin], so a clock looks the same in every language.
  */
 private fun script(name: String, latin: String, weight: Int): Typeface = try {
     fun family(n: String, w: Int) = FontFamily.Builder(Font.Builder(App.app.assets, "fonts/$n.ttf").setWeight(w).build()).build()
-    val own = if (name == "ar-title") 700 else 400
+    val own = if (name == "ar-title" || name == "fa-title") 700 else 400
     Typeface.create(Typeface.CustomFallbackBuilder(family(name, own)).addCustomFallback(family(latin, weight)).setStyle(FontStyle(weight, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build(), weight, false)
 } catch (e: Exception) { file(latin) }
 
 private val faces = HashMap<String, Typeface>()
-private fun face(latin: String, weight: Int): Typeface = faces.getOrPut("${Words.lang.id} $latin") { when (Words.lang) { Lang.AR -> script(if (latin == "text") "ar-text" else "ar-title", latin, weight); Lang.UR -> script("ur", latin, weight); else -> file(latin) } }
+private fun face(latin: String, weight: Int): Typeface = faces.getOrPut("${Words.lang.id} $latin") { when (Words.lang) { Lang.AR -> script(if (latin == "text") "ar-text" else "ar-title", latin, weight); Lang.UR -> script("ur", latin, weight); Lang.FA -> script(if (latin == "text") "fa-text" else "fa-title", latin, weight); else -> file(latin) } }
 val TEXT: Typeface get() = face("text", 400)
 val MEDIUM: Typeface get() = face("medium", 600)
 val BOLD: Typeface get() = face("bold", 700)
@@ -89,7 +89,7 @@ fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight
 
 fun Context.label(s: CharSequence, size: Float, color: Int, face: Typeface = TEXT, f: TextView.() -> Unit = {}): TextView =
     TextView(this).apply { text = tr(s); textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, if (Words.lang == Lang.UR) 1f else 1.15f); f()
-        // English that isn’t translated yet still starts on the right in Arabic and Urdu
+        // English that isn’t translated yet still starts on the right in Arabic, Urdu and Persian
         if (RTL && textDirection == View.TEXT_DIRECTION_FIRST_STRONG) textDirection = View.TEXT_DIRECTION_RTL
         if (RTL && textAlignment == View.TEXT_ALIGNMENT_GRAVITY && gravity and Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK == Gravity.START) textAlignment = View.TEXT_ALIGNMENT_VIEW_START }
 

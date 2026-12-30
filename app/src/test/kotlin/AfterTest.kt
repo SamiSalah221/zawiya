@@ -59,6 +59,6 @@ class AfterTest : Phone() {
 
     @Test fun everyPrayerAndLanguage() {
         for (p in Prayer.entries) assertTrue(screen(p.id).let { shot(it, "after_${p.id}"); it.shows("Adhkar after ${p.label}") })
-        for (l in listOf(Lang.AR, Lang.TR, Lang.ES, Lang.UR)) { App.app.speak(l); shot(screen("maghrib"), "after_${l.name.lowercase()}") }
+        for (l in listOf(Lang.AR, Lang.TR, Lang.ES, Lang.UR, Lang.FA)) { App.app.speak(l); shot(screen("maghrib"), "after_${l.name.lowercase()}") }
     }
 }

@@ -2,7 +2,7 @@
 
 <h1 align="center">Zawiya زاوية</h1>
 
-<p align="center"><b>The day, built around the five prayers.</b><br>Free, open source, no ads, no account. For Android 13 and up.<br>English · العربية · Türkçe · Español · اردو</p>
+<p align="center"><b>The day, built around the five prayers.</b><br>Free, open source, no ads, no account. For Android 13 and up.<br>English · العربية · Türkçe · Español · اردو · فارسی</p>
 
 <p align="center"><a href="https://github.com/SamiSalah221/zawiya/releases/latest/download/Zawiya.apk"><b>Download Zawiya.apk</b></a> · <a href="GUIDE.md">Guide</a> · <a href="https://github.com/SamiSalah221/zawiya/issues/new/choose">Suggest something</a> · <a href="docs/ROADMAP.md">What's next</a></p>
 
@@ -38,7 +38,7 @@ After that it looks here for new versions and can put them in by itself.
 
 ## Where it stands
 
-This is early. It has a lot of checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16, and most of 0.5.0 is newer than that. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most. The Arabic, Turkish, Spanish and Urdu have not been read by a native speaker either, so expect lines that sound off, and [tell me or fix them](CONTRIBUTING.md#fix-a-translation).
+This is early. It has a lot of checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16, and most of 0.5.0 is newer than that. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most. The Arabic, Turkish, Spanish, Urdu and Persian have not been read by a native speaker either, so expect lines that sound off, and [tell me or fix them](CONTRIBUTING.md#fix-a-translation).
 
 It asks for strong permissions, and you should know why before you give them. [PRIVACY.md](PRIVACY.md) says what each one is for and everything the app touches. The short version: no account, no server of mine, and nothing about you leaves your phone unless you connect it to something yourself.
 

@@ -20,7 +20,7 @@ What carries over is most of what matters: the prayer and iqamah rules, the plan
 - **A scholar's review of the texts.** [What needs a look](TEXTS.md).
 - **Phones that are not a Pixel.** Tell me what breaks on yours.
 - **Iqamah times for more masajid.** If yours posts on Masjidal or Athan+, the app can follow it already. If not, one file does it, and [anyone can add theirs](../CONTRIBUTING.md#add-your-masjid).
-- **Readers for Arabic, Turkish, Spanish and Urdu,** most of all for the hadith. [How to fix a line](../CONTRIBUTING.md#fix-a-translation).
+- **Readers for Arabic, Turkish, Spanish, Urdu and Persian,** most of all for the hadith. [How to fix a line](../CONTRIBUTING.md#fix-a-translation).
 
 ## Open for votes
 

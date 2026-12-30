@@ -15,7 +15,8 @@ enum class Lang(val id: String, val label: String, val rtl: Boolean = false, val
     AR("ar", "العربية", rtl = true, long = "EEEE d MMMM", short = "d MMM", forms = 4),
     TR("tr", "Türkçe", long = "d MMMM EEEE", short = "d MMM", h24 = true),
     ES("es", "Español", long = "EEEE d 'de' MMMM", short = "d MMM", h24 = true),
-    UR("ur", "اردو", rtl = true, long = "EEEE d MMMM", short = "d MMM");
+    UR("ur", "اردو", rtl = true, long = "EEEE d MMMM", short = "d MMM"),
+    FA("fa", "فارسی", rtl = true, long = "EEEE d MMMM", short = "d MMM", h24 = true);
 
     val locale: Locale by lazy { if (this == EN) Locale.US else Locale.forLanguageTag(id) }
 
@@ -95,7 +96,7 @@ fun t(s: String, vararg a: Any?): String {
     return if (Words.lang == Lang.ES) spanish(b.toString()) else b.toString()
 }
 
-/** Keeps a name in Latin letters from turning the Arabic or Urdu sentence around it. */
+/** Keeps a name in Latin letters from turning the Arabic, Urdu or Persian sentence around it. */
 private fun apart(s: String): String = if (!Words.lang.rtl || s.none { it in 'A'..'Z' || it in 'a'..'z' } || s.any { it in '\u0600'..'\u06ff' }) s else "\u2068$s\u2069"
 
 /** Dates and times the way the person's language writes them. Always in 0 to 9, so a clock reads the same everywhere. */

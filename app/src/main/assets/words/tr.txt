@@ -2638,8 +2638,8 @@ Dokunduğu her şey, sade bir dille
 With thanks to
 Teşekkürler
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic and Noto Nastaliq Urdu.
-Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic ve Noto Nastaliq Urdu.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu ve Vazirmatn.
 
 No browser here, so the link is copied.
 Burada tarayıcı yok, bağlantı kopyalandı.
