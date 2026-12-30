@@ -124,7 +124,7 @@ object Closing {
     fun beat(c: Context, now: Long) {
         // with the lock off nobody sees the closed screen, so the count can't wait for that
         if (gentle && !GuardService.running) look?.let { start(it, now) }
-        if (!p.placed || Engine.resting) return
+        if (!p.placed || p.settingUp || Engine.resting) return
         val all = Engine.around(now); fun rec(s: Slot) = App.store.prayers(s.date.toString())[s.key] ?: Rec()
         if (gentle) all.firstOrNull { s -> !s.jumuah && now >= s.opensAt(p.lead) && now < s.adhan && rec(s).let { it.doneAt == null && it.arrivedAt == null && it.plan == Plan.NONE } }?.let { if (p.once("${it.key} asked")) Tell.question(c, it) }
         val here = all.firstOrNull { now >= it.adhan && now < it.adhan + Late.GONE } ?: return

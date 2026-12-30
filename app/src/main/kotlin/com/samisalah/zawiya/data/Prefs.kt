@@ -14,6 +14,7 @@ import com.samisalah.zawiya.core.Rules
 import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Sizes
 import com.samisalah.zawiya.core.Semester
+import com.samisalah.zawiya.core.Setup
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Timetable
 import com.samisalah.zawiya.core.Words
@@ -380,8 +381,21 @@ class Prefs(ctx: Context) {
     // how to say the Arabic, written under it. It goes in a copy
     var spellOn: Boolean get() = flag("spellOn", true); set(v) = set("spellOn", v)
 
+    // the first time setup. See core/Setup.kt. The first four don't go in a copy, since they're about this phone
+    /** The step they're on, "done", or empty until it's decided whether they get it at all. */
+    var setup: String get() = p.getString("setup", "") ?: ""; set(v) = p.edit().putString("setup", v).apply()
+    var setupEnded: Boolean get() = flag("setupEnded", false); set(v) = set("setupEnded", v)
+    /** Which of Android's pages setup sent them to. */
+    var setupWent: String get() = p.getString("setupWent", "") ?: ""; set(v) = p.edit().putString("setupWent", v).apply()
+    /** Until when turning the switch on brings Zawiya back. */
+    var setupWait: Long get() = long("setupWait"); set(v) = put("setupWait", v)
+    /** Nothing closes while this is true. */
+    val settingUp: Boolean get() = Setup.holds(setup, setupEnded)
+    /** "What are you doing?" Off for people new since there was a setup, until they turn it on. On for everyone who had it. */
+    var askOn: Boolean get() = flag("askOn", true); set(v) = set("askOn", v)
+
     companion object {
-        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
+        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

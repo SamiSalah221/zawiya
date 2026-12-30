@@ -6808,9 +6808,6 @@ It opens by itself at {0}.
 This is a test
 یہ صرف آزمائش ہے
 
-When it’s time to pray, your phone closes like this. Nothing here counts.
-نماز کا وقت ہو تو آپ کا فون اس طرح لاک ہوتا ہے۔ یہاں کچھ گنا نہیں جاتا۔
-
 Opens in {0}
 {0} میں کھلے گا
 
@@ -8066,3 +8063,195 @@ The Arabic written in your own letters, under it
 
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 دہرا حرفِ علت، جیسے aa، لمبا پڑھا جاتا ہے۔ حرف کے نیچے نقطے کا مطلب ہے کہ اسے منہ میں پیچھے سے ادا کریں۔ ‘ اور ’ حلق میں ہلکی سی رکاوٹ ہیں۔
+
+It’s on. Press back until you see Zawiya.
+یہ آن ہو گیا۔ زاویہ نظر آنے تک واپس دبائیں۔
+
+Ask what you’re doing
+پوچھیں کہ آپ کیا کر رہے ہیں
+
+When you open one of them
+جب آپ ان میں سے کوئی کھولیں
+
+When it’s time to pray, your phone closes like this. Calls are here, and the emergency exit is at the bottom.
+نماز کا وقت ہوتے ہی آپ کا فون ایسے لاک ہو جاتا ہے۔ کالز یہاں ہیں، اور ہنگامی راستہ سب سے نیچے ہے۔
+
+Your phone wouldn’t open that page.
+آپ کے فون نے وہ صفحہ نہیں کھولا۔
+
+Welcome to Zawiya
+زاویہ میں خوش آمدید
+
+Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.
+زاویہ آپ کو وقت پر نماز پڑھنے میں مدد دیتا ہے۔ نماز کے وقت یہ آپ کا فون اس وقت تک لاک کر سکتا ہے جب تک آپ نماز نہ پڑھ لیں۔
+
+Continue
+آگے بڑھیں
+
+What fits you today?
+آج آپ کے لیے کیا مناسب ہے؟
+
+You can change this any time. Nothing is lost.
+آپ اسے کسی بھی وقت بدل سکتے ہیں۔ کچھ ضائع نہیں ہوتا۔
+
+Prayer times depend on where you are. This stays on your phone.
+نماز کے اوقات آپ کی جگہ پر منحصر ہیں۔ یہ بات آپ کے فون میں ہی رہتی ہے۔
+
+Couldn’t find you. Try by a window, or type your city.
+آپ کی جگہ نہیں مل سکی۔ کھڑکی کے پاس کوشش کریں، یا اپنا شہر لکھیں۔
+
+Type your city
+اپنا شہر لکھیں
+
+That’s fine. Type your city instead.
+کوئی بات نہیں۔ اس کی جگہ اپنا شہر لکھ دیں۔
+
+Use this city
+یہی شہر رکھیں
+
+Type a few letters, then tap your city.
+چند حروف لکھیں، پھر اپنے شہر پر ٹیپ کریں۔
+
+Before sunrise, 2 rakat
+سورج نکلنے سے پہلے، 2 رکعت
+
+After noon, 4 rakat
+دوپہر ڈھلنے کے بعد، 4 رکعت
+
+Afternoon, 4 rakat
+سہ پہر، 4 رکعت
+
+At sunset, 3 rakat
+سورج ڈوبنے پر، 3 رکعت
+
+At night, 4 rakat
+رات کو، 4 رکعت
+
+Do these look right?
+کیا یہ ٹھیک لگتے ہیں؟
+
+Today in {0}. If you know a masjid nearby, compare with its times.
+آج {0} میں۔ اگر قریب کی کسی مسجد کو جانتے ہیں تو اس کے اوقات سے ملا لیں۔
+
+Today where you are. If you know a masjid nearby, compare with its times.
+آج جہاں آپ ہیں۔ اگر قریب کی کسی مسجد کو جانتے ہیں تو اس کے اوقات سے ملا لیں۔
+
+These look right
+یہ ٹھیک لگتے ہیں
+
+They’re off
+ان میں فرق ہے
+
+If one is off by more than a few minutes, try another way.
+اگر کسی میں چند منٹ سے زیادہ فرق ہو تو دوسرا طریقہ آزمائیں۔
+
+When it’s time to pray
+جب نماز کا وقت ہو
+
+Calls, maps, your Quran and the clock stay open. There’s always an emergency exit.
+کالز، نقشے، آپ کا قرآن اور گھڑی کھلے رہتے ہیں۔ ہنگامی راستہ ہمیشہ موجود ہے۔
+
+Close my phone until I’ve prayed
+جب تک میں نماز نہ پڑھ لوں، میرا فون لاک رکھیں
+
+Close it, then open by itself after {0}
+لاک کریں، پھر {0} بعد خود کھل جائے
+
+One switch lets Zawiya close your phone
+ایک سوئچ سے زاویہ آپ کا فون لاک کر سکتا ہے
+
+Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.
+اینڈرائیڈ اسے ایکسیسبیلٹی کہتا ہے۔ زاویہ اس سے دیکھتا ہے کہ کون سی ایپ کھلی ہے تاکہ نماز کے وقت اسے بند کر سکے۔ یہ آپ کے پیغامات کبھی نہیں پڑھتا۔
+
+Android will warn you in strong words. That is normal for any app that can do this.
+اینڈرائیڈ سخت الفاظ میں خبردار کرے گا۔ ایسا کر سکنے والی ہر ایپ کے ساتھ یہ عام بات ہے۔
+
+Open Accessibility
+ایکسیسبیلٹی کھولیں
+
+Android is holding it back
+اینڈرائیڈ اسے روک رہا ہے
+
+That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.
+جو ایپس اسٹور سے نہیں آتیں ان کے ساتھ ایسا ہوتا ہے۔ زاویہ کا صفحہ کھولیں، اوپر تین نقطوں پر ٹیپ کریں، اور محدود ترتیبات کی اجازت دیں چنیں۔
+
+On that page the name is {0}.
+اس صفحے پر نام {0} ہے۔
+
+I didn’t see a warning
+مجھے کوئی تنبیہ نظر نہیں آئی
+
+Now switch it on
+اب اسے آن کریں
+
+Open Accessibility, tap {0}, switch it on, and choose Allow.
+ایکسیسبیلٹی کھولیں، {0} پر ٹیپ کریں، اسے آن کریں، اور اجازت دیں چنیں۔
+
+Show me the three dots again
+تین نقطے دوبارہ دکھائیں
+
+Hear when it’s time
+وقت ہوتے ہی خبر پائیں
+
+Zawiya can tell you when each prayer starts.
+زاویہ آپ کو ہر نماز کا وقت شروع ہونے پر بتا سکتا ہے۔
+
+Allow alerts
+الرٹس کی اجازت دیں
+
+Skip
+چھوڑ دیں
+
+Keep Zawiya on time
+زاویہ کو وقت کا پابند رکھیں
+
+Some phones put apps to sleep to save battery, and then the lock comes late.
+کچھ فون بیٹری بچانے کے لیے ایپس کو سلا دیتے ہیں، پھر لاک دیر سے لگتا ہے۔
+
+Allow
+اجازت دیں
+
+See what closing looks like
+دیکھیں لاک کیسا دکھتا ہے
+
+This takes ten seconds. It opens by itself, and nothing counts.
+اس میں دس سیکنڈ لگتے ہیں۔ یہ خود کھل جاتا ہے، اور کچھ شمار نہیں ہوتا۔
+
+The switch is on but not running. Turn it off and on again.
+سوئچ آن ہے مگر چل نہیں رہا۔ اسے بند کر کے دوبارہ آن کریں۔
+
+Close my phone for {0} seconds
+میرا فون {0} سیکنڈ کے لیے لاک کریں
+
+You’re ready
+سب تیار ہے
+
+{0} is on now. Zawiya starts with {1}, at {2}.
+ابھی {0} کا وقت ہے۔ زاویہ {1} سے شروع کرے گا، {2} پر۔
+
+Your phone closes next at {0}, for {1}.
+آپ کا فون اگلی بار {0} پر لاک ہوگا، {1} کے لیے۔
+
+Go to today
+آج پر جائیں
+
+Zawiya will only remind you
+زاویہ صرف یاد دلائے گا
+
+Your phone won’t close
+آپ کا فون لاک نہیں ہوگا
+
+Your phone won’t close. You can turn that on any time under Apps.
+آپ کا فون لاک نہیں ہوگا۔ آپ اسے کسی بھی وقت ایپس میں آن کر سکتے ہیں۔
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
+زاویہ کھولیں گے تو نماز کے اوقات نظر آئیں گے۔ لاک آپ کسی بھی وقت ایپس میں آن کر سکتے ہیں۔
+
+App info
+ایپ کی معلومات
+
+Allow restricted settings
+محدود ترتیبات کی اجازت دیں
+
+The three dots are at the top of the page.
+تین نقطے صفحے کے اوپر ہیں۔

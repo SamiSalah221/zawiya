@@ -6808,9 +6808,6 @@ Se abre por sí solo a las {0}.
 This is a test
 Esto es una prueba
 
-When it’s time to pray, your phone closes like this. Nothing here counts.
-Cuando es hora de rezar, tu teléfono se cierra así. Aquí nada cuenta.
-
 Opens in {0}
 Se abre en {0}
 
@@ -8065,3 +8062,195 @@ El árabe escrito con tus letras, debajo
 
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 Una vocal doble, como aa, se alarga. La h siempre suena y la j es más fuerte, desde la garganta. Un punto bajo una letra pide decirla más atrás en la boca. ‘ y ’ son pequeños cortes en la garganta.
+
+It’s on. Press back until you see Zawiya.
+Ya está activado. Presiona atrás hasta ver Zawiya.
+
+Ask what you’re doing
+Preguntar qué haces
+
+When you open one of them
+Cuando abres una de ellas
+
+When it’s time to pray, your phone closes like this. Calls are here, and the emergency exit is at the bottom.
+Cuando llega la hora de rezar, tu teléfono se cierra así. Las llamadas están aquí, y la salida de emergencia está abajo.
+
+Your phone wouldn’t open that page.
+Tu teléfono no abrió esa página.
+
+Welcome to Zawiya
+Te damos la bienvenida a Zawiya
+
+Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.
+Zawiya te ayuda a rezar a tiempo. A la hora de la oración puede cerrar tu teléfono hasta que hayas rezado.
+
+Continue
+Continuar
+
+What fits you today?
+¿Qué te va mejor hoy?
+
+You can change this any time. Nothing is lost.
+Puedes cambiarlo cuando quieras. No se pierde nada.
+
+Prayer times depend on where you are. This stays on your phone.
+Los horarios de oración dependen de dónde estés. Esto se queda en tu teléfono.
+
+Couldn’t find you. Try by a window, or type your city.
+No pudimos encontrarte. Prueba junto a una ventana o escribe tu ciudad.
+
+Type your city
+Escribe tu ciudad
+
+That’s fine. Type your city instead.
+No pasa nada. Escribe tu ciudad.
+
+Use this city
+Usar esta ciudad
+
+Type a few letters, then tap your city.
+Escribe unas letras y toca tu ciudad.
+
+Before sunrise, 2 rakat
+Antes del amanecer, 2 rakat
+
+After noon, 4 rakat
+Pasado el mediodía, 4 rakat
+
+Afternoon, 4 rakat
+Por la tarde, 4 rakat
+
+At sunset, 3 rakat
+Al ponerse el sol, 3 rakat
+
+At night, 4 rakat
+De noche, 4 rakat
+
+Do these look right?
+¿Se ven bien?
+
+Today in {0}. If you know a masjid nearby, compare with its times.
+Hoy en {0}. Si conoces una mezquita cerca, compara con sus horarios.
+
+Today where you are. If you know a masjid nearby, compare with its times.
+Hoy donde estás. Si conoces una mezquita cerca, compara con sus horarios.
+
+These look right
+Se ven bien
+
+They’re off
+No coinciden
+
+If one is off by more than a few minutes, try another way.
+Si alguno difiere más de unos minutos, prueba otro método.
+
+When it’s time to pray
+Cuando llega la hora de rezar
+
+Calls, maps, your Quran and the clock stay open. There’s always an emergency exit.
+Las llamadas, los mapas, tu Corán y el reloj siguen abiertos. Siempre hay una salida de emergencia.
+
+Close my phone until I’ve prayed
+Cierra mi teléfono hasta que haya rezado
+
+Close it, then open by itself after {0}
+Ciérralo y que se abra solo después de {0}
+
+One switch lets Zawiya close your phone
+Un interruptor permite que Zawiya cierre tu teléfono
+
+Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.
+Android lo llama Accesibilidad. Zawiya lo usa para saber qué app está abierta y cerrarla a la hora de rezar. Nunca lee tus mensajes.
+
+Android will warn you in strong words. That is normal for any app that can do this.
+Android te avisará con palabras fuertes. Es normal con cualquier app que pueda hacer esto.
+
+Open Accessibility
+Abrir Accesibilidad
+
+Android is holding it back
+Android lo está frenando
+
+That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.
+Pasa con las apps que no vienen de la tienda. Abre la página de Zawiya, toca los tres puntos de arriba y elige Permitir ajustes restringidos.
+
+On that page the name is {0}.
+En esa página aparece como {0}.
+
+I didn’t see a warning
+No vi ningún aviso
+
+Now switch it on
+Ahora actívalo
+
+Open Accessibility, tap {0}, switch it on, and choose Allow.
+Abre Accesibilidad, toca {0}, actívalo y elige Permitir.
+
+Show me the three dots again
+Muéstrame otra vez los tres puntos
+
+Hear when it’s time
+Entérate cuando sea la hora
+
+Zawiya can tell you when each prayer starts.
+Zawiya puede avisarte cuando empieza cada oración.
+
+Allow alerts
+Permitir avisos
+
+Skip
+Omitir
+
+Keep Zawiya on time
+Que Zawiya llegue a tiempo
+
+Some phones put apps to sleep to save battery, and then the lock comes late.
+Algunos teléfonos duermen las apps para ahorrar batería, y entonces el bloqueo llega tarde.
+
+Allow
+Permitir
+
+See what closing looks like
+Mira cómo se ve el cierre
+
+This takes ten seconds. It opens by itself, and nothing counts.
+Dura diez segundos. Se abre solo y nada cuenta.
+
+The switch is on but not running. Turn it off and on again.
+El interruptor está activado pero no funciona. Desactívalo y actívalo de nuevo.
+
+Close my phone for {0} seconds
+Cerrar mi teléfono {0} segundos
+
+You’re ready
+Todo listo
+
+{0} is on now. Zawiya starts with {1}, at {2}.
+Ahora es el tiempo de {0}. Zawiya empieza con {1}, a las {2}.
+
+Your phone closes next at {0}, for {1}.
+Tu teléfono se cierra la próxima vez a las {0}, para {1}.
+
+Go to today
+Ir a hoy
+
+Zawiya will only remind you
+Zawiya solo te lo recordará
+
+Your phone won’t close
+Tu teléfono no se cerrará
+
+Your phone won’t close. You can turn that on any time under Apps.
+Tu teléfono no se cerrará. Puedes activarlo cuando quieras en Apps.
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
+Verás los horarios de oración cuando abras Zawiya. Puedes activar el cierre cuando quieras en Apps.
+
+App info
+Información de la app
+
+Allow restricted settings
+Permitir ajustes restringidos
+
+The three dots are at the top of the page.
+Los tres puntos están arriba de la página.

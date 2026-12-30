@@ -262,7 +262,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     private fun trial() {
         val l = lock as Trial.Shown; val h = head(l.slot, "")
         content.put(context.title("This is a test", ink, 30f))
-        content.put(context.body("When it’s time to pray, your phone closes like this. Nothing here counts.", ink, 17f), 6)
+        content.put(context.body("When it’s time to pray, your phone closes like this. Calls are here, and the emergency exit is at the bottom.", ink, 17f), 6)
         val clock = context.label("", 60f, ink.gold, BOLD); content.put(clock, 14)
         live = { val n = (lock as? Trial.Shown)?.left ?: 0; h.line = t("Opens in {0}", Reports.plural(n, "second")); clock.text = "$n" }
         act(context.button("Open it now", ink, true) { host.changed() }, 16)

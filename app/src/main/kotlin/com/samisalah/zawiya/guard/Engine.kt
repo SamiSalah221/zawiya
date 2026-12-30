@@ -122,7 +122,7 @@ object Engine {
     // ---- the lock ----
 
     fun gate(now: Long = App.now()): Gate {
-        if (!App.prefs.placed) return Gate.Open(null)
+        if (!App.prefs.placed || App.prefs.settingUp) return Gate.Open(null)
         rest(now)
         val recs = App.store.prayers(date(now).minusDays(2).toString())
         val v = Closing.evaluate(now, around(now), recs)
@@ -151,6 +151,8 @@ object Engine {
     }
 
     fun lock(now: Long = App.now()): Lock? {
+        // nothing closes before the first time setup ends
+        if (App.prefs.settingUp) return null
         if (now < App.prefs.exitUntil) return null
         val g = gate(now)
         if (g.locked) return Lock.Prayer(g)
