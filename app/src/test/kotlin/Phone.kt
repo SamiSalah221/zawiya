@@ -71,6 +71,7 @@ abstract class Phone {
 
     @Before fun setUp() {
         TimeZone.setDefault(TimeZone.getTimeZone("America/Phoenix")); com.samisalah.zawiya.guard.MasjidTimes.fetch = { error("no internet in tests") }
+        with(com.samisalah.zawiya.guard.Recitation) { changed = {}; stop(); files = com.samisalah.zawiya.core.Voices.all; fetch = { _, _ -> error("no internet in tests") }; metered = { true } }
         App.prefs.startedAt = t("2026-12-29T00:00"); App.prefs.masajid = listOf(ICC); App.prefs.method = Method.MASJID
         App.prefs.hadBefore = false   // nobody here is asked to pick a level, unless a test says they are
         Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget()

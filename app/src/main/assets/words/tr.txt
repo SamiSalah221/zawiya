@@ -2638,9 +2638,6 @@ Dokunduğu her şey, sade bir dille
 With thanks to
 Teşekkürler
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Sûreleri Aaqib Azeez okuyor, CC0 ile herkese serbest. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu ve Vazirmatn.
-
 No browser here, so the link is copied.
 Burada tarayıcı yok, bağlantı kopyalandı.
 
@@ -7051,9 +7048,6 @@ Sırayla gelenler, her birinin kaynağıyla. Hiçbiri belli bir vakte ya da yere
 Open source
 Açık kaynak
 
-To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.
-GitHub’da yeni sürüm aramak, caminin kamet saatlerini ve eklediğin takvim bağlantılarını okumak ve bağladıysan kendi ışıklarına ulaşmak için.
-
 The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.
 Arayabildiğin şehirler GeoNames’ten, geonames.org, CC BY 4.0 lisansıyla alındı.
 
@@ -8518,17 +8512,11 @@ siz de benim taptığıma tapacak değilsiniz.
 For you is your religion, and for me is mine.
 Sizin dininiz size, benim dinim banadır.
 
-This recording has no clear pause between every line, so only the whole surah can be played.
-Bu kayıtta her satır arasında belirgin bir duraklama yok, o yüzden yalnızca sûrenin tamamı çalınabiliyor.
-
 Turn up the media volume to hear it.
 Duymak için medya sesini aç.
 
 One line at a time, about ten minutes a day.
 Satır satır, günde on dakika kadar.
-
-No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
-Bunu henüz bir âlim dinlemedi ve okumadı. Tilaveti Aaqib Azeez okuyor, anlamlar Zawiya’nındır.
 
 Good to see you. Let’s start with one you know.
 Seni görmek güzel. Bildiğin bir taneyle başlayalım.
@@ -8593,9 +8581,6 @@ Satır {0} / {1}
 Say it, then check.
 Söyle, sonra bak.
 
-Listen, and say it with the reciter. Then hide it and say it alone.
-Dinle ve okuyucuyla birlikte söyle. Sonra gizle ve tek başına söyle.
-
 Show it
 Göster
 
@@ -8643,12 +8628,6 @@ Can’t play it right now.
 
 Learn them a line at a time, with the voice
 Ses eşliğinde satır satır öğren
-
-The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
-Okuyucu önce şeytandan Allah’a sığınır, sonra 1. ayete başlar.
-
-The reciter says these words before verse 1.
-Okuyucu 1. ayetten önce bu sözleri söyler.
 
 It uses notifications.
 Bildirimleri kullanır.
@@ -9186,9 +9165,6 @@ Fatiha’yı ve on kısa sureyi bir okuyucunun sesiyle, satır satır öğretir.
 
 It shows your first line. Lines you learn come back on later days so they stay with you.
 İlk satırını gösterir. Öğrendiğin satırlar aklında kalsın diye sonraki günlerde yine gelir.
-
-It plays sound when you tap Listen.
-Dinle’ye dokununca ses çalar.
 
 For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
 Namaz kılmadığın günler için. Bunu aç, sonra “Bu günlerde namaz kılmıyorum” seçeneğini aç.
@@ -9957,3 +9933,63 @@ Telefonu önüne koy, ilerlemek için dokun. Birkaç seferden sonra daha az gör
 
 The screen stays on while it’s open.
 Açık olduğu sürece ekran kapanmaz.
+
+No scholar has heard or read this yet. The recitation is by Mahmoud Khalil Al-Hussary, from the Quran Foundation, and the meanings are Zawiya’s own.
+Bunu henüz bir âlim dinlemedi ve okumadı. Tilaveti Mahmud Halil el-Husari okuyor, Quran Foundation’dan alınıyor, anlamlar Zawiya’nındır.
+
+Listen, and say it after the reciter. Then hide it and say it alone.
+Dinle ve okuyucudan sonra tekrar et. Sonra gizle ve tek başına söyle.
+
+Say it a few times. Then hide it and say it alone.
+Birkaç kez söyle. Sonra gizle ve tek başına söyle.
+
+He reads slowly, and leaves room for you to say it back.
+Yavaş okur ve tekrar etmen için ara bırakır.
+
+Get the recitation
+Tilaveti indir
+
+Getting the recitation, {0} of {1}
+Tilavet indiriliyor, {0} / {1}
+
+It’s Mahmoud Khalil Al-Hussary, a well known reciter from Egypt, reading slowly for learners.
+Okuyan Mahmud Halil el-Husari, Mısır’ın tanınmış kârilerinden. Öğrenenler için yavaş okuyor.
+
+About 8 MB, from the Quran Foundation. They see your phone’s internet address and which surahs it asks for.
+Yaklaşık 8 MB, Quran Foundation’dan. Telefonunun internet adresini ve hangi sûreleri istediğini görürler.
+
+It works without internet for up to a week. In weeks you listen, it’s fetched again over Wi-Fi.
+İnternet olmadan en fazla bir hafta çalışır. Dinlediğin haftalarda Wi-Fi üzerinden yeniden indirilir.
+
+Download
+İndir
+
+Remove the recordings
+Kayıtları kaldır
+
+Couldn’t get it just now. Check your internet and try again.
+Şu an indirilemedi. İnternetini kontrol edip tekrar dene.
+
+A file didn’t match what it should be, so it wasn’t kept.
+Bir dosya olması gerektiği gibi değildi, o yüzden saklanmadı.
+
+It can download the recitation when you ask, and plays sound when you tap Listen.
+İstediğinde tilaveti indirebilir, Dinle’ye dokununca da ses çalar.
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Sûreleri Mahmud Halil el-Husari okuyor, istediğinde Quran Foundation’dan indiriliyor. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu ve Vazirmatn.
+
+To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
+GitHub’da yeni sürüm aramak, caminin kamet saatlerini ve eklediğin takvim bağlantılarını okumak, istediğinde tilaveti Quran Foundation’dan indirmek ve bağladıysan kendi ışıklarına ulaşmak için.
+
+Open by itself after {0}?
+{0} sonra kendiliğinden açılsın mı?
+
+At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
+Namaz vaktinde telefonun, namazını kılana kadar kilitli kalır. Öğrenirken bunun yerine kendiliğinden açılabilir. İstediğin gün Telefon nasıl kilitlensin sayfasından değiştirebilirsin.
+
+Yes, open by itself
+Evet, kendiliğinden açılsın
+
+Keep it as it is
+Olduğu gibi kalsın

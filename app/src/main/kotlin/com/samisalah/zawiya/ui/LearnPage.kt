@@ -13,6 +13,7 @@ import com.samisalah.zawiya.core.Voices
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Recitation
 import com.samisalah.zawiya.guard.Voice
 
 /**
@@ -40,6 +41,9 @@ internal class LearnPage(private val a: MainActivity) {
 
     fun room(part: String): Boolean {
         val n = part.substringAfter(' ', "").toIntOrNull()
+        // a download moves on while they look, so the page it's watched from is drawn again
+        val on = a.top
+        Recitation.changed = { if (!a.isDestroyed && a.top == on) a.draw(true) }
         when (part.substringBefore(' ')) {
             "" -> home()
             "go" -> lineScreen()
@@ -54,7 +58,8 @@ internal class LearnPage(private val a: MainActivity) {
         val m = known; val day = dayNow; val plan = SurahPath.today(m, day, App.prefs.learnAt)
         more = false; shown = ""
         head("Al-Fatihah and short surahs", "One line at a time, about ten minutes a day.")
-        page.put(small("No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.", ink), 8)
+        page.put(small("No scholar has heard or read this yet. The recitation is by Mahmoud Khalil Al-Hussary, from the Quran Foundation, and the meanings are Zawiya’s own.", ink), 8)
+        if (Recitation.progress != null) getting() else wrong()
         page.put(card(ink) {
             val away = m.isNotEmpty() && m.values.maxOf { it.last } < day - 7
             val due = plan.reviews.firstOrNull()
@@ -96,6 +101,7 @@ internal class LearnPage(private val a: MainActivity) {
             val i = Apps.intent(a, Apps.Tool.QURAN)
             if (i == null) { go(MainActivity.APPS); sheets.say("Say which app is your Quran first.") } else startActivity(i)
         }, 12)
+        if (Recitation.any() || App.prefs.reciteHave) page.put(link("Remove the recordings", ink) { Recitation.remove(); draw(true); sheets.say("Removed.") }, 26, WRAP)
     }
 
     private fun lineName(v: Verse): String = t("{0}, line {1}", t(Surahs.get(v.surah)!!.name), v.ayah)
@@ -125,10 +131,11 @@ internal class LearnPage(private val a: MainActivity) {
         head(s.name, t("Line {0} of {1}", v.ayah, s.verses.size))
         if (hidden) page.put(body("Say it, then check.", ink), 40)
         else {
-            page.put(small("Listen, and say it with the reciter. Then hide it and say it alone.", ink), 12)
+            val heard = Voices.line(s.n, v.ayah)?.let { Recitation.ready(listOf(it)) } == true
+            page.put(small(if (heard) "Listen, and say it after the reciter. Then hide it and say it alone." else "Say it a few times. Then hide it and say it alone.", ink), 12)
             verse(v, 30f)
         }
-        hear("line ${v.id}", s, listOfNotNull(Voices.line(s.n, v.ayah)), true)
+        listen("line ${v.id}", listOfNotNull(Voices.line(s.n, v.ayah)), true)
         page.put(button(if (hidden) "Show it" else "Hide it", ink, !hidden && !tried) { hidden = !hidden; if (hidden) tried = true; draw(true) }, 11)
         if (hidden || tried) {
             answers({
@@ -148,7 +155,7 @@ internal class LearnPage(private val a: MainActivity) {
             if (!r.whole && lines.first().ayah > 1) { page.put(small("It comes after this line", ink), 20); page.put(arabic(s.verses[lines.first().ayah - 2].ar, ink.soft, 22f), 6) }
         } else lines.forEach { verse(it, if (r.whole) 26f else 30f) }
         val name = "review ${r.ids.first()}"
-        if (r.whole) { listen(name, Voices.whole(s.n), false); opening(s) } else hear(name, s, lines.mapNotNull { Voices.line(s.n, it.ayah) }, true)
+        if (r.whole) listen(name, Voices.whole(s.n), false) else listen(name, lines.mapNotNull { Voices.line(s.n, it.ayah) }, true)
         if (hidden) page.put(button("Show it", ink, true) { hidden = false; draw(true) }, 11)
         else {
             fun said(had: Boolean) { known = SurahPath.answer(known, r.ids, had, dayNow); shown = ""; Voice.stop(); draw(); show(page) }
@@ -167,8 +174,7 @@ internal class LearnPage(private val a: MainActivity) {
         val m = known; val lines = s.verses.filter { it.id in m }
         head(s.name, "Now say what you have, from the start, once.")
         if (hidden) page.put(body("Say it, then check.", ink), 40) else lines.forEach { verse(it, 26f) }
-        val sound = lines.mapNotNull { Voices.line(s.n, it.ayah) }
-        hear("sofar ${s.n}", s, if (sound.size == lines.size) sound else emptyList(), false)
+        listen("sofar ${s.n}", lines.mapNotNull { Voices.line(s.n, it.ayah) }, false)
         page.put(button(if (hidden) "Show it" else "Hide it", ink, false) { hidden = !hidden; draw(true) }, 11)
         page.put(button("Done", ink, true) { shown = ""; back() }, 11)
     }
@@ -178,11 +184,10 @@ internal class LearnPage(private val a: MainActivity) {
         head(s.name, s.means)
         page.put(small(s.why, ink), 8)
         listen("surah ${s.n}", Voices.whole(s.n), false, "Listen to the whole surah")
-        Voices.why(s.n)?.let { page.put(small(it, ink), 8) }
-        opening(s)
+        if (Recitation.ready(Voices.whole(s.n))) page.put(small("He reads slowly, and leaves room for you to say it back.", ink), 8)
         s.verses.forEach { v ->
             verse(v, 26f)
-            Voices.line(s.n, v.ayah)?.let { file ->
+            Voices.line(s.n, v.ayah)?.takeIf { Recitation.ready(listOf(it)) }?.let { file ->
                 val name = "one ${v.id}"
                 page.put(link(if (Voice.playing == name) "Stop" else "Listen", ink) { toggle(name, listOf(file), 1, false) }, 2, WRAP)
             }
@@ -205,27 +210,33 @@ internal class LearnPage(private val a: MainActivity) {
         }, 22)
     }
 
-    /** Listen to [lines]. Where single lines have no sound, the whole surah is offered, and why. */
-    private fun hear(name: String, s: Surah, lines: List<String>, times: Boolean) {
-        if (lines.isNotEmpty()) { listen(name, lines, times); return }
-        listen(name, Voices.whole(s.n), false, "Listen to the whole surah")
-        Voices.why(s.n)?.let { page.put(a.small(it, ink), 8) }
-        opening(s)
-    }
-
-    /** What a whole surah starts with, so it isn't taken for verse 1. */
-    private fun opening(s: Surah) {
-        if (s.n == 1) { page.put(a.small("The reciter first seeks refuge with Allah from Satan, and then begins verse 1.", ink), 14); return }
-        val first = Surahs.get(1)!!.verses.first().ar
-        page.put(a.small("The reciter says these words before verse 1.", ink), 14)
-        page.put(a.col { put(a.arabic(first, ink.soft, 22f)); spelled(first, ink) }, 4)
-    }
-
-    /** Listen, and how many times over. */
+    /** Listen, and how many times over. Until the recordings are here, the way to get them. */
     private fun listen(name: String, files: List<String>, times: Boolean, says: String = "Listen") {
+        if (!Recitation.ready(files)) {
+            if (Recitation.progress != null) getting() else { page.put(a.button("Get the recitation", ink, false) { offer() }, 22); wrong() }
+            return
+        }
         val n = if (times) App.prefs.learnTimes else 1
         page.put(a.button(if (Voice.playing == name) "Stop" else says, ink, false) { toggle(name, files, n, times) }, 22)
         if (times) page.put(a.pills(listOf(1, 3, 5), n, { Reports.plural(it, "time") }) { App.prefs.learnTimes = it; Voice.stop(); a.draw(true) }, 10)
+    }
+
+    private fun getting() {
+        val (done, of) = Recitation.progress ?: return
+        page.put(a.small(t("Getting the recitation, {0} of {1}", done, of), ink), 22)
+        page.put(a.button("Stop", ink, false) { Recitation.stop() }, 10)
+    }
+
+    private fun wrong() { App.prefs.reciteSaid.takeIf { it.isNotEmpty() }?.let { page.put(a.small(it, ink), 10) } }
+
+    /** What it is, where it comes from and what they see, before anything is downloaded. */
+    private fun offer() = a.sheets.show {
+        put(a.title("Get the recitation", Night, 22f), 18)
+        put(a.body("It’s Mahmoud Khalil Al-Hussary, a well known reciter from Egypt, reading slowly for learners.", Night), 8)
+        put(a.body("About 8 MB, from the Quran Foundation. They see your phone’s internet address and which surahs it asks for.", Night), 12)
+        put(a.body("It works without internet for up to a week. In weeks you listen, it’s fetched again over Wi-Fi.", Night), 12)
+        put(a.button("Download", Night, true) { a.sheets.close(); Recitation.get(); a.draw(true) }, 22)
+        put(a.button("Not now", Night, false) { a.sheets.close() }, 10)
     }
 
     private fun toggle(name: String, files: List<String>, times: Int, wait: Boolean) {

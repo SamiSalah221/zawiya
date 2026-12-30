@@ -153,6 +153,8 @@ object Beat {
         times += AtMasjid.times(c, now)
         times += AfterPrayer.times(now)
         times += OtherMasjid.times(now)
+        // a recording is deleted on the hour it turns a week old
+        runCatching { Recitation.ends(now) }.getOrNull()?.let(times::add)
         // keeps the hidden apps right even if the lock service was switched off
         if (Owner.active(c)) times += now + 15 * MIN
         // network time and the phone's own clock can differ, and alarms use the phone's clock
@@ -226,6 +228,8 @@ object Beat {
         }
         Calendars.refresh(); MasjidTimes.look(); MasjidTimes.tell(c)
         Updates.check(c); Updates.glance(c)
+        // nothing about the recordings may ever stop the alarm from being set again
+        runCatching { Recitation.beat() }.onFailure { android.util.Log.w("Zawiya", "recitation", it) }
         NextWidget.update(c)
         if (Levelled.wudu && !up && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }
         if (!up && App.prefs.shows("sleep") && now >= windAt(now) && now < windAt(now) + 60 * MIN && App.prefs.once("$day wind")) Notes.wind(c, Engine.hm(windAt(now) + 30 * MIN))

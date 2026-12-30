@@ -63,7 +63,7 @@ internal class MorePages(private val a: MainActivity) {
         section("Why it asks for so much")
         page.put(card(ink) {
             listOf("Accessibility" to "To see which app is open, so it can close the phone at prayer time. It never reads or saves your messages.", "Location, all the time" to "To know you reached the masjid, and to follow you when you travel. It isn’t sent anywhere.",
-                "Internet" to "To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.").forEachIndexed { i, (t, w) -> put(label(t, 16.5f, ink.text, MEDIUM), if (i == 0) 0 else 16); put(label(w, 15f, ink.soft), 3) }
+                "Internet" to "To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.").forEachIndexed { i, (t, w) -> put(label(t, 16.5f, ink.text, MEDIUM), if (i == 0) 0 else 16); put(label(w, 15f, ink.soft), 3) }
         }, 12)
         section("Look inside")
         page.put(card(ink) {
@@ -74,7 +74,7 @@ internal class MorePages(private val a: MainActivity) {
             go("Privacy", "Everything it touches, in plain words", R.drawable.ic_shut, 5, "${Update.HOME}/blob/main/PRIVACY.md")
         }, 14)
         section("With thanks to")
-        page.put(small("The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.", ink), 6)
+        page.put(small("The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.", ink), 6)
         page.put(small("The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.", ink), 8)
     }
 

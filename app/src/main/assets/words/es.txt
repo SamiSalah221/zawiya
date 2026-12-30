@@ -2638,9 +2638,6 @@ Todo lo que toca, en palabras sencillas
 With thanks to
 Con agradecimiento a
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Las suras las recita Aaqib Azeez, libres para todos bajo CC0. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu y Vazirmatn.
-
 No browser here, so the link is copied.
 Aquí no hay navegador, así que el enlace quedó copiado.
 
@@ -7051,9 +7048,6 @@ Los que van apareciendo, cada uno con su fuente. Ninguno está ligado a una hora
 Open source
 Código abierto
 
-To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.
-Para buscar versiones nuevas en GitHub, leer los horarios de iqamah de tu mezquita y los enlaces de calendario que añadas, y llegar a tus propias luces si las conectas.
-
 The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.
 Las ciudades que puedes buscar vienen de GeoNames, geonames.org, con licencia CC BY 4.0.
 
@@ -8521,17 +8515,11 @@ ni ustedes van a adorar lo que yo adoro.
 For you is your religion, and for me is mine.
 Para ustedes su religión, y para mí la mía.
 
-This recording has no clear pause between every line, so only the whole surah can be played.
-Esta grabación no tiene una pausa clara entre todas las líneas, así que solo se puede escuchar la sura entera.
-
 Turn up the media volume to hear it.
 Sube el volumen multimedia para oírlo.
 
 One line at a time, about ten minutes a day.
 Una línea a la vez, unos diez minutos al día.
-
-No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
-Ningún sabio lo ha escuchado ni leído todavía. La recitación es de Aaqib Azeez, y los significados son de Zawiya.
 
 Good to see you. Let’s start with one you know.
 Qué bueno verte. Empecemos con una que ya sabes.
@@ -8596,9 +8584,6 @@ Línea {0} de {1}
 Say it, then check.
 Dila y luego comprueba.
 
-Listen, and say it with the reciter. Then hide it and say it alone.
-Escucha y dila con el recitador. Luego ocúltala y dila tú solo.
-
 Show it
 Mostrarla
 
@@ -8646,12 +8631,6 @@ No se puede reproducir ahora.
 
 Learn them a line at a time, with the voice
 Apréndelas línea a línea, con la voz
-
-The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
-El recitador primero se refugia en Allah del Shaytán, y luego empieza la aleya 1.
-
-The reciter says these words before verse 1.
-El recitador dice estas palabras antes de la aleya 1.
 
 It uses notifications.
 Usa las notificaciones.
@@ -9189,9 +9168,6 @@ Enseña al-Fatiha y diez suras cortas, una línea a la vez, con la voz de un rec
 
 It shows your first line. Lines you learn come back on later days so they stay with you.
 Te muestra tu primera línea. Las que aprendes vuelven otros días para que no se te olviden.
-
-It plays sound when you tap Listen.
-Suena cuando tocas Escuchar.
 
 For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
 Para los días en que no rezas. Actívalo y luego activa «No rezo estos días».
@@ -9960,3 +9936,63 @@ Pon el teléfono de pie frente a ti y toca para seguir. Después de unas cuantas
 
 The screen stays on while it’s open.
 La pantalla sigue encendida mientras está abierta.
+
+No scholar has heard or read this yet. The recitation is by Mahmoud Khalil Al-Hussary, from the Quran Foundation, and the meanings are Zawiya’s own.
+Ningún sabio lo ha escuchado ni leído todavía. La recitación es de Mahmoud Khalil Al-Hussary, de la Quran Foundation, y los significados son de Zawiya.
+
+Listen, and say it after the reciter. Then hide it and say it alone.
+Escucha y repítela después del recitador. Luego ocúltala y dila tú solo.
+
+Say it a few times. Then hide it and say it alone.
+Dila unas cuantas veces. Luego ocúltala y dila tú solo.
+
+He reads slowly, and leaves room for you to say it back.
+Recita despacio y deja un momento para que la repitas.
+
+Get the recitation
+Descargar la recitación
+
+Getting the recitation, {0} of {1}
+Descargando la recitación, {0} de {1}
+
+It’s Mahmoud Khalil Al-Hussary, a well known reciter from Egypt, reading slowly for learners.
+Es Mahmoud Khalil Al-Hussary, un conocido recitador de Egipto, que recita despacio para quienes aprenden.
+
+About 8 MB, from the Quran Foundation. They see your phone’s internet address and which surahs it asks for.
+Unos 8 MB, de la Quran Foundation. Ellos ven la dirección de internet de tu teléfono y qué suras pide.
+
+It works without internet for up to a week. In weeks you listen, it’s fetched again over Wi-Fi.
+Funciona sin internet hasta una semana. Las semanas en que la escuchas, se descarga de nuevo por Wi-Fi.
+
+Download
+Descargar
+
+Remove the recordings
+Quitar las grabaciones
+
+Couldn’t get it just now. Check your internet and try again.
+No se pudo descargar ahora. Revisa tu internet e inténtalo de nuevo.
+
+A file didn’t match what it should be, so it wasn’t kept.
+Un archivo no era como debía ser, así que no se guardó.
+
+It can download the recitation when you ask, and plays sound when you tap Listen.
+Puede descargar la recitación cuando se lo pidas, y suena cuando tocas Escuchar.
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Las suras las recita Mahmoud Khalil Al-Hussary, y se descargan de la Quran Foundation cuando tú lo pides. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu y Vazirmatn.
+
+To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
+Para buscar versiones nuevas en GitHub, leer los horarios de iqamah de tu mezquita y los enlaces de calendario que añadas, descargar la recitación de la Quran Foundation cuando la pidas, y llegar a tus propias luces si las conectas.
+
+Open by itself after {0}?
+¿Que se abra por sí solo después de {0}?
+
+At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
+A la hora de rezar tu teléfono queda cerrado hasta que hayas rezado. Mientras aprendes, puede abrirse por sí solo. Puedes cambiarlo cualquier día en Cómo se cierra el teléfono.
+
+Yes, open by itself
+Sí, que se abra por sí solo
+
+Keep it as it is
+Dejarlo como está

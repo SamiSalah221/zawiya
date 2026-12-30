@@ -21,7 +21,7 @@ If you studied hadith, fiqh or Arabic and can look at any part of this, even one
 9. **The semester check.** Isha is counted until the middle of the night, and the app asks for ten minutes to step out and pray.
 10. **At the masjid.** The duas for going in and out, and the two rakat before sitting.
 11. **Far north.** Above 48 degrees, Fajr and Isha are kept within a seventh of the night. Where the sun does not set or rise for weeks, times go by 65 degrees north.
-12. **The short surahs to learn.** The meaning of each verse in [`tools/learn.py`](../tools/learn.py) was written for Zawiya. And every piece of the [recitation](../licenses/Recitation.md) needs to be heard by someone who knows the Quran: that each one is the whole of its verse and nothing else, and that it is recited well enough to learn from. It was cut at the silences by measure, and nobody has checked it by ear.
+12. **The short surahs to learn.** The meaning of each verse in [`tools/learn.py`](../tools/learn.py) was written for Zawiya. The [recitation](../licenses/Recitation.md) is Mahmoud Khalil Al-Hussary’s teaching recording, a file for each verse, downloaded from the Quran Foundation. Nothing was cut or changed, and nobody here has checked by ear that each file is its whole verse and nothing else.
 
 ## How they were gathered
 

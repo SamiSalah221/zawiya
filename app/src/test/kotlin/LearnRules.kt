@@ -3,7 +3,7 @@ import java.io.File
 import java.time.LocalDate
 import kotlin.random.Random
 
-/** The short surahs, a line at a time: the words, the review days, and a sound or a reason for every verse. */
+/** The short surahs, a line at a time: the words and the review days. The sound is in RecitationRules.kt. */
 fun learnRules(dir: File) {
     eq(Surahs.all.map { it.n }, listOf(1, 112, 108, 103, 110, 113, 114, 106, 105, 107, 109), "the order they are taught in")
     eq(Surahs.all.map { it.verses.size }, listOf(7, 4, 3, 3, 3, 5, 6, 4, 5, 7, 6), "every verse is there")
@@ -16,16 +16,8 @@ fun learnRules(dir: File) {
     eq(java.security.MessageDigest.getInstance("SHA-256").digest(verses.toByteArray()).joinToString("") { "%02x".format(it) }, "253ce315923b38e13c4b886f8e5c4b289b332058931ab6e2802566ad51fc2fe7", "the 53 verses are the ones checked")
     eq("al-Bukhari 756" in Surahs.get(1)!!.why && "Abu Dawud 1523" in Surahs.get(113)!!.why && "al-Bukhari 5017" in Surahs.get(113)!!.why, true, "what's said of a surah has its reference")
     val credit = File(dir, "../../../../licenses/Recitation.md").readText()
-    eq("Uploaded to Wikimedia Commons by Atcovi" in credit && "wiki/User_talk:Atcovi" in credit && "person who recited" !in credit, true, "the credit says who uploaded and who recites, and no more")
+    eq("Mahmoud Khalil Al-Hussary" in credit && "Quran Foundation" in credit, true, "the credit names the reciter and where it comes from")
     for (f in File(dir, "words").listFiles().orEmpty()) eq(f.readLines().filter { l -> l.any { it == '!' || it == '¡' || it == '！' } }, emptyList<String>(), "${f.name} has no exclamation marks")
-    // the sound, or why there isn't one
-    for (s in Surahs.all) {
-        val why = Voices.why(s.n)
-        for (v in s.verses) eq((Voices.line(s.n, v.ayah)?.let { File(dir, it).length() > 800 } == true) || why != null, true, "${v.id} has a sound or a reason")
-        eq(Voices.whole(s.n).isNotEmpty() && Voices.whole(s.n).all { File(dir, it).length() > 800 }, true, "surah ${s.n} can be heard")
-        eq(why == null, Voices.line(s.n, 1) != null, "surah ${s.n} says why only when lines are silent")
-    }
-
     val P = SurahPath
     val d = LocalDate.parse("2026-12-29").toEpochDay()
     // the waits, one after another

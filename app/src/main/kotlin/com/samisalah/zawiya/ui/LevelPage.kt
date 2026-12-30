@@ -7,6 +7,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Band
 import com.samisalah.zawiya.core.Change
+import com.samisalah.zawiya.core.Closes
 import com.samisalah.zawiya.core.DayShape
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Rec
@@ -21,6 +22,7 @@ import com.samisalah.zawiya.core.Memory
 import com.samisalah.zawiya.core.Offer
 import com.samisalah.zawiya.core.Offers
 import com.samisalah.zawiya.core.Stage
+import com.samisalah.zawiya.core.Style
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.core.Reports
@@ -213,8 +215,28 @@ internal class LevelPage(private val a: MainActivity) {
             }
         }, 18)
         page.put(android.view.View(this), 0, FILL, 0, 1f)
-        page.put(button("Keep going", ink, true) { choice = null; LevelStart.pick(this, on); back(); if (first) open("picked") else s.say("Done. You can change it any day.") }, 22)
+        page.put(button("Keep going", ink, true) {
+            choice = null; val was = p.level; LevelStart.pick(this, on); back()
+            if (first) open("picked")
+            if (!softer(was, on) && !first) s.say("Done. You can change it any day.")
+        }, 22)
         if (first) page.put(link("Not now", ink) { choice = null; back() }, 6, WRAP)
+    }
+
+    /**
+     * Someone who was here before and is learning to pray now is asked once whether the phone may open by itself, the way it does for
+     * people who start out new. Only a yes changes anything. Whether it asked.
+     */
+    private fun softer(was: Int, on: Stage): Boolean {
+        if (on != Stage.NEW || was == Stage.NEW.n || p.softAsked || Closing.style != Style.FULL || Engine.lock() != null) return false
+        // strict mode would turn a yes down, so there's nothing to ask
+        if (!Closes.may(p.strict, Closing.how(), Closing.how().copy(style = Style.GENTLE, minutes = Closes.USUAL))) return false
+        p.softAsked = true
+        s.ask(t("Open by itself after {0}?", Reports.plural(Closes.USUAL, "minute")), "At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.",
+            "Yes, open by itself", "Keep it as it is") {
+            s.say(if (Closing.set(Style.GENTLE, Closes.USUAL) == Closing.Said.NEXT) "It starts with the next prayer." else "Done. You can change it any day.")
+        }
+        return true
     }
 
     /** After the one screen for whoever was here before: where they are now, and where the rest went. */

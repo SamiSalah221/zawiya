@@ -369,6 +369,8 @@ class Prefs(ctx: Context) {
     // levels and habit suggestions. All of it goes in a copy
     /** 1 to 4, and 0 until they pick. See core/Levels.kt. */
     var level: Int get() = p.getInt("level", 0); set(v) = p.edit().putInt("level", v).apply()
+    /** Whether someone who was here before and picked the first level was asked if the phone may open by itself. Asked once. */
+    var softAsked: Boolean get() = flag("softAsked", false); set(v) = set("softAsked", v)
     /** What they asked for or turned on. It stays in view at every level. */
     var opened: Set<String> get() = set("opened"); set(v) = p.edit().putStringSet("opened", v).apply()
     /** What was suggested and what they said, as Memory in core/Offers.kt packs it. */
@@ -445,6 +447,15 @@ class Prefs(ctx: Context) {
     var learnAt: Int get() = p.getInt("learnAt", 0); set(v) = p.edit().putInt("learnAt", v).apply()
     /** How many times Listen says a line. */
     var learnTimes: Int get() = p.getInt("learnTimes", 3); set(v) = p.edit().putInt("learnTimes", v).apply()
+    // the downloaded recitation. All of it stays out of a copy, since it's about the files on this phone
+    /** It was downloaded here, all of it, and not removed since. Only then is it fetched again by itself. */
+    var reciteHave: Boolean get() = flag("reciteHave", false); set(v) = set("reciteHave", v)
+    /** When a download was last started. Written to storage before the download begins. */
+    var reciteTried: Long get() = long("reciteTried"); set(v) { p.edit().putLong("reciteTried", v).commit() }
+    /** When they last listened. */
+    var recitePlayed: Long get() = long("recitePlayed"); set(v) = put("recitePlayed", v)
+    /** What went wrong with the last download, or empty. */
+    var reciteSaid: String get() = p.getString("reciteSaid", "") ?: ""; set(v) = p.edit().putString("reciteSaid", v).apply()
 
     // the prayer guide. All of it goes in a copy
     /** How much each part of the guide shows, as Memory in core/Fade.kt packs it. */
@@ -461,7 +472,7 @@ class Prefs(ctx: Context) {
     var guideNotYet: Boolean get() = flag("guideNotYet", false); set(v) = set("guideNotYet", v)
 
     companion object {
-        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom")
+        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom", "reciteHave", "reciteTried", "recitePlayed", "reciteSaid")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

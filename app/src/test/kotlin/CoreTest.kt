@@ -389,6 +389,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     spellRules()
     setupRules()
     learnRules(File(args[0]).absoluteFile.parentFile.parentFile)
+    reciteRules(File(args[0]).absoluteFile.parentFile.parentFile.resolve("../../../..").normalize())
     dayLevelRules()
     guideRules()
 

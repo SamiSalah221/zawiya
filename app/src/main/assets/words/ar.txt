@@ -2638,9 +2638,6 @@ Everything it touches, in plain words
 With thanks to
 شكر وتقدير
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-نص القرآن من مشروع تنزيل، tanzil.net، بلا تغيير. وتلاوة السور بصوت Aaqib Azeez، متاحة للجميع برخصة CC0. والأحاديث من مجموعتي hadith-api وhadith-json. وأوقات الصلاة تُحسب بمكتبة Adhan من Batoul Apps. والخطوط Alexandria وAmiri وIBM Plex Sans Arabic وNoto Nastaliq Urdu وVazirmatn.
-
 No browser here, so the link is copied.
 لا متصفح هنا، فنُسخ الرابط.
 
@@ -6468,9 +6465,6 @@ The ones that come around, each with its source. None of them is tied to a time 
 Open source
 مفتوحة المصدر
 
-To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.
-للبحث عن إصدارات جديدة على GitHub، وقراءة أوقات الإقامة في مسجدك وروابط التقاويم التي تضيفها، والوصول إلى أضوائك إن ربطتها.
-
 The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.
 المدن التي تبحث فيها من GeoNames، geonames.org، بترخيص CC BY 4.0.
 
@@ -7671,17 +7665,11 @@ About caring for others and not praying only to be seen.
 Last, because its lines repeat with small changes and are easy to mix up.
 نتركها للآخر لأن آياتها تتشابه فيسهل الخلط بينها.
 
-This recording has no clear pause between every line, so only the whole surah can be played.
-لا توجد في هذا التسجيل وقفة واضحة بين كل آيتين، لذلك تُشغَّل السورة كاملة فقط.
-
 Turn up the media volume to hear it.
 ارفع صوت الوسائط لتسمعه.
 
 One line at a time, about ten minutes a day.
 آية آية، نحو عشر دقائق في اليوم.
-
-No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
-لم يسمع هذا ولم يقرأه عالم بعد. التلاوة بصوت Aaqib Azeez.
 
 Good to see you. Let’s start with one you know.
 سعداء بعودتك. لنبدأ بما تحفظه.
@@ -7746,9 +7734,6 @@ Line {0} of {1}
 Say it, then check.
 اقرأها ثم تحقق.
 
-Listen, and say it with the reciter. Then hide it and say it alone.
-استمع وردّدها مع القارئ، ثم أخفها واقرأها وحدك.
-
 Show it
 أظهرها
 
@@ -7796,12 +7781,6 @@ Can’t play it right now.
 
 Learn them a line at a time, with the voice
 احفظها آية آية مع الصوت
-
-The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
-يستعيذ القارئ بالله من الشيطان أولًا، ثم يبدأ بالآية 1.
-
-The reciter says these words before verse 1.
-يقول القارئ هذه الكلمات قبل الآية 1.
 
 It uses notifications.
 يستخدم الإشعارات.
@@ -8339,9 +8318,6 @@ Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s 
 
 It shows your first line. Lines you learn come back on later days so they stay with you.
 تظهر لك أول آية. وما تحفظه يعود إليك في أيام لاحقة ليثبت.
-
-It plays sound when you tap Listen.
-يشغّل الصوت عندما تضغط على استمع.
 
 For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
 للأيام التي لا تصلين فيها. شغّليه، ثم شغّلي «لا أصلي هذه الأيام».
@@ -9011,3 +8987,63 @@ Stand the phone in front of you and tap to go on. After a few times it asks if y
 
 The screen stays on while it’s open.
 تبقى الشاشة مضاءة ما دام مفتوحًا.
+
+No scholar has heard or read this yet. The recitation is by Mahmoud Khalil Al-Hussary, from the Quran Foundation, and the meanings are Zawiya’s own.
+لم يسمع هذا ولم يقرأه عالم بعد. التلاوة بصوت الشيخ محمود خليل الحصري، من Quran Foundation.
+
+Listen, and say it after the reciter. Then hide it and say it alone.
+استمع وردّدها بعد القارئ، ثم أخفها واقرأها وحدك.
+
+Say it a few times. Then hide it and say it alone.
+ردّدها مرات، ثم أخفها واقرأها وحدك.
+
+He reads slowly, and leaves room for you to say it back.
+يقرأ على مهل، ويترك لك وقتًا لتردّد بعده.
+
+Get the recitation
+نزّل التلاوة
+
+Getting the recitation, {0} of {1}
+تنزيل التلاوة، {0} من {1}
+
+It’s Mahmoud Khalil Al-Hussary, a well known reciter from Egypt, reading slowly for learners.
+بصوت الشيخ محمود خليل الحصري، من كبار قرّاء مصر، يقرأ على مهل للمتعلّمين.
+
+About 8 MB, from the Quran Foundation. They see your phone’s internet address and which surahs it asks for.
+نحو 8 ميغابايت، من Quran Foundation. يظهر لهم عنوان هاتفك على الإنترنت والسور التي يطلبها.
+
+It works without internet for up to a week. In weeks you listen, it’s fetched again over Wi-Fi.
+تعمل بلا إنترنت مدة تصل إلى أسبوع. وفي الأسابيع التي تستمع فيها تُنزَّل من جديد عبر Wi-Fi.
+
+Download
+تنزيل
+
+Remove the recordings
+إزالة التسجيلات
+
+Couldn’t get it just now. Check your internet and try again.
+تعذّر التنزيل الآن. تأكد من الإنترنت ثم حاول من جديد.
+
+A file didn’t match what it should be, so it wasn’t kept.
+وصل ملف لا يطابق الأصل، فلم يُحفظ.
+
+It can download the recitation when you ask, and plays sound when you tap Listen.
+يمكنه تنزيل التلاوة حين تطلب، ويشغّل الصوت عندما تضغط على استمع.
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+نص القرآن من مشروع تنزيل، tanzil.net، بلا تغيير. وتلاوة السور بصوت الشيخ محمود خليل الحصري، وتُنزَّل من Quran Foundation حين تطلب. والأحاديث من مجموعتي hadith-api وhadith-json. وأوقات الصلاة تُحسب بمكتبة Adhan من Batoul Apps. والخطوط Alexandria وAmiri وIBM Plex Sans Arabic وNoto Nastaliq Urdu وVazirmatn.
+
+To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
+للبحث عن إصدارات جديدة على GitHub، وقراءة أوقات الإقامة في مسجدك وروابط التقاويم التي تضيفها، وتنزيل التلاوة من Quran Foundation حين تطلب، والوصول إلى أضوائك إن ربطتها.
+
+Open by itself after {0}?
+هل يُفتح تلقائيًا بعد {0}؟
+
+At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
+وقت الصلاة يبقى هاتفك مقفلًا حتى تصلي. وأثناء تعلمك يمكن أن يُفتح تلقائيًا بدلًا من ذلك. يمكنك تغييره أي يوم من صفحة كيف يُقفل الهاتف.
+
+Yes, open by itself
+نعم، يُفتح تلقائيًا
+
+Keep it as it is
+أبقِه كما هو

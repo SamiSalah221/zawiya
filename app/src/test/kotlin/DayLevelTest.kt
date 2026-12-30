@@ -169,6 +169,36 @@ class DayLevelTest : Phone() {
         assertTrue(a.shows("That’s it")); assertFalse("nothing is out of the way, so it doesn’t say", a.shows("out of the way"))
     }
 
+    // ---- learning to pray, after they were here a while ----
+
+    private fun toNew(a: MainActivity) { a.press("I am new to Islam"); a.press("Keep going") }
+
+    @Test fun learningLaterAsksOnceIfItMayOpenByItself() {
+        old(); p.level = 2; p.closing = "full"
+        val a = main(MainActivity.APPS, "level"); toNew(a)
+        assertTrue(a.shows("Open by itself after 10 minutes?")); shot(a, "level_softer"); assertEquals("nothing changes until they say so", "full", p.closing)
+        a.press("Keep it as it is"); assertEquals("full", p.closing)
+        p.level = 2; val b = main(MainActivity.APPS, "level"); toNew(b); assertFalse("asked once", b.shows("Open by itself after")); assertEquals("full", p.closing)
+    }
+
+    @Test fun aYesOpensItAfterTenMinutes() {
+        old(); p.level = 2; p.closing = "full"
+        val a = main(MainActivity.APPS, "level"); toNew(a); a.press("Yes, open by itself")
+        assertEquals("gentle", p.closing); assertEquals(10, p.gentleMin)
+    }
+
+    @Test fun nobodyIsAskedForNothing() {
+        old(); p.closing = "full"
+        p.level = 1; val a = main(MainActivity.APPS, "level"); toNew(a); assertFalse("already learning", a.shows("Open by itself after"))
+        p.level = 2; p.closing = "gentle"; val b = main(MainActivity.APPS, "level"); toNew(b); assertFalse("it does already", b.shows("Open by itself after 10 minutes?"))
+        p.level = 2; p.closing = "full"; p.strict = true; val c = main(MainActivity.APPS, "level"); toNew(c); assertFalse("strict mode would say no", c.shows("Open by itself after 10 minutes?"))
+        p.strict = false; assertFalse(p.softAsked)
+    }
+
+    @Test fun theOneScreenAsksToo() {
+        old(); p.closing = "full"; val a = main(); toNew(a); assertTrue(a.shows("Open by itself after 10 minutes?")); a.press("Keep it as it is"); assertTrue(a.shows("That’s it"))
+    }
+
     // ---- what still reaches them ----
 
     private fun remindersAfter(stage: Stage) {

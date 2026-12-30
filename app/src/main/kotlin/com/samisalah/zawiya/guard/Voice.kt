@@ -11,10 +11,12 @@ import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
+import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Voices
 import com.samisalah.zawiya.core.t
 
 /**
- * Plays the recitation that ships with the app, one thing at a time, on the media volume. It lets go of the sound as soon as the
+ * Plays the downloaded recitation, one thing at a time, on the media volume. It lets go of the sound as soon as the
  * page it was started on is left, the app goes to the back, a prayer comes in, a call or another app takes the sound, headphones come out, or the
  * phone closes for prayer.
  */
@@ -50,7 +52,8 @@ object Voice {
     private val unplugged = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = stop() }
 
     /**
-     * Plays [pieces] in order, [times] over. With [wait] there's room after each one to say it back. [from] is the page it was
+     * Plays [pieces] in order, [times] over. The reciter leaves room after most verses to say them back. With [wait], a
+     * verse he leaves none after gets it here. [from] is the page it was
      * started on, and [over] is told when it stops for any reason.
      */
     fun play(c: Context, name: String, from: String?, pieces: List<String>, times: Int = 1, wait: Boolean = false, over: () -> Unit = {}): Boolean {
@@ -67,6 +70,7 @@ object Voice {
         context.registerReceiver(unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), Context.RECEIVER_NOT_EXPORTED)
         queue = List(times.coerceAtLeast(1)) { pieces }.flatten(); at = 0; gap = wait; room = from; playing = name; ended = over
         next()
+        if (playing == name) App.prefs.recitePlayed = App.now()
         return playing == name
     }
 
@@ -76,7 +80,7 @@ object Voice {
         val file = queue.getOrNull(at++) ?: return stop()
         val s = open(c, file) ?: return stop()
         sound = s
-        s.start { if (sound === s) main.postDelayed(on, if (gap && at < queue.size) s.ms + BREATH else 0L) }
+        s.start { if (sound === s) main.postDelayed(on, if (gap && at < queue.size && file in Voices.noRoom) s.ms + BREATH else 0L) }
     }
 
     fun stop() {
@@ -97,10 +101,12 @@ object Voice {
     private fun attributes() = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
 
     private fun media(c: Context, file: String): Sound? {
+        // checked against its size, age and SHA-256 every time it's opened
+        val f = Recitation.file(file) ?: return null
         val p = MediaPlayer()
         return try {
             p.setAudioAttributes(attributes())
-            c.assets.openFd(file).use { p.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            p.setDataSource(f.path)
             p.prepare()
             object : Sound {
                 override val ms get() = p.duration

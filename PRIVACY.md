@@ -14,7 +14,8 @@ Nothing about you leaves your phone unless you connect it to something yourself.
 | NFC | Reads and writes the sticker in the prayer stand, if you use one. The sticker holds a random address and Zawiya's name | Nothing about you is on it |
 | Do Not Disturb | Only if you turn it on. It silences the phone at the masjid until you leave, and in the prayer stand until you pick it up | It never reads your notifications, and your own Do Not Disturb settings stay as they are |
 | Installing apps | Puts in a newer version of itself | It only installs itself, and only a version signed with Zawiya's own key |
-| Internet | The five things below | |
+| Internet | The six things below | |
+| Network state | Tells Wi-Fi from mobile data, so the recitation is only fetched again by itself on Wi-Fi | It doesn’t read which network you’re on |
 
 ## Every time it uses the internet
 
@@ -23,6 +24,7 @@ Nothing about you leaves your phone unless you connect it to something yourself.
 3. **Calendar links** you paste, like one from your school or your masjid.
 4. **Your own lights,** if you connect Home Assistant.
 5. **Links you tap,** like Suggestions, which open in your browser. What you post on GitHub is public.
+6. **The recitation,** only if you download it in Learn. Zawiya gets it from the Quran Foundation (quranicaudio.com), about 8 MB. In a week when you have listened, it fetches it again over Wi-Fi, since no copy is kept for 7 days or more. The Quran Foundation sees your internet address, which surahs were asked for, and when. No name and no account goes with it. Remove the recordings, at the bottom of Learn, stops it.
 
 ## Where your things are kept
 

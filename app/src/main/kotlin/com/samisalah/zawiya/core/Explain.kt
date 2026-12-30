@@ -56,7 +56,7 @@ object Explains {
         add("elsewhere", "For a masjid you haven’t saved. Zawiya takes your word and opens your phone.", "After you pray, it asks once if you want to save it.")
 
         add("guide", "Walks you through wudu and the prayer, one step at a time, with the words to say.", "Stand the phone in front of you and tap to go on. After a few times it asks if you’d like to see less.", "The screen stays on while it’s open.")
-        add("learn", "Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.", "It shows your first line. Lines you learn come back on later days so they stay with you.", "It plays sound when you tap Listen.")
+        add("learn", "Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.", "It shows your first line. Lines you learn come back on later days so they stay with you.", "It can download the recitation when you ask, and plays sound when you tap Listen.")
         add("adhkar", "Words to say after prayer, morning and night, with counters and where each is from.", "Tap a card to count.")
         add("after", "Brings up the adhkar once you’ve prayed.", "Tap Not now any time.", NOTES)
         add("dhikr", "One short dhikr now and then, with no sound.", "The first one comes in a few hours.", NOTES)

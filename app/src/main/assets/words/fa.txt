@@ -2640,9 +2640,6 @@ Everything it touches, in plain words
 With thanks to
 با سپاس از
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-متن قرآن از پروژه‌ی Tanzil، tanzil.net، بدون تغییر است. سوره‌ها را Aaqib Azeez تلاوت کرده است، با مجوز CC0 و آزاد برای همه. حدیث‌ها از مجموعه‌های hadith-api و hadith-json است. وقت نماز با Adhan از Batoul Apps حساب می‌شود. حروف با Alexandria، Amiri، IBM Plex Sans Arabic، Noto Nastaliq Urdu و Vazirmatn نوشته شده.
-
 No browser here, so the link is copied.
 اینجا مرورگری نیست، پس پیوند کپی شد.
 
@@ -7056,9 +7053,6 @@ The ones that come around, each with its source. None of them is tied to a time 
 Open source
 باز کردن منبع
 
-To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, and to reach your own lights if you connect them.
-برای جست‌وجوی نسخه‌ی تازه در GitHub، خواندن وقت اقامه‌ی مسجدت و پیوندهای تقویمی که اضافه می‌کنی، و رسیدن به چراغ‌های خودت اگر وصلشان کنی.
-
 The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.
 شهرهایی که می‌توانی جست‌وجو کنی از GeoNames، geonames.org، است، تحت CC BY 4.0.
 
@@ -8352,9 +8346,6 @@ Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s 
 It shows your first line. Lines you learn come back on later days so they stay with you.
 خط اولت را نشان می‌دهد. خط‌هایی که یاد می‌گیری روزهای بعد برمی‌گردند تا در ذهنت بمانند.
 
-It plays sound when you tap Listen.
-وقتی «گوش کن» را بزنی صدا پخش می‌شود.
-
 Words to say after prayer, morning and night, with counters and where each is from.
 ذکرهای بعد از نماز، صبح و شب، با شمارنده و منبع هر کدام.
 
@@ -9366,9 +9357,6 @@ and you will not worship what I worship.
 For you is your religion, and for me is mine.
 دین شما برای خودتان، و دین من برای خودم.
 
-This recording has no clear pause between every line, so only the whole surah can be played.
-این ضبط بین همه‌ی خط‌ها مکث روشنی ندارد، پس فقط کل سوره پخش می‌شود.
-
 Your phone won’t close yet.
 گوشی‌ات هنوز قفل نمی‌شود.
 
@@ -9543,9 +9531,6 @@ That’s the whole prayer.
 One line at a time, about ten minutes a day.
 هر بار یک خط، روزی حدود ده دقیقه.
 
-No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
-هنوز هیچ عالمی این را نشنیده یا نخوانده است. قرائت از Aaqib Azeez است و معناها از خود زاویه.
-
 Good to see you. Let’s start with one you know.
 خوش آمدی. با یکی که بلدی شروع کنیم.
 
@@ -9609,9 +9594,6 @@ Line {0} of {1}
 Say it, then check.
 بگو، بعد ببین.
 
-Listen, and say it with the reciter. Then hide it and say it alone.
-گوش کن و همراه قاری بگو. بعد پنهانش کن و تنها بگو.
-
 Show it
 نشانش بده
 
@@ -9653,12 +9635,6 @@ I already know this surah
 
 It will come back in a few days.
 چند روز دیگر برمی‌گردد.
-
-The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
-قاری اول از شیطان به خدا پناه می‌برد، بعد آیه‌ی 1 را شروع می‌کند.
-
-The reciter says these words before verse 1.
-قاری این کلمات را پیش از آیه‌ی 1 می‌گوید.
 
 Can’t play it right now.
 الان نمی‌شود پخشش کرد.
@@ -9980,3 +9956,63 @@ Learn them a line at a time, with the voice
 
 Nothing changes until you switch on “I’m not praying these days”.
 تا «این روزها نماز نمی‌خوانم» را روشن نکنی، چیزی عوض نمی‌شود.
+
+No scholar has heard or read this yet. The recitation is by Mahmoud Khalil Al-Hussary, from the Quran Foundation, and the meanings are Zawiya’s own.
+هنوز هیچ عالمی این را نشنیده یا نخوانده است. قرائت از محمود خلیل الحصری است، از Quran Foundation، و معناها از خود زاویه.
+
+Listen, and say it after the reciter. Then hide it and say it alone.
+گوش کن و بعد از قاری تکرار کن. بعد پنهانش کن و تنها بگو.
+
+Say it a few times. Then hide it and say it alone.
+چند بار بگو. بعد پنهانش کن و تنها بگو.
+
+He reads slowly, and leaves room for you to say it back.
+آرام می‌خواند و برای تکرار تو فرصت می‌گذارد.
+
+Get the recitation
+تلاوت را بگیر
+
+Getting the recitation, {0} of {1}
+دارد تلاوت را می‌گیرد، {0} از {1}
+
+It’s Mahmoud Khalil Al-Hussary, a well known reciter from Egypt, reading slowly for learners.
+محمود خلیل الحصری، قاری سرشناس مصری است که برای یادگیرنده‌ها آرام می‌خواند.
+
+About 8 MB, from the Quran Foundation. They see your phone’s internet address and which surahs it asks for.
+حدود 8 مگابایت، از Quran Foundation. آن‌ها نشانی اینترنتی گوشی‌ات و سوره‌هایی را که می‌خواهد می‌بینند.
+
+It works without internet for up to a week. In weeks you listen, it’s fetched again over Wi-Fi.
+تا یک هفته بدون اینترنت کار می‌کند. در هفته‌هایی که گوش می‌دهی، دوباره با Wi-Fi گرفته می‌شود.
+
+Download
+دانلود
+
+Remove the recordings
+ضبط‌ها را حذف کن
+
+Couldn’t get it just now. Check your internet and try again.
+الان نشد بگیرمش. اینترنتت را ببین و دوباره امتحان کن.
+
+A file didn’t match what it should be, so it wasn’t kept.
+یک فایل آن‌طور که باید نبود، برای همین نگه داشته نشد.
+
+It can download the recitation when you ask, and plays sound when you tap Listen.
+وقتی بخواهی می‌تواند تلاوت را بگیرد، و وقتی «گوش کن» را بزنی صدا پخش می‌شود.
+
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+متن قرآن از پروژه‌ی Tanzil، tanzil.net، بدون تغییر است. سوره‌ها را محمود خلیل الحصری تلاوت کرده است، و وقتی بخواهی از Quran Foundation گرفته می‌شود. حدیث‌ها از مجموعه‌های hadith-api و hadith-json است. وقت نماز با Adhan از Batoul Apps حساب می‌شود. حروف با Alexandria، Amiri، IBM Plex Sans Arabic، Noto Nastaliq Urdu و Vazirmatn نوشته شده.
+
+To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
+برای جست‌وجوی نسخه‌ی تازه در GitHub، خواندن وقت اقامه‌ی مسجدت و پیوندهای تقویمی که اضافه می‌کنی، گرفتن تلاوت از Quran Foundation وقتی بخواهی، و رسیدن به چراغ‌های خودت اگر وصلشان کنی.
+
+Open by itself after {0}?
+بعد از {0} خودش باز شود؟
+
+At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
+وقت نماز، گوشی‌ات قفل می‌ماند تا نمازت را بخوانی. تا وقتی یاد می‌گیری، می‌تواند خودش باز شود. هر روزی خواستی از صفحه‌ی گوشی چطور قفل می‌شود عوضش کن.
+
+Yes, open by itself
+بله، خودش باز شود
+
+Keep it as it is
+همین‌طور که هست بماند
