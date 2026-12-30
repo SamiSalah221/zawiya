@@ -45,7 +45,7 @@ class TypingTest : Phone() {
     /** Reading the question isn't time in the app behind it. */
     @Test fun waitingToAnswerIsNotTimeInTheApp() {
         val s = Robolectric.buildService(GuardService::class.java).get(); fun f(n: String) = GuardService::class.java.getDeclaredField(n).apply { isAccessible = true }
-        f("power").set(s, App.app.getSystemService(PowerManager::class.java)); f("keyguard").set(s, App.app.getSystemService(KeyguardManager::class.java)); f("app").set(s, "com.whatsapp")
+        f("power").set(s, App.app.getSystemService(PowerManager::class.java)); f("keyguard").set(s, App.app.getSystemService(KeyguardManager::class.java)); f("app").set(s, "com.whatsapp"); f("pendingAt").set(s, App.now()) // or it is saved and emptied at once
         val count = GuardService::class.java.getDeclaredMethod("count").apply { isAccessible = true }; @Suppress("UNCHECKED_CAST") val pending = f("pending").get(s) as Map<String, Int>
         fun after(secs: Long) { f("lastTick").set(s, App.now()); App.fixedNow = App.now() + secs * 1000; count.invoke(s) }
         AskActivity.up = null; after(5); assertEquals(5, pending["com.whatsapp"])
