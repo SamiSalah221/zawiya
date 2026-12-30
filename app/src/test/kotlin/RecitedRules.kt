@@ -35,10 +35,17 @@ fun recitedRules() {
     eq(Recited.get("after_maghrib")!!.told.size, 0, "disputed, so nothing")
 
     // every entry holds together
+    val inArabic = mapOf("Fajr" to "الفجر|الصبح|الغداة", "Dhuhr" to "الظهر", "Asr" to "العصر", "Maghrib" to "المغرب", "Isha" to "العشاء")
     eq(Recited.all.map { it.id }.distinct().size, Recited.all.size, "one of each")
     for (x in Recited.all) for (y in x.told + x.length) {
         eq(y.surahs.all { it in 1..114 && it in Recited.names }, true, "${x.id}: a surah"); eq(y.ar.isNotBlank() && y.en.isNotBlank() && y.cite.isNotBlank(), true, "${x.id}: whole")
         eq(y.grades.none { g -> listOf("weak", "Daif", "made up").any { it in g.second } }, true, "${x.id}: nothing weak")
+        // a report cut short: the English goes on to a prayer the Arabic on the page never reaches
+        val bare = y.ar.filter { it in '\u0621'..'\u064A' || it == ' ' }
+        for ((word, ar) in inArabic) {
+            val said = Regex("\\b$word\\b").containsMatchIn(y.en); val there = ar.split('|').any { it in bare }
+            eq(said, there, "${y.cite}: the English and the Arabic shown don’t agree on $word")
+        }
         // only the two Sahih books go without a grading
         eq(y.grades.isNotEmpty() || y.cite.startsWith("Bukhari") || y.cite.startsWith("Muslim"), true, "${x.id}: graded")
     }

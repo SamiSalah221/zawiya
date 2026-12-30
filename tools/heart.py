@@ -17,14 +17,14 @@ src('four','MUSLIM','Samurah ibn Jundub','m:2137.01','قال رسول الله',
     promise='The words most loved by Allah.',note='The second half is about names, which mean ease, profit, success and doing well. It’s here because it’s the same report.')
 src('four-sun','MUSLIM',AH,'m:2695','قال رسول الله',"The Messenger of Allah ﷺ said: “To say Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the greatest, is dearer to me than everything the sun rises over.”",promise='Dearer to him than everything the sun rises over.')
 
-def of(ref,a,b): return tidy(cut(raw(ref)[0],a,b))
+def of(ref,a,b,**which): return tidy(cut(raw(ref)[0],a,b,**which))
 THERE='سبحان الله والحمد لله ولا إله إلا الله والله أكبر'
 FREE='The report doesn’t name a number. Say it as much as you like.'
 # id, name, arabic, meaning, cite, times, sources, tip, other counts. "glory-sins", "turn", "turn-b" and "hundred" are already in core/Adhkar.kt
 ALL=[
 ('m-glory','Glory and praise',of('b:6405','سبحان الله','وبحمده'),"Glory be to Allah, and praise be to Him.",'Bukhari 6405, Muslim 2691',100,'glory-sins','The report says a hundred times in a day.',[]),
 ('m-light','Two light phrases',of('b:6682','سبحان الله وبحمده','العظيم'),"Glory be to Allah, and praise be to Him. Glory be to Allah, the Most Great.",'Bukhari 6682, Muslim 2694',1,'light',FREE,[1,10,100]),
-('m-treasure','A treasure of Paradise',of('m:2704.01','لا حول','إلا بالله'),"There is no power and no strength except through Allah.",'Bukhari 6384, Muslim 2704',1,'treasure',FREE,[1,10,100]),
+('m-treasure','A treasure of Paradise',of('m:2704.01','لا حول','إلا بالله',na=1,nb=1),"There is no power and no strength except through Allah.",'Bukhari 6384, Muslim 2704',1,'treasure',FREE,[1,10,100]),
 ('m-turn','Seeking forgiveness',of('b:6307','أستغفر الله','وأتوب إليه'),"I seek Allah’s forgiveness, and I turn back to Him.",'Bukhari 6307, Muslim 2702',100,'turn,turn-b','He said he did this a hundred times a day.',[]),
 ('m-alone','There is no god but Allah',of('b:3293','لا إله إلا الله','على كل شيء قدير'),"There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things.",'Bukhari 3293, Muslim 2691',100,'hundred','The report says a hundred times in a day.',[]),
 ('m-salawat','Salawat',of('n:1292','اللهم صل','آل محمد'),"O Allah, send blessings on Muhammad and on the family of Muhammad.",'Nasa’i 1292',1,'salawat-short,salawat-one',FREE,[1,10,100]),
