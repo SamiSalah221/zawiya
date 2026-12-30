@@ -105,9 +105,21 @@ object Setup {
         else -> null
     }
 
-    /** The same question the lock will ask, as if setup ended at [now], so the last screen can't disagree with it. */
-    fun ready(now: Long, slots: List<Slot>, recs: Map<String, Rec>, rules: Rules, style: Style): Ready? {
-        val g = GateKeeper.evaluate(now, slots, recs, rules, now).gate
+    /** When to say setup isn't finished: a day after they last moved in it, once. Null when there's nothing to say. */
+    fun tellAt(held: Boolean, told: Boolean, since: Long): Long? = if (held && !told && since > 0) since + 24 * HOUR else null
+
+    /**
+     * The first time ever the lock is on to close this phone, after a setup that ended without it. It starts with the next prayer.
+     * Only once, so turning it off and on again never skips one. Someone who was here before there was a setup never counts.
+     */
+    fun firstClose(ended: Boolean, closedBefore: Boolean, reminds: Boolean): Boolean = ended && !closedBefore && !reminds
+
+    /** Where a copy put back on hello goes on: only what this phone still needs. */
+    fun brought(f: SetupFacts): Step = if (!f.placed) Step.PLACE else next(Step.FIRM, f)
+
+    /** The same question the lock will ask, counting from [from], so the last screen can't disagree with it. */
+    fun ready(now: Long, slots: List<Slot>, recs: Map<String, Rec>, rules: Rules, style: Style, from: Long = now): Ready? {
+        val g = GateKeeper.evaluate(now, slots, recs, rules, from).gate
         val s = g.slot ?: (g as? Gate.Open)?.next ?: return null
         // the gentle way only asks before the adhan, and closes at it
         val at = if (style == Style.GENTLE && !s.jumuah) s.adhan else s.opensAt(rules.leadMin)

@@ -8255,3 +8255,19 @@ Kısıtlanmış ayarlara izin ver
 
 The three dots are at the top of the page.
 Üç nokta sayfanın üstünde.
+
+Your phone won’t close yet.
+Telefonun henüz kapanmayacak.
+
+I have a saved copy
+Kayıtlı bir kopyam var
+
+The test was cut short.
+Deneme yarıda kesildi.
+
+Try again
+Tekrar dene
+
+Go on
+Devam et
+

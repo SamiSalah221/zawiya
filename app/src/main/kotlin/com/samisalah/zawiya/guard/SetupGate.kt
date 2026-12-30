@@ -25,13 +25,20 @@ object SetupGate {
         if (p.setup.isNotEmpty()) return
         p.setup = Setup.who("", p.level, p.placed, p.lockWas != null, App.store.prayers("0000").isNotEmpty())
         // written only for someone new. It is safe wherever they stop, and the getter still answers yes for everyone else
-        if (p.setup == Step.HELLO.id) p.askOn = false
+        if (p.setup == Step.HELLO.id) { p.askOn = false; moved() }
     }
 
-    /** Prayers are counted from here, so one that came while they were setting up doesn't close the phone. */
+    /** Each step they take. If they stop here, one notification a day from now says it isn't finished. */
+    fun moved() { p.setupAt = App.now(); Beat.schedule(App.app) }
+
+    /** Prayers close the phone from here on, so one that came while they were setting up doesn't. */
     fun ended() {
-        p.startedAt = App.now(); p.setupEnded = true
-        Beat.schedule(App.app); GuardService.poke()
+        // only the first time, and never over days they already have, like the ones in a copy
+        if (p.closeFrom == 0L && App.store.prayers("0000").isEmpty()) p.startedAt = App.now()
+        if (!p.closedBefore) p.closeFrom = App.now()
+        p.setupEnded = true
+        if (Closing.enabled(App.app) && !Closing.reminds) p.closedBefore = true
+        Notes.clearSetup(App.app); Beat.schedule(App.app); GuardService.poke()
     }
 
     /**

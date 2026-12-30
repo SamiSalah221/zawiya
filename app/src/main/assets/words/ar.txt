@@ -7563,3 +7563,19 @@ Allow restricted settings
 
 The three dots are at the top of the page.
 النقاط الثلاث في أعلى الصفحة.
+
+Your phone won’t close yet.
+لن يُغلق هاتفك بعد.
+
+I have a saved copy
+لديّ نسخة محفوظة
+
+The test was cut short.
+انقطعت التجربة قبل نهايتها.
+
+Try again
+حاول مرة أخرى
+
+Go on
+تابع
+

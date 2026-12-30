@@ -56,6 +56,20 @@ fun setupRules() {
     eq(Setup.start(2, 1), Start(Style.FULL, 10, true), "a mistaken tap on level 1 is undone")
     eq(Setup.start(3, 0), null, "otherwise nothing changes"); eq(Setup.start(4, 2), null, "nothing")
 
+    // telling them it isn't finished
+    eq(Setup.tellAt(true, false, 5 * HOUR), 29 * HOUR, "a day after they last moved"); eq(Setup.tellAt(true, true, 5 * HOUR), null, "once")
+    eq(Setup.tellAt(false, false, 5 * HOUR), null, "not once setup is over"); eq(Setup.tellAt(true, false, 0), null, "and not before they began")
+
+    // the lock's first time ever
+    eq(Setup.firstClose(true, false, false), true, "on for the first time, days after setup")
+    eq(Setup.firstClose(true, true, false), false, "off and on again skips nothing")
+    eq(Setup.firstClose(false, false, false), false, "not for someone who never had a setup, or is still in it")
+    eq(Setup.firstClose(true, false, true), false, "only reminding closes nothing, so its first time is still to come")
+
+    // a copy put back on hello
+    eq(Setup.brought(off), Step.WHY, "the switch is next"); eq(Setup.brought(on), Step.ALERTS, "it's on already"); eq(Setup.brought(remind), Step.ALERTS, "a reminder needs none")
+    eq(Setup.brought(SetupFacts(placed = false)), Step.PLACE, "a copy with no place asks for one")
+
     // the last screen
     val d = LocalDate.parse("2026-12-29"); val h = HOUR
     fun slot(p: Prayer, at: Long, ends: Long, day: LocalDate = d) = Slot(day, p, at, emptyList(), ends)
@@ -67,5 +81,6 @@ fun setupRules() {
         eq(Closes.evaluate(r.at - MIN, slots, emptyMap(), Rules(), 16 * h, how).gate.locked, false, "open until then, ${style.id}")
         if (style != Style.REMIND) eq(Closes.evaluate(r.at, slots, emptyMap(), Rules(), 16 * h, how).gate.locked, true, "and closed at it, ${style.id}")
     }
+    eq(Setup.ready(16 * h, slots, emptyMap(), Rules(), Style.FULL, 13 * h)!!.next.prayer, Prayer.ASR, "counting from before it came in, the one that's on is the one")
     eq(Setup.ready(5 * h, slots, emptyMap(), Rules(), Style.FULL)!!.on, null, "nothing on before the first"); eq(Setup.ready(20 * h, slots, emptyMap(), Rules(), Style.FULL), null, "no more known")
 }

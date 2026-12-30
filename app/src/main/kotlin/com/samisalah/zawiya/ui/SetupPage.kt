@@ -14,10 +14,12 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Cities
@@ -37,6 +39,7 @@ import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Closing
+import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.SetupGate
@@ -63,6 +66,8 @@ internal class SetupPage(private val a: MainActivity) {
     private var refused = false
     private var trying = false
     private var stopped = false
+    private var cut = false
+    private var fresh = false
     private var itsOn = false
     private var typed = ""
     private var cities: Cities? = null
@@ -74,16 +79,18 @@ internal class SetupPage(private val a: MainActivity) {
     private val at: Step get() = Step.of(p.setup) ?: Step.HELLO
     private fun facts() = SetupFacts(Closing.enabled(a), Closing.reminds, p.placed)
     val canGoBack: Boolean get() = Setup.back(at, facts()) != null
+    /** Too little height, or letters too big for it, to keep buttons still at the bottom. */
+    private val short: Boolean get() = a.resources.configuration.let { it.screenHeightDp / it.fontScale < 520f }
 
     // ---- moving ----
 
     private fun move(to: Step, forward: Boolean = true) {
-        if (to != at) { finding = false; notFound = false; trying = false; stopped = false }
+        if (to != at) { finding = false; notFound = false; trying = false; stopped = false; cut = false }
         if (to != Step.CITY) refused = false
         p.setup = to.id
         if (to == Step.DONE) { if (!p.setupEnded) SetupGate.ended(); remove(); a.go(MainActivity.DAY); return }
         // the last screens are where prayers start to count, even if they never tap the button on them
-        if (forward && (to == Step.READY || to == Step.NOLOCK)) SetupGate.ended()
+        if (forward && (to == Step.READY || to == Step.NOLOCK)) SetupGate.ended() else SetupGate.moved()
         a.draw()
     }
 
@@ -109,7 +116,7 @@ internal class SetupPage(private val a: MainActivity) {
         if (to == from) return
         if (to == Step.ALERTS && from != Step.AWAKE && Closing.enabled(a)) itsOn = true
         p.setup = to.id
-        if (to == Step.NOLOCK) SetupGate.ended()
+        if (to == Step.NOLOCK) SetupGate.ended() else SetupGate.moved()
     }
 
     /** Android's answer to one of the questions asked here. */
@@ -120,6 +127,15 @@ internal class SetupPage(private val a: MainActivity) {
             if (a.has(Manifest.permission.ACCESS_FINE_LOCATION)) find() else { refused = true; move(Step.CITY) }
         }
         if (q == ALERTS && at == Step.ALERTS) next()
+    }
+
+    /** A copy picked on hello. It's put back, and setup goes on with what this phone still needs. */
+    fun brought(text: String?) {
+        if (at != Step.HELLO) return
+        try { Copy.bring(text!!) } catch (e: Exception) { a.sheets.say("That isn’t a Zawiya copy. Nothing changed."); return }
+        Engine.timesChanged()
+        move(Setup.brought(facts()))
+        a.sheets.say("It’s all back.")
     }
 
     private fun locate() {
@@ -156,11 +172,14 @@ internal class SetupPage(private val a: MainActivity) {
     /** From the reminder only ending: whoever chose only a reminder gets a way of closing back, then the switch. */
     private fun turnOn() {
         if (Closing.reminds) p.closing = (if (p.level == Stage.NEW.n) Style.GENTLE else Style.FULL).id
+        // nothing closes while they're at the switch again, and it brings them back
+        p.setupEnded = false; p.setupTold = false
         move(Step.WHY, false)
     }
 
     private fun test() {
         if (!Closing.enabled(a)) { move(Step.SWITCHON, false); return }
+        cut = false
         if (GuardService.trial()) { trying = true; stopped = false } else stopped = true
         a.draw()
     }
@@ -181,32 +200,35 @@ internal class SetupPage(private val a: MainActivity) {
         if (!up) { remove(); return false }
         val s = Setup.settle(at, facts())
         if (s != at) p.setup = s.id
+        fresh = drawn != s
         val keep = if (drawn == s) scroller?.scrollY ?: 0 else 0
         root?.let(a.frame::removeView)
 
         val content = a.col { pad(a.dp(24), a.dp(10), a.dp(24), a.dp(16)) }
-        val actions = a.col { pad(a.dp(24), a.dp(8), a.dp(24), a.dp(14)) }
-        val scroll = ScrollView(a).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; addView(content) }
+        val actions = a.col { if (short) pad(0, a.dp(14), 0, 0) else pad(a.dp(24), a.dp(14), a.dp(24), a.dp(14)) }
+        // the faded edge says there's more below
+        val scroll = ScrollView(a).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(a.dp(36)); addView(content) }
         val all = a.col {
             setBackgroundColor(ink.bg); isClickable = true
-            put(progress(Setup.share(s)), 0).let { (it.layoutParams as LinearLayout.LayoutParams).apply { marginStart = a.dp(24); marginEnd = a.dp(24); topMargin = a.dp(16) } }
+            put(progress(Setup.share(s)), 0).let { (it.layoutParams as LinearLayout.LayoutParams).apply { marginStart = a.dp(24); marginEnd = a.dp(24); topMargin = a.dp(if (short) 8 else 16) } }
             put(a.row {
-                pad(a.dp(18), a.dp(8), a.dp(18), 0); minimumHeight = a.dp(58)
+                pad(a.dp(18), a.dp(if (short) 2 else 8), a.dp(18), 0); minimumHeight = a.dp(if (short) 50 else 58)
                 if (s != Step.HELLO) put(a.row {
                     gravity = Gravity.CENTER; background = a.box(0, ink.edge, 24); isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { goBack() }
                     put(a.icon(R.drawable.ic_back, ink.text, 22), 0, a.dp(22), a.dp(22))
                 }, 0, a.dp(48), a.dp(48))
             })
             put(scroll, 0, FILL, 0, 1f)
-            put(actions)
+            if (!short) put(actions)
         }
         a.scroll.visibility = View.GONE; a.bar.visibility = View.GONE
         a.frame.addView(all, a.frame.indexOfChild(a.bar) + 1, FrameLayout.LayoutParams(FILL, FILL))
         margins(all); root = all; scroller = scroll; drawn = s
 
         screen(s, content, actions)
+        if (short) content.put(actions, 0)
         if (itsOn) { itsOn = false; a.sheets.say("It’s on.") }
-        a.each = { if (trying && !Trial.on) { trying = false; if (at == Step.TRY) next() } }
+        a.each = { if (trying && !Trial.on) { trying = false; if (at == Step.TRY) { if (Trial.seen) next() else { cut = true; a.draw() } } } }
         if (keep > 0) scroll.post { scroll.scrollTo(0, keep) }
         return true
     }
@@ -220,14 +242,18 @@ internal class SetupPage(private val a: MainActivity) {
     // ---- pieces ----
 
     private fun LinearLayout.heading(s: String, art: Int = 0) {
-        if (art != 0) put(DoorIcon(a, art, ink.panel, ink.gold, 92), 8, WRAP, WRAP)
-        put(a.title(s, ink, 29f), if (art != 0) 22 else 0)
+        val arch = art != 0 && !short
+        if (arch) put(DoorIcon(a, art, ink.panel, ink.gold, 92), 8, WRAP, WRAP)
+        put(a.title(s, ink, if (short) 24f else 29f), if (arch) 22 else 0)
+        named(t(s))
     }
-    private fun LinearLayout.words(s: String, top: Int = 10) = put(a.body(s, ink, 17f), top)
+    /** A screen reader says the new screen's name, once, and not again when the same screen is drawn over. */
+    private fun named(s: String) { if (fresh) root?.accessibilityPaneTitle = s }
+    private fun LinearLayout.words(s: String, top: Int = 10) = put(a.body(s, ink, if (short) 15f else 17f), top)
     private fun LinearLayout.note(s: String) = put(a.label(s, 15f, ink.gold, MEDIUM), 16)
     private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ink, true, null, tap), if (childCount == 0) 0 else 11)
     private fun LinearLayout.other(s: String, tap: () -> Unit) = put(a.button(s, ink, false, null, tap), if (childCount == 0) 0 else 11)
-    private fun LinearLayout.small(s: String, tap: () -> Unit) = put(a.link(s, ink, tap).apply { gravity = Gravity.CENTER }, 4)
+    private fun LinearLayout.small(s: String, tap: () -> Unit) = put(a.link(s, ink, tap).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }, 4)
     private fun LinearLayout.choice(s: String, on: Boolean, top: Int, tap: () -> Unit) = put(a.button(s, ink, false, null, tap).apply {
         isSelected = on
         if (on) background = a.box(ink.panel, ink.gold, 30)
@@ -248,12 +274,14 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun hello(c: LinearLayout, b: LinearLayout) {
-        c.put(KhattView(a, "zawiya", ink.gold, 84, 220), 6, WRAP)
-        c.put(a.title("Welcome to Zawiya", ink, 29f), 22)
+        c.put(KhattView(a, "zawiya", ink.gold, if (short) 48 else 84, 220), 6, WRAP)
+        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 29f), if (short) 12 else 22)
+        named(t("Welcome to Zawiya"))
         c.words("Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.")
         val own = App.app.picked
         c.card { put(a.item("Language", own?.label ?: "The same as your phone", ink, null, a.label(Words.lang.label, 15f, ink.gold, MEDIUM)) { move(Step.LANGS) }) }
         b.main("Continue") { next() }
+        b.small("I have a saved copy") { a.file(16, "*/*") }
     }
 
     private fun langs(c: LinearLayout) {
@@ -264,10 +292,16 @@ internal class SetupPage(private val a: MainActivity) {
                 p.setup = Step.HELLO.id
                 // picking draws everything again in the new language, the way the other way round
                 if (own == l) a.draw() else { App.app.pick(l); a.recreate() }
-            }.apply { isSelected = own == l })
+            }.apply { isSelected = own == l; startAll(this) })
             one(null, "The same as your phone", "")
             Lang.entries.forEach { line(); one(it, it.label, if (it.checked) "" else "Not checked by a native speaker yet") }
         }
+    }
+
+    /** Each language's own name lines up with the line under it, whichever way it's written. */
+    private fun startAll(v: View) {
+        if (v is TextView) v.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+        if (v is ViewGroup) for (i in 0 until v.childCount) startAll(v.getChildAt(i))
     }
 
     private fun level(c: LinearLayout) {
@@ -325,12 +359,13 @@ internal class SetupPage(private val a: MainActivity) {
         c.card {
             slots.forEachIndexed { i, x ->
                 if (i > 0) line()
-                val sub = if (p.level != Stage.NEW.n) null else when (x.prayer) {
+                // on a short screen all five have to show, so the line under each is left out
+                val sub = if (p.level != Stage.NEW.n || short) null else when (x.prayer) {
                     Prayer.FAJR -> "Before sunrise, 2 rakat"; Prayer.DHUHR -> "After noon, 4 rakat"; Prayer.ASR -> "Afternoon, 4 rakat"
                     Prayer.MAGHRIB -> "At sunset, 3 rakat"; Prayer.ISHA -> "At night, 4 rakat"
                 }
                 put(a.row {
-                    minimumHeight = a.dp(52); pad(0, a.dp(6), 0, a.dp(6))
+                    minimumHeight = a.dp(if (short) 40 else 52); pad(0, a.dp(if (short) 2 else 6), 0, a.dp(if (short) 2 else 6))
                     put(a.col { put(a.label(x.prayer.label, 17f, ink.text, MEDIUM)); if (sub != null) put(a.label(sub, 14f, ink.soft), 1) }, 0, 0, WRAP, 1f)
                     put(a.label(Engine.hm(x.adhan), 17f, ink.gold, MEDIUM), 12, WRAP)
                 })
@@ -417,7 +452,11 @@ internal class SetupPage(private val a: MainActivity) {
         c.heading("See what closing looks like", R.drawable.ic_shut)
         c.words("This takes ten seconds. It opens by itself, and nothing counts.")
         if (stopped) c.note("The switch is on but not running. Turn it off and on again.")
-        b.main(t("Close my phone for {0} seconds", Trying.SECS)) { test() }
+        if (cut) {
+            c.note("The test was cut short.")
+            b.main("Try again") { test() }
+            b.other("Go on") { next() }
+        } else b.main(t("Close my phone for {0} seconds", Trying.SECS)) { test() }
         // only when the test can't run, so nobody is stuck here
         if (stopped) { b.other("Open Accessibility") { access() }; b.small("Not now") { move(Step.NOLOCK) } }
     }
@@ -425,7 +464,7 @@ internal class SetupPage(private val a: MainActivity) {
     private fun ready(c: LinearLayout, b: LinearLayout) {
         c.heading("You’re ready", R.drawable.ic_check)
         val now = App.now()
-        val r = Setup.ready(now, Engine.around(now), App.store.prayers(Engine.date(now).minusDays(2).toString()), p.rules, Closing.style)
+        val r = Setup.ready(now, Engine.around(now), App.store.prayers(Engine.date(now).minusDays(2).toString()), p.rules, Closing.style, p.countFrom)
         if (r != null) {
             val on = r.on
             c.words(if (on != null) t("{0} is on now. Zawiya starts with {1}, at {2}.", on.label, r.next.label, Engine.hm(r.at)) else t("Your phone closes next at {0}, for {1}.", Engine.hm(r.at), r.next.label), 12)

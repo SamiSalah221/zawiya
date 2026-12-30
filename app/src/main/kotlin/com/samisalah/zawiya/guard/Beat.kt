@@ -16,6 +16,7 @@ import com.samisalah.zawiya.core.Adhans
 import com.samisalah.zawiya.core.Entry
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.MIN
+import com.samisalah.zawiya.core.Setup
 import com.samisalah.zawiya.core.WuduPolicy
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.ui.MainActivity
@@ -38,6 +39,7 @@ object Notes {
     private const val ID_DAY = 7
     private const val ID_BEFORE = 8
     private const val ID_UPDATE = 9
+    private const val ID_SETUP = 11
     private const val ID_IQAMAH = 30
     private const val UPDATE = "update"
 
@@ -107,6 +109,13 @@ object Notes {
         nm(c).notify(ID_REPORT, base(c, REPORT).setContentTitle(t("Today’s report is ready"))
             .setContentText(t("Where the time went, and who you texted.")).setContentIntent(open(c, "phone")).build())
 
+    /** Setup was left half way. Its channel is only made for someone it's sent to. */
+    fun setup(c: Context) {
+        nm(c).createNotificationChannel(NotificationChannel("setup", t("Finish setting up"), NotificationManager.IMPORTANCE_DEFAULT))
+        nm(c).notify(ID_SETUP, base(c, "setup").setContentTitle(t("Finish setting up")).setContentText(t("Your phone won’t close yet.")).setContentIntent(open(c, "today")).build())
+    }
+    fun clearSetup(c: Context) = nm(c).cancel(ID_SETUP)
+
     /** Read by the app that already forwards notifications to email, which Unload checks. */
     fun forUnload(c: Context, line: String) =
         nm(c).notify(ID_LOG, base(c, LOG).setContentTitle(t("Zawiya prayer log")).setContentText(line).setTimeoutAfter(5 * MIN).build())
@@ -129,7 +138,9 @@ object Beat {
         val times = ArrayList<Long>()
         Engine.around(now).filter { recs[it.key]?.doneAt == null }.map { it.opensAt(lead) }.filter { it > now }.minOrNull()?.let(times::add)
         times += reportAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
-        if (App.prefs.wuduOn) times += wuduAt(now)
+        // not during setup, when it isn't asked: a time that's due and never taken would ring over and over
+        if (App.prefs.wuduOn && !App.prefs.settingUp) times += wuduAt(now)
+        unfinished()?.let { if (it > now) times += it }
         Engine.around(now).map { it.adhan }.filter { it > now }.minOrNull()?.let(times::add)
         if (App.prefs.before > 0) Engine.around(now).filter { it.prayer.id != "fajr" }.map { it.adhan - App.prefs.before * MIN }.filter { it > now }.minOrNull()?.let(times::add)
         Engine.dues(now).flatMap { listOf(it.leave, it.e) }.filter { it > now }.minOrNull()?.let(times::add)
@@ -159,6 +170,8 @@ object Beat {
     private fun nudge(now: Long): List<Entry> = try {
         Engine.planDay(Engine.currentDay(now), now).entries.filter { it.e > now && (it.place.isNotEmpty() && it.kind == Block.ROUTINE || it.kind == Block.EVENT && it.place.isEmpty() || it.kind == Block.TASK && it.task?.doing == false) }
     } catch (e: Exception) { emptyList() }
+
+    private fun unfinished() = App.prefs.run { Setup.tellAt(settingUp, setupTold, setupAt) }
 
     private fun reportAt(now: Long) = Engine.date(now).atTime(REPORT_HOUR, 0).atZone(Engine.zone).toInstant().toEpochMilli()
 
@@ -193,6 +206,9 @@ object Beat {
             is Gate.Open -> Unit
         }
         Closing.beat(c, now); Calls.look(now)
+        // until setup ends, only the adhan speaks up, and one word a day later that it isn't finished
+        val up = App.prefs.settingUp
+        unfinished()?.let { if (now >= it && c.getSystemService(NotificationManager::class.java).areNotificationsEnabled()) { App.prefs.setupTold = true; Notes.setup(c) } }
         val calls = App.prefs.placed && !Engine.resting
         if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") && Adhans.sounds(it, App.prefs.skipAdhan) }?.let {
             Notes.adhan(c, it.label, Calls.came(c, it, now, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first()))), if (App.prefs.fajrOwn && it.prayer.id == "fajr") MasjidNotes.FAJR else Notes.ADHAN)
@@ -200,7 +216,7 @@ object Beat {
         AtMasjid.beat(c, now)
         OtherMasjid.beat(c, now)
         // Fajr is left out, since he may be asleep
-        if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
+        if (calls && !up && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
             if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
         }
         if (App.prefs.nudges && Engine.lock(now) == null) nudge(now).filter { now >= it.s - MIN && now < it.s + 5 * MIN }.forEach { e ->
@@ -209,9 +225,9 @@ object Beat {
         Calendars.refresh(); MasjidTimes.look(); MasjidTimes.tell(c)
         Updates.check(c); Updates.glance(c)
         NextWidget.update(c)
-        if (App.prefs.wuduOn && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }
-        if (now >= windAt(now) && now < windAt(now) + 60 * MIN && App.prefs.once("$day wind")) Notes.wind(c, Engine.hm(windAt(now) + 30 * MIN))
-        if (now >= reportAt(now) && App.prefs.once("$day report")) Notes.report(c)
+        if (App.prefs.wuduOn && !up && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }
+        if (!up && now >= windAt(now) && now < windAt(now) + 60 * MIN && App.prefs.once("$day wind")) Notes.wind(c, Engine.hm(windAt(now) + 30 * MIN))
+        if (!up && now >= reportAt(now) && App.prefs.once("$day report")) Notes.report(c)
         Heart.run(c, now)
         AfterPrayer.run(c, now)
 

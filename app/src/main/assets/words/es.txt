@@ -8254,3 +8254,19 @@ Permitir ajustes restringidos
 
 The three dots are at the top of the page.
 Los tres puntos están arriba de la página.
+
+Your phone won’t close yet.
+Tu teléfono todavía no se cerrará.
+
+I have a saved copy
+Tengo una copia guardada
+
+The test was cut short.
+La prueba se interrumpió.
+
+Try again
+Intentar de nuevo
+
+Go on
+Seguir
+

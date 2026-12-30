@@ -298,6 +298,7 @@ class MainActivity : Activity() {
             11 -> try { val last = Engine.importTimetable(read(u)!!); sheets.say(t("Timetable covers through {0}.", Say.short(last!!))) } catch (e: Exception) { sheets.say("That file isn’t a masjid timetable.") }
             12 -> { bring(read(u)); return }
             15 -> { newer(u); return }
+            16 -> { setup.brought(read(u)); return }
             13 -> { val ok = try { contentResolver.openOutputStream(u, "wt")!!.use { it.write(saving.toByteArray()) }; true } catch (e: Exception) { false }; saving = ""; sheets.say(if (ok) "Saved." else "Couldn’t save it there.") }
             14 -> { val t = read(u); sheets.ask("Replace everything with this copy?", "What’s on this phone now goes away, and the copy takes its place.", "Replace") { try { Copy.bring(t!!); Beat.schedule(this); draw(); sheets.say("It’s all back.") } catch (e: Exception) { sheets.say("That isn’t a Zawiya copy. Nothing changed.") } }; return }
         }

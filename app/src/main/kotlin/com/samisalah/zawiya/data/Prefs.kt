@@ -381,7 +381,7 @@ class Prefs(ctx: Context) {
     // how to say the Arabic, written under it. It goes in a copy
     var spellOn: Boolean get() = flag("spellOn", true); set(v) = set("spellOn", v)
 
-    // the first time setup. See core/Setup.kt. The first four don't go in a copy, since they're about this phone
+    // the first time setup. See core/Setup.kt. All but askOn stay out of a copy, since they're about this phone
     /** The step they're on, "done", or empty until it's decided whether they get it at all. */
     var setup: String get() = p.getString("setup", "") ?: ""; set(v) = p.edit().putString("setup", v).apply()
     var setupEnded: Boolean get() = flag("setupEnded", false); set(v) = set("setupEnded", v)
@@ -389,13 +389,21 @@ class Prefs(ctx: Context) {
     var setupWent: String get() = p.getString("setupWent", "") ?: ""; set(v) = p.edit().putString("setupWent", v).apply()
     /** Until when turning the switch on brings Zawiya back. */
     var setupWait: Long get() = long("setupWait"); set(v) = put("setupWait", v)
+    /** When they last moved in setup, and whether they were told it isn't finished. */
+    var setupAt: Long get() = long("setupAt"); set(v) = put("setupAt", v)
+    var setupTold: Boolean get() = flag("setupTold", false); set(v) = set("setupTold", v)
+    /** Closing has been on for this phone since setup, so the lock coming back on skips nothing. */
+    var closedBefore: Boolean get() = flag("closedBefore", false); set(v) = set("closedBefore", v)
+    /** Prayers before this don't close the phone. Zero for anyone who never had a setup. [startedAt] stays the day they began. */
+    var closeFrom: Long get() = long("closeFrom"); set(v) = put("closeFrom", v)
+    val countFrom: Long get() = maxOf(startedAt, closeFrom)
     /** Nothing closes while this is true. */
     val settingUp: Boolean get() = Setup.holds(setup, setupEnded)
     /** "What are you doing?" Off for people new since there was a setup, until they turn it on. On for everyone who had it. */
     var askOn: Boolean get() = flag("askOn", true); set(v) = set("askOn", v)
 
     companion object {
-        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait")
+        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

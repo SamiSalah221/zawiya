@@ -8255,3 +8255,19 @@ Allow restricted settings
 
 The three dots are at the top of the page.
 تین نقطے صفحے کے اوپر ہیں۔
+
+Your phone won’t close yet.
+آپ کا فون ابھی بند نہیں ہوگا۔
+
+I have a saved copy
+میرے پاس محفوظ کاپی ہے
+
+The test was cut short.
+آزمائش بیچ میں رک گئی۔
+
+Try again
+دوبارہ کوشش کریں
+
+Go on
+آگے چلیں
+
