@@ -1,2 +1,2 @@
-The adhkar come up once you've prayed. At home, the moment you say so. At the masjid, a while after iqamah, without a sound.
-Change the minutes or turn it off under Apps, Adhan and reminders.
+Fixes the adhan not coming, and the battery and data it used, if you follow your masjid’s iqamah times.
+Everyone should update.

@@ -1,5 +1,10 @@
 # What changed
 
+## 0.5.2, December 29, 2026
+
+- **The adhan comes again.** If you follow your masjid's iqamah times, 0.5.0 and 0.5.1 kept downloading them over and over. That used up battery and data, and it held back the adhan and the other reminders. Now it looks twice a day, the way it was meant to.
+- An alarm that is about to go off can no longer be pushed back.
+
 ## 0.5.1, December 29, 2026
 
 - **The adhkar come up once you've prayed.** At home, the moment you say you prayed. At the masjid, 12 minutes after iqamah, silently, and on the screen when you pick up the phone. You can make it 10, 15 or 20 minutes, or turn it off, under Apps, Adhan and reminders. It opens your own adhkar app if you chose one.

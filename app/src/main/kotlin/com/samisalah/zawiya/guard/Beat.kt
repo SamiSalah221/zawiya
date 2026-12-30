@@ -115,6 +115,10 @@ object Notes {
 /** One alarm at a time: whatever is due next. */
 object Beat {
     private const val REPORT_HOUR = 22
+    /** An alarm is never set closer than this. */
+    private const val SOON = 5_000L
+    /** When the last one was set for, on the phone's own clock. */
+    private var last = 0L
 
     @SuppressLint("ScheduleExactAlarm")
     fun schedule(c: Context) {
@@ -141,7 +145,10 @@ object Beat {
         if (Owner.active(c)) times += now + 15 * MIN
         // network time and the phone's own clock can differ, and alarms use the phone's clock
         val skew = System.currentTimeMillis() - now
-        val at = (times.min() + skew).coerceAtLeast(System.currentTimeMillis() + 5_000)
+        val clock = System.currentTimeMillis(); val due = times.min() + skew; val floor = clock + SOON
+        // one that's about to go off stays where it is, or being asked again and again would keep pushing it back and the adhan would never come
+        val at = if (due > floor) due else if (last in clock + 1..floor) last else floor
+        last = at
         val pi = PendingIntent.getBroadcast(c, 7, Intent(c, BeatReceiver::class.java).setAction(BeatReceiver.BEAT),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         c.getSystemService(AlarmManager::class.java).setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
@@ -197,7 +204,7 @@ object Beat {
         if (App.prefs.nudges && Engine.lock(now) == null) nudge(now).filter { now >= it.s - MIN && now < it.s + 5 * MIN }.forEach { e ->
             if (App.prefs.once("$day nudge ${e.kind} ${e.title}")) Notes.day(c, e.title, if (e.kind == Block.TASK) t("This is its time, {0} minutes.", (e.e - e.s) / MIN) else if (e.kind == Block.EVENT) t("Starts at {0}.", Engine.hm(e.s)) else t("So you’re there by {0}.", Engine.hm(e.e)), e.task?.id)
         }
-        Calendars.refresh(); MasjidTimes.check(); MasjidTimes.tell(c)
+        Calendars.refresh(); MasjidTimes.look(); MasjidTimes.tell(c)
         Updates.check(c); Updates.glance(c)
         NextWidget.update(c)
         if (App.prefs.wuduOn && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }

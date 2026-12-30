@@ -64,7 +64,7 @@ internal class IqamahPage(private val a: MainActivity) {
                 page.put(card(ink) { pad(dp(18), dp(12), dp(18), dp(12)); next.groupBy { it.on }.entries.take(6).forEachIndexed { i, (d, l) -> put(row { put(label(Say.short(d), 15.5f, ink.soft), 0, dp(96)); put(label(l.joinToString(t(", ")) { t("{0} {1}", it.prayer.label, Say.clock(it.to)) }, 16f, ink.text, MEDIUM), 10, 0, WRAP, 1f) }, if (i == 0) 0 else 10) } }, 12)
             }
             section("Followed live", t("From the times {0} posts on Masjidal. Zawiya looks twice a day, and keeps the last ones for when there’s no internet. Checked {1}.", p.masajid[0].name, ago()))
-            page.put(button("Check now", ink, false) { s.say("Looking"); MasjidTimes.check(true) { m -> if (!isDestroyed) { s.say(m); draw(true) } } }, 12)
+            page.put(button("Check now", ink, false) { s.say("Looking"); MasjidTimes.look(true) { m -> if (!isDestroyed) { s.say(m); draw(true) } } }, 12)
             page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Tell me when one moves", "The evening before, or right away if it’s sudden", p.iqamahNews) { p.iqamahNews = it }) }, 14)
             page.put(link("Stop following it", ink) { s.ask("Stop following your masjid?", "The times it posted go away, and you set each prayer yourself.", "Stop following it") { MasjidTimes.stop(); draw(true) } }, 8, WRAP)
         } else {

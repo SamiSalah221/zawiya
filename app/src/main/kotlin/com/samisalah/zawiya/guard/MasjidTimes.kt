@@ -22,9 +22,10 @@ object MasjidTimes {
     private val io = Executors.newSingleThreadExecutor()
     private fun file() = File(App.app.filesDir, "live.csv")
     /** Only tests replace this. */
-    internal var fetch: (String) -> String = { u ->
+    internal var fetch: (String) -> String = ::web
+    internal fun web(u: String): String {
         val h = URL(u).openConnection() as HttpURLConnection
-        try { h.connectTimeout = 15_000; h.readTimeout = 30_000; h.setRequestProperty("Accept", "application/json, text/html"); check(h.responseCode == 200) { t("it answered {0}", h.responseCode) }
+        return try { h.connectTimeout = 15_000; h.readTimeout = 30_000; h.setRequestProperty("Accept", "application/json, text/html"); check(h.responseCode == 200) { t("it answered {0}", h.responseCode) }
             val b = h.inputStream.use { it.readNBytes(LIMIT + 1) }; check(b.size <= LIMIT) { "too big" }; b.toString(Charsets.UTF_8) } finally { h.disconnect() }
     }
     private const val LIMIT = 4_000_000
@@ -45,8 +46,11 @@ object MasjidTimes {
         return Timetable(rows, if (other != null && other.jumuah.containsAll(live.jumuah)) other.jumuah else live.jumuah)
     }
 
-    /** Looks when it's been half a day, or when asked. [done] hears what came of it. */
-    fun check(now: Boolean = false, done: ((String) -> Unit)? = null) {
+    /**
+     * Looks when it's been half a day, or when asked. [done] hears what came of it.
+     * Never name this check: [web] uses Kotlin's own check, and would call this one instead, so every download would ask for two more.
+     */
+    fun look(now: Boolean = false, done: ((String) -> Unit)? = null) {
         val me = id() ?: return; val p = App.prefs; val at = System.currentTimeMillis()
         if (!now && (at - p.liveAt < 12 * HOUR || at - p.liveTried < 30 * MIN)) return
         p.liveTried = at; val from = Engine.date().minusDays(1)
