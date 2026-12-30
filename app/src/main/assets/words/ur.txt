@@ -7638,3 +7638,72 @@ How long after iqamah
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 مسجد میں یہ کبھی آواز نہیں کرتا۔ یہ آپ کی اطلاعات میں ہوتا ہے، اور فون اٹھانے پر اسکرین پر آ جاتا ہے۔ جمعہ کو یہ خطبے کے بعد والی نماز ختم ہونے کا انتظار کرتا ہے۔
+
+Saving a masjid
+مسجد محفوظ کرنا
+
+Save this masjid?
+یہ مسجد محفوظ کریں؟
+
+Next time your phone can open there by itself.
+اگلی بار وہاں آپ کا فون خود کھل سکتا ہے۔
+
+I’m already at a masjid
+میں پہلے ہی ایک مسجد میں ہوں
+
+One you haven’t saved
+جو آپ نے محفوظ نہیں کی
+
+I’m not there after all
+دراصل میں وہاں نہیں ہوں
+
+Takes back that you’re at a masjid
+مسجد میں ہونے کی بات واپس لے لیتا ہے
+
+At another masjid
+کسی اور مسجد میں
+
+The khutbah starts at {0}.
+خطبہ {0} پر شروع ہے۔
+
+The khutbah time there isn’t known, so about {0}.
+وہاں خطبے کا وقت معلوم نہیں، اس لیے تقریباً {0}۔
+
+Iqamah there isn’t known, so about {0}.
+وہاں اقامت کا وقت معلوم نہیں، اس لیے تقریباً {0}۔
+
+Your phone opens now. It’s logged at the masjid a little after it starts.
+آپ کا فون ابھی کھل جاتا ہے۔ نماز شروع ہونے کے کچھ دیر بعد مسجد میں لکھی جائے گی۔
+
+It starts at
+شروع ہونے کا وقت
+
+Wallahi, I’m at a masjid
+واللہ، میں مسجد میں ہوں
+
+I’m at a masjid
+میں ایک مسجد میں ہوں
+
+Praying {0} and {1} together there? Hold this one instead.
+وہاں {0} اور {1} ملا کر پڑھنی ہیں؟ پھر اسے دبائے رکھیں۔
+
+Wallahi, I’m at a masjid for {0} and {1}
+واللہ، {0} اور {1} کے لیے مسجد میں ہوں
+
+I’m at a masjid for {0} and {1}
+{0} اور {1} کے لیے مسجد میں ہوں
+
+Next time your phone can open there by itself. It uses where your phone was when you said you’re there.
+اگلی بار وہاں آپ کا فون خود کھل سکتا ہے۔ وہی جگہ لی جائے گی جہاں آپ کا فون تھا جب آپ نے بتایا کہ آپ وہاں ہیں۔
+
+It’s your first one, so prayer times and iqamah will go by it.
+یہ آپ کی پہلی مسجد ہے، اس لیے نماز اور اقامت کے وقت اسی کے مطابق ہوں گے۔
+
+Save it
+محفوظ کر لیں
+
+No, thanks
+نہیں، شکریہ
+
+Zawiya won’t ask about this place again
+زاویہ اس جگہ کے بارے میں دوبارہ نہیں پوچھے گی

@@ -7055,3 +7055,72 @@ How long after iqamah
 
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 في المسجد لا تُصدر صوتًا أبدًا. تجدها في الإشعارات، وتظهر على الشاشة حين تمسك هاتفك. ويوم الجمعة تنتظر حتى تنتهي الصلاة التي بعد الخطبة.
+
+Saving a masjid
+حفظ مسجد
+
+Save this masjid?
+أتحفظ هذا المسجد؟
+
+Next time your phone can open there by itself.
+في المرة القادمة يفتح هاتفك هناك من نفسه.
+
+I’m already at a masjid
+أنا في مسجد الآن
+
+One you haven’t saved
+مسجد لم تحفظه
+
+I’m not there after all
+لست هناك في الواقع
+
+Takes back that you’re at a masjid
+يلغي قولك إنك في مسجد
+
+At another masjid
+في مسجد آخر
+
+The khutbah starts at {0}.
+تبدأ الخطبة الساعة {0}.
+
+The khutbah time there isn’t known, so about {0}.
+وقت الخطبة هناك غير معروف، فهو نحو {0}.
+
+Iqamah there isn’t known, so about {0}.
+وقت الإقامة هناك غير معروف، فهو نحو {0}.
+
+Your phone opens now. It’s logged at the masjid a little after it starts.
+يُفتح هاتفك الآن. وتُسجَّل الصلاة في المسجد بعد بدئها بقليل.
+
+It starts at
+تبدأ الساعة
+
+Wallahi, I’m at a masjid
+والله أنا في مسجد
+
+I’m at a masjid
+أنا في مسجد
+
+Praying {0} and {1} together there? Hold this one instead.
+ستصلي {0} و{1} جمعًا هناك؟ اضغط مطولًا على هذا بدلًا من ذلك.
+
+Wallahi, I’m at a masjid for {0} and {1}
+والله أنا في مسجد لصلاتي {0} و{1}
+
+I’m at a masjid for {0} and {1}
+أنا في مسجد لصلاتي {0} و{1}
+
+Next time your phone can open there by itself. It uses where your phone was when you said you’re there.
+في المرة القادمة يفتح هاتفك هناك من نفسه. ويُحفظ المكان الذي كان فيه هاتفك حين قلت إنك هناك.
+
+It’s your first one, so prayer times and iqamah will go by it.
+هو أول مسجد لك، فأوقات الصلاة والإقامة ستكون بحسبه.
+
+Save it
+احفظه
+
+No, thanks
+لا، شكرًا
+
+Zawiya won’t ask about this place again
+لن تسألك زاوية عن هذا المكان مرة أخرى

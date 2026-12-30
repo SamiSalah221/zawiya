@@ -43,7 +43,8 @@ object Tell {
         val (masjid, home) = Closing.intents(c, s).mapIndexed { i, x -> PendingIntent.getBroadcast(c, 401 + i, x, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
         nm(c).notify(QUESTION, base(c, "prayer").setContentTitle(t("{0}: masjid or home?", s.label)).setContentText(t("Adhan is at {0}.", Engine.hm(s.adhan)))
             .setTimeoutAfter((s.adhan - App.now()).coerceAtLeast(MIN)).setContentIntent(open(c, 400, "today"))
-            .addAction(Notification.Action.Builder(null, t("Going to the masjid"), masjid).build()).addAction(Notification.Action.Builder(null, t("Praying at home"), home).build()).build())
+            .addAction(Notification.Action.Builder(null, t("Going to the masjid"), masjid).build()).addAction(Notification.Action.Builder(null, t("Praying at home"), home).build())
+            .addAction(Notification.Action.Builder(null, t("I’m already at a masjid"), OtherMasjid.screen(c, s)).build()).build())
     }
 
     fun lockOff(c: Context, why: LockOff.Why) {

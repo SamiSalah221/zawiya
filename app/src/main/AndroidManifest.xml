@@ -90,6 +90,14 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ui.ElsewhereActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.AfterActivity"
             android:excludeFromRecents="true"
             android:exported="false"

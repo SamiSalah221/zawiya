@@ -22,6 +22,7 @@ import com.samisalah.zawiya.core.Saying
 import com.samisalah.zawiya.core.Slot
 import com.samisalah.zawiya.core.Spot
 import com.samisalah.zawiya.core.Texts
+import com.samisalah.zawiya.core.slot
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Closing
@@ -30,6 +31,7 @@ import com.samisalah.zawiya.guard.Due
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Heart
 import com.samisalah.zawiya.guard.Lock
+import com.samisalah.zawiya.guard.OtherMasjid
 import com.samisalah.zawiya.guard.Trial
 
 /** The closed phone. Drawn by GuardService over everything else. No typing: a keyboard can't appear above it. */
@@ -56,6 +58,9 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     private var exitAt = 0L
     /** A tool he tapped before saying which app it is. */
     private var picking: Apps.Tool? = null
+    /** The prayer they're saying they're at another masjid for, and the time they tapped for when it starts. */
+    private var visiting: String? = null
+    private var told: Long? = null
     private val barTop: Int
     private val barBottom: Int
 
@@ -80,17 +85,20 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     override fun dispatchKeyEvent(e: KeyEvent): Boolean =
         if (e.keyCode == KeyEvent.KEYCODE_BACK) {
-            if (e.action == KeyEvent.ACTION_UP && (choosing || reason != null || picking != null)) cancelExit()
+            if (e.action == KeyEvent.ACTION_UP && (choosing || reason != null || picking != null || visiting != null)) cancelExit()
             true
         } else super.dispatchKeyEvent(e)
 
     fun update(l: Lock, m: Float?, searchingSince: Long) {
         lock = l; metres = m; since = searchingSince
-        if (rests { host.changed() }) { reason = null; choosing = false; picking = null; key = ""; return }
+        if (rests { host.changed() }) { reason = null; choosing = false; picking = null; visiting = null; key = ""; return }
+        // the prayer on screen moved on, so what they were about to say is dropped
+        if (visiting != null && (l as? Lock.Prayer)?.gate?.slot.let { it == null || it.key != visiting || !OtherMasjid.may(it) }) { visiting = null; told = null }
         val k = when {
             reason != null -> "wait"
             choosing -> "why"
             picking != null -> "pick ${picking!!.id}"
+            visiting != null -> "there $visiting $told"
             l is Lock.Scroll -> "scroll ${l.until}"
             l is Lock.Focus -> "focus ${l.until}"
             l is Lock.Away -> "away ${l.due.key} ${stuck()}"
@@ -121,6 +129,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             reason != null -> waiting()
             choosing -> whyLeave()
             picking != null -> pick(picking!!)
+            visiting != null -> there((l as Lock.Prayer).gate.slot!!)
             l is Lock.Scroll -> scroll(l.until)
             l is Lock.Focus -> focus(l)
             l is Lock.Away -> away(l.due)
@@ -133,7 +142,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
                 is Gate.Open -> Unit
             }.also { byItself() }
         }
-        if (!choosing && reason == null && picking == null) context.masjidCard(ink, ((l as? Lock.Prayer)?.gate)) { host.changed() }?.let { content.addView(it, 0) }
+        if (!choosing && reason == null && picking == null && visiting == null) context.masjidCard(ink, ((l as? Lock.Prayer)?.gate)) { host.changed() }?.let { content.addView(it, 0) }
     }
 
     private fun name(g: Gate): String = when (g) { is Gate.Ask -> g.slot; is Gate.GoToMasjid -> g.slot; is Gate.PrayHome -> g.slot; is Gate.PrayLate -> g.slot; is Gate.Open -> null }?.prayer?.id ?: "isha"
@@ -206,6 +215,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         act(context.button(if (s.jumuah) "Praying Dhuhr at home" else "Praying at home", ink, false, if (Closing.gentle) Closing.home(s) else if (now < s.adhan) "Phone closes at the adhan until you’ve prayed" else "Phone stays closed until you’ve prayed") {
             Engine.plan(s, Plan.HOME); host.changed()
         }, 10)
+        if (OtherMasjid.may(s)) act(context.button("I’m already at a masjid", ink, false, "One you haven’t saved") { visit(s) }, 10)
         dua(); saying(Texts.onTime)
     }
 
@@ -233,6 +243,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             act(HoldButton(context, ink, oath("Wallahi, I’m at the masjid", "I’m at the masjid")) { Engine.arrived(s); host.changed() }, 10)
         }
         wudu()
+        if (OtherMasjid.may(s)) content.put(context.link("I’m already at a masjid", ink) { visit(s) }, 6)
         content.put(context.link("I’m praying at home instead", ink) { Engine.plan(s, Plan.HOME); host.changed() }, 6)
         dua(); if (s.prayer == com.samisalah.zawiya.core.Prayer.FAJR) saying(Texts.light)
     }
@@ -285,6 +296,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             content.put(context.link(t("I’ll join it with {0}", next.label), ink) { Engine.plan(s, Plan.LATER); host.changed() }, 6)
         if (!late && s.iqamahs.isNotEmpty() && !s.jumuah)
             content.put(context.link("I’m going to the masjid instead", ink) { Engine.plan(s, Plan.MASJID); host.changed() }, 6)
+        if (!late && OtherMasjid.may(s)) content.put(context.link("I’m already at a masjid", ink) { visit(s) }, 6)
         dua(); saying(if (road && next != null) Texts.join else Texts.onTime)
     }
 
@@ -374,5 +386,15 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         content.put(context.button("Stay closed", ink, true) { cancelExit() }, 28)
     }
 
-    private fun cancelExit() { reason = null; choosing = false; picking = null; redraw() }
+    private fun cancelExit() { reason = null; choosing = false; picking = null; visiting = null; told = null; redraw() }
+
+    // ---- a masjid that isn't saved ----
+
+    private fun there(s: Slot) {
+        head(s, "")
+        content.elsewhere(s, ink, told, { told = it; redraw() }, { visiting = null; told = null; host.changed() }, ::cancelExit)
+        byItself()
+    }
+
+    private fun visit(s: Slot) { visiting = s.key; told = null; redraw() }
 }

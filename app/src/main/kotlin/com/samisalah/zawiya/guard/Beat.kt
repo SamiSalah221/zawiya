@@ -141,6 +141,7 @@ object Beat {
         times += Heart.times(now)
         times += AtMasjid.times(c, now)
         times += AfterPrayer.times(now)
+        times += OtherMasjid.times(now)
         // keeps the hidden apps right even if the lock service was switched off
         if (Owner.active(c)) times += now + 15 * MIN
         // network time and the phone's own clock can differ, and alarms use the phone's clock
@@ -197,6 +198,7 @@ object Beat {
             Notes.adhan(c, it.label, Calls.came(c, it, now, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first()))), if (App.prefs.fajrOwn && it.prayer.id == "fajr") MasjidNotes.FAJR else Notes.ADHAN)
         }
         AtMasjid.beat(c, now)
+        OtherMasjid.beat(c, now)
         // Fajr is left out, since he may be asleep
         if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
             if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
