@@ -27,11 +27,15 @@ class AskActivity : Activity() {
     private val ink = Night
     /** A name on its way in. It stays if the page is drawn again. */
     private var typed = ""
+    /** They said they're texting someone, so the page with the name is the one to draw again. */
+    private var naming = false
     private var away = false
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        typed = b?.getString("typed").orEmpty()
+        typed = b?.getString("typed").orEmpty(); naming = b?.getBoolean("naming") == true
+        // the phone turned on its side brings back the first question it ever asked, not this one
+        b?.getString("pkg")?.let { setIntent(Intent(intent).putExtra("pkg", it).putExtra("mode", b.getString("mode"))) }
         page = col()
         page.pad(dp(24), dp(40), dp(24), dp(24))
         setContentView(ScrollView(this).apply {
@@ -48,20 +52,23 @@ class AskActivity : Activity() {
     /** Many apps say they opened more than once. The same question, already up, stays as it is, or it would wipe a name as it's typed. */
     override fun onNewIntent(i: Intent) {
         super.onNewIntent(i); val p = i.getStringExtra("pkg")
-        if (!away && p == pkg && (i.getStringExtra("mode") ?: OPEN) == mode) return
+        val same = p == pkg && (i.getStringExtra("mode") ?: OPEN) == mode
+        if (!away && same) return
+        if (!same) naming = false
         if (p != pkg) typed = ""
         setIntent(i); read(i)
     }
 
-    override fun onResume() { super.onResume(); away = false; up = pkg to mode }
+    // with two apps side by side the question can be left waiting, so it doesn't stand in the way of the next one
+    override fun onResume() { super.onResume(); away = false; up = if (isInMultiWindowMode) null else pkg to mode }
     override fun onPause() { super.onPause(); up = null }
     override fun onStop() { super.onStop(); away = true }
-    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("typed", typed) }
+    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("typed", typed); o.putBoolean("naming", naming); o.putString("pkg", pkg); o.putString("mode", mode) }
 
     private fun read(i: Intent) {
         pkg = i.getStringExtra("pkg") ?: return finish()
         mode = i.getStringExtra("mode") ?: OPEN
-        when { mode == PAUSE || mode == SITE -> pause(); pkg in App.prefs.chats && mode == OPEN -> who(); else -> what() }
+        when { mode == PAUSE || mode == SITE -> pause(); naming || pkg in App.prefs.chats && mode == OPEN -> who(); else -> what() }
     }
 
     private fun name(): String = appName(this, pkg)
@@ -117,6 +124,7 @@ class AskActivity : Activity() {
     }
 
     private fun who() {
+        naming = true
         head("Who are you texting?", "Saves the name and the minutes. Never the messages.")
         val field = field(typed, "Name").apply { imeOptions = EditorInfo.IME_ACTION_GO; inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_CAP_WORDS; setSelection(text.length)
             addTextChangedListener(object : TextWatcher { override fun afterTextChanged(e: Editable) { typed = e.toString() }; override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) = Unit; override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) = Unit }) }

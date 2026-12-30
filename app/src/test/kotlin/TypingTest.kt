@@ -37,6 +37,25 @@ class TypingTest : Phone() {
         val b = Bundle(); c.pause().saveInstanceState(b); val again = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup(b).get(); assertEquals("and when the phone turns on its side", "Mari", again.box()!!.text.toString())
     }
 
+    /** An app that isn't on the list of chats: the name page comes back, not the first question. */
+    @Test fun theNamePageComesBack() {
+        val c = Robolectric.buildActivity(AskActivity::class.java, ask("com.instagram.android")).setup(); val a = c.get(); assertNull("it asks what first", a.box()); a.press("Texting someone"); a.type("Mari")
+        c.pause().stop(); c.restart().newIntent(ask("com.instagram.android")).start().resume(); settle(); assertEquals("Mari", a.box()?.text?.toString())
+        c.pause().newIntent(ask("com.instagram.android", AskActivity.AGAIN)).resume(); settle(); assertNull("a new question starts over", a.box())
+    }
+
+    /** Turned on its side, it's still about the app it was about. */
+    @Test fun turningKeepsTheApp() {
+        val c = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup(); c.pause().newIntent(ask("org.telegram.messenger", AskActivity.SITE)).resume(); settle()
+        val b = Bundle(); c.pause().saveInstanceState(b); Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup(b); assertEquals("org.telegram.messenger" to AskActivity.SITE, AskActivity.up)
+    }
+
+    /** Side by side with the app, a question left waiting doesn't stop the next one or the clock. */
+    @Test fun sideBySideItAsksAgain() {
+        val c = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup(); assertEquals("com.whatsapp" to AskActivity.OPEN, AskActivity.up); val a = c.get(); val box = a.box(); a.type("Mari")
+        c.pause(); shadowOf(a).setInMultiWindowMode(true); c.resume(); assertNull(AskActivity.up); c.pause().newIntent(ask("com.whatsapp")).resume(); settle(); assertSame(box, a.box()); assertEquals("Mari", a.box()!!.text.toString())
+    }
+
     @Test fun anotherAppIsAnotherQuestion() {
         val c = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup(); val a = c.get(); val box = a.box(); a.type("Mari")
         c.pause().newIntent(ask("org.telegram.messenger")).resume(); settle(); assertNotSame(box, a.box()); assertEquals("a name for one app isn't for the next", "", a.box()?.text?.toString().orEmpty())
