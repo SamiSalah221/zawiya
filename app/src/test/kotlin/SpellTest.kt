@@ -46,7 +46,7 @@ class SpellTest : Phone() {
     }
 
     @Test fun arabicAndUrduReadTheScript() {
-        for (l in listOf(Lang.AR, Lang.UR)) { App.app.speak(l); val a = main(MainActivity.APPS, "reading"); assertFalse(a.shows(said(sample.ar))); shot(a, "spell_${l.name.lowercase()}", 1.3f) }
+        for (l in listOf(Lang.AR, Lang.UR, Lang.FA)) { App.app.speak(l); val a = main(MainActivity.APPS, "reading"); assertFalse(a.shows(said(sample.ar))); shot(a, "spell_${l.name.lowercase()}", 1.3f) }
     }
 
     @Test fun onTheClosedPhone() {

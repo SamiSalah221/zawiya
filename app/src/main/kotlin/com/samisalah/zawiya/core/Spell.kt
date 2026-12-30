@@ -8,7 +8,7 @@ package com.samisalah.zawiya.core
  * the like) is left out, and every letter is written as itself.
  */
 object Spell {
-    /** Arabic and Urdu readers read the script, and so does anyone whose language isn't listed here. */
+    /** Arabic, Urdu and Persian readers read the script, and so does anyone whose language isn't listed here. */
     fun can(lang: Lang): Boolean = lang == Lang.EN || lang == Lang.ES || lang == Lang.TR
 
     fun say(arabic: String, lang: Lang): String? {

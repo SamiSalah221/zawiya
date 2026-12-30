@@ -7641,3 +7641,432 @@ How long after iqamah
 At the masjid it never makes a sound. It’s in your notifications, and on the screen when you pick up the phone. On Friday it waits until the prayer after the khutbah is over.
 در مسجد هیچ‌وقت صدا ندارد. در اعلان‌هایت است، و وقتی گوشی را برمی‌داری روی صفحه. جمعه تا تمام شدن نماز بعد از خطبه منتظر می‌ماند.
 
+I am new to Islam
+تازه با اسلام آشنا شده‌ام
+
+Just pray on time
+فقط سر وقت نماز بخوانم
+
+Prayers plus sunnah and adhkar
+نمازها با سنت و اذکار
+
+The full day, built around the Prophet’s way
+تمام روز، بر پایه‌ی راه پیامبر
+
+Which app is which
+کدام برنامه کدام است
+
+Widgets
+ویجت‌ها
+
+In your open time
+در وقت خالی‌ات
+
+An alarm for Fajr
+زنگ برای نماز صبح
+
+A reminder for {0}
+یادآوری برای {0}
+
+{0} was hard to reach in time on {1} of the last {2}. A little more notice may help.
+در {1} روز از {2} گذشته، رسیدن به موقع {0} سخت بود. کمی زودتر خبر دادن شاید کمک کند.
+
+Let {0} rest
+بگذار {0} استراحت کند
+
+It hasn’t been ticked in {0}. It can rest for now, and the days you kept stay yours.
+{0} است که تیک نخورده. فعلاً می‌تواند استراحت کند، و روزهایی که انجامش دادی مال خودت می‌ماند.
+
+It was ticked on {0} of the last {1}. Setting it down leaves more room for the prayers.
+در {1} گذشته {0} بار تیک خورده. کنار گذاشتنش برای نمازها جا بیشتر باز می‌کند.
+
+You prayed {0} on time on {1} of the last {2}.
+در {1} روز از {2} گذشته، نماز {0} را سر وقت خواندی.
+
+It’s Ramadan, and {0} of the last {1} had half an hour open.
+رمضان است، و در {1} گذشته {0} روز نیم ساعت وقت خالی داشت.
+
+You were at the masjid for Isha on {0} of the last {1}.
+در {1} گذشته، {0} شب برای نماز عشا در مسجد بودی.
+
+Your prayers have been on time for {0}. A few minutes of dhikr can follow each one.
+{0} است که نمازهایت سر وقت است. بعد از هر کدام چند دقیقه ذکر جا می‌گیرد.
+
+Let your phone go quiet at the masjid
+بگذار گوشی در مسجد بی‌صدا شود
+
+You prayed at the masjid {0} in the last {1}.
+در {1} گذشته {0} در مسجد نماز خواندی.
+
+Two rakat after Maghrib
+دو رکعت بعد از مغرب
+
+Two rakat after Isha
+دو رکعت بعد از عشا
+
+Four before Dhuhr, two after
+چهار رکعت پیش از ظهر، دو رکعت بعدش
+
+{0} of the last {1} had open time before Dhuhr.
+در {1} گذشته {0} روز پیش از ظهر وقت خالی داشت.
+
+{0} of the last {1} had half an hour open. A small daily portion fits.
+در {1} گذشته {0} روز نیم ساعت وقت خالی داشت. سهم کوچک روزانه جا می‌شود.
+
+An-Nisa
+نساء
+
+Al-A’raf
+اعراف
+
+Al-Isra
+اسراء
+
+Al-Mu’minun
+مؤمنون
+
+As-Sajdah
+سجده
+
+Qaf
+ق
+
+At-Tur
+طور
+
+Al-Qamar
+قمر
+
+Al-Jumu’ah
+جمعه
+
+Al-Munafiqun
+منافقون
+
+Al-Insan
+انسان
+
+Al-Mursalat
+مرسلات
+
+At-Takwir
+تکویر
+
+Al-Buruj
+بروج
+
+At-Tariq
+طارق
+
+Al-A’la
+اعلی
+
+Al-Ghashiyah
+غاشیه
+
+Ash-Shams
+شمس
+
+Al-Layl
+لیل
+
+At-Tin
+تین
+
+Az-Zalzalah
+زلزله
+
+Nothing is fixed for Fajr. He recited different surahs.
+برای نماز صبح چیز ثابتی نیست. سوره‌های گوناگون می‌خواند.
+
+Nothing is fixed for this prayer
+برای این نماز چیز ثابتی نیست
+
+The Prophet ﷺ used to recite Qaf, by the glorious Quran, in Fajr.
+پیامبر ﷺ در نماز صبح «ق، سوگند به قرآن باشکوه» را می‌خواند.
+
+Amr ibn Hurayth heard the Prophet ﷺ recite in Fajr: By the night as it departs.
+عمرو بن حریث شنید که پیامبر ﷺ در نماز صبح می‌خواند: «سوگند به شب وقتی رو به رفتن می‌گذارد.»
+
+A man of Juhaynah heard the Prophet ﷺ recite When the earth is shaken in both rakat of Fajr. He said: I do not know whether the Messenger of Allah ﷺ forgot, or did that on purpose.
+مردی از جهینه شنید که پیامبر ﷺ در هر دو رکعت نماز صبح «وقتی زمین لرزانده شود» را می‌خواند. گفت: نمی‌دانم رسول خدا ﷺ فراموش کرد، یا از روی قصد چنین کرد.
+
+Uqbah ibn Amir asked the Prophet ﷺ about the two surahs of refuge. Uqbah said: So the Messenger of Allah ﷺ led us with them in the Fajr prayer.
+عقبه بن عامر از پیامبر ﷺ درباره‌ی دو سوره‌ی پناه بردن پرسید. عقبه گفت: پس رسول خدا ﷺ نماز صبح را با آن دو برایمان امامت کرد.
+
+The Prophet ﷺ led us in Fajr in Makkah. He began Surah al-Mu’minin, and when he reached the mention of Musa and Harun, or of Isa, a cough took him, so he bowed.
+پیامبر ﷺ در مکه نماز صبح را برایمان خواند. سوره‌ی مؤمنون را آغاز کرد، و وقتی به یاد موسی و هارون، یا عیسی، رسید، سرفه‌اش گرفت، پس به رکوع رفت.
+
+The Messenger of Allah ﷺ used to recite from sixty to a hundred verses in the Fajr prayer.
+رسول خدا ﷺ در نماز صبح از شصت تا صد آیه می‌خواند.
+
+In the first two rakat of Dhuhr the Prophet ﷺ used to recite al-Fatihah and two surahs, the first longer and the second shorter, and sometimes he let a verse be heard. In Asr he used to recite al-Fatihah and two surahs, the first one longer. He used to lengthen the first rakah of Fajr and shorten the second.
+پیامبر ﷺ در دو رکعت اول ظهر فاتحه و دو سوره می‌خواند، اولی بلندتر و دومی کوتاه‌تر، و گاهی آیه‌ای را به گوش می‌رساند. در عصر فاتحه و دو سوره می‌خواند، اولی بلندتر. رکعت اول صبح را طولانی و دومی را کوتاه می‌کرد.
+
+Abu Hurayrah said he never prayed behind anyone whose prayer was closer to that of the Messenger of Allah ﷺ than one man. That man made the first two rakat of Dhuhr long and the last two light, kept Asr light, recited the short surahs of the last part of the Quran in Maghrib, By the sun and its brightness and surahs like it in Isha, and two long surahs in Fajr.
+ابوهریره گفت پشت سر هیچ کس نماز نخوانده که نمازش به نماز رسول خدا ﷺ شبیه‌تر از نماز فلان مرد باشد. آن مرد دو رکعت اول ظهر را طولانی و دو رکعت آخر را سبک می‌خواند، عصر را سبک می‌خواند، در مغرب سوره‌های کوتاه بخش آخر قرآن را می‌خواند، در عشا «سوگند به خورشید و روشنایی‌اش» و سوره‌هایی مانند آن، و در صبح دو سوره‌ی بلند.
+
+Fajr on Friday
+نماز صبح جمعه
+
+For Fajr on Friday, he used to recite these two.
+برای نماز صبح جمعه، این دو را می‌خواند.
+
+As-Sajdah and Al-Insan
+سجده و انسان
+
+On Fridays, in the Fajr prayer, the Prophet ﷺ used to recite Alif Lam Mim, Tanzil, as-Sajdah, and Has there not come upon man.
+پیامبر ﷺ جمعه‌ها در نماز صبح «الم، تنزیل» سجده و «آیا بر انسان نگذشت» را می‌خواند.
+
+Nothing is fixed for Dhuhr. He recited different surahs.
+برای نماز ظهر چیز ثابتی نیست. سوره‌های گوناگون می‌خواند.
+
+The Prophet ﷺ used to recite in Dhuhr and Asr By the sky with its great stars, and By the sky and the night comer, and surahs like them.
+پیامبر ﷺ در ظهر و عصر «سوگند به آسمان دارای برج‌ها» و «سوگند به آسمان و آن که شب می‌آید» و سوره‌هایی مانند آن‌ها می‌خواند.
+
+The Prophet ﷺ used to recite in Dhuhr By the night as it covers, in Asr something like it, and in Fajr something longer.
+پیامبر ﷺ در ظهر «سوگند به شب وقتی فرا بپوشاند» را می‌خواند، در عصر چیزی مانند آن، و در صبح چیزی بلندتر.
+
+The Prophet ﷺ used to recite in Dhuhr Glorify the name of your Lord, the Most High, and in Fajr something longer.
+پیامبر ﷺ در ظهر «نام پروردگار بلندمرتبه‌ات را به پاکی یاد کن» را می‌خواند، و در صبح چیزی بلندتر.
+
+In each of the first two rakat of Dhuhr the Prophet ﷺ used to recite about thirty verses, and in the last two about fifteen. In each of the first two of Asr about fifteen verses, and in the last two half of that.
+پیامبر ﷺ در هر یک از دو رکعت اول ظهر حدود سی آیه می‌خواند، و در دو رکعت آخر حدود پانزده. در هر یک از دو رکعت اول عصر حدود پانزده آیه، و در دو رکعت آخر نصف آن.
+
+Nothing is fixed for Asr. He recited different surahs.
+برای نماز عصر چیز ثابتی نیست. سوره‌های گوناگون می‌خواند.
+
+Nothing is fixed for Maghrib. He recited short surahs and long ones.
+برای نماز مغرب چیز ثابتی نیست. سوره‌های کوتاه و بلند می‌خواند.
+
+Jubayr ibn Mut’im said: I heard the Messenger of Allah ﷺ recite at-Tur in Maghrib.
+جبیر بن مطعم گفت: شنیدم رسول خدا ﷺ در مغرب سوره‌ی طور را می‌خواند.
+
+Umm al-Fadl heard her son Ibn Abbas reciting al-Mursalat and said: My son, your reciting has reminded me of this surah. It was the last I heard the Messenger of Allah ﷺ recite in Maghrib.
+ام‌الفضل شنید پسرش ابن عباس سوره‌ی مرسلات را می‌خواند و گفت: پسرم، خواندنت این سوره را به یادم آورد. آخرین چیزی بود که شنیدم رسول خدا ﷺ در مغرب می‌خواند.
+
+The Messenger of Allah ﷺ recited Surah al-A’raf in the Maghrib prayer, dividing it between two rakat.
+رسول خدا ﷺ سوره‌ی اعراف را در نماز مغرب خواند و آن را میان دو رکعت تقسیم کرد.
+
+Zayd ibn Thabit asked Marwan: Why do you recite short surahs in Maghrib, when I have heard the Prophet ﷺ recite the longer of the two long ones?
+زید بن ثابت از مروان پرسید: چرا در مغرب سوره‌های کوتاه می‌خوانی، در حالی که شنیده‌ام پیامبر ﷺ بلندترِ دو سوره‌ی بلند را می‌خواند؟
+
+Nothing is fixed for Isha. He recited different surahs.
+برای نماز عشا چیز ثابتی نیست. سوره‌های گوناگون می‌خواند.
+
+The Messenger of Allah ﷺ used to recite in the Isha prayer By the sun and its brightness, and surahs like it.
+رسول خدا ﷺ در نماز عشا «سوگند به خورشید و روشنایی‌اش» و سوره‌هایی مانند آن را می‌خواند.
+
+Al-Bara said: I heard the Prophet ﷺ recite By the fig and the olive in Isha, and I never heard anyone with a finer voice or recitation than his.
+براء گفت: شنیدم پیامبر ﷺ در عشا «سوگند به انجیر و زیتون» را می‌خواند، و هرگز کسی را خوش‌صداتر یا خوش‌قرائت‌تر از او نشنیدم.
+
+For Jumu’ah, he used to recite one of these pairs.
+برای نماز جمعه، یکی از این جفت‌ها را می‌خواند.
+
+He had pairs he used to recite
+جفت‌هایی داشت که می‌خواند
+
+In the Jumu’ah prayer the Prophet ﷺ used to recite Surah al-Jumu’ah and al-Munafiqun.
+پیامبر ﷺ در نماز جمعه سوره‌ی جمعه و منافقون را می‌خواند.
+
+The Messenger of Allah ﷺ used to recite in the Jumu’ah prayer: Glorify the name of your Lord, the Most High, and Has there come to you the story of the Overwhelming.
+رسول خدا ﷺ در نماز جمعه می‌خواند: «نام پروردگار بلندمرتبه‌ات را به پاکی یاد کن» و «آیا خبر آن فراگیرنده به تو رسیده است».
+
+An-Nu’man ibn Bashir was asked what the Messenger of Allah ﷺ recited on Friday besides Surah al-Jumu’ah. He said: He used to recite, Has there come to you.
+از نعمان بن بشیر پرسیدند رسول خدا ﷺ روز جمعه غیر از سوره‌ی جمعه چه می‌خواند. گفت: «آیا خبر به تو رسیده است» را می‌خواند.
+
+The Eid prayers
+نمازهای عید
+
+At both Eids, he used to recite one of these pairs.
+در هر دو عید، یکی از این جفت‌ها را می‌خواند.
+
+Umar asked Abu Waqid what the Messenger of Allah ﷺ used to recite at al-Adha and al-Fitr. He said: He used to recite in them Qaf, by the glorious Quran, and The Hour has drawn near and the moon has split.
+عمر از ابوواقد پرسید رسول خدا ﷺ در قربان و فطر چه می‌خواند. گفت: در آن‌ها «ق، سوگند به قرآن باشکوه» و «قیامت نزدیک شد و ماه شکافت» را می‌خواند.
+
+The Messenger of Allah ﷺ used to recite at the two Eids and at Jumu’ah: Glorify the name of your Lord, the Most High, and Has there come to you the story of the Overwhelming.
+رسول خدا ﷺ در دو عید و در جمعه می‌خواند: «نام پروردگار بلندمرتبه‌ات را به پاکی یاد کن» و «آیا خبر آن فراگیرنده به تو رسیده است».
+
+In the two light rakat before Fajr, these are reported.
+در دو رکعت سبک پیش از نماز صبح، این‌ها نقل شده.
+
+In the two rakat of Fajr the Messenger of Allah ﷺ recited Say, O you who disbelieve, and Say, He is Allah, One.
+رسول خدا ﷺ در دو رکعت نماز صبح «بگو: ای کافران» و «بگو: او خدای یگانه است» را خواند.
+
+In the two rakat of Fajr the Messenger of Allah ﷺ used to recite Say, we believe in Allah and what was sent down to us, and the verse in Al Imran, Come to a word that is fair between us and you.
+رسول خدا ﷺ در دو رکعت نماز صبح می‌خواند: «بگویید: به خدا و آنچه بر ما فرستاده شده ایمان آوردیم»، و آیه‌ی آل عمران: «بیایید به سوی سخنی که میان ما و شما یکسان است».
+
+In the first of the two rakat of Fajr he used to recite the verse in al-Baqarah, Say, we believe in Allah and what was sent down to us, and in the second, We believe in Allah, and bear witness that we have submitted.
+در رکعت اول دو رکعت نماز صبح آیه‌ای از بقره را می‌خواند: «بگویید: به خدا و آنچه بر ما فرستاده شده ایمان آوردیم»، و در رکعت دوم: «به خدا ایمان آوردیم، و گواه باش که ما تسلیم شده‌ایم».
+
+Aishah said: The Messenger of Allah ﷺ used to pray the two rakat of Fajr so lightly that I would say, did he recite al-Fatihah in them?
+عایشه گفت: رسول خدا ﷺ دو رکعت نماز صبح را آن‌قدر سبک می‌خواند که می‌گفتم: آیا در آن‌ها فاتحه خواند؟
+
+Nothing is fixed for the two rakat after Maghrib. Scholars differ on the reports that name surahs, so they’re left out.
+برای دو رکعت بعد از مغرب چیز ثابتی نیست. عالمان درباره‌ی گزارش‌هایی که نام سوره می‌برند اختلاف دارند، پس کنار گذاشته شده‌اند.
+
+In witr of three rakat, he used to recite these, one in each.
+در وتر سه رکعتی، این‌ها را می‌خواند، هر رکعت یکی.
+
+The Messenger of Allah ﷺ used to pray witr with three rakat. In the first he would recite Glorify the name of your Lord, the Most High, in the second Say, O you who disbelieve, and in the third Say, He is Allah, One.
+رسول خدا ﷺ وتر را سه رکعت می‌خواند. در رکعت اول «نام پروردگار بلندمرتبه‌ات را به پاکی یاد کن»، در دوم «بگو: ای کافران»، و در سوم «بگو: او خدای یگانه است» را می‌خواند.
+
+Night prayer
+نماز شب
+
+Nothing is fixed for the night prayer.
+برای نماز شب چیز ثابتی نیست.
+
+Hudhayfah said: I prayed with the Messenger of Allah ﷺ one night. He began al-Baqarah. I thought he would bow at a hundred verses, but he went on. I thought he would pray it through in one rakah, but he went on. I thought he would bow with it. Then he began an-Nisa and recited it, then he began Al Imran and recited it.
+حذیفه گفت: شبی با رسول خدا ﷺ نماز خواندم. بقره را آغاز کرد. گمان کردم در صد آیه به رکوع می‌رود، ولی ادامه داد. گمان کردم همه‌اش را در یک رکعت می‌خواند، ولی ادامه داد. گمان کردم با آن رکوع می‌کند. سپس نساء را آغاز کرد و خواند، بعد آل عمران را آغاز کرد و خواند.
+
+Awf ibn Malik said: I stood with the Messenger of Allah ﷺ one night. He stood and recited Surah al-Baqarah, stopping to ask at every verse of mercy and to seek refuge at every verse of punishment. Then he bowed and prostrated as long as he had stood, and stood again and recited Al Imran.
+عوف بن مالک گفت: شبی با رسول خدا ﷺ به نماز ایستادم. ایستاد و سوره‌ی بقره را خواند، در هر آیه‌ی رحمت می‌ایستاد و درخواست می‌کرد و در هر آیه‌ی عذاب می‌ایستاد و پناه می‌برد. سپس به اندازه‌ی ایستادنش رکوع و سجده کرد، و دوباره ایستاد و آل عمران را خواند.
+
+Ibn Abbas, staying the night at the house of his aunt Maymunah, said: The Prophet ﷺ sat up, wiping the sleep from his face with his hand, then recited the last ten verses of Surah Al Imran.
+ابن عباس، که شبی در خانه‌ی خاله‌اش میمونه ماند، گفت: پیامبر ﷺ نشست، با دست خواب را از چهره‌اش پاک کرد، سپس ده آیه‌ی آخر سوره‌ی آل عمران را خواند.
+
+Two rakat after tawaf
+دو رکعت بعد از طواف
+
+In the two rakat after tawaf, these are reported.
+در دو رکعت بعد از طواف، این‌ها نقل شده.
+
+In the two rakat of tawaf the Messenger of Allah ﷺ recited the two surahs of sincerity, Say, O you who disbelieve, and Say, He is Allah, One.
+رسول خدا ﷺ در دو رکعت طواف دو سوره‌ی اخلاص را خواند: «بگو: ای کافران» و «بگو: او خدای یگانه است».
+
+Before sleeping
+پیش از خواب
+
+Before sleeping, he used to recite these.
+پیش از خواب، این‌ها را می‌خواند.
+
+Every night when he went to his bed, the Prophet ﷺ would bring his palms together, blow into them, and recite into them Say, He is Allah, One, and Say, I seek refuge in the Lord of daybreak, and Say, I seek refuge in the Lord of people. Then he would wipe what he could of his body, starting with his head, his face and the front of his body. He did that three times.
+هر شب وقتی پیامبر ﷺ به بستر می‌رفت، دو کف دستش را کنار هم می‌آورد، در آن می‌دمید، و در آن «بگو: او خدای یگانه است»، «بگو: پناه می‌برم به پروردگار سپیده‌دم» و «بگو: پناه می‌برم به پروردگار مردم» را می‌خواند. سپس تا هر جای تنش که می‌توانست می‌کشید، از سر و صورت و جلوی تنش شروع می‌کرد. این کار را سه بار انجام می‌داد.
+
+The Prophet ﷺ would not sleep until he had recited Bani Isra’il and az-Zumar.
+پیامبر ﷺ تا بنی‌اسرائیل و زمر را نمی‌خواند، نمی‌خوابید.
+
+On Friday, from the minbar
+روز جمعه، از منبر
+
+In his Friday khutbah, he used to recite this.
+در خطبه‌ی جمعه‌اش، این را می‌خواند.
+
+Umm Hisham said: I learned Qaf, by the glorious Quran, from nowhere but the tongue of the Messenger of Allah ﷺ. He recited it every Friday on the minbar when he spoke to the people.
+ام‌هشام گفت: «ق، سوگند به قرآن باشکوه» را جز از زبان رسول خدا ﷺ یاد نگرفتم. هر جمعه بر منبر، وقتی با مردم سخن می‌گفت، آن را می‌خواند.
+
+Saving a masjid
+ذخیره کردن مسجد
+
+Save this masjid?
+این مسجد ذخیره شود؟
+
+Next time your phone can open there by itself.
+دفعه‌ی بعد گوشی می‌تواند آنجا خودش باز شود.
+
+I’m already at a masjid
+همین الان در مسجدی هستم
+
+One you haven’t saved
+مسجدی که ذخیره نکرده‌ای
+
+I’m not there after all
+آخرش آنجا نیستم
+
+Takes back that you’re at a masjid
+حرفت که در مسجدی را پس می‌گیرد
+
+At another masjid
+در مسجدی دیگر
+
+The khutbah starts at {0}.
+خطبه ساعت {0} شروع می‌شود.
+
+The khutbah time there isn’t known, so about {0}.
+وقت خطبه‌ی آنجا معلوم نیست، پس حدود {0}.
+
+Iqamah there isn’t known, so about {0}.
+اقامه‌ی آنجا معلوم نیست، پس حدود {0}.
+
+Your phone opens now. It’s logged at the masjid a little after it starts.
+گوشی‌ات الان باز می‌شود. کمی بعد از شروعش، نماز در مسجد ثبت می‌شود.
+
+It starts at
+شروعش ساعت
+
+Wallahi, I’m at a masjid
+به خدا قسم، در مسجدی هستم
+
+I’m at a masjid
+در مسجدی هستم
+
+Praying {0} and {1} together there? Hold this one instead.
+آنجا {0} و {1} را با هم می‌خوانی؟ به جایش این را نگه دار.
+
+Wallahi, I’m at a masjid for {0} and {1}
+به خدا قسم، برای {0} و {1} در مسجدی هستم
+
+I’m at a masjid for {0} and {1}
+برای {0} و {1} در مسجدی هستم
+
+Next time your phone can open there by itself. It uses where your phone was when you said you’re there.
+دفعه‌ی بعد گوشی می‌تواند آنجا خودش باز شود. از جایی که گوشی وقتی گفتی آنجایی بود استفاده می‌کند.
+
+It’s your first one, so prayer times and iqamah will go by it.
+اولین مسجدت است، پس وقت نماز و اقامه بر پایه‌ی آن می‌شود.
+
+Save it
+ذخیره‌اش کن
+
+No, thanks
+نه، ممنون
+
+Zawiya won’t ask about this place again
+زاویه دیگر درباره‌ی این مکان نمی‌پرسد
+
+How to say it
+چطور بگویی
+
+Show how to say it
+نشان بده چطور بگویم
+
+The Arabic written in your own letters, under it
+متن عربی به خط خودت، زیرش
+
+A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
+مصوت دوتایی، مثل aa، کشیده‌تر خوانده می‌شود. نقطه زیر حرف یعنی آن را از ته دهان بگو. ‘ و ’ مکث‌های کوچکی در گلو هستند.
+
+What the Prophet ﷺ recited
+آنچه پیامبر ﷺ می‌خواند
+
+What he recited
+آنچه می‌خواند
+
+By prayer and by time, as the reports have it.
+بر اساس نماز و وقت، همان‌طور که گزارش‌ها آورده‌اند.
+
+In the six books Zawiya searched, no report gives each day of the week its own surah.
+در شش کتابی که زاویه گشت، هیچ گزارشی برای هر روز هفته سوره‌ی خودش را نمی‌آورد.
+
+Behind an imam you don’t choose. This is only what’s reported, so you know it when you hear it.
+پشت سر امام، تو انتخاب نمی‌کنی. این فقط چیزی است که نقل شده، تا وقتی می‌شنوی بشناسی‌اش.
+
+How long he recited
+چقدر می‌خواند
+
+Every prayer and time
+همه‌ی نمازها و وقت‌ها
+
+Verses {0}
+آیه‌های {0}
+
+Reported as something he used to do
+به عنوان کاری که عادتش بود نقل شده
+
+Reported as something he did, not as a habit
+به عنوان کاری که انجام داد نقل شده، نه عادت
+
+Weak and disputed reports are left out. The English is Zawiya’s own, for the meaning. No scholar has checked this page yet.
+گزارش‌های ضعیف و محل بحث کنار گذاشته شده‌اند. ترجمه از خود زاویه است، برای رساندن معنا. هنوز هیچ عالمی این صفحه را بررسی نکرده.
+

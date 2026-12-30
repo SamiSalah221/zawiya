@@ -93,7 +93,7 @@ fun spellRules() {
     eq(Spell.say("صلى الله عليه وسلم", Lang.EN), "Ṣallallaahu ‘alayhi wasallam", "the blessing on the Prophet, which is written bare")
     // it never guesses
     for (bad in listOf("محمد", "الْحَمْدُ لله رب", "لأَهْلِهِ", "بِسْمِ abc", "", "۝١")) eq(Spell.say(bad, Lang.EN), null, "left alone: $bad")
-    for (l in listOf(Lang.AR, Lang.UR)) eq(Spell.say(basm, l) to Spell.can(l), null to false, "$l reads the script")
+    for (l in listOf(Lang.AR, Lang.UR, Lang.FA)) eq(Spell.say(basm, l) to Spell.can(l), null to false, "$l reads the script")
 
     // every dhikr in the app can be said
     for (d in Adhkar.sets.flatMap { it.all + it.more } + HeartTexts.all) for (l in listOf(Lang.EN, Lang.ES, Lang.TR)) eq(Spell.say(d.ar, l) != null, true, "${d.id} in $l")
