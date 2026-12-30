@@ -3,6 +3,7 @@
 ## 0.5.3, December 29, 2026
 
 - **A name stays while you type it.** "Who are you texting?" could start over every few seconds and empty the box. Now it asks once.
+- The keyboard no longer covers the name you’re typing.
 - The time you spend answering that question no longer counts as time in the app.
 
 ## 0.5.2, December 29, 2026

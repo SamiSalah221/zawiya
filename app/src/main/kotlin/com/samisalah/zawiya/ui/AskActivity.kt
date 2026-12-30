@@ -2,11 +2,14 @@ package com.samisalah.zawiya.ui
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Rect
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.window.OnBackInvokedDispatcher
@@ -38,8 +41,13 @@ class AskActivity : Activity() {
         b?.getString("pkg")?.let { setIntent(Intent(intent).putExtra("pkg", it).putExtra("mode", b.getString("mode"))) }
         page = col()
         page.pad(dp(24), dp(40), dp(24), dp(24))
-        setContentView(ScrollView(this).apply {
-            setBackgroundColor(ink.bg); isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR; addView(page)
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR; addView(page)
+            // when the keyboard comes up, the box and the button under it stay in sight, however many names are above them
+            addOnLayoutChangeListener { v, _, _, _, bottom, _, _, _, before -> if (bottom < before) v.post { inSight() } }
+        }
+        setContentView(FrameLayout(this).apply {
+            setBackgroundColor(ink.bg); addView(scroll)
             setOnApplyWindowInsetsListener { v, i ->
                 val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
                 v.setPadding(s.left, s.top, s.right, s.bottom); i
@@ -64,6 +72,11 @@ class AskActivity : Activity() {
     override fun onPause() { super.onPause(); up = null }
     override fun onStop() { super.onStop(); away = true }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("typed", typed); o.putBoolean("naming", naming); o.putString("pkg", pkg); o.putString("mode", mode) }
+
+    private fun inSight() {
+        val box = page.findFocus() ?: return
+        listOfNotNull(page.getChildAt(page.indexOfChild(box) + 1), box).forEach { it.requestRectangleOnScreen(Rect(0, 0, it.width, it.height), true) }
+    }
 
     private fun read(i: Intent) {
         pkg = i.getStringExtra("pkg") ?: return finish()

@@ -1,11 +1,16 @@
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Intent
+import android.graphics.Insets
 import android.os.Bundle
 import android.os.PowerManager
+import android.view.View
+import android.view.WindowInsets
 import android.widget.EditText
+import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Kind
+import com.samisalah.zawiya.core.Session
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.ui.AskActivity
@@ -14,6 +19,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
@@ -54,6 +60,17 @@ class TypingTest : Phone() {
     @Test fun sideBySideItAsksAgain() {
         val c = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup(); assertEquals("com.whatsapp" to AskActivity.OPEN, AskActivity.up); val a = c.get(); val box = a.box(); a.type("Mari")
         c.pause(); shadowOf(a).setInMultiWindowMode(true); c.resume(); assertNull(AskActivity.up); c.pause().newIntent(ask("com.whatsapp")).resume(); settle(); assertSame(box, a.box()); assertEquals("Mari", a.box()!!.text.toString())
+    }
+
+    /** A long list of names above the box used to leave it under the keyboard. */
+    @Test fun theKeyboardDoesNotCoverTheName() {
+        for (i in 1..8) App.store.addSession(Engine.day(), Session(Kind.TEXT, "Friend $i", "com.whatsapp", App.now() - i * 60_000L, 60))
+        val a = Robolectric.buildActivity(AskActivity::class.java, ask("com.whatsapp")).setup().get(); settle(); val box = a.box()!!; val all = a.window.decorView; box.requestFocus()
+        fun bottom(v: View) = IntArray(2).let { v.getLocationInWindow(it); it[1] + v.height }
+        val keys = all.height * 2 / 5; assertTrue("it starts out under where the keyboard goes", bottom(box) > all.height - keys)
+        all.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, keys)).build()); settle(); settle()
+        val start = find(all) { it is TextView && it !is EditText && it.text.startsWith("Start") }!!
+        assertTrue("the name is above the keyboard", bottom(box) <= all.height - keys && bottom(box) - box.height >= 0); assertTrue("and so is Start", bottom(start) <= all.height - keys); shot(a, "typing_keyboard")
     }
 
     @Test fun anotherAppIsAnotherQuestion() {
