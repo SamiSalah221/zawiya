@@ -26,6 +26,7 @@ class SpellTest : Phone() {
         val at = (line.parent as ViewGroup).indexOfChild(line)
         val meaning = (line.parent as ViewGroup).getChildAt(at + 1) as TextView
         assertEquals("the meaning is still under it", sample.en, meaning.text.toString())
+        assertEquals("a screen reader hears the Arabic once", View.IMPORTANT_FOR_ACCESSIBILITY_NO, line.importantForAccessibility)
         shot(a, "spell_reading", 1.5f)
         a.press("Show how to say it"); assertFalse(App.prefs.spellOn); assertFalse(a.shows(said(sample.ar)))
         val copy = Copy.save(); App.prefs.spellOn = true; Copy.bring(copy); assertFalse("off stays off in a copy", App.prefs.spellOn)
@@ -51,6 +52,8 @@ class SpellTest : Phone() {
 
     @Test fun onTheClosedPhone() {
         at("2026-12-29T15:12")
-        assertTrue(said(Texts.onTime.ar) in texts(lockShot("spell_lock")))
+        val all = texts(lockShot("spell_lock"))
+        assertTrue(Texts.onTime.ar in all)
+        assertFalse("a quote is read, not recited", said(Texts.onTime.ar) in all)
     }
 }

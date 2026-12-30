@@ -23,10 +23,12 @@ fun recited(ar: String): Boolean = ar in RECITED
 /** How to say the Arabic just above, in the person's own letters. Nothing where it's off, or where it can't be worked out. */
 fun LinearLayout.spelled(ar: String, ink: Ink, top: Int = 6) {
     if (!App.prefs.spellOn) return
-    val s = Spell.say(ar, Words.lang) ?: return
+    // a line that can't be worked out is left out, and never takes the screen down with it
+    val s = runCatching { Spell.say(ar, Words.lang) }.getOrNull() ?: return
     put(context.spelling(s, ink), top)
 }
 
 private fun Context.spelling(s: String, ink: Ink): TextView = label(s, 15f, ink.soft) {
-    tag = SPELLED; textDirection = View.TEXT_DIRECTION_LTR; textLocale = Words.lang.locale
+    tag = SPELLED; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // the Arabic is read out already
+    textDirection = View.TEXT_DIRECTION_LTR; textLocale = Words.lang.locale
 }

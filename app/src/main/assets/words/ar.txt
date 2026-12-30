@@ -7065,5 +7065,5 @@ Show how to say it
 The Arabic written in your own letters, under it
 العربية مكتوبة بحروف لغتك تحت النص
 
-A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
-الحرف المكرر مثل aa يُمد. والنقطة تحت الحرف تعني أن مخرجه أعمق في الفم. و ‘ و ’ وقفتان قصيرتان في الحلق.
+A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.
+الحرف المكرر مثل aa يُمد. و ‘ و ’ وقفتان قصيرتان في الحلق.
