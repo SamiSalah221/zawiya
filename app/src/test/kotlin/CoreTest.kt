@@ -392,6 +392,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     reciteRules(File(args[0]).absoluteFile.parentFile.parentFile.resolve("../../../..").normalize())
     dayLevelRules()
     guideRules()
+    motionRules()
 
     println("$n checks passed")
 }

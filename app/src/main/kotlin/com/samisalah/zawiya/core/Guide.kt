@@ -13,15 +13,12 @@ class Said(val id: String, val chunks: List<Chunk>, val times: Int = 1)
 class Cited(val cite: String, val says: String, val unsure: Boolean = false)
 class GuideStep(val id: String, val title: String, val text: String, val differ: String, val said: List<Said>, val cited: List<Cited>)
 
-/** How the person in the picture is placed. */
-enum class Pose { STILL, OPEN, FOLD, BOW, DOWN, SIT, SALAM }
-
 /**
- * One thing to do. [step] is where its sources are in GuideText, [part] is what gets learned as one thing, and [rakah] is 0 outside
+ * One thing to do. [step] is where its sources are in GuideText and which moving picture it has in Motion, [part] is what gets learned as one thing, and [rakah] is 0 outside
  * the prayer. [loud] is set where something is recited.
  */
 data class Move(
-    val step: String, val part: String, val pose: Pose, val title: String, val text: String, val said: List<Said> = emptyList(),
+    val step: String, val part: String, val title: String, val text: String, val said: List<Said> = emptyList(),
     val rakah: Int = 0, val of: Int = 0, val loud: Boolean? = null,
 ) {
     val wudu: Boolean get() = step in Guide.WUDU || step == Guide.WHOLE_WUDU
@@ -44,19 +41,19 @@ object Guide {
     fun loud(p: Prayer, rakah: Int): Boolean = rakah <= 2 && (p == Prayer.FAJR || p == Prayer.MAGHRIB || p == Prayer.ISHA)
 
     private fun step(id: String): GuideStep = GuideText.steps.getValue(id)
-    private fun move(id: String, pose: Pose, part: String = id, said: List<Said> = step(id).said, title: String = step(id).title, text: String = step(id).text) =
-        Move(id, part, pose, title, text, said)
+    private fun move(id: String, part: String = id, said: List<Said> = step(id).said, title: String = step(id).title, text: String = step(id).text) =
+        Move(id, part, title, text, said)
 
     /** The cards for who the pictures show, "man" or "woman". Until that's said, what to wear is there for both. */
     fun cards(who: String): List<Move> = CARDS.filter { !(who == "man" && it == "clothes-women" || who == "woman" && it == "clothes-men") }
-        .map { move(it, Pose.STILL, said = emptyList()) }
+        .map { move(it, said = emptyList()) }
 
     /** The first day's short cards. */
-    fun first(): List<Move> = FIRST.map { move(it, Pose.STILL, said = emptyList()) }
+    fun first(): List<Move> = FIRST.map { move(it, said = emptyList()) }
 
     /** [help] is how much the whole of wudu has faded. Past the first it is one screen. */
-    fun wudu(help: Int = 1): List<Move> = if (help > 1) listOf(Move(WHOLE_WUDU, WHOLE_WUDU, Pose.STILL, "Make wudu", ""))
-        else WUDU.map { move(it, if (it == "after-wudu") Pose.FOLD else Pose.STILL) }
+    fun wudu(help: Int = 1): List<Move> = if (help > 1) listOf(Move(WHOLE_WUDU, WHOLE_WUDU, "Make wudu", ""))
+        else WUDU.map { move(it) }
 
     /** Every screen of one prayer in order. [notYet] puts the short words in the place of al-Fatihah. */
     fun prayer(p: Prayer, travelling: Boolean = false, notYet: Boolean = false): List<Move> {
@@ -65,29 +62,29 @@ object Guide {
         for (r in 1..n) {
             fun add(m: Move) { out += m.copy(rakah = r, of = n) }
             if (r == 1) {
-                add(move("p-intend", Pose.STILL)); add(move("p-open", Pose.OPEN)); add(move("p-hands", Pose.FOLD))
-                add(move("p-start", Pose.FOLD)); add(move("p-refuge", Pose.FOLD))
-            } else if (r == 2) add(move("p-second", Pose.STILL))
-            else add(move("p-second", Pose.STILL, said = takbir, title = "Stand up",
+                add(move("p-intend")); add(move("p-open")); add(move("p-hands"))
+                add(move("p-start")); add(move("p-refuge"))
+            } else if (r == 2) add(move("p-second"))
+            else add(move("p-second", said = takbir, title = "Stand up",
                 text = if (notYet) "Say Allahu akbar and stand." else "Say Allahu akbar and stand. This rakah has al-Fatihah alone."))
 
             val loud = loud(p, r)
-            if (notYet) add(move("p-not-yet", Pose.FOLD).copy(loud = loud))
+            if (notYet) add(move("p-not-yet").copy(loud = loud))
             else {
                 // the first rakah says bismillah just before, with seeking refuge. Later ones say it on its own, quietly
-                if (r > 1) add(move("p-refuge", Pose.FOLD, said = listOf(GuideText.bismillah), title = "Say bismillah", text = "").copy(loud = false))
-                add(move("p-fatihah", Pose.FOLD).copy(loud = loud))
-                add(move("p-amin", Pose.FOLD))
-                if (r <= 2) add(move("p-surah", Pose.FOLD).copy(loud = loud))
+                if (r > 1) add(move("p-refuge", said = listOf(GuideText.bismillah), title = "Say bismillah", text = "").copy(loud = false))
+                add(move("p-fatihah").copy(loud = loud))
+                add(move("p-amin"))
+                if (r <= 2) add(move("p-surah").copy(loud = loud))
             }
-            add(move("p-ruku", Pose.BOW)); add(move("p-rise", Pose.STILL)); add(move("p-sujud", Pose.DOWN))
-            add(move("p-between", Pose.SIT)); add(move("p-sujud-2", Pose.DOWN, part = "p-sujud"))
+            add(move("p-ruku")); add(move("p-rise")); add(move("p-sujud"))
+            add(move("p-between")); add(move("p-sujud-2", part = "p-sujud"))
 
-            if (r == 2 && n > 2) add(move("p-tashahhud", Pose.SIT, text = "After the second rakah, say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud only, then stand."))
+            if (r == 2 && n > 2) add(move("p-tashahhud", text = "After the second rakah, say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud only, then stand."))
             if (r == n) {
-                add(if (n == 2) move("p-tashahhud", Pose.SIT)
-                    else move("p-tashahhud", Pose.SIT, title = "The last sitting", text = "Say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud again."))
-                add(move("p-salawat", Pose.SIT)); add(move("p-dua", Pose.SIT)); add(move("p-salam", Pose.SALAM))
+                add(if (n == 2) move("p-tashahhud")
+                    else move("p-tashahhud", title = "The last sitting", text = "Say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger. Say the tashahhud again."))
+                add(move("p-salawat")); add(move("p-dua")); add(move("p-salam"))
             }
         }
         return out

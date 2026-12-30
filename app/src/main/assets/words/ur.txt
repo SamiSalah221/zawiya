@@ -9712,24 +9712,6 @@ The prayer guide
 A person standing
 کھڑا ہوا شخص
 
-A person raising both hands
-دونوں ہاتھ اٹھائے ہوئے شخص
-
-A person standing with hands folded
-ہاتھ باندھے کھڑا شخص
-
-A person bowing
-رکوع میں شخص
-
-A person prostrating
-سجدے میں شخص
-
-A person sitting
-بیٹھا ہوا شخص
-
-A person turning their head to give the salam
-سلام کے لیے سر پھیرتا ہوا شخص
-
 Learn to pray
 نماز سیکھیں
 
@@ -9996,3 +9978,75 @@ Yes, open by itself
 
 Keep it as it is
 جیسا ہے ویسا رہنے دیں
+
+Right
+دایاں
+
+Left
+بایاں
+
+Stop the picture
+تصویر روکیں
+
+Show it again
+دوبارہ دکھائیں
+
+Two hands under running water, rubbing palm on palm, then between the fingers
+بہتے پانی کے نیچے دو ہاتھ، پہلے ہتھیلی سے ہتھیلی، پھر انگلیوں کے درمیان ملتے ہوئے
+
+A hand brings water to the mouth and the water comes out again, then the same with the nose
+ہاتھ منہ تک پانی لے جاتا ہے اور پانی باہر آ جاتا ہے، پھر ناک کے ساتھ بھی یہی
+
+Two wet hands wash the face, from the hairline down to the chin and out to the ears
+دو گیلے ہاتھ چہرہ دھوتے ہیں، بالوں کی جڑ سے ٹھوڑی تک اور کانوں تک
+
+A hand washes the right arm from the fingertips to past the elbow, then the left arm the same way
+ہاتھ دایاں بازو انگلیوں کے سروں سے کہنی کے اوپر تک دھوتا ہے، پھر اسی طرح بایاں بازو
+
+Wet hands wipe the head once, from the front to the back and return, then the ears
+گیلے ہاتھ سر کا ایک بار مسح کرتے ہیں، آگے سے پیچھے اور واپس، پھر کان
+
+A hand washes the right foot, between the toes and up over the ankle, then the left foot the same way
+ہاتھ دایاں پاؤں دھوتا ہے، انگلیوں کے درمیان اور ٹخنے کے اوپر تک، پھر اسی طرح بایاں پاؤں
+
+The whole of wudu, one washing after the other
+پورا وضو، ایک کے بعد ایک عضو
+
+A person raises both hands to shoulder height
+ایک شخص دونوں ہاتھ کندھوں تک اٹھاتا ہے
+
+A person lowers their hands and puts the right one over the left
+ایک شخص ہاتھ نیچے لا کر دایاں ہاتھ بائیں پر رکھتا ہے
+
+A person standing with the right hand over the left
+دایاں ہاتھ بائیں پر رکھے کھڑا شخص
+
+A person bows until the back is flat, with hands on the knees
+ایک شخص رکوع میں جاتا ہے، پیٹھ سیدھی اور ہاتھ گھٹنوں پر
+
+A person comes up from bowing and stands straight
+ایک شخص رکوع سے اٹھ کر سیدھا کھڑا ہوتا ہے
+
+A person goes down until the forehead and nose, hands, knees and toes are on the floor
+ایک شخص سجدے میں جاتا ہے، یہاں تک کہ پیشانی اور ناک، ہاتھ، گھٹنے اور پاؤں کی انگلیاں زمین پر ہوں
+
+A person sits up from the floor, on the left foot, and rests
+ایک شخص سجدے سے اٹھ کر بائیں پاؤں پر بیٹھتا اور ٹھہرتا ہے
+
+A person goes down again to the same place
+ایک شخص دوبارہ اسی جگہ سجدے میں جاتا ہے
+
+A person stands up from the floor
+ایک شخص زمین سے اٹھ کر کھڑا ہوتا ہے
+
+A person sits up from the floor, rests both hands on the thighs, and raises the right index finger
+ایک شخص سجدے سے اٹھ کر بیٹھتا ہے، دونوں ہاتھ رانوں پر رکھتا ہے اور دائیں شہادت کی انگلی اٹھاتا ہے
+
+A person sitting with hands on the thighs
+رانوں پر ہاتھ رکھے بیٹھا شخص
+
+A person turns their head to the right, then to the left
+ایک شخص پہلے دائیں، پھر بائیں سر پھیرتا ہے
+
+A person standing still
+ساکت کھڑا شخص

@@ -247,9 +247,9 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         context.label(breakAtHyphens(it), 16f, ink.gold, MEDIUM) { textDirection = View.TEXT_DIRECTION_LTR; textLocale = Words.lang.locale; textAlignment = View.TEXT_ALIGNMENT_CENTER; tag = SPELLED }
     }
 
-    private fun art(m: Move, wet: String? = null): List<Bit> = listOf(Bit.Art {
+    private fun art(m: Move): List<Bit> = listOf(Bit.Art {
         val woman = when (m.step) { "clothes-women" -> true; "clothes-men" -> false; else -> App.prefs.guideWho == "woman" }
-        GuideFigure(context, m.pose, woman, wet)
+        GuideFigure(context, m.step, woman, sitting = m.rakah == 3)
     })
 
     private fun saying(s: Said, amount: Int): List<List<Bit>> {
@@ -272,7 +272,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         // a card that's shown is shown in full
         val own = if (run.revealed() || m.step in Guide.CARDS) Fade.FULL else help(if (m.wudu) Guide.WHOLE_WUDU else m.part)
         fun have() { if (m.wudu && run.moves.any { it.rakah > 0 } && run.moves.indexOfFirst { it.wudu } == run.at) out += listOf(listOf(choice("I already have wudu") { run.skipWudu(); draw() })) }
-        out += art(m, m.step.takeIf { m.wudu })
+        out += art(m)
         // right under the picture, so it's on the first short screen however much has faded
         if (run.at == 0) out += listOf(listOf(unread()))
         if (m.step == Guide.WHOLE_WUDU) {

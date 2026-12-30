@@ -9709,24 +9709,6 @@ Namaz rehberi
 A person standing
 Ayakta duran biri
 
-A person raising both hands
-İki elini kaldıran biri
-
-A person standing with hands folded
-Elleri bağlı ayakta duran biri
-
-A person bowing
-Rükûdaki biri
-
-A person prostrating
-Secdedeki biri
-
-A person sitting
-Oturan biri
-
-A person turning their head to give the salam
-Selam vermek için başını çeviren biri
-
 Learn to pray
 Namaz kılmayı öğren
 
@@ -9993,3 +9975,75 @@ Evet, kendiliğinden açılsın
 
 Keep it as it is
 Olduğu gibi kalsın
+
+Right
+Sağ
+
+Left
+Sol
+
+Stop the picture
+Resmi durdur
+
+Show it again
+Yeniden göster
+
+Two hands under running water, rubbing palm on palm, then between the fingers
+Akan suyun altında iki el; önce avuç avuca, sonra parmak araları ovuluyor
+
+A hand brings water to the mouth and the water comes out again, then the same with the nose
+Bir el ağza su götürüyor, su geri çıkıyor; sonra aynısı burunla
+
+Two wet hands wash the face, from the hairline down to the chin and out to the ears
+İki ıslak el yüzü yıkıyor: saç çizgisinden çeneye, sonra kulaklara doğru
+
+A hand washes the right arm from the fingertips to past the elbow, then the left arm the same way
+Bir el sağ kolu parmak uçlarından dirseği geçene kadar yıkıyor, sonra sol kolu aynı şekilde
+
+Wet hands wipe the head once, from the front to the back and return, then the ears
+Islak eller başı bir kez önden arkaya meshedip geri dönüyor, sonra kulaklar
+
+A hand washes the right foot, between the toes and up over the ankle, then the left foot the same way
+Bir el sağ ayağı parmak araları ve bileğin üstüne kadar yıkıyor, sonra sol ayağı aynı şekilde
+
+The whole of wudu, one washing after the other
+Abdestin tamamı, sırayla
+
+A person raises both hands to shoulder height
+Biri iki elini omuz hizasına kaldırıyor
+
+A person lowers their hands and puts the right one over the left
+Biri ellerini indirip sağ elini sol elinin üstüne koyuyor
+
+A person standing with the right hand over the left
+Sağ eli sol elinin üstünde, ayakta duran biri
+
+A person bows until the back is flat, with hands on the knees
+Biri sırtı düz olana kadar eğiliyor, elleri dizlerinde
+
+A person comes up from bowing and stands straight
+Biri rükûdan kalkıp dimdik duruyor
+
+A person goes down until the forehead and nose, hands, knees and toes are on the floor
+Biri alnı ve burnu, elleri, dizleri ve ayak parmakları yere değene kadar iniyor
+
+A person sits up from the floor, on the left foot, and rests
+Biri secdeden kalkıp sol ayağının üstüne oturuyor ve duruyor
+
+A person goes down again to the same place
+Biri aynı yere yeniden secde ediyor
+
+A person stands up from the floor
+Biri yerden ayağa kalkıyor
+
+A person sits up from the floor, rests both hands on the thighs, and raises the right index finger
+Biri secdeden kalkıp oturuyor, ellerini uyluklarına koyuyor ve sağ işaret parmağını kaldırıyor
+
+A person sitting with hands on the thighs
+Elleri uyluklarında oturan biri
+
+A person turns their head to the right, then to the left
+Biri başını önce sağa, sonra sola çeviriyor
+
+A person standing still
+Kıpırdamadan ayakta duran biri

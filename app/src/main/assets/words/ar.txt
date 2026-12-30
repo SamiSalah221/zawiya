@@ -8763,24 +8763,6 @@ The prayer guide
 A person standing
 شخص قائم
 
-A person raising both hands
-شخص يرفع يديه
-
-A person standing with hands folded
-شخص قائم واضعًا يمينه على شماله
-
-A person bowing
-شخص راكع
-
-A person prostrating
-شخص ساجد
-
-A person sitting
-شخص جالس
-
-A person turning their head to give the salam
-شخص يلتفت للتسليم
-
 Learn to pray
 تعلّم الصلاة
 
@@ -9047,3 +9029,75 @@ Yes, open by itself
 
 Keep it as it is
 أبقِه كما هو
+
+Right
+اليمين
+
+Left
+اليسار
+
+Stop the picture
+أوقف الصورة
+
+Show it again
+أعد العرض
+
+Two hands under running water, rubbing palm on palm, then between the fingers
+يدان تحت ماء جارٍ، تدلك الكف الكف، ثم ما بين الأصابع
+
+A hand brings water to the mouth and the water comes out again, then the same with the nose
+يد ترفع الماء إلى الفم ثم يخرج الماء، ثم كذلك الأنف
+
+Two wet hands wash the face, from the hairline down to the chin and out to the ears
+يدان مبللتان تغسلان الوجه من منبت الشعر إلى الذقن، ثم إلى الأذنين
+
+A hand washes the right arm from the fingertips to past the elbow, then the left arm the same way
+يد تغسل الذراع اليمنى من أطراف الأصابع إلى ما فوق المرفق، ثم اليسرى كذلك
+
+Wet hands wipe the head once, from the front to the back and return, then the ears
+يدان مبللتان تمسحان الرأس مرة من مقدمه إلى مؤخره ثم تعودان، ثم الأذنين
+
+A hand washes the right foot, between the toes and up over the ankle, then the left foot the same way
+يد تغسل القدم اليمنى، بين الأصابع وإلى ما فوق الكعب، ثم اليسرى كذلك
+
+The whole of wudu, one washing after the other
+الوضوء كاملًا، عضوًا بعد عضو
+
+A person raises both hands to shoulder height
+شخص يرفع يديه حذو منكبيه
+
+A person lowers their hands and puts the right one over the left
+شخص يخفض يديه ويضع اليمنى على اليسرى
+
+A person standing with the right hand over the left
+شخص قائم ويده اليمنى على اليسرى
+
+A person bows until the back is flat, with hands on the knees
+شخص يركع حتى يستوي ظهره ويداه على ركبتيه
+
+A person comes up from bowing and stands straight
+شخص يرفع من الركوع ويعتدل قائمًا
+
+A person goes down until the forehead and nose, hands, knees and toes are on the floor
+شخص يسجد حتى تكون الجبهة والأنف واليدان والركبتان وأطراف القدمين على الأرض
+
+A person sits up from the floor, on the left foot, and rests
+شخص يرفع من السجود ويجلس على قدمه اليسرى ويطمئن
+
+A person goes down again to the same place
+شخص يسجد مرة أخرى في الموضع نفسه
+
+A person stands up from the floor
+شخص يقوم من الأرض
+
+A person sits up from the floor, rests both hands on the thighs, and raises the right index finger
+شخص يرفع من السجود ويجلس، ويضع يديه على فخذيه، ويرفع سبابته اليمنى
+
+A person sitting with hands on the thighs
+شخص جالس ويداه على فخذيه
+
+A person turns their head to the right, then to the left
+شخص يلتفت برأسه إلى اليمين ثم إلى اليسار
+
+A person standing still
+شخص قائم ساكن

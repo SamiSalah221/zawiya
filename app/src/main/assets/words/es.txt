@@ -9712,24 +9712,6 @@ La guía de la oración
 A person standing
 Una persona de pie
 
-A person raising both hands
-Una persona levantando las dos manos
-
-A person standing with hands folded
-Una persona de pie con las manos cruzadas
-
-A person bowing
-Una persona inclinada
-
-A person prostrating
-Una persona postrada
-
-A person sitting
-Una persona sentada
-
-A person turning their head to give the salam
-Una persona girando la cabeza para dar el salam
-
 Learn to pray
 Aprende a rezar
 
@@ -9996,3 +9978,75 @@ Sí, que se abra por sí solo
 
 Keep it as it is
 Dejarlo como está
+
+Right
+Derecha
+
+Left
+Izquierda
+
+Stop the picture
+Detener la imagen
+
+Show it again
+Mostrar otra vez
+
+Two hands under running water, rubbing palm on palm, then between the fingers
+Dos manos bajo el agua, frotando palma con palma y luego entre los dedos
+
+A hand brings water to the mouth and the water comes out again, then the same with the nose
+Una mano lleva agua a la boca y el agua vuelve a salir, luego lo mismo con la nariz
+
+Two wet hands wash the face, from the hairline down to the chin and out to the ears
+Dos manos mojadas lavan la cara, desde el nacimiento del pelo hasta la barbilla y hacia las orejas
+
+A hand washes the right arm from the fingertips to past the elbow, then the left arm the same way
+Una mano lava el brazo derecho desde las puntas de los dedos hasta pasar el codo, luego el izquierdo igual
+
+Wet hands wipe the head once, from the front to the back and return, then the ears
+Las manos mojadas pasan por la cabeza una vez, de delante hacia atrás y de vuelta, luego las orejas
+
+A hand washes the right foot, between the toes and up over the ankle, then the left foot the same way
+Una mano lava el pie derecho, entre los dedos y por encima del tobillo, luego el izquierdo igual
+
+The whole of wudu, one washing after the other
+El wudu completo, un lavado tras otro
+
+A person raises both hands to shoulder height
+Una persona levanta las dos manos a la altura de los hombros
+
+A person lowers their hands and puts the right one over the left
+Una persona baja las manos y pone la derecha sobre la izquierda
+
+A person standing with the right hand over the left
+Una persona de pie con la mano derecha sobre la izquierda
+
+A person bows until the back is flat, with hands on the knees
+Una persona se inclina hasta tener la espalda recta, con las manos en las rodillas
+
+A person comes up from bowing and stands straight
+Una persona se levanta de la inclinación y queda de pie, recta
+
+A person goes down until the forehead and nose, hands, knees and toes are on the floor
+Una persona baja hasta tener la frente y la nariz, las manos, las rodillas y los dedos de los pies en el suelo
+
+A person sits up from the floor, on the left foot, and rests
+Una persona se incorpora del suelo, se sienta sobre el pie izquierdo y descansa
+
+A person goes down again to the same place
+Una persona baja otra vez al mismo lugar
+
+A person stands up from the floor
+Una persona se pone de pie desde el suelo
+
+A person sits up from the floor, rests both hands on the thighs, and raises the right index finger
+Una persona se sienta, apoya las dos manos en los muslos y levanta el índice derecho
+
+A person sitting with hands on the thighs
+Una persona sentada con las manos en los muslos
+
+A person turns their head to the right, then to the left
+Una persona gira la cabeza a la derecha y luego a la izquierda
+
+A person standing still
+Una persona de pie, quieta

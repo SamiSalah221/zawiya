@@ -9381,24 +9381,6 @@ When you open one of them
 A person standing
 کسی که ایستاده
 
-A person raising both hands
-کسی که هر دو دست را بالا برده
-
-A person standing with hands folded
-کسی که با دست‌های بسته ایستاده
-
-A person bowing
-کسی در رکوع
-
-A person prostrating
-کسی در سجده
-
-A person sitting
-کسی که نشسته
-
-A person turning their head to give the salam
-کسی که برای سلام سرش را می‌چرخاند
-
 Learn to pray
 نماز خواندن را یاد بگیر
 
@@ -10016,3 +9998,75 @@ Yes, open by itself
 
 Keep it as it is
 همین‌طور که هست بماند
+
+Right
+راست
+
+Left
+چپ
+
+Stop the picture
+تصویر را نگه دار
+
+Show it again
+دوباره نشان بده
+
+Two hands under running water, rubbing palm on palm, then between the fingers
+دو دست زیر آب روان، اول کف بر کف، بعد لای انگشتان
+
+A hand brings water to the mouth and the water comes out again, then the same with the nose
+دستی آب را به دهان می‌برد و آب بیرون می‌آید، بعد همین کار با بینی
+
+Two wet hands wash the face, from the hairline down to the chin and out to the ears
+دو دست خیس صورت را می‌شویند، از رستنگاه مو تا چانه و تا گوش‌ها
+
+A hand washes the right arm from the fingertips to past the elbow, then the left arm the same way
+دستی دست راست را از نوک انگشتان تا بالاتر از آرنج می‌شوید، بعد دست چپ را به همین شکل
+
+Wet hands wipe the head once, from the front to the back and return, then the ears
+دست‌های خیس یک بار سر را از جلو به عقب مسح می‌کنند و برمی‌گردند، بعد گوش‌ها
+
+A hand washes the right foot, between the toes and up over the ankle, then the left foot the same way
+دستی پای راست را می‌شوید، لای انگشتان و تا بالای قوزک، بعد پای چپ را به همین شکل
+
+The whole of wudu, one washing after the other
+همهٔ وضو، یکی پس از دیگری
+
+A person raises both hands to shoulder height
+کسی هر دو دست را تا شانه بالا می‌برد
+
+A person lowers their hands and puts the right one over the left
+کسی دست‌ها را پایین می‌آورد و دست راست را روی چپ می‌گذارد
+
+A person standing with the right hand over the left
+کسی که ایستاده و دست راستش روی چپ است
+
+A person bows until the back is flat, with hands on the knees
+کسی خم می‌شود تا پشتش صاف شود، دست‌ها روی زانو
+
+A person comes up from bowing and stands straight
+کسی از رکوع برمی‌خیزد و راست می‌ایستد
+
+A person goes down until the forehead and nose, hands, knees and toes are on the floor
+کسی به سجده می‌رود تا پیشانی و بینی، دست‌ها، زانوها و انگشتان پا روی زمین باشد
+
+A person sits up from the floor, on the left foot, and rests
+کسی از سجده برمی‌خیزد، روی پای چپ می‌نشیند و آرام می‌گیرد
+
+A person goes down again to the same place
+کسی دوباره به همان جا سجده می‌کند
+
+A person stands up from the floor
+کسی از زمین برمی‌خیزد و می‌ایستد
+
+A person sits up from the floor, rests both hands on the thighs, and raises the right index finger
+کسی از سجده برمی‌خیزد و می‌نشیند، دست‌ها را روی ران‌ها می‌گذارد و انگشت اشارهٔ راست را بالا می‌برد
+
+A person sitting with hands on the thighs
+کسی که نشسته و دست‌هایش روی ران‌هاست
+
+A person turns their head to the right, then to the left
+کسی سرش را به راست و بعد به چپ می‌چرخاند
+
+A person standing still
+کسی که آرام ایستاده
