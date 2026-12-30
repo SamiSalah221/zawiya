@@ -8731,9 +8731,6 @@ Apps que se abren aun con el teléfono cerrado.
 Keep the list short.
 Que la lista sea corta.
 
-Turn this on for days you don’t pray, and nothing closes.
-Actívalo en los días en que no rezas y nada se cerrará.
-
 Turn it off when you pray again.
 Desactívalo cuando vuelvas a rezar.
 
@@ -9195,3 +9192,18 @@ Te muestra tu primera línea. Las que aprendes vuelven otros días para que no s
 
 It plays sound when you tap Listen.
 Suena cuando tocas Escuchar.
+
+For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
+Para los días en que no rezas. Actívalo y luego activa «No rezo estos días».
+
+Beside them, if you like
+Junto a ellas, si quieres
+
+Extra prayers. They are not one of the five.
+Oraciones voluntarias. No son de las cinco.
+
+Short words to say, with their source
+Palabras breves para decir, con su fuente
+
+Nothing changes until you switch on “I’m not praying these days”.
+Nada cambia hasta que actives «No rezo estos días».

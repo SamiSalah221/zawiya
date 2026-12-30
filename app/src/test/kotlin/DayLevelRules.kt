@@ -63,6 +63,11 @@ fun dayLevelRules() {
     eq(Offers.next(facts, Memory())?.change is Change.Remind, true, "the rules would offer a reminder")
     eq(Offers.next(facts, DayLevels.noReminders(Memory(), today))?.change is Change.Remind, false, "which isn't built, so it never shows")
 
+    // level 3's day is the prayers and what's beside them, until something else of theirs belongs there
+    fun beside(level: Int = 3, old: Boolean = false, opened: Set<String> = setOf("witr", "after"), stored: Set<String> = setOf("lat"), things: Boolean = false) = DayLevels.beside(level, old, opened, stored, things)
+    eq(listOf(beside(), beside(level = 2), beside(level = 4), beside(level = 0)), listOf(true, false, false, false), "level 3 only")
+    eq(listOf(beside(old = true), beside(things = true), beside(stored = setOf("minimums")), beside(opened = setOf("quran")), beside(opened = setOf("sleep"))), listOf(false, false, false, false, false), "whatever is theirs keeps the whole day")
+
     // a yes is only offered when it can be taken up as things are
     fun offered(sunnahOn: Boolean = true, adhkar: String = "zawiya", on: Set<String> = emptySet()): List<String> {
         val good = (1..14).map { PastDay(today.minusDays(it.toLong()), Prayer.entries.associateWith { "mosque" }) }

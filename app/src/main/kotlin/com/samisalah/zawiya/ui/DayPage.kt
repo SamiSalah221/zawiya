@@ -215,9 +215,8 @@ internal class DayPage(private val a: MainActivity) {
             val rows = ArrayList<Pair<Long, () -> View>>()
             for (e in plan.entries) if (shape.band(e.s.coerceAtLeast(sp.s.takeIf { b == Band.FAJR } ?: e.s)) == b) entry(e, l)?.let { rows += e.s to it }
             val shown = plan.entries.mapNotNull { it.item }.toSet()
-            // sunnah prayers stay off the day while someone isn't praying
-            val sunnahs = App.prefs.sunnahOn && !(Engine.resting && !d.isBefore(Engine.currentDay(now)))
-            if (sunnahs) Prophetic.rows(shape, App.prefs.fridayOn && App.prefs.shows("friday"), App.prefs.backHome == d.toString()).filter { it.band == b && it.id !in shown && App.prefs.shows(DayLevels.row(it.id)) && (it.id != "s-sit" || App.prefs.adhkar != "none") }.forEach { x -> rows += x.at to { sunnah(x, l) } }
+            val sunnahs = sunnahsOn()
+            sunnahRows().filter { it.band == b && it.id !in shown }.forEach { x -> rows += x.at to { sunnah(x, l) } }
             if (d.isEqual(Engine.currentDay(now)) || !live) plan.suggestions.filter { shape.band(it.s) == b && !(Engine.resting && it.item.id == "duha") }.forEach { g -> rows += g.s to { suggestion(g, l) } }
             if (sunnahs && App.prefs.shows("sunnah") && b == Band.MORNING) Prophetic.rests(shape).forEach { (t, s) -> rows += t to { label(s, 13.5f, l.soft) { pad(0, dp(2), 0, dp(2)) } } }
             rows.sortedBy { it.first }.forEachIndexed { i, (_, f) -> put(f(), if (i == 0) 11 else 8) }
@@ -226,6 +225,19 @@ internal class DayPage(private val a: MainActivity) {
             if (cur && Levelled.wudu && !Engine.resting) put(wudu(l), 4)
         }
         page.put(v); v
+    }
+
+    // sunnah prayers stay off the day while someone isn't praying
+    private fun sunnahsOn() = App.prefs.sunnahOn && !(Engine.resting && !d.isBefore(Engine.currentDay(now)))
+
+    private fun sunnahRows(): List<Sunnah> = if (!sunnahsOn()) emptyList() else
+        Prophetic.rows(shape, App.prefs.fridayOn && App.prefs.shows("friday"), App.prefs.backHome == d.toString()).filter { App.prefs.shows(DayLevels.row(it.id)) && (it.id != "s-sit" || App.prefs.adhkar != "none") }
+
+    /** The day's sunnahs as rows to tick, and Friday's two readings, for the day that starts from the five prayers. */
+    fun extras(): List<View> {
+        val l = looks.getValue(Band.ISHA)
+        val friday = plan.entries.filter { it.item == "kahf" || it.item == "salawat" }.mapNotNull { entry(it, l) }.map { it() }
+        return sunnahRows().map { sunnah(it, l) } + friday
     }
 
     /** What comes next, big enough to read from across the desk. */

@@ -8731,9 +8731,6 @@ Apps that open even while your phone is closed.
 Keep the list short.
 فہرست مختصر رکھیں۔
 
-Turn this on for days you don’t pray, and nothing closes.
-جن دنوں آپ نماز نہ پڑھیں، اسے آن کریں اور کچھ بند نہیں ہوگا۔
-
 Turn it off when you pray again.
 جب دوبارہ نماز شروع کریں تو بند کر دیں۔
 
@@ -9195,3 +9192,18 @@ It shows your first line. Lines you learn come back on later days so they stay w
 
 It plays sound when you tap Listen.
 سنیں پر ٹیپ کرنے سے آواز چلتی ہے۔
+
+For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
+ان دنوں کے لیے جب آپ نماز نہ پڑھیں۔ اسے آن کریں، پھر ”ان دنوں میری نماز نہیں ہے“ آن کریں۔
+
+Beside them, if you like
+چاہیں تو ان کے ساتھ
+
+Extra prayers. They are not one of the five.
+اضافی نمازیں۔ یہ پانچ میں سے نہیں۔
+
+Short words to say, with their source
+کہنے کے لیے مختصر کلمات، حوالے کے ساتھ
+
+Nothing changes until you switch on “I’m not praying these days”.
+جب تک آپ ”ان دنوں میری نماز نہیں ہے“ آن نہ کریں، کچھ نہیں بدلتا۔

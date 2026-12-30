@@ -22,7 +22,7 @@ object Explains {
         add("try", "Closes your phone for 10 seconds, so you see what it does.", "It opens by itself, and nothing counts.", ACCESS)
         add("tools", "Says which app is your Quran, maps and clock, so those stay open.", "Pick each one once.")
         add("extras", "Apps that open even while your phone is closed.", "Keep the list short.")
-        add("rest", "Turn this on for days you don’t pray, and nothing closes.", "Turn it off when you pray again.")
+        add("rest", "For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.", "Turn it off when you pray again.")
         add("adhan", "Tells you when each prayer starts.", "It uses your phone’s usual sound until you pick an adhan.", NOTES)
         add("setup", "Lists what Zawiya still needs from your phone.", "Do them one at a time.")
         add("language", "Choose what’s easy to read.", "The whole app changes.")
