@@ -31,6 +31,7 @@ object Levels {
         always("data", "Your data"); always("about", "About Zawiya"); always("feedback", "Suggestions")
 
         add(Stage.NEW, "day", "Your day"); add(Stage.NEW, "qibla", "Qibla")
+        add(Stage.NEW, "spelling", "How to say it", "reading"); add(Stage.NEW, "elsewhere", "Already at a masjid", "masjid")
 
         add(Stage.ON_TIME, "strict", "Strict mode", "lock"); add(Stage.ON_TIME, "closed", "What stays closed", "lock")
         add(Stage.FULL, "lockins", "Lock-ins", "lock"); add(Stage.FULL, "focus", "Work on one thing", "lock")

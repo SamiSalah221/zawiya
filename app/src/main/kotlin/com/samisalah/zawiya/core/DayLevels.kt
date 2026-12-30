@@ -22,7 +22,7 @@ object DayLevels {
     val HABITS = listOf("adhkar-am", "tilawah")
 
     /** Someone who used Zawiya before there were levels. They're asked once, and nothing is taken from them. */
-    fun old(level: Int, stored: Map<String, Any?>, prayed: Boolean): Boolean =
+    fun usedBeforeLevels(level: Int, stored: Map<String, Any?>, prayed: Boolean): Boolean =
         level == 0 && (prayed || "lat" in stored || "lockWas" in stored || stored["masajid"].let { it is String && it != "[]" })
 
     private val SUNNAHS: List<String> get() = Levels.all.filter { "sunnah" in it.needs }.map { it.id }
@@ -39,6 +39,7 @@ object DayLevels {
         if (yes("ramadanOn")) out += "ramadan"
         if (yes("sunnahOn")) { out += "sunnah"; out += SUNNAHS }
         if (yes("wuduOn")) out += "wudu"
+        if (yes("spellOn")) out += "spelling"
         if (full("feeds") || full("chats")) { out += "ask"; out += "report" }
         if ((prefs["adhkar"] ?: "none") != "none") { out += "adhkar"; if (yes("afterOn")) out += "after" }
         if (yes("duasOn") || yes("countOn")) out += "atmasjid"

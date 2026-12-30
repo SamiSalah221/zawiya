@@ -17,7 +17,10 @@ object Copy {
         val o = JSONObject(text)
         require(o.optInt("zawiyaCopy") == 1) { "Not a Zawiya copy" }
         val was = Closing.how(); App.store.restore(o.getJSONObject("data")); App.prefs.restore(o.getJSONObject("prefs")); Closing.restored(was)
-        Apps.forget(); Calendars.forget(); Calendars.refresh(true); Beat.schedule(App.app)
+        Apps.forget(); Calendars.forget()
+        // a copy from before there were levels is someone who was here already, on a new phone too
+        LevelStart.settle(App.app)
+        Calendars.refresh(true); Beat.schedule(App.app)
     }
 
     private val T = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC)

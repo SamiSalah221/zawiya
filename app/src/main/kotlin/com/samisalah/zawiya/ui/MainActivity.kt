@@ -215,7 +215,7 @@ class MainActivity : Activity() {
                 val dx = (e.x - downX) * if (RTL) -1 else 1; val dy = e.y - downY; val edge = dp(36)
                 if (!sheets.showing && Math.abs(dx) > dp(110) && Math.abs(dx) > Math.abs(dy) * 2.4f && downX > edge && downX < frame.width - edge) {
                     val c = MotionEvent.obtain(e).apply { action = MotionEvent.ACTION_CANCEL }; super.dispatchTouchEvent(c); c.recycle()
-                    if (rooms.isNotEmpty()) { if (dx > 0) back() } else val order = if (App.prefs.shows("report")) ORDER else ORDER - PHONE; order.getOrNull(order.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go)
+                    if (rooms.isNotEmpty()) { if (dx > 0) back() } else { val order = if (App.prefs.shows("report")) ORDER else ORDER - PHONE; order.getOrNull(order.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go) }
                     return true
                 }
             }

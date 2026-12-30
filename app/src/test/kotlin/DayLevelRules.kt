@@ -8,9 +8,9 @@ fun dayLevelRules() {
         check(x.what.isNotEmpty() && x.next.isNotEmpty()) { "${f.id} needs what it does and what happens next" }
     }
 
-    eq(DayLevels.old(0, emptyMap(), false), false, "a new phone")
-    eq(listOf(mapOf("lat" to "33.4"), mapOf("lockWas" to false), mapOf("masajid" to "[{}]")).map { DayLevels.old(0, it, false) }, listOf(true, true, true), "placed or locked before")
-    eq(DayLevels.old(0, emptyMap(), true), true, "a saved prayer"); eq(DayLevels.old(2, mapOf("lat" to "1"), true), false, "a level was picked")
+    eq(DayLevels.usedBeforeLevels(0, emptyMap(), false), false, "a new phone")
+    eq(listOf(mapOf("lat" to "33.4"), mapOf("lockWas" to false), mapOf("masajid" to "[{}]")).map { DayLevels.usedBeforeLevels(0, it, false) }, listOf(true, true, true), "placed or locked before")
+    eq(DayLevels.usedBeforeLevels(0, emptyMap(), true), true, "a saved prayer"); eq(DayLevels.usedBeforeLevels(2, mapOf("lat" to "1"), true), false, "a level was picked")
 
     // someone on 0.5.3 with a mix: a few things turned on, a few off, most never touched
     val mine = mapOf<String, Any?>("lat" to "33.4", "lockWas" to true, "fridayOn" to true, "nudges" to false, "momentsOn" to true, "quietOn" to true,

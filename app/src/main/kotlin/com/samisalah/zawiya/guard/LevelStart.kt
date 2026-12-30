@@ -28,7 +28,7 @@ object LevelStart {
     fun settle(c: Context) {
         if (p.hadBefore != null) return
         runCatching {
-            val old = DayLevels.old(p.level, p.stored, App.store.prayers("0000").values.any { it.doneAt != null })
+            val old = DayLevels.usedBeforeLevels(p.level, p.stored, App.store.prayers("0000").values.any { it.doneAt != null })
             if (old) {
                 p.freeze(DayLevels.DEFAULTS)
                 if ("minimums" !in p.stored) p.minimums = DayLevels.HABITS.mapNotNull(Library::get)

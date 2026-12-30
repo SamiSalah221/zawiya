@@ -1,16 +1,19 @@
 import android.app.NotificationManager
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.DayLevels
 import com.samisalah.zawiya.core.Explains
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Levels
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Stage
 import com.samisalah.zawiya.guard.Beat
+import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.LevelStart
 import com.samisalah.zawiya.guard.Notes
 import com.samisalah.zawiya.ui.MainActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
@@ -56,6 +59,20 @@ class DayLevelTest : Phone() {
 
     @Test fun neverOverAPrayer() {
         old(); at("2026-12-29T15:20"); assertFalse(main().shows("Pick what fits you")); assertEquals(0, p.levelAsks)
+    }
+
+    @Test fun anOldCopyOnANewPhone() {
+        p.lockWas = true; p.momentsOn = true; p.nudges = false
+        // a copy as 0.5.3 saved it: nothing about levels, and only the settings someone had touched
+        val written = DayLevels.DEFAULTS.keys - "nudges" + "minimums"
+        val o = JSONObject(Copy.save()); val prefs = o.getJSONObject("prefs")
+        for (k in written + listOf("hadBefore", "level", "opened", "explained", "levelAsks", "levelAskedAt")) prefs.remove(k)
+        p.hadBefore = false
+        Copy.bring(o.toString())
+        assertEquals(true, p.hadBefore); assertEquals(0, p.level); assertFalse(p.nudges)
+        assertEquals("today’s defaults are written down", emptyList<String>(), written.filter { it !in p.stored })
+        assertEquals(emptyList<String>(), mine.filter { it != "stand" && it != "closed" && it !in p.opened })
+        assertTrue(main().shows("Pick what fits you"))
     }
 
     @Test fun newAtLevelOne() {

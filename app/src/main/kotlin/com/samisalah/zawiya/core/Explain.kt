@@ -52,6 +52,9 @@ object Explains {
         add("report", "Shows where your phone time went. Only you can see it.", "It fills as you use your phone.", ACCESS)
         add("nights", "A star for each day, so you see yourself being steady.", "Today’s star starts with your next prayer.")
 
+        add("spelling", "Writes the Arabic in your own letters, under it, so you can say it.", "You can turn it off under Reading size.")
+        add("elsewhere", "For a masjid you haven’t saved. Zawiya takes your word and opens your phone.", "After you pray, it asks once if you want to save it.")
+
         add("adhkar", "Words to say after prayer, morning and night, with counters and where each is from.", "Tap a card to count.")
         add("after", "Brings up the adhkar once you’ve prayed.", "Tap Not now any time.", NOTES)
         add("dhikr", "One short dhikr now and then, with no sound.", "The first one comes in a few hours.", NOTES)
