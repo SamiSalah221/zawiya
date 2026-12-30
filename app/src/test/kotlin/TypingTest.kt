@@ -97,4 +97,11 @@ class TypingTest : Phone() {
         assertNull("it's on the screen", asked()); assertNotNull("a different question still comes", asked(AskActivity.SCROLLING))
         c.pause(); assertNotNull("he went back to the app without answering", asked())
     }
+
+    @Test fun aRedrawLeavesTheBarToTheKeyboard() {
+        val a = main(); assertEquals(View.VISIBLE, a.bar.visibility)
+        a.bar.visibility = View.GONE   // what the keyboard coming up does
+        a.draw(true); assertEquals("still out of the way", View.GONE, a.bar.visibility)
+        a.open("guide wudu"); a.back(); assertEquals("back once the guide closes", View.VISIBLE, a.bar.visibility)
+    }
 }

@@ -154,6 +154,8 @@ class MainActivity : Activity() {
     // ---- moving around ----
 
     internal fun cover(v: GuideView?) {
+        // every redraw comes by here, and with no guide open the bar is setup's and the keyboard's to hide
+        if (v == null && cover == null) return
         cover?.let(frame::removeView); cover = v
         val under = if (v == null) View.VISIBLE else View.INVISIBLE
         scroll.visibility = under; bar.visibility = under

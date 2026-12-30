@@ -136,8 +136,11 @@ internal class LevelPage(private val a: MainActivity) {
                 put(row {
                     minimumHeight = dp(56); isClickable = true; isFocusable = true; background = press(); contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), sub)
                     setOnClickListener { dayPage.prayerSheet(x) }
-                    put(col { put(label(x.label, 18f, ink.text, BOLD)); if (sub.isNotEmpty()) put(label(sub, 14f, ink.soft), 1) }, 0, 0, WRAP, 1f)
-                    put(label(mark, 14.5f, if (x.key == present?.key) ink.gold else ink.soft), 10, WRAP)
+                    val time = label(mark, 14.5f, if (x.key == present?.key) ink.gold else ink.soft)
+                    // with large text, side by side cuts words in the middle
+                    val under = resources.configuration.fontScale > 1.5f
+                    put(col { put(label(x.label, 18f, ink.text, BOLD)); if (sub.isNotEmpty()) put(label(sub, 14f, ink.soft), 1); if (under) { put(time, 1); pad(0, dp(8), 0, dp(8)) } }, 0, 0, WRAP, 1f)
+                    if (!under) put(time, 10, WRAP)
                 })
             }
         }
