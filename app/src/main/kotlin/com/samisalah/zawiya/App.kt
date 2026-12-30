@@ -15,6 +15,7 @@ import com.samisalah.zawiya.data.Store
 import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.LevelStart
 import com.samisalah.zawiya.guard.Notes
 import com.samisalah.zawiya.ui.NextWidget
 
@@ -26,6 +27,7 @@ class App : Application() {
         store = Store(this)
         speak()
         prefs.settle { Engine.shipped.firstOrNull()?.first }
+        LevelStart.settle(this)
         if (prefs.startedAt == 0L) prefs.startedAt = now()
         named = Words.lang; Notes.channels(this)
         AtMasjid.wake(this)

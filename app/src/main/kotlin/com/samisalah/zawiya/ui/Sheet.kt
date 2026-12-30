@@ -100,19 +100,27 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
 class BottomBar(private val a: Activity, private val places: List<Triple<String, String, Int>>, private val go: (String) -> Unit, private val add: () -> Unit) : FrameLayout(a) {
     private val cells = HashMap<String, Pair<android.widget.ImageView, android.widget.TextView>>()
     private val row = a.row { gravity = Gravity.TOP }
+    private val gap = View(a)
+    private val door: View = PlusDoor(a)
+
+    /** A place or the doorway that has nothing behind it for this person steps out of the way. */
+    fun only(without: Set<String>, plus: Boolean) {
+        cells.forEach { (id, v) -> (v.second.parent as View).visibility = if (id in without) View.GONE else View.VISIBLE }
+        gap.visibility = if (plus) View.VISIBLE else View.GONE; door.visibility = gap.visibility
+    }
 
     init {
         clipChildren = false; clipToPadding = false
         addView(View(a).apply { setBackgroundColor(Night.line) }, LayoutParams(FILL, a.dp(1)).apply { topMargin = a.dp(22) })
         addView(row.apply { setBackgroundColor(Color.TRANSPARENT) }, LayoutParams(FILL, a.dp(64)).apply { topMargin = a.dp(24) })
         places.forEachIndexed { i, (id, name, icon) ->
-            if (i == 2) row.put(View(a), 0, 0, FILL, 1f)
+            if (i == 2) row.put(gap, 0, 0, FILL, 1f)
             val im = a.icon(icon, Night.soft) as android.widget.ImageView
             val tx = a.label(name, 12.5f, Night.soft) { gravity = Gravity.CENTER; snug() }
             cells[id] = im to tx
             row.put(a.col { gravity = Gravity.CENTER; put(im, 0, a.dp(24), a.dp(24)); put(tx, 3); isClickable = true; isFocusable = true; contentDescription = t(name); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); go(id) } }, 0, 0, FILL, 1f)
         }
-        addView(PlusDoor(a).apply { isClickable = true; isFocusable = true; contentDescription = t("Add"); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL).apply { topMargin = a.dp(4) })
+        addView(door.apply { isClickable = true; isFocusable = true; contentDescription = t("Add"); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL).apply { topMargin = a.dp(4) })
     }
 
     override fun dispatchDraw(g: Canvas) { p.color = Night.bg; g.drawRect(0f, a.dp(22).toFloat(), width.toFloat(), height.toFloat(), p); super.dispatchDraw(g) }

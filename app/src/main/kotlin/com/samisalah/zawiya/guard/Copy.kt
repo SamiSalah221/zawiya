@@ -19,7 +19,10 @@ object Copy {
         // both halves have to be there before either one is written
         val data = o.getJSONObject("data"); val prefs = o.getJSONObject("prefs")
         val was = Closing.how(); App.store.restore(data); App.prefs.restore(prefs); Closing.restored(was)
-        Apps.forget(); Calendars.forget(); Calendars.refresh(true); Beat.schedule(App.app)
+        Apps.forget(); Calendars.forget()
+        // a copy from before there were levels is someone who was here already, on a new phone too
+        LevelStart.settle(App.app)
+        Calendars.refresh(true); Beat.schedule(App.app)
     }
 
     private val T = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC)

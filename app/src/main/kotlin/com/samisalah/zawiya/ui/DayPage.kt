@@ -11,6 +11,7 @@ import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Band
 import com.samisalah.zawiya.core.Block
+import com.samisalah.zawiya.core.DayLevels
 import com.samisalah.zawiya.core.DayPlan
 import com.samisalah.zawiya.core.DayShape
 import com.samisalah.zawiya.core.Entry
@@ -37,6 +38,7 @@ import com.samisalah.zawiya.guard.Calls
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.OtherMasjid
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.Levelled
 import com.samisalah.zawiya.guard.Semesters
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -65,18 +67,23 @@ internal class DayPage(private val a: MainActivity) {
 
     fun draw() {
         if (!App.prefs.placed) { welcome(); return }
-        val today = Engine.currentDay(); look(a.day ?: today)
+        val today = Engine.currentDay()
+        // at levels 1 and 2 the day is the five prayers, unless something else of theirs belongs on it
+        if (a.levels.simple()) { a.day = null; look(today); a.levels.day(today, shape); return }
+        look(a.day ?: today)
         week(today)
         if (live) { a.masjidPage.onDay(); a.saveMasjidCard(); notices(today) }
         top()
         val cur = if (live) shape.band(now) else null
-        val closing = live && Engine.windingDown(now)
+        val closing = live && App.prefs.shows("sleep") && Engine.windingDown(now)
         for (b in Band.entries) {
             // near bedtime the page opens on what's left to do, not on the prayer that's done
             if (b == cur && closing) { val n = page.childCount; wind(today); a.nowAt = page.getChildAt(n) }
             val v = band(b, b == cur); if (b == cur && !closing) a.nowAt = v
+            if (b == cur) a.levels.inset { a.levels.offerCard(page) }
         }
         after(today)
+        a.levels.inset { a.levels.moreRow() }
     }
 
     /** Before Zawiya knows where this is, any prayer time would be wrong, so it asks first and shows none. */
@@ -134,12 +141,12 @@ internal class DayPage(private val a: MainActivity) {
         })
     }
 
-    private fun notices(today: LocalDate) {
+    fun notices(today: LocalDate) {
         var n = 0
         if (Engine.resting) { n++; notice(R.drawable.ic_moon, POINTS[6].second, "Not praying these days", "Nothing closes for prayer, and nothing is owed", "I’m praying again") { Engine.setRest(false); a.draw(true) } }
         val todo = a.todo()
         if (todo.isNotEmpty()) { n++; notice(R.drawable.ic_gear, Night.gold, if (todo.any { it.must }) "Finish setting up" else "Make it yours", t("{0} left", Reports.plural(todo.size, "thing")), "Open") { a.open("setup") } }
-        if (Semesters.offer(a, today)) { n++; notice(R.drawable.ic_calendar, POINTS[3].second, "A new term is on your calendar", "See where its classes meet the prayers", "Check") { a.open("semester") } }
+        if (App.prefs.shows("semester") && Semesters.offer(a, today)) { n++; notice(R.drawable.ic_calendar, POINTS[3].second, "A new term is on your calendar", "See where its classes meet the prayers", "Check") { a.open("semester") } }
         if (Engine.travelling) { n++; notice(R.drawable.ic_plane, POINTS[1].second, "You’re travelling", "Four rakat become two, and you can join prayers", "How") { travel() } }
         Engine.risk(d)?.let { r -> n++; notice(R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) } }
         if (n < 3 && plan.move.isNotEmpty()) { n++; val over = plan.dueMin - plan.freeMin; notice(R.drawable.ic_calendar, POINTS[4].second, t("Today is over by {0}", Reports.dur(over * 60)), t("Moving {0} makes it fit", plan.move.joinToString(t(" and ")) { it.title }), "Move") {
@@ -164,8 +171,8 @@ internal class DayPage(private val a: MainActivity) {
             pad(dp(18), dp(8), dp(18), dp(14))
             put(label("The day is closing", 20f, WHITE, BOLD)); put(label(t("In bed by {0}, up at {1}. He slept early, for the end of the night.", Engine.hm(shape.bed), Engine.hm(shape.nextWake)), 14.5f, Night.soft), 3)
             put(row {
-                if (App.prefs.adhkar != "none") put(button("Bedtime adhkar", Night, true) { if (own) com.samisalah.zawiya.guard.Apps.intent(a, com.samisalah.zawiya.guard.Apps.Tool.ADHKAR)?.let(::startActivity) ?: open("adhkar sleep") else open("adhkar sleep") }, 0, 0, WRAP, 1f)
-                put(button("Tomorrow", Night, false) { day = today.plusDays(1); draw() }, if (App.prefs.adhkar != "none") 10 else 0, 0, WRAP, 1f)
+                if (App.prefs.adhkar != "none" && App.prefs.shows("adhkar")) put(button("Bedtime adhkar", Night, true) { if (own) com.samisalah.zawiya.guard.Apps.intent(a, com.samisalah.zawiya.guard.Apps.Tool.ADHKAR)?.let(::startActivity) ?: open("adhkar sleep") else open("adhkar sleep") }, 0, 0, WRAP, 1f)
+                put(button("Tomorrow", Night, false) { day = today.plusDays(1); draw() }, if (App.prefs.adhkar != "none" && App.prefs.shows("adhkar")) 10 else 0, 0, WRAP, 1f)
             }, 12)
             if (now < shape.bed + 4 * HOUR) put(link("I have to work tonight", Night) { App.prefs.late = "$today ${maxOf(now, shape.bed) + 2 * HOUR}"; draw(true); s.say("Bedtime moved two hours. Fajr didn’t.") }, 2)
         })
@@ -204,25 +211,25 @@ internal class DayPage(private val a: MainActivity) {
             background = BandTiles(a, l.bg, l.tile, laid); pad(dp(104), dp(15), dp(18), dp(16)); minimumHeight = dp(136)
             if (slot != null) prayer(slot, l) else put(col { put(label(t("Morning {0}", Engine.bare(shape.sunrise)), 19f, l.fg, BOLD)); put(label("Sunrise", 14f, l.soft), 1) })
             if (cur) { val t = label("", 29f, l.fg, BOLD) { setLineSpacing(0f, .98f) }; put(t, 10); count(t) }
-            if (live) Ink(l.bg, l.bg, l.fg, l.soft, l.line, l.line, l.fg, l.bg, l.fg).let { i -> if (cur) a.duas.now(this, i); a.khutbah.now(this, b, cur, i) }
+            if (live) Ink(l.bg, l.bg, l.fg, l.soft, l.line, l.line, l.fg, l.bg, l.fg).let { i -> if (cur && App.prefs.shows("duas")) a.duas.now(this, i); if (App.prefs.shows("khutbah")) a.khutbah.now(this, b, cur, i) }
             val rows = ArrayList<Pair<Long, () -> View>>()
             for (e in plan.entries) if (shape.band(e.s.coerceAtLeast(sp.s.takeIf { b == Band.FAJR } ?: e.s)) == b) entry(e, l)?.let { rows += e.s to it }
             val shown = plan.entries.mapNotNull { it.item }.toSet()
             // sunnah prayers stay off the day while someone isn't praying
             val sunnahs = App.prefs.sunnahOn && !(Engine.resting && !d.isBefore(Engine.currentDay(now)))
-            if (sunnahs) Prophetic.rows(shape, App.prefs.fridayOn, App.prefs.backHome == d.toString()).filter { it.band == b && it.id !in shown && (it.id != "s-sit" || App.prefs.adhkar != "none") }.forEach { x -> rows += x.at to { sunnah(x, l) } }
+            if (sunnahs) Prophetic.rows(shape, App.prefs.fridayOn && App.prefs.shows("friday"), App.prefs.backHome == d.toString()).filter { it.band == b && it.id !in shown && App.prefs.shows(DayLevels.row(it.id)) && (it.id != "s-sit" || App.prefs.adhkar != "none") }.forEach { x -> rows += x.at to { sunnah(x, l) } }
             if (d.isEqual(Engine.currentDay(now)) || !live) plan.suggestions.filter { shape.band(it.s) == b && !(Engine.resting && it.item.id == "duha") }.forEach { g -> rows += g.s to { suggestion(g, l) } }
-            if (sunnahs && b == Band.MORNING) Prophetic.rests(shape).forEach { (t, s) -> rows += t to { label(s, 13.5f, l.soft) { pad(0, dp(2), 0, dp(2)) } } }
+            if (sunnahs && App.prefs.shows("sunnah") && b == Band.MORNING) Prophetic.rests(shape).forEach { (t, s) -> rows += t to { label(s, 13.5f, l.soft) { pad(0, dp(2), 0, dp(2)) } } }
             rows.sortedBy { it.first }.forEachIndexed { i, (_, f) -> put(f(), if (i == 0) 11 else 8) }
-            val line = if (sunnahs) Prophetic.line(b, shape) else ""
+            val line = if (sunnahs && App.prefs.shows("sunnah")) Prophetic.line(b, shape) else ""
             if (line.isNotEmpty()) { put(View(a).apply { setBackgroundColor(l.line) }, 12, FILL, dp(1)); put(label(line, 14.5f, l.fg), 8) }
-            if (cur && App.prefs.wuduOn && !Engine.resting) put(wudu(l), 4)
+            if (cur && Levelled.wudu && !Engine.resting) put(wudu(l), 4)
         }
         page.put(v); v
     }
 
     /** What comes next, big enough to read from across the desk. */
-    private fun count(t: android.widget.TextView) {
+    fun count(t: android.widget.TextView) {
         val next = Engine.around(now).first { it.adhan > now }; val iq = shape.slots.firstOrNull { x -> x.adhan <= now && x.iqamahs.any { it > now } && App.store.prayers(d.toString())[x.key]?.doneAt == null }
         a.each = {
             val n = App.now(); val (what, at) = iq?.let { x -> x.iqamahs.firstOrNull { it > n }?.let { (if (x.jumuah) "Khutbah" else "Iqamah") to it } } ?: (next.label to next.adhan)
@@ -268,11 +275,14 @@ internal class DayPage(private val a: MainActivity) {
             if (OtherMasjid.may(x)) Sheets.Row("I’m already at a masjid", "One you haven’t saved", R.drawable.ic_prayers, POINTS[2].second) { a.startActivity(android.content.Intent(a, ElsewhereActivity::class.java).putExtra(ElsewhereActivity.KEY, x.key)) } else null,
             if (OtherMasjid.taken(x)) Sheets.Row("I’m not there after all", "Takes back that you’re at a masjid", R.drawable.ic_broom, POINTS[6].second) { OtherMasjid.undo(); a.draw(true) } else null,
             recitedRow(a, x),
-            if (App.prefs.adhkar == "zawiya") Sheets.Row("Adhkar after it", if (x.prayer.id == "fajr" || x.prayer.id == "maghrib") "Longer after this one" else "About 5 minutes", R.drawable.ic_adhkar, POINTS[0].second) { a.open("adhkar after ${x.prayer.id}") } else null,
+            if (App.prefs.adhkar == "zawiya" && App.prefs.shows("adhkar")) Sheets.Row("Adhkar after it", if (x.prayer.id == "fajr" || x.prayer.id == "maghrib") "Longer after this one" else "About 5 minutes", R.drawable.ic_adhkar, POINTS[0].second) { a.open("adhkar after ${x.prayer.id}") } else null,
             if (Engine.makeUpsOn()) Sheets.Row(t("I prayed one make up {0} too", name), t("{0} left", left(x)), R.drawable.ic_add, POINTS[7].second) { Engine.madeUp(x.prayer); a.draw(true); s.say(t("One less. {0} left.", left(x)), "Undo") { Engine.giveBack(x.prayer); a.draw(true) } } else null))
     }
 
     private fun left(x: Slot) = Say.number(Engine.owed()[x.prayer] ?: 0)
+
+    /** The wudu row, on the night sky, for the day that is only the prayers. */
+    fun wuduRow(): View = wudu(looks.getValue(Band.ISHA))
 
     private fun wudu(l: Look) = tick(App.prefs.wudu, "Wudu", if (App.prefs.wudu) t("Since {0}", Engine.hm(App.prefs.wuduAt)) else "Tap when you have it", l, true) { App.prefs.wudu = !App.prefs.wudu; App.prefs.wuduAt = App.now(); a.draw(true) }
 
@@ -322,6 +332,7 @@ internal class DayPage(private val a: MainActivity) {
             Block.EVENT -> { { event(e, l, gone, on) } }
             Block.ADDED -> { { tick(e.item in kept, e.title, t, l) { if (e.item != null) { Engine.keep(d, e.item!!, "done"); e.added?.let(App.store::finishAdded) }; a.draw(true) } } }
             Block.ROUTINE -> when {
+                (e.title == "Wind down" || e.title == "Sleep") && !App.prefs.shows("sleep") -> null
                 e.item != null && !(gone && e.item !in kept && e.title == "Wind down") -> { { tick(e.item in kept, if (e.title == "Wind down") "Bedtime adhkar" else e.title, t, l, text = { room(e.item!!) }) { keep(e.item!!) } } }
                 gone && e.title != "Sleep" -> null
                 e.title == "Sleep" -> { { line(t("Asleep, then {0}", t(e.note).replaceFirstChar { it.lowercase(Words.lang.locale) }), t, l) { alarm(shape.nextWake, if (shape.kind.fastsNext) "Suhoor" else "Fajr") } } }

@@ -220,6 +220,8 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
     /** Day and words, newest first. */
     fun reflections(): List<Pair<String, String>> = list("SELECT day, words FROM reflection WHERE words != '' ORDER BY day DESC LIMIT 30") { it.getString(0) to it.getString(1) }
     fun finishedDays(from: String): Set<String> = list("SELECT DISTINCT done FROM task WHERE done >= ? AND (why IS NULL OR why = 'done')", from) { it.getString(0) }.toSet()
+    /** The tables that have something in them, for working out what someone has used. */
+    fun filled(): Set<String> = listOf("task", "qada", "reflection", "session", "used", "timed", "went").filterTo(HashSet()) { t -> list("SELECT COUNT(*) FROM $t") { it.getInt(0) }.first() > 0 }
     fun anyQada(): Boolean = list("SELECT COUNT(*) FROM qada WHERE n > 0") { it.getInt(0) }.first() > 0
     fun reflect(day: String, words: String) {
         writableDatabase.insertWithOnConflict("reflection", null, ContentValues().apply { put("day", day); put("words", words) }, SQLiteDatabase.CONFLICT_REPLACE)

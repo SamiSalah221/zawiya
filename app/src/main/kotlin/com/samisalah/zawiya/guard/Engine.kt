@@ -287,7 +287,7 @@ object Engine {
     // ---- the day ----
 
     fun kind(d: LocalDate): DayKind {
-        val h = Hijri.of(d, App.prefs.hijriShift); val n = Hijri.of(d.plusDays(1), App.prefs.hijriShift); val on = App.prefs.ramadanOn
+        val h = Hijri.of(d, App.prefs.hijriShift); val n = Hijri.of(d.plusDays(1), App.prefs.hijriShift); val on = App.prefs.ramadanOn && App.prefs.shows("ramadan")
         fun fasts(x: LocalDate) = "fast" in App.store.kept(x.toString())
         return DayKind(h, on && h.ramadan, h.eid, fasts(d) && !h.eid, (on && n.ramadan) || (fasts(d.plusDays(1)) && !n.eid), travelling)
     }
@@ -306,7 +306,7 @@ object Engine {
 
     private fun input(d: LocalDate, now: Long, tasks: List<Task>): PlanInput {
         val day = d.toString(); val s = shape(d); val off = off() + if (App.prefs.sunnahOn) SHOWN else emptySet()
-        return PlanInput(now, s, App.store.prayers(day), tasks, events(s), App.store.added(day), App.prefs.minimums.filter { it.id !in off() }, App.store.kept(day).keys, App.store.closed(day), App.prefs.suggestMax, off,
+        return PlanInput(now, s, App.store.prayers(day), tasks, events(s), App.store.added(day), if (App.prefs.shows("habits")) App.prefs.minimums.filter { it.id !in off() } else emptyList(), App.store.kept(day).keys, App.store.closed(day), if (App.prefs.shows("open-time")) App.prefs.suggestMax else 0, off,
             Learn.pace(App.store.timed()), App.prefs.leaveMin, trips(d, s))
     }
 
@@ -358,11 +358,11 @@ object Engine {
     private val SHOWN = setOf("duha", "qaylulah", "family", "dua-asr")
     fun off(): Set<String> = buildSet {
         if (App.prefs.adhkar == "none") { add("adhkar-am"); add("adhkar-pm"); add("dua-asr") }
-        if (!App.prefs.fridayOn) { add("kahf"); add("salawat") }
+        if (!App.prefs.fridayOn || !App.prefs.shows("friday")) { add("kahf"); add("salawat") }
     }
 
     /** Make ups are an extra. On by itself only if he already keeps count of them. */
-    fun makeUpsOn(): Boolean = App.prefs.makeUps ?: (App.prefs.owedFrom.isNotEmpty() || App.store.anyQada())
+    fun makeUpsOn(): Boolean = App.prefs.shows("makeups") && (App.prefs.makeUps ?: (App.prefs.owedFrom.isNotEmpty() || App.store.anyQada()))
 
     /** The last [n] days as stars, oldest first: which of the eight parts were kept. Null before he started. */
     fun nights(n: Int, today: LocalDate = currentDay()): List<Set<Int>?> {
@@ -461,6 +461,8 @@ object Engine {
             Event(e.getString("t"), OffsetDateTime.parse(e.getString("s")).toInstant().toEpochMilli(), OffsetDateTime.parse(e.getString("e")).toInstant().toEpochMilli())
         }
         App.store.replaceFromUnload(tasks, events)
+        // what they sent over shows, whatever their level
+        if (App.prefs.level != 0) App.prefs.opened = App.prefs.opened + setOf("tasks", "unload")
         // the make up balance only comes in once, so it can't overwrite what he's prayed since
         o.optJSONObject("makeups")?.let { m ->
             if (App.prefs.owedFrom.isEmpty()) {

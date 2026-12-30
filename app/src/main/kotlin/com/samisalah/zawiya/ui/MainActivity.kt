@@ -27,6 +27,7 @@ import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.DayLevels
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Suggest
@@ -41,6 +42,7 @@ import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Glances
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.LevelStart
 import com.samisalah.zawiya.guard.SetupGate
 import com.samisalah.zawiya.guard.Updates
 import com.samisalah.zawiya.guard.Voice
@@ -78,6 +80,7 @@ class MainActivity : Activity() {
     private val zawiya = ZawiyaPage(this)
     private val phone = PhonePage(this)
     private val apps = AppsPage(this)
+    internal val levels = LevelPage(this)
 
     private val main = Handler(Looper.getMainLooper())
     private val clock = object : Runnable { override fun run() { each(); main.postDelayed(this, 1000L) } }
@@ -116,7 +119,7 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { tab = place(it); rooms.clear(); i.getStringExtra("room")?.let(rooms::addLast) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post(::askLevel); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
@@ -125,6 +128,21 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onRequestPermissionsResult(c: Int, p: Array<String>, r: IntArray) { Calendars.forget(); GuardService.poke(); if (setup.up) setup.answered(c, r); draw(true) }
+
+    /** Someone who was here before there were levels is asked once which fits them, and once more if they left it. */
+    private fun askLevel() {
+        val p = App.prefs; val now = App.now()
+        if (p.hadBefore != true || p.level != 0 || setup.up) return
+        // the slots around now, only worked out while there's still something to ask
+        val closed = Engine.lock() != null
+        val busy = p.placed && runCatching { DayLevels.busy(Engine.around(now), App.store.prayers(Engine.date(now).minusDays(1).toString()), now) }.getOrDefault(true)
+        // it was left up, and now isn't the moment: it goes away by itself
+        if (rooms.lastOrNull() == "pick-level") { if (closed || busy) back(); return }
+        if (isFinishing || isDestroyed || rooms.isNotEmpty() || tab != DAY || sheets.showing) return
+        if (!DayLevels.mayAsk(true, p.level, p.levelAsks, p.levelAskedAt, now, closed, busy)) return
+        p.levelAsks += 1; p.levelAskedAt = now
+        open("pick-level")
+    }
 
     // ---- moving around ----
 
@@ -165,6 +183,9 @@ class MainActivity : Activity() {
     /** [keep] stays at the same place on the page, for small changes. */
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
+        val shows = App.prefs::shows
+        if (tab == PHONE && !shows("report")) tab = DAY
+        bar.only(if (shows("report")) emptySet() else setOf(PHONE), listOf("tasks", "lockins", "focus", "habits", "duas").any(shows))
         page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
         if (setup.render()) { catchBack(); return }
         val room = rooms.lastOrNull()
@@ -172,7 +193,7 @@ class MainActivity : Activity() {
         page.keepScreenOn = Voice.playing != null
         if (room != null || tab != DAY) page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
-            room != null -> if (!zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }
+            room != null -> if (!levels.room(room) && !zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }
             tab == ZAWIYA -> zawiya.draw()
             tab == PHONE -> phone.draw()
             tab == APPS -> apps.draw()
@@ -205,7 +226,7 @@ class MainActivity : Activity() {
                 val dx = (e.x - downX) * if (RTL) -1 else 1; val dy = e.y - downY; val edge = dp(36)
                 if (!sheets.showing && !setup.up && Math.abs(dx) > dp(110) && Math.abs(dx) > Math.abs(dy) * 2.4f && downX > edge && downX < frame.width - edge) {
                     val c = MotionEvent.obtain(e).apply { action = MotionEvent.ACTION_CANCEL }; super.dispatchTouchEvent(c); c.recycle()
-                    if (rooms.isNotEmpty()) { if (dx > 0) back() } else ORDER.getOrNull(ORDER.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go)
+                    if (rooms.isNotEmpty()) { if (dx > 0) back() } else { val order = if (App.prefs.shows("report")) ORDER else ORDER - PHONE; order.getOrNull(order.indexOf(tab) + if (dx < 0) 1 else -1)?.let(::go) }
                     return true
                 }
             }
@@ -235,7 +256,7 @@ class MainActivity : Activity() {
         if (!getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) add(Todo("Keep it from being put to sleep", "Some phones stop apps to save battery, and then the adhan and the lock come late or not at all", true, "battery") { @SuppressLint("BatteryLife") val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")); leave(i) })
         if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", t("Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr", App.prefs.method.label), false) { open("times") })
         if (App.prefs.masajid.isEmpty()) add(Todo("Add your masjid", "For iqamah times, and for opening the phone when you arrive", false) { places.masjid(null) })
-        if (!Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false) { open("calendars") })
+        if (App.prefs.shows("calendars") && !Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false) { open("calendars") })
         if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false) { go(APPS) })
     }
 
@@ -314,6 +335,14 @@ class MainActivity : Activity() {
     internal fun locate() {
         if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION); return }
         sheets.say("Finding you"); here { l -> if (isDestroyed) return@here; if (l == null) sheets.say("Couldn’t find you. Try again by a window, or add your masjid.") else { App.prefs.place = ""; App.prefs.lat = l.latitude; App.prefs.lng = l.longitude; Engine.timesChanged(); Beat.schedule(this); GuardService.poke(); draw(true); sheets.say("Got it. Check the times against your masjid’s.") } }
+    }
+
+    /** Whether a page by this name exists. It's drawn somewhere off screen to see, and remembered. */
+    private val pages = HashMap<String, Boolean>()
+    internal fun exists(room: String): Boolean = pages.getOrPut(room) {
+        val was = page; val ran = each; val at = nowAt; page = col()
+        val yes = runCatching { levels.room(room) || zawiya.room(room) || apps.room(room) }.getOrDefault(false)
+        page = was; each = ran; nowAt = at; yes
     }
 
     /** Where the phone is right now, if it can tell well enough. */

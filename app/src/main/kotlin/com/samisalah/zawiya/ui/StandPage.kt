@@ -33,10 +33,10 @@ internal class StandPage(private val a: MainActivity) {
         head("Prayer stand", "Set your phone in it and pray. It goes dark and quiet, and when you pick it up, it asks if you prayed.")
         Stand.stranger?.let { id -> page.put(card(ink) {
             put(label("A stand this phone hasn’t met", 18f, ink.text, BOLD)); put(small("If it’s the one at home, or you just got it, use it here too. It keeps working for everyone else.", ink), 4)
-            put(button("Use it with this phone", ink, true) { p.stands = p.stands + id; p.standOn = true; Stand.stranger = null; Stand.pause(); draw(true); s.say("Your phone knows this stand now.") }, 14)
+            put(button("Use it with this phone", ink, true) { turn("stand", true) { p.stands = p.stands + id; p.standOn = true; Stand.stranger = null; Stand.pause(); draw(true); s.say("Your phone knows this stand now.") } }, 14)
             put(link("Not mine", ink) { Stand.stranger = null; draw(true) }, 4)
         }, 20) }
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Use a stand", "A real one, or any spot where you put your phone down to pray", p.standOn) { p.standOn = it; if (!it) { rest(); Stand.stop(); Quiet.drop() }; draw(true) }) }, 20)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Use a stand", "A real one, or any spot where you put your phone down to pray", p.standOn) { on -> turn("stand", on) { p.standOn = on; if (!on) { rest(); Stand.stop(); Quiet.drop() }; draw(true) } }) }, 20)
         if (p.standOn) {
             page.put(button("Try it now", ink, true, "Tap, then set your phone down") { rest(); Stand.put(this) }, 20)
             page.put(small("When a prayer’s time is in, it’s for that prayer. Any other time it only rests, for reading Quran, dinner or sleep.", ink), 10)

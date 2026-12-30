@@ -22,6 +22,7 @@ import com.samisalah.zawiya.core.Arrive
 import com.samisalah.zawiya.core.Adhans
 import com.samisalah.zawiya.core.Dhikr
 import com.samisalah.zawiya.core.Gate
+import com.samisalah.zawiya.core.Hijri
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Prayer
@@ -52,7 +53,7 @@ object AtMasjid {
     fun mark(now: Long = App.now()): String = here(now)?.let { " at ${it.key} ${now < it.at}" } ?: ""
 
     /** Whether there's anything to notice for. With all three switched off, it looks no more than it did before. */
-    private val on get() = p.masajid.isNotEmpty() && (p.quietOn || p.duasOn || p.countOn)
+    private val on get() = p.masajid.isNotEmpty() && (p.quietOn || Levelled.duas || Levelled.count)
     private fun recs(now: Long) = App.store.prayers(Engine.date(now).minusDays(1).toString())
     private fun near(now: Long): Arrive.Near? = if (on) Arrive.near(now, Engine.around(now), recs(now)) else null
 
@@ -88,7 +89,7 @@ object AtMasjid {
     internal fun seen(c: Context, f: Arrive.Fix, mark: Boolean) {
         val now = App.now(); val n = near(now); val wasIn = p.atIn; val before = p.visit; metres = f.metres
         if (f.inside) p.atIn = true else if (f.outside) p.atIn = false
-        if (on || visit?.on(now) == true) when (val s = Arrive.step(now, f, visit, wasIn, n, n != null && n.slot.prayer == Prayer.ISHA && Engine.kind(n.slot.date).ramadan)) {
+        if (on || visit?.on(now) == true) when (val s = Arrive.step(now, f, visit, wasIn, n, n != null && n.slot.prayer == Prayer.ISHA && Hijri.of(n.slot.date, p.hijriShift).ramadan)) {
             is Arrive.Step.Came -> { save(s.v); if (s.v.came) MasjidNotes.here(c, s.v, name(s.v), true) }
             is Arrive.Step.Stayed -> { save(s.v); if (s.v.came) MasjidNotes.here(c, s.v, name(s.v), false) }
             is Arrive.Step.Still -> save(s.v)
@@ -209,7 +210,7 @@ object MasjidNotes {
     /** [came] is for walking in. Someone who stayed on from the prayer before only gets the countdown. */
     @SuppressLint("NotificationPermission")
     fun here(c: Context, v: Arrive.Visit, prayer: String, came: Boolean) {
-        val now = App.now(); val soon = App.prefs.countOn && v.at > now; val dua = App.prefs.duasOn && came
+        val now = App.now(); val soon = Levelled.count && v.at > now; val dua = Levelled.duas && came
         nm(c).cancel(ID_IQAMAH); if (!soon && !dua) return
         val d = AtMasjid.goingIn
         val title = if (soon) (if (v.jumuah) t("Khutbah at {0}", Engine.hm(v.at)) else t("{0} iqamah at {1}", prayer, Engine.hm(v.at))) else t("You’re at {0}", v.masjid)
@@ -222,7 +223,7 @@ object MasjidNotes {
 
     @SuppressLint("NotificationPermission")
     fun gone(c: Context, v: Arrive.Visit) {
-        nm(c).cancel(ID_HERE); if (!App.prefs.duasOn || !v.came) return
+        nm(c).cancel(ID_HERE); if (!Levelled.duas || !v.came) return
         val d = AtMasjid.goingOut
         nm(c).notify(ID_GONE, base(c, MASJID).setContentTitle(t("On your way out")).setContentText(d.ar).setStyle(Notification.BigTextStyle().bigText(words(d))).setTimeoutAfter(15 * MIN).build())
     }

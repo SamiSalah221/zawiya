@@ -7776,6 +7776,7 @@ No, thanks
 
 Zawiya won’t ask about this place again
 زاویہ اس جگہ کے بارے میں دوبارہ نہیں پوچھے گی
+
 An-Nisa
 النساء
 
@@ -8063,6 +8064,7 @@ The Arabic written in your own letters, under it
 
 A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.
 دہرا حرفِ علت، جیسے aa، لمبا پڑھا جاتا ہے۔ ‘ اور ’ حلق میں ہلکی سی رکاوٹ ہیں۔
+
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 دہرا حرفِ علت، جیسے aa، لمبا پڑھا جاتا ہے۔ حرف کے نیچے نقطے کا مطلب ہے کہ اسے منہ میں پیچھے سے ادا کریں۔ ‘ اور ’ حلق میں ہلکی سی رکاوٹ ہیں۔
 
@@ -8272,6 +8274,7 @@ Try again
 
 Go on
 آگے چلیں
+
 Al-Fatihah and short surahs
 سورۂ فاتحہ اور چھوٹی سورتیں
 
@@ -8650,3 +8653,545 @@ The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
 The reciter says these words before verse 1.
 قاری پہلی آیت سے پہلے یہ الفاظ کہتا ہے۔
 
+It uses notifications.
+یہ اطلاعات استعمال کرتا ہے۔
+
+It uses Accessibility.
+یہ ایکسیسبلٹی استعمال کرتا ہے۔
+
+It uses your location all the time.
+یہ ہر وقت آپ کا مقام استعمال کرتا ہے۔
+
+These go beside the five prayers, and they’re not one of the five.
+یہ پانچ نمازوں کے ساتھ ہیں، ان پانچ میں سے نہیں۔
+
+Shows the five prayers and when each one starts.
+پانچ نمازیں اور ہر ایک کے شروع ہونے کا وقت دکھاتا ہے۔
+
+Tap one if you prayed it and forgot to say.
+اگر پڑھ لی تھی اور بتانا بھول گئے تو اس پر ٹیپ کریں۔
+
+It uses your location or your city.
+یہ آپ کا مقام یا شہر استعمال کرتا ہے۔
+
+Opens your phone when you get to your masjid.
+جب آپ اپنی مسجد پہنچتے ہیں تو فون کھول دیتا ہے۔
+
+Save your masjid once.
+اپنی مسجد ایک بار محفوظ کریں۔
+
+Shows the travel way of praying when you’re far from home.
+گھر سے دور ہوں تو سفر کی نماز کا طریقہ دکھاتا ہے۔
+
+Scholars differ on parts of it, so ask yours.
+اس کے کچھ حصوں میں علما کا اختلاف ہے، اپنے عالم سے پوچھیں۔
+
+It uses your location.
+یہ آپ کا مقام استعمال کرتا ہے۔
+
+Choose how firm Zawiya is at prayer time.
+منتخب کریں کہ نماز کے وقت زاویہ کتنی سختی کرے۔
+
+Your choice starts with the next prayer.
+آپ کا انتخاب اگلی نماز سے شروع ہوگا۔
+
+Calls stay open when your phone is closed.
+فون بند ہو تب بھی کالز کھلی رہتی ہیں۔
+
+Answer them as you always do.
+حسبِ معمول جواب دیں۔
+
+Your way out, at the bottom of the closed screen.
+باہر نکلنے کا راستہ، بند اسکرین کے نیچے۔
+
+The wait grows each time in a day.
+دن میں ہر بار انتظار بڑھ جاتا ہے۔
+
+Keeps which prayers you prayed.
+یہ یاد رکھتا ہے کہ آپ نے کون سی نمازیں پڑھیں۔
+
+It stays on your phone.
+یہ آپ کے فون پر ہی رہتا ہے۔
+
+Closes your phone for 10 seconds, so you see what it does.
+دس سیکنڈ کے لیے فون بند کرتا ہے تاکہ آپ دیکھ لیں کہ کیا ہوتا ہے۔
+
+It opens by itself, and nothing counts.
+یہ خود کھل جاتا ہے اور کچھ شمار نہیں ہوتا۔
+
+Says which app is your Quran, maps and clock, so those stay open.
+بتائیں آپ کی قرآن، نقشے اور گھڑی کی ایپ کون سی ہے تاکہ وہ کھلی رہیں۔
+
+Pick each one once.
+ہر ایک کو ایک بار منتخب کریں۔
+
+Apps that open even while your phone is closed.
+وہ ایپس جو فون بند ہونے پر بھی کھلتی ہیں۔
+
+Keep the list short.
+فہرست مختصر رکھیں۔
+
+Turn this on for days you don’t pray, and nothing closes.
+جن دنوں آپ نماز نہ پڑھیں، اسے آن کریں اور کچھ بند نہیں ہوگا۔
+
+Turn it off when you pray again.
+جب دوبارہ نماز شروع کریں تو بند کر دیں۔
+
+Tells you when each prayer starts.
+ہر نماز کا وقت شروع ہونے پر بتاتا ہے۔
+
+It uses your phone’s usual sound until you pick an adhan.
+اذان منتخب کرنے تک فون کی عام آواز بجتی ہے۔
+
+Lists what Zawiya still needs from your phone.
+دکھاتا ہے کہ زاویہ کو آپ کے فون سے ابھی کیا چاہیے۔
+
+Do them one at a time.
+ایک ایک کر کے پورا کریں۔
+
+Choose what’s easy to read.
+جو پڑھنے میں آسان ہو وہ چنیں۔
+
+The whole app changes.
+پوری ایپ بدل جاتی ہے۔
+
+Makes the Arabic and its meaning larger.
+عربی اور اس کا مطلب بڑا کرتا ہے۔
+
+It changes right away.
+فوراً بدل جاتا ہے۔
+
+Gets new versions of Zawiya.
+زاویہ کے نئے ورژن حاصل کرتا ہے۔
+
+Allow it once, and later ones go in alone.
+ایک بار اجازت دیں، بعد والے خود لگ جائیں گے۔
+
+It uses the internet.
+یہ انٹرنیٹ استعمال کرتا ہے۔
+
+Saves everything to a file, for a new phone.
+نئے فون کے لیے سب کچھ ایک فائل میں محفوظ کرتا ہے۔
+
+Pick where it goes, and keep it private.
+چنیں کہ کہاں رکھنا ہے، اور اسے نجی رکھیں۔
+
+What Zawiya is, and what it can see.
+زاویہ کیا ہے اور کیا دیکھ سکتا ہے۔
+
+Read it any time.
+جب چاہیں پڑھیں۔
+
+Send an idea or a problem.
+کوئی خیال یا مسئلہ بھیجیں۔
+
+It opens in your browser.
+آپ کے براؤزر میں کھلتا ہے۔
+
+Puts your prayers and your day on one page.
+آپ کی نمازیں اور دن ایک صفحے پر رکھتا ہے۔
+
+It opens when you open Zawiya.
+زاویہ کھولتے ہی کھلتا ہے۔
+
+Points toward the Kaaba.
+کعبہ کی سمت بتاتا ہے۔
+
+Lay your phone flat and turn until the Kaaba is at the top.
+فون سیدھا رکھیں اور گھومیں یہاں تک کہ کعبہ اوپر آ جائے۔
+
+It uses the compass.
+یہ قطب نما استعمال کرتا ہے۔
+
+Makes Zawiya hard to switch off in a weak moment.
+کمزور لمحے میں زاویہ بند کرنا مشکل بناتا ہے۔
+
+Asking to turn it off takes 24 hours.
+اسے بند کرنے کی درخواست میں 24 گھنٹے لگتے ہیں۔
+
+Keeps Reels, Shorts and sites you pick closed all day.
+ریلز، شارٹس اور آپ کی چنی ہوئی سائٹیں سارا دن بند رکھتا ہے۔
+
+It backs you out when you open one.
+کوئی کھولیں تو آپ کو واپس لے آتا ہے۔
+
+Closes your phone until you reach a place you promised to be.
+جس جگہ پہنچنے کا وعدہ کیا تھا وہاں پہنچنے تک فون بند رکھتا ہے۔
+
+Save a place and pick the days.
+کوئی جگہ محفوظ کریں اور دن چنیں۔
+
+Closes your phone while you work on one thing.
+ایک کام پر لگے ہوں تو فون بند رکھتا ہے۔
+
+Calls and prayer still come first.
+کالز اور نماز پھر بھی سب سے پہلے ہیں۔
+
+Shows the next prayer on your home screen.
+اگلی نماز ہوم اسکرین پر دکھاتا ہے۔
+
+Hold your home screen, tap Widgets, and find Zawiya.
+ہوم اسکرین دبا کر رکھیں، ویجٹس پر ٹیپ کریں اور زاویہ تلاش کریں۔
+
+Shows the duas and the time to iqamah at your masjid, and can silence your phone there.
+مسجد میں دعائیں اور اقامت تک کا وقت دکھاتا ہے، اور وہاں فون خاموش بھی کر سکتا ہے۔
+
+It shows the next time you arrive.
+اگلی بار پہنچنے پر نظر آئے گا۔
+
+It can use Do Not Disturb.
+یہ ڈسٹرب نہ کریں استعمال کر سکتا ہے۔
+
+Your phone goes dark and quiet while you set it down to pray.
+نماز کے لیے فون رکھیں تو وہ تاریک اور خاموش ہو جاتا ہے۔
+
+Pick it up and it asks if you prayed.
+اٹھائیں تو پوچھتا ہے کہ نماز پڑھ لی۔
+
+It uses motion, and a sticker if you have one.
+یہ حرکت، اور اگر ہو تو اسٹیکر استعمال کرتا ہے۔
+
+Changes your lights as a prayer’s time runs out.
+نماز کا وقت ختم ہونے لگے تو آپ کی بتیاں بدلتا ہے۔
+
+Connect it to your Home Assistant.
+اسے اپنے Home Assistant سے جوڑیں۔
+
+Counts down old prayers you missed, to pay them back slowly.
+پرانی قضا نمازیں گنتا ہے تاکہ آہستہ آہستہ ادا کر سکیں۔
+
+Put in an honest guess, and tick one whenever you pray it.
+ایمانداری سے اندازہ لکھیں، اور جب ادا کریں تو نشان لگائیں۔
+
+Asks now and then if you still have wudu.
+وقتاً فوقتاً پوچھتا ہے کہ وضو باقی ہے یا نہیں۔
+
+Tap yes or no on the alert.
+اطلاع پر ہاں یا نہیں دبائیں۔
+
+Shows suhoor, iftar and Taraweeh on your day in Ramadan.
+رمضان میں آپ کے دن میں سحری، افطار اور تراویح دکھاتا ہے۔
+
+Check the times against your masjid.
+اوقات اپنی مسجد سے ملا لیں۔
+
+Puts your classes and meetings on your day. Zawiya only reads them.
+آپ کی کلاسیں اور میٹنگیں دن میں رکھتا ہے۔ زاویہ انہیں صرف پڑھتا ہے۔
+
+Pick which calendars.
+کیلنڈر چنیں۔
+
+It reads your calendar.
+یہ آپ کا کیلنڈر پڑھتا ہے۔
+
+Checks a term’s classes against every prayer.
+ایک ٹرم کی کلاسوں کو ہر نماز کے ساتھ جانچتا ہے۔
+
+See the weeks that are tight.
+تنگ ہفتے دیکھیں۔
+
+Asks what for when you open a scrolling or texting app.
+اسکرولنگ یا میسج ایپ کھولنے پر پوچھتا ہے کہ کس لیے۔
+
+See the list and take any off.
+فہرست دیکھیں اور جو چاہیں نکال دیں۔
+
+Shows where your phone time went. Only you can see it.
+دکھاتا ہے کہ فون پر وقت کہاں گیا۔ صرف آپ دیکھ سکتے ہیں۔
+
+It fills as you use your phone.
+فون استعمال کرتے رہنے سے بھرتا جاتا ہے۔
+
+A star for each day, so you see yourself being steady.
+ہر دن کے لیے ایک ستارہ، تاکہ آپ اپنی پابندی دیکھ سکیں۔
+
+Today’s star starts with your next prayer.
+آج کا ستارہ اگلی نماز سے شروع ہوگا۔
+
+Words to say after prayer, morning and night, with counters and where each is from.
+نماز کے بعد اور صبح شام کے اذکار، کاؤنٹر اور ہر ایک کے حوالے کے ساتھ۔
+
+Tap a card to count.
+گننے کے لیے کارڈ پر ٹیپ کریں۔
+
+Brings up the adhkar once you’ve prayed.
+نماز کے بعد اذکار سامنے لاتا ہے۔
+
+Tap Not now any time.
+جب چاہیں ابھی نہیں دبائیں۔
+
+One short dhikr now and then, with no sound.
+کبھی کبھی ایک مختصر ذکر، بغیر آواز کے۔
+
+The first one comes in a few hours.
+پہلا چند گھنٹوں میں آئے گا۔
+
+Keeps the people you want to make dua for.
+جن کے لیے دعا کرنی ہے ان کے نام رکھتا ہے۔
+
+Their names show between the adhan and the iqamah.
+ان کے نام اذان اور اقامت کے درمیان دکھتے ہیں۔
+
+Tick the ones you do.
+جو پڑھیں ان پر نشان لگائیں۔
+
+Tick them on your day when you pray them.
+جب پڑھیں تو اپنے دن میں نشان لگائیں۔
+
+Scholars differ on witr, so ask yours.
+وتر میں علما کا اختلاف ہے، اپنے عالم سے پوچھیں۔
+
+It shows in the morning.
+صبح کو دکھتا ہے۔
+
+A prayer of your own in the last part of the night. It isn’t one of the five.
+رات کے آخری حصے میں آپ کی اپنی نماز۔ یہ پانچ میں سے نہیں۔
+
+It shows on your day, with an alarm if you want one.
+آپ کے دن میں دکھتی ہے، چاہیں تو الارم کے ساتھ۔
+
+The night prayer of Ramadan. It isn’t one of the five.
+رمضان کی رات کی نماز۔ یہ پانچ میں سے نہیں۔
+
+It shows on your day in Ramadan.
+رمضان میں آپ کے دن میں دکھتی ہے۔
+
+Marks the days of optional fasting.
+نفل روزوں کے دن نشان زد کرتا ہے۔
+
+They show on your day, with an alarm if you want one.
+آپ کے دن میں دکھتے ہیں، چاہیں تو الارم کے ساتھ۔
+
+Shows Friday’s extras, like ghusl, al-Kahf and salawat.
+جمعے کے اعمال دکھاتا ہے، جیسے غسل، سورۃ الکہف اور درود۔
+
+They show on Fridays only.
+صرف جمعے کو دکھتے ہیں۔
+
+Small daily things with dots, for steadiness.
+پابندی کے لیے نقطوں والی چھوٹی روزانہ کی چیزیں۔
+
+Pick one small thing and tick it when you do it.
+ایک چھوٹی چیز چنیں اور کرنے پر نشان لگائیں۔
+
+Keeps your page, your pace and your finish date.
+آپ کا صفحہ، رفتار اور ختم کرنے کی تاریخ رکھتا ہے۔
+
+Tell Zawiya your page.
+زاویہ کو اپنا صفحہ بتائیں۔
+
+Surahs to turn to for how you feel.
+آپ کی کیفیت کے مطابق سورتیں۔
+
+Tap the closest feeling.
+قریب ترین کیفیت پر ٹیپ کریں۔
+
+Shows where each thing in Zawiya comes from.
+دکھاتا ہے کہ زاویہ کی ہر چیز کہاں سے ہے۔
+
+Tap a topic.
+کسی موضوع پر ٹیپ کریں۔
+
+Keeps one line from Friday’s khutbah, and brings it back once midweek.
+جمعے کے خطبے کی ایک سطر رکھتا ہے اور ہفتے کے بیچ میں ایک بار یاد دلاتا ہے۔
+
+Write it after Friday prayer.
+نمازِ جمعہ کے بعد لکھیں۔
+
+Fits the things you need to do between your prayers.
+آپ کے کام نمازوں کے بیچ میں بٹھاتا ہے۔
+
+Add one, and Zawiya finds a time clear of prayer.
+کوئی کام شامل کریں، زاویہ نماز سے ہٹ کر وقت ڈھونڈ لے گا۔
+
+Brings in the tasks you share from Unload.
+Unload سے شیئر کیے گئے کام لے آتا ہے۔
+
+Share them to Zawiya.
+انہیں زاویہ کو شیئر کریں۔
+
+Offers a small good thing when you have free time.
+فارغ وقت میں کوئی چھوٹی اچھی چیز تجویز کرتا ہے۔
+
+Saying not today is always fine.
+آج نہیں کہنا ہمیشہ ٹھیک ہے۔
+
+Counts bedtime back from Fajr.
+سونے کا وقت فجر سے الٹا گنتا ہے۔
+
+Say how long you sleep.
+بتائیں آپ کتنا سوتے ہیں۔
+
+Tells you when to leave for class or start something.
+بتاتا ہے کہ کلاس کے لیے کب نکلنا یا کوئی کام کب شروع کرنا ہے۔
+
+It comes as a notification.
+یہ اطلاع کی صورت میں آتا ہے۔
+
+Sends today’s plan to another calendar.
+آج کا منصوبہ دوسرے کیلنڈر کو بھیجتا ہے۔
+
+Save the file and open it there.
+فائل محفوظ کر کے وہاں کھولیں۔
+
+Brings around what you memorized, so you don’t lose it.
+جو یاد کیا ہے وہ دہرائی کے لیے لاتا ہے تاکہ بھولے نہیں۔
+
+Mark the parts you know.
+جو حصے یاد ہیں ان پر نشان لگائیں۔
+
+Works out how much to read each day to finish by a date.
+مقررہ تاریخ تک ختم کرنے کے لیے روز کتنا پڑھنا ہے، حساب کرتا ہے۔
+
+Pick the date.
+تاریخ چنیں۔
+
+One or two lines about your day, only on this phone.
+اپنے دن پر ایک دو سطریں، صرف اسی فون پر۔
+
+Write them tonight.
+آج رات لکھیں۔
+
+Times what you do, so your day gets honest.
+آپ کے کاموں کا وقت ناپتا ہے تاکہ دن حقیقت کے مطابق ہو۔
+
+After five, your plan gets better.
+پانچ کے بعد آپ کا منصوبہ بہتر ہوتا ہے۔
+
+Level
+سطح
+
+On now
+ابھی آن ہے
+
+It walks you through wudu and the prayer, a little at a time.
+وضو اور نماز تھوڑا تھوڑا کر کے سکھاتا ہے۔
+
+Five prayers and a phone that closes for them. Nothing else.
+پانچ نمازیں اور ان کے لیے بند ہونے والا فون۔ اور کچھ نہیں۔
+
+The extra prayers, and what to say after each one.
+نفل نمازیں اور ہر نماز کے بعد کیا پڑھنا ہے۔
+
+Your tasks and classes too, fit around prayer.
+آپ کے کام اور کلاسیں بھی، نماز کے گرد ترتیب سے۔
+
+Your prayers today
+آج کی نمازیں
+
+There are five. Zawiya walks you through each one.
+یہ پانچ ہیں۔ زاویہ ہر ایک میں آپ کے ساتھ چلتا ہے۔
+
+There are five.
+یہ پانچ ہیں۔
+
+Next, {0}
+اگلی، {0}
+
+Suhoor ends at {0}. Iftar is at {1}.
+سحری {0} پر ختم ہوتی ہے۔ افطار {1} پر ہے۔
+
+Your phone closes at {0}, for {1}.
+آپ کا فون {0} پر بند ہوگا، {1} کے لیے۔
+
+Learn Al-Fatihah
+الفاتحہ سیکھیں
+
+The part you say in every prayer
+جو حصہ آپ ہر نماز میں پڑھتے ہیں
+
+Walk me through a prayer
+مجھے ایک نماز میں ساتھ لے چلیں
+
+Practice, nothing is counted
+مشق، کچھ شمار نہیں ہوتا
+
+How to make wudu
+وضو کیسے کریں
+
+Washing before you pray
+نماز سے پہلے دھونا
+
+Ten minutes, when you have them
+دس منٹ، جب فرصت ہو
+
+Not picked yet
+ابھی نہیں چنی
+
+Pick what fits you
+جو آپ کے لیے ٹھیک ہو وہ چنیں
+
+Everything you use stays as it is. This only decides what else you see.
+جو کچھ آپ استعمال کرتے ہیں ویسا ہی رہے گا۔ اس سے صرف یہ طے ہوتا ہے کہ اور کیا دکھے۔
+
+Keep going
+آگے بڑھیں
+
+Done. You can change it any day.
+ہو گیا۔ آپ کسی بھی دن بدل سکتے ہیں۔
+
+More in Zawiya
+زاویہ میں مزید
+
+What’s out of the way for now
+جو ابھی ایک طرف رکھا ہے
+
+Turn one on and it stays, whatever your level.
+کوئی آن کریں تو وہ رہے گا، آپ کی سطح جو بھی ہو۔
+
+{0} is in view now.
+{0} اب نظر آ رہا ہے۔
+
+One small step?
+ایک چھوٹا قدم؟
+
+Where it comes from
+یہ کہاں سے ہے
+
+Yes, let it rest
+ہاں، اسے آرام دیں
+
+Yes, add it
+ہاں، شامل کریں
+
+That’s fine. It won’t ask again for a long while.
+کوئی بات نہیں۔ کافی عرصے تک دوبارہ نہیں پوچھے گا۔
+
+Your adhkar will come up after each prayer.
+آپ کے اذکار ہر نماز کے بعد سامنے آئیں گے۔
+
+Your phone will go quiet at the masjid.
+مسجد میں آپ کا فون خاموش ہو جائے گا۔
+
+Writes the Arabic in your own letters, under it, so you can say it.
+عربی کو نیچے آپ کے حروف میں لکھتا ہے تاکہ آپ پڑھ سکیں۔
+
+You can turn it off under Reading size.
+آپ اسے پڑھنے کے سائز میں بند کر سکتے ہیں۔
+
+For a masjid you haven’t saved. Zawiya takes your word and opens your phone.
+ایسی مسجد کے لیے جو محفوظ نہیں۔ زاویہ آپ کی بات مان کر فون کھول دیتا ہے۔
+
+After you pray, it asks once if you want to save it.
+نماز کے بعد ایک بار پوچھتا ہے کہ کیا اسے محفوظ کرنا ہے۔
+
+Already at a masjid
+پہلے ہی مسجد میں
+
+That’s it
+بس اتنا ہی
+
+One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
+ایک چیز جو آپ نے کبھی استعمال نہیں کی، راستے سے ہٹا دی گئی ہے۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملے گی۔
+
+{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
+{0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملیں گی۔
+
+Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
+سورۂ فاتحہ اور دس چھوٹی سورتیں ایک ایک سطر کر کے، قاری کی آواز کے ساتھ سکھاتا ہے۔
+
+It shows your first line. Lines you learn come back on later days so they stay with you.
+پہلے آپ کی پہلی سطر دکھاتا ہے۔ جو سطریں آپ یاد کر لیں وہ بعد کے دنوں میں پھر آتی ہیں تاکہ یاد رہیں۔
+
+It plays sound when you tap Listen.
+سنیں پر ٹیپ کرنے سے آواز چلتی ہے۔

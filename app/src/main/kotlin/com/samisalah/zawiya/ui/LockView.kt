@@ -303,7 +303,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     private fun rec(s: Slot) = App.store.prayers(s.date.toString())[s.key]?.plan
 
     private fun wudu() {
-        if (!App.prefs.wuduOn) return
+        if (!com.samisalah.zawiya.guard.Levelled.wudu) return
         val has = App.prefs.wudu
         content.put(context.row {
             put(context.body(if (has) "You have wudu." else "Make wudu first.", ink), 0, 0, WRAP, 1f)
