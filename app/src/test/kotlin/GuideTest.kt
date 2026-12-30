@@ -124,6 +124,7 @@ class GuideTest : Phone() {
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun fitsASmallPhoneWithTheLargestText() = walkThrough(1, "guide_small")
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun fitsInArabicToo() { App.app.speak(Lang.AR); walkThrough(1, "guide_small_ar") }
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun fitsInUrduToo() { App.app.speak(Lang.UR); walkThrough(1, "guide_small_ur") }
+    @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun fitsInFarsiToo() { App.app.speak(Lang.FA); walkThrough(1, "guide_small_fa") }
     @Test fun looks() = walkThrough(1, "guide")
     @Test fun looksInArabic() { App.app.speak(Lang.AR); walkThrough(1, "guide_ar") }
     @Test fun looksWithLess() = walkThrough(3, "guide_less")

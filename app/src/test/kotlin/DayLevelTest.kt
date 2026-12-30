@@ -311,6 +311,14 @@ class DayLevelTest : Phone() {
         p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(main(), "ar_level3_day", 2.2f)
     }
 
+    @Test fun farsi() {
+        App.app.speak(Lang.FA)
+        old(); val a = main(); shot(a, "fa_level_pick", 1.4f); a.press(com.samisalah.zawiya.core.t("Keep going")); shot(a, "fa_level_picked"); p.hadBefore = false
+        p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "fa_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "fa_level_more", 3f)
+        p.level = Stage.ON_TIME.n; shot(main(), "fa_level2_day", 1.4f)
+        p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(main(), "fa_level3_day", 2.2f)
+    }
+
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun largeTextOnASmallPhone() {
         old(); shot(main(), "big_level_pick", 2.6f)
         p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "big_level1_day", 3f); shot(main(MainActivity.ZAWIYA), "big_level1_zawiya", 3f)

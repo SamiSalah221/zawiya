@@ -285,6 +285,7 @@ class SetupTest : Phone() {
 
     @Test fun screens() = tour("setup")
     @Test fun screensInArabic() { App.app.speak(Lang.AR); tour("setup_ar") }
+    @Test fun screensInFarsi() { App.app.speak(Lang.FA); tour("setup_fa") }
     @Test @Config(fontScale = 2f) fun screensWithLargeText() = tour("setup_big")
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 1.3f) fun screensOnASmallPhone() = tour("setup_small")
     @Test @Config(qualifiers = "w800dp-h360dp-land-320dpi", fontScale = 1.5f) fun screensSideways() = tour("setup_side")

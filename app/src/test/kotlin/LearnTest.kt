@@ -142,7 +142,7 @@ class LearnTest : Phone() {
 
     @Test fun rightToLeft() {
         App.prefs.learn = SurahPath.write(SurahPath.learned(emptyMap(), "112:1", today.toEpochDay() - 3))
-        for (l in listOf(Lang.AR, Lang.UR)) {
+        for (l in listOf(Lang.AR, Lang.UR, Lang.FA)) {
             App.app.speak(l)
             shot(main(MainActivity.ZAWIYA, "learn"), "learn_home_${l.id}", 2.2f); shot(main(MainActivity.ZAWIYA, "learn surah 1"), "learn_surah_${l.id}", 2.6f); shot(main(MainActivity.ZAWIYA, "learn go"), "learn_review_${l.id}", 1.6f)
         }
