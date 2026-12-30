@@ -2638,8 +2638,8 @@ Dokunduğu her şey, sade bir dille
 With thanks to
 Teşekkürler
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu ve Vazirmatn.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Sûreleri Aaqib Azeez okuyor, CC0 ile herkese serbest. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu ve Vazirmatn.
 
 No browser here, so the link is copied.
 Burada tarayıcı yok, bağlantı kopyalandı.
@@ -8270,4 +8270,381 @@ Tekrar dene
 
 Go on
 Devam et
+Al-Fatihah and short surahs
+Fâtiha ve kısa sûreler
+
+Al-Kawthar
+Kevser
+
+Al-Asr
+Asr
+
+An-Nasr
+Nasr
+
+Quraysh
+Kureyş
+
+Al-Fil
+Fîl
+
+Al-Ma’un
+Mâûn
+
+The Opening
+Açılış
+
+Purity of faith
+İnancı saf tutmak
+
+Abundance
+Bolluk
+
+Time
+Zaman
+
+Help
+Yardım
+
+Daybreak
+Tan vakti
+
+People
+İnsanlar
+
+The tribe of Quraysh
+Kureyş kabilesi
+
+The Elephant
+Fil
+
+Small kindnesses
+Küçük iyilikler
+
+Those who disbelieve
+İnkâr edenler
+
+No prayer without it (al-Bukhari 756). Learn this first.
+Onsuz namaz olmaz (Buhârî 756). Önce bunu öğren.
+
+Four short lines with one rhyme. It says who Allah is, and it equals a third of the Quran (al-Bukhari 5013).
+Aynı sesle biten dört kısa satır. Allah’ın kim olduğunu anlatır ve Kur’an’ın üçte birine denktir (Buhârî 5013).
+
+The shortest surah in the Quran, three lines.
+Kur’an’ın en kısa sûresi, üç satır.
+
+Three lines that sum up what a good life is.
+İyi bir hayatın ne olduğunu özetleyen üç satır.
+
+Three lines, and it ends by asking forgiveness.
+Üç satır, bağışlanma dilemekle biter.
+
+Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.
+Namazdan sonra (Ebû Dâvûd 1523) ve uyumadan önce (Buhârî 5017) de okunur, böylece her gün tekrar edilir.
+
+Pairs with al-Falaq and shares its rhythm.
+Felak ile birlikte okunur, ritmi de aynıdır.
+
+Four short lines about being fed and kept safe.
+Doyurulmak ve güvende olmak üzerine dört kısa satır.
+
+A story that is easy to picture, which helps memory.
+Gözde canlandırması kolay bir kıssa, ezberi kolaylaştırır.
+
+About caring for others and not praying only to be seen.
+Başkalarını gözetmek ve sadece görünmek için namaz kılmamak üzerine.
+
+Last, because its lines repeat with small changes and are easy to mix up.
+En sona kaldı, çünkü satırları küçük farklarla tekrar eder ve kolayca karışır.
+
+In the name of Allah, the Most Merciful, the Giver of mercy.
+Rahmân ve Rahîm olan Allah’ın adıyla.
+
+All praise is for Allah, Lord of all worlds.
+Hamd, âlemlerin Rabbi Allah’a mahsustur.
+
+The Most Merciful, the Giver of mercy.
+O, Rahmân’dır, Rahîm’dir.
+
+Master of the Day of Judgment.
+Hesap gününün sahibidir.
+
+You alone we worship, and You alone we ask for help.
+Yalnız sana kulluk eder, yalnız senden yardım dileriz.
+
+Guide us on the straight path,
+Bizi dosdoğru yola ilet,
+
+the path of those You have blessed, not of those who earned anger, nor of those who went astray.
+kendilerine nimet verdiklerinin yoluna, gazaba uğrayanların ve sapanların yoluna değil.
+
+Say: He is Allah, the One.
+De ki: O Allah birdir.
+
+Allah, the One everything depends on.
+Allah Samed’dir, her şey O’na muhtaçtır.
+
+He has no child and was not born.
+Doğurmamış ve doğmamıştır.
+
+And there is nothing equal to Him.
+Hiçbir şey O’na denk değildir.
+
+We have given you abundant good.
+Şüphesiz biz sana Kevser’i, bol hayrı verdik.
+
+So pray to your Lord and sacrifice.
+Öyleyse Rabbin için namaz kıl ve kurban kes.
+
+The one who hates you is the one cut off.
+Asıl sonu kesik olan, sana kin duyandır.
+
+By time.
+Asra yemin olsun.
+
+People are surely in loss,
+İnsan gerçekten ziyandadır,
+
+except those who believe, do good, and urge one another to truth and to patience.
+ancak iman edip iyi işler yapanlar, birbirlerine hakkı ve sabrı tavsiye edenler başka.
+
+When Allah’s help comes, and the victory,
+Allah’ın yardımı ve fetih geldiğinde,
+
+and you see people entering Allah’s religion in crowds,
+ve insanların bölük bölük Allah’ın dinine girdiğini gördüğünde,
+
+then glorify your Lord with praise and ask His forgiveness. He always accepts those who turn back.
+Rabbini hamd ile tesbih et ve O’ndan bağışlanma dile. O, tövbeleri çok kabul edendir.
+
+Say: I seek refuge with the Lord of daybreak,
+De ki: Tan vaktinin Rabbine sığınırım,
+
+from the evil of what He created,
+yarattıklarının şerrinden,
+
+from the evil of darkness when it settles,
+çöktüğü zaman karanlığın şerrinden,
+
+from the evil of those who blow on knots,
+düğümlere üfleyenlerin şerrinden,
+
+and from the evil of an envier when he envies.
+ve haset ettiği zaman hasetçinin şerrinden.
+
+Say: I seek refuge with the Lord of people,
+De ki: İnsanların Rabbine sığınırım,
+
+the King of people,
+insanların Melikine,
+
+the God of people,
+insanların İlâhına,
+
+from the evil of the whisperer who slips away,
+sinsice çekilen vesvesecinin şerrinden,
+
+who whispers into the hearts of people,
+o ki insanların gönüllerine vesvese verir,
+
+from among jinn and people.
+cinlerden de insanlardan da.
+
+For the safety of Quraysh,
+Kureyş’in güvenliği için,
+
+their safety on the winter and summer journeys,
+kış ve yaz yolculuklarında güvenlikleri için,
+
+let them worship the Lord of this House,
+bu evin Rabbine kulluk etsinler,
+
+who fed them against hunger and made them safe from fear.
+onları açlıktan doyuran ve korkudan emin kılan Rabbe.
+
+Have you not seen how your Lord dealt with the people of the elephant?
+Rabbinin fil sahiplerine ne yaptığını görmedin mi?
+
+Did He not turn their plot to nothing?
+Onların tuzağını boşa çıkarmadı mı?
+
+He sent against them birds in flocks,
+Üzerlerine sürü sürü kuşlar gönderdi,
+
+pelting them with stones of baked clay,
+onlara pişmiş çamurdan taşlar atıyorlardı,
+
+and made them like eaten straw.
+böylece onları yenmiş saman gibi yaptı.
+
+Have you seen the one who denies the Judgment?
+Hesap gününü yalanlayanı gördün mü?
+
+That is the one who pushes the orphan away,
+İşte o, yetimi itip kakar,
+
+and does not urge the feeding of the poor.
+yoksulu doyurmaya teşvik etmez.
+
+So woe to those who pray
+Vay o namaz kılanların haline ki,
+
+but are heedless of their prayer,
+onlar namazlarını ciddiye almazlar,
+
+those who do it to be seen,
+gösteriş yaparlar
+
+and hold back small help.
+ve en küçük yardımı bile esirgerler.
+
+Say: You who disbelieve,
+De ki: Ey kâfirler,
+
+I do not worship what you worship,
+ben sizin taptıklarınıza tapmam,
+
+and you do not worship what I worship.
+siz de benim taptığıma tapmazsınız.
+
+I will not worship what you have worshipped,
+Ben sizin taptıklarınıza tapacak değilim,
+
+and you will not worship what I worship.
+siz de benim taptığıma tapacak değilsiniz.
+
+For you is your religion, and for me is mine.
+Sizin dininiz size, benim dinim banadır.
+
+This recording has no clear pause between every line, so only the whole surah can be played.
+Bu kayıtta her satır arasında belirgin bir duraklama yok, o yüzden yalnızca sûrenin tamamı çalınabiliyor.
+
+Turn up the media volume to hear it.
+Duymak için medya sesini aç.
+
+One line at a time, about ten minutes a day.
+Satır satır, günde on dakika kadar.
+
+No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
+Bunu henüz bir âlim dinlemedi ve okumadı. Tilaveti Aaqib Azeez okuyor, anlamlar Zawiya’nındır.
+
+Good to see you. Let’s start with one you know.
+Seni görmek güzel. Bildiğin bir taneyle başlayalım.
+
+Say what you know
+Bildiklerini söyle
+
+All of {0}
+{0} sûresinin tamamı
+
+Start
+Başla
+
+The rest can wait.
+Gerisi bekleyebilir.
+
+Your new line
+Yeni satırın
+
+Learn it
+Öğren
+
+That’s enough for today
+Bugünlük bu kadar yeter
+
+What you learned comes back on its own days.
+Öğrendiklerin kendi günlerinde yine karşına çıkar.
+
+Learn one more line
+Bir satır daha öğren
+
+Say what you have, from the start
+Öğrendiklerini baştan söyle
+
+Your surahs
+Sûrelerin
+
+One is enough to pray with. Take your time.
+Namaz kılmak için bir tanesi yeter. Acele etme.
+
+Learned
+Öğrenildi
+
+{0} of {1} lines
+{0} / {1} satır
+
+Longer surahs
+Daha uzun sûreler
+
+Read and learn those in your own Quran app.
+Onları kendi Kur’an uygulamanda oku ve öğren.
+
+Open your Quran app
+Kur’an uygulamanı aç
+
+{0}, line {1}
+{0}, {1}. satır
+
+Line {0} of {1}
+Satır {0} / {1}
+
+Say it, then check.
+Söyle, sonra bak.
+
+Listen, and say it with the reciter. Then hide it and say it alone.
+Dinle ve okuyucuyla birlikte söyle. Sonra gizle ve tek başına söyle.
+
+Show it
+Göster
+
+Hide it
+Gizle
+
+I know this one
+Bunu biliyorum
+
+All of it, from the start
+Tamamı, baştan
+
+It comes after this line
+Bu satırdan sonra gelir
+
+I had it
+Bildim
+
+Not quite
+Tam değil
+
+Now say what you have, from the start, once.
+Şimdi öğrendiklerini baştan bir kez söyle.
+
+Listen to the whole surah
+Sûrenin tamamını dinle
+
+Listen
+Dinle
+
+Learn this surah
+Bu sûreyi öğren
+
+Carry on learning it
+Öğrenmeye devam et
+
+I already know this surah
+Bu sûreyi zaten biliyorum
+
+It will come back in a few days.
+Birkaç gün sonra tekrar karşına çıkacak.
+
+Can’t play it right now.
+Şu anda çalınamıyor.
+
+Learn them a line at a time, with the voice
+Ses eşliğinde satır satır öğren
+
+The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
+Okuyucu önce şeytandan Allah’a sığınır, sonra 1. ayete başlar.
+
+The reciter says these words before verse 1.
+Okuyucu 1. ayetten önce bu sözleri söyler.
 

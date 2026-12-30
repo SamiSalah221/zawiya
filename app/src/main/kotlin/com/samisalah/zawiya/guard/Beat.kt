@@ -210,6 +210,8 @@ object Beat {
         val up = App.prefs.settingUp
         unfinished()?.let { if (now >= it && c.getSystemService(NotificationManager::class.java).areNotificationsEnabled()) { App.prefs.setupTold = true; Notes.setup(c) } }
         val calls = App.prefs.placed && !Engine.resting
+        // the reciter is quiet when a prayer comes in, so it never talks over the adhan
+        if (calls && Engine.around(now).any { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} voice") }) Voice.stop()
         if (calls && App.prefs.adhanOn) Engine.around(now).firstOrNull { now >= it.adhan && now < it.adhan + 10 * MIN && App.prefs.once("${it.key} adhan") && Adhans.sounds(it, App.prefs.skipAdhan) }?.let {
             Notes.adhan(c, it.label, Calls.came(c, it, now, if (it.iqamahs.isEmpty()) "It’s time." else if (it.jumuah) t("Khutbah at {0}.", Engine.hm(it.iqamahs.first())) else t("Iqamah at {0}.", Engine.hm(it.iqamahs.first()))), if (App.prefs.fajrOwn && it.prayer.id == "fajr") MasjidNotes.FAJR else Notes.ADHAN)
         }

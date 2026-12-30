@@ -299,6 +299,7 @@ class GuardService : AccessibilityService(), LockView.Host {
     private fun show(lock: Lock) {
         Closing.shown(lock)
         val v = view ?: LockView(this, this).also {
+            Voice.stop()
             val lp = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,

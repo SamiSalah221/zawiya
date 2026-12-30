@@ -2638,8 +2638,8 @@ Todo lo que toca, en palabras sencillas
 With thanks to
 Con agradecimiento a
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu y Vazirmatn.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Aaqib Azeez, free for anyone under CC0. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
+El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Las suras las recita Aaqib Azeez, libres para todos bajo CC0. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu y Vazirmatn.
 
 No browser here, so the link is copied.
 Aquí no hay navegador, así que el enlace quedó copiado.
@@ -8271,4 +8271,381 @@ Intentar de nuevo
 
 Go on
 Seguir
+Al-Fatihah and short surahs
+Al-Fatiha y suras cortas
+
+Al-Kawthar
+Al-Kawthar
+
+Al-Asr
+Al-Asr
+
+An-Nasr
+An-Nasr
+
+Quraysh
+Quraysh
+
+Al-Fil
+Al-Fil
+
+Al-Ma’un
+Al-Maun
+
+The Opening
+La Apertura
+
+Purity of faith
+La pureza de la fe
+
+Abundance
+La abundancia
+
+Time
+El tiempo
+
+Help
+La ayuda
+
+Daybreak
+El alba
+
+People
+La gente
+
+The tribe of Quraysh
+La tribu de Quraysh
+
+The Elephant
+El elefante
+
+Small kindnesses
+Las pequeñas ayudas
+
+Those who disbelieve
+Los que no creen
+
+No prayer without it (al-Bukhari 756). Learn this first.
+Sin ella no hay oración (al-Bujari 756). Apréndela primero.
+
+Four short lines with one rhyme. It says who Allah is, and it equals a third of the Quran (al-Bukhari 5013).
+Cuatro líneas cortas con una misma rima. Dice quién es Allah, y equivale a un tercio del Corán (al-Bujari 5013).
+
+The shortest surah in the Quran, three lines.
+La sura más corta del Corán, tres líneas.
+
+Three lines that sum up what a good life is.
+Tres líneas que resumen lo que es una buena vida.
+
+Three lines, and it ends by asking forgiveness.
+Tres líneas, y termina pidiendo perdón.
+
+Also said after prayer (Abu Dawud 1523) and before sleep (al-Bukhari 5017), so it gets practiced daily.
+También se dice después de la oración (Abu Dawud 1523) y antes de dormir (al-Bujari 5017), así se practica cada día.
+
+Pairs with al-Falaq and shares its rhythm.
+Va junto con al-Falaq y comparte su ritmo.
+
+Four short lines about being fed and kept safe.
+Cuatro líneas cortas sobre ser alimentado y estar a salvo.
+
+A story that is easy to picture, which helps memory.
+Una historia fácil de imaginar, y eso ayuda a memorizar.
+
+About caring for others and not praying only to be seen.
+Sobre cuidar de los demás y no rezar solo para que te vean.
+
+Last, because its lines repeat with small changes and are easy to mix up.
+La última, porque sus líneas se repiten con pequeños cambios y es fácil confundirlas.
+
+In the name of Allah, the Most Merciful, the Giver of mercy.
+En el nombre de Allah, el Compasivo, el Misericordioso.
+
+All praise is for Allah, Lord of all worlds.
+Toda la alabanza es para Allah, Señor de todos los mundos.
+
+The Most Merciful, the Giver of mercy.
+El Compasivo, el Misericordioso.
+
+Master of the Day of Judgment.
+Dueño del Día del Juicio.
+
+You alone we worship, and You alone we ask for help.
+Solo a Ti adoramos y solo a Ti pedimos ayuda.
+
+Guide us on the straight path,
+Guíanos por el camino recto,
+
+the path of those You have blessed, not of those who earned anger, nor of those who went astray.
+el camino de quienes has bendecido, no el de quienes merecieron el enojo ni el de los extraviados.
+
+Say: He is Allah, the One.
+Di: Él es Allah, el Único.
+
+Allah, the One everything depends on.
+Allah, de quien todo depende.
+
+He has no child and was not born.
+No ha engendrado ni ha sido engendrado.
+
+And there is nothing equal to Him.
+Y no hay nada que se le iguale.
+
+We have given you abundant good.
+Te hemos dado un bien abundante.
+
+So pray to your Lord and sacrifice.
+Así que reza a tu Señor y ofrece sacrificio.
+
+The one who hates you is the one cut off.
+Quien te odia es el que queda sin nada.
+
+By time.
+Por el tiempo.
+
+People are surely in loss,
+El ser humano está en pérdida,
+
+except those who believe, do good, and urge one another to truth and to patience.
+salvo quienes creen, hacen el bien y se animan unos a otros a la verdad y a la paciencia.
+
+When Allah’s help comes, and the victory,
+Cuando llegue la ayuda de Allah y la victoria,
+
+and you see people entering Allah’s religion in crowds,
+y veas a la gente entrar en multitudes en la religión de Allah,
+
+then glorify your Lord with praise and ask His forgiveness. He always accepts those who turn back.
+glorifica a tu Señor con alabanza y pídele perdón. Él siempre acepta a quien vuelve.
+
+Say: I seek refuge with the Lord of daybreak,
+Di: Me refugio en el Señor del alba,
+
+from the evil of what He created,
+del mal de lo que ha creado,
+
+from the evil of darkness when it settles,
+del mal de la oscuridad cuando se extiende,
+
+from the evil of those who blow on knots,
+del mal de quienes soplan en los nudos,
+
+and from the evil of an envier when he envies.
+y del mal del envidioso cuando envidia.
+
+Say: I seek refuge with the Lord of people,
+Di: Me refugio en el Señor de la gente,
+
+the King of people,
+el Rey de la gente,
+
+the God of people,
+el Dios de la gente,
+
+from the evil of the whisperer who slips away,
+del mal del susurrador que se escabulle,
+
+who whispers into the hearts of people,
+que susurra en los corazones de la gente,
+
+from among jinn and people.
+sea de los genios o de la gente.
+
+For the safety of Quraysh,
+Por la seguridad de Quraysh,
+
+their safety on the winter and summer journeys,
+su seguridad en los viajes de invierno y verano,
+
+let them worship the Lord of this House,
+que adoren al Señor de esta Casa,
+
+who fed them against hunger and made them safe from fear.
+que los alimentó contra el hambre y los puso a salvo del miedo.
+
+Have you not seen how your Lord dealt with the people of the elephant?
+¿No has visto lo que hizo tu Señor con la gente del elefante?
+
+Did He not turn their plot to nothing?
+¿No hizo que su plan quedara en nada?
+
+He sent against them birds in flocks,
+Envió contra ellos aves en bandadas,
+
+pelting them with stones of baked clay,
+que les lanzaban piedras de barro cocido,
+
+and made them like eaten straw.
+y los dejó como paja comida.
+
+Have you seen the one who denies the Judgment?
+¿Has visto al que niega el Juicio?
+
+That is the one who pushes the orphan away,
+Ese es el que rechaza con dureza al huérfano,
+
+and does not urge the feeding of the poor.
+y no anima a dar de comer al pobre.
+
+So woe to those who pray
+Así que ay de los que rezan
+
+but are heedless of their prayer,
+pero descuidan su oración,
+
+those who do it to be seen,
+los que lo hacen para que los vean,
+
+and hold back small help.
+y niegan la ayuda más pequeña.
+
+Say: You who disbelieve,
+Di: Ustedes que no creen,
+
+I do not worship what you worship,
+No adoro lo que ustedes adoran,
+
+and you do not worship what I worship.
+y ustedes no adoran lo que yo adoro.
+
+I will not worship what you have worshipped,
+Yo no voy a adorar lo que ustedes han adorado,
+
+and you will not worship what I worship.
+ni ustedes van a adorar lo que yo adoro.
+
+For you is your religion, and for me is mine.
+Para ustedes su religión, y para mí la mía.
+
+This recording has no clear pause between every line, so only the whole surah can be played.
+Esta grabación no tiene una pausa clara entre todas las líneas, así que solo se puede escuchar la sura entera.
+
+Turn up the media volume to hear it.
+Sube el volumen multimedia para oírlo.
+
+One line at a time, about ten minutes a day.
+Una línea a la vez, unos diez minutos al día.
+
+No scholar has heard or read this yet. The recitation is by Aaqib Azeez, and the meanings are Zawiya’s own.
+Ningún sabio lo ha escuchado ni leído todavía. La recitación es de Aaqib Azeez, y los significados son de Zawiya.
+
+Good to see you. Let’s start with one you know.
+Qué bueno verte. Empecemos con una que ya sabes.
+
+Say what you know
+Di lo que ya sabes
+
+All of {0}
+Toda la sura {0}
+
+Start
+Empezar
+
+The rest can wait.
+Lo demás puede esperar.
+
+Your new line
+Tu línea nueva
+
+Learn it
+Aprenderla
+
+That’s enough for today
+Por hoy es suficiente
+
+What you learned comes back on its own days.
+Lo que aprendiste vuelve en sus propios días.
+
+Learn one more line
+Aprender una línea más
+
+Say what you have, from the start
+Di lo que llevas, desde el principio
+
+Your surahs
+Tus suras
+
+One is enough to pray with. Take your time.
+Con una basta para rezar. Tómate tu tiempo.
+
+Learned
+Aprendida
+
+{0} of {1} lines
+{0} de {1} líneas
+
+Longer surahs
+Suras más largas
+
+Read and learn those in your own Quran app.
+Léelas y apréndelas en tu propia app del Corán.
+
+Open your Quran app
+Abrir tu app del Corán
+
+{0}, line {1}
+{0}, línea {1}
+
+Line {0} of {1}
+Línea {0} de {1}
+
+Say it, then check.
+Dila y luego comprueba.
+
+Listen, and say it with the reciter. Then hide it and say it alone.
+Escucha y dila con el recitador. Luego ocúltala y dila tú solo.
+
+Show it
+Mostrarla
+
+Hide it
+Ocultarla
+
+I know this one
+Esta ya la sé
+
+All of it, from the start
+Toda, desde el principio
+
+It comes after this line
+Va después de esta línea
+
+I had it
+Me la sabía
+
+Not quite
+Todavía no del todo
+
+Now say what you have, from the start, once.
+Ahora di una vez lo que llevas, desde el principio.
+
+Listen to the whole surah
+Escuchar la sura entera
+
+Listen
+Escuchar
+
+Learn this surah
+Aprender esta sura
+
+Carry on learning it
+Seguir aprendiéndola
+
+I already know this surah
+Ya me sé esta sura
+
+It will come back in a few days.
+Volverá en unos días.
+
+Can’t play it right now.
+No se puede reproducir ahora.
+
+Learn them a line at a time, with the voice
+Apréndelas línea a línea, con la voz
+
+The reciter first seeks refuge with Allah from Satan, and then begins verse 1.
+El recitador primero se refugia en Allah del Shaytán, y luego empieza la aleya 1.
+
+The reciter says these words before verse 1.
+El recitador dice estas palabras antes de la aleya 1.
 

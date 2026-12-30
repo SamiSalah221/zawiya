@@ -402,6 +402,14 @@ class Prefs(ctx: Context) {
     /** "What are you doing?" Off for people new since there was a setup, until they turn it on. On for everyone who had it. */
     var askOn: Boolean get() = flag("askOn", true); set(v) = set("askOn", v)
 
+    // the short surahs, a line at a time. It goes in a copy
+    /** Each line and when it comes back, as SurahPath in core/SurahPath.kt packs it. */
+    var learn: String get() = p.getString("learn", "") ?: ""; set(v) = p.edit().putString("learn", v).apply()
+    /** The surah they chose to learn from, or 0 for the usual order. */
+    var learnAt: Int get() = p.getInt("learnAt", 0); set(v) = p.edit().putInt("learnAt", v).apply()
+    /** How many times Listen says a line. */
+    var learnTimes: Int get() = p.getInt("learnTimes", 3); set(v) = p.edit().putInt("learnTimes", v).apply()
+
     companion object {
         private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom")
         val FEEDS = setOf(

@@ -388,6 +388,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     recitedRules()
     spellRules()
     setupRules()
+    learnRules(File(args[0]).absoluteFile.parentFile.parentFile)
 
     println("$n checks passed")
 }

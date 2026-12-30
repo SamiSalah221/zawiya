@@ -5,7 +5,8 @@ Zawiya's own code is [MIT](../LICENSE). These belong to other people, with thank
 | What | Whose | Terms |
 |---|---|---|
 | Prayer times, in `app/src/main/java/com/batoulapps` | [Adhan](https://github.com/batoulapps/adhan-java) by Batoul Apps | [MIT](ADHAN_MIT_LICENSE.txt) |
-| Quran text | [Tanzil Project](https://tanzil.net), 2007 to 2026 | Creative Commons Attribution 3.0. It may be copied and shared as it is, with credit and a link to tanzil.net. Changing the text is not allowed |
+| Quran text | [Tanzil Project](https://tanzil.net), 2007 to 2026 | Creative Commons Attribution 3.0. It may be copied and shared as it is, with credit and a link to tanzil.net. Changing the text is not allowed. [Its notice](Tanzil.txt) |
+| Recitation of the short surahs, in `app/src/main/assets/voice` | Aaqib Azeez. Uploaded to Wikimedia Commons by Atcovi | CC0 1.0. [Which file from where](Recitation.md) |
 | Hadith text and gradings | [hadith-api](https://github.com/fawazahmed0/hadith-api) by fawazahmed0, checked against [hadith-json](https://github.com/AhmedBaset/hadith-json) by Ahmed Baset | Unlicense, and ISC |
 | Places in the city search, in `app/src/main/assets/cities.txt` | [GeoNames](https://www.geonames.org), through the [geonamescache](https://pypi.org/project/geonamescache/) and [cities.json](https://www.npmjs.com/package/cities.json) packages, with some Arabic names by way of [Salati](https://github.com/abujneeh/salati) | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). What was changed: only places of about 5,000 people and up are kept, coordinates are rounded to a hundredth of a degree, and some Arabic names were corrected. [`tools/cities.py`](../tools/cities.py) shows all of it |
 | Alexandria, the main letters | The Alexandria Project Authors | [SIL Open Font License](Alexandria-OFL.txt) |

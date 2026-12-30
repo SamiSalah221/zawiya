@@ -53,6 +53,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private val today: LocalDate get() = Engine.currentDay()
     private val adhkar = AdhkarPage(a)
     private val stand = StandPage(a)
+    private val learn = LearnPage(a)
     private fun c(i: Int) = POINTS[i].second
     private val whole = Say
 
@@ -118,7 +119,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
             "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room(); "stand" -> stand.draw()
-            "recited" -> return RecitedPage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
+            "recited" -> return RecitedPage(a).room(part); "learn" -> return learn.room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
             else -> return false
         }
         return true
@@ -181,6 +182,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         }, 22)
         page.put(item("Change my place", "Page, surah and ayah", ink, DoorIcon(this, R.drawable.ic_pen, c(1), INK, 44)) { place() }, 14)
         page.put(item("Finish by a date", p.quran("by").let { x -> if (x.isEmpty()) t("Or keep {0} a day", Reports.plural(goal, "page")) else Say.full(LocalDate.parse(x)) }, ink, DoorIcon(this, R.drawable.ic_calendar, c(4), INK, 44)) { finishBy() }, 2)
+        page.put(item("Al-Fatihah and short surahs", "Learn them a line at a time, with the voice", ink, DoorIcon(this, R.drawable.ic_quran, c(5), INK, 44)) { open("learn") }, 2)
         page.put(item("Memorizing", listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(t(", ")) { t(it) }.ifEmpty { "New ayat after Fajr, the hour teachers kept for it" }, ink, DoorIcon(this, R.drawable.ic_quran, c(3), INK, 44)) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 2)
         val rev = Engine.revise(d); val held = Juz.carried(p.quran("juz"))
         page.put(item("What you carry", if (rev.isNotEmpty()) t("Today: {0}", Juz.label(rev)) else p.quran("revising").ifEmpty { "Mark what you’ve memorized, and it comes around to revise" }, ink, DoorIcon(this, R.drawable.ic_quran, c(7), INK, 44), if (held > 0) label(t("{0} juz", held), 15f, ink.gold, MEDIUM) else null) { open("revise") }, 2)
