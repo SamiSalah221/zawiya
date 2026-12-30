@@ -48,7 +48,7 @@ class LearnTest : Phone() {
         val a = main(MainActivity.ZAWIYA, "learn surah 112"); a.press("I already know this surah")
         assertEquals(4, SurahPath.read(App.prefs.learn).size)
         for (k in listOf("hifz", "amount", "revising", "juz", "page")) assertEquals("", App.prefs.quran(k))
-        assertTrue(App.store.kept(today.toString()).none { it == "hifz" || it == "murajaah" })
+        assertTrue(App.store.kept(today.toString()).none { it.key == "hifz" || it.key == "murajaah" })
     }
 
     @Test fun listenAndLeave() {
