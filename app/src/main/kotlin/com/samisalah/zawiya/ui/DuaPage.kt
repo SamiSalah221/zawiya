@@ -95,7 +95,7 @@ class DuaCard(c: Context, private val ink: Ink, private val span: Span) : Linear
         removeAllViews(); put(context.label("Make dua for", 15.5f, ink.text, BOLD))
         Heart.up(span).forEach { put(person(it), 2) }
         val y = HeartTexts.answered
-        put(context.arabic(y.ar, ink.text, 20f), 6); spelled(y.ar, ink); put(context.label(if (Say.meaning(y.en)) t("{0} {1}", y.en, Say.cite(y.cite)) else Say.cite(y.cite), 13.5f, ink.soft), 2)
+        put(context.arabic(y.ar, ink.text, 20f), 6); put(context.label(if (Say.meaning(y.en)) t("{0} {1}", y.en, Say.cite(y.cite)) else Say.cite(y.cite), 13.5f, ink.soft), 2)
     }
 
     private fun person(d: Dua): View = context.row {

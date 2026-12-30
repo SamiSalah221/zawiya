@@ -14,7 +14,7 @@ object Spell {
     fun say(arabic: String, lang: Lang): String? {
         val style = when (lang) { Lang.EN -> English; Lang.ES -> Spanish; Lang.TR -> Turkish; else -> return null }
         // the blessing on the Prophet is mostly written bare, and it is only ever read one way
-        val tokens = tokens(arabic.replace(BLESSING, BLESSING_READ).replace("\ufdfa", BLESSING_READ)) ?: return null
+        val tokens = broken(tokens(arabic.replace(BLESSING, BLESSING_READ).replace("\ufdfa", BLESSING_READ)) ?: return null)
         val out = StringBuilder()
         var joinable: End? = null // how the word before ended, while the next one can still run on from it
         var said = false
@@ -23,14 +23,15 @@ object Spell {
                 is Mark -> { out.append(t.sign); joinable = null }
                 is Names -> { if (out.isNotEmpty()) out.append(' '); out.append(t.letters.map { style.name(it) }.joinToString(" ")); joinable = null; said = true }
                 is Word -> {
-                    val stop = tokens.getOrNull(i + 1) !is Word
-                    val w = Reader(t.letters, style, stop, (tokens.getOrNull(i + 1) as? Word)?.letters?.first()).read(joinable != null) ?: return null
+                    val next = tokens.getOrNull(i + 1) as? Word
+                    val stop = next == null || called(next.letters) && skeleton(t.letters) !in RUNS_ON
+                    val w = Reader(t.letters, style, stop, next?.letters?.first()).read(joinable != null && !called(t.letters)) ?: return null
                     // the lam of Allah is heavy after a and u, and Turkish shows that in the vowel before it
                     if (w.joins) {
                         val before = joinable!!
                         // a long vowel is cut short before a joined word, and a tanwin takes a helping i
                         if (before.long != null) { out.setLength(out.length - style.long(before.long).length); out.append(style.short(before.long, before.after)) }
-                        if (before.tanwin) out.append('n').append(style.short('i', before.after))
+                        if (before.tanwin) out.append(style.short('i', before.after))
                         if (w.allah) style.heavy(out)
                         out.append(w.head)
                         if (w.hyphen) out.append('-')
@@ -44,11 +45,50 @@ object Spell {
                 }
             }
         }
-        return if (said) capital(out.toString().removeSuffix(" ·").trim(), style) else null
+        return if (said) capital(style.tidy(out.toString().removeSuffix(" ·").trim()), style) else null
     }
 
     private const val BLESSING = "صلى الله عليه وسلم"
     private const val BLESSING_READ = "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ"
+
+    /** "O Allah" as one word. It's said on its own breath, so it isn't run into the word before. */
+    private fun called(l: List<Letter>) = skeleton(l) == "اللهم"
+    private val RUNS_ON = setOf("باسمك", "بسمك", "سبحانك")
+    private fun skeleton(l: List<Letter>) = l.joinToString("") { it.c.toString() }
+
+    /**
+     * Where a long dua is printed with nothing between its sentences, the places Fortress of the Muslim (sunnah.com/hisn) breaks
+     * it in its transliteration: the words before a break, a bar, and the words after it.
+     */
+    private val BREAKS by lazy {
+        listOf(
+            "شريك له|له الملك", "وله الحمد|وهو على", "قدير|لا حول", "قدير|رب أسألك",
+            "بالله|لا إله", "إلا الله|ولا نعبد", "إياه|له النعمة", "الفضل|وله الثناء", "الحسن|لا إله", "إلا الله|مخلصين", "له الدين|ولو",
+            "الملك لله|والحمد", "والحمد لله|لا إله", "بعده|رب أعوذ", "بعدها|رب أعوذ", "الكسل|وسوء", "الكبر|رب أعوذ",
+            "توكلت|وهو رب",
+            "والشهادة|فاطر", "والأرض|رب كل", "ومليكه|أشهد", "إلا أنت|أعوذ بك", "نفسي|ومن شر",
+            "ودنياي|وأهلي", "وأهلي|ومالي", "عوراتي|وآمن", "يدي|ومن خلفي", "خلفي|وعن يميني", "يميني|وعن شمالي", "شمالي|ومن فوقي", "فوقي|وأعوذ",
+            "عرشك|وملائكتك", "خلقك|أنك", "إلا أنت|وحدك", "شريك لك|وأن محمدا",
+            "نعمة|فمنك", "شريك لك|فلك",
+            "توفاها|لك", "ومحياها|إن", "فاحفظها|وإن",
+            "العظيم|ربنا ورب", "كل شيء|فالق", "والنوى|ومنزل", "والإنجيل|والفرقان", "والفرقان|أعوذ", "قبلك شيء|وأنت", "بعدك شيء|وأنت", "فوقك شيء|وأنت", "دونك شيء|اقض", "الدين|وأغننا",
+            "وسقانا|وكفانا", "وكفانا|وآوانا", "وآوانا|فكم",
+        ).map { b -> b.split('|').let { it[0].split(' ') to it[1].split(' ') } }
+    }
+
+    private fun broken(tokens: List<Token>): List<Token> {
+        val words = tokens.map { (it as? Word)?.let { w -> skeleton(w.letters) } }
+        val out = ArrayList<Token>()
+        for ((i, t) in tokens.withIndex()) {
+            out += t
+            if (words[i] == null || words.getOrNull(i + 1) == null) continue
+            val here = BREAKS.any { (before, after) ->
+                before.indices.all { words.getOrNull(i - before.lastIndex + it) == before[it] } && after.indices.all { words.getOrNull(i + 1 + it) == after[it] }
+            }
+            if (here) out += Mark(",")
+        }
+        return out
+    }
 
     private fun capital(s: String, style: Style): String {
         val i = s.indexOfFirst { it.isLetter() }
@@ -81,6 +121,8 @@ object Spell {
     private const val HAMZAS = "ءأإؤئ"
     /** Two letters of the same spot in one word, where the first is left without a sukun and the second carries a shadda. */
     private val SAME_PLACE = setOf("دت", "تد", "تط", "طت", "ذظ", "قك")
+    /** Nouns that start with the silent alif, without it. Their third letter is their ending, so it says nothing about the alif. */
+    private val NOUNS = listOf("بن", "سم", "مر", "ثن")
     private const val HIDES = "تثجدذزسشصضطظفقك"
     private const val SUN = "تثدذرزسشصضطظلن"
     /** The letters that open some surahs, said by their names. Only a bare word that is exactly one of these. */
@@ -163,6 +205,8 @@ object Spell {
             val m = w.find(bare) ?: continue
             val i = m.groupValues[1].length + at
             // only where the long a isn't written already, and only on a letter that takes a short a
+            // "but" has a kasra on its kaf, and the word that looks like it doesn't
+            if (bare.startsWith("لكن", m.groupValues[1].length) && l.getOrNull(i + 1)?.vowel != KASRA) return
             if (i < l.size && l[i].vowel == FATHA && l.getOrNull(i + 1)?.c != ALIF) l[i].dagger = true
             return
         }
@@ -179,6 +223,12 @@ object Spell {
         private var long: Char? = null
         private var after = 'ء'
         private var tanwin = false
+
+        /** Takes the last [n] letters back. False where there aren't that many, so the marks don't add up. */
+        private fun back(n: Int): Boolean {
+            if (out.length < n) return false
+            out.setLength(out.length - n); return true
+        }
 
         private fun consonant(c: Char, twice: Boolean, first: Boolean) {
             val s = style.consonant(c, first)
@@ -213,10 +263,11 @@ object Spell {
                 return Said("", front + out, false, false, end())
             }
             val a = l[i]
-            val article = i + 2 < l.size && l[i + 1].c == LAM && !l[i + 1].tanwin && (l[i + 1].shadda || l[i + 1].sukun || l[i + 1].bare)
+            val article = i + 2 < l.size && l[i + 1].c == LAM && !l[i + 1].tanwin && (l[i + 1].shadda || l[i + 1].sukun || l[i + 1].bare) &&
+                !(l[i + 1].sukun && l[i + 2].c == 'ت' && !l[i + 2].shadda)
             val joins = i == 0 && running
             // the vowel the alif has when nothing comes before it
-            val own = a.vowel ?: if (article) FATHA else if (l.getOrNull(i + 2)?.vowel == DAMMA) DAMMA else KASRA
+            val own = a.vowel ?: if (article) FATHA else if (l.getOrNull(i + 2)?.vowel == DAMMA && NOUNS.none { n -> n.indices.all { l.getOrNull(i + 1 + it)?.c == n[it] } }) DAMMA else KASRA
             val lead = if (i > 0) front else if (joins) "" else style.short(own, if (article) 'ء' else l[1].c)
             if (article) return article(lead, i + 1, joins)
             if (!rest(i + 1)) return null
@@ -232,7 +283,9 @@ object Spell {
             if (a.c != ALIF || a.shadda || a.vowel == FATHA || a.vowel == DAMMA) return false
             if (before.vowel == KASRA) return true
             // after "and" and "so" a long a looks the same, so it takes a letter that no long a stands before
-            return next.sukun || next.c == LAM && next.shadda || next.c == 'ت' && next.shadda || next.c == LAM && next.bare && i + 2 < l.size
+            // the Quran's spelling also leaves the sukun off a hidden nun
+            val hidden = next.c == 'ن' && next.bare && l.getOrNull(i + 2)?.c.let { it != null && (it in HIDES || it == 'ب') }
+            return next.sukun || hidden || next.c == LAM && next.shadda || next.c == 'ت' && next.shadda || next.c == LAM && next.bare && i + 2 < l.size
         }
 
         /** The word "the", whose lam is at [at]. */
@@ -292,19 +345,19 @@ object Spell {
                 if (prev.vowel == FATHA) {
                     // "I" is said short
                     if (last && x.c == ALIF && prev.c == 'ن' && !prev.shadda && l.getOrNull(i - 2)?.c == 'أ' && (i == 2 || i == 3)) return true
-                    out.setLength(out.length - style.short(FATHA, prev.c).length); vowel(FATHA, true, prev.c); return true
+                    if (!back(style.short(FATHA, prev.c).length)) return false; vowel(FATHA, true, prev.c); return true
                 }
-                if (x.c == MAQSURA && prev.vowel == KASRA) { out.setLength(out.length - style.short(KASRA, prev.c).length); vowel(KASRA, true, prev.c); return true }
+                if (x.c == MAQSURA && prev.vowel == KASRA) { if (!back(style.short(KASRA, prev.c).length)) return false; vowel(KASRA, true, prev.c); return true }
                 return false
             }
             // the waw in "those" isn't held
             if (x.c == WAW && x.bare && prev?.c == 'أ' && prev.vowel == DAMMA && next?.c == LAM && l.getOrNull(i + 2)?.c == 'ئ') return true
             if (x.bare && (x.c == WAW && prev?.vowel == DAMMA && !prev.tanwin || x.c == YA && prev?.vowel == KASRA && !prev.tanwin)) {
                 val v = prev!!.vowel!!
-                out.setLength(out.length - style.short(v, prev.c).length); vowel(v, true, prev.c); return true
+                if (!back(style.short(v, prev.c).length)) return false; vowel(v, true, prev.c); return true
             }
             // the small alif over a waw or a ya that isn't said itself
-            if ((x.c == WAW || x.c == MAQSURA) && x.dagger && x.vowel == null && prev?.vowel == FATHA) { out.setLength(out.length - style.short(FATHA, prev.c).length); vowel(FATHA, true, prev.c); return true }
+            if ((x.c == WAW || x.c == MAQSURA) && x.dagger && x.vowel == null && prev?.vowel == FATHA) { if (!back(style.short(FATHA, prev.c).length)) return false; vowel(FATHA, true, prev.c); return true }
 
 
             val c = if (x.c == MAQSURA) YA else x.c
@@ -320,6 +373,10 @@ object Spell {
             val merged = after != null && (doubled && (last || c == 'ن') || c == 'ن' && (after.c in HIDES || after.c == 'ب' || last && after.c in "وي") || c == 'م' && last && after.c == 'ب' || after.shadda && "$c${after.c}" in SAME_PLACE)
             if (x.vowel == null && !x.sukun && !x.shadda && !x.dagger && !(last && stop) && !merged) return false
             // and marks the merging with a shadda on the letter after, which is said once
+            if (pause && !x.tanwin && !x.shadda && x.vowel == FATHA && (c == YA && prev?.vowel == KASRA || c == WAW && prev?.vowel == DAMMA)) {
+                val v = prev.vowel!!
+                if (!back(style.short(v, prev.c).length)) return false; vowel(v, true, prev.c); return true
+            }
             consonant(c, x.shadda && !(prev != null && prev.bare && "${prev.c}${x.c}" in SAME_PLACE), first)
             val v = if (x.dagger) FATHA else x.vowel ?: return true
             if (pause) {
@@ -327,8 +384,9 @@ object Spell {
                 else if (x.dagger) vowel(FATHA, true, c)
                 return true
             }
-            // a heavy letter closing the syllable colors the vowel before it
-            vowel(v, x.dagger, if (v == FATHA && next != null && ((next.sukun || next.shadda) && next.c in "خصضطظقغ" || next.sukun && next.c == 'ع' && c in "نب")) next.c else c)
+            // a heavy or throat letter closing the syllable colors the vowel before it, and so does a heavy one heard through an r
+            val closes = next != null && (next.sukun || next.shadda) && (next.c in "خصضطظقغحع" || next.c == 'ر' && next.sukun && l.getOrNull(i + 2)?.c.let { it != null && it in "خصضطظقغ" })
+            vowel(v, x.dagger, if (v == FATHA && closes) next!!.c else c)
             if (x.tanwin) { out.append(style.consonant('ن', false)); long = null; tanwin = true }
             return true
         }
@@ -342,15 +400,25 @@ object Spell {
         abstract fun long(v: Char): String
         /** Changes the end of [s], which the heavy lam of Allah follows, where that's written differently. */
         open fun heavy(s: StringBuilder): StringBuilder = s
+        /** A last look over the whole line. */
+        open fun tidy(s: String): String = s
         /** The name of one of the opening letters. */
         abstract fun name(c: Char): String
 
         protected fun table(s: String): Map<Char, String> = s.split(' ').associate { it[0] to it.substring(2) }
     }
 
-    private object English : Style(java.util.Locale.US) {
-        private val c by lazy { table("ء=’ أ=’ إ=’ ؤ=’ ئ=’ ب=b ت=t ث=th ج=j ح=ḥ خ=kh د=d ذ=dh ر=r ز=z س=s ش=sh ص=ṣ ض=ḍ ط=ṭ ظ=ẓ ع=‘ غ=gh ف=f ق=q ك=k ل=l م=m ن=n ه=h و=w ي=y") }
-        private val names by lazy { table("ا=alif ل=laam م=meem ر=raa ص=ṣaad ك=kaaf ه=haa ي=yaa ع=‘ayn ط=ṭaa س=seen ح=ḥaa ق=qaaf ن=noon") }
+    /** English and Spanish: plain letters, with nothing under them. */
+    private abstract class Plain(locale: java.util.Locale) : Style(locale) {
+        /** A hyphen already shows the break a hamza would, so only one of the two is written: al-a‘laa, wa-a‘oodhu. */
+        override fun tidy(s: String) = s.replace("-’", "-").replace(AND_BEFORE_AYN, "$1-")
+    }
+
+    private val AND_BEFORE_AYN = Regex("\\b([Ww]a|[Ff]a)’(?=[aiu]{1,2}‘)")
+
+    private object English : Plain(java.util.Locale.US) {
+        private val c by lazy { table("ء=’ أ=’ إ=’ ؤ=’ ئ=’ ب=b ت=t ث=th ج=j ح=h خ=kh د=d ذ=dh ر=r ز=z س=s ش=sh ص=s ض=d ط=t ظ=z ع=‘ غ=gh ف=f ق=q ك=k ل=l م=m ن=n ه=h و=w ي=y") }
+        private val names by lazy { table("ا=alif ل=laam م=meem ر=raa ص=saad ك=kaaf ه=haa ي=yaa ع=‘ayn ط=taa س=seen ح=haa ق=qaaf ن=noon") }
         override fun consonant(c: Char, first: Boolean) = this.c.getValue(c)
         override fun short(v: Char, after: Char) = if (v == FATHA) "a" else if (v == DAMMA) "u" else "i"
         override fun long(v: Char) = if (v == FATHA) "aa" else if (v == DAMMA) "oo" else "ee"
@@ -358,9 +426,9 @@ object Spell {
     }
 
     /** As Spanish books of prayer write it: j and kh for the two rough h sounds, y for jim, z for tha, and double vowels held long. */
-    private object Spanish : Style(java.util.Locale("es")) {
-        private val c by lazy { table("ء=’ أ=’ إ=’ ؤ=’ ئ=’ ب=b ت=t ث=z ج=y ح=j خ=kh د=d ذ=dh ر=r ز=z س=s ش=sh ص=ṣ ض=ḍ ط=ṭ ظ=ẓ ع=‘ غ=gh ف=f ق=q ك=k ل=l م=m ن=n ه=h و=w ي=y") }
-        private val names by lazy { table("ا=alif ل=laam م=miim ر=raa ص=ṣaad ك=kaaf ه=haa ي=yaa ع=‘ayn ط=ṭaa س=siin ح=jaa ق=qaaf ن=nuun") }
+    private object Spanish : Plain(java.util.Locale("es")) {
+        private val c by lazy { table("ء=’ أ=’ إ=’ ؤ=’ ئ=’ ب=b ت=t ث=z ج=y ح=j خ=kh د=d ذ=dh ر=r ز=z س=s ش=sh ص=s ض=d ط=t ظ=z ع=‘ غ=gh ف=f ق=q ك=k ل=l م=m ن=n ه=h و=w ي=y") }
+        private val names by lazy { table("ا=alif ل=laam م=miim ر=raa ص=saad ك=kaaf ه=haa ي=yaa ع=‘ayn ط=taa س=siin ح=jaa ق=qaaf ن=nuun") }
         override fun consonant(c: Char, first: Boolean) = this.c.getValue(c)
         override fun short(v: Char, after: Char) = if (v == FATHA) "a" else if (v == DAMMA) "u" else "i"
         override fun long(v: Char) = if (v == FATHA) "aa" else if (v == DAMMA) "uu" else "ii"
@@ -375,7 +443,7 @@ object Spell {
         override fun consonant(c: Char, first: Boolean) = if (c == 'غ' && first) "g" else this.c.getValue(c)
         override fun short(v: Char, after: Char) = when (v) {
             FATHA -> if (after in HEAVY || after in "رحع") "a" else "e"
-            DAMMA -> if (after in HEAVY || after in "رح") "u" else "ü"
+            DAMMA -> if (after in HEAVY || after in "رحع") "u" else "ü"
             else -> if (after in HEAVY) "ı" else "i"
         }
         override fun long(v: Char) = if (v == FATHA) "â" else if (v == DAMMA) "û" else "î"

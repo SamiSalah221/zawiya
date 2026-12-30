@@ -20,7 +20,7 @@ internal class ReadingPage(private val a: MainActivity) {
         if (Spell.can(Words.lang)) {
             section("How to say it")
             page.put(switch("Show how to say it", "The Arabic written in your own letters, under it", p.spellOn, ink) { p.spellOn = it; draw(true) }, 4)
-            if (p.spellOn) page.put(small("A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.", ink), 4)
+            if (p.spellOn) page.put(small("A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.", ink), 4)
         }
         page.put(card(ink) {
             put(label(y.name, 16.5f, ink.text, BOLD)); put(arabic(y.ar, ink.text, 26f), 6); spelled(y.ar, ink)
