@@ -233,7 +233,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             setOnClickListener { s.show {
                 put(title(f, ink, 24f), 18)
                 turns.forEach { t -> put(col {
-                    put(label(t("{0}, surah {1}", t.name, t.surah), 17f, ink.text, BOLD)); put(small(t.why, ink), 2); put(arabic(t.ar, ink.text, 24f), 10); if (Say.meaning(t.en)) put(label(t.en, 15f, ink.soft), 6)
+                    put(label(t("{0}, surah {1}", t.name, t.surah), 17f, ink.text, BOLD)); put(small(t.why, ink), 2); put(arabic(t.ar, ink.text, 24f), 10); spelled(t.ar, ink); if (Say.meaning(t.en)) put(label(t.en, 15f, ink.soft), 6)
                     put(label(t("{0}. {1}", t.verse, t.note), 13.5f, if (t.firm) ink.gold else ink.soft, MEDIUM), 4)
                 }, 22) }
                 put(small(Hearts.CARE, ink), 22); put(button("Close", ink, false) { s.close() }, 16)

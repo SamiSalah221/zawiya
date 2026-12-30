@@ -212,7 +212,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     /** Between the adhan and the iqamah, a few names to make dua for, under everything he has to do. */
     private fun dua() { Heart.between()?.let { content.put(DuaCard(context, ink, it), 20) } }
 
-    private fun saying(s: Saying) { content.put(context.arabic(s.ar, ink.text, 24f), 20); content.put(context.label(if (Say.meaning(s.en)) t("{0} {1}", s.en, Say.cite(s.cite)) else Say.cite(s.cite), 14f, ink.soft), 2) }
+    private fun saying(s: Saying) { content.put(context.arabic(s.ar, ink.text, 24f), 20); content.spelled(s.ar, ink); content.put(context.label(if (Say.meaning(s.en)) t("{0} {1}", s.en, Say.cite(s.cite)) else Say.cite(s.cite), 14f, ink.soft), 2) }
 
     private fun closes(at: Long) = if (Closing.gentle) Closing.going(at) else if (at <= App.now()) "Phone stays closed until you get there" else t("Phone closes at {0} until you get there", Engine.hm(at))
 

@@ -361,6 +361,9 @@ class Prefs(ctx: Context) {
     var afterShown: Long get() = p.getLong("afterShown", 0L); set(v) = p.edit().putLong("afterShown", v).apply()
     var afterRead: Long get() = p.getLong("afterRead", 0L); set(v) = p.edit().putLong("afterRead", v).apply()
 
+    // how to say the Arabic, written under it. It goes in a copy
+    var spellOn: Boolean get() = flag("spellOn", true); set(v) = set("spellOn", v)
+
     companion object {
         private val PRIVATE = setOf("afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(

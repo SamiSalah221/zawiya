@@ -80,7 +80,7 @@ fun Context.row(f: LinearLayout.() -> Unit = {}): LinearLayout = LinearLayout(th
 
 fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight: Float = 0f): View {
     // plain text right under the Arabic is what it means, and that has a size of its own
-    if (v is TextView && v.typeface === TEXT && (getChildAt(childCount - 1) as? TextView)?.typeface === ARABIC) v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Sizes.meaning(v.textSize, App.prefs.meaningStep))
+    if (v is TextView && v.typeface === TEXT && (getChildAt(childCount - if (getChildAt(childCount - 1)?.tag == SPELLED) 2 else 1) as? TextView)?.typeface === ARABIC) v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Sizes.meaning(v.textSize, App.prefs.meaningStep))
     addView(v, LinearLayout.LayoutParams(if (weight > 0 && orientation == LinearLayout.HORIZONTAL) 0 else w, h, weight).apply {
         if (orientation == LinearLayout.VERTICAL) topMargin = context.dp(top) else marginStart = context.dp(top)
     })
@@ -212,7 +212,7 @@ fun Context.field(v: String, hint: String, ink: Ink = Night, lines: Int = 1) = a
 
 /** Arabic, its meaning, and where it's from. */
 fun LinearLayout.saying(s: com.samisalah.zawiya.core.Saying, ink: Ink, size: Float = 24f) {
-    put(context.arabic(s.ar, ink.text, size)); if (Say.meaning(s.en)) put(context.label(s.en, 15f, ink.soft), 6); put(context.label(Say.cite(s.cite), 13.5f, ink.gold, MEDIUM), 4)
+    put(context.arabic(s.ar, ink.text, size)); if (recited(s.ar)) spelled(s.ar, ink); if (Say.meaning(s.en)) put(context.label(s.en, 15f, ink.soft), 6); put(context.label(Say.cite(s.cite), 13.5f, ink.gold, MEDIUM), 4)
 }
 
 /** Press and hold for three seconds. Used for the oath, so it can't happen by accident. */

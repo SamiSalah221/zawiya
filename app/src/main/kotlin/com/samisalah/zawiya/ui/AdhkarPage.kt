@@ -112,7 +112,7 @@ internal class AdhkarPage(private val a: MainActivity) {
         val ring = Ring(this@with); val day = today.toString()
         fun show() { val k = said(x, y); val n = times(x, y); ring.at = k; ring.of = n; alpha = if (k >= n) .55f else 1f; contentDescription = t("{0}. {1}. {2}", y.name, if (k >= n) "Said" else if (n == 1) "Once" else t("{0} of {1}", k, n), y.en) }
         put(row { put(label(y.name, 16.5f, ink.text, BOLD), 0, 0, WRAP, 1f); if (times(x, y) > 1) put(label(Reports.plural(times(x, y), "time"), 14f, ink.soft, MEDIUM), 10, WRAP) })
-        put(arabic(y.ar, ink.text, if (y.ar.length > 220) 22f else 26f), 6); if (Say.meaning(y.en)) put(label(y.en, 15f, ink.soft), 8)
+        put(arabic(y.ar, ink.text, if (y.ar.length > 220) 22f else 26f), 6); spelled(y.ar, ink); if (Say.meaning(y.en)) put(label(y.en, 15f, ink.soft), 8)
         val tip = y.tip.ifEmpty { if (x.id == "after" && y.ends > 0) (if (ends) "Three times after Fajr and Maghrib. Once after the others." else "") else if (y.at.isEmpty() || y in x.all) "" else t("After {0}.", y.at.joinToString(t(" and ")) { at(it) }) }
         if (tip.isNotEmpty()) put(label(tip, 14.5f, ink.gold, MEDIUM), 8)
         if (y.choices.isNotEmpty()) put(pills(y.choices, times(x, y), { if (it == 1) "Once" else Reports.plural(it, "time") }) { App.prefs.setTimes(y.id, it); a.draw(true) }, 12)
