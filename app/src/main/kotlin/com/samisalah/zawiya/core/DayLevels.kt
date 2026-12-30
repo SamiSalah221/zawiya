@@ -71,6 +71,16 @@ object DayLevels {
     /** Levels 1 and 2 are the five prayers and little else, unless something of theirs belongs on the day too. */
     fun simple(level: Int, shown: (String) -> Boolean, calendars: Boolean): Boolean = level in 1..2 && !calendars && DAY.none(shown)
 
+    /** Turned on or used, any of these keeps the whole day at level 3. */
+    private val OWN = listOf("habits", "quran", "hifz", "khatmah", "tasks", "unload", "open-time", "sleep", "nudges", "lockins", "focus", "calendars")
+
+    /**
+     * Level 3 with nothing else of theirs on the day: the five prayers, and beside them what's extra. [old] is whoever had Zawiya before
+     * levels, [stored] the names of the settings written down, and [things] a task, a lock-in or a calendar of theirs.
+     */
+    fun beside(level: Int, old: Boolean, opened: Set<String>, stored: Set<String>, things: Boolean): Boolean =
+        level == 3 && !old && !things && "minimums" !in stored && opened.none { it in OWN }
+
     /** What's listed under "More in Zawiya": what's out of the way, leaving out what comes along with something else there. */
     fun more(level: Int, opened: Set<String>, unload: Boolean): List<Feature> {
         val stage = Stage.of(level) ?: return emptyList()

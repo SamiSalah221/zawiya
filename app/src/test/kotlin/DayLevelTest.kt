@@ -1,6 +1,9 @@
 import android.app.NotificationManager
 import android.widget.TextView
 import com.samisalah.zawiya.App
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertNotNull
+import com.samisalah.zawiya.core.Prophetic
 import org.robolectric.Robolectric
 import java.time.LocalDate
 import com.samisalah.zawiya.guard.Heart
@@ -47,8 +50,8 @@ class DayLevelTest : Phone() {
 
     @Test fun whatTheyHadStays() {
         old(); assertEquals(true, p.hadBefore)
-        // what Zawiya writes down for itself: the level, what's in view, and since when it has seen each habit
-        fun theirs() = p.stored.filterKeys { !it.startsWith("level") && it !in setOf("opened", "explained", "offers") }
+        // what Zawiya writes down for itself: the level, what's in view, since when it has seen each habit, and since when the adhan is called for
+        fun theirs() = p.stored.filterKeys { !it.startsWith("level") && it !in setOf("opened", "explained", "offers", "callsFrom", "callsBy") }
         val before = theirs()
         val a = main()
         assertTrue("asked once", a.shows("Pick what fits you")); shot(a, "level_pick")
@@ -63,7 +66,7 @@ class DayLevelTest : Phone() {
         assertFalse("nothing is suggested the moment they pick", a.shows("One small step?"))
         assertEquals("all still in view", emptyList<String>(), mine.filter { !p.shows(it) })
         val z = main(MainActivity.ZAWIYA)
-        for (door in listOf("Quran", "Adhkar", "Habits")) assertTrue(door, z.shows(door))
+        val doors = texts(z.window.decorView); for (door in listOf("Quran", "Adhkar", "Habits")) assertTrue(door, door in doors)
         val add = main(MainActivity.ZAWIYA, "addons")
         for (row in listOf("The sunnahs on your day", "Friday extras", "Wudu check", "Dhikr through the day", "Prayer stand", "What stays closed")) assertTrue(row, add.shows(row))
         shot(main(), "level_kept_day", 2.2f)
@@ -221,6 +224,46 @@ class DayLevelTest : Phone() {
         val a = main(); assertTrue(a.shows("Two rakat before Fajr")); a.press("Yes, add it"); assertTrue("s-fajr2" in p.opened); assertFalse("witr" in p.opened)
     }
 
+    // ---- level 3's day ----
+
+    @Test fun levelThreesDay() {
+        p.level = Stage.SUNNAH.n
+        val a = main(); shot(a, "level3_beside", 2.4f)
+        for (x in listOf("Your prayers today", "Iqamah", "Beside them, if you like", "Two rakat before Fajr", "Witr", "Adhkar after prayer", "More in Zawiya")) assertTrue(x, a.shows(x))
+        assertFalse(a.shows("Quran reading"))
+        // every sunnah of the day is there to tick
+        val shape = Engine.shape(today)
+        for (x in Prophetic.rows(shape)) assertTrue(x.id, a.shows(com.samisalah.zawiya.core.t(x.title)))
+        p.opened = setOf("habits"); assertFalse("habits keep the whole day", main().shows("Beside them, if you like"))
+        p.opened = emptySet(); p.hadBefore = true; p.levelAsks = 2; assertFalse("so does having been here before", main().shows("Beside them, if you like"))
+    }
+
+    // ---- days without prayer ----
+
+    @Test fun daysWithoutPrayerMeansWhatItSays() {
+        p.level = Stage.NEW.n
+        for ((tab, room) in listOf(MainActivity.APPS to "rest", MainActivity.ZAWIYA to "addons")) {
+            p.restOn = false; at("2026-12-29T15:20")
+            val a = main(tab, room); a.press("Days without prayer")
+            assertFalse("nothing in the way", a.shows(Explains.of("rest")!!.what))
+            assertTrue(a.shows("Nothing changes until you switch on")); assertNotNull("and it’s so", Engine.lock())
+            a.press("I’m not praying these days"); assertFalse(a.shows("Nothing changes until")); assertNull(Engine.lock())
+            Engine.setRest(false)
+        }
+    }
+
+    // ---- undo ----
+
+    @Test fun undoLeavesNothingBehind() {
+        p.level = Stage.ON_TIME.n; steady()
+        fun inView() = Levels.all.map { it.id }.filter { p.shows(it) }
+        val was = inView(); val before = p.stored.keys.toSet()
+        val a = main(); a.press("Yes, add it"); a.press("Undo")
+        for (k in listOf("opened", "explained", "minimums", "minimumsFrom", "adhkar", "sunnahOn", "afterOn", "duasOn", "countOn", "quietOn", "quietAsked")) assertEquals(k, k in before, k in p.stored)
+        LevelStart.pick(App.app, Stage.ON_TIME)
+        assertEquals("and picking the level again brings nothing extra", was, inView())
+    }
+
     // ---- the first time, from its own page ----
 
     @Test fun itSaysWhatItDoesBeforeAsking() {
@@ -259,8 +302,10 @@ class DayLevelTest : Phone() {
     @Test fun arabic() {
         App.app.speak(Lang.AR)
         old(); shot(main(), "ar_level_pick", 1.4f)
+        val a = main(); a.press(com.samisalah.zawiya.core.t("Keep going")); shot(a, "ar_level_picked"); p.hadBefore = false
         p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "ar_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "ar_level_more", 3f)
         p.level = Stage.ON_TIME.n; shot(main(), "ar_level2_day", 1.4f)
+        p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(main(), "ar_level3_day", 2.2f)
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun largeTextOnASmallPhone() {

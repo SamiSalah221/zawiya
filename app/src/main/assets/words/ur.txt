@@ -8145,8 +8145,8 @@ Apps that open even while your phone is closed.
 Keep the list short.
 فہرست مختصر رکھیں۔
 
-Turn this on for days you don’t pray, and nothing closes.
-جن دنوں آپ نماز نہ پڑھیں، اسے آن کریں اور کچھ بند نہیں ہوگا۔
+For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
+ان دنوں کے لیے جب آپ نماز نہ پڑھیں۔ اسے آن کریں، پھر ”ان دنوں میری نماز نہیں ہے“ آن کریں۔
 
 Turn it off when you pray again.
 جب دوبارہ نماز شروع کریں تو بند کر دیں۔
@@ -8618,4 +8618,16 @@ One thing you never used is out of the way. It’s under More in Zawiya, at the 
 
 {0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
 {0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملیں گی۔
+
+Beside them, if you like
+چاہیں تو ان کے ساتھ
+
+Extra prayers. They are not one of the five.
+اضافی نمازیں۔ یہ پانچ میں سے نہیں۔
+
+Short words to say, with their source
+کہنے کے لیے مختصر کلمات، حوالے کے ساتھ
+
+Nothing changes until you switch on “I’m not praying these days”.
+جب تک آپ ”ان دنوں میری نماز نہیں ہے“ آن نہ کریں، کچھ نہیں بدلتا۔
 

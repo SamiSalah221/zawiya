@@ -389,6 +389,12 @@ class Prefs(ctx: Context) {
         }
         e.apply()
     }
+    /** Puts [keys] back the way [was] had them. One that wasn't stored is removed again, so it never looks like something they chose. */
+    fun restore(was: Map<String, Any?>, keys: List<String>) {
+        p.edit().apply { keys.forEach { remove(it) } }.apply()
+        freeze(keys.mapNotNull { k -> was[k]?.let { k to it } }.toMap())
+    }
+
     private var shownKey: Pair<Int, Set<String>>? = null
     private var shownSet: Set<String> = emptySet()
     /** Whether something is in view for this person. */

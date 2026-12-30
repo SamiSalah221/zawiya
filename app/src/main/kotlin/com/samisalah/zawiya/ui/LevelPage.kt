@@ -5,6 +5,7 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Band
 import com.samisalah.zawiya.core.Change
 import com.samisalah.zawiya.core.DayShape
 import com.samisalah.zawiya.core.Prayer
@@ -85,7 +86,7 @@ internal class LevelPage(private val a: MainActivity) {
         Stage.FULL to "Your tasks and classes too, fit around prayer.",
     )
 
-    // ---- the day at levels 1 and 2 ----
+    // ---- the day that starts from the five prayers, at levels 1 to 3 ----
 
     /** The day runs to the edges of the screen for its colors. What's added here keeps the margin every other page has. */
     fun inset(content: () -> Unit) {
@@ -94,7 +95,11 @@ internal class LevelPage(private val a: MainActivity) {
         try { content() } finally { a.page = whole }
     }
 
-    fun simple(): Boolean = p.level in 1..2 && DayLevels.simple(p.level, p::shows, Calendars.any(a))
+    fun simple(): Boolean = beside() || p.level in 1..2 && DayLevels.simple(p.level, p::shows, Calendars.any(a))
+
+    /** Level 3 with nothing else of theirs on the day. */
+    private fun beside(): Boolean = DayLevels.beside(p.level, p.hadBefore == true, p.opened, p.stored.keys,
+        App.store.tasks().isNotEmpty() || p.lockIns.isNotEmpty() || p.eventSpots.isNotEmpty() || Calendars.any(a))
 
     private val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "After noon, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
         Prayer.MAGHRIB to "At sunset, 3 rakat", Prayer.ISHA to "At night, 4 rakat")
@@ -139,14 +144,31 @@ internal class LevelPage(private val a: MainActivity) {
             }
         }
         page.put(v, 12); nowAt = null
+        // the dua list and Friday's question keep their place, for whoever has them
+        if (p.shows("duas")) a.duas.now(page, ink)
+        if (p.shows("khutbah")) a.khutbah.now(page, Band.DHUHR, true, ink)
         if (!first) {
-            closes(now, next)?.let { page.put(body(it, ink), 14) }
+            if (p.level == Stage.ON_TIME.n) closes(now, next)?.let { page.put(body(it, ink), 14) }
             if (shape.kind.ramadan && p.shows("ramadan")) page.put(body(t("Suhoor ends at {0}. Iftar is at {1}.", Engine.hm(mine[0].adhan), Engine.hm(mine[3].adhan)), ink), 6)
         }
         if (Levelled.wudu && !Engine.resting) page.put(dayPage.wuduRow(), 8)
         if (first) learn()
+        if (p.level == Stage.SUNNAH.n) extra()
         offerCard(page)
         moreRow()
+    }
+
+    /** What's extra, kept apart from the five so nobody takes it for one of them. */
+    private fun extra(): Unit = with(a) {
+        val after = p.shows("after") && p.adhkar != "none"
+        val rows = dayPage.extras()
+        if (rows.isEmpty() && !after) return
+        section("Beside them, if you like", "Extra prayers. They are not one of the five.", 24)
+        page.put(card(ink) {
+            pad(dp(18), dp(6), dp(18), dp(6))
+            rows.forEach { put(it, 4) }
+            if (after) put(item("Adhkar after prayer", "Short words to say, with their source", ink) { open("adhkar after") })
+        }, 10)
     }
 
     /** When the phone closes next, or nothing if it isn't going to. */
@@ -254,7 +276,8 @@ internal class LevelPage(private val a: MainActivity) {
     /** What to suggest today, or null. Worked out again only when something it goes by has changed. */
     private fun offer(): Offer? {
         val stage = Stage.of(p.level) ?: return null
-        val today = Engine.currentDay(); val habits = p.minimums.map { Habit(it.id, it.title, it.friday) }
+        // habits they never picked aren't on this day, so there's nothing to set down
+        val today = Engine.currentDay(); val habits = (if (beside() && "minimums" !in p.stored) emptyList() else p.minimums).map { Habit(it.id, it.title, it.friday) }
         val opened = p.opened
         fun key() = "$today ${stage.n} ${opened.sorted()} ${p.offers} ${habits.map { it.id }} ${p.quietOn} ${p.sunnahOn} ${p.adhkar}"
         found?.let { if (it.first == key()) return it.second }
@@ -296,15 +319,13 @@ internal class LevelPage(private val a: MainActivity) {
         }, 14)
     }
 
-    /** How things are now, as a way back. */
+    /** How things are stored now, as a way back. */
     private fun before(): () -> Unit {
-        val opened = p.opened; val explained = p.explained; val offers = p.offers; val habits = p.minimums; val from = p.minimumsFrom
-        val sunnah = p.sunnahOn; val after = p.afterOn; val quiet = p.quietOn; val asked = p.quietAsked; val duas = p.duasOn; val count = p.countOn
+        val was = p.stored.toMap()
         return {
-            p.opened = opened; p.explained = explained; p.offers = offers; p.minimums = habits; p.minimumsFrom = from
-            p.sunnahOn = sunnah; p.afterOn = after; p.duasOn = duas; p.countOn = count
+            val quiet = was["quietOn"] == true
             if (p.quietOn != quiet) AtMasjid.quietly(a, quiet)
-            p.quietAsked = asked
+            p.restore(was, listOf("opened", "explained", "offers", "minimums", "minimumsFrom", "sunnahOn", "afterOn", "duasOn", "countOn", "quietOn", "quietAsked"))
         }
     }
 
@@ -319,7 +340,7 @@ internal class LevelPage(private val a: MainActivity) {
             }
             is Change.AddHabit -> Library.get(c.id)?.let { item ->
                 // habits that were out of the way don't bring their usual ones along
-                p.minimums = if (p.shows("habits")) p.minimums.filter { it.id != item.id } + item else listOf(item)
+                p.minimums = if (p.shows("habits") && !beside()) p.minimums.filter { it.id != item.id } + item else listOf(item)
                 p.opened = p.opened + "habits"; p.explained = p.explained + "habits"
                 if (p.minimumsFrom.isEmpty()) p.minimumsFrom = Engine.currentDay().toString()
                 said = t("{0} is on your day now.", item.title)

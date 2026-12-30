@@ -7453,8 +7453,8 @@ Apps that open even while your phone is closed.
 Keep the list short.
 أبقِ القائمة قصيرة.
 
-Turn this on for days you don’t pray, and nothing closes.
-شغّله في الأيام التي لا تصلين فيها، ولن يُقفل شيء.
+For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
+للأيام التي لا تصلين فيها. شغّليه، ثم شغّلي «لا أصلي هذه الأيام».
 
 Turn it off when you pray again.
 أطفئه عندما تعودين إلى الصلاة.
@@ -7926,4 +7926,16 @@ One thing you never used is out of the way. It’s under More in Zawiya, at the 
 
 {0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
 {0} لم تستخدمها قط صارت بعيدة عن طريقك. تجدها في «المزيد في زاوية» أسفل يومك إن أردتها.
+
+Beside them, if you like
+وإلى جانبها، إن شئت
+
+Extra prayers. They are not one of the five.
+صلوات زائدة، وليست من الخمس.
+
+Short words to say, with their source
+كلمات قصيرة تقال، مع مصدرها
+
+Nothing changes until you switch on “I’m not praying these days”.
+لا يتغير شيء حتى تشغّلي «لا أصلي هذه الأيام».
 

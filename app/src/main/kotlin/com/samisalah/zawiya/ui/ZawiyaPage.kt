@@ -397,9 +397,11 @@ internal class ZawiyaPage(private val a: MainActivity) {
             put(switch("Days without prayer", "For a period, or after birth", p.restOn) { on ->
                 // otherwise it would be a way around strict mode
                 if (on && p.strict) { s.say("Turn strict mode off first, then turn this on."); draw(true); return@switch }
-                turn("rest", on) { p.restOn = on; if (!on) Engine.setRest(false); draw(true) }
+                // no panel here: nothing may stand between this and the switch under it
+                p.restOn = on; if (!on) Engine.setRest(false); draw(true)
             })
             if (p.restOn) {
+                if (!Engine.resting) put(small("Nothing changes until you switch on “I’m not praying these days”.", ink).apply { pad(0, 0, 0, dp(8)) })
                 put(rule(ink), 0, FILL, dp(1))
                 put(switch("I’m not praying these days", if (Engine.resting) t("Since {0}. Turn it off when you’re praying again", Say.short(Engine.date(p.restFrom))) else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting) { Engine.setRest(it); draw(true) })
                 put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { pad(0, dp(4), 0, dp(14)) })

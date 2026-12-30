@@ -8145,8 +8145,8 @@ Telefonun kapalıyken bile açılan uygulamalar.
 Keep the list short.
 Listeyi kısa tut.
 
-Turn this on for days you don’t pray, and nothing closes.
-Namaz kılmadığın günlerde aç, hiçbir şey kapanmaz.
+For days you don’t pray. Turn it on, then switch on “I’m not praying these days”.
+Namaz kılmadığın günler için. Bunu aç, sonra “Bu günlerde namaz kılmıyorum” seçeneğini aç.
 
 Turn it off when you pray again.
 Namaza dönünce kapat.
@@ -8618,4 +8618,16 @@ Hiç kullanmadığın bir şey artık önünde durmuyor. İstersen gününün al
 
 {0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
 Hiç kullanmadığın {0} artık önünde durmuyor. İstersen gününün altındaki “Zawiya’da daha fazlası” bölümünde.
+
+Beside them, if you like
+İstersen yanlarında
+
+Extra prayers. They are not one of the five.
+Fazladan namazlar. Beş vakitten değiller.
+
+Short words to say, with their source
+Söylenecek kısa sözler, kaynaklarıyla
+
+Nothing changes until you switch on “I’m not praying these days”.
+“Bu günlerde namaz kılmıyorum” seçeneğini açana kadar hiçbir şey değişmez.
 
