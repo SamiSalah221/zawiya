@@ -20,6 +20,6 @@ class RecitedTest : Phone() {
     }
 
     @Test fun rightToLeft() {
-        for (l in listOf(Lang.AR, Lang.UR)) { App.app.speak(l); shot(main(MainActivity.ZAWIYA, "recited isha 2026-12-29"), "recited_${l.id}", 2.4f) }
+        for (l in listOf(Lang.AR, Lang.UR, Lang.FA)) { App.app.speak(l); shot(main(MainActivity.ZAWIYA, "recited isha 2026-12-29"), "recited_${l.id}", 2.4f) }
     }
 }

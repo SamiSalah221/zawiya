@@ -214,7 +214,7 @@ internal fun Context.masjidCard(ink: Ink, gate: Gate? = null, done: () -> Unit):
             put(label(if (v.jumuah) "The khutbah starts in" else t("{0} iqamah in", name), 14.5f, ink.soft), 8)
             put(Chronometer(this@masjidCard).apply {
                 isCountDown = true; base = SystemClock.elapsedRealtime() + v.at - now; typeface = BOLD; textSize = 40f; setTextColor(ink.gold)
-                setOnChronometerTickListener { if (App.now() >= v.at) { it.stop(); it.text = t("It has started") } }; start()
+                setOnChronometerTickListener { if (App.now() >= v.at) { it.stop(); it.text = t("It has started") } else it.text = Say.count(it.base - SystemClock.elapsedRealtime()) }; start()
             })
         } else if (v.at <= now) put(label("It has started", 14.5f, ink.soft), 2)
         if (p.duasOn && v.came) {

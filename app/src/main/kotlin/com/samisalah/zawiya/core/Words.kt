@@ -113,6 +113,8 @@ object Say {
     fun long(d: LocalDate): String = d.format(f(Words.lang.long))
     fun short(d: LocalDate): String = d.format(f(Words.lang.short))
     fun full(d: LocalDate): String = d.format(f(if (Words.lang == Lang.EN) "MMMM d, yyyy" else "d MMMM yyyy"))
+    /** What is left of a countdown, as the phone writes it (05:09, 1:02:03) but always in 0 to 9. */
+    fun count(ms: Long): String { val s = maxOf(ms / 1000, 0); return if (s >= 3600) String.format(java.util.Locale.US, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) else String.format(java.util.Locale.US, "%02d:%02d", s / 60, s % 60) }
     fun month(d: LocalDate): String = YearMonth.from(d).format(f("LLLL yyyy"))
     fun weekday(d: java.time.DayOfWeek, s: TextStyle = TextStyle.FULL): String = d.getDisplayName(s, Words.lang.locale)
     /** Arabic already says it. Its meaning is only shown under it in the other languages. */

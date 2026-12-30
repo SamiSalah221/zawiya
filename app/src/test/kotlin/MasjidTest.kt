@@ -2,6 +2,7 @@ import android.app.NotificationManager
 import android.content.Intent
 import android.location.Location
 import android.provider.Settings
+import android.widget.Chronometer
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Arrive
 import com.samisalah.zawiya.core.Lang
@@ -25,6 +26,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
+import java.util.Locale
 
 /** Reaching the masjid and leaving it, the sound that always comes back, the adhan's own room, and a city picked by hand. */
 class MasjidTest : Phone() {
@@ -53,6 +55,15 @@ class MasjidTest : Phone() {
         at("2026-12-29T16:11"); assertNull(Engine.lock()); assertEquals("and it's logged after iqamah", "mosque", rec()?.how); assertEquals("still quiet", 2, filter)
         at("2026-12-29T16:20"); look(900f); assertEquals("the sound is back", 1, filter); assertTrue("On your way out" in said()); assertFalse("the countdown is gone", "Asr iqamah at 4:00 PM" in said()); main().let { assertTrue(it.shows("On your way out")); shot(it, "92_leaving") }
         at("2026-12-29T16:40"); assertFalse("and so is the card, after a while", main().shows("On your way out"))
+    }
+
+    @Test fun theCountdownKeepsPlainDigits() {
+        val was = Locale.getDefault(); Locale.setDefault(Locale("fa", "IR"))
+        try {
+            ready(); App.app.speak(Lang.FA); at("2026-12-29T15:45"); look(40f)
+            val a = main(); val c = find(a.window.decorView) { it is Chronometer } as Chronometer
+            assertTrue(c.text.toString(), c.text.matches(Regex("1[45]:[0-9]{2}")))
+        } finally { Locale.setDefault(was) }
     }
 
     @Test fun theSoundAlwaysComesBack() {

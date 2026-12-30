@@ -961,7 +961,7 @@ Use your own adhkar app, or none
 برنامه‌ی اذکار خودت، یا هیچ‌کدام
 
 After {0}
-بعد از {0}
+بعد از نماز {0}
 
 {0}. Tap to count, and hold to take one back.
 {0}. برای شمردن بزن، برای برگرداندن یکی نگه دار.
@@ -1021,7 +1021,7 @@ Three times after Fajr and Maghrib. Once after the others.
 سه بار بعد از صبح و مغرب. یک بار بعد از بقیه.
 
 After {0}.
-بعد از {0}.
+بعد از نماز {0}.
 
 Where {0} comes from. {1}, {2}
 {0} از کجا آمده. {1}، {2}
@@ -3298,7 +3298,7 @@ Page {0} of {1}{2}
 . آن تاریخ پایان گذشته است
 
 . Finishes {0}, about {1} after each prayer
-. {0} تمام می‌شود، حدود {1} بعد از هر نماز
+. تا {0} تمام می‌شود، حدود {1} بعد از هر نماز
 
 One page back
 یک صفحه به عقب
@@ -7618,7 +7618,7 @@ Never makes a sound
 هیچ‌وقت صدا ندارد
 
 Adhkar after {0}
-اذکار بعد از {0}
+اذکار بعد از نماز {0}
 
 Read them now
 الان بخوانشان
