@@ -380,6 +380,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     suggestRules()
     elsewhereRules(tt)
     recitedRules()
+    spellRules()
 
     println("$n checks passed")
 }

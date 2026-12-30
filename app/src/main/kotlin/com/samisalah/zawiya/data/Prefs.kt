@@ -377,6 +377,9 @@ class Prefs(ctx: Context) {
     /** The places they didn't want saved. */
     var elsewhereNo: String get() = p.getString("elsewhereNo", "") ?: ""; set(v) = p.edit().putString("elsewhereNo", v).apply()
 
+    // how to say the Arabic, written under it. It goes in a copy
+    var spellOn: Boolean get() = flag("spellOn", true); set(v) = set("spellOn", v)
+
     companion object {
         private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(
