@@ -322,7 +322,7 @@ class GuardService : AccessibilityService(), LockView.Host {
 
     private fun hide() {
         val v = view ?: return
-        view = null
+        view = null; Walk.down()
         runCatching { wm.removeViewImmediate(v) }
         lastTick = App.now()
     }

@@ -21,6 +21,8 @@ object Walk {
     var closed: Run? = null; private set
     var slot: Slot? = null; private set
     private var touched = 0L
+    /** The closed screen it was on came down, so it holds nothing until it is on one again. Their place is kept. */
+    private var down = false
     /** The emergency exit is on screen, so the guide holds nothing open. */
     var aside = false
     /** They closed it. Their place is kept for this prayer. */
@@ -40,6 +42,8 @@ object Walk {
     fun touch() { touched = App.now() }
     fun recent(now: Long = App.now()): Boolean = now - touched in 0 until IDLE
 
+    fun up() { down = false }
+    fun down() { down = true }
     fun leave() { away = true }
     fun resume() { away = false; touch() }
 
@@ -51,7 +55,7 @@ object Walk {
                 App.prefs.guideFade = Fade.ran(Fade.Memory.read(App.prefs.guideFade), run.seen, run.helped, Engine.date(App.now()).toEpochDay()).pack()
             }
         }
-        closed = null; slot = null; aside = false; away = false
+        closed = null; slot = null; aside = false; away = false; down = false
     }
 
     /**
@@ -66,7 +70,7 @@ object Walk {
     /** What keeps the closed screen up while someone is in the middle of it, after it would have opened by itself. Null lets it open. */
     fun holding(now: Long = App.now()): Lock? {
         val s = slot ?: return null
-        if (closed == null || aside || away || !recent(now) || now < App.prefs.exitUntil || Engine.resting) return null
+        if (closed == null || down || aside || away || !recent(now) || now < App.prefs.exitUntil || Engine.resting) return null
         if (App.store.prayers(s.date.toString())[s.key]?.doneAt != null) return null
         return Lock.Prayer(if (now >= s.ends) Gate.PrayLate(s) else Gate.PrayHome(s, s.adhan + App.prefs.rules.minPrayMin * MIN))
     }

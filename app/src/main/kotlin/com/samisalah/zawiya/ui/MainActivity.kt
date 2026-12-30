@@ -107,7 +107,7 @@ class MainActivity : Activity() {
         frame.setOnApplyWindowInsetsListener { _, i ->
             val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
             // with the keyboard up, everything sits above it and the bar steps aside
-            frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0 || setup.up) View.GONE else View.VISIBLE
+            frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0 || setup.up) View.GONE else if (cover != null) View.INVISIBLE else View.VISIBLE
             setup.insets(s.top, if (k > 0) 0 else s.bottom)
             sheets.bottom = if (k > 0) 0 else s.bottom; bar.pad(0, 0, 0, s.bottom)
             (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }

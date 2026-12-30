@@ -38,12 +38,12 @@ internal fun LinearLayout.elsewhere(s: Slot, ink: Ink, told: Long?, pick: (Long?
         all.chunked(3).forEach { row -> put(c.pills(row, told ?: 0L, { Engine.bare(it) }, ink) { pick(if (it == told) null else it) }, 8) }
     }
     fun take(both: Boolean) { OtherMasjid.take(c, s, told, both); done() }
-    put(c.body(if (p.wallahi) "You’re swearing by Allah, so only hold this once it’s true." else "Only hold this once it’s true.", ink), 18)
-    put(HoldButton(c, ink, if (p.wallahi) "Wallahi, I’m at a masjid" else "I’m at a masjid") { take(false) }, 10)
+    put(c.body(if (p.swears) "You’re swearing by Allah, so only hold this once it’s true." else "Only hold this once it’s true.", ink), 18)
+    put(HoldButton(c, ink, if (p.swears) "Wallahi, I’m at a masjid" else "I’m at a masjid") { take(false) }, 10)
     val next = Road.with(s.prayer)
     if (Engine.travelling && next != null && !s.jumuah) {
         put(c.body(t("Praying {0} and {1} together there? Hold this one instead.", s.label, next.label), ink), 16)
-        put(HoldButton(c, ink, if (p.wallahi) t("Wallahi, I’m at a masjid for {0} and {1}", s.label, next.label) else t("I’m at a masjid for {0} and {1}", s.label, next.label)) { take(true) }, 10)
+        put(HoldButton(c, ink, if (p.swears) t("Wallahi, I’m at a masjid for {0} and {1}", s.label, next.label) else t("I’m at a masjid for {0} and {1}", s.label, next.label)) { take(true) }, 10)
     }
     put(c.link("Never mind", ink) { never() }, 10)
 }

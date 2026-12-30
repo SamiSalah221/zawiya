@@ -139,6 +139,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     private fun redraw() { key = ""; update(lock, metres, since) }
 
     private fun walk() {
+        Walk.up()
         paint(Night)
         crown.put(View(context), 0, FILL, barTop)
         val v = GuideView(context, Walk.closed!!, Walk.slot, object : GuideView.Host {
@@ -291,7 +292,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     /** He chose whether to swear by Allah or to say it plainly. */
     private fun oath(wallahi: String, plain: String) = if (swears) wallahi else plain
     /** Nobody new to Islam is asked to swear, whatever the setting says. */
-    private val swears: Boolean get() = App.prefs.wallahi && App.prefs.level != 1
+    private val swears: Boolean get() = App.prefs.swears
 
     /** The gentle way: when the phone opens without an answer. */
     private fun byItself() {

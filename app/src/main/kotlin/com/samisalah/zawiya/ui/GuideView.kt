@@ -216,7 +216,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         val from = s.adhan + App.prefs.rules.minPrayMin * com.samisalah.zawiya.core.MIN
         if (App.now() >= from) {
             val name = if (s.jumuah) "Dhuhr" else s.label
-            val swear = App.prefs.wallahi && App.prefs.level != 1
+            val swear = App.prefs.swears
             foot.put(HoldButton(c, ink, if (swear) t("Wallahi, I have prayed {0}", name) else t("I have prayed {0}", name)) {
                 if (due()) Engine.swore(s, App.now() >= s.ends)
                 host.prayed()

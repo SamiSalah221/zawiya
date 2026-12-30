@@ -60,6 +60,12 @@ class ElsewhereTest : Phone() {
         shadowOf(android.os.Looper.getMainLooper()).idleFor(Duration.ofSeconds(4)); draw(); settle()
     }
 
+    @Test fun someoneNewIsNotAskedToSwear() {
+        App.prefs.level = 1; App.prefs.guideAsked = true; assertTrue("as kept from before", App.prefs.wallahi)
+        at("2026-12-29T15:20"); val (_, v) = closed(); assertTrue(tap(v, "I’m already at a masjid")); settle()
+        assertTrue(texts(v).none { "Wallahi" in it || "swearing" in it }); assertNotNull(find(v) { it is HoldButton && it.contentDescription.startsWith("I’m at a masjid") })
+    }
+
     @Test fun theThirdChoice() {
         at("2026-12-29T15:20")
         val (_, v) = closed(); save(v, "el_ask"); assertTrue(tap(v, "I’m already at a masjid")); save(v, "el_there", 1.4f)

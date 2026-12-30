@@ -51,7 +51,8 @@ internal class ClosesPage(private val a: MainActivity) {
             page.put(small("It counts from when you first see the closed screen, and it always opens when that prayer’s time ends. It won’t close again for the same prayer. A quiet notification says it’s still waiting.", ink), 10)
             page.put(small("If you say you’re going to the masjid, it closes before iqamah for that long at most.", ink), 8)
         }
-        if (on != Style.REMIND) {
+        // nobody new to Islam is asked to swear, so there is nothing to pick
+        if (on != Style.REMIND && p.level != 1) {
             section("What you say when you’ve prayed", "And when GPS can’t tell that you’re at the masjid. You hold it for three seconds either way.")
             fun say(wallahi: Boolean) { p.wallahi = wallahi; GuardService.poke(); draw(true) }
             box {

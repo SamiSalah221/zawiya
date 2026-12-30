@@ -165,7 +165,7 @@ class DayLevelTest : Phone() {
     }
 
     @Test fun nothingOfTheirsIsAllInViewAtFour() {
-        old(); val a = main(); a.press("The full day, built around the Prophet’s way"); a.press("Keep going")
+        old(); val a = main(); a.press("The full day, built around the Prophet’s ﷺ way"); a.press("Keep going")
         assertTrue(a.shows("That’s it")); assertFalse("nothing is out of the way, so it doesn’t say", a.shows("out of the way"))
     }
 

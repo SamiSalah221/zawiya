@@ -323,6 +323,13 @@ class GuideTest : Phone() {
         assertNull(done)
     }
 
+    @Test fun aScreenThatCameDownHoldsNothing() {
+        val (s, _) = inTheGuide(); val power = shadowOf(App.app.getSystemService(PowerManager::class.java))
+        power.turnScreenOn(false); s.check(); assertNull(up(s)); assertNull("the next lock isn’t taken for this one", Walk.holding())
+        power.turnScreenOn(true); s.check(); val again = up(s)!!; lay(again)
+        assertNotNull("the same prayer opens where they were", find(again) { it is GuideView }); assertNotNull(Walk.holding())
+    }
+
     @Test fun theNextPrayerWaitsForTheGuide() {
         val (s, l) = inTheGuide(); val g = guide(l)
         at("2026-12-29T17:40"); Walk.touch(); s.check()

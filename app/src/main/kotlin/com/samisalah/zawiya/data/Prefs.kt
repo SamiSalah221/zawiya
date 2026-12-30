@@ -286,6 +286,8 @@ class Prefs(ctx: Context) {
     var gentleMin: Int get() = p.getInt("gentleMin", com.samisalah.zawiya.core.Closes.USUAL); set(v) = p.edit().putInt("gentleMin", v).apply()
     /** Once he's prayed he says "Wallahi, I have prayed", or only "I have prayed". */
     var wallahi: Boolean get() = flag("wallahi", true); set(v) = set("wallahi", v)
+    /** Whether to ask for the oath. Someone new to Islam is never asked to swear, whatever the setting says. */
+    val swears: Boolean get() = wallahi && level != 1
     /** For each prayer, when the phone closed for it, or -1 once it opened by itself. If it can't be read it's empty, so a broken file never keeps a phone closed. */
     var shut: Map<String, Long>
         get() = (p.getString("shut", "") ?: "").split(';').mapNotNull { x -> x.split(' ').takeIf { it.size == 2 }?.let { (k, v) -> v.toLongOrNull()?.let { k to it } } }.toMap()

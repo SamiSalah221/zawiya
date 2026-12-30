@@ -3,7 +3,7 @@ package com.samisalah.zawiya.core
 /** How much of Zawiya someone asked for. Picking one only changes what's shown. It never touches the lock or a logged prayer. */
 enum class Stage(val n: Int, val id: String, val label: String) {
     NEW(1, "new", "I am new to Islam"), ON_TIME(2, "ontime", "Just pray on time"), SUNNAH(3, "sunnah", "Prayers plus sunnah and adhkar"),
-    FULL(4, "full", "The full day, built around the Prophet’s way");
+    FULL(4, "full", "The full day, built around the Prophet’s ﷺ way");
 
     companion object { fun of(n: Int): Stage? = entries.firstOrNull { it.n == n } }
 }
