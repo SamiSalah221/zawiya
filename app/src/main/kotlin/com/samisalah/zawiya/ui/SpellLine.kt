@@ -20,6 +20,12 @@ private val RECITED: Set<String> by lazy {
 }
 fun recited(ar: String): Boolean = ar in RECITED
 
+/**
+ * A spelled line, ready to show: it may also wrap after each hyphen, by way of a space with no width, so a long joined word
+ * on large text isn’t cut in the middle. For showing only, so anything that shows what Spell.say gives goes through this.
+ */
+fun breakAtHyphens(said: String): String = said.replace("-", "-\u200b")
+
 /** How to say the Arabic just above, in the person's own letters. Nothing where it's off, or where it can't be worked out. */
 fun LinearLayout.spelled(ar: String, ink: Ink, top: Int = 6) {
     if (!App.prefs.spellOn) return
@@ -28,7 +34,7 @@ fun LinearLayout.spelled(ar: String, ink: Ink, top: Int = 6) {
     put(context.spelling(s, ink), top)
 }
 
-private fun Context.spelling(s: String, ink: Ink): TextView = label(s, 15f, ink.soft) {
+private fun Context.spelling(s: String, ink: Ink): TextView = label(breakAtHyphens(s), 15f, ink.soft) {
     tag = SPELLED; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // the Arabic is read out already
     textDirection = View.TEXT_DIRECTION_LTR; textLocale = Words.lang.locale
 }

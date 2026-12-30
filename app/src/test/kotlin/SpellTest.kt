@@ -1,21 +1,28 @@
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Adhkar
+import com.samisalah.zawiya.core.HeartTexts
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Spell
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.ui.MainActivity
+import com.samisalah.zawiya.ui.Night
+import com.samisalah.zawiya.ui.breakAtHyphens
+import com.samisalah.zawiya.ui.spelled
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.robolectric.annotation.Config
 
 /** The line under the Arabic that says how to say it. */
 class SpellTest : Phone() {
-    private fun said(ar: String, l: Lang = Lang.EN) = Spell.say(ar, l)!!
+    /** The line as it is on the screen. */
+    private fun said(ar: String, l: Lang = Lang.EN) = breakAtHyphens(Spell.say(ar, l)!!)
     private val sample get() = Adhkar.sets.first { it.id == "morning" }.all.first { it.id == "noharm" }
     private fun find(v: View, s: String): TextView? = (v as? TextView)?.takeIf { it.text.toString() == s } ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { find(g.getChildAt(it), s) } }
 
@@ -48,6 +55,15 @@ class SpellTest : Phone() {
 
     @Test fun arabicAndUrduReadTheScript() {
         for (l in listOf(Lang.AR, Lang.UR)) { App.app.speak(l); val a = main(MainActivity.APPS, "reading"); assertFalse(a.shows(said(sample.ar))); shot(a, "spell_${l.name.lowercase()}", 1.3f) }
+    }
+
+    @Test @Config(fontScale = 2f) fun onLargeText() {
+        val longest = (Adhkar.sets.flatMap { it.all + it.more } + HeartTexts.all).maxBy { Spell.say(it.ar, Lang.EN)!!.length }
+        val a = main()
+        val page = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Night.bg); setPadding(48, 48, 48, 48); spelled(longest.ar, Night) }
+        assertTrue("it may wrap after every hyphen", texts(page).single().let { "-\u200b" in it && Regex("-(?!\u200b)") !in it })
+        save(page, "spell_longest_large", 6f)
+        shot(main(MainActivity.APPS, "reading"), "spell_reading_large", 2.5f)
     }
 
     @Test fun onTheClosedPhone() {
