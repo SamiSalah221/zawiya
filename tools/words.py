@@ -10,6 +10,7 @@ Every phrase is written in English in the Kotlin code. The word files hold the E
 then an empty line. A phrase that isn't there yet shows in English, so nothing breaks while a translation catches up.
 """
 import os, re, sys
+sys.stdout.reconfigure(encoding='utf-8')  # Windows prints in its own alphabet, and Arabic letters stop it
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CODE = os.path.join(ROOT, 'app/src/main/kotlin/com/samisalah/zawiya')
 WORDS = os.path.join(ROOT, 'app/src/main/assets/words')
