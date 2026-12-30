@@ -37,7 +37,7 @@ No scholar has read it yet. Go over it with someone you trust, or at your masjid
 
 ## Al-Fatihah and short surahs
 
-Zawiya, Quran. One line at a time, and lines you know come back so they stay.
+At the first level, tap **Learn Al-Fatihah** on your day. At the others it's under Zawiya, Quran. If you picked Just pray on time, turn on Quran under **More in Zawiya** first. It goes one line at a time, and lines you know come back so they stay.
 
 **Get the recitation** downloads Mahmoud Khalil Al-Hussary's teaching recitation from the Quran Foundation, about 8 MB. He reads slowly and leaves room to say it back. It works without internet for up to a week. In a week when you listened, it's fetched again over Wi-Fi. Otherwise it's deleted, and one tap brings it back.
 
@@ -62,7 +62,7 @@ If the prayer lock was switched off by an update, turn it back on in Settings, A
 | **Phone** | Where the phone took your day, who you texted, and what scrolling cost |
 | **Apps** | Which app is which, calendars, your masjid, suggestions, and every setting |
 
-The doorway in the middle of the bar adds anything. Swipe sideways to move between places, and swipe back to leave a room.
+At the first level there are three, without Phone and the doorway in the middle. At the others, the doorway in the middle of the bar adds anything. Swipe sideways to move between places, and swipe back to leave a room.
 
 ## Tasks
 
