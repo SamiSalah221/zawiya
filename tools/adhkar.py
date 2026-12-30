@@ -31,11 +31,17 @@ def raw(ref):
     b,n=ref.split(':'); b0={'b':'bukhari','m':'muslim','d':'abudawud','t':'tirmidhi','n':'nasai','i':'ibnmajah'}[b]
     L=[x for x in load(b0)[0] if str(x.get('arabicnumber',x['hadithnumber']) if b0=='muslim' else x['hadithnumber'])==n]
     assert len(L)==1,(ref,len(L)); return norm(L[0]['text']),L[0],b0
-def cut(s,a,b=None,ends=True):
-    f,at=flat(s); fa=flat(a)[0].strip(); i=f.find(fa); assert i>=0,('start',a,s[:200])
+def pick(kind,w,f,frm,s,n=None):
+    # words that come twice would silently cut a report short, so the call has to say which one it means (1 is the first)
+    at=[m.start() for m in re.finditer('(?='+re.escape(w)+')',f) if m.start()>=frm]
+    assert at,(kind,w,s[:200])
+    assert len(at)==1 if n is None else 1<=n<=len(at),('the %s words come %d times, say which'%(kind,len(at)),w,s[:300])
+    return at[(n or 1)-1]
+def cut(s,a,b=None,ends=True,na=None,nb=None):
+    f,at=flat(s); i=pick('start',flat(a)[0].strip(),f,0,s,na)
     if b is None: j=len(f)-1
     else:
-        fb=flat(b)[0].strip(); k=f.find(fb,i); assert k>=0,('end',b,s[at[i]:at[i]+400]); j=k+len(fb)-1
+        fb=flat(b)[0].strip(); j=pick('end',fb,f,i,s,nb)+len(fb)-1
     e=at[j]+1
     while e<len(s) and MARK.match(s[e]): e+=1
     if b is None: e=len(s)
@@ -57,8 +63,9 @@ def name(ref,part=False):
 EXTRA=set()
 SRC={}
 def src(id,level,who,ref,start,story,also=(),promise='',note='',tir='',plus=(),stop=None,gr=None,grref=None):
-    s,x,_=raw(ref); f,at=flat(s); i=f.find(flat(start)[0].strip()); assert i>0,(id,start,s[:300])
+    s,x,_=raw(ref); f,at=flat(s); i=pick('start',flat(start)[0].strip(),f,0,s); assert i>0,(id,start,s[:300])
     chain=s[:at[i]].strip(' ،,.«'); matn=s[at[i]:]
+    assert not stop or matn.count(stop)<2,('the stop words come twice',id,stop)
     if stop: matn=matn[:matn.index(stop)] if stop in matn else cutstop(matn,stop)
     matn=matn.strip(' ،,.'); o,c=matn.count('«'),matn.count('»')
     if o!=c:
@@ -73,7 +80,7 @@ def src(id,level,who,ref,start,story,also=(),promise='',note='',tir='',plus=(),s
     if level=='DIFFER': assert any('weak' in y or 'made up' in y for _,y in g),(id,g)
     SRC[id]=dict(level=level,who=who,story=story,ar=matn.strip(' ،,.'),chain=chain,at=name(ref,True),also=[name(a) if re.match('^[bmdtni]:',a) else a for a in also]+list(plus),grades=g,promise=promise,note=note)
 def cutstop(m,stop):
-    f,at=flat(m); i=f.find(flat(stop)[0].strip()); assert i>0,(stop,m[-300:]); return m[:at[i]]
+    f,at=flat(m); i=pick('stop',flat(stop)[0].strip(),f,0,m); assert i>0,(stop,m[-300:]); return m[:at[i]]
 def typed(id,level,who,at,ar,story,chain='',also=(),promise='',note='',gr=()):
     SRC[id]=dict(level=level,who=who,story=story,ar=ar,chain=chain,at=at,also=list(also),grades=list(gr),promise=promise,note=note)
 AH='Abu Hurayrah, who passed on more hadith than any other companion'
@@ -201,20 +208,20 @@ def quran(c,a=1,b=999):
     L=[(v['verse'],v['text']) for v in Q if v['chapter']==c and a<=v['verse']<=b]; B=nf('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ '); L=[(n,nf(t)) for n,t in L]
     num=lambda n: ''.join(chr(0x660+int(c)) for c in str(n))
     return ' '.join((t.replace(B,'') if n==1 else t)+' ۝'+num(n) for n,t in L)
-def of(ref,a,b): return tidy(cut(raw(ref)[0],a,b))
+def of(ref,a,b,**which): return tidy(cut(raw(ref)[0],a,b,**which))
 def swap(s,*p):
     for a,b in p: a,b=nf(a),nf(b); assert a in s,(a,s); s=s.replace(a,b)
     return s
 IKH=quran(112);FAL=quran(113);NAS=quran(114);KAF=quran(109);KUR=quran(2,255,255);BAQ=quran(2,285,286)
 eve=of('m:2723.02','أمسينا وأمسى','وحده لا شريك له')+'، '+of('m:2723.02','له الملك وله الحمد','وعذاب في القبر')
 mor=swap(eve,('أَمْسَيْنَا وَأَمْسَى','أَصْبَحْنَا وَأَصْبَحَ'),('هَذِهِ اللَّيْلَةِ','هَذَا الْيَوْمِ'),('بَعْدَهَا','بَعْدَهُ'))
-byam=of('d:5068','اللهم بك أصبحنا','وإليك النشور')
+byam=of('d:5068','اللهم بك أصبحنا','وإليك النشور',nb=1)
 bypm=swap(of('i:3868','اللهم بك أمسينا','وإليك المصير'),('نَحْيَى','نَحْيَا'))
 cov=of('d:5074','اللهم إني أسألك العافية','اللهم استر')+' '+of('d:5074','عوراتي وآمن','أغتال من تحتي')
 TAH=of('m:597.01','لا إله إلا الله','على كل شيء قدير')
 fit=re.search('«(.*?)»',SRC['fitrah']['ar']).group(1)
 liv=cut(SRC['living']['ar'],'يا حي','طرفة عين')
-bod=of('d:5090','اللهم عافني في بدني','لا إله إلا أنت')+'، '+of('d:5090','اللهم إني أعوذ بك من الكفر','لا إله إلا أنت')
+bod=of('d:5090','اللهم عافني في بدني','لا إله إلا أنت',nb=1)+'، '+of('d:5090','اللهم إني أعوذ بك من الكفر','لا إله إلا أنت',nb=1)
 wit=of('d:5078','اللهم إني أصبحت','عبدك ورسولك'); thx=of('d:5073','اللهم ما أصبح','ولك الشكر'); ope=of('d:5084','أصبحنا وأصبح','وشر ما بعده')
 W={ # id: (name, arabic, meaning, cite, sources)
 'kursi':('Ayat al-Kursi',KUR,"“Allah, there is no god but Him, the Ever Living, the One who sustains all. Neither drowsiness nor sleep overtakes Him. All that is in the heavens and on the earth is His. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi spans the heavens and the earth, and guarding them both doesn’t tire Him. He is the Most High, the Most Great.”",'Quran 2:255'),
@@ -238,7 +245,7 @@ W={ # id: (name, arabic, meaning, cite, sources)
 'glory':('A hundred tasbih',of('m:2692','سبحان الله','وبحمده'),"Glory be to Allah, and praise be to Him.",'Muslim 2692'),
 'tahlil':('There is no god but Allah',TAH,"There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things.",'Bukhari 3293, Muslim 2691'),
 'turn':('Seeking forgiveness through the day',of('b:6307','أستغفر الله','وأتوب إليه'),"I seek Allah’s forgiveness, and I turn back to Him.",'Bukhari 6307, Muslim 2702'),
-'words':('The perfect words of Allah',of('m:2709.01','أعوذ بكلمات','ما خلق'),"I seek refuge in the perfect words of Allah from the evil of what He created.",'Muslim 2709'),
+'words':('The perfect words of Allah',of('m:2709.01','أعوذ بكلمات','ما خلق',na=1,nb=1),"I seek refuge in the perfect words of Allah from the evil of what He created.",'Muslim 2709'),
 'pleased':('Pleased with Allah as my Lord',of('t:3389','رضيت بالله','وبمحمد نبيا'),"I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Prophet.",'Tirmidhi 3389'),
 'body':('Health in my body',bod,"O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty. O Allah, I seek refuge in You from the punishment of the grave. There is no god but You.",'Abu Dawud 5090'),
 'wit-am':('Calling You to witness',wit,"O Allah, I have reached the morning calling You to witness, and calling the bearers of Your Throne, Your angels and all Your creation to witness, that You are Allah. There is no god but You, alone, without partner, and Muhammad is Your servant and Messenger.",'Abu Dawud 5069, 5078'),
@@ -250,10 +257,10 @@ W={ # id: (name, arabic, meaning, cite, sources)
 'ope-pm':('The good of this night',swap(ope,('أَصْبَحْنَا وَأَصْبَحَ','أَمْسَيْنَا وَأَمْسَى'),('هَذَا الْيَوْمِ','هَذِهِ اللَّيْلَةِ'),('فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ','فَتْحَهَا وَنَصْرَهَا وَنُورَهَا وَبَرَكَتَهَا وَهُدَاهَا'),('فِيهِ','فِيهَا'),('بَعْدَهُ','بَعْدَهَا')),"We have reached the evening, and the dominion belongs to Allah, Lord of the worlds. O Allah, I ask You for the good of this night: its opening, its help, its light, its blessing and its guidance. And I seek refuge in You from the evil in it and the evil of what comes after it.",'Abu Dawud 5084'),
 'knowledge':('Knowledge that benefits',of('i:925','اللهم إني أسألك','متقبلا'),"O Allah, I ask You for knowledge that benefits, provision that is good, and deeds that are accepted.",'Ibn Majah 925'),
 'salawat-ten':('Ten blessings on him','اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',"O Allah, send blessings and peace on our Prophet Muhammad.",'At-Tabarani'),
-'forgive':('Seeking forgiveness',of('m:591','أستغفر الله','أستغفر الله'),"I seek Allah’s forgiveness.",'Muslim 591'),
+'forgive':('Seeking forgiveness',of('m:591','أستغفر الله','أستغفر الله',na=1,nb=1),"I seek Allah’s forgiveness.",'Muslim 591'),
 'peace':('You are Peace',of('m:591','اللهم أنت السلام','والإكرام'),"O Allah, You are Peace, and from You is peace. Blessed are You, Owner of majesty and honor.",'Muslim 591'),
 'withhold':('None can withhold what You give',of('b:844','لا إله إلا الله','منك الجد'),"There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. O Allah, none can withhold what You give, none can give what You withhold, and fortune is no use to its owner against You.",'Bukhari 844, Muslim 593'),
-'sincere':('Sincere to Him in religion',of('m:594.01','لا إله إلا الله','ولو كره الكافرون'),"There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.",'Muslim 594'),
+'sincere':('Sincere to Him in religion',of('m:594.01','لا إله إلا الله','ولو كره الكافرون',na=1),"There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He is able to do all things. There is no might and no power except with Allah. There is no god but Allah, and we worship none but Him. His is the blessing, His is the favor, and His is the best praise. There is no god but Allah, sincere to Him in religion, even if the disbelievers hate it.",'Muslim 594'),
 'subhan':('Subhan Allah','سُبْحَانَ اللَّهِ',"Glory be to Allah.",'Muslim 597'),
 'hamd':('Alhamdulillah','الْحَمْدُ لِلَّهِ',"All praise is for Allah.",'Muslim 597'),
 'akbar':('Allahu akbar','اللَّهُ أَكْبَرُ',"Allah is the greatest.",'Muslim 597'),
@@ -269,7 +276,7 @@ W={ # id: (name, arabic, meaning, cite, sources)
 'first-last':('The First and the Last',of('m:2713.01','اللهم رب','من الفقر'),"O Allah, Lord of the heavens, Lord of the earth, Lord of the mighty Throne, our Lord and the Lord of everything, who splits the grain and the seed, who sent down the Torah, the Gospel and the Criterion, I seek refuge in You from the evil of everything You hold by the forelock. O Allah, You are the First, so nothing is before You. You are the Last, so nothing is after You. You are the Most High, so nothing is above You. You are the Most Near, so nothing is nearer than You. Settle our debt for us, and free us from poverty.",'Muslim 2713'),
 'sheltered':('Who fed us and sheltered us',of('m:2715','الحمد لله','ولا مؤوي'),"All praise is for Allah, who fed us, gave us drink, sufficed us and sheltered us. How many have no one to suffice them or shelter them.",'Muslim 2715'),
 'sajdah-mulk':('As-Sajdah and al-Mulk',quran(32,1,2)+' … '+quran(67,1,1),"Surah as-Sajdah, 32, and Surah al-Mulk, 67. These are how they open. Recite the whole of both from your Quran.",'Tirmidhi 3404'),
-'submit':('The last words before sleep',of('b:6311','اللهم أسلمت','الذي أرسلت'),"O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent.",'Bukhari 6311, Muslim 2710'),
+'submit':('The last words before sleep',of('b:6311','اللهم أسلمت','الذي أرسلت',nb=1),"O Allah, I submit my face to You, I entrust my affair to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your Book that You sent down, and in Your Prophet whom You sent.",'Bukhari 6311, Muslim 2710'),
 'waking':('Life after sleep',of('b:6312','الحمد لله','وإليه النشور'),"All praise is for Allah, who gave us life after He caused us to die, and to Him is the rising.",'Bukhari 6312'),
 'wudu':('After wudu',of('m:234.01','أشهد أن','عبد الله ورسوله'),"I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.",'Muslim 234'),
 'nur':('Walking to the masjid',of('b:6316','اللهم اجعل','واجعل لي نورا'),"O Allah, put light in my heart, light in my sight, light in my hearing, light on my right, light on my left, light above me, light below me, light before me, light behind me, and give me light.",'Bukhari 6316'),
@@ -278,7 +285,7 @@ W={ # id: (name, arabic, meaning, cite, sources)
 'bismillah':('Before eating','بِسْمِ اللَّهِ',"In the name of Allah. Then eat with your right hand, from what is near you.",'Bukhari 5376'),
 'table':('After eating',of('b:5458','الحمد لله كثيرا','ربنا'),"All praise is for Allah, praise that is abundant, good and blessed, never enough, never left, never done without, our Lord.",'Bukhari 5458'),
 'thirst':('Breaking a fast',of('d:2357','ذهب الظمأ','إن شاء الله'),"The thirst is gone, the veins are wet, and the reward is sure, if Allah wills.",'Abu Dawud 2357'),
-'ibrahim':('Salawat',of('b:3370','اللهم صل','حميد مجيد')+'، '+of('b:3370','اللهم بارك','حميد مجيد'),"O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.",'Bukhari 3370'),
+'ibrahim':('Salawat',of('b:3370','اللهم صل','حميد مجيد',nb=1)+'، '+of('b:3370','اللهم بارك','حميد مجيد'),"O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.",'Bukhari 3370'),
 }
 W['guards']=W['guards']
 # id, times, sources, tip, when, choices
