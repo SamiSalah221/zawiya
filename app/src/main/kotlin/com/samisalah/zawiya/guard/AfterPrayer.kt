@@ -22,7 +22,7 @@ import com.samisalah.zawiya.ui.MainActivity
 object AfterPrayer {
     private inline fun <T> quietly(f: () -> T?): T? = try { f() } catch (e: Exception) { null }
     private val p get() = App.prefs
-    val on: Boolean get() = p.afterOn && p.adhkar != "none"
+    val on: Boolean get() = p.afterOn && p.adhkar != "none" && p.shows("after")
 
     private fun all(now: Long): List<Following.Due> {
         val recs = App.store.prayers(Engine.date(now).minusDays(1).toString()); val v = AtMasjid.visit

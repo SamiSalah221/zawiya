@@ -7,6 +7,7 @@ import com.samisalah.zawiya.core.Dua
 import com.samisalah.zawiya.core.City
 import com.samisalah.zawiya.core.Item
 import com.samisalah.zawiya.core.Kept
+import com.samisalah.zawiya.core.Levels
 import com.samisalah.zawiya.core.Library
 import com.samisalah.zawiya.core.LockIn
 import com.samisalah.zawiya.core.Method
@@ -15,6 +16,7 @@ import com.samisalah.zawiya.core.Seg
 import com.samisalah.zawiya.core.Sizes
 import com.samisalah.zawiya.core.Semester
 import com.samisalah.zawiya.core.Spot
+import com.samisalah.zawiya.core.Stage
 import com.samisalah.zawiya.core.Timetable
 import com.samisalah.zawiya.core.Words
 import org.json.JSONArray
@@ -370,6 +372,32 @@ class Prefs(ctx: Context) {
     var offers: String get() = p.getString("offers", "") ?: ""; set(v) = p.edit().putString("offers", v).apply()
     /** Every setting as stored, for working out what was in use before there were levels. */
     val stored: Map<String, Any?> get() = p.all
+
+    // what each level shows. See core/DayLevels.kt
+    /** Whether they used Zawiya before there were levels. Null until that's been looked at, once. */
+    var hadBefore: Boolean? get() = if (p.contains("hadBefore")) p.getBoolean("hadBefore", false) else null; set(v) = p.edit().putBoolean("hadBefore", v == true).apply()
+    /** What has said what it does, so it doesn't say it again. */
+    var explained: Set<String> get() = set("explained"); set(v) = p.edit().putStringSet("explained", v).apply()
+    /** How often the one screen for picking a level was put up, and when. */
+    var levelAsks: Int get() = p.getInt("levelAsks", 0); set(v) = p.edit().putInt("levelAsks", v).apply()
+    var levelAskedAt: Long get() = long("levelAskedAt"); set(v) = put("levelAskedAt", v)
+    /** Writes down what isn't stored yet, and leaves what is. */
+    fun freeze(values: Map<String, Any>) {
+        val e = p.edit()
+        for ((k, v) in values) if (!p.contains(k)) when (v) {
+            is Boolean -> e.putBoolean(k, v); is Int -> e.putInt(k, v); is Float -> e.putFloat(k, v); is String -> e.putString(k, v); is Set<*> -> e.putStringSet(k, v.map { it.toString() }.toSet())
+        }
+        e.apply()
+    }
+    private var shownKey: Pair<Int, Set<String>>? = null
+    private var shownSet: Set<String> = emptySet()
+    /** Whether something is in view for this person. */
+    fun shows(id: String): Boolean {
+        val l = level; val stage = Stage.of(l) ?: return true
+        val key = l to opened
+        if (key != shownKey) { shownSet = Levels.shown(stage, key.second); shownKey = key }
+        return id in shownSet || Levels.get(id) == null
+    }
 
     // a masjid that isn't saved
     /** What they said about being at one, and where the phone was, until there's nothing left to ask. See core/Elsewhere.kt. */

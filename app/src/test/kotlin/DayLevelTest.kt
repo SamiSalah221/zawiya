@@ -1,0 +1,109 @@
+import android.app.NotificationManager
+import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Explains
+import com.samisalah.zawiya.core.Lang
+import com.samisalah.zawiya.core.Levels
+import com.samisalah.zawiya.core.MIN
+import com.samisalah.zawiya.core.Stage
+import com.samisalah.zawiya.guard.Beat
+import com.samisalah.zawiya.guard.LevelStart
+import com.samisalah.zawiya.guard.Notes
+import com.samisalah.zawiya.ui.MainActivity
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+
+/** What a level shows: whoever was here keeps everything, and whoever is new sees only their level. */
+class DayLevelTest : Phone() {
+    private val p get() = App.prefs
+    private val nm get() = shadowOf(App.app.getSystemService(NotificationManager::class.java))
+
+    /** Someone on 0.5.3 with a mix: some things turned on, one off, most never touched. */
+    private fun old() {
+        p.hadBefore = null; p.lockWas = true; p.momentsOn = true; p.standOn = true; p.reelsOff = true; p.nudges = false
+        LevelStart.settle(App.app)
+    }
+
+    private val mine = listOf("sunnah", "witr", "friday", "ramadan", "wudu", "adhkar", "after", "atmasjid", "dhikr", "stand", "closed", "habits", "quran", "open-time", "sleep")
+
+    @Test fun whatTheyHadStays() {
+        old(); assertEquals(true, p.hadBefore)
+        val before = p.stored.filterKeys { !it.startsWith("level") && it != "opened" && it != "explained" }
+        val a = main()
+        assertTrue("asked once", a.shows("Pick what fits you")); shot(a, "level_pick")
+        a.press("Just pray on time"); a.press("Keep going")
+        assertEquals(2, p.level)
+        assertEquals("no setting of theirs changed", before, p.stored.filterKeys { !it.startsWith("level") && it != "opened" && it != "explained" })
+        assertEquals("all still in view", emptyList<String>(), mine.filter { !p.shows(it) })
+        val z = main(MainActivity.ZAWIYA)
+        for (door in listOf("Quran", "Adhkar", "Habits")) assertTrue(door, z.shows(door))
+        val add = main(MainActivity.ZAWIYA, "addons")
+        for (row in listOf("The sunnahs on your day", "Friday extras", "Wudu check", "Dhikr through the day", "Prayer stand", "What stays closed")) assertTrue(row, add.shows(row))
+        shot(main(), "level_kept_day", 2.2f)
+    }
+
+    @Test fun withoutAPick() {
+        old(); val a = main(); a.press("Not now")
+        assertEquals(0, p.level); assertEquals(emptyList<String>(), Levels.all.map { it.id }.filter { !p.shows(it) })
+        assertFalse("not again straight away", main().shows("Pick what fits you"))
+        at("2026-12-29T21:30"); for (x in listOf("asr", "maghrib", "isha")) pray("2026-12-29/$x", "home")
+        assertTrue("once more later", main().shows("Pick what fits you"))
+        at("2026-12-30T10:00"); pray("2026-12-30/fajr", "home"); assertFalse("and then never", main().shows("Pick what fits you"))
+    }
+
+    @Test fun neverOverAPrayer() {
+        old(); at("2026-12-29T15:20"); assertFalse(main().shows("Pick what fits you")); assertEquals(0, p.levelAsks)
+    }
+
+    @Test fun newAtLevelOne() {
+        Notes.channels(App.app); p.level = Stage.NEW.n;
+        val above = Levels.all.filter { it.level != Stage.NEW && !it.always }.map { it.id }
+        assertEquals(emptyList<String>(), above.filter { p.shows(it) })
+        val a = main(); shot(a, "level1_day", 1.6f)
+        assertTrue(a.shows("Your prayers today")); assertTrue(a.shows("After noon, 4 rakat") || a.shows("Prayed at the masjid") || a.shows("At the masjid"))
+        for (no in listOf("Morning adhkar", "Quran reading", "Duha", "sunnah")) assertFalse(no, a.shows(no))
+        for ((room, row) in listOf("learn" to "Learn Al-Fatihah", "guide pray" to "Walk me through a prayer", "guide wudu" to "How to make wudu")) assertEquals(row, a.exists(room), a.shows(row))
+        val z = main(MainActivity.ZAWIYA)
+        for (no in listOf("Quran", "Adhkar", "Habits", "Library")) assertFalse(no, z.shows(no))
+        assertTrue(z.shows("More in Zawiya")); shot(z, "level1_zawiya")
+        val apps = main(MainActivity.APPS); assertTrue(apps.shows("Days without prayer")); assertFalse(apps.shows("Strict mode")); shot(apps, "level1_apps", 2.2f)
+
+        // a Friday and the day after, beat by beat: only prayer speaks
+        val from = t("2027-01-01T00:00")
+        for (i in 0 until 48 * 4) {
+            App.fixedNow = from + i * 15 * MIN; Beat.run(App.app)
+            val said = nm.allNotifications.map { "${it.extras.getString("android.title")} ${it.extras.getString("android.text")}" }
+            for (no in listOf("wudu", "adhkar", "Adhkar", "Kahf", "khutbah", "bed", "report")) assertFalse("$no in $said", said.any { no in it })
+        }
+    }
+
+    @Test fun levelTwo() {
+        p.level = Stage.ON_TIME.n
+        val a = main(); shot(a, "level2_day"); assertTrue(a.shows("Your phone closes at")); assertTrue(a.shows("More in Zawiya"))
+    }
+
+    @Test fun levelThreeAndTheFirstTime() {
+        p.level = Stage.SUNNAH.n; shot(main(), "level3_day", 2.6f)
+        p.level = Stage.NEW.n
+        val a = main(MainActivity.DAY, "more"); shot(a, "level_more", 3f)
+        a.press("Habits"); assertTrue(a.shows(Explains.of("habits")!!.what)); shot(a, "level_explain")
+        a.press("Not now"); assertFalse(p.shows("habits"))
+        a.press("Habits"); a.press("Turn it on"); assertTrue(p.shows("habits")); assertTrue("it won’t explain again", "habits" in p.explained)
+        shot(main(MainActivity.APPS, "level"), "level_row")
+    }
+
+    @Test fun arabic() {
+        App.app.speak(Lang.AR)
+        old(); shot(main(), "ar_level_pick", 1.4f)
+        p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "ar_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "ar_level_more", 3f)
+        p.level = Stage.ON_TIME.n; shot(main(), "ar_level2_day", 1.4f)
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun largeTextOnASmallPhone() {
+        old(); shot(main(), "big_level_pick", 2.6f)
+        p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "big_level1_day", 3f); shot(main(MainActivity.ZAWIYA), "big_level1_zawiya", 3f)
+    }
+}

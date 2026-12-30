@@ -66,6 +66,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             }, 0, 0, WRAP, 1f)
             put(KhattView(this@with, "zawiya", ink.gold, 66, 190).apply { contentDescription = "Zawiya"; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES }, 12, WRAP)
         })
+        val p = App.prefs
         step()?.let { (t, sub, icon, go) ->
             page.put(row {
                 background = box(ink.panel, 0, 22); pad(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
@@ -75,35 +76,42 @@ internal class ZawiyaPage(private val a: MainActivity) {
             }, 20)
         }
         fun door(n: String, icon: Int, color: Long, dark: Boolean, room: String) = Arcade.Door(n, icon, color.toInt(), dark) { open(room) }
-        page.put(Arcade(this, listOf(
+        page.put(Arcade(this, listOf<Arcade.Door>(
             door("Prayers", R.drawable.ic_prayers, 0xFF6C82C4, false, "prayers"), door("Quran", R.drawable.ic_quran, 0xFFBFDDED, true, "quran"),
             door("Adhkar", R.drawable.ic_adhkar, 0xFF2F7FB5, false, "adhkar"), door("Habits", R.drawable.ic_check, 0xFFF2BC55, true, "habits"),
             door("Library", R.drawable.ic_library, 0xFFE57B52, true, "library"), door("Look back", R.drawable.ic_pen, 0xFFB8577A, false, "back"),
-            door("Nights", R.drawable.ic_moon, 0xFF39427C, false, "nights"), door("Add-ons", R.drawable.ic_add, 0xFFFFD98A, true, "addons"))), 26)
-        duas.front()
-        section("Last two weeks", top = 24)
-        page.put(NightsView(this, Engine.nights(14), 7).apply { isClickable = true; isFocusable = true; setOnClickListener { open("nights") } }, 12)
+            door("Nights", R.drawable.ic_moon, 0xFF39427C, false, "nights"), door("Add-ons", R.drawable.ic_add, 0xFFFFD98A, true, "addons")
+        ).filter { behind[it.name]?.let(p::shows) != false }), 26)
+        if (p.shows("duas")) duas.front()
+        if (p.shows("nights")) {
+            section("Last two weeks", top = 24)
+            page.put(NightsView(this, Engine.nights(14), 7).apply { isClickable = true; isFocusable = true; setOnClickListener { open("nights") } }, 12)
+        }
         val q = Texts.daily[Math.floorMod(d.toEpochDay(), Texts.daily.size.toLong()).toInt()]
         page.put(View(this).apply { setBackgroundColor(ink.line) }, 28, FILL, dp(1))
         page.put(col { saying(q, ink) }, 22)
+        levels.moreRow()
     }
+
+    /** The part of Zawiya behind each door that a level can leave out. */
+    private val behind = mapOf("Quran" to "quran", "Adhkar" to "adhkar", "Habits" to "habits", "Library" to "library", "Look back" to "lookback", "Nights" to "nights")
 
     private data class Step(val title: String, val sub: String, val icon: Int, val go: () -> Unit)
 
     /** One thing that fits this hour. Never more than one. */
     private fun step(): Step? {
         val now = App.now(); val d = today; val sh = Engine.shape(d); val kept = App.store.kept(d.toString()); val x = sh.slots
-        val mine = App.prefs.adhkar == "zawiya"; val (read, goal) = Engine.pagesToday(d)
+        val p = App.prefs; val mine = p.adhkar == "zawiya" && p.shows("adhkar"); val (read, goal) = Engine.pagesToday(d)
         fun adhkar(id: String, t: String, sub: String) = Step(t, sub, R.drawable.ic_adhkar) { a.open("adhkar $id") }
-        val quran = if (read < goal) Step(t("{0} of Quran", Reports.plural(goal - read, "page")), (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else t("From page {0}", it) }, R.drawable.ic_quran) { a.open("quran") } else null
-        val owed = App.store.kept(d.minusDays(1).toString()).let { k -> App.prefs.minimums.firstOrNull { App.prefs.minimumsFrom.isNotEmpty() && App.prefs.minimumsFrom <= d.minusDays(1).toString() && !it.friday && it.id !in Engine.off() && it.id !in k } }
-        val after = if (mine) AfterPrayer.waiting(now)?.slot?.prayer else null
+        val quran = if (p.shows("quran") && read < goal) Step(t("{0} of Quran", Reports.plural(goal - read, "page")), (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else t("From page {0}", it) }, R.drawable.ic_quran) { a.open("quran") } else null
+        val owed = App.store.kept(d.minusDays(1).toString()).let { k -> App.prefs.minimums.firstOrNull { p.shows("habits") && App.prefs.minimumsFrom.isNotEmpty() && App.prefs.minimumsFrom <= d.minusDays(1).toString() && !it.friday && it.id !in Engine.off() && it.id !in k } }
+        val after = if (mine && p.shows("after")) AfterPrayer.waiting(now)?.slot?.prayer else null
         return when {
             after != null -> adhkar("after ${after.id}", t("Adhkar after {0}", after.label), if (AfterPrayer.long(after.id)) "Longer than after the other prayers" else "About 5 minutes")
-            Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", t("A few minutes, then bed by {0}", Engine.hm(sh.bed))) else if (App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
+            p.shows("sleep") && Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", t("A few minutes, then bed by {0}", Engine.hm(sh.bed))) else if (p.shows("lookback") && App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
             now in x[0].adhan until sh.duha.s && mine && "adhkar-am" !in kept -> adhkar("morning", "Morning adhkar", t("He stayed until sunrise, {0}", Engine.hm(sh.sunrise)))
             now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))
-            sh.friday && App.prefs.fridayOn && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
+            sh.friday && App.prefs.fridayOn && p.shows("friday") && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
             quran != null -> quran
             owed != null -> Step(t("Yesterday’s {0}", t(owed.title).replaceFirstChar { it.lowercase(Words.lang.locale) }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
             else -> null
@@ -112,13 +120,16 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     // ---- the rooms ----
 
+    /** The page that is only Days without prayer. */
+    fun restOnly() { with(a) { head("Days without prayer"); women() } }
+
     fun room(name: String): Boolean {
         val part = name.substringAfter(' ', "")
         when (name.substringBefore(' ')) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
             "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room(); "stand" -> stand.draw()
-            "recited" -> return RecitedPage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
+            "rest" -> restOnly(); "recited" -> return RecitedPage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
             else -> return false
         }
         return true
@@ -144,7 +155,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         }, 10)
         page.put(small("Tap one to fix how it was logged.", ink), 8)
         val n = Prophetic.twelve(App.store.kept(d.toString()).keys)
-        if (App.prefs.sunnahOn && !Engine.resting) page.put(item(t("{0} of {1} sunnah rakat", n, Prophetic.TWELVE), if (n == Prophetic.TWELVE) "A house in Paradise is promised for these twelve" else "Tick them on the day, beside each prayer", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 44)) { s.show { put(title("The twelve rakat", ink, 22f), 18); put(col { saying(Texts.behind.flatMap { it.second }.first { it.first == "The twelve rakat" }.second, ink) }, 16); put(button("Close", ink, false) { s.close() }, 20) } }, 18)
+        if (App.prefs.sunnahOn && App.prefs.shows("sunnah") && !Engine.resting) page.put(item(t("{0} of {1} sunnah rakat", n, Prophetic.TWELVE), if (n == Prophetic.TWELVE) "A house in Paradise is promised for these twelve" else "Tick them on the day, beside each prayer", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 44)) { s.show { put(title("The twelve rakat", ink, 22f), 18); put(col { saying(Texts.behind.flatMap { it.second }.first { it.first == "The twelve rakat" }.second, ink) }, 16); put(button("Close", ink, false) { s.close() }, 20) } }, 18)
         page.put(item("Qibla", "Point the phone and turn", ink, DoorIcon(this, R.drawable.ic_kaaba, c(4), INK, 44)) { open("qibla") }, 2)
         page.put(item("Prayer times and your masjid", if (App.prefs.masajid.isEmpty()) "No masjid saved yet" else App.prefs.masajid[0].name, ink, DoorIcon(this, R.drawable.ic_clock, c(0), INK, 44)) { open("masjid") }, 2)
         if (Engine.makeUpsOn()) page.put(item("Make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink, DoorIcon(this, R.drawable.ic_add, c(7), INK, 44)) { open("makeups") }, 2)
@@ -348,38 +359,52 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     private fun addons(): Unit = with(a) {
         val p = App.prefs; head("Add-ons", "Extras you can turn on or leave off. The day works without any of them.")
-        fun box(f: LinearLayout.() -> Unit) = page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); f() }, 14)
-        section("Places and focus", top = 26)
-        box {
-            put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }); put(rule(ink), 0, FILL, dp(1))
-            put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") })
-        }
-        section("Worship")
-        box {
-            put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { p.sunnahOn = it }); put(rule(ink), 0, FILL, dp(1))
-            put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { p.fridayOn = it; draw(true) }); put(rule(ink), 0, FILL, dp(1))
-            put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { p.ramadanOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with) }); put(rule(ink), 0, FILL, dp(1))
-            put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { p.wuduOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) })
-            if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); pad(0, 0, 0, dp(14)) })
-            put(rule(ink), 0, FILL, dp(1)); put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { p.makeUps = it; draw(true) })
-            if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
-            moments.worship(this)
-        }
+        if (p.shows("lockins") || p.shows("closed")) section("Places and focus", top = 26)
+        rows(14,
+            "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }) },
+            "closed" gives { put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") }) },
+        )
+        if (listOf("sunnah", "friday", "ramadan", "wudu", "makeups", "duas", "khutbah", "dhikr").any(p::shows)) section("Worship")
+        rows(14,
+            "sunnah" gives { put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { on -> turn("sunnah", on) { p.sunnahOn = on } }) },
+            "friday" gives { put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { on -> turn("friday", on) { p.fridayOn = on; draw(true) } }) },
+            "ramadan" gives { put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { on -> turn("ramadan", on) { p.ramadanOn = on; com.samisalah.zawiya.guard.Beat.schedule(this@with) } }) },
+            "wudu" gives {
+                put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { on -> turn("wudu", on) { p.wuduOn = on; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) } })
+                if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); pad(0, 0, 0, dp(14)) })
+            },
+            "makeups" gives {
+                put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { on -> turn("makeups", on) { p.makeUps = on; draw(true) } })
+                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
+            },
+            (listOf("duas", "khutbah", "dhikr").firstOrNull(p::shows) ?: "dhikr") gives { moments.worship(this) },
+        )
+        women()
+        if (p.shows("stand") || p.shows("lights")) section("At home")
+        rows(14,
+            "stand" gives { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, DoorIcon(this@with, R.drawable.ic_stand, c(7), INK, 44)) { open("stand") }) },
+            "lights" gives { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) },
+        )
+        page.put(small("On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.", ink), 18)
+    }
+
+    /** Days without prayer. It lives in Add-ons and under Apps. */
+    private fun MainActivity.women() {
+        val p = App.prefs
         section("For women")
-        box {
+        page.put(card(ink) {
+            pad(dp(18), dp(4), dp(18), dp(4))
             put(switch("Days without prayer", "For a period, or after birth", p.restOn) { on ->
                 // otherwise it would be a way around strict mode
                 if (on && p.strict) { s.say("Turn strict mode off first, then turn this on."); draw(true); return@switch }
-                p.restOn = on; if (!on) Engine.setRest(false); draw(true)
+                turn("rest", on) { p.restOn = on; if (!on) Engine.setRest(false); draw(true) }
             })
             if (p.restOn) {
                 put(rule(ink), 0, FILL, dp(1))
                 put(switch("I’m not praying these days", if (Engine.resting) t("Since {0}. Turn it off when you’re praying again", Say.short(Engine.date(p.restFrom))) else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting) { Engine.setRest(it); draw(true) })
                 put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { pad(0, dp(4), 0, dp(14)) })
             }
-        }
-        section("At home"); box { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, DoorIcon(this@with, R.drawable.ic_stand, c(7), INK, 44)) { open("stand") }); put(rule(ink), 0, FILL, dp(1)); put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) }
-        page.put(small("On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.", ink), 18)
+        }, 14)
     }
 
     private fun makeUps(): Unit = with(a) {

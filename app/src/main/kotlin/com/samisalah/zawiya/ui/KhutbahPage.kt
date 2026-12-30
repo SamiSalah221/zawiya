@@ -49,7 +49,7 @@ internal class KhutbahPage(private val a: MainActivity) {
             pad(dp(18), dp(4), dp(18), dp(4))
             all.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.text, if (x.friday.year == today.year) Say.long(x.friday) else Say.full(x.friday), ink) { write(x.friday) }) }
         }, 16)
-        page.put(switch("Remind me midweek", "One quiet notification on Tuesday evening. Your words aren’t in it", p.khutbahTell) { on -> p.khutbahTell = on; if (on) told(); Beat.schedule(this) }, 20)
+        page.put(switch("Remind me midweek", "One quiet notification on Tuesday evening. Your words aren’t in it", p.khutbahTell) { on -> turn("khutbah", on) { p.khutbahTell = on; if (on) told(); Beat.schedule(this) } }, 20)
         page.put(small(if (p.fridayOn) "It asks on your day after Jumu’ah, and never twice in a week." else "It isn’t asking now, because Friday extras are off under Add-ons.", ink), 10)
     }
 

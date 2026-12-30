@@ -29,6 +29,7 @@ import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.Levelled
 import com.samisalah.zawiya.guard.MasjidNotes
 import com.samisalah.zawiya.guard.Where
 
@@ -60,9 +61,9 @@ internal class MasjidPage(private val a: MainActivity) {
             }, 20)
         }
         box {
-            put(switch("Silence my phone", "Do Not Disturb when you arrive, and the sound back when you leave", p.quietOn) { quietly(it) }); line()
-            put(switch("The duas", "For going in and for going out", p.duasOn) { p.duasOn = it; Beat.schedule(this@with) }); line()
-            put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn) { p.countOn = it; Beat.schedule(this@with) })
+            put(switch("Silence my phone", "Do Not Disturb when you arrive, and the sound back when you leave", p.quietOn) { on -> turn("atmasjid", on) { quietly(on) } }); line()
+            put(switch("The duas", "For going in and for going out", p.duasOn) { on -> turn("atmasjid", on) { p.duasOn = on; Beat.schedule(this@with) } }); line()
+            put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn) { on -> turn("atmasjid", on) { p.countOn = on; Beat.schedule(this@with) } })
         }
         if (p.quietOn && !AtMasjid.allowed(this)) page.put(button("Allow Do Not Disturb", ink, true, "Android hasn’t let Zawiya use it yet") { allowQuiet() }, 14)
         page.put(small("If your phone can’t tell that you left, the sound still comes back by itself, after 90 minutes at the most. It’s two hours for Jumu’ah, and two and a half for Isha in Ramadan.", ink), 14)
@@ -75,7 +76,7 @@ internal class MasjidPage(private val a: MainActivity) {
         page.put(small("If your home is right next to the masjid, your phone can’t always tell one from the other.", ink), 10)
     }
 
-    private fun quietly(yes: Boolean) {
+    fun quietly(yes: Boolean) {
         p.quietAsked = true; AtMasjid.quietly(a, yes); a.draw(true)
         if (yes && !AtMasjid.allowed(a)) s.ask("One switch in your phone’s settings", "Android only lets an app use Do Not Disturb once you say so. On the next page, find Zawiya and switch it on, then come back.", "Open that page", "Not now") { allowQuiet() }
     }
@@ -175,7 +176,7 @@ internal class MasjidPage(private val a: MainActivity) {
         if (p.adhkar == "none") { page.put(small("Adhkar are off under Apps, so nothing comes up.", ink), 4); return@with }
         fun set(f: () -> Unit) { f(); Beat.schedule(this); draw(true) }
         box {
-            put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn) { on -> set { p.afterOn = on } })
+            put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn) { on -> turn("after", on) { set { p.afterOn = on } } })
         }
         if (!p.afterOn) return@with
         page.put(label("How long after iqamah", 16f, ink.text, MEDIUM), 16)
@@ -203,21 +204,21 @@ internal class MasjidPage(private val a: MainActivity) {
 internal fun Context.masjidCard(ink: Ink, gate: Gate? = null, done: () -> Unit): View? {
     val now = App.now(); val v = AtMasjid.visit ?: return null; val p = App.prefs
     val out = v.left != 0L && now - v.left in 0..10 * MIN
-    if (!v.on(now) && !(out && v.came && p.duasOn)) return null
+    if (!v.on(now) && !(out && v.came && Levelled.duas)) return null
     val x = AtMasjid.slot(v); val name = x?.label ?: ""
     fun LinearLayout.leaving() { put(label("On your way out", 17f, ink.text, MEDIUM)); put(col { AtMasjid.goingOut.let { saying(Saying(it.ar, it.en, it.cite), ink) } }, 8) }
     return card(ink) {
         layoutParams = LinearLayout.LayoutParams(FILL, WRAP).apply { bottomMargin = dp(18) }
         if (out) { leaving(); return@card }
         put(label(t("You’re at {0}", v.masjid), 17f, ink.text, MEDIUM))
-        if (p.countOn && v.at > now) {
+        if (Levelled.count && v.at > now) {
             put(label(if (v.jumuah) "The khutbah starts in" else t("{0} iqamah in", name), 14.5f, ink.soft), 8)
             put(Chronometer(this@masjidCard).apply {
                 isCountDown = true; base = SystemClock.elapsedRealtime() + v.at - now; typeface = BOLD; textSize = 40f; setTextColor(ink.gold)
                 setOnChronometerTickListener { if (App.now() >= v.at) { it.stop(); it.text = t("It has started") } }; start()
             })
         } else if (v.at <= now) put(label("It has started", 14.5f, ink.soft), 2)
-        if (p.duasOn && v.came) {
+        if (Levelled.duas && v.came) {
             if (now < v.at + 10 * MIN) {
                 put(col { AtMasjid.goingIn.let { saying(Saying(it.ar, it.en, it.cite), ink) } }, 12)
                 if (v.at - now > 3 * MIN) put(label(t("Pray two rakat before you sit. {0}", Say.cite(Arrive.two.cite)), 14.5f, ink.text), 10)

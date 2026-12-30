@@ -8066,3 +8066,529 @@ Arapçanın altında, kendi harflerinle yazılışı
 
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 Şapkalı harfler uzun okunur. ’ işareti boğazda kısa bir duruştur.
+
+It uses notifications.
+Bildirimleri kullanır.
+
+It uses Accessibility.
+Erişilebilirlik hizmetini kullanır.
+
+It uses your location all the time.
+Konumunu her zaman kullanır.
+
+These go beside the five prayers, and they’re not one of the five.
+Bunlar beş vakit namazın yanındadır, o beşten değildir.
+
+Shows the five prayers and when each one starts.
+Beş vakit namazı ve her birinin başladığı saati gösterir.
+
+Tap one if you prayed it and forgot to say.
+Kıldığın halde söylemeyi unuttuysan birine dokun.
+
+It uses your location or your city.
+Konumunu veya şehrini kullanır.
+
+Opens your phone when you get to your masjid.
+Camine vardığında telefonunu açar.
+
+Save your masjid once.
+Camini bir kez kaydet.
+
+Shows the travel way of praying when you’re far from home.
+Evden uzaktayken yolcu namazını gösterir.
+
+Scholars differ on parts of it, so ask yours.
+Âlimler bazı yerlerinde ayrışır, kendi hocana sor.
+
+It uses your location.
+Konumunu kullanır.
+
+Choose how firm Zawiya is at prayer time.
+Namaz vaktinde Zawiya’nın ne kadar sıkı olacağını seç.
+
+Your choice starts with the next prayer.
+Seçimin bir sonraki namazla başlar.
+
+Calls stay open when your phone is closed.
+Telefonun kapalıyken aramalar açık kalır.
+
+Answer them as you always do.
+Her zamanki gibi cevapla.
+
+Your way out, at the bottom of the closed screen.
+Çıkış yolun, kapalı ekranın en altında.
+
+The wait grows each time in a day.
+Gün içinde her seferinde bekleme uzar.
+
+Keeps which prayers you prayed.
+Hangi namazları kıldığını tutar.
+
+It stays on your phone.
+Telefonunda kalır.
+
+Closes your phone for 10 seconds, so you see what it does.
+Telefonunu 10 saniyeliğine kapatır, ne yaptığını görürsün.
+
+It opens by itself, and nothing counts.
+Kendi açılır ve hiçbir şey sayılmaz.
+
+Says which app is your Quran, maps and clock, so those stay open.
+Kur’an, harita ve saat uygulaman hangisi, söyle, açık kalsınlar.
+
+Pick each one once.
+Her birini bir kez seç.
+
+Apps that open even while your phone is closed.
+Telefonun kapalıyken bile açılan uygulamalar.
+
+Keep the list short.
+Listeyi kısa tut.
+
+Turn this on for days you don’t pray, and nothing closes.
+Namaz kılmadığın günlerde aç, hiçbir şey kapanmaz.
+
+Turn it off when you pray again.
+Namaza dönünce kapat.
+
+Tells you when each prayer starts.
+Her namaz vakti girince haber verir.
+
+It uses your phone’s usual sound until you pick an adhan.
+Bir ezan seçene kadar telefonunun olağan sesini kullanır.
+
+Lists what Zawiya still needs from your phone.
+Zawiya’nın telefonundan hâlâ neye ihtiyacı olduğunu listeler.
+
+Do them one at a time.
+Teker teker yap.
+
+Choose what’s easy to read.
+Sana kolay okunanı seç.
+
+The whole app changes.
+Uygulamanın tamamı değişir.
+
+Makes the Arabic and its meaning larger.
+Arapçayı ve anlamını büyütür.
+
+It changes right away.
+Hemen değişir.
+
+Gets new versions of Zawiya.
+Zawiya’nın yeni sürümlerini alır.
+
+Allow it once, and later ones go in alone.
+Bir kez izin ver, sonrakiler kendiliğinden kurulur.
+
+It uses the internet.
+İnterneti kullanır.
+
+Saves everything to a file, for a new phone.
+Yeni bir telefon için her şeyi bir dosyaya kaydeder.
+
+Pick where it goes, and keep it private.
+Nereye gideceğini seç ve gizli tut.
+
+What Zawiya is, and what it can see.
+Zawiya nedir ve neyi görebilir.
+
+Read it any time.
+İstediğin zaman oku.
+
+Send an idea or a problem.
+Bir fikir veya sorun gönder.
+
+It opens in your browser.
+Tarayıcında açılır.
+
+Puts your prayers and your day on one page.
+Namazlarını ve gününü tek sayfada toplar.
+
+It opens when you open Zawiya.
+Zawiya’yı açınca açılır.
+
+Points toward the Kaaba.
+Kâbe’yi gösterir.
+
+Lay your phone flat and turn until the Kaaba is at the top.
+Telefonu düz tut ve Kâbe en üste gelene kadar dön.
+
+It uses the compass.
+Pusulayı kullanır.
+
+Makes Zawiya hard to switch off in a weak moment.
+Zayıf bir anda Zawiya’yı kapatmayı zorlaştırır.
+
+Asking to turn it off takes 24 hours.
+Kapatmayı istemek 24 saat sürer.
+
+Keeps Reels, Shorts and sites you pick closed all day.
+Reels, Shorts ve seçtiğin siteleri gün boyu kapalı tutar.
+
+It backs you out when you open one.
+Birini açarsan seni geri çıkarır.
+
+Closes your phone until you reach a place you promised to be.
+Söz verdiğin bir yere varana kadar telefonunu kapatır.
+
+Save a place and pick the days.
+Bir yer kaydet ve günleri seç.
+
+Closes your phone while you work on one thing.
+Tek bir işle uğraşırken telefonunu kapatır.
+
+Calls and prayer still come first.
+Aramalar ve namaz yine önce gelir.
+
+Shows the next prayer on your home screen.
+Sıradaki namazı ana ekranında gösterir.
+
+Hold your home screen, tap Widgets, and find Zawiya.
+Ana ekrana basılı tut, Widget’lar’a dokun ve Zawiya’yı bul.
+
+Shows the duas and the time to iqamah at your masjid, and can silence your phone there.
+Camide duaları ve kamete kalan süreyi gösterir, telefonunu orada sessize de alabilir.
+
+It shows the next time you arrive.
+Bir dahaki varışında görünür.
+
+It can use Do Not Disturb.
+Rahatsız Etmeyin’i kullanabilir.
+
+Your phone goes dark and quiet while you set it down to pray.
+Namaz için telefonu bırakınca ekran kararır ve sessizleşir.
+
+Pick it up and it asks if you prayed.
+Geri alınca namazı kılıp kılmadığını sorar.
+
+It uses motion, and a sticker if you have one.
+Hareket algılayıcısını, varsa bir etiketi kullanır.
+
+Changes your lights as a prayer’s time runs out.
+Namaz vakti daralırken ışıklarını değiştirir.
+
+Connect it to your Home Assistant.
+Home Assistant’ına bağla.
+
+Counts down old prayers you missed, to pay them back slowly.
+Kaçırdığın eski namazları yavaş yavaş kaza edesin diye geriye sayar.
+
+Put in an honest guess, and tick one whenever you pray it.
+Dürüst bir tahmin gir, kıldıkça birini işaretle.
+
+Asks now and then if you still have wudu.
+Ara sıra abdestinin hâlâ olup olmadığını sorar.
+
+Tap yes or no on the alert.
+Uyarıda evet ya da hayır’a dokun.
+
+Shows suhoor, iftar and Taraweeh on your day in Ramadan.
+Ramazanda gününde sahur, iftar ve teravihi gösterir.
+
+Check the times against your masjid.
+Vakitleri camininkilerle karşılaştır.
+
+Puts your classes and meetings on your day. Zawiya only reads them.
+Derslerini ve toplantılarını gününe koyar. Zawiya onları yalnızca okur.
+
+Pick which calendars.
+Hangi takvimler, seç.
+
+It reads your calendar.
+Takvimini okur.
+
+Checks a term’s classes against every prayer.
+Bir dönemin derslerini her namazla karşılaştırır.
+
+See the weeks that are tight.
+Sıkışık haftaları gör.
+
+Asks what for when you open a scrolling or texting app.
+Kaydırma ya da mesaj uygulaması açınca ne için diye sorar.
+
+See the list and take any off.
+Listeye bak, istemediklerini çıkar.
+
+Shows where your phone time went. Only you can see it.
+Telefon zamanın nereye gitti, gösterir. Sadece sen görürsün.
+
+It fills as you use your phone.
+Telefonu kullandıkça dolar.
+
+A star for each day, so you see yourself being steady.
+Her güne bir yıldız, istikrarını göresin.
+
+Today’s star starts with your next prayer.
+Bugünün yıldızı bir sonraki namazınla başlar.
+
+Words to say after prayer, morning and night, with counters and where each is from.
+Namazdan sonra, sabah ve akşam okunacaklar, sayaçlarla ve her birinin kaynağıyla.
+
+Tap a card to count.
+Saymak için bir karta dokun.
+
+Brings up the adhkar once you’ve prayed.
+Namazı kıldıktan sonra zikirleri getirir.
+
+Tap Not now any time.
+İstediğin zaman Şimdi değil’e dokun.
+
+One short dhikr now and then, with no sound.
+Ara sıra kısa bir zikir, sessizce.
+
+The first one comes in a few hours.
+İlki birkaç saat içinde gelir.
+
+Keeps the people you want to make dua for.
+Dua etmek istediğin kişileri tutar.
+
+Their names show between the adhan and the iqamah.
+İsimleri ezan ile kamet arasında görünür.
+
+Tick the ones you do.
+Kıldıklarını işaretle.
+
+Tick them on your day when you pray them.
+Kıldığında gününde işaretle.
+
+Scholars differ on witr, so ask yours.
+Âlimler vitirde ayrışır, kendi hocana sor.
+
+It shows in the morning.
+Sabahları görünür.
+
+A prayer of your own in the last part of the night. It isn’t one of the five.
+Gecenin son kısmında sana ait bir namaz. Beş vakitten değildir.
+
+It shows on your day, with an alarm if you want one.
+Gününde görünür, istersen alarmla.
+
+The night prayer of Ramadan. It isn’t one of the five.
+Ramazanın gece namazı. Beş vakitten değildir.
+
+It shows on your day in Ramadan.
+Ramazanda gününde görünür.
+
+Marks the days of optional fasting.
+Nafile oruç günlerini işaretler.
+
+They show on your day, with an alarm if you want one.
+Gününde görünürler, istersen alarmla.
+
+Shows Friday’s extras, like ghusl, al-Kahf and salawat.
+Cumanın gusül, Kehf ve salavat gibi amellerini gösterir.
+
+They show on Fridays only.
+Yalnızca cuma günleri görünür.
+
+Small daily things with dots, for steadiness.
+İstikrar için noktalarla takip edilen küçük günlük işler.
+
+Pick one small thing and tick it when you do it.
+Küçük bir şey seç ve yaptıkça işaretle.
+
+Keeps your page, your pace and your finish date.
+Sayfanı, temponu ve bitiş tarihini tutar.
+
+Tell Zawiya your page.
+Zawiya’ya sayfanı söyle.
+
+Surahs to turn to for how you feel.
+Nasıl hissettiğine göre yönelebileceğin sureler.
+
+Tap the closest feeling.
+En yakın duyguya dokun.
+
+Shows where each thing in Zawiya comes from.
+Zawiya’daki her şeyin kaynağını gösterir.
+
+Tap a topic.
+Bir konuya dokun.
+
+Keeps one line from Friday’s khutbah, and brings it back once midweek.
+Cuma hutbesinden bir satır saklar, hafta ortasında bir kez hatırlatır.
+
+Write it after Friday prayer.
+Cuma namazından sonra yaz.
+
+Fits the things you need to do between your prayers.
+Yapman gerekenleri namazların arasına yerleştirir.
+
+Add one, and Zawiya finds a time clear of prayer.
+Bir iş ekle, Zawiya namazdan uzak bir zaman bulsun.
+
+Brings in the tasks you share from Unload.
+Unload’dan paylaştığın görevleri getirir.
+
+Share them to Zawiya.
+Zawiya’ya paylaş.
+
+Offers a small good thing when you have free time.
+Boş vaktinde küçük, güzel bir şey önerir.
+
+Saying not today is always fine.
+Bugün olmaz demek her zaman olur.
+
+Counts bedtime back from Fajr.
+Yatma saatini sabah namazından geriye sayar.
+
+Say how long you sleep.
+Ne kadar uyuduğunu söyle.
+
+Tells you when to leave for class or start something.
+Derse ne zaman çıkacağını ya da bir işe ne zaman başlayacağını söyler.
+
+It comes as a notification.
+Bildirim olarak gelir.
+
+Sends today’s plan to another calendar.
+Bugünün planını başka bir takvime gönderir.
+
+Save the file and open it there.
+Dosyayı kaydet ve orada aç.
+
+Brings around what you memorized, so you don’t lose it.
+Ezberlediklerini unutmayasın diye tekrar getirir.
+
+Mark the parts you know.
+Bildiğin kısımları işaretle.
+
+Works out how much to read each day to finish by a date.
+Bir tarihe kadar bitirmek için günde ne kadar okuman gerektiğini hesaplar.
+
+Pick the date.
+Tarihi seç.
+
+One or two lines about your day, only on this phone.
+Günün hakkında bir iki satır, yalnızca bu telefonda.
+
+Write them tonight.
+Bu gece yaz.
+
+Times what you do, so your day gets honest.
+Yaptıklarının süresini tutar, günün gerçekçi olsun.
+
+After five, your plan gets better.
+Beşten sonra planın iyileşir.
+
+Level
+Seviye
+
+On now
+Şu an açık
+
+It walks you through wudu and the prayer, a little at a time.
+Abdesti ve namazı adım adım, azar azar gösterir.
+
+Five prayers and a phone that closes for them. Nothing else.
+Beş vakit namaz ve onlar için kapanan bir telefon. Başka bir şey yok.
+
+The extra prayers, and what to say after each one.
+Nafile namazlar ve her namazdan sonra okunacaklar.
+
+Your tasks and classes too, fit around prayer.
+Görevlerin ve derslerin de namazın etrafına yerleşir.
+
+Before sunrise, 2 rakat
+Güneş doğmadan, 2 rekât
+
+After noon, 4 rakat
+Öğleden sonra, 4 rekât
+
+Afternoon, 4 rakat
+İkindi vakti, 4 rekât
+
+At sunset, 3 rakat
+Gün batımında, 3 rekât
+
+At night, 4 rakat
+Gece, 4 rekât
+
+Your prayers today
+Bugünkü namazların
+
+There are five. Zawiya walks you through each one.
+Beş tanedir. Zawiya her birini sana adım adım gösterir.
+
+There are five.
+Beş tanedir.
+
+Next, {0}
+Sıradaki, {0}
+
+Suhoor ends at {0}. Iftar is at {1}.
+Sahur {0} saatinde biter. İftar {1} saatinde.
+
+Your phone closes at {0}, for {1}.
+Telefonun {0} saatinde kapanır, {1} için.
+
+Learn Al-Fatihah
+Fatiha’yı öğren
+
+The part you say in every prayer
+Her namazda okuduğun kısım
+
+Walk me through a prayer
+Bir namazı birlikte kılalım
+
+Practice, nothing is counted
+Alıştırma, hiçbir şey sayılmaz
+
+How to make wudu
+Abdest nasıl alınır
+
+Washing before you pray
+Namazdan önce yıkanmak
+
+Ten minutes, when you have them
+Vaktin olunca on dakika
+
+Not picked yet
+Henüz seçilmedi
+
+Pick what fits you
+Sana uyanı seç
+
+Everything you use stays as it is. This only decides what else you see.
+Kullandığın her şey olduğu gibi kalır. Bu yalnızca başka neler göreceğini belirler.
+
+Keep going
+Devam et
+
+Done. You can change it any day.
+Tamam. İstediğin gün değiştirebilirsin.
+
+More in Zawiya
+Zawiya’da daha fazlası
+
+What’s out of the way for now
+Şimdilik kenarda duranlar
+
+Turn one on and it stays, whatever your level.
+Birini aç, seviyen ne olursa olsun kalır.
+
+{0} is in view now.
+{0} artık görünüyor.
+
+One small step?
+Küçük bir adım?
+
+Where it comes from
+Bu nereden geliyor
+
+Yes, let it rest
+Evet, dinlensin
+
+Yes, add it
+Evet, ekle
+
+That’s fine. It won’t ask again for a long while.
+Sorun değil. Uzun süre bir daha sormaz.
+
+Your adhkar will come up after each prayer.
+Zikirlerin her namazdan sonra gelecek.
+
+Your phone will go quiet at the masjid.
+Telefonun camide sessize geçecek.
+

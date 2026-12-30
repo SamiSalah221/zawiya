@@ -222,6 +222,7 @@ class GuardService : AccessibilityService(), LockView.Host {
     private fun doing(now: Long) {
         val feed = app in App.prefs.feeds
         if (!feed && app !in App.prefs.chats) return
+        if (!App.prefs.shows("ask")) return
         val l = Engine.live
         if (l != null && l.pkg == app && now - l.seenAt < 2 * 60_000) {
             l.seenAt = now

@@ -7374,3 +7374,529 @@ The Arabic written in your own letters, under it
 
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 الحرف المكرر مثل aa يُمد. والنقطة تحت الحرف تعني أن مخرجه أعمق في الفم. و ‘ و ’ وقفتان قصيرتان في الحلق.
+
+It uses notifications.
+يستخدم الإشعارات.
+
+It uses Accessibility.
+يستخدم تسهيلات الاستخدام.
+
+It uses your location all the time.
+يستخدم موقعك طوال الوقت.
+
+These go beside the five prayers, and they’re not one of the five.
+هذه بجانب الصلوات الخمس، وليست منها.
+
+Shows the five prayers and when each one starts.
+يعرض الصلوات الخمس ومتى تبدأ كل واحدة.
+
+Tap one if you prayed it and forgot to say.
+اضغط على صلاة إذا صليتها ونسيت أن تقول.
+
+It uses your location or your city.
+يستخدم موقعك أو مدينتك.
+
+Opens your phone when you get to your masjid.
+يفتح هاتفك عندما تصل إلى مسجدك.
+
+Save your masjid once.
+احفظ مسجدك مرة واحدة.
+
+Shows the travel way of praying when you’re far from home.
+يعرض طريقة صلاة المسافر عندما تكون بعيدًا عن بيتك.
+
+Scholars differ on parts of it, so ask yours.
+يختلف العلماء في بعض ذلك، فاسأل شيخك.
+
+It uses your location.
+يستخدم موقعك.
+
+Choose how firm Zawiya is at prayer time.
+اختر مدى صرامة زاوية وقت الصلاة.
+
+Your choice starts with the next prayer.
+يبدأ اختيارك مع الصلاة القادمة.
+
+Calls stay open when your phone is closed.
+المكالمات تبقى متاحة وهاتفك مقفل.
+
+Answer them as you always do.
+رد عليها كما تفعل دائمًا.
+
+Your way out, at the bottom of the closed screen.
+مخرجك، أسفل شاشة القفل.
+
+The wait grows each time in a day.
+يطول الانتظار في كل مرة خلال اليوم.
+
+Keeps which prayers you prayed.
+يحفظ الصلوات التي صليتها.
+
+It stays on your phone.
+يبقى على هاتفك.
+
+Closes your phone for 10 seconds, so you see what it does.
+يقفل هاتفك 10 ثوانٍ لترى ما يفعله.
+
+It opens by itself, and nothing counts.
+يفتح من نفسه، ولا يُحسب شيء.
+
+Says which app is your Quran, maps and clock, so those stay open.
+حدد تطبيق القرآن والخرائط والساعة لتبقى مفتوحة.
+
+Pick each one once.
+اختر كل واحد مرة.
+
+Apps that open even while your phone is closed.
+تطبيقات تفتح حتى وهاتفك مقفل.
+
+Keep the list short.
+أبقِ القائمة قصيرة.
+
+Turn this on for days you don’t pray, and nothing closes.
+شغّله في الأيام التي لا تصلين فيها، ولن يُقفل شيء.
+
+Turn it off when you pray again.
+أطفئه عندما تعودين إلى الصلاة.
+
+Tells you when each prayer starts.
+يخبرك عندما يبدأ وقت كل صلاة.
+
+It uses your phone’s usual sound until you pick an adhan.
+يستخدم صوت هاتفك المعتاد حتى تختار أذانًا.
+
+Lists what Zawiya still needs from your phone.
+يعرض ما لا يزال زاوية يحتاجه من هاتفك.
+
+Do them one at a time.
+أنجزها واحدة واحدة.
+
+Choose what’s easy to read.
+اختر ما يسهل عليك قراءته.
+
+The whole app changes.
+يتغير التطبيق كله.
+
+Makes the Arabic and its meaning larger.
+يكبّر العربية ومعناها.
+
+It changes right away.
+يتغير فورًا.
+
+Gets new versions of Zawiya.
+يحصل على الإصدارات الجديدة من زاوية.
+
+Allow it once, and later ones go in alone.
+اسمح بذلك مرة، وتُثبّت التالية وحدها.
+
+It uses the internet.
+يستخدم الإنترنت.
+
+Saves everything to a file, for a new phone.
+يحفظ كل شيء في ملف، لهاتف جديد.
+
+Pick where it goes, and keep it private.
+اختر أين يُحفظ، واجعله خاصًا.
+
+What Zawiya is, and what it can see.
+ما هو زاوية، وما الذي يراه.
+
+Read it any time.
+اقرأه متى شئت.
+
+Send an idea or a problem.
+أرسل فكرة أو مشكلة.
+
+It opens in your browser.
+يفتح في متصفحك.
+
+Puts your prayers and your day on one page.
+يجمع صلواتك ويومك في صفحة واحدة.
+
+It opens when you open Zawiya.
+تفتح عندما تفتح زاوية.
+
+Points toward the Kaaba.
+يشير إلى الكعبة.
+
+Lay your phone flat and turn until the Kaaba is at the top.
+ضع هاتفك مستويًا ودوّر حتى تصبح الكعبة في الأعلى.
+
+It uses the compass.
+يستخدم البوصلة.
+
+Makes Zawiya hard to switch off in a weak moment.
+يجعل إيقاف زاوية صعبًا في لحظة ضعف.
+
+Asking to turn it off takes 24 hours.
+طلب إيقافه يستغرق 24 ساعة.
+
+Keeps Reels, Shorts and sites you pick closed all day.
+يبقي الريلز والشورتس والمواقع التي تختارها مقفلة طوال اليوم.
+
+It backs you out when you open one.
+يعيدك للخلف عندما تفتح واحدًا.
+
+Closes your phone until you reach a place you promised to be.
+يقفل هاتفك حتى تصل إلى مكان وعدت أن تكون فيه.
+
+Save a place and pick the days.
+احفظ مكانًا واختر الأيام.
+
+Closes your phone while you work on one thing.
+يقفل هاتفك وأنت تعمل على شيء واحد.
+
+Calls and prayer still come first.
+المكالمات والصلاة تبقى أولًا.
+
+Shows the next prayer on your home screen.
+يعرض الصلاة القادمة على شاشتك الرئيسية.
+
+Hold your home screen, tap Widgets, and find Zawiya.
+اضغط مطولًا على الشاشة الرئيسية، ثم الأدوات، وابحث عن زاوية.
+
+Shows the duas and the time to iqamah at your masjid, and can silence your phone there.
+يعرض الأدعية والوقت حتى الإقامة في مسجدك، ويمكنه كتم هاتفك هناك.
+
+It shows the next time you arrive.
+يظهر في المرة القادمة التي تصل فيها.
+
+It can use Do Not Disturb.
+يمكنه استخدام عدم الإزعاج.
+
+Your phone goes dark and quiet while you set it down to pray.
+يظلم هاتفك ويصمت عندما تضعه لتصلي.
+
+Pick it up and it asks if you prayed.
+ارفعه وسيسألك إن كنت صليت.
+
+It uses motion, and a sticker if you have one.
+يستخدم الحركة، وملصقًا إن كان لديك.
+
+Changes your lights as a prayer’s time runs out.
+يغيّر أضواءك مع اقتراب نهاية وقت الصلاة.
+
+Connect it to your Home Assistant.
+اربطه بـ Home Assistant لديك.
+
+Counts down old prayers you missed, to pay them back slowly.
+يعدّ تنازليًا الصلوات الفائتة القديمة، لتقضيها على مهل.
+
+Put in an honest guess, and tick one whenever you pray it.
+ضع تقديرًا صادقًا، وأشّر على واحدة كلما صليتها.
+
+Asks now and then if you still have wudu.
+يسألك من حين لآخر إن كنت ما زلت على وضوء.
+
+Tap yes or no on the alert.
+اضغط نعم أو لا على التنبيه.
+
+Shows suhoor, iftar and Taraweeh on your day in Ramadan.
+يعرض السحور والإفطار والتراويح في يومك في رمضان.
+
+Check the times against your masjid.
+قارن الأوقات بمسجدك.
+
+Puts your classes and meetings on your day. Zawiya only reads them.
+يضع دروسك واجتماعاتك في يومك. زاوية يقرأها فقط.
+
+Pick which calendars.
+اختر التقويمات.
+
+It reads your calendar.
+يقرأ تقويمك.
+
+Checks a term’s classes against every prayer.
+يقارن دروس الفصل بكل صلاة.
+
+See the weeks that are tight.
+انظر الأسابيع المزدحمة.
+
+Asks what for when you open a scrolling or texting app.
+يسألك عن السبب عندما تفتح تطبيق تمرير أو مراسلة.
+
+See the list and take any off.
+انظر القائمة واحذف ما تشاء.
+
+Shows where your phone time went. Only you can see it.
+يعرض أين ذهب وقتك على الهاتف. لا يراه إلا أنت.
+
+It fills as you use your phone.
+يمتلئ كلما استخدمت هاتفك.
+
+A star for each day, so you see yourself being steady.
+نجمة لكل يوم، لترى ثباتك.
+
+Today’s star starts with your next prayer.
+تبدأ نجمة اليوم مع صلاتك القادمة.
+
+Words to say after prayer, morning and night, with counters and where each is from.
+أذكار بعد الصلاة وللصباح والمساء، مع عدّادات ومصدر كل واحد.
+
+Tap a card to count.
+اضغط بطاقة لتعدّ.
+
+Brings up the adhkar once you’ve prayed.
+يعرض الأذكار بعد أن تصلي.
+
+Tap Not now any time.
+اضغط ليس الآن متى شئت.
+
+One short dhikr now and then, with no sound.
+ذكر قصير بين حين وآخر، بلا صوت.
+
+The first one comes in a few hours.
+يأتي الأول بعد ساعات قليلة.
+
+Keeps the people you want to make dua for.
+يحفظ من تريد أن تدعو لهم.
+
+Their names show between the adhan and the iqamah.
+تظهر أسماؤهم بين الأذان والإقامة.
+
+Tick the ones you do.
+أشّر على ما تصليه.
+
+Tick them on your day when you pray them.
+أشّر عليها في يومك عندما تصليها.
+
+Scholars differ on witr, so ask yours.
+يختلف العلماء في الوتر، فاسأل شيخك.
+
+It shows in the morning.
+يظهر في الصباح.
+
+A prayer of your own in the last part of the night. It isn’t one of the five.
+صلاة خاصة بك في آخر الليل. ليست من الصلوات الخمس.
+
+It shows on your day, with an alarm if you want one.
+تظهر في يومك، مع منبه إن أردت.
+
+The night prayer of Ramadan. It isn’t one of the five.
+صلاة الليل في رمضان. ليست من الصلوات الخمس.
+
+It shows on your day in Ramadan.
+تظهر في يومك في رمضان.
+
+Marks the days of optional fasting.
+يحدد أيام صيام التطوع.
+
+They show on your day, with an alarm if you want one.
+تظهر في يومك، مع منبه إن أردت.
+
+Shows Friday’s extras, like ghusl, al-Kahf and salawat.
+يعرض سنن الجمعة، كالغسل وسورة الكهف والصلاة على النبي.
+
+They show on Fridays only.
+تظهر يوم الجمعة فقط.
+
+Small daily things with dots, for steadiness.
+أشياء يومية صغيرة بنقاط، للثبات.
+
+Pick one small thing and tick it when you do it.
+اختر شيئًا صغيرًا وأشّر عليه عندما تفعله.
+
+Keeps your page, your pace and your finish date.
+يحفظ صفحتك وسرعتك وتاريخ الختم.
+
+Tell Zawiya your page.
+أخبر زاوية بصفحتك.
+
+Surahs to turn to for how you feel.
+سور تلجأ إليها بحسب ما تشعر.
+
+Tap the closest feeling.
+اضغط أقرب شعور.
+
+Shows where each thing in Zawiya comes from.
+يعرض من أين جاء كل شيء في زاوية.
+
+Tap a topic.
+اضغط موضوعًا.
+
+Keeps one line from Friday’s khutbah, and brings it back once midweek.
+يحفظ سطرًا من خطبة الجمعة، ويعيده إليك مرة في منتصف الأسبوع.
+
+Write it after Friday prayer.
+اكتبه بعد صلاة الجمعة.
+
+Fits the things you need to do between your prayers.
+يرتّب ما عليك فعله بين صلواتك.
+
+Add one, and Zawiya finds a time clear of prayer.
+أضف شيئًا، وسيجد له زاوية وقتًا بعيدًا عن الصلاة.
+
+Brings in the tasks you share from Unload.
+يجلب المهام التي تشاركها من Unload.
+
+Share them to Zawiya.
+شاركها مع زاوية.
+
+Offers a small good thing when you have free time.
+يقترح شيئًا طيبًا صغيرًا في وقت فراغك.
+
+Saying not today is always fine.
+قول ليس اليوم مقبول دائمًا.
+
+Counts bedtime back from Fajr.
+يعدّ وقت النوم رجوعًا من الفجر.
+
+Say how long you sleep.
+قل كم تنام.
+
+Tells you when to leave for class or start something.
+يخبرك متى تخرج إلى الدرس أو تبدأ شيئًا.
+
+It comes as a notification.
+يأتي كإشعار.
+
+Sends today’s plan to another calendar.
+يرسل خطة اليوم إلى تقويم آخر.
+
+Save the file and open it there.
+احفظ الملف وافتحه هناك.
+
+Brings around what you memorized, so you don’t lose it.
+يعيد عليك ما حفظته حتى لا تنساه.
+
+Mark the parts you know.
+حدد الأجزاء التي تحفظها.
+
+Works out how much to read each day to finish by a date.
+يحسب كم تقرأ كل يوم لتختم بتاريخ معين.
+
+Pick the date.
+اختر التاريخ.
+
+One or two lines about your day, only on this phone.
+سطر أو سطران عن يومك، على هذا الهاتف فقط.
+
+Write them tonight.
+اكتبها الليلة.
+
+Times what you do, so your day gets honest.
+يقيس وقت ما تفعله، ليصبح يومك صادقًا.
+
+After five, your plan gets better.
+بعد خمسة، تتحسن خطتك.
+
+Level
+المستوى
+
+On now
+مفعّل الآن
+
+It walks you through wudu and the prayer, a little at a time.
+يمشي معك في الوضوء والصلاة، قليلًا قليلًا.
+
+Five prayers and a phone that closes for them. Nothing else.
+خمس صلوات وهاتف يُقفل من أجلها. لا شيء غير ذلك.
+
+The extra prayers, and what to say after each one.
+السنن الزائدة، وما تقوله بعد كل صلاة.
+
+Your tasks and classes too, fit around prayer.
+مهامك ودروسك أيضًا، مرتبة حول الصلاة.
+
+Before sunrise, 2 rakat
+قبل الشروق، ركعتان
+
+After noon, 4 rakat
+بعد الظهيرة، 4 ركعات
+
+Afternoon, 4 rakat
+العصر، 4 ركعات
+
+At sunset, 3 rakat
+عند الغروب، 3 ركعات
+
+At night, 4 rakat
+ليلًا، 4 ركعات
+
+Your prayers today
+صلواتك اليوم
+
+There are five. Zawiya walks you through each one.
+هي خمس. زاوية يمشي معك في كل واحدة.
+
+There are five.
+هي خمس.
+
+Next, {0}
+التالية، {0}
+
+Suhoor ends at {0}. Iftar is at {1}.
+ينتهي السحور في {0}. الإفطار في {1}.
+
+Your phone closes at {0}, for {1}.
+يُقفل هاتفك في {0}، من أجل {1}.
+
+Learn Al-Fatihah
+تعلّم الفاتحة
+
+The part you say in every prayer
+الجزء الذي تقوله في كل صلاة
+
+Walk me through a prayer
+علّمني الصلاة خطوة بخطوة
+
+Practice, nothing is counted
+تدريب، ولا يُحسب شيء
+
+How to make wudu
+كيف تتوضأ
+
+Washing before you pray
+الغسل قبل الصلاة
+
+Ten minutes, when you have them
+عشر دقائق، حين تتوفر لك
+
+Not picked yet
+لم تُختر بعد
+
+Pick what fits you
+اختر ما يناسبك
+
+Everything you use stays as it is. This only decides what else you see.
+كل ما تستخدمه يبقى كما هو. هذا يقرر فقط ما تراه غير ذلك.
+
+Keep going
+متابعة
+
+Done. You can change it any day.
+تم. يمكنك تغييره أي يوم.
+
+More in Zawiya
+المزيد في زاوية
+
+What’s out of the way for now
+ما هو مخفي الآن
+
+Turn one on and it stays, whatever your level.
+شغّل واحدًا فيبقى، مهما كان مستواك.
+
+{0} is in view now.
+{0} ظاهر الآن.
+
+One small step?
+خطوة صغيرة؟
+
+Where it comes from
+من أين جاء هذا
+
+Yes, let it rest
+نعم، دعه يرتاح
+
+Yes, add it
+نعم، أضفه
+
+That’s fine. It won’t ask again for a long while.
+لا بأس. لن يسألك مرة أخرى لفترة طويلة.
+
+Your adhkar will come up after each prayer.
+ستظهر أذكارك بعد كل صلاة.
+
+Your phone will go quiet at the masjid.
+سيصمت هاتفك في المسجد.
+

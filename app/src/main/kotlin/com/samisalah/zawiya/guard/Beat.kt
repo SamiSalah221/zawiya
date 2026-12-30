@@ -129,11 +129,11 @@ object Beat {
         val times = ArrayList<Long>()
         Engine.around(now).filter { recs[it.key]?.doneAt == null }.map { it.opensAt(lead) }.filter { it > now }.minOrNull()?.let(times::add)
         times += reportAt(now).let { if (it > now) it else it + 24 * 60 * MIN }
-        if (App.prefs.wuduOn) times += wuduAt(now)
+        if (Levelled.wudu) times += wuduAt(now)
         Engine.around(now).map { it.adhan }.filter { it > now }.minOrNull()?.let(times::add)
         if (App.prefs.before > 0) Engine.around(now).filter { it.prayer.id != "fajr" }.map { it.adhan - App.prefs.before * MIN }.filter { it > now }.minOrNull()?.let(times::add)
         Engine.dues(now).flatMap { listOf(it.leave, it.e) }.filter { it > now }.minOrNull()?.let(times::add)
-        if (App.prefs.nudges) nudge(now).map { it.s }.filter { it > now }.minOrNull()?.let(times::add)
+        if (Levelled.nudges) nudge(now).map { it.s }.filter { it > now }.minOrNull()?.let(times::add)
         for (t in listOf(App.prefs.focusUntil, App.prefs.scrollUntil)) if (t > now) times += t
         Closing.next(now)?.let(times::add)
         Stand.ends?.let { if (it > now) times += it }
@@ -201,17 +201,17 @@ object Beat {
         OtherMasjid.beat(c, now)
         // Fajr is left out, since he may be asleep
         if (calls && App.prefs.before > 0) Engine.around(now).firstOrNull { it.prayer.id != "fajr" && now >= it.adhan - App.prefs.before * MIN - MIN / 2 && now < it.adhan && App.store.prayers(it.date.toString())[it.key]?.doneAt == null }?.let {
-            if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (App.prefs.wuduOn && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
+            if (App.prefs.once("${it.key} before")) Notes.before(c, t("{0} is at {1}", it.label, Engine.hm(it.adhan)), if (Levelled.wudu && !App.prefs.wudu) "A good time to finish up and make wudu." else "A good time to finish up.")
         }
-        if (App.prefs.nudges && Engine.lock(now) == null) nudge(now).filter { now >= it.s - MIN && now < it.s + 5 * MIN }.forEach { e ->
+        if (Levelled.nudges && Engine.lock(now) == null) nudge(now).filter { now >= it.s - MIN && now < it.s + 5 * MIN }.forEach { e ->
             if (App.prefs.once("$day nudge ${e.kind} ${e.title}")) Notes.day(c, e.title, if (e.kind == Block.TASK) t("This is its time, {0} minutes.", (e.e - e.s) / MIN) else if (e.kind == Block.EVENT) t("Starts at {0}.", Engine.hm(e.s)) else t("So you’re there by {0}.", Engine.hm(e.e)), e.task?.id)
         }
         Calendars.refresh(); MasjidTimes.look(); MasjidTimes.tell(c)
         Updates.check(c); Updates.glance(c)
         NextWidget.update(c)
-        if (App.prefs.wuduOn && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }
-        if (now >= windAt(now) && now < windAt(now) + 60 * MIN && App.prefs.once("$day wind")) Notes.wind(c, Engine.hm(windAt(now) + 30 * MIN))
-        if (now >= reportAt(now) && App.prefs.once("$day report")) Notes.report(c)
+        if (Levelled.wudu && !Engine.resting && now >= wuduAt(now)) { App.prefs.wuduAt = now; Notes.wudu(c, App.prefs.wudu) }
+        if (App.prefs.shows("sleep") && now >= windAt(now) && now < windAt(now) + 60 * MIN && App.prefs.once("$day wind")) Notes.wind(c, Engine.hm(windAt(now) + 30 * MIN))
+        if (App.prefs.shows("report") && now >= reportAt(now) && App.prefs.once("$day report")) Notes.report(c)
         Heart.run(c, now)
         AfterPrayer.run(c, now)
 

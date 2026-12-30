@@ -18,12 +18,17 @@ internal class MomentPage(private val a: MainActivity) {
 
     /** The last rows of Worship in Add-ons. */
     fun worship(box: LinearLayout): Unit = with(a) {
-        val p = App.prefs; fun line() = box.put(rule(ink), 0, FILL, dp(1))
-        line(); box.put(duas.item(44))
-        if (p.fridayOn || p.khutbahs.isNotEmpty()) { line(); box.put(item("What stayed with you", "One line from each khutbah, back again midweek", ink, DoorIcon(this, R.drawable.ic_pen, POINTS[5].second, INK, 44)) { open("khutbah") }) }
+        val p = App.prefs
+        val from = box.childCount
+        fun line() { if (box.childCount > from) box.put(rule(ink), 0, FILL, dp(1)) }
+        if (p.shows("duas")) { line(); box.put(duas.item(44)) }
+        if (p.shows("khutbah") && (p.fridayOn || p.khutbahs.isNotEmpty())) { line(); box.put(item("What stayed with you", "One line from each khutbah, back again midweek", ink, DoorIcon(this, R.drawable.ic_pen, POINTS[5].second, INK, 44)) { open("khutbah") }) }
+        if (!p.shows("dhikr")) return@with
         line(); box.put(switch("Dhikr through the day", "One short dhikr at a time, without a sound. Never near a prayer or during a class", p.momentsOn) { on ->
-            Heart.moments(on, this); draw(true)
-            if (on && !has(Manifest.permission.POST_NOTIFICATIONS)) allow(3, Manifest.permission.POST_NOTIFICATIONS) else if (on && p.placed) sheets.say(first())
+            turn("dhikr", on) {
+                Heart.moments(on, this); draw(true)
+                if (on && !has(Manifest.permission.POST_NOTIFICATIONS)) allow(3, Manifest.permission.POST_NOTIFICATIONS) else if (on && p.placed) sheets.say(first())
+            }
         })
         if (p.momentsOn) box.put(col {
             put(small("One every", ink)); put(pills(Moments.EVERY, p.momentsEvery, { t("{0} h", it) }) { p.momentsEvery = it; Beat.schedule(this@with); draw(true) }, 6)

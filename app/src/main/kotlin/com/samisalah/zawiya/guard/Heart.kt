@@ -54,14 +54,14 @@ object Heart {
 
     fun asks(now: Long = App.now()): Boolean = quietly {
         val d = Engine.currentDay(now)
-        App.prefs.fridayOn && Khutbah.friday(d) == d && Engine.slots(d)[1].let { Khutbah.asks(d, now, it, App.store.prayers(d.toString())[it.key], App.prefs.khutbahs, App.prefs.khutbahSkip) }
+        Levelled.khutbah && Khutbah.friday(d) == d && Engine.slots(d)[1].let { Khutbah.asks(d, now, it, App.store.prayers(d.toString())[it.key], App.prefs.khutbahs, App.prefs.khutbahSkip) }
     } ?: false
 
-    fun back(now: Long = App.now()): Kept? = quietly { val all = App.prefs.khutbahs; if (!App.prefs.fridayOn || all.isEmpty()) null else Engine.currentDay(now).let { Khutbah.back(it, now, Engine.slots(it), all) } }
+    fun back(now: Long = App.now()): Kept? = quietly { val all = App.prefs.khutbahs; if (!Levelled.khutbah || all.isEmpty()) null else Engine.currentDay(now).let { Khutbah.back(it, now, Engine.slots(it), all) } }
 
     /** When the reminder is due, for whoever turned it on. Null once it was sent, or when Friday's line was already answered. */
     private fun tell(now: Long): Span? {
-        val p = App.prefs; if (!p.khutbahTell || !p.fridayOn) return null
+        val p = App.prefs; if (!p.khutbahTell || !Levelled.khutbah) return null
         val d = Engine.currentDay(now); val f = Khutbah.friday(d)
         if (p.khutbahTold == f.toString() || p.khutbahs.none { it.friday == f && it.back.isEmpty() }) return null
         return Khutbah.tells(d, Engine.slots(d), Moments.day(Engine.shape(d)).e)?.takeIf { now < it.e }

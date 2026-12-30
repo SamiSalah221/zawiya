@@ -8065,3 +8065,529 @@ El árabe escrito con tus letras, debajo
 
 A doubled vowel, like aa, is held longer. A dot under a letter means say it deeper in the mouth. ‘ and ’ are small catches in the throat.
 Una vocal doble, como aa, se alarga. La h siempre suena y la j es más fuerte, desde la garganta. Un punto bajo una letra pide decirla más atrás en la boca. ‘ y ’ son pequeños cortes en la garganta.
+
+It uses notifications.
+Usa las notificaciones.
+
+It uses Accessibility.
+Usa Accesibilidad.
+
+It uses your location all the time.
+Usa tu ubicación todo el tiempo.
+
+These go beside the five prayers, and they’re not one of the five.
+Van junto a las cinco oraciones y no son parte de las cinco.
+
+Shows the five prayers and when each one starts.
+Muestra las cinco oraciones y cuándo empieza cada una.
+
+Tap one if you prayed it and forgot to say.
+Toca una si la rezaste y olvidaste decirlo.
+
+It uses your location or your city.
+Usa tu ubicación o tu ciudad.
+
+Opens your phone when you get to your masjid.
+Abre tu teléfono cuando llegas a tu mezquita.
+
+Save your masjid once.
+Guarda tu mezquita una vez.
+
+Shows the travel way of praying when you’re far from home.
+Muestra cómo rezar de viaje cuando estás lejos de casa.
+
+Scholars differ on parts of it, so ask yours.
+Los sabios difieren en parte, así que pregunta al tuyo.
+
+It uses your location.
+Usa tu ubicación.
+
+Choose how firm Zawiya is at prayer time.
+Elige cuán firme es Zawiya a la hora de rezar.
+
+Your choice starts with the next prayer.
+Tu elección empieza con la próxima oración.
+
+Calls stay open when your phone is closed.
+Las llamadas siguen abiertas con el teléfono cerrado.
+
+Answer them as you always do.
+Contesta como siempre.
+
+Your way out, at the bottom of the closed screen.
+Tu salida, abajo en la pantalla cerrada.
+
+The wait grows each time in a day.
+La espera crece cada vez en el día.
+
+Keeps which prayers you prayed.
+Guarda qué oraciones rezaste.
+
+It stays on your phone.
+Se queda en tu teléfono.
+
+Closes your phone for 10 seconds, so you see what it does.
+Cierra tu teléfono 10 segundos para que veas lo que hace.
+
+It opens by itself, and nothing counts.
+Se abre solo y nada cuenta.
+
+Says which app is your Quran, maps and clock, so those stay open.
+Indica cuál es tu app de Quran, mapas y reloj para que sigan abiertas.
+
+Pick each one once.
+Elige cada una una vez.
+
+Apps that open even while your phone is closed.
+Apps que se abren aun con el teléfono cerrado.
+
+Keep the list short.
+Que la lista sea corta.
+
+Turn this on for days you don’t pray, and nothing closes.
+Actívalo en los días en que no rezas y nada se cerrará.
+
+Turn it off when you pray again.
+Desactívalo cuando vuelvas a rezar.
+
+Tells you when each prayer starts.
+Te avisa cuando empieza cada oración.
+
+It uses your phone’s usual sound until you pick an adhan.
+Usa el sonido normal del teléfono hasta que elijas un adhan.
+
+Lists what Zawiya still needs from your phone.
+Muestra lo que Zawiya aún necesita de tu teléfono.
+
+Do them one at a time.
+Hazlas una por una.
+
+Choose what’s easy to read.
+Elige lo que te resulte fácil de leer.
+
+The whole app changes.
+Cambia toda la app.
+
+Makes the Arabic and its meaning larger.
+Agranda el árabe y su significado.
+
+It changes right away.
+Cambia al momento.
+
+Gets new versions of Zawiya.
+Obtiene las nuevas versiones de Zawiya.
+
+Allow it once, and later ones go in alone.
+Permítelo una vez y las siguientes se instalan solas.
+
+It uses the internet.
+Usa internet.
+
+Saves everything to a file, for a new phone.
+Guarda todo en un archivo para un teléfono nuevo.
+
+Pick where it goes, and keep it private.
+Elige dónde va y guárdalo en privado.
+
+What Zawiya is, and what it can see.
+Qué es Zawiya y qué puede ver.
+
+Read it any time.
+Léelo cuando quieras.
+
+Send an idea or a problem.
+Envía una idea o un problema.
+
+It opens in your browser.
+Se abre en tu navegador.
+
+Puts your prayers and your day on one page.
+Pone tus oraciones y tu día en una sola página.
+
+It opens when you open Zawiya.
+Se abre al abrir Zawiya.
+
+Points toward the Kaaba.
+Apunta hacia la Kaaba.
+
+Lay your phone flat and turn until the Kaaba is at the top.
+Pon el teléfono plano y gira hasta que la Kaaba quede arriba.
+
+It uses the compass.
+Usa la brújula.
+
+Makes Zawiya hard to switch off in a weak moment.
+Hace difícil apagar Zawiya en un momento de debilidad.
+
+Asking to turn it off takes 24 hours.
+Pedir que se apague tarda 24 horas.
+
+Keeps Reels, Shorts and sites you pick closed all day.
+Mantiene cerrados todo el día Reels, Shorts y los sitios que elijas.
+
+It backs you out when you open one.
+Te saca cuando abres uno.
+
+Closes your phone until you reach a place you promised to be.
+Cierra tu teléfono hasta que llegas a un lugar donde prometiste estar.
+
+Save a place and pick the days.
+Guarda un lugar y elige los días.
+
+Closes your phone while you work on one thing.
+Cierra tu teléfono mientras trabajas en una sola cosa.
+
+Calls and prayer still come first.
+Las llamadas y la oración siguen primero.
+
+Shows the next prayer on your home screen.
+Muestra la próxima oración en tu pantalla de inicio.
+
+Hold your home screen, tap Widgets, and find Zawiya.
+Mantén pulsada la pantalla de inicio, toca Widgets y busca Zawiya.
+
+Shows the duas and the time to iqamah at your masjid, and can silence your phone there.
+Muestra las duas y el tiempo hasta el iqamah en tu mezquita, y puede silenciar tu teléfono allí.
+
+It shows the next time you arrive.
+Aparece la próxima vez que llegues.
+
+It can use Do Not Disturb.
+Puede usar No molestar.
+
+Your phone goes dark and quiet while you set it down to pray.
+Tu teléfono se oscurece y calla mientras lo dejas para rezar.
+
+Pick it up and it asks if you prayed.
+Al levantarlo te pregunta si rezaste.
+
+It uses motion, and a sticker if you have one.
+Usa el movimiento, y una pegatina si tienes una.
+
+Changes your lights as a prayer’s time runs out.
+Cambia tus luces cuando se acaba el tiempo de una oración.
+
+Connect it to your Home Assistant.
+Conéctalo a tu Home Assistant.
+
+Counts down old prayers you missed, to pay them back slowly.
+Va descontando las oraciones antiguas que perdiste, para recuperarlas poco a poco.
+
+Put in an honest guess, and tick one whenever you pray it.
+Pon una estimación honesta y marca una cada vez que la reces.
+
+Asks now and then if you still have wudu.
+Te pregunta de vez en cuando si aún tienes wudu.
+
+Tap yes or no on the alert.
+Toca sí o no en el aviso.
+
+Shows suhoor, iftar and Taraweeh on your day in Ramadan.
+Muestra el suhur, el iftar y el Taraweeh en tu día en Ramadán.
+
+Check the times against your masjid.
+Compara las horas con tu mezquita.
+
+Puts your classes and meetings on your day. Zawiya only reads them.
+Pone tus clases y reuniones en tu día. Zawiya solo las lee.
+
+Pick which calendars.
+Elige qué calendarios.
+
+It reads your calendar.
+Lee tu calendario.
+
+Checks a term’s classes against every prayer.
+Revisa las clases de un periodo frente a cada oración.
+
+See the weeks that are tight.
+Mira las semanas apretadas.
+
+Asks what for when you open a scrolling or texting app.
+Te pregunta para qué al abrir una app de scroll o de mensajes.
+
+See the list and take any off.
+Mira la lista y quita las que quieras.
+
+Shows where your phone time went. Only you can see it.
+Muestra en qué se fue tu tiempo de teléfono. Solo tú lo ves.
+
+It fills as you use your phone.
+Se llena mientras usas el teléfono.
+
+A star for each day, so you see yourself being steady.
+Una estrella por cada día, para que veas tu constancia.
+
+Today’s star starts with your next prayer.
+La estrella de hoy empieza con tu próxima oración.
+
+Words to say after prayer, morning and night, with counters and where each is from.
+Palabras para después de rezar, por la mañana y la noche, con contadores y la fuente de cada una.
+
+Tap a card to count.
+Toca una tarjeta para contar.
+
+Brings up the adhkar once you’ve prayed.
+Te muestra los adhkar después de rezar.
+
+Tap Not now any time.
+Toca Ahora no cuando quieras.
+
+One short dhikr now and then, with no sound.
+Un dhikr corto de vez en cuando, sin sonido.
+
+The first one comes in a few hours.
+El primero llega en unas horas.
+
+Keeps the people you want to make dua for.
+Guarda a las personas por quienes quieres hacer dua.
+
+Their names show between the adhan and the iqamah.
+Sus nombres aparecen entre el adhan y el iqamah.
+
+Tick the ones you do.
+Marca las que reces.
+
+Tick them on your day when you pray them.
+Márcalas en tu día cuando las reces.
+
+Scholars differ on witr, so ask yours.
+Los sabios difieren sobre el witr, así que pregunta al tuyo.
+
+It shows in the morning.
+Aparece por la mañana.
+
+A prayer of your own in the last part of the night. It isn’t one of the five.
+Una oración tuya en la última parte de la noche. No es de las cinco.
+
+It shows on your day, with an alarm if you want one.
+Aparece en tu día, con alarma si quieres.
+
+The night prayer of Ramadan. It isn’t one of the five.
+La oración nocturna de Ramadán. No es de las cinco.
+
+It shows on your day in Ramadan.
+Aparece en tu día en Ramadán.
+
+Marks the days of optional fasting.
+Marca los días de ayuno voluntario.
+
+They show on your day, with an alarm if you want one.
+Aparecen en tu día, con alarma si quieres.
+
+Shows Friday’s extras, like ghusl, al-Kahf and salawat.
+Muestra los extras del viernes, como el ghusl, al-Kahf y las bendiciones al Profeta.
+
+They show on Fridays only.
+Solo aparecen los viernes.
+
+Small daily things with dots, for steadiness.
+Pequeñas cosas diarias con puntos, para la constancia.
+
+Pick one small thing and tick it when you do it.
+Elige una cosa pequeña y márcala cuando la hagas.
+
+Keeps your page, your pace and your finish date.
+Guarda tu página, tu ritmo y tu fecha de fin.
+
+Tell Zawiya your page.
+Dile a Zawiya tu página.
+
+Surahs to turn to for how you feel.
+Suras a las que acudir según cómo te sientas.
+
+Tap the closest feeling.
+Toca el sentimiento más cercano.
+
+Shows where each thing in Zawiya comes from.
+Muestra de dónde viene cada cosa de Zawiya.
+
+Tap a topic.
+Toca un tema.
+
+Keeps one line from Friday’s khutbah, and brings it back once midweek.
+Guarda una línea de la jutba del viernes y te la trae una vez a media semana.
+
+Write it after Friday prayer.
+Escríbela después de la oración del viernes.
+
+Fits the things you need to do between your prayers.
+Coloca lo que tienes que hacer entre tus oraciones.
+
+Add one, and Zawiya finds a time clear of prayer.
+Añade algo y Zawiya busca un hueco lejos de la oración.
+
+Brings in the tasks you share from Unload.
+Trae las tareas que compartes desde Unload.
+
+Share them to Zawiya.
+Compártelas con Zawiya.
+
+Offers a small good thing when you have free time.
+Ofrece algo bueno y pequeño cuando tienes tiempo libre.
+
+Saying not today is always fine.
+Decir hoy no siempre está bien.
+
+Counts bedtime back from Fajr.
+Cuenta la hora de dormir hacia atrás desde el Fajr.
+
+Say how long you sleep.
+Di cuánto duermes.
+
+Tells you when to leave for class or start something.
+Te dice cuándo salir a clase o empezar algo.
+
+It comes as a notification.
+Llega como notificación.
+
+Sends today’s plan to another calendar.
+Envía el plan de hoy a otro calendario.
+
+Save the file and open it there.
+Guarda el archivo y ábrelo allí.
+
+Brings around what you memorized, so you don’t lose it.
+Trae de vuelta lo que memorizaste, para que no lo pierdas.
+
+Mark the parts you know.
+Marca las partes que sabes.
+
+Works out how much to read each day to finish by a date.
+Calcula cuánto leer cada día para terminar en una fecha.
+
+Pick the date.
+Elige la fecha.
+
+One or two lines about your day, only on this phone.
+Una o dos líneas sobre tu día, solo en este teléfono.
+
+Write them tonight.
+Escríbelas esta noche.
+
+Times what you do, so your day gets honest.
+Mide lo que haces, para que tu día sea honesto.
+
+After five, your plan gets better.
+Tras cinco, tu plan mejora.
+
+Level
+Nivel
+
+On now
+Activo ahora
+
+It walks you through wudu and the prayer, a little at a time.
+Te guía por el wudu y la oración, poco a poco.
+
+Five prayers and a phone that closes for them. Nothing else.
+Cinco oraciones y un teléfono que se cierra por ellas. Nada más.
+
+The extra prayers, and what to say after each one.
+Las oraciones extra y qué decir después de cada una.
+
+Your tasks and classes too, fit around prayer.
+Tus tareas y clases también, acomodadas alrededor de la oración.
+
+Before sunrise, 2 rakat
+Antes del amanecer, 2 rakat
+
+After noon, 4 rakat
+Después del mediodía, 4 rakat
+
+Afternoon, 4 rakat
+Por la tarde, 4 rakat
+
+At sunset, 3 rakat
+Al atardecer, 3 rakat
+
+At night, 4 rakat
+De noche, 4 rakat
+
+Your prayers today
+Tus oraciones de hoy
+
+There are five. Zawiya walks you through each one.
+Son cinco. Zawiya te guía por cada una.
+
+There are five.
+Son cinco.
+
+Next, {0}
+Siguiente, {0}
+
+Suhoor ends at {0}. Iftar is at {1}.
+El suhur termina a las {0}. El iftar es a las {1}.
+
+Your phone closes at {0}, for {1}.
+Tu teléfono se cierra a las {0}, para {1}.
+
+Learn Al-Fatihah
+Aprende Al-Fatihah
+
+The part you say in every prayer
+La parte que dices en cada oración
+
+Walk me through a prayer
+Acompáñame en una oración
+
+Practice, nothing is counted
+Práctica, nada cuenta
+
+How to make wudu
+Cómo hacer wudu
+
+Washing before you pray
+Lavarse antes de rezar
+
+Ten minutes, when you have them
+Diez minutos, cuando los tengas
+
+Not picked yet
+Aún sin elegir
+
+Pick what fits you
+Elige lo que te va
+
+Everything you use stays as it is. This only decides what else you see.
+Todo lo que usas se queda como está. Esto solo decide qué más ves.
+
+Keep going
+Continuar
+
+Done. You can change it any day.
+Hecho. Puedes cambiarlo cualquier día.
+
+More in Zawiya
+Más en Zawiya
+
+What’s out of the way for now
+Lo que queda apartado por ahora
+
+Turn one on and it stays, whatever your level.
+Activa una y se queda, sea cual sea tu nivel.
+
+{0} is in view now.
+{0} ya está a la vista.
+
+One small step?
+¿Un pequeño paso?
+
+Where it comes from
+De dónde viene
+
+Yes, let it rest
+Sí, que descanse
+
+Yes, add it
+Sí, añadir
+
+That’s fine. It won’t ask again for a long while.
+Está bien. No volverá a preguntar en mucho tiempo.
+
+Your adhkar will come up after each prayer.
+Tus adhkar aparecerán después de cada oración.
+
+Your phone will go quiet at the masjid.
+Tu teléfono se silenciará en la mezquita.
+
