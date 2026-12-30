@@ -10008,8 +10008,8 @@ To look for new versions on GitHub, to read your masjid’s iqamah times and the
 Open by itself after {0}?
 بعد از {0} خودش باز شود؟
 
-At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
-وقت نماز، گوشی‌ات قفل می‌ماند تا نمازت را بخوانی. تا وقتی یاد می‌گیری، می‌تواند خودش باز شود. هر روزی خواستی از صفحه‌ی گوشی چطور قفل می‌شود عوضش کن.
+At prayer time your phone stays closed until you’ve prayed. It can open by itself instead. You can change it any day under How the phone closes.
+وقت نماز، گوشی‌ات قفل می‌ماند تا نمازت را بخوانی. به‌جایش می‌تواند خودش باز شود. هر روزی خواستی از صفحه‌ی «گوشی چطور قفل می‌شود» عوضش کن.
 
 Yes, open by itself
 بله، خودش باز شود

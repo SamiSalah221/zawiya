@@ -13,6 +13,8 @@ object Recite {
 
     /** A time well in the future means the clock can't be trusted about it, so that goes too. */
     fun gone(saved: Long, now: Long): Boolean = saved > now + SLACK || now - saved >= KEEP
+    /** Goes along when another one is [gone]: less than an hour is left. */
+    fun goes(saved: Long, now: Long): Boolean = gone(saved, now) || now - saved >= KEEP - HOUR
     fun old(saved: Long, now: Long): Boolean = gone(saved, now) || now - saved >= OLD
 
     /**

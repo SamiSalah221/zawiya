@@ -9988,8 +9988,8 @@ Para buscar versiones nuevas en GitHub, leer los horarios de iqamah de tu mezqui
 Open by itself after {0}?
 ¿Que se abra por sí solo después de {0}?
 
-At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
-A la hora de rezar tu teléfono queda cerrado hasta que hayas rezado. Mientras aprendes, puede abrirse por sí solo. Puedes cambiarlo cualquier día en Cómo se cierra el teléfono.
+At prayer time your phone stays closed until you’ve prayed. It can open by itself instead. You can change it any day under How the phone closes.
+A la hora de rezar tu teléfono queda cerrado hasta que hayas rezado. En vez de eso, puede abrirse por sí solo. Puedes cambiarlo cualquier día en “Cómo se cierra el teléfono”.
 
 Yes, open by itself
 Sí, que se abra por sí solo

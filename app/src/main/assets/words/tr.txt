@@ -9985,8 +9985,8 @@ GitHub’da yeni sürüm aramak, caminin kamet saatlerini ve eklediğin takvim b
 Open by itself after {0}?
 {0} sonra kendiliğinden açılsın mı?
 
-At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
-Namaz vaktinde telefonun, namazını kılana kadar kilitli kalır. Öğrenirken bunun yerine kendiliğinden açılabilir. İstediğin gün Telefon nasıl kilitlensin sayfasından değiştirebilirsin.
+At prayer time your phone stays closed until you’ve prayed. It can open by itself instead. You can change it any day under How the phone closes.
+Namaz vaktinde telefonun, namazını kılana kadar kilitli kalır. Bunun yerine kendiliğinden açılabilir. İstediğin gün “Telefon nasıl kilitlensin” sayfasından değiştirebilirsin.
 
 Yes, open by itself
 Evet, kendiliğinden açılsın

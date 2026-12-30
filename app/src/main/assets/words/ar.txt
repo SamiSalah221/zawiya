@@ -9039,8 +9039,8 @@ To look for new versions on GitHub, to read your masjid’s iqamah times and the
 Open by itself after {0}?
 هل يُفتح تلقائيًا بعد {0}؟
 
-At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.
-وقت الصلاة يبقى هاتفك مقفلًا حتى تصلي. وأثناء تعلمك يمكن أن يُفتح تلقائيًا بدلًا من ذلك. يمكنك تغييره أي يوم من صفحة كيف يُقفل الهاتف.
+At prayer time your phone stays closed until you’ve prayed. It can open by itself instead. You can change it any day under How the phone closes.
+وقت الصلاة يبقى هاتفك مقفلًا حتى تصلي. ويمكن أن يُفتح تلقائيًا بدلًا من ذلك. يمكنك تغييره أي يوم من صفحة «كيف يُقفل الهاتف».
 
 Yes, open by itself
 نعم، يُفتح تلقائيًا

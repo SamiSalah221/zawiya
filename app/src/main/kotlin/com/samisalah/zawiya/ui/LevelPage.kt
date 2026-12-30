@@ -216,25 +216,26 @@ internal class LevelPage(private val a: MainActivity) {
         }, 18)
         page.put(android.view.View(this), 0, FILL, 0, 1f)
         page.put(button("Keep going", ink, true) {
-            choice = null; val was = p.level; LevelStart.pick(this, on); back()
+            choice = null; LevelStart.pick(this, on); back()
             if (first) open("picked")
-            if (!softer(was, on) && !first) s.say("Done. You can change it any day.")
+            if (!softer() && !first) s.say("Done. You can change it any day.")
         }, 22)
         if (first) page.put(link("Not now", ink) { choice = null; back() }, 6, WRAP)
     }
 
     /**
      * Someone who was here before and is learning to pray now is asked once whether the phone may open by itself, the way it does for
-     * people who start out new. Only a yes changes anything. Whether it asked.
+     * people who start out new. Only a yes changes anything. When it can't be asked now, their day asks the next time it's opened. Whether it asked.
      */
-    private fun softer(was: Int, on: Stage): Boolean {
-        if (on != Stage.NEW || was == Stage.NEW.n || p.softAsked || Closing.style != Style.FULL || Engine.lock() != null) return false
+    fun softer(): Boolean {
+        if (p.level != Stage.NEW.n || p.softAsked || Closing.style != Style.FULL || !Closing.enabled(a) || Engine.lock() != null) return false
         // strict mode would turn a yes down, so there's nothing to ask
         if (!Closes.may(p.strict, Closing.how(), Closing.how().copy(style = Style.GENTLE, minutes = Closes.USUAL))) return false
         p.softAsked = true
-        s.ask(t("Open by itself after {0}?", Reports.plural(Closes.USUAL, "minute")), "At prayer time your phone stays closed until you’ve prayed. While you learn, it can open by itself instead. You can change it any day under How the phone closes.",
+        s.ask(t("Open by itself after {0}?", Reports.plural(Closes.USUAL, "minute")), "At prayer time your phone stays closed until you’ve prayed. It can open by itself instead. You can change it any day under How the phone closes.",
             "Yes, open by itself", "Keep it as it is") {
-            s.say(if (Closing.set(Style.GENTLE, Closes.USUAL) == Closing.Said.NEXT) "It starts with the next prayer." else "Done. You can change it any day.")
+            val said = Closing.set(Style.GENTLE, Closes.USUAL); a.draw(true)
+            s.say(if (said == Closing.Said.NEXT) "It starts with the next prayer." else "Done. You can change it any day.")
         }
         return true
     }

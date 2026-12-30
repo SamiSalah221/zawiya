@@ -1,5 +1,6 @@
 import android.content.Context
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.HOUR
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Recite
 import com.samisalah.zawiya.core.Voices
@@ -170,10 +171,11 @@ class RecitationTest : Phone() {
     }
 
     @Test fun aWeekOldIsDeletedWithNoInternet() {
-        Pretend.save(listOf("001001.mp3"), App.now() - 7 * day); Pretend.save(listOf("001002.mp3"), App.now() - Recite.KEEP + 60_000)
+        Pretend.save(listOf("001001.mp3"), App.now() - 7 * day); Pretend.save(listOf("001002.mp3"), App.now() - Recite.KEEP + 2 * HOUR)
+        Pretend.save(listOf("001004.mp3", "001005.mp3"), App.now() - Recite.KEEP + 5_000)
         Pretend.save(listOf("001003.mp3"), App.now() + day)
-        Beat.run(App.app); assertEquals("the old one and the one from the future", listOf("001002.mp3"), saved())
-        assertEquals("and the alarm knows when the next one goes", App.now() + 60_000, Recitation.ends(App.now()))
+        Beat.run(App.app); assertEquals("the old one, those seconds behind it, and the one from the future", listOf("001002.mp3"), saved())
+        assertEquals("and the alarm knows when the next one goes", App.now() + 2 * HOUR, Recitation.ends(App.now()))
     }
 
     @Test fun onlyAGoodFileCanBePlayed() {

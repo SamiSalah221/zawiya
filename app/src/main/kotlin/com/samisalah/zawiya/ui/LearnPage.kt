@@ -3,6 +3,7 @@ package com.samisalah.zawiya.ui
 import android.view.View
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Recite
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Surah
@@ -189,7 +190,7 @@ internal class LearnPage(private val a: MainActivity) {
             verse(v, 26f)
             Voices.line(s.n, v.ayah)?.takeIf { Recitation.ready(listOf(it)) }?.let { file ->
                 val name = "one ${v.id}"
-                page.put(link(if (Voice.playing == name) "Stop" else "Listen", ink) { toggle(name, listOf(file), 1, false) }, 2, WRAP)
+                page.put(link(if (Voice.playing == name) "Stop" else "Listen", ink) { toggle(name, listOf(file), 1) }, 2, WRAP)
             }
         }
         if (left > 0) {
@@ -217,7 +218,7 @@ internal class LearnPage(private val a: MainActivity) {
             return
         }
         val n = if (times) App.prefs.learnTimes else 1
-        page.put(a.button(if (Voice.playing == name) "Stop" else says, ink, false) { toggle(name, files, n, times) }, 22)
+        page.put(a.button(if (Voice.playing == name) "Stop" else says, ink, false) { toggle(name, files, n) }, 22)
         if (times) page.put(a.pills(listOf(1, 3, 5), n, { Reports.plural(it, "time") }) { App.prefs.learnTimes = it; Voice.stop(); a.draw(true) }, 10)
     }
 
@@ -227,7 +228,8 @@ internal class LearnPage(private val a: MainActivity) {
         page.put(a.button("Stop", ink, false) { Recitation.stop() }, 10)
     }
 
-    private fun wrong() { App.prefs.reciteSaid.takeIf { it.isNotEmpty() }?.let { page.put(a.small(it, ink), 10) } }
+    /** What went wrong with the last try, for half a day and then no more. */
+    private fun wrong() { App.prefs.reciteSaid.takeIf { it.isNotEmpty() && App.now() - App.prefs.reciteTried < Recite.APART }?.let { page.put(a.small(it, ink), 10) } }
 
     /** What it is, where it comes from and what they see, before anything is downloaded. */
     private fun offer() = a.sheets.show {
@@ -239,12 +241,12 @@ internal class LearnPage(private val a: MainActivity) {
         put(a.button("Not now", Night, false) { a.sheets.close() }, 10)
     }
 
-    private fun toggle(name: String, files: List<String>, times: Int, wait: Boolean) {
+    private fun toggle(name: String, files: List<String>, times: Int) {
         if (Voice.playing == name) Voice.stop()
         else {
             // told when it ends, so the button says Listen again. Not once the app is in the back
             val on = a.top
-            if (!Voice.play(a, name, on, files, times, wait) { if (!a.isDestroyed && a.top == on) a.draw(true) }) a.sheets.say("Can’t play it right now.")
+            if (!Voice.play(a, name, on, files, times, true) { if (!a.isDestroyed && a.top == on) a.draw(true) }) a.sheets.say("Can’t play it right now.")
         }
         a.draw(true)
     }

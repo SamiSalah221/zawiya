@@ -19,6 +19,7 @@ fun reciteRules(root: File) {
     eq(Recite.gone(now - Recite.KEEP + 1, now) to Recite.gone(now - Recite.KEEP, now), false to true, "gone a little before 7 days")
     eq(Recite.KEEP + Recite.SLACK, 7 * day, "so even one dated ahead never gets to 7 days")
     eq(Recite.gone(now + 10 * MIN, now) to Recite.gone(now + 10 * MIN + 1, now), false to true, "and when it says it's from the future, by more than a clock is set back")
+    eq(Recite.goes(now - Recite.KEEP + HOUR + 1, now) to Recite.goes(now - Recite.KEEP + HOUR, now), false to true, "and the last hour goes along with it")
     eq(Recite.old(now - 5 * day + 1, now) to Recite.old(now - 5 * day, now), false to true, "fetched again from 5 days")
 
     fun again(have: Boolean = true, played: Long = now - day, stale: Boolean = true, unmetered: Boolean = true, tried: Long = now - 12 * HOUR) = Recite.again(have, played, stale, unmetered, tried, now)

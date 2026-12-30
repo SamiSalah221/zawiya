@@ -139,7 +139,8 @@ class MainActivity : Activity() {
     private fun askLevel() {
         val p = App.prefs; val now = App.now()
         // where they are comes first: without it there are no prayer times at all
-        if (p.hadBefore != true || p.level != 0 || setup.up || !p.placed) return
+        if (p.hadBefore != true || setup.up || !p.placed) return
+        if (p.level != 0) { if (!isFinishing && !isDestroyed && rooms.isEmpty() && tab == DAY && !sheets.showing) levels.softer(); return }
         // the slots around now, only worked out while there's still something to ask
         val closed = Engine.lock() != null
         val busy = runCatching { DayLevels.busy(Engine.around(now), App.store.prayers(Engine.date(now).minusDays(1).toString()), now) }.getOrDefault(true)

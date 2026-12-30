@@ -1,2 +1,2 @@
-A name stays while you type it when Zawiya asks who you are texting.
-If your last version was older than 0.5.2, this also fixes the adhan not coming.
+A test of what comes next: a new setup, four levels, a guide to the prayer, short surahs to learn, and Farsi.
+Everything you had is still here.

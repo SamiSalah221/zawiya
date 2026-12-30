@@ -2,6 +2,7 @@ package com.samisalah.zawiya.guard
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.util.Log
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Recite
@@ -29,7 +30,11 @@ object Recitation {
     /** Only tests replace these three. */
     internal var files: Map<String, Voices.Recording> = Voices.all
     internal var fetch: (String, Int) -> ByteArray = ::web
-    internal var metered: (Context) -> Boolean = { c -> c.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered ?: true }
+    /** Anything but Wi-Fi counts as metered, and so does Wi-Fi the phone was told is limited. */
+    internal var metered: (Context) -> Boolean = { c ->
+        val m = c.getSystemService(ConnectivityManager::class.java); val n = m?.getNetworkCapabilities(m.activeNetwork)
+        n == null || !n.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || !n.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+    }
 
     private class Pass(@Volatile var auto: Boolean, val want: List<String>) {
         @Volatile var stopped = false
@@ -76,8 +81,13 @@ object Recitation {
         return f
     }
 
-    /** Deletes what may not stay. Needs no internet. */
+    /**
+     * Deletes what may not stay. Needs no internet. The files of one download come seconds apart, so once the first has to go the rest of
+     * its hour goes with it, and one alarm is enough for all of them.
+     */
     fun sweep() {
+        val now = App.now(); val saved = dir().listFiles().orEmpty().filter { !it.name.endsWith(".part") }
+        if (saved.any { Recite.gone(it.lastModified(), now) }) saved.filter { Recite.goes(it.lastModified(), now) }.forEach { it.delete() }
         for (f in dir().listFiles().orEmpty()) {
             if (!f.name.endsWith(".part")) kept(f.name) else if (pass == null) f.delete()
         }
@@ -181,6 +191,8 @@ object Recitation {
     /** One request. A redirect isn't followed, and nothing longer than [most] bytes is taken. */
     internal fun read(h: HttpURLConnection, most: Int): ByteArray = try {
         h.connectTimeout = 15_000; h.readTimeout = 30_000; h.instanceFollowRedirects = false
+        // Android's own would name the phone's model
+        h.setRequestProperty("User-Agent", "Zawiya")
         val code = h.responseCode
         if (code != 200) error("answered $code")
         val b = h.inputStream.use { it.readNBytes(most + 1) }

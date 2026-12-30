@@ -1,5 +1,26 @@
 # What changed
 
+## 0.5.9, a test version, December 30, 2026
+
+For trying what comes in 0.6.0. Phones don't pick this one up by themselves.
+
+**Starting out**
+- **A new setup,** one step at a time, with the reason for each one. Nothing closes until you finish it.
+- **Four levels:** new to Islam, just pray on time, prayers with sunnah and adhkar, or the full day. Whatever you already use stays, and the rest waits under More in Zawiya.
+- Every part of Zawiya says what it does before you turn it on.
+
+**Learning to pray**
+- **The prayer guide** walks you through wudu and every motion and word of the prayer, and shows less as you learn. No scholar has read it yet, and it says so.
+- **Al-Fatihah and ten short surahs,** a line at a time. The recitation is by Mahmoud Khalil Al-Hussary, downloaded from the Quran Foundation when you ask. No copy stays on the phone for 7 days or more.
+- **How to say the Arabic,** written under it, in English, Turkish and Spanish.
+
+**Around the prayer**
+- **What the Prophet ﷺ recited,** by prayer, only where a hadith says so.
+- **"I’m already at a masjid,"** when you pray somewhere other than your own. It offers to save the place afterward.
+- One small suggestion at a time, with its reason. Nothing changes without a yes.
+
+**Farsi,** next to the other five languages. No native reader has checked it yet.
+
 ## 0.5.3, December 29, 2026
 
 - **A name stays while you type it.** "Who are you texting?" could start over every few seconds and empty the box. Now it asks once.
