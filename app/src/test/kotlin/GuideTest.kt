@@ -241,6 +241,9 @@ class GuideTest : Phone() {
         return l
     }
 
+    /** Puts the closed screen in a window, since a view outside one keeps what it was told to do later. */
+    private fun window(l: View) { Robolectric.buildActivity(android.app.Activity::class.java).setup().get().setContentView(l); settle(); lay(l) }
+
     private fun hold(l: View) {
         val b = find(l) { it is HoldButton && "I have prayed" in it.contentDescription } ?: error("no button to hold in ${texts(l)}")
         fun draw() = l.draw(Canvas(Bitmap.createBitmap(screen.widthPixels, screen.heightPixels, Bitmap.Config.ARGB_8888)))
@@ -253,7 +256,7 @@ class GuideTest : Phone() {
         val l = asked(); save(l, "guide_did_you_pray")
         assertTrue("nobody new is asked to swear", texts(l).any { "I have prayed Asr" in it } && texts(l).none { "Wallahi" in it })
         assertNull(done)
-        hold(l); assertNotNull(done); assertNull(Walk.closed); assertNull(Engine.lock())
+        window(l); hold(l); assertNotNull("it’s logged", done); assertNull(Walk.closed); assertNull(Engine.lock())
     }
 
     @Test fun nothingElseLogs() {
@@ -266,7 +269,7 @@ class GuideTest : Phone() {
     }
 
     @Test fun theButtonComesWhenTheTimeDoes() {
-        val l = closed(); val g = guide(l)
+        val l = closed(); window(l); val g = guide(l)
         g.run.at = g.run.moves.lastIndex; g.run.end = End.PRAYED; g.draw(); lay(l)
         assertNull(find(l) { it is HoldButton })
         at("2026-12-29T15:20"); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(10)); lay(l)
