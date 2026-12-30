@@ -152,7 +152,7 @@ internal class AppsPage(private val a: MainActivity) {
     private fun calendars(): Unit = with(a) {
         val p = App.prefs; head("Calendars", "Classes, meetings and deadlines go on your day, and everything else is fit around them. Zawiya only reads them.")
         section("On this phone", "Anything your phone’s calendar shows, like Google or your school account.")
-        if (!Calendars.allowed(this)) page.put(button("Let Zawiya see them", ink, true) { allow(4, Manifest.permission.READ_CALENDAR) }, 12)
+        if (!Calendars.allowed(this)) page.put(button("Let Zawiya see them", ink, true) { firstCalendar { allow(4, Manifest.permission.READ_CALENDAR) } }, 12)
         else {
             val all = Calendars.phone(this); if (all.isEmpty()) page.put(small("There are none on this phone yet.", ink), 10)
             all.groupBy { it.account }.forEach { (acc, l) -> page.put(label(acc, 14f, ink.gold, MEDIUM), 16); l.forEach { x -> page.put(switch(x.name, null, x.on) { Calendars.turn(x.id, it); Engine.tripsChanged() }) } }
@@ -162,7 +162,7 @@ internal class AppsPage(private val a: MainActivity) {
             put(switch(l.name, if (l.error.isNotEmpty()) t("{0}. Showing the last copy", l.error) else t("Updated {0}", dayAnd(l.at)), l.on) { Calendars.turn(l, it); Engine.tripsChanged() }, 0, 0, WRAP, 1f)
             put(row { gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Remove {0}", l.name); background = press(); setOnClickListener { s.ask(t("Remove {0}?", l.name), "Its events leave your day. The calendar itself isn’t touched.", "Remove") { Calendars.remove(l); draw(true) } }; put(icon(R.drawable.ic_close, ink.soft, 20), 0, dp(20), dp(20)) }, 6, dp(48), dp(48))
         }, 6) }
-        page.put(button("Paste a link", ink, p.links.isEmpty()) { paste() }, 14)
+        page.put(button("Paste a link", ink, p.links.isEmpty()) { firstCalendar { paste() } }, 14)
         if (p.links.isNotEmpty()) page.put(link("Refresh them now", ink) { s.say("Refreshing"); Calendars.refresh(true) { x -> s.say(x); draw(true) } }, 6, WRAP)
         page.put(link("Where do I find my link?", ink) { s.show {
             put(title("Finding your link", ink, 22f), 18)
@@ -174,6 +174,8 @@ internal class AppsPage(private val a: MainActivity) {
         section("Getting to class"); page.put(pills(listOf(5, 10, 15, 20, 30), p.leaveMin, { t("{0} min", it) }) { p.leaveMin = it; Engine.tripsChanged(); Beat.schedule(this); draw(true) }, 10); page.put(small("Kept free before anything that has a place.", ink), 8)
         val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link(t("{0} cleared from your calendar", Reports.plural(gone.size, "thing")), ink) { open("clean") }, 14, WRAP)
     }
+
+    private fun firstCalendar(go: () -> Unit) = a.turn("calendars", true, App.prefs.links.isNotEmpty() || Calendars.allowed(a), go)
 
     private fun paste() {
         val had = a.pasted()?.trim()?.takeIf { Regex("^(webcals?|https?)://\\S+$").matches(it) } ?: ""; val f = a.field(had, "https://… or webcal://…").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI }

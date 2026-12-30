@@ -22,6 +22,7 @@ import com.samisalah.zawiya.core.Arrive
 import com.samisalah.zawiya.core.Adhans
 import com.samisalah.zawiya.core.Dhikr
 import com.samisalah.zawiya.core.Gate
+import com.samisalah.zawiya.core.Hijri
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Prayer
@@ -88,7 +89,7 @@ object AtMasjid {
     internal fun seen(c: Context, f: Arrive.Fix, mark: Boolean) {
         val now = App.now(); val n = near(now); val wasIn = p.atIn; val before = p.visit; metres = f.metres
         if (f.inside) p.atIn = true else if (f.outside) p.atIn = false
-        if (on || visit?.on(now) == true) when (val s = Arrive.step(now, f, visit, wasIn, n, n != null && n.slot.prayer == Prayer.ISHA && Engine.kind(n.slot.date).ramadan)) {
+        if (on || visit?.on(now) == true) when (val s = Arrive.step(now, f, visit, wasIn, n, n != null && n.slot.prayer == Prayer.ISHA && Hijri.of(n.slot.date, p.hijriShift).ramadan)) {
             is Arrive.Step.Came -> { save(s.v); if (s.v.came) MasjidNotes.here(c, s.v, name(s.v), true) }
             is Arrive.Step.Stayed -> { save(s.v); if (s.v.came) MasjidNotes.here(c, s.v, name(s.v), false) }
             is Arrive.Step.Still -> save(s.v)

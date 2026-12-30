@@ -7915,3 +7915,15 @@ After you pray, it asks once if you want to save it.
 Already at a masjid
 أنا في مسجد
 
+That’s it
+تمّ
+
+Go to today
+اذهب إلى اليوم
+
+One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
+شيء واحد لم تستخدمه قط صار بعيدًا عن طريقك. تجده في «المزيد في زاوية» أسفل يومك إن أردته.
+
+{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
+{0} لم تستخدمها قط صارت بعيدة عن طريقك. تجدها في «المزيد في زاوية» أسفل يومك إن أردتها.
+

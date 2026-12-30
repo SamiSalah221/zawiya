@@ -29,6 +29,7 @@ import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
+import com.samisalah.zawiya.guard.LevelStart
 import com.samisalah.zawiya.guard.Levelled
 import com.samisalah.zawiya.guard.MasjidNotes
 import com.samisalah.zawiya.guard.Where
@@ -57,13 +58,13 @@ internal class MasjidPage(private val a: MainActivity) {
             }
             if (!p.quietOn && !p.quietAsked) page.put(card(ink) {
                 put(label("Let your phone go quiet by itself?", 18f, ink.text, BOLD)); put(small("It turns on Do Not Disturb when you arrive. When you leave, the sound comes back the way it was.", ink), 4)
-                put(button("Yes, go quiet there", ink, true) { quietly(true) }, 16); put(button("Not now", ink, false) { p.quietAsked = true; draw(true) }, 10)
+                put(button("Yes, go quiet there", ink, true) { LevelStart.onlyAtMasjid(); turn("atmasjid", true) { quietly(true) } }, 16); put(button("Not now", ink, false) { p.quietAsked = true; draw(true) }, 10)
             }, 20)
         }
         box {
-            put(switch("Silence my phone", "Do Not Disturb when you arrive, and the sound back when you leave", p.quietOn) { on -> turn("atmasjid", on) { quietly(on) } }); line()
-            put(switch("The duas", "For going in and for going out", p.duasOn) { on -> turn("atmasjid", on) { p.duasOn = on; Beat.schedule(this@with) } }); line()
-            put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn) { on -> turn("atmasjid", on) { p.countOn = on; Beat.schedule(this@with) } })
+            put(switch("Silence my phone", "Do Not Disturb when you arrive, and the sound back when you leave", p.quietOn) { on -> LevelStart.onlyAtMasjid(); turn("atmasjid", on) { quietly(on) } }); line()
+            put(switch("The duas", "For going in and for going out", p.duasOn && p.shows("atmasjid")) { on -> LevelStart.onlyAtMasjid("duas"); turn("atmasjid", on) { p.duasOn = on; Beat.schedule(this@with) } }); line()
+            put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn && p.shows("atmasjid")) { on -> LevelStart.onlyAtMasjid("count"); turn("atmasjid", on) { p.countOn = on; Beat.schedule(this@with) } })
         }
         if (p.quietOn && !AtMasjid.allowed(this)) page.put(button("Allow Do Not Disturb", ink, true, "Android hasn’t let Zawiya use it yet") { allowQuiet() }, 14)
         page.put(small("If your phone can’t tell that you left, the sound still comes back by itself, after 90 minutes at the most. It’s two hours for Jumu’ah, and two and a half for Isha in Ramadan.", ink), 14)

@@ -8607,3 +8607,15 @@ Namazdan sonra kaydetmek isteyip istemediğini bir kez sorar.
 Already at a masjid
 Zaten camideyim
 
+That’s it
+Bu kadar
+
+Go to today
+Bugüne git
+
+One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
+Hiç kullanmadığın bir şey artık önünde durmuyor. İstersen gününün altındaki “Zawiya’da daha fazlası” bölümünde.
+
+{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
+Hiç kullanmadığın {0} artık önünde durmuyor. İstersen gününün altındaki “Zawiya’da daha fazlası” bölümünde.
+

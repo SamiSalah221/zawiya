@@ -29,7 +29,7 @@ internal class TaskSheets(private val a: MainActivity) {
     fun add() = s.list("Add", rows = listOf(
         Sheets.Row("Something to do", "Goes in the first space that fits", R.drawable.ic_check, c(3)) { edit(null) },
         Sheets.Row("Somewhere to be", "The gym, a visit. The phone can stay closed until you’re there", R.drawable.ic_maps, c(4)) { a.places.lockIn(null) },
-        Sheets.Row("Work on one thing now", "Closes the phone while you do it", R.drawable.ic_focus, c(5)) { focus() },
+        Sheets.Row("Work on one thing now", "Closes the phone while you do it", R.drawable.ic_focus, c(5)) { firstFocus { focus() } },
         Sheets.Row("Quran pages", pages(), R.drawable.ic_quran, c(1)) { a.go(MainActivity.ZAWIYA); a.open("quran") },
         Sheets.Row("A daily habit", "Small and steady", R.drawable.ic_adhkar, c(0)) { a.go(MainActivity.ZAWIYA); a.open("habits") },
         Sheets.Row("Someone to make dua for", "They come up between the adhan and the iqamah", R.drawable.ic_heart, c(2)) { a.duas.edit(null) },
@@ -73,7 +73,7 @@ internal class TaskSheets(private val a: MainActivity) {
 
     fun open(e: Entry?, t: Task) = s.list(t.title, listOfNotNull(e?.let { t("{0} to {1}.", Engine.hm(it.s), Engine.hm(it.e)) }, e?.why?.ifEmpty { null }, if (t.began > 0) t("Started at {0}.", Engine.hm(t.began)) else null).joinToString(" "), listOfNotNull(
         Sheets.Row("Done", "You finished it", R.drawable.ic_check, c(3)) { tick(t) },
-        if (!t.doing) Sheets.Row("Start, and close the phone", t("Opens again in {0}, or when it’s done", Reports.dur(t.estimate() * 60)), R.drawable.ic_focus, c(5)) { Engine.focus(t, t.title, t.estimate()); a.draw(true); if (!GuardService.running) s.say("Started. The phone only closes once the prayer lock is on.") } else null,
+        if (!t.doing) Sheets.Row("Start, and close the phone", t("Opens again in {0}, or when it’s done", Reports.dur(t.estimate() * 60)), R.drawable.ic_focus, c(5)) { firstFocus { Engine.focus(t, t.title, t.estimate()); a.draw(true); if (!GuardService.running) s.say("Started. The phone only closes once the prayer lock is on.") } } else null,
         if (!t.doing) Sheets.Row("Start with the phone open", "Times it, so the plan learns how long things take you", R.drawable.ic_clock, c(4)) { Engine.begin(t); a.draw(true) }
         else Sheets.Row("Stop for now", "Keeps it on your day", R.drawable.ic_clock, c(4)) { App.store.putTask(t.copy(doing = false, began = 0)); if (App.prefs.focusTask == t.id) Engine.stopFocus(); a.draw(true) },
         Sheets.Row("Clear it", "Already done, not real, or not needed. Something else takes its place", R.drawable.ic_broom, c(6)) { clear(t) },
@@ -100,6 +100,8 @@ internal class TaskSheets(private val a: MainActivity) {
     fun leave(t: Task, w: Why) { val said = Engine.leave(t, w); a.draw(true); s.say(said, "Undo") { App.store.unfinishTask(t.id); a.draw(true) } }
 
     // ---- focus ----
+
+    private fun firstFocus(go: () -> Unit) = a.turn("focus", true, App.prefs.focusUntil != 0L, go)
 
     private fun focus() {
         var mins = 25; val name = a.field("", "What are you working on?")

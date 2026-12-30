@@ -19,7 +19,7 @@ fun dayLevelRules() {
     val had = DayLevels.had(stored, setOf("witr", "kahf"), setOf("task", "qada", "reflection", "session"), true)
     val on = listOf("friday", "khutbah", "ramadan", "sunnah", "s-fajr2", "s-dhuhr", "s-maghrib2", "s-isha2", "witr", "duha", "night", "fasting", "taraweeh",
         "wudu", "ask", "report", "adhkar", "after", "atmasjid", "sleep", "open-time", "habits", "quran", "dhikr", "duas", "stand", "closed", "lights", "strict",
-        "tasks", "makeups", "lookback", "calendars")
+        "tasks", "makeups", "lookback", "calendars", "nights", "library", "hearts")
     eq(on.filter { it !in had }, emptyList(), "everything that was on is found")
     eq(on.filter { !DayLevels.shows(it, 2, had) }, emptyList(), "and every bit of it is still in view at level 2")
     for (l in 1..4) eq(on.filter { !DayLevels.shows(it, l, had) }, emptyList(), "nothing lost at level $l")
@@ -62,4 +62,30 @@ fun dayLevelRules() {
     val facts = Facts(today, late, Stage.ON_TIME, Levels.shown(Stage.ON_TIME))
     eq(Offers.next(facts, Memory())?.change is Change.Remind, true, "the rules would offer a reminder")
     eq(Offers.next(facts, DayLevels.noReminders(Memory(), today))?.change is Change.Remind, false, "which isn't built, so it never shows")
+
+    // a yes is only offered when it can be taken up as things are
+    fun offered(sunnahOn: Boolean = true, adhkar: String = "zawiya", on: Set<String> = emptySet()): List<String> {
+        val good = (1..14).map { PastDay(today.minusDays(it.toLong()), Prayer.entries.associateWith { "mosque" }) }
+        val shown = Levels.shown(Stage.ON_TIME, on); val f = Facts(today, good, Stage.ON_TIME, shown)
+        val m = DayLevels.barred(Memory(), today, sunnahOn, adhkar, shown)
+        return Offers.candidates(f, m).filter { o -> m.answers[o.id] == null }.map { it.id }
+    }
+    eq(offered().filter { it in listOf("add:s-fajr2", "add:witr") }, listOf("add:s-fajr2", "add:witr"), "sunnahs while they're on")
+    eq(offered(sunnahOn = false).filter { id -> Levels.get(id.removePrefix("add:"))?.needs?.contains("sunnah") == true }, emptyList(), "and none while they're off")
+    eq("add:adhkar-am" in offered(), true, "morning adhkar"); eq(offered(adhkar = "none").filter { it == "add:adhkar-am" || it == "add:after" }, emptyList(), "not with no adhkar picked")
+    eq("add:after" in offered(), false, "after prayer would bring the others along"); eq("add:after" in offered(on = setOf("adhkar")), true, "unless they're in view already")
+
+    // when the phone will close, asked of the lock's own rule
+    val m = 60_000L
+    val asr = Slot(today, Prayer.ASR, t, listOf(t + 20 * m), t + 3 * h)
+    val dhuhr = Slot(today, Prayer.DHUHR, t - 3 * h, listOf(t - 3 * h + 20 * m), t)
+    fun closes(recs: Map<String, Rec> = emptyMap(), next: Slot = asr, style: Style = Style.FULL, shut: Map<String, Long> = emptyMap(), now: Long = t - h, all: List<Slot> = listOf(next)): Long? =
+        DayLevels.closesAt(now, next, all, recs, Rules(), 0L, How(style, 10, shut))?.let { (it - t) / m }
+    fun plan(p: Plan) = mapOf(asr.key to Rec(p))
+    eq(closes(), -20L, "it asks when it's time to leave"); eq(closes(plan(Plan.MASJID)), -20L, "going"); eq(closes(plan(Plan.HOME)), 0L, "at home it closes at the adhan")
+    eq(closes(next = asr.copy(iqamahs = emptyList())), 0L, "no masjid"); eq(closes(style = Style.GENTLE), 0L, "gentle only asks before the adhan"); eq(closes(plan(Plan.MASJID), style = Style.GENTLE), -20L, "gentle, going")
+    eq(closes(style = Style.REMIND), null, "only reminding"); eq(closes(shut = mapOf(asr.key to Closes.LET)), null, "let go"); eq(closes(mapOf(asr.key to Rec(doneAt = 1, how = "home"))), null, "prayed")
+    eq(closes(mapOf(dhuhr.key to Rec(Plan.LATER)), next = dhuhr, now = t - 4 * h, all = listOf(dhuhr, asr)), null, "joining it with the next one")
+    val road = asr.copy(iqamahs = emptyList())
+    eq(closes(mapOf(dhuhr.key to Rec(Plan.LATER)), next = road, all = listOf(dhuhr, road)), null, "travelling, it closes for the one joined into it, not for this one")
 }

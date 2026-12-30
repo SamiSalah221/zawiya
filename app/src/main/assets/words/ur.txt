@@ -8607,3 +8607,15 @@ After you pray, it asks once if you want to save it.
 Already at a masjid
 پہلے ہی مسجد میں
 
+That’s it
+بس اتنا ہی
+
+Go to today
+آج پر جائیں
+
+One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
+ایک چیز جو آپ نے کبھی استعمال نہیں کی، راستے سے ہٹا دی گئی ہے۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملے گی۔
+
+{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
+{0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملیں گی۔
+

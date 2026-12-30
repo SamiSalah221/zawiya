@@ -7,8 +7,6 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Change
 import com.samisalah.zawiya.core.DayShape
-import com.samisalah.zawiya.core.MIN
-import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Rec
 import com.samisalah.zawiya.core.Slot
@@ -24,6 +22,7 @@ import com.samisalah.zawiya.core.Offers
 import com.samisalah.zawiya.core.Stage
 import com.samisalah.zawiya.core.Texts
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Calendars
@@ -39,11 +38,15 @@ import java.time.LocalDate
  * The one place that turns a part of Zawiya on or off for someone. The first time it's turned on it says what it does and waits for a
  * yes. Whatever they touched stays in view at every level. With no level picked it simply does what was asked.
  */
-internal fun MainActivity.turn(id: String, on: Boolean, apply: () -> Unit) {
+internal fun MainActivity.turn(id: String, on: Boolean, uses: Boolean = false, apply: () -> Unit) {
     val p = App.prefs
-    fun keep() { if (p.level != 0) { p.opened = p.opened + DayLevels.opens(id); p.explained = p.explained + id } }
+    fun see() { if (p.level != 0) p.opened = p.opened + DayLevels.opens(id) }
+    fun keep() { see(); if (p.level != 0) p.explained = p.explained + id }
     val x = Explains.of(id)
-    if (p.level == 0 || !on || id in p.explained || x == null) { keep(); apply(); return }
+    // [uses] is someone who has it already, so there's nothing to tell them
+    if (p.level == 0 || !on || uses || id in p.explained || x == null) { keep(); apply(); return }
+    // no panel over a closed phone. It says what it does the next time
+    if (Engine.lock() != null) { see(); apply(); return }
     // so the switch behind shows how things really are until they say yes
     draw(true)
     sheets.show {
@@ -123,8 +126,7 @@ internal class LevelPage(private val a: MainActivity) {
                 // what it is, until there's something to say about how it went
                 val sub = when {
                     r.how != null || Engine.resting || x.adhan < p.startedAt -> dayPage.state(x)
-                    !first -> ""
-                    x.jumuah || Engine.travelling -> dayPage.state(x)
+                    !first || x.jumuah || Engine.travelling -> dayPage.state(x)
                     else -> rakats.getValue(x.prayer)
                 }
                 val mark = if (x.key == present?.key) t("Next, {0}", Engine.hm(x.adhan)) else Engine.hm(x.adhan)
@@ -149,10 +151,11 @@ internal class LevelPage(private val a: MainActivity) {
 
     /** When the phone closes next, or nothing if it isn't going to. */
     private fun closes(now: Long, next: Slot): String? {
-        if (Engine.resting || Closing.reminds) return null
-        val r = App.store.prayers(next.date.toString())[next.key]
-        val at = if (r?.plan == Plan.MASJID && next.iqamahs.isNotEmpty()) (r.iqamah ?: next.iqamahs.first()) - p.rules.leadMin * MIN else next.adhan
-        return if (at <= now) null else t("Your phone closes at {0}, for {1}.", Engine.hm(at), next.label)
+        if (!GuardService.running || Engine.resting || !p.placed) return null
+        val recs = App.store.prayers(Engine.date(now).minusDays(2).toString())
+        // the emergency exit holds it open for a while, whatever the time says
+        val at = DayLevels.closesAt(now, next, Engine.around(now), recs, p.rules, p.startedAt, Closing.how())?.takeIf { it >= p.exitUntil } ?: return null
+        return t("Your phone closes at {0}, for {1}.", Engine.hm(at), next.label)
     }
 
     /** The first lessons. A row shows only once its page is there. */
@@ -168,7 +171,7 @@ internal class LevelPage(private val a: MainActivity) {
     }
 
     fun room(name: String): Boolean {
-        when (name) { "pick-level" -> pick(true); "level" -> pick(false); "more" -> more(); else -> return false }
+        when (name) { "pick-level" -> pick(true); "level" -> pick(false); "picked" -> picked(); "more" -> more(); else -> return false }
         return true
     }
 
@@ -188,8 +191,19 @@ internal class LevelPage(private val a: MainActivity) {
             }
         }, 18)
         page.put(android.view.View(this), 0, FILL, 0, 1f)
-        page.put(button("Keep going", ink, true) { choice = null; LevelStart.pick(this, on); back(); s.say("Done. You can change it any day.") }, 22)
+        page.put(button("Keep going", ink, true) { choice = null; LevelStart.pick(this, on); back(); if (first) open("picked") else s.say("Done. You can change it any day.") }, 22)
         if (first) page.put(link("Not now", ink) { choice = null; back() }, 6, WRAP)
+    }
+
+    /** After the one screen for whoever was here before: where they are now, and where the rest went. */
+    private fun picked(): Unit = with(a) {
+        page.put(title("That’s it", ink, 28f))
+        page.put(label((Stage.of(p.level) ?: Stage.FULL).label, 19f, ink.gold, BOLD), 16)
+        val n = DayLevels.more(p.level, p.opened, p.unloadAt != 0L).size
+        if (n > 0) page.put(body(if (n == 1) t("One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.")
+            else t("{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.", Reports.plural(n, "thing")), ink), 10)
+        page.put(android.view.View(this), 0, FILL, 0, 1f)
+        page.put(button("Go to today", ink, true) { go(MainActivity.DAY) }, 22)
     }
 
     /** The quiet row under the day and the two pages, for whatever their level leaves out. */
@@ -221,7 +235,7 @@ internal class LevelPage(private val a: MainActivity) {
             "makeups" -> p.makeUps = true
             "nudges" -> p.nudges = true
             "open-time" -> if (p.suggestMax == 0) p.suggestMax = 3
-            "atmasjid" -> { p.duasOn = true; p.countOn = true }
+            "atmasjid" -> { p.duasOn = true; p.countOn = true }  // asked for as a whole part
             "adhkar" -> adhkar()
             "after" -> { adhkar(); p.afterOn = true }
             "dhikr" -> { Heart.moments(true, this); if (!has(Manifest.permission.POST_NOTIFICATIONS)) allow(3, Manifest.permission.POST_NOTIFICATIONS) }
@@ -242,16 +256,17 @@ internal class LevelPage(private val a: MainActivity) {
         val stage = Stage.of(p.level) ?: return null
         val today = Engine.currentDay(); val habits = p.minimums.map { Habit(it.id, it.title, it.friday) }
         val opened = p.opened
-        fun key() = "$today ${stage.n} ${opened.sorted()} ${p.offers} ${habits.map { it.id }} ${p.quietOn}"
+        fun key() = "$today ${stage.n} ${opened.sorted()} ${p.offers} ${habits.map { it.id }} ${p.quietOn} ${p.sunnahOn} ${p.adhkar}"
         found?.let { if (it.first == key()) return it.second }
         val was = Memory.parse(p.offers); val m = was.noted(habits, today)
         if (m != was) p.offers = m.pack()
         val from = today.minusDays(45).toString()
+        val shown = Levels.shown(stage, opened)
         val facts = Facts(
-            today, DayLevels.past(App.store.prayers(from), App.store.keptSince(from), today), stage, Levels.shown(stage, opened), habits,
+            today, DayLevels.past(App.store.prayers(from), App.store.keptSince(from), today), stage, shown, habits,
             resting = Engine.resting, travelling = Engine.travelling, ramadan = Engine.kind(today).ramadan, quiet = p.quietOn || p.quietAsked,
         )
-        val o = Offers.next(facts, DayLevels.noReminders(m, today))
+        val o = Offers.next(facts, DayLevels.barred(m, today, p.sunnahOn, p.adhkar, shown))
         found = key() to o
         return o
     }
@@ -271,22 +286,36 @@ internal class LevelPage(private val a: MainActivity) {
                 put(link("Where it comes from", ink) { s.show { put(title(name, ink, 22f), 18); put(col { saying(words, ink) }, 16); put(button("Close", ink, false) { s.close() }, 20) } }, 2, WRAP)
             }
             val yes = when (o.change) { is Change.RestHabit -> "Yes, let it rest"; Change.Quiet -> "Yes, go quiet there"; else -> "Yes, add it" }
-            put(button(yes, ink, true) { accept(o) }, 12)
+            put(button(yes, ink, true) {
+                if (o.change != Change.Quiet) accept(o) else {
+                    // the same explanation as the switch on its page, and nothing else starts with it
+                    val undo = before(); LevelStart.onlyAtMasjid(); turn("atmasjid", true) { accept(o, undo) }
+                }
+            }, 12)
             put(button("Not now", ink, false) { p.offers = Memory.parse(p.offers).no(o.id, Engine.currentDay()).pack(); draw(true); s.say("That’s fine. It won’t ask again for a long while.") }, 10)
         }, 14)
     }
 
-    /** Does exactly what the card said, and keeps what was there for the undo. */
-    private fun accept(o: Offer): Unit = with(a) {
+    /** How things are now, as a way back. */
+    private fun before(): () -> Unit {
         val opened = p.opened; val explained = p.explained; val offers = p.offers; val habits = p.minimums; val from = p.minimumsFrom
-        val sunnah = p.sunnahOn; val after = p.afterOn; val adhkar = p.adhkar; val quiet = p.quietOn; val asked = p.quietAsked
-        p.offers = Memory.parse(offers).yes(o.id, Engine.currentDay()).pack()
+        val sunnah = p.sunnahOn; val after = p.afterOn; val quiet = p.quietOn; val asked = p.quietAsked; val duas = p.duasOn; val count = p.countOn
+        return {
+            p.opened = opened; p.explained = explained; p.offers = offers; p.minimums = habits; p.minimumsFrom = from
+            p.sunnahOn = sunnah; p.afterOn = after; p.duasOn = duas; p.countOn = count
+            if (p.quietOn != quiet) AtMasjid.quietly(a, quiet)
+            p.quietAsked = asked
+        }
+    }
+
+    /** Does exactly what the card said, and keeps what was there for the undo. */
+    private fun accept(o: Offer, undo: () -> Unit = before()): Unit = with(a) {
+        p.offers = Memory.parse(p.offers).yes(o.id, Engine.currentDay()).pack()
         var said = t("{0} is on your day now.", o.title)
         when (val c = o.change) {
             is Change.Keep -> {
-                p.opened = opened + c.id; p.explained = explained + c.id
-                if (Levels.get(c.id)?.needs?.contains("sunnah") == true) p.sunnahOn = true
-                if (c.id == "after") { p.afterOn = true; if (p.adhkar == "none") p.adhkar = "zawiya"; said = "Your adhkar will come up after each prayer." }
+                p.opened = p.opened + c.id; p.explained = p.explained + c.id
+                if (c.id == "after") { p.afterOn = true; said = "Your adhkar will come up after each prayer." }
             }
             is Change.AddHabit -> Library.get(c.id)?.let { item ->
                 // habits that were out of the way don't bring their usual ones along
@@ -295,17 +324,12 @@ internal class LevelPage(private val a: MainActivity) {
                 if (p.minimumsFrom.isEmpty()) p.minimumsFrom = Engine.currentDay().toString()
                 said = t("{0} is on your day now.", item.title)
             }
-            is Change.RestHabit -> { val x = habits.firstOrNull { it.id == c.id }; p.minimums = habits.filter { it.id != c.id }; said = t("{0} is off your habits.", x?.title ?: "") }
-            Change.Quiet -> { p.opened = opened + "atmasjid"; p.explained = explained + "atmasjid"; said = "Your phone will go quiet at the masjid." }
+            is Change.RestHabit -> { val x = p.minimums.firstOrNull { it.id == c.id }; p.minimums = p.minimums.filter { it.id != c.id }; said = t("{0} is off your habits.", x?.title ?: "") }
+            Change.Quiet -> said = "Your phone will go quiet at the masjid."
             is Change.Remind -> Unit
         }
         Beat.schedule(this); GuardService.poke()
         if (o.change == Change.Quiet) masjidPage.quietly(true) else draw(true)
-        s.say(said, "Undo") {
-            p.opened = opened; p.explained = explained; p.offers = offers; p.minimums = habits; p.minimumsFrom = from
-            p.sunnahOn = sunnah; p.afterOn = after; p.adhkar = adhkar
-            if (o.change == Change.Quiet) { AtMasjid.quietly(this, quiet); p.quietAsked = asked }
-            Beat.schedule(this); GuardService.poke(); draw(true)
-        }
+        s.say(said, "Undo") { undo(); Beat.schedule(this); GuardService.poke(); draw(true) }
     }
 }

@@ -459,6 +459,8 @@ object Engine {
             Event(e.getString("t"), OffsetDateTime.parse(e.getString("s")).toInstant().toEpochMilli(), OffsetDateTime.parse(e.getString("e")).toInstant().toEpochMilli())
         }
         App.store.replaceFromUnload(tasks, events)
+        // what they sent over shows, whatever their level
+        if (App.prefs.level != 0) App.prefs.opened = App.prefs.opened + setOf("tasks", "unload")
         // the make up balance only comes in once, so it can't overwrite what he's prayed since
         o.optJSONObject("makeups")?.let { m ->
             if (App.prefs.owedFrom.isEmpty()) {

@@ -8606,3 +8606,15 @@ Después de rezar, pregunta una vez si quieres guardarla.
 Already at a masjid
 Ya en una mezquita
 
+That’s it
+Eso es todo
+
+Go to today
+Ir a hoy
+
+One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
+Una cosa que nunca usaste ya no está en medio. Si la quieres, está en «Más en Zawiya», al final de tu día.
+
+{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
+{0} que nunca usaste ya no están en medio. Si las quieres, están en «Más en Zawiya», al final de tu día.
+

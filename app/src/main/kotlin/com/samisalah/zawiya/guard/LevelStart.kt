@@ -41,6 +41,15 @@ object LevelStart {
     }
 
     /** Picking a level, the first time or any time after. What they turned on or used stays in view. No setting changes. */
+    /**
+     * Before At the masjid is first opened for someone who didn't have it: only what they asked for starts with it, "duas", "count" or
+     * neither. Whoever already had it keeps their switches.
+     */
+    fun onlyAtMasjid(asked: String = "") {
+        if (p.shows("atmasjid")) return
+        p.duasOn = asked == "duas"; p.countOn = asked == "count"
+    }
+
     fun pick(c: Context, stage: Stage) {
         p.opened = p.opened + Levels.found(p.stored, App.store.keptSince("0000").keys, App.store.filled())
         p.explained = p.explained + p.opened

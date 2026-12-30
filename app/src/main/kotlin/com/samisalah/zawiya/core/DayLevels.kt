@@ -35,6 +35,8 @@ object DayLevels {
         val out = LinkedHashSet(Levels.found(prefs, kept, tables))
         fun yes(k: String) = prefs[k] == true
         fun full(k: String) = (prefs[k] as? Set<*>)?.isNotEmpty() == true
+        // they had these in view, and nothing says whether they read the last two, so they stay
+        out += "nights"; out += "library"; out += "hearts"
         if (yes("fridayOn")) { out += "friday"; out += "khutbah" }
         if (yes("ramadanOn")) out += "ramadan"
         if (yes("sunnahOn")) { out += "sunnah"; out += SUNNAHS }
@@ -79,6 +81,19 @@ object DayLevels {
     /** What a yes to [id] opens. The sunnahs come together. */
     fun opens(id: String): Set<String> = if (id == "sunnah") setOf(id) + SUNNAHS else setOf(id)
 
+    // ---- the phone closing ----
+
+    /**
+     * When the phone will close for [next], asked of the same rule the lock goes by, so the day can't promise what won't happen.
+     * Null when it won't close for it by itself: only reminding, joined with the next one, already let go.
+     */
+    fun closesAt(now: Long, next: Slot, slots: List<Slot>, recs: Map<String, Rec>, rules: Rules, startedAt: Long, how: How): Long? {
+        val iqamah = recs[next.key]?.iqamah ?: next.iqamahs.firstOrNull()
+        // the only moments it can change: when it first asks, the adhan, and when it's time to leave
+        return listOfNotNull(next.opensAt(rules.leadMin), next.adhan, iqamah?.let { it - rules.leadMin * MIN }).filter { it > now }.sorted()
+            .firstOrNull { at -> Closes.evaluate(at, slots, recs, rules, startedAt, how).gate.let { it.locked && it.slot?.key == next.key } }
+    }
+
     // ---- the one screen for whoever was here before ----
 
     /** A prayer is waiting, or it's around its adhan or its iqamah. Not a moment to ask anything. */
@@ -107,5 +122,17 @@ object DayLevels {
     }
 
     /** A reminder for one prayer isn't built yet, so it's treated as already turned down, and the next suggestion gets its turn. */
-    fun noReminders(m: Memory, today: LocalDate): Memory = m.copy(answers = m.answers + Prayer.entries.associate { "remind:${it.id}" to Answer(2, today, false) })
+    fun noReminders(m: Memory, today: LocalDate): Memory = turnedDown(m, today, Prayer.entries.map { "remind:${it.id}" })
+
+    /**
+     * What can't be taken up as things are, treated the same way and never saved: any sunnah while they're switched off, adhkar habits with no
+     * adhkar picked, and the adhkar after prayer unless adhkar are in view already, since they'd bring the morning and evening ones along.
+     */
+    fun barred(m: Memory, today: LocalDate, sunnahOn: Boolean, adhkar: String, shown: Set<String>): Memory = turnedDown(noReminders(m, today), today, buildList {
+        if (!sunnahOn) SUNNAHS.forEach { add("add:$it") }
+        if (adhkar == "none") add("add:adhkar-am")
+        if (adhkar == "none" || "adhkar" !in shown) add("add:after")
+    })
+
+    private fun turnedDown(m: Memory, today: LocalDate, ids: List<String>): Memory = m.copy(answers = m.answers + ids.associateWith { Answer(2, today, false) })
 }
