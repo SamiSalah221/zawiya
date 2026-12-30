@@ -75,6 +75,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             }, 20)
         }
         fun door(n: String, icon: Int, color: Long, dark: Boolean, room: String) = Arcade.Door(n, icon, color.toInt(), dark) { open(room) }
+        if (App.prefs.level == 1) page.put(guideRow(this), 16)
         page.put(Arcade(this, listOf(
             door("Prayers", R.drawable.ic_prayers, 0xFF6C82C4, false, "prayers"), door("Quran", R.drawable.ic_quran, 0xFFBFDDED, true, "quran"),
             door("Adhkar", R.drawable.ic_adhkar, 0xFF2F7FB5, false, "adhkar"), door("Habits", R.drawable.ic_check, 0xFFF2BC55, true, "habits"),
@@ -118,7 +119,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             "prayers" -> prayers(); "qibla" -> qibla(); "quran" -> quran(); "hearts" -> hearts(); "revise" -> revise(); "adhkar" -> if (part.isEmpty()) adhkar.all() else if (!adhkar.room(part)) return false
             "habits" -> habits(); "library" -> if (part.isEmpty()) library() else Texts.behind.firstOrNull { it.first == part }?.let(::shelf) ?: return false
             "back" -> back(); "nights" -> nights(); "addons" -> addons(); "makeups" -> makeUps(); "clean" -> a.tasks.cleanRoom(page); "lock-ins" -> a.places.room(); "stand" -> stand.draw()
-            "recited" -> return RecitedPage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
+            "recited" -> return RecitedPage(a).room(part); "guide" -> return GuidePage(a).room(part); "duas" -> a.duas.room(); "khutbah" -> a.khutbah.room(); "dhikr" -> if (part.isEmpty()) a.moments.all() else if (!adhkar.one(part)) return false
             else -> return false
         }
         return true
@@ -356,6 +357,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         }
         section("Worship")
         box {
+            if (p.level != 1) { put(guideRow(a)); put(rule(ink), 0, FILL, dp(1)) }
             put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { p.sunnahOn = it }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { p.fridayOn = it; draw(true) }); put(rule(ink), 0, FILL, dp(1))
             put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { p.ramadanOn = it; com.samisalah.zawiya.guard.Beat.schedule(this@with) }); put(rule(ink), 0, FILL, dp(1))

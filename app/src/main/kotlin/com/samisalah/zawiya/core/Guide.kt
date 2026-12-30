@@ -1,0 +1,154 @@
+package com.samisalah.zawiya.core
+
+/*
+ * The prayer guide: which screen comes after which. The words are in GuideText.kt, made by tools/guide.py.
+ * Pure Kotlin, so the order of every prayer is tested on any computer.
+ */
+
+/** A short piece of what is said, with its share of the meaning. */
+class Chunk(val ar: String, val en: String)
+/** One saying. [id] is the same wherever it is said, so learning it once quiets it everywhere. */
+class Said(val id: String, val chunks: List<Chunk>, val times: Int = 1)
+/** A report behind a step, in plain words. [unsure] when scholars differ on whether it is sound. */
+class Cited(val cite: String, val says: String, val unsure: Boolean = false)
+class GuideStep(val id: String, val title: String, val text: String, val differ: String, val said: List<Said>, val cited: List<Cited>)
+
+/** How the person in the picture is placed. */
+enum class Pose { STILL, OPEN, FOLD, BOW, DOWN, SIT, SALAM }
+
+/**
+ * One thing to do. [step] is where its sources are in GuideText, [part] is what gets learned as one thing, and [rakah] is 0 outside
+ * the prayer. [loud] is set where something is recited.
+ */
+data class Move(
+    val step: String, val part: String, val pose: Pose, val title: String, val text: String, val said: List<Said> = emptyList(),
+    val rakah: Int = 0, val of: Int = 0, val loud: Boolean? = null,
+) {
+    val wudu: Boolean get() = step in Guide.WUDU || step == Guide.WHOLE_WUDU
+}
+
+object Guide {
+    val FIRST = listOf("welcome", "one-thing", "private", "guide", "start-now")
+    val WUDU = listOf("intention", "bismillah", "hands", "mouth", "face", "arms", "head", "feet", "after-wudu")
+    /** The whole of wudu as one part. It fades as a list. */
+    const val WHOLE_WUDU = "wudu"
+    /** The names of the eight washings, for someone who knows how. */
+    val NAMES = listOf("Intention", "Bismillah", "Hands", "Mouth and nose", "Face", "Arms", "Head", "Feet", "Shahadah")
+
+    /** Two for Fajr, three for Maghrib and four for the rest. On a journey the fours are two. */
+    fun rakat(p: Prayer, travelling: Boolean): Int = if (travelling) Road.rakat(p) else when (p) { Prayer.FAJR -> 2; Prayer.MAGHRIB -> 3; else -> 4 }
+
+    /** Recited out loud in the first two rakat of Fajr, Maghrib and Isha. */
+    fun loud(p: Prayer, rakah: Int): Boolean = rakah <= 2 && (p == Prayer.FAJR || p == Prayer.MAGHRIB || p == Prayer.ISHA)
+
+    private fun step(id: String): GuideStep = GuideText.steps.getValue(id)
+    private fun move(id: String, pose: Pose, part: String = id, said: List<Said> = step(id).said, title: String = step(id).title, text: String = step(id).text) =
+        Move(id, part, pose, title, text, said)
+
+    /** The first day's short cards. */
+    fun first(): List<Move> = FIRST.map { move(it, Pose.STILL, said = emptyList()) }
+
+    /** [help] is how much the whole of wudu has faded. Past the first it is one screen. */
+    fun wudu(help: Int = 1): List<Move> = if (help > 1) listOf(Move(WHOLE_WUDU, WHOLE_WUDU, Pose.STILL, "Make wudu", ""))
+        else WUDU.map { move(it, if (it == "after-wudu") Pose.FOLD else Pose.STILL) }
+
+    /** Every screen of one prayer in order. [notYet] puts the short words in the place of al-Fatihah. */
+    fun prayer(p: Prayer, travelling: Boolean = false, notYet: Boolean = false): List<Move> {
+        val n = rakat(p, travelling); val out = ArrayList<Move>()
+        val takbir = step("p-open").said
+        for (r in 1..n) {
+            fun add(m: Move) { out += m.copy(rakah = r, of = n) }
+            if (r == 1) {
+                add(move("p-intend", Pose.STILL)); add(move("p-open", Pose.OPEN)); add(move("p-hands", Pose.FOLD))
+                add(move("p-start", Pose.FOLD)); add(move("p-refuge", Pose.FOLD))
+            } else if (r == 2) add(move("p-second", Pose.STILL))
+            else add(move("p-second", Pose.STILL, said = takbir, title = "Stand up", text = "Say Allahu akbar and stand. This rakah has al-Fatihah alone."))
+
+            val loud = loud(p, r)
+            if (notYet) add(move("p-not-yet", Pose.FOLD).copy(loud = loud))
+            else {
+                // the first rakah says bismillah just before, with seeking refuge
+                val said = if (r == 1) step("p-fatihah").said else listOf(GuideText.bismillah) + step("p-fatihah").said
+                add(move("p-fatihah", Pose.FOLD, said = said).copy(loud = loud))
+                add(move("p-amin", Pose.FOLD))
+                if (r <= 2) add(move("p-surah", Pose.FOLD).copy(loud = loud))
+            }
+            add(move("p-ruku", Pose.BOW)); add(move("p-rise", Pose.STILL)); add(move("p-sujud", Pose.DOWN))
+            add(move("p-between", Pose.SIT)); add(move("p-sujud-2", Pose.DOWN, part = "p-sujud"))
+
+            if (r == 2 && n > 2) add(move("p-tashahhud", Pose.SIT, text = "After the second rakah, say Allahu akbar and sit. Say the tashahhud only, then stand."))
+            if (r == n) {
+                add(if (n == 2) move("p-tashahhud", Pose.SIT)
+                    else move("p-tashahhud", Pose.SIT, title = "The last sitting", text = "Say Allahu akbar and sit. Say the tashahhud again, with your right index finger raised."))
+                add(move("p-salawat", Pose.SIT)); add(move("p-dua", Pose.SIT)); add(move("p-salam", Pose.SALAM))
+            }
+        }
+        return out
+    }
+}
+
+/** The screens after the last step. */
+enum class End { /** Who the pictures show. */ WHO, /** Show less of one part? */ ASK, /** Did you pray? */ PRAYED, DONE }
+
+/** Where someone is in the guide. It lives outside the screen, so a call or a redraw doesn't lose their place. */
+class Run(val name: String, moves: List<Move>, /** The prayer it walks through, if it does. */ val prayer: Prayer? = null) {
+    var moves: List<Move> = moves; private set
+    var at = 0
+    /** The short screen within one move. */
+    var page = 0
+    var why = false
+    var end: End? = null
+    var ask: String? = null
+    /** It has been written down how this go went, so it isn't counted twice. */
+    var counted = false
+    val seen = LinkedHashSet<String>()
+    val helped = LinkedHashSet<String>()
+    private val opened = HashSet<Int>()
+
+    val move: Move get() = moves[at]
+
+    /** What is learned on this screen. */
+    fun parts(m: Move = move): List<String> = if (m.wudu) listOf(Guide.WHOLE_WUDU) else listOf(m.part) + m.said.map { it.id }
+    fun revealed(): Boolean = at in opened
+    /** Something here is shown smaller than in full. */
+    fun hides(help: (String) -> Int): Boolean = !revealed() && parts().any { help(it) > Fade.FULL }
+
+    /** A tap for help. The faded list of wudu opens into its steps. */
+    fun reveal(help: (String) -> Int) {
+        if (!hides(help)) return
+        helped += parts().filter { help(it) > Fade.FULL }
+        if (move.step == Guide.WHOLE_WUDU) {
+            val before = moves.take(at); val after = moves.drop(at + 1); val all = Guide.wudu()
+            moves = before + all + after; opened += before.size until before.size + all.size
+        } else opened += at
+        page = 0
+    }
+
+    /** Past wudu, for someone who already has it. */
+    fun skipWudu() { seen.remove(Guide.WHOLE_WUDU); val i = moves.indexOfFirst { it.rakah > 0 }; if (i >= 0) { at = i; page = 0 } else at = moves.lastIndex }
+
+    /** The same place with other words, when they say whether they know al-Fatihah. */
+    fun swap(new: List<Move>) {
+        fun recites(m: Move) = m.step == "p-fatihah" || m.step == "p-not-yet"
+        val rakah = move.rakah
+        moves = moves.filter { it.rakah == 0 } + new
+        at = moves.indexOfFirst { it.rakah == rakah && recites(it) }.coerceAtLeast(0); page = 0
+    }
+
+    /** On to the next move. False when that was the last one. */
+    fun next(): Boolean {
+        seen += parts()
+        if (at >= moves.lastIndex) return false
+        at++; page = 0
+        return true
+    }
+
+    /** One step back. False when there is nowhere back to go, and they're leaving. */
+    fun back(): Boolean {
+        if (why) why = false
+        else if (end != null) end = null
+        else if (at > 0) { at--; page = Int.MAX_VALUE }
+        else return false
+        return true
+    }
+}

@@ -193,7 +193,9 @@ class GuardService : AccessibilityService(), LockView.Host {
         Trial.look(!usable() || inCall())
         if (!usable()) { hide(); listen(false); return }
         val now = App.now()
-        val lock = Engine.lock(now)
+        val real = Engine.lock(now)
+        // the guide keeps a screen that's already closed up until they finish or leave it. It never closes one by itself
+        val lock = real as? Lock.Prayer ?: view?.let { Walk.holding(now) } ?: real
         val exiting = now < App.prefs.exitUntil
         Owner.feeds(this, lock != null || exiting)
         val to = ((lock as? Lock.Prayer)?.gate as? Gate.GoToMasjid)?.slot?.key ?: (lock as? Lock.Away)?.due?.key

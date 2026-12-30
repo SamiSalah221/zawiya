@@ -387,6 +387,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     elsewhereRules(tt)
     recitedRules()
     spellRules()
+    guideRules()
 
     println("$n checks passed")
 }

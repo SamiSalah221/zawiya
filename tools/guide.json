@@ -1,0 +1,1021 @@
+{
+ "quran": {
+  "text": "Tanzil Quran Text (Simple Plain, Version 1.1)",
+  "license": "Creative Commons Attribution 3.0",
+  "sha256": "e9f4aa7ba1bea8c5245dc75354e28fd448a423d5d8826f50295416634f506b80",
+  "notice": [
+   "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK",
+   "#====================================================================",
+   "#",
+   "#  Tanzil Quran Text (Simple Plain, Version 1.1)",
+   "#  Copyright (C) 2007-2026 Tanzil Project",
+   "#  License: Creative Commons Attribution 3.0",
+   "#",
+   "#  This copy of the Quran text is carefully produced, highly ",
+   "#  verified and continuously monitored by a group of specialists ",
+   "#  at Tanzil Project.",
+   "#",
+   "#  TERMS OF USE:",
+   "#",
+   "#  - Permission is granted to copy and distribute verbatim copies ",
+   "#    of this text, but CHANGING IT IS NOT ALLOWED.",
+   "#",
+   "#  - This Quran text can be used in any website or application, ",
+   "#    provided that its source (Tanzil Project) is clearly indicated, ",
+   "#    and a link is made to tanzil.net to enable users to keep",
+   "#    track of changes.",
+   "#",
+   "#  - This copyright notice shall be included in all verbatim copies ",
+   "#    of the text, and shall be reproduced appropriately in all files ",
+   "#    derived from or containing substantial portion of this text.",
+   "#",
+   "#  Please check updates at: http://tanzil.net/updates/",
+   "#",
+   "#===================================================================="
+  ]
+ },
+ "steps": {
+  "welcome": {
+   "title": "You are starting clean",
+   "do": "Nothing from before is held against you. You do not make up any prayer from before you became Muslim.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "m:121",
+     "says": "The Prophet ﷺ told a man that Islam wipes out what came before it.",
+     "grade": "Sahih (in Muslim)"
+    }
+   ]
+  },
+  "one-thing": {
+   "title": "One thing at a time",
+   "do": "The shahadah comes first, then the five prayers. The rest is learned after, step by step.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:1496",
+     "says": "When the Prophet ﷺ sent Mu’adh to teach people, he told him to start with the shahadah, then tell them of five prayers each day and night.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "b:39",
+     "says": "The Prophet ﷺ said the religion is ease, and whoever makes it too hard for himself will be overcome. So aim for what is right, come close, and be glad.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "private": {
+   "title": "Your safety comes first",
+   "do": "If telling people could put you in danger or cost you your home, you may keep it to yourself for now. Turn the sounds off and pray somewhere quiet.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:3522",
+     "says": "Abu Dharr accepted Islam in Makkah at a dangerous time, and the Prophet ﷺ told him to keep it quiet and go home for now.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "guide": {
+   "title": "You may follow a guide while you learn",
+   "do": "Pray with the words in front of you, on a phone or paper where you can see them. You will need them less each week.",
+   "differ": "Scholars differ on reading during prayer, mostly on holding a copy of the Quran. Many allow it when there is a need.",
+   "said": [],
+   "refs": []
+  },
+  "start-now": {
+   "title": "Start with the next prayer",
+   "do": "When the next prayer time comes, pray it as well as you can. You do not have to know everything first.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "q:2:286",
+     "says": "Allah does not ask of a soul more than it can carry.",
+     "grade": "Quran"
+    }
+   ]
+  },
+  "intention": {
+   "title": "1. Intend it",
+   "do": "Know in your heart that you are washing for prayer. Nothing is said for this.",
+   "differ": "The Hanafi school holds wudu is valid without the intention, though it is better with it.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:1",
+     "says": "Deeds are by their intentions.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "bismillah": {
+   "title": "2. Say bismillah",
+   "do": "Say it once before you start.",
+   "differ": "The Hanbali school holds it is required when you remember. Most others hold it is recommended.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 1,
+       "words": 2,
+       "text": "بِسْمِ اللَّهِ"
+      }
+     ],
+     "meaning": "In the name of Allah.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "d:101",
+     "says": "There is no wudu for the one who does not mention Allah’s name over it.",
+     "grade": "Al-Albani Sahih, Zubair Ali Zai Hasan"
+    }
+   ]
+  },
+  "hands": {
+   "title": "3. Wash your hands",
+   "do": "Wash both hands to the wrists, between the fingers too. Three times.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:164",
+     "says": "Uthman washed this way, step by step, and said he saw the Prophet ﷺ make wudu like it.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "mouth": {
+   "title": "4. Rinse your mouth and nose",
+   "do": "Take water into your mouth and spit it out. Sniff a little into your nose and blow it out, up to three times each.",
+   "differ": "The Hanbali school holds rinsing the mouth and nose is required. Most others hold it is recommended.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:164",
+     "says": "Part of the same report.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "face": {
+   "title": "5. Wash your face",
+   "do": "From the hairline to the chin, and from ear to ear. Once is enough, three times is better.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:164",
+     "says": "Part of the same report.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "q:5:6",
+     "says": "Wash your faces.",
+     "grade": "Quran"
+    }
+   ]
+  },
+  "arms": {
+   "title": "6. Wash your arms",
+   "do": "Right arm then left, from the fingertips to past the elbow. Once is enough, three times is better.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:164",
+     "says": "Part of the same report.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "head": {
+   "title": "7. Wipe your head",
+   "do": "With wet hands, wipe once from the front of your head to the back and return. Then wipe inside and behind your ears.",
+   "differ": "Scholars differ on how much of the head must be wiped, and on whether wiping the ears is required.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:185",
+     "says": "The Prophet ﷺ wiped his head from the front to the back and returned.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "feet": {
+   "title": "8. Wash your feet",
+   "do": "Right foot then left, up over the ankles, between the toes too. Once is enough, three times is better.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:164",
+     "says": "Part of the same report.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "after-wudu": {
+   "title": "9. Finish with the shahadah",
+   "do": "Say these words after you finish.",
+   "differ": "",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "m:234.01",
+       "text": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ"
+      }
+     ],
+     "meaning": "I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "m:234.01",
+     "says": "Whoever makes wudu well and then says this, the gates of Paradise are opened to him.",
+     "grade": "Sahih (in Muslim)"
+    }
+   ]
+  },
+  "p-intend": {
+   "title": "Stand and intend",
+   "do": "Stand facing the qiblah and know which prayer you are about to pray. Nothing is said for this.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:1",
+     "says": "Deeds are by their intentions.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-open": {
+   "title": "Raise your hands and begin",
+   "do": "Raise your hands to shoulder height and say the words. The prayer has started, so do not talk or eat until the end.",
+   "differ": "",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:757",
+     "says": "The Prophet ﷺ taught a man: when you stand to pray, say the takbir.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "b:735",
+     "says": "He raised his hands level with his shoulders when he opened the prayer.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "m:537.01",
+     "says": "Ordinary talk does not belong in the prayer.",
+     "grade": "Sahih (in Muslim)"
+    }
+   ]
+  },
+  "p-hands": {
+   "title": "Fold your hands",
+   "do": "Put your right hand over your left hand or forearm, on your body. Look at the spot where your forehead will go.",
+   "differ": "Scholars differ on where the hands rest, and many Malikis leave them at the sides.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:740",
+     "says": "People were told to place the right hand on the left forearm in prayer.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-start": {
+   "title": "An opening praise",
+   "do": "Say this quietly, in the first rakah only.",
+   "differ": "Other opening words are reported too, and the Maliki school does not say one in obligatory prayers.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:776",
+       "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ"
+      }
+     ],
+     "meaning": "Glory be to You, O Allah, and praise be to You. Blessed is Your name, high is Your majesty, and there is no god but You.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "d:776",
+     "says": "This is what the Prophet ﷺ said when he opened the prayer.",
+     "grade": "Al-Albani Sahih, Shuayb al-Arna’ut Sahih Lighairihi, Zubair Ali Zai Sahih"
+    }
+   ]
+  },
+  "p-refuge": {
+   "title": "Seek refuge and name Allah",
+   "do": "Before reciting, say these two lines quietly.",
+   "differ": "Scholars differ on whether the second line is a verse of al-Fatihah, and whether it is said aloud.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:6115",
+       "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"
+      }
+     ],
+     "meaning": "I seek refuge in Allah from the rejected devil.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 1,
+       "words": null,
+       "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+      }
+     ],
+     "meaning": "In the name of Allah, the Most Merciful, the Giver of mercy.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "q:16:98",
+     "says": "When you recite the Quran, seek refuge in Allah from the rejected devil.",
+     "grade": "Quran"
+    }
+   ]
+  },
+  "p-fatihah": {
+   "title": "Recite al-Fatihah",
+   "do": "Recite it standing, in every rakah. Take your time, one line at a time.",
+   "differ": "Scholars differ on whether someone praying behind an imam recites it too.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 2,
+       "words": null,
+       "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"
+      },
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 3,
+       "words": null,
+       "text": "الرَّحْمَٰنِ الرَّحِيمِ"
+      },
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 4,
+       "words": null,
+       "text": "مَالِكِ يَوْمِ الدِّينِ"
+      },
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 5,
+       "words": null,
+       "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"
+      },
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 6,
+       "words": null,
+       "text": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ"
+      },
+      {
+       "type": "quran",
+       "surah": 1,
+       "ayah": 7,
+       "words": null,
+       "text": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
+      }
+     ],
+     "meaning": "All praise is for Allah, Lord of all worlds. The Most Merciful, the Giver of mercy. Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us on the straight path, the path of those You have blessed, not of those who earned anger, nor of those who went astray.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:756",
+     "says": "There is no prayer for the one who does not recite al-Fatihah.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-not-yet": {
+   "title": "If you do not know al-Fatihah yet",
+   "do": "Until you learn it, say these words in its place. Start learning al-Fatihah today.",
+   "differ": "Some scholars also say: if you know even one verse of al-Fatihah, repeat it.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:832",
+       "text": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"
+      }
+     ],
+     "meaning": "Glory be to Allah. All praise is for Allah. There is no god but Allah. Allah is the greatest. There is no power and no strength except with Allah.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "d:832",
+     "says": "A man said he could not memorise anything from the Quran, and the Prophet ﷺ gave him these words to say instead.",
+     "grade": "Al-Albani Hasan, Zubair Ali Zai Hasan"
+    },
+    {
+     "ref": "t:302",
+     "says": "Teaching a man how to pray, the Prophet ﷺ said: if you know some Quran, recite it, and if not, praise Allah, say He is the greatest, and say there is no god but Him.",
+     "grade": "Al-Albani Sahih, Zubair Ali Zai Isnaad Hasan"
+    }
+   ]
+  },
+  "p-amin": {
+   "title": "Say amin",
+   "do": "After al-Fatihah, say amin.",
+   "differ": "Some schools say it aloud in the loud prayers, others quietly.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "m:410.01",
+       "text": "آمِينَ"
+      }
+     ],
+     "meaning": "O Allah, answer.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "m:410.01",
+     "says": "When the imam says amin, say amin.",
+     "grade": "Sahih (in Muslim)"
+    }
+   ]
+  },
+  "p-surah": {
+   "title": "A surah or some verses",
+   "do": "In the first two rakat, say bismillah quietly, then a short surah or a few verses. Until you know one, al-Fatihah alone is enough.",
+   "differ": "The Hanafi school holds that adding some verses is required.",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:759",
+     "says": "The Prophet ﷺ recited al-Fatihah and a surah in each of the first two rakat.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "b:772",
+     "says": "Abu Hurayrah said that if you add nothing to al-Fatihah, it is enough.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-ruku": {
+   "title": "Bow",
+   "do": "Say Allahu akbar and bow, back flat and hands on your knees. Stay still and say the words, three times is good.",
+   "differ": "Saying it once is required in the Hanbali school. Others hold it is recommended. The stillness is required for most.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:871",
+       "text": "سُبْحَانَ رَبِّيَ الْعَظِيمِ"
+      }
+     ],
+     "meaning": "Glory be to my Lord, the Most Great.",
+     "times": 3,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:757",
+     "says": "Bow until you are still in your bowing.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "d:871",
+     "says": "This is what the Prophet ﷺ said while bowing.",
+     "grade": "Al-Albani Sahih, Shuayb al-Arna’ut Sahih, Zubair Ali Zai Sahih Muslim (772)"
+    },
+    {
+     "ref": "b:803",
+     "says": "Abu Hurayrah said Allahu akbar as he moved through the prayer, as the Prophet ﷺ did.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-rise": {
+   "title": "Rise from bowing",
+   "do": "Say the first line as you come up. Stand fully straight and still, then say the second.",
+   "differ": "",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ"
+      }
+     ],
+     "meaning": "Allah hears the one who praises Him.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُمَّ رَبَّنَا وَلَكَ الْحَمْدُ"
+      }
+     ],
+     "meaning": "O Allah, our Lord, and Yours is all praise.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:757",
+     "says": "Rise until you stand straight.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "b:795",
+     "says": "These are the Prophet’s ﷺ words on rising.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-sujud": {
+   "title": "Prostrate",
+   "do": "Say Allahu akbar and go down on your forehead and nose, palms, knees and toes, elbows off the floor. Stay still and say the words.",
+   "differ": "Scholars differ on whether hands or knees go down first, and many teach women to stay more closed in.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:871",
+       "text": "سُبْحَانَ رَبِّيَ الأَعْلَى"
+      }
+     ],
+     "meaning": "Glory be to my Lord, the Most High.",
+     "times": 3,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:812",
+     "says": "Prostrate on seven bones: the forehead and nose, the hands, the knees and the ends of the feet.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "d:871",
+     "says": "This is what the Prophet ﷺ said while prostrating.",
+     "grade": "Al-Albani Sahih, Shuayb al-Arna’ut Sahih, Zubair Ali Zai Sahih Muslim (772)"
+    }
+   ]
+  },
+  "p-between": {
+   "title": "Sit between the two",
+   "do": "Say Allahu akbar, sit up on your left foot and rest still. Then say the words.",
+   "differ": "The sitting is required. Saying these words is required in the Hanbali school and recommended for others.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:874",
+       "text": "رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي"
+      }
+     ],
+     "meaning": "My Lord, forgive me. My Lord, forgive me.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:757",
+     "says": "Rise until you sit still.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "d:874",
+     "says": "This is what the Prophet ﷺ said between the two prostrations.",
+     "grade": "Al-Albani Sahih, Shuayb al-Arna’ut Sahih, Zubair Ali Zai Sahih"
+    }
+   ]
+  },
+  "p-sujud-2": {
+   "title": "Prostrate again",
+   "do": "Say Allahu akbar and prostrate a second time, the same as before. That completes one rakah.",
+   "differ": "",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:871",
+       "text": "سُبْحَانَ رَبِّيَ الأَعْلَى"
+      }
+     ],
+     "meaning": "Glory be to my Lord, the Most High.",
+     "times": 3,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:757",
+     "says": "Then do that in your whole prayer.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-second": {
+   "title": "Stand for the second rakah",
+   "do": "Say Allahu akbar, stand, and do it all again from al-Fatihah to the second prostration. Leave out the opening praise.",
+   "differ": "",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:759",
+     "says": "The second rakah also has al-Fatihah and a surah, a little shorter.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-tashahhud": {
+   "title": "Sit and say the tashahhud",
+   "do": "After the second rakah, say Allahu akbar and sit. Rest your hands on your thighs or knees and raise your right index finger.",
+   "differ": "Other wordings are sound too. Scholars differ on moving the finger, and on how the feet are placed.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    },
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:831",
+       "text": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ"
+      },
+      {
+       "type": "hadith",
+       "ref": "b:831",
+       "text": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"
+      }
+     ],
+     "meaning": "All greetings, prayers and good words are for Allah. Peace be on you, O Prophet, and the mercy of Allah and His blessings. Peace be on us and on the good servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and His Messenger.",
+     "times": 1,
+     "learn": [
+      "التَّحِيَّاتُ لِلَّهِ",
+      "وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+      "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+      "السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ",
+      "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ",
+      "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:831",
+     "says": "The Prophet ﷺ taught his companions to say these words when sitting in prayer.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "m:579.01",
+     "says": "He placed his hands on his thighs and pointed with his finger.",
+     "grade": "Sahih (in Muslim)"
+    }
+   ]
+  },
+  "p-salawat": {
+   "title": "Ask blessings on the Prophet",
+   "do": "In the last sitting, after the tashahhud, say this.",
+   "differ": "The Shafi’i and Hanbali schools hold it is required. The Hanafi and Maliki schools hold it is recommended.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:3370",
+       "text": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ"
+      }
+     ],
+     "meaning": "O Allah, send blessings on Muhammad and on the family of Muhammad, as You sent blessings on Ibrahim and on the family of Ibrahim. You are Praised, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praised, Glorious.",
+     "times": 1,
+     "learn": [
+      "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
+      "وَعَلَى آلِ مُحَمَّدٍ",
+      "كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ",
+      "إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ",
+      "وَعَلَى آلِ مُحَمَّدٍ",
+      "كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ",
+      "وَعَلَى آلِ إِبْرَاهِيمَ",
+      "إِنَّكَ حَمِيدٌ مَجِيدٌ"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:3370",
+     "says": "The companions asked how to send blessings on him, and he taught them these words.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-dua": {
+   "title": "Ask for protection",
+   "do": "Before the end, you may say this, and then ask Allah for anything in your own words.",
+   "differ": "Scholars differ on making your own dua in a language other than Arabic inside the prayer.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "m:588.01",
+       "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ وَمِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ"
+      }
+     ],
+     "meaning": "O Allah, I seek refuge in You from the punishment of Hell, from the punishment of the grave, from the trials of life and death, and from the evil of the trial of the false messiah.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "m:588.01",
+     "says": "When one of you finishes the tashahhud, let him seek refuge from four things.",
+     "grade": "Sahih (in Muslim)"
+    }
+   ]
+  },
+  "p-salam": {
+   "title": "Give the salam",
+   "do": "Turn your head to the right and say it, then to the left and say it again. Your prayer is complete.",
+   "differ": "Most scholars hold the first salam is the required one. Some hold both are.",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "d:996",
+       "text": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"
+      }
+     ],
+     "meaning": "Peace be on you, and the mercy of Allah.",
+     "times": 2,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "d:996",
+     "says": "The Prophet ﷺ gave salam to his right and his left with these words.",
+     "grade": "Al-Albani Sahih, Zubair Ali Zai Sahih"
+    }
+   ]
+  },
+  "p-three": {
+   "title": "A prayer of 3 rakat (Maghrib)",
+   "do": "After the second rakah, sit and say the tashahhud only. Stand with Allahu akbar, pray one more rakah with al-Fatihah alone, then sit and finish.",
+   "differ": "",
+   "said": [
+    {
+     "source": [
+      {
+       "type": "hadith",
+       "ref": "b:795",
+       "text": "اللَّهُ أَكْبَرُ"
+      }
+     ],
+     "meaning": "Allah is the greatest.",
+     "times": 1,
+     "learn": []
+    }
+   ],
+   "refs": [
+    {
+     "ref": "b:776",
+     "says": "In the later rakat the Prophet ﷺ recited al-Fatihah only.",
+     "grade": "Sahih (in al-Bukhari)"
+    },
+    {
+     "ref": "b:828",
+     "says": "A companion described the Prophet’s ﷺ sitting after two rakat and at the end.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-four": {
+   "title": "A prayer of 4 rakat (Dhuhr, Asr, Isha)",
+   "do": "After the second rakah, sit for the tashahhud only. Stand, pray two more with al-Fatihah alone, then sit and finish.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:776",
+     "says": "In the later two rakat the Prophet ﷺ recited al-Fatihah only.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  },
+  "p-loud": {
+   "title": "Aloud and quietly",
+   "do": "Recite out loud in Fajr, the first two rakat of Maghrib and Isha, and Friday prayer, and quietly in the rest. On your own, reading the loud ones quietly is fine.",
+   "differ": "",
+   "said": [],
+   "refs": [
+    {
+     "ref": "b:772",
+     "says": "Every prayer has recitation. What the Prophet ﷺ let them hear, they recite aloud, and what he kept quiet, they keep quiet.",
+     "grade": "Sahih (in al-Bukhari)"
+    }
+   ]
+  }
+ },
+ "surahs": {
+  "1": [
+   {
+    "ayah": 1,
+    "ar": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "en": "In the name of Allah, the Most Merciful, the Giver of mercy."
+   },
+   {
+    "ayah": 2,
+    "ar": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+    "en": "All praise is for Allah, Lord of all worlds."
+   },
+   {
+    "ayah": 3,
+    "ar": "الرَّحْمَٰنِ الرَّحِيمِ",
+    "en": "The Most Merciful, the Giver of mercy."
+   },
+   {
+    "ayah": 4,
+    "ar": "مَالِكِ يَوْمِ الدِّينِ",
+    "en": "Master of the Day of Judgment."
+   },
+   {
+    "ayah": 5,
+    "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+    "en": "You alone we worship, and You alone we ask for help."
+   },
+   {
+    "ayah": 6,
+    "ar": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+    "en": "Guide us on the straight path,"
+   },
+   {
+    "ayah": 7,
+    "ar": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+    "en": "the path of those You have blessed, not of those who earned anger, nor of those who went astray."
+   }
+  ],
+  "112": [
+   {
+    "ayah": 1,
+    "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+    "en": "Say: He is Allah, the One."
+   },
+   {
+    "ayah": 2,
+    "ar": "اللَّهُ الصَّمَدُ",
+    "en": "Allah, the One everything depends on."
+   },
+   {
+    "ayah": 3,
+    "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+    "en": "He has no child and was not born."
+   },
+   {
+    "ayah": 4,
+    "ar": "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    "en": "And there is nothing equal to Him."
+   }
+  ]
+ }
+}

@@ -30,7 +30,7 @@ object Levels {
         always("setup", "Finish setting up"); always("language", "Language"); always("reading", "Reading size"); always("updates", "Updates")
         always("data", "Your data"); always("about", "About Zawiya"); always("feedback", "Suggestions")
 
-        add(Stage.NEW, "day", "Your day"); add(Stage.NEW, "qibla", "Qibla")
+        add(Stage.NEW, "day", "Your day"); add(Stage.NEW, "qibla", "Qibla"); add(Stage.NEW, "guide", "The prayer guide")
 
         add(Stage.ON_TIME, "strict", "Strict mode", "lock"); add(Stage.ON_TIME, "closed", "What stays closed", "lock")
         add(Stage.FULL, "lockins", "Lock-ins", "lock"); add(Stage.FULL, "focus", "Work on one thing", "lock")

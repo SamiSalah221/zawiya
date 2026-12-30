@@ -42,6 +42,7 @@ import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Glances
 import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.Updates
+import com.samisalah.zawiya.guard.Walk
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -54,6 +55,10 @@ class MainActivity : Activity() {
     private lateinit var scroll: ScrollView
     private lateinit var bar: BottomBar
     private var tab = DAY
+    /** The guide, over the whole screen while it's open. */
+    internal var cover: GuideView? = null; private set
+    private var clearTop = 0
+    private var clearBottom = 0
     private val rooms = ArrayDeque<String>()
     internal val ink = Night
     /** The day being looked at. Null means today, whatever today is. */
@@ -96,7 +101,8 @@ class MainActivity : Activity() {
             frame.setPadding(s.left, 0, s.right, k); bar.visibility = if (k > 0) View.GONE else View.VISIBLE
             sheets.bottom = if (k > 0) 0 else s.bottom; bar.pad(0, 0, 0, s.bottom)
             (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top; bottomMargin = if (k > 0) 0 else s.bottom + dp(66) }
-            scroll.requestLayout(); i
+            scroll.requestLayout()
+            clearTop = s.top; clearBottom = s.bottom; cover?.setPadding(0, clearTop, 0, clearBottom); i
         }
         setContentView(frame)
         window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
@@ -121,7 +127,15 @@ class MainActivity : Activity() {
 
     // ---- moving around ----
 
+    internal fun cover(v: GuideView?) {
+        cover?.let(frame::removeView); cover = v
+        val under = if (v == null) View.VISIBLE else View.INVISIBLE
+        scroll.visibility = under; bar.visibility = under
+        if (v != null) { v.setPadding(0, clearTop, 0, clearBottom); v.setBackgroundColor(ink.bg); v.isClickable = true; frame.addView(v, FrameLayout.LayoutParams(FILL, FILL)) }
+    }
+
     internal fun go(t: String) {
+        Walk.page = null
         sheets.hush(); val same = t == tab && rooms.isEmpty()
         tab = t; rooms.clear(); if (t == DAY) day = null
         draw(); if (t == DAY) jump() else scroll.scrollTo(0, 0)
@@ -133,6 +147,7 @@ class MainActivity : Activity() {
     internal fun back() {
         when {
             sheets.showing -> sheets.close()
+            cover != null -> cover!!.back()
             rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
             day != null -> { day = null; draw(); jump() }
             tab != DAY -> go(DAY)
@@ -157,6 +172,7 @@ class MainActivity : Activity() {
     /** [keep] stays at the same place on the page, for small changes. */
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
+        cover(null)
         page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
         val room = rooms.lastOrNull()
         if (room != null || tab != DAY) page.pad(dp(22), dp(18), dp(22), dp(48))

@@ -380,6 +380,18 @@ class Prefs(ctx: Context) {
     // how to say the Arabic, written under it. It goes in a copy
     var spellOn: Boolean get() = flag("spellOn", true); set(v) = set("spellOn", v)
 
+    // the prayer guide. All of it goes in a copy
+    /** How much each part of the guide shows, as Memory in core/Fade.kt packs it. */
+    var guideFade: String get() = p.getString("guideFade", "") ?: ""; set(v) = p.edit().putString("guideFade", v).apply()
+    /** "man" or "woman" in the pictures, and empty until they pick. */
+    var guideWho: String get() = p.getString("guideWho", "") ?: ""; set(v) = p.edit().putString("guideWho", v).apply()
+    /** They've been through the first day's cards. */
+    var guideFirst: Boolean get() = flag("guideFirst", false); set(v) = set("guideFirst", v)
+    /** How many rakat are left stays on screen until they turn it off. */
+    var guideRakah: Boolean get() = flag("guideRakah", true); set(v) = set("guideRakah", v)
+    /** The short words stand in for al-Fatihah until they say they know it. */
+    var guideNotYet: Boolean get() = flag("guideNotYet", false); set(v) = set("guideNotYet", v)
+
     companion object {
         private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan")
         val FEEDS = setOf(
