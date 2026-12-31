@@ -211,7 +211,7 @@ internal class DayPage(private val a: MainActivity) {
     /** [text] opens more about it, the mark on the left changes it. */
     private fun tick(on: Boolean, t: String, sub: String, l: Look, round: Boolean = false, text: (() -> Unit)? = null, set: () -> Unit): View = a.row {
         minimumHeight = a.dp(48)
-        put(TickView(a, l.fg, l.fg, on, round, mark = l.bg).apply { contentDescription = tr(t); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); set() } }, 0, a.dp(48), a.dp(48)); (getChildAt(0).layoutParams as LinearLayout.LayoutParams).marginStart = -a.dp(10)
+        put(TickView(a, l.fg, l.fg, on, round, mark = l.bg).apply { contentDescription = tr(t); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); set() } }, 0, a.dp(48), a.dp(48)); getChildAt(0).sides(-a.dp(10), 0)
         put(a.col { put(a.label(t, 15.5f, l.fg, MEDIUM)); if (sub.isNotEmpty()) put(a.label(sub, 13.5f, l.soft), 1); if (text != null) { isClickable = true; isFocusable = true; background = press(l.fg); setOnClickListener { text() } } }, 4, 0, WRAP, 1f)
     }
 

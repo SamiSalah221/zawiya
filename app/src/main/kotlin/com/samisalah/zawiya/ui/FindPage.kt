@@ -308,7 +308,7 @@ internal class FindPage(private val a: MainActivity) {
     fun everything(): Unit = with(a) {
         page.pad(0, 0, 0, dp(24))
         head("Everything Zawiya does")
-        for (i in 0 until page.childCount) (page.getChildAt(i).layoutParams as LinearLayout.LayoutParams).apply { marginStart = dp(16); marginEnd = dp(16); topMargin = dp(18) }
+        for (i in 0 until page.childCount) page.getChildAt(i).sides(dp(16), top = dp(18))
         val all = Find.all.associateBy { it.id }; val shown = shown()
         fun band(h: Hour, name: String, size: Float, top: Int, fill: LinearLayout.(Hour) -> Unit) = page.put(col {
             setBackgroundColor(h.band); pad(dp(16), dp(14), dp(16), dp(16))

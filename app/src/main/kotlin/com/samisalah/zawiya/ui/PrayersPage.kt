@@ -33,11 +33,11 @@ internal class PrayersPage(private val a: MainActivity) {
         val h = Skin.hour(now); val p = App.prefs
         page.pad(0, 0, 0, 0)
         head("Prayers")
-        (page.getChildAt(0).layoutParams as LinearLayout.LayoutParams).apply { marginStart = dp(16); marginEnd = dp(16); topMargin = dp(18) }
+        page.getChildAt(0).sides(dp(16), top = dp(18))
         dayPage.look(today)
         val count = label("", 15f, ink.text, MEDIUM)
         dayPage.count(count)
-        page.put(count, 8); (count.layoutParams as LinearLayout.LayoutParams).apply { marginStart = dp(16); marginEnd = dp(16) }
+        page.put(count, 8); count.sides(dp(16))
         dayPage.look(d)
         page.put(col {
             setBackgroundColor(h.band); pad(dp(14), dp(16), dp(14), dp(40))

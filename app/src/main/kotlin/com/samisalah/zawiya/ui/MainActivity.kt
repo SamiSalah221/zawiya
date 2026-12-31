@@ -344,7 +344,7 @@ class MainActivity : Activity() {
             // edge to edge, out past the page’s own sides
             page.clipToPadding = false
             page.put(art, 16, FILL, dp(if (low) 110 else 200))
-            (art.layoutParams as LinearLayout.LayoutParams).apply { marginStart = -page.paddingStart; marginEnd = -page.paddingEnd }
+            art.sides(-page.paddingStart, -page.paddingEnd)
         }
         if (sub.isNotEmpty()) page.put(body(sub, ink), 12)
     }

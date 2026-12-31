@@ -109,6 +109,14 @@ fun LinearLayout.put(v: View, top: Int = 0, w: Int = FILL, h: Int = WRAP, weight
     return v
 }
 
+/**
+ * The side margins of something that is on a page already, in pixels. They have to be handed back to it: changed where they are,
+ * Android can lay the page out without them, and only a second look at the page puts them right.
+ */
+fun View.sides(start: Int, end: Int = start, top: Int? = null) {
+    layoutParams = (layoutParams as LinearLayout.LayoutParams).apply { marginStart = start; marginEnd = end; if (top != null) topMargin = top }
+}
+
 fun Context.label(s: CharSequence, size: Float, color: Int, face: Typeface = TEXT, f: TextView.() -> Unit = {}): TextView =
     TextView(this).apply { text = tr(s); textSize = size; setTextColor(color); typeface = face; setLineSpacing(0f, if (Words.lang == Lang.UR) 1f else 1.15f); f()
         // English that isn’t translated yet still starts on the right in Arabic, Urdu and Persian

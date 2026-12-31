@@ -207,7 +207,7 @@ internal class PlacePage(private val a: MainActivity) {
     /** Whether every name sits whole on its plate here. With large text they go on cards. */
     private fun fits(all: List<Spot>): Boolean = a.big < 1.5f && all.all { sits(it, all, false) }
 
-    private fun inset(v: View, top: Int) { page.put(v, top); (v.layoutParams as LinearLayout.LayoutParams).apply { marginStart = a.dp(16); marginEnd = a.dp(16) } }
+    private fun inset(v: View, top: Int) { page.put(v, top); v.sides(a.dp(16)) }
 
     private fun place(title: String, sub: String, res: Int, spots: List<Spot>, whole: Boolean, cards: List<Spot>, water: Boolean = false, stand: (PlaceArt) -> Unit = {}): Unit = with(a) {
         top(title, sub)
@@ -228,7 +228,7 @@ internal class PlacePage(private val a: MainActivity) {
     private fun top(title: String, sub: String): Unit = with(a) {
         page.pad(0, 0, 0, dp(32))
         head(title, sub)
-        for (i in 0 until page.childCount) (page.getChildAt(i).layoutParams as LinearLayout.LayoutParams).apply { marginStart = dp(16); marginEnd = dp(16); if (i == 0) topMargin = dp(18) }
+        for (i in 0 until page.childCount) page.getChildAt(i).sides(dp(16), top = if (i == 0) dp(18) else null)
     }
 
     private fun go(s: Spot) { s.open?.invoke() ?: a.open(s.room) }
