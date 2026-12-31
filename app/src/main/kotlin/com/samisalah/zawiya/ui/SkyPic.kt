@@ -19,7 +19,8 @@ import com.samisalah.zawiya.core.Hours
  * ground begins, and [masjid] can be left off. [orbSize] is the sun's radius in dp, or a part of the size when not given. It turns
  * around for Arabic, Urdu and Persian, all but the moon.
  */
-class SkyArt(private val context: Context, private val hour: Hour, private val horizon: Float = .78f, private val masjid: Boolean = true, private val orbSize: Int = 0) : Drawable() {
+class SkyArt(private val context: Context, private val hour: Hour, private val horizon: Float = .78f, private val masjid: Boolean = true, private val orbSize: Int = 0,
+    /** There are words on it, from the start side: the sun or moon stands further along, and no star or tall dome is in their way. */ private val words: Boolean = false) : Drawable() {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
 
@@ -28,11 +29,11 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
         g.save(); g.translate(bounds.left.toFloat(), bounds.top.toFloat()); g.clipRect(0f, 0f, w, h)
         p.style = Paint.Style.FILL
         p.shader = LinearGradient(0f, 0f, 0f, h, hour.skyTop, hour.skyLow, Shader.TileMode.CLAMP); g.drawRect(0f, 0f, w, h, p); p.shader = null
-        val r = if (orbSize > 0) orbSize * dp else minOf(w, h) * .13f; val x = (if (RTL) 1 - hour.orbX else hour.orbX) * w; val y = hour.orbY * h
+        val r = if (words) minOf(orbSize * dp, w * .065f) else if (orbSize > 0) orbSize * dp else minOf(w, h) * .13f; val along = if (words) .66f else hour.orbX; val x = (if (RTL) 1 - along else along) * w; val y = hour.orbY * h
         if (hour === Hours.ISHA) {
             p.color = WHITE
             val dot = (if (w < 120 * dp) 1.3f else 1.8f) * dp
-            for ((sx, sy) in STARS) g.drawCircle((if (RTL) 1 - sx else sx) * w, sy * h, dot, p)
+            for ((sx, sy) in STARS) if (!words || sx > .4f) g.drawCircle((if (RTL) 1 - sx else sx) * w, sy * h, dot, p)
             p.color = hour.orb; g.drawCircle(x, y, r * 1.1f, p)
             // the bite out of the moon, in the color of the sky at the top
             p.color = hour.skyTop; g.drawCircle(x + r * .5f, y - r * .25f, r * .95f, p)
@@ -43,7 +44,7 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
         g.save(); if (RTL) g.scale(-1f, 1f, w / 2, 0f)
         val low = h * horizon
         if (masjid) {
-            val q = minOf(w * .3f, h * .62f); val cx = w * .2f
+            val q = minOf(w * .3f, h * if (words) .5f else .62f); val cx = w * .2f
             p.color = hour.dome
             path.reset(); path.moveTo(cx - q / 2, low + 2 * dp); path.lineTo(cx - q / 2, low - q * .18f)
             path.cubicTo(cx - q / 2, low - q * .5f, cx - q * .12f, low - q * .55f, cx, low - q * .85f)

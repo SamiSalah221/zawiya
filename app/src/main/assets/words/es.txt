@@ -2137,15 +2137,6 @@ Ahora, hasta las {0}
 {0} to {1}
 {0} a {1}
 
-. You went
-. Fuiste
-
-. Skipped
-. Lo saltaste
-
-. Didn’t happen
-. No se hizo
-
 {0} to {1}. {2}
 De {0} a {1}. {2}
 
@@ -9034,9 +9025,6 @@ Tus oraciones de hoy
 There are five. Zawiya walks you through each one.
 Son cinco. Zawiya te guía por cada una.
 
-Next, {0}
-Siguiente, {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 El suhur termina a las {0}. El iftar es a las {1}.
 
@@ -10320,4 +10308,13 @@ Fajr, {0}
 
 Fajr isn’t marked yet
 Fajr aún sin marcar
+
+You went
+Fuiste
+
+Skipped
+Lo saltaste
+
+Didn’t happen
+No se hizo
 

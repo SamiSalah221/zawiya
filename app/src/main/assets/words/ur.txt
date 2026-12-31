@@ -2137,15 +2137,6 @@ Now, until {0}
 {0} to {1}
 {0} تا {1}
 
-. You went
-۔ جانا ہو گیا
-
-. Skipped
-۔ رہنے دیا
-
-. Didn’t happen
-۔ نہیں ہوا
-
 {0} to {1}. {2}
 {0} تا {1}۔ {2}
 
@@ -9034,9 +9025,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 یہ پانچ ہیں۔ زاویہ ہر ایک میں آپ کے ساتھ چلتا ہے۔
 
-Next, {0}
-اگلی، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 سحری {0} پر ختم ہوتی ہے۔ افطار {1} پر ہے۔
 
@@ -10320,4 +10308,13 @@ Fajr, {0}
 
 Fajr isn’t marked yet
 فجر ابھی درج نہیں
+
+You went
+جانا ہو گیا
+
+Skipped
+رہنے دیا
+
+Didn’t happen
+نہیں ہوا
 

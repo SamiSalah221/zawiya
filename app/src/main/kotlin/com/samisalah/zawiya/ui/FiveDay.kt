@@ -69,13 +69,26 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
         val wait = waiting(d, live)
         if (closing) night(today, wait) else if (wait.isNotEmpty()) waitStrip(wait, d)
         parts.under(d, live)
+        val more = a.page.childCount
         a.levels.inset { a.levels.moreRow() }
+        if ((a.page.getChildAt(more) as android.view.ViewGroup).childCount == 0) a.page.removeViewAt(more)
+        ground()
         // what changes what's on the page without a tap: the sun coming up, and bedtime
         if (live) {
             // the open part counts down to the next adhan, and draws again then. Another one open does not, so it is watched for here
             val later = listOf(shape.sunrise, shape.bed - 30 * MIN, reads.next().at).filter { it > now }.minOrNull()
             if (later != null) { val was = a.each; a.each = { if (App.now() >= later) a.draw(true) else was() } }
         }
+    }
+
+    /** When the five parts are the last thing on the page they go right down to the bar, with no bare strip under them. */
+    private fun ground() {
+        val last = a.page.getChildAt(a.page.childCount - 1) ?: return
+        val strip = (last.tag as? String)?.let { it == "cream" || it.startsWith("strip-") } == true
+        if (!strip && last.tag != "body") return
+        a.page.pad(0, 0, 0, 0)
+        // the doorway of the bar stands over the middle of the bottom, so a button there keeps out from under it
+        if (!strip) last.pad(0, a.dp(12), 0, a.dp(36))
     }
 
     // ---- the name of the day, and the week ----
@@ -142,7 +155,7 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
     /** A cream strip with a picture, two short lines, and a button or small pictures. */
     private fun cream(pic: Pic?, name: CharSequence, sub: CharSequence, act: String?, more: CharSequence?, minis: List<Pic>, tap: () -> Unit): View = with(a) {
         row {
-            pad(dp(16), dp(10), dp(14), dp(10)); minimumHeight = dp(62); background = box(Hours.CARD, 0, 0)
+            pad(dp(16), dp(10), dp(14), dp(10)); minimumHeight = dp(62); background = box(Hours.CARD, 0, 0); tag = "cream"
             val under = big > 1.3f
             if (pic != null) put(mini(pic, 48), 0, dp(48), dp(48))
             val button = act?.let {

@@ -2137,15 +2137,6 @@ Now, until {0}
 {0} to {1}
 من {0} إلى {1}
 
-. You went
-. ذهبت
-
-. Skipped
-. تخطيته
-
-. Didn’t happen
-. لم يحدث
-
 {0} to {1}. {2}
 من {0} إلى {1}. {2}
 
@@ -8184,9 +8175,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 هي خمس. زاوية يمشي معك في كل واحدة.
 
-Next, {0}
-التالية، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 ينتهي السحور في {0}. الإفطار في {1}.
 
@@ -9371,4 +9359,13 @@ Fajr, {0}
 
 Fajr isn’t marked yet
 لم يُسجَّل الفجر بعد
+
+You went
+ذهبت
+
+Skipped
+تخطيته
+
+Didn’t happen
+لم يحدث
 

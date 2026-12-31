@@ -34,7 +34,8 @@ import kotlin.math.roundToInt
 
 /** One thing in a part of the day. A [small] one is a pill under the cards, and a [dashed] one is only an idea. */
 internal class Thing(val at: Long, val name: String, val quiet: String, val pic: Pic, val done: Boolean = false,
-    val mark: (() -> Unit)? = null, val tap: (() -> Unit)? = null, val small: Boolean = false, val dashed: Boolean = false)
+    val mark: (() -> Unit)? = null, val tap: (() -> Unit)? = null, val small: Boolean = false, val dashed: Boolean = false,
+    /** Everything about it, for a screen reader, when the card says less. */ val said: String? = null)
 
 /** The five parts of My day: what's in each, the open one, and the strips. */
 internal class FiveParts(private val a: MainActivity, private val reads: DayPage) {
@@ -43,14 +44,8 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
     fun picOf(t: Task): Pic = Pic.of(TaskPic.of(t.title, t.pic)) ?: Pic.WORK
     private fun guess(title: String, otherwise: Pic): Pic = TaskPic.guess(title)?.let(Pic::of) ?: otherwise
 
-    private fun itemPic(item: String?, title: String): Pic = when {
-        item == null -> guess(title, Pic.READ)
-        item.startsWith("adhkar") -> Pic.BEADS
-        item == "tilawah" || item == "hifz" || item == "murajaah" || item == "kahf" -> Pic.QURAN
-        item == "salawat" -> Pic.SALAWAT
-        title == "Wind down" -> Pic.BEADS
-        else -> guess(title, Pic.READ)
-    }
+    /** One of the app’s own goes by its id, and only what they named goes by its words. */
+    private fun ownPic(id: String?, otherwise: Pic): Pic = id?.let(TaskPic::builtIn)?.let(Pic::of) ?: otherwise
 
     // ---- what's in each part ----
 
@@ -63,7 +58,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         // what was finished stays where it was finished, with its tick
         for ((x, at) in App.store.finishedAt(d.toString())) add(Thing(at, x.title, t("Done"), picOf(x), true, { App.store.unfinishTask(x.id); a.draw(true) }))
         val shown = plan.entries.mapNotNull { it.item }.toSet()
-        for (x in App.store.addedDone(d.toString())) if (x.item !in shown) add(Thing(x.s, x.title, t("Done"), itemPic(x.item, x.title), true))
+        for (x in App.store.addedDone(d.toString())) if (x.item !in shown) add(Thing(x.s, x.title, t("Done"), ownPic(x.item, Pic.READ), true))
         for (e in Engine.events(shape)) if (e.due && Engine.date(e.s) == d) {
             val whole = java.time.Instant.ofEpochMilli(e.s).atZone(Engine.zone).toLocalTime() == java.time.LocalTime.MIDNIGHT
             // due with no time of its own goes where they're looking
@@ -71,9 +66,9 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
             add(Thing(at, e.title, if (whole) t("due today") else t("Due {0}.", Engine.hm(e.s)).removeSuffix("."), guess(e.title, Pic.TERM), tap = { reads.due(e) }))
         }
         val sunnahs = reads.sunnahsOn()
-        for (x in reads.sunnahRows()) if (x.id !in shown) add(Thing(x.at, x.title, x.sub, sunnahPic(x.id), x.id in kept, { reads.mark(x.id) }, { reads.about(x) }, small = true))
+        for (x in reads.sunnahRows()) if (x.id !in shown) add(Thing(x.at, x.title, x.sub, ownPic(x.id, Pic.RUG), x.id in kept, { reads.mark(x.id) }, { reads.about(x) }, small = true))
         if (d == Engine.currentDay(now) || !live) for (g in plan.suggestions) if (!(Engine.resting && g.item.id == "duha"))
-            add(Thing(g.s, g.item.title, "", itemPic(g.item.id, g.item.title), tap = { reads.suggestion(g) }, small = true, dashed = true))
+            add(Thing(g.s, g.item.title, "", ownPic(g.item.id, Pic.READ), tap = { reads.suggestion(g) }, small = true, dashed = true))
         if (live && Levelled.wudu && !Engine.resting) {
             val on = App.prefs.wudu
             add(Thing(now, "Wudu", if (on) t("Since {0}", Engine.hm(App.prefs.wuduAt)) else t("Tap when you have it"), Pic.DROP, on, { App.prefs.wudu = !on; App.prefs.wuduAt = App.now(); a.draw(true) }, small = true))
@@ -81,35 +76,39 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         return out.mapValues { (_, v) -> v.sortedBy { it.at } }
     }
 
-    private fun sunnahPic(id: String): Pic = when (id) { "fast", "night" -> Pic.MOON; "duha" -> Pic.MORNING; "qaylulah" -> Pic.SLEEP; "home2" -> Pic.HOME; else -> Pic.RUG }
-
     private fun entry(e: Entry, d: LocalDate, live: Boolean, now: Long): Thing? {
         val at = Engine.hm(e.s); val gone = live && e.e <= now; val on = live && now >= e.s && now < e.e; val kept = reads.kept
         return when (e.kind) {
             Block.PRAYER, Block.REST -> null
             Block.TASK -> {
                 val x = e.task!!
-                val sub = t("{0}, {1}{2}", if (x.doing) t("Started {0}", if (x.began > 0) Engine.hm(x.began) else "already") else if (on) "Now" else at, Reports.dur(((e.e - e.s) / 1000).toInt()), reads.due(x))
-                Thing(e.s, x.title, sub, picOf(x), mark = { a.tasks.tick(x) }, tap = { a.tasks.open(e, x) })
+                val time = if (x.doing) t("Started {0}", if (x.began > 0) Engine.hm(x.began) else "already") else if (on) t("Now") else at
+                val days = x.daysLeft(d)
+                val due = if (days != null && days <= 0) reads.due(x).trimStart(',', '،', ' ') else ""
+                Thing(e.s, x.title, if (due.isEmpty()) time else time + "\n" + due, picOf(x), mark = { a.tasks.tick(x) }, tap = { a.tasks.open(e, x) },
+                    said = t("{0}, {1}{2}", time, Reports.dur(((e.e - e.s) / 1000).toInt()), reads.due(x)))
             }
             Block.EVENT -> {
                 val went = e.trip?.let { App.store.went(d.toString())[it] }
-                var line = (if (on) t("Now, until {0}", Engine.hm(e.e)) else t("{0} to {1}", Engine.bare(e.s), Engine.hm(e.e))) + (if (e.place.isNotEmpty() && e.place != e.title) t(", {0}", e.place) else "") +
-                    when { went == "there" -> t(". You went"); went == "skipped" -> t(". Skipped"); e.trip != null && gone -> t(". Didn’t happen"); else -> "" }
-                if (e.note.isNotEmpty()) line = Say.stop(line) + " " + Say.stop(t(e.note))
-                Thing(e.s, e.title, line, guess(e.title, if (e.trip != null) Pic.PIN else Pic.CALENDAR), tap = { if (e.trip != null) reads.trip(e) else a.tasks.event(e) })
+                val time = if (on) t("Now, until {0}", Engine.hm(e.e)) else at
+                val how = when { went == "there" -> t("You went"); went == "skipped" -> t("Skipped"); e.trip != null && gone -> t("Didn’t happen"); else -> "" }
+                var full = (if (on) time else t("{0} to {1}", Engine.bare(e.s), Engine.hm(e.e))) + if (e.place.isNotEmpty() && e.place != e.title) t(", {0}", e.place) else ""
+                if (how.isNotEmpty()) full = Say.stop(full) + " " + Say.stop(how)
+                if (e.note.isNotEmpty()) full = Say.stop(full) + " " + Say.stop(t(e.note))
+                Thing(e.s, e.title, if (how.isEmpty()) time else time + "\n" + how, guess(e.title, if (e.trip != null) Pic.PIN else Pic.CALENDAR),
+                    tap = { if (e.trip != null) reads.trip(e) else a.tasks.event(e) }, said = full)
             }
-            Block.ADDED -> Thing(e.s, e.title, at, itemPic(e.item, e.title), e.item in kept, { reads.markEntry(e.item, e.added) })
+            Block.ADDED -> Thing(e.s, e.title, at, ownPic(e.item, Pic.READ), e.item in kept, { reads.markEntry(e.item, e.added) })
             Block.ROUTINE -> when {
                 (e.title == "Wind down" || e.title == "Sleep") && !App.prefs.shows("sleep") -> null
                 e.item != null && !(gone && e.item !in kept && e.title == "Wind down") ->
-                    Thing(e.s, if (e.title == "Wind down") "Bedtime adhkar" else e.title, at, itemPic(e.item, e.title), e.item in kept, { reads.keep(e.item!!) }, { reads.room(e.item!!) })
+                    Thing(e.s, if (e.title == "Wind down") "Bedtime adhkar" else e.title, at, ownPic(e.item, Pic.READ), e.item in kept, { reads.keep(e.item!!) }, { reads.room(e.item!!) })
                 gone && e.title != "Sleep" -> null
-                e.title == "Sleep" -> Thing(e.s, "Sleep", t("Asleep, then {0}", t(e.note).replaceFirstChar { it.lowercase(Words.lang.locale) }), Pic.SLEEP, tap = { reads.alarm(reads.shape.nextWake, if (reads.shape.kind.fastsNext) "Suhoor" else "Fajr") })
-                e.trip != null || e.place.isNotEmpty() -> Thing(e.s, e.title, at, guess(e.title, Pic.PIN))
+                e.title == "Sleep" -> Thing(e.s, "Sleep", t("Asleep, then {0}", t(e.note).replaceFirstChar { it.lowercase(Words.lang.locale) }), ownPic("Sleep", Pic.SLEEP), tap = { reads.alarm(reads.shape.nextWake, if (reads.shape.kind.fastsNext) "Suhoor" else "Fajr") })
+                e.trip != null || e.place.isNotEmpty() -> Thing(e.s, e.title, at, Pic.PIN)
                 "Eid" in e.title || "Suhoor" in e.title || "Iftar" in e.title || "Taraweeh" in e.title ->
-                    Thing(e.s, e.title, at, if ("Taraweeh" in e.title) Pic.RUG else Pic.MEAL, tap = { reads.food(e.title, e.note) })
-                else -> Thing(e.s, e.title, at, guess(e.title, Pic.READ))
+                    Thing(e.s, e.title, at, ownPic(e.title, Pic.MEAL), tap = { reads.food(e.title, e.note) })
+                else -> Thing(e.s, e.title, at, ownPic(e.title, Pic.READ))
             }
         }
     }
@@ -129,6 +128,8 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val x = slot(h); val done = prayed(x) && !Engine.resting
         val cards = mine.filter { !it.dashed }
         val shown = if (cards.size > 3) 2 else cards.size
+        val first = cards.distinctBy { it.pic }
+        val pics = first + cards.filter { it !in first }
         a.page.put(row {
             background = box(h.band, 0, 0); minimumHeight = dp(78); isClickable = true; isFocusable = true; isBaselineAligned = false
             foreground = press(h.onBand); isAccessibilityHeading = true
@@ -139,7 +140,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
             put(SkyPic(a, h, .72f, false, 10), 0, dp(58), FILL)
             val under = big > 1.15f || resources.displayMetrics.widthPixels < dp(350)
             fun minis() = row {
-                cards.take(shown).forEachIndexed { k, m -> put(mini(m.pic, 36), if (k == 0) 0 else 6, dp(36), dp(36)) }
+                pics.take(shown).forEachIndexed { k, m -> put(mini(m.pic, 36), if (k == 0) 0 else 6, dp(36), dp(36)) }
                 if (cards.size > 3) put(label("+${Say.number(cards.size - shown)}", 15f, h.onBand, BOLD) { gravity = Gravity.CENTER; minWidth = dp(36); minHeight = dp(36); background = box(0, h.onBand, 11); pad(dp(4), 0, dp(4), 0) }, 6, WRAP)
             }
             put(col {
@@ -154,7 +155,11 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
             if (!under) put(minis(), 8, WRAP)
             pad(0, 0, dp(14), 0)
         })
+        share(a.page.getChildAt(a.page.childCount - 1))
     }
+
+    /** On a tall window the strips and the open sky take up what’s left, so no bare ground shows under the five. */
+    private fun share(v: View) { (v.layoutParams as LinearLayout.LayoutParams).weight = 1f }
 
     /** The part that's open: its sky, what's theirs as cards, and the small things under them. */
     fun opened(h: Hour, mine: List<Thing>, d: LocalDate, live: Boolean, now: Long, current: Boolean): Unit = with(a) {
@@ -163,8 +168,9 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val morning = live && h === Hours.FAJR && now >= shape.sunrise && now < shape.slots[1].adhan
         val ink = Ink(h.band, h.band, h.onBand, h.softBand, h.softBand, h.onBand, h.onBand, h.band, h.onBand)
         a.page.put(sky(h, x, morning, current, empty = cards.isEmpty() && pills.isEmpty()))
+        share(a.page.getChildAt(a.page.childCount - 1))
         a.page.put(col {
-            setBackgroundColor(h.band); pad(0, dp(12), 0, dp(14))
+            setBackgroundColor(h.band); pad(0, dp(12), 0, dp(14)); tag = "body"
             if (cards.isNotEmpty()) row(cards, this)
             if (pills.isNotEmpty()) put(pills(pills, h), if (cards.isNotEmpty()) 10 else 0)
             val extra = col { pad(dp(14), 0, dp(14), 0) }
@@ -193,7 +199,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val fajr = if (!morning) "" else if (logged) t("Fajr, {0}", reads.state(x)) else if (Engine.resting) "" else t("Fajr isn’t marked yet")
         val free = if (empty) freeFor(h) else ""
         FrameLayout(a).apply {
-            tag = "sky-${h.id}"; background = SkyArt(a, h, .76f, true, 26); minimumHeight = dp(if (empty) 176 else 116)
+            tag = "sky-${h.id}"; background = SkyArt(a, h, .8f, true, 26, words = true); minimumHeight = dp(if (empty) 176 else 136)
             isClickable = true; isFocusable = true; foreground = press(h.onSky); isAccessibilityHeading = true
             contentDescription = listOf(t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), line), fajr, free).filter { it.isNotEmpty() }.joinToString(" ")
             setOnClickListener { reads.prayerSheet(x) }
@@ -220,7 +226,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
 
     // ---- the cards ----
 
-    private fun card(x: Thing) = Card(x.name, x.pic, x.quiet, x.done, start = true, mark = x.mark, tap = x.tap)
+    private fun card(x: Thing) = Card(x.name, x.pic, x.quiet, x.done, start = true, mark = x.mark, tap = x.tap, said = x.said)
 
     /** Three across. More than that slide sideways, with the next one showing its edge. */
     private fun row(cards: List<Thing>, box: LinearLayout): Unit = with(a) {
@@ -315,8 +321,12 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val now = App.now(); val mine = reads.shape.slots
         val recs = App.store.prayers(today.toString())
         val present = mine.lastOrNull { it.adhan <= now && now < it.ends && recs[it.key]?.doneAt == null } ?: mine.firstOrNull { it.adhan > now }
-        section("Your prayers today", if (first) "There are five. Zawiya walks you through each one." else "", 10)
-        mine.forEachIndexed { i, x ->
+        // the heading is for a screen reader: the skies say it by themselves to everyone else
+        a.page.put(View(a).apply {
+            contentDescription = t("Your prayers today") + if (first) ". " + t("There are five. Zawiya walks you through each one.") else ""
+            isAccessibilityHeading = true; isScreenReaderFocusable = true
+        }, 0, FILL, 1)
+        mine.forEach { x ->
             val h = Hours.of(x.prayer.id); val here = x.key == present?.key
             val r = recs[x.key] ?: Rec()
             val sub = when {
@@ -325,20 +335,18 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
                 else -> LevelPage.rakats.getValue(x.prayer)
             }
             val done = prayed(x) && !Engine.resting
-            val mark = if (here) t("Next, {0}", Engine.hm(x.adhan)) else Engine.hm(x.adhan)
             a.page.put(FrameLayout(a).apply {
-                background = SkyArt(a, h, .8f, here, if (here) 26 else 14); clipToOutline = true
-                outlineProvider = object : android.view.ViewOutlineProvider() { override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(20).toFloat()) }
-                minimumHeight = dp(if (here) 132 else 80); isClickable = true; isFocusable = true; foreground = press(h.onSky)
+                background = SkyArt(a, h, .8f, true, if (here) 26 else 20, words = true)
+                minimumHeight = dp(if (here) 136 else 100); isClickable = true; isFocusable = true; foreground = press(h.onSky)
                 contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), sub); setOnClickListener { reads.prayerSheet(x) }
                 addView(col {
-                    pad(dp(16), dp(10), dp(if (big > 1.3f) 16 else 80), dp(14))
-                    put(row { put(label(x.label, 20f, h.onSky, BOLD), 0, WRAP); if (done) put(badge(22), 8, dp(22), dp(22)) })
+                    pad(dp(18), dp(12), dp(if (big > 1.3f) 18 else 110), dp(14))
+                    put(row { put(label(t("{0} {1}", x.label, Engine.bare(x.adhan)), if (here) 29f else 24f, h.onSky, BOLD), 0, WRAP); if (done) put(badge(22), 8, dp(22), dp(22)) })
                     if (sub.isNotEmpty()) put(label(sub, 14.5f, h.onSky), 1)
-                    put(label(mark, 14.5f, h.onSky, MEDIUM), 1)
-                    if (here) { val c = label("", 22f, h.onSky, BOLD); put(c, 6); reads.count(c) }
+                    if (here) { val c = label("", 17f, h.onSky, BOLD); put(c, 4); reads.count(c) }
                 }, FrameLayout.LayoutParams(FILL, WRAP))
-            }, if (i == 0) 10 else 8)
+                addView(KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 44, 88), FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply { setMargins(dp(14), 0, dp(14), dp(10)); marginEnd = dp(14) })
+            })
         }
     }
 }
