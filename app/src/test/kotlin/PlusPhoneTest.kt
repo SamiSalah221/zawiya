@@ -162,6 +162,17 @@ class PlusPhoneTest : Phone() {
 
     @Test fun fromVersionFour() = upgrade(4)
 
+    /** An older Zawiya was put back on for a while: the number went down and the columns stayed. Coming forward again loses nothing. */
+    @Test fun backToAnOlderOneAndForwardAgain() {
+        val c = RuntimeEnvironment.getApplication(); App.store.close(); c.deleteDatabase("zawiya.db")
+        Store(c).let { s -> s.putTask(Task("n", "New one", 15, today, 2, part = "asr", partDay = today)); s.close() }
+        SQLiteDatabase.openDatabase(c.getDatabasePath("zawiya.db").path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = 3 }
+        Store(c).let { s -> s.tasks().single().let { assertEquals("New one", it.title); assertEquals("asr", it.part); assertEquals(today, it.partDay) }; s.close() }
+        // and a newer one than this leaves something it can open too
+        SQLiteDatabase.openDatabase(c.getDatabasePath("zawiya.db").path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = 9 }
+        Store(c).let { s -> assertEquals("New one", s.tasks().single().title); s.close() }
+    }
+
     /** A task written by an older Zawiya comes through, on no part, and can be put on one. */
     private fun upgrade(version: Int) {
         val c = RuntimeEnvironment.getApplication(); App.store.close(); c.deleteDatabase("zawiya.db")

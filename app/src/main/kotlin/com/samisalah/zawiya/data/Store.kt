@@ -34,13 +34,22 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 5) {
 
     override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) { if (old < 2) second(db); if (old < 3) third(db); if (old < 4) fourth(db); if (old < 5) fifth(db) }
 
+    /** An older Zawiya put back on by hand opens what a newer one left. What was added since is only columns, which it leaves alone. */
+    override fun onDowngrade(db: SQLiteDatabase, old: Int, new: Int) = Unit
+
+    /** A column that may be there already, when an older Zawiya was put back on for a while. */
+    private fun column(db: SQLiteDatabase, name: String, kind: String) {
+        val has = db.rawQuery("PRAGMA table_info(task)", null).use { c -> generateSequence { if (c.moveToNext()) c.getString(1) else null }.any { it == name } }
+        if (!has) db.execSQL("ALTER TABLE task ADD COLUMN $name $kind")
+    }
+
     /** Added in 0.7: the part of the day a task was put on, and the day for it. */
-    private fun fifth(db: SQLiteDatabase) { db.execSQL("ALTER TABLE task ADD COLUMN part TEXT"); db.execSQL("ALTER TABLE task ADD COLUMN partday TEXT") }
+    private fun fifth(db: SQLiteDatabase) { column(db, "part", "TEXT"); column(db, "partday", "TEXT") }
 
     /** Added in 0.7: the picture they picked for a task, and when a task was finished, so it stays in its part of the day. */
     private fun fourth(db: SQLiteDatabase) {
-        db.execSQL("ALTER TABLE task ADD COLUMN pic TEXT")
-        db.execSQL("ALTER TABLE task ADD COLUMN ended INTEGER")
+        column(db, "pic", "TEXT")
+        column(db, "ended", "INTEGER")
     }
 
     /** Added in 0.3: which part of the day the phone took, how long work really takes, and what was cleared out. */
