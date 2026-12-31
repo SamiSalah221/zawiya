@@ -130,7 +130,7 @@ class MainActivity : Activity() {
                 // the page moved up by the picture, so bring the field being typed in back into sight once it’s laid out
                 if (k > 0) scroll.post { currentFocus?.let { f -> f.requestRectangleOnScreen(android.graphics.Rect(0, 0, f.width, f.height), true) } }
             }
-            (scroll.layoutParams as FrameLayout.LayoutParams).topMargin = s.top
+            scroll.layoutParams = (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top }
             bar.setPadding(0, 0, 0, s.bottom); bars()
             cover?.setPadding(0, clearTop, 0, clearBottom); paint(); i
         }
