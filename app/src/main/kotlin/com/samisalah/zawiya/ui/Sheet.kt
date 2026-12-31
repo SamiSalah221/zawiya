@@ -15,6 +15,7 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import com.samisalah.zawiya.core.t
@@ -73,16 +74,25 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         put(a.button(yes, Night, true) { close(); f() }, 22); put(a.button(no, Night, false) { close() }, 10)
     }
 
-    class Row(val title: String, val sub: String = "", val icon: Int = 0, val color: Int = 0xFF6C82C4.toInt(), val tap: () -> Unit)
+    class Row(val title: String, val sub: String = "", val icon: Int = 0, val color: Int = 0xFF6C82C4.toInt(), val pic: Pic? = null, /** A row that is an app wears the app’s own icon. */ val app: String? = null, val tap: () -> Unit)
 
     /** A list of things to do. */
+    /** Null when the phone won’t give it, and the row’s own picture stands in. */
+    private fun appIcon(p: String): View? = runCatching { a.packageManager.getApplicationIcon(p) }.getOrNull()?.let { d ->
+        // the row lets its picture take whatever size it asks for, so a box holds the icon to the others’ size
+        FrameLayout(a).apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            addView(ImageView(a).apply { setImageDrawable(d); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, FrameLayout.LayoutParams(a.dp(44), a.dp(44)))
+        }
+    }
+
     fun list(title: String, sub: String = "", rows: List<Row>, more: (LinearLayout.() -> Unit)? = null) = show {
         put(a.title(title, Night, 22f), 18); if (sub.isNotEmpty()) put(a.small(sub, Night), 5)
         more?.invoke(this)
         put(View(a), 8, FILL, 1)
         rows.forEachIndexed { i, r ->
             if (i > 0) put(a.rule(Night), 0, FILL, a.dp(1))
-            put(a.item(r.title, r.sub, Night, if (r.icon == 0) null else DoorIcon(a, r.icon, r.color, INK, 44)) { close(); r.tap() })
+            put(a.item(r.title, r.sub, Night, r.app?.let { appIcon(it) } ?: (r.pic ?: rowPic(r.icon))?.let { a.mini(it, 44) }) { close(); r.tap() })
         }
         put(a.button("Close", Night, false) { close() }, 14)
     }

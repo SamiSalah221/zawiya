@@ -60,7 +60,7 @@ internal class PhoneTab(private val a: MainActivity) {
             key.addView(swatch(WHITE, t("Everything else, {0}", Reports.dur((total - scrolling) * 60))))
             page.put(col { pad(dp(18), 0, dp(18), 0); put(key) }, 12)
             val top = maxOf(1, secs.max())
-            Hours.all.forEachIndexed { i, h -> strip(h, names[i], secs[i], lost[i], mins[i], top, if (i == 0) 10 else 0) }
+            Hours.all.forEachIndexed { i, h -> strip(h, names[i], secs[i], lost[i], mins[i], lostMins[i], top, if (i == 0) 10 else 0) }
         }
 
         cards()
@@ -93,13 +93,13 @@ internal class PhoneTab(private val a: MainActivity) {
     }
 
     /** Its sky, its name, one bar as long as the time, the scrolling first, and the time. */
-    private fun strip(h: Hour, name: String, secs: Int, lost: Int, mins: Int, top: Int, above: Int): Unit = with(a) {
+    private fun strip(h: Hour, name: String, secs: Int, lost: Int, mins: Int, lostMins: Int, top: Int, above: Int): Unit = with(a) {
         val time = if (secs == 0) tr("None").toString() else Reports.dur(if (mins == 0) secs else mins * 60)
         val under = big > 1.15f || resources.displayMetrics.widthPixels < dp(350)
         val bar = UseBar(a, secs.toFloat() / top, if (secs == 0) 0f else lost.toFloat() / secs)
         page.put(row {
             background = box(h.band, 0, 0); minimumHeight = dp(70); isBaselineAligned = false; tag = "used-${h.id}"; isFocusable = true
-            contentDescription = if (secs == 0) t("{0}. {1}", tr(name), time) else t("{0}. {1} on the phone, {2} scrolling", tr(name), time, Reports.dur(if (lost < 60) lost else lost / 60 * 60))
+            contentDescription = if (secs == 0) t("{0}. {1}", tr(name), time) else t("{0}. {1} on the phone, {2} scrolling", tr(name), time, Reports.dur(if (lostMins == 0) lost else lostMins * 60))
             put(SkyPic(a, h, .72f, false, 11), 0, dp(62), FILL)
             if (under) put(col {
                 pad(dp(14), dp(10), 0, dp(10))

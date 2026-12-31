@@ -226,7 +226,7 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
     }
 
     private fun waitSheet(wait: List<com.samisalah.zawiya.core.Task>, d: LocalDate) = s.show {
-        put(a.title("Not on today", Night, 22f), 18); put(a.small("Each one moves up when there’s room.", Night), 5)
+        put(a.title("Not on today", Night, 22f), 18); put(a.small("None of these are on today’s plan. Tap one to change it.", Night), 5)
         wait.forEachIndexed { i, x -> put(parts.taskRow(x, d), if (i == 0) 14 else 8) }
         put(a.button("Close", Night, false) { s.close() }, 16)
     }
@@ -242,11 +242,11 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
                 if (App.prefs.adhkar != "none" && App.prefs.shows("adhkar")) Sheets.Row("Bedtime adhkar", "", R.drawable.ic_adhkar, Pic.BEADS.color) {
                     if (own) com.samisalah.zawiya.guard.Apps.intent(a, com.samisalah.zawiya.guard.Apps.Tool.ADHKAR)?.let(a::startActivity) ?: a.open("adhkar sleep") else a.open("adhkar sleep")
                 } else null,
-                Sheets.Row("Tomorrow", "", R.drawable.ic_calendar, Pic.CALENDAR.color) { a.day = today.plusDays(1); a.draw() },
+                Sheets.Row("Tomorrow", "", R.drawable.ic_calendar, Pic.CALENDAR.color, Pic.MORNING) { a.day = today.plusDays(1); a.draw() },
                 if (now < shape.bed + 4 * com.samisalah.zawiya.core.HOUR) Sheets.Row("I have to work tonight", "", R.drawable.ic_clock, Pic.CLOCK.color) {
                     App.prefs.late = "$today ${maxOf(now, shape.bed) + 2 * com.samisalah.zawiya.core.HOUR}"; a.draw(true); s.say("Bedtime moved two hours. Fajr didn’t.")
                 } else null,
-                if (wait.isNotEmpty()) Sheets.Row(t("Not on today yet, {0}", Say.number(wait.size)), "", R.drawable.ic_check, Pic.WORK.color) { waitSheet(wait, today) } else null))
+                if (wait.isNotEmpty()) Sheets.Row(t("Not on today yet, {0}", Say.number(wait.size)), "", R.drawable.ic_check, Pic.WORK.color, Pic.WORK) { waitSheet(wait, today) } else null))
         })
     }
 

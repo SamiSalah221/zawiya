@@ -402,7 +402,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     motionRules()
     archRules()
     backRules()
-    placeRules(sh)
+    placeRules(sh, tt)
 
     println("$n checks passed")
 }

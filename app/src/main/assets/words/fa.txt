@@ -2157,8 +2157,8 @@ Due this day
 Not on today
 امروز نیست
 
-Each one moves up when there’s room.
-هر کدام وقتی جا باشد بالا می‌آید.
+None of these are on today’s plan. Tap one to change it.
+هیچ‌کدام از این‌ها در برنامه‌ی امروز نیست. روی یکی بزن تا تغییرش دهی.
 
 And {0} more
 و {0} تای دیگر
@@ -10463,3 +10463,6 @@ What’s waiting
 
 Today’s, and how they’re worked out
 وقت‌های امروز و اینکه چطور حساب می‌شوند
+
+It comes off {0}.
+از {0} برداشته می‌شود.

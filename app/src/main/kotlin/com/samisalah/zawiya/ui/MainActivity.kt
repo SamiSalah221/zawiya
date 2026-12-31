@@ -93,6 +93,8 @@ class MainActivity : Activity() {
     private val more = Rooms(this)
     internal val levels = LevelPage(this)
     private val search = FindPage(this)
+    /** Find, with what was already typed somewhere else. */
+    internal fun find(words: String) { open("find"); search.look(words) }
 
     private val main = Handler(Looper.getMainLooper())
     private val clock = object : Runnable { override fun run() { each(); turned(); main.postDelayed(this, 1000L) } }
@@ -426,8 +428,8 @@ class MainActivity : Activity() {
     }
 
     internal fun fromUnload() = sheets.list("Bring in tasks", "A list with one task on each line.", listOf(
-        Sheets.Row("Choose the file", icon = R.drawable.ic_apps, color = POINTS[2].second) { file(12, "*/*") },
-        Sheets.Row("Paste what I copied", icon = R.drawable.ic_pen, color = POINTS[5].second) { bring(pasted()) }))
+        Sheets.Row("Choose the file", icon = R.drawable.ic_apps, color = POINTS[2].second, pic = Pic.SAVE) { file(12, "*/*") },
+        Sheets.Row("Paste what I copied", icon = R.drawable.ic_pen, color = POINTS[5].second, pic = Pic.LETTER) { bring(pasted()) }))
 
     internal fun pasted(): String? = getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()
     internal fun copy(s: String, said: String) { getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Zawiya", s)); sheets.say(said) }

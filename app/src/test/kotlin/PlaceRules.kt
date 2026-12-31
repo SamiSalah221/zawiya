@@ -2,9 +2,9 @@ import com.samisalah.zawiya.core.*
 import java.time.LocalDate
 
 /** A task put on a part of the day lands there, and the phone’s eight parts fold into five. */
-fun placeRules(sh: DayShape) {
+fun placeRules(sh: DayShape, tt: Timetable) {
     val d = sh.date
-    fun task(id: String, part: String?, mins: Int = 30, due: LocalDate? = d) = Task(id, id, mins, due, part = part)
+    fun task(id: String, part: String?, mins: Int = 30, due: LocalDate? = d, day: LocalDate = d) = Task(id, id, mins, due, part = part, partDay = part?.let { day })
     fun plan(at: String, tasks: List<Task>, events: List<Event> = emptyList()) =
         Planner.plan(PlanInput(t("${d}T$at"), sh, emptyMap(), tasks, events, emptyList(), emptyList(), emptySet(), emptySet(), 0))
     fun DayPlan.of(id: String) = entries.firstOrNull { it.task?.id == id }
@@ -20,16 +20,22 @@ fun placeRules(sh: DayShape) {
         eq(p.entries.count { it.task?.id == "x" }, 1, "${h.id}: once")
         eq(plan("05:55", listOf(task("x", h.id))).of("x")?.s, plan("05:55", listOf(task("x", h.id))).of("x")?.s, "${h.id}: the same every time")
     }
-    // whatever the time and however long, it starts inside its part and never runs over a prayer or past bedtime
+    // whatever the time and however long, it never runs over a prayer, is never cut short and never starts in the past
     val busy = sh.part("asr").let { listOf(Event("Lab", it.s, it.e)) }
     for (now in generateSequence(t("${d}T05:00")) { it + 20 * MIN }.takeWhile { it < t("${d}T23:00") }) for (h in Hours.all) for (mins in listOf(15, 30, 120)) for (events in listOf(emptyList(), busy)) {
         val p = Planner.plan(PlanInput(now, sh, emptyMap(), listOf(task("x", h.id, mins)), events, emptyList(), emptyList(), emptySet(), emptySet(), 0))
         val e = p.of("x") ?: continue
         if (!e.why.startsWith("You put it")) continue
-        val what = "${h.id} at ${hm(now)}, $mins min"; val span = sh.part(h.id)
-        n++; check(e.s >= span.s && e.s < span.e) { "$what: starts at ${hm(e.s)}" }
-        n++; check(e.e > e.s && e.e <= sh.bed) { "$what: ends at ${hm(e.e)}" }
+        val what = "${h.id} at ${hm(now)}, $mins min"
+        n++; check(e.s >= now && e.s >= sh.part(h.id).s) { "$what: starts at ${hm(e.s)}" }
+        eq(e.e - e.s, mins * MIN, "$what: its whole length")
         n++; check(!onPrayer(p, e)) { "$what: ${hm(e.s)} to ${hm(e.e)} is over a prayer" }
+    }
+    // with room in the part it sits on nothing, not even a meal
+    // Maghrib’s is short, and after dinner there is only room for a quarter hour
+    for ((part, mins) in listOf("dhuhr" to 30, "maghrib" to 15)) plan("09:00", listOf(task("x", part, mins))).let { p ->
+        val e = p.of("x")!!; n++
+        check(p.entries.none { it !== e && it.s < e.e && it.e > e.s }) { "$part: ${hm(e.s)} is over ${p.entries.filter { it !== e && it.s < e.e && it.e > e.s }.map { it.title }}" }
     }
     // the family window and Asr are theirs to fill
     eq(plan("05:55", listOf(task("x", "maghrib", 20))).of("x") != null, true, "their own pick, even at Maghrib")
@@ -45,7 +51,76 @@ fun placeRules(sh: DayShape) {
     eq(sh.left("dhuhr", t("${d}T19:00")), false, "Dhuhr is over by seven")
     eq(sh.left("isha", t("${d}T19:00")), true, "Isha isn’t")
     // one put on a later day waits for that day, and isn’t listed as not fitting
-    plan("09:00", listOf(task("x", "asr", due = d.plusDays(2)))).let { eq(it.of("x"), null, "waits for its day"); eq(it.waiting.map { w -> w.id }, emptyList<String>(), "and isn’t waiting") }
+    plan("09:00", listOf(task("x", "asr", due = d.plusDays(2), day = d.plusDays(2)))).let { eq(it.of("x"), null, "waits for its day"); eq(it.waiting.map { w -> w.id }, emptyList<String>(), "and isn’t waiting") }
+
+    // ---- a deadline and the day they’ll do it are two things ----
+    fun put(p: DayPlan, id: String) = p.of(id)?.why?.startsWith("You put it") == true
+    plan("09:00", listOf(task("x", "asr", due = d.plusDays(5)))).let { p ->
+        n++; check(put(p, "x") && sh.band(p.of("x")!!.s) == Band.ASR) { "due in five days, done today at Asr: ${p.of("x")}" }
+        eq(p.of("x")!!.task!!.due, d.plusDays(5), "the deadline stays")
+    }
+    plan("09:00", listOf(task("x", "asr", due = d, day = d.plusDays(1)))).let { p ->
+        n++; check(p.of("x") != null && !put(p, "x")) { "due today, put on tomorrow: today it’s on the day, on no part" }
+    }
+    // overdue is treated as any overdue task is: listed, and not tucked away until its part day
+    plan("09:00", listOf(task("x", "asr", due = d.minusDays(2), day = d.plusDays(1)))).let { eq(it.waiting.map { w -> w.id }, listOf("x"), "overdue, put on tomorrow") }
+    // the day for it has gone by: the part is empty again, and it plans like any other
+    task("x", "isha", day = d.minusDays(1)).let { x ->
+        eq(x.partOn(d), null, "nothing lit"); plan("09:00", listOf(x)).let { p -> n++; check(p.of("x") != null && !put(p, "x")) { "gone by: ${p.of("x")}" } }
+    }
+    eq(task("x", "isha").partOn(d), "isha", "still lit today")
+    // with no deadline it finds a spot like one with no sun, the next day and every day after
+    for (back in listOf(1L, 5L)) plan("09:00", listOf(task("x", "asr", due = null, day = d.minusDays(back)))).let { p -> n++; check(p.of("x") != null && !put(p, "x")) { "$back days gone, no deadline: ${p.of("x")}" } }
+    eq(task("x", "asr", due = d.plusDays(10), day = d.minusDays(1)).plannable(d), false, "a far deadline is still a deadline")
+    eq(task("x", "asr", due = null, day = d.plusDays(2)).plannable(d), false, "one for a later day waits for it")
+    // one added with no sun is the same: its day and every day after, never overdue, never stale for its date
+    fun loose(back: Long) = Task("x", "x", 30, null, partDay = d.minusDays(back), made = t("${d.minusDays(back)}T09:00"))
+    for (back in listOf(0L, 1L, 30L)) plan("09:00", listOf(loose(back))).let { p -> n++; check(p.of("x") != null) { "no sun, $back days on: not on the day" } }
+    eq(loose(30).daysLeft(d), null, "never overdue")
+    eq(Clear.stale(listOf(loose(30)), emptyList(), d), emptyList<Clear.Stale>(), "and the clean out leaves it")
+    // moved to tomorrow it waits for tomorrow, even one that matters a lot, and isn’t listed as not fitting
+    plan("09:00", listOf(loose(-1).copy(priority = 1))).let { eq(it.of("x"), null, "waits for tomorrow"); eq(it.waiting.map { w -> w.id }, emptyList<String>(), "and isn’t waiting") }
+
+    // ---- one they started goes first, where it is now, and not again later ----
+    plan("09:00", listOf(task("x", "isha").copy(doing = true, began = t("${d}T09:00")), Task("y", "y", 60, d))).let { p ->
+        eq(p.of("x")?.s, t("${d}T09:00"), "now"); eq(p.entries.count { it.task?.id == "x" }, 1, "once")
+        n++; check(p.entries.filter { it.task?.id == "y" }.none { it.s < p.of("x")!!.e && it.e > p.of("x")!!.s }) { "other work under the one they’re doing" }
+    }
+
+    // ---- two on a part never lie on each other ----
+    fun apart(p: DayPlan, what: String) {
+        val a = p.of("a"); val b = p.of("b"); n++
+        check(a != null && b != null) { "$what: $a and $b" }
+        n++; check(a!!.e <= b!!.s || b.e <= a.s) { "$what: ${hm(a.s)} to ${hm(a.e)} and ${hm(b.s)} to ${hm(b.e)}" }
+        n++; check(!onPrayer(p, a) && !onPrayer(p, b)) { "$what: over a prayer" }
+    }
+    val two = listOf(task("a", "dhuhr"), task("b", "dhuhr"))
+    apart(plan("09:00", two, full), "a class over all of Dhuhr")
+    apart(plan("09:00", listOf(task("a", "dhuhr", 240), task("b", "dhuhr", 240))), "more than the part holds")
+
+    // ---- June in Tempe, when bedtime comes before Isha ----
+    val june = LocalDate.parse("2027-06-22")
+    fun summer(fajr: String?): DayShape {
+        fun slots(x: LocalDate) = tt.day(x, Z, LAT, LNG, true).mapIndexed { i, s -> s.copy(iqamahs = if (fajr == null) emptyList() else if (i == 0) listOf(t("${x}T$fajr")) else s.iqamahs) }
+        return DayShape(june, slots(june), slots(june.plusDays(1)), 8.0, Z)
+    }
+    for ((what, day) in listOf("a 4:30 iqamah" to summer("04:30"), "at home" to summer(null))) for (part in listOf("maghrib", "isha")) {
+        n++; check(day.bed < day.slots[4].adhan) { "$what: the test needs bedtime before Isha" }
+        val now = t("${june}T09:00")
+        eq(day.left(part, now), true, "$what: $part hasn’t passed at nine in the morning")
+        val p = Planner.plan(PlanInput(now, day, emptyMap(), listOf(task("x", part, due = june, day = june)), emptyList(), emptyList(), emptyList(), emptySet(), emptySet(), 0))
+        val e = p.of("x"); n++
+        check(e != null && put(p, "x") && e.s >= day.part(part).s) { "$what, $part: ${e?.let { hm(it.s) }}" }
+        n++; check(!onPrayer(p, e!!)) { "$what, $part: over a prayer" }
+    }
+
+    // ---- Ramadan at home: never on Taraweeh ----
+    val first = LocalDate.parse("2027-02-10")
+    fun bare(x: LocalDate) = tt.day(x, Z, LAT, LNG, true).map { it.copy(iqamahs = emptyList()) }
+    val ram = DayShape(first, bare(first), bare(first.plusDays(1)), 8.0, Z, kind = DayKind(ramadan = true, fastsNext = true))
+    val night = Planner.plan(PlanInput(t("${first}T09:00"), ram, emptyMap(), listOf(task("x", "isha", due = first, day = first)), emptyList(), emptyList(), emptyList(), emptySet(), emptySet(), 0))
+    val pray = night.entries.first { it.title == "Taraweeh" }
+    night.of("x").let { e -> n++; check(e != null && (e.e <= pray.s || e.s >= pray.e)) { "on Taraweeh: ${e?.let { hm(it.s) }}, ${hm(pray.s)} to ${hm(pray.e)}" } }
 
     // ---- the phone ----
     eq(PhoneFive.fold(listOf(1, 2, 3, 4, 5, 6, 7, 8)), listOf(3, 7, 5, 6, 15), "eight into five")

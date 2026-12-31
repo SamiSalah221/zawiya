@@ -2155,8 +2155,8 @@ Due this day
 Not on today
 ليست ضمن اليوم
 
-Each one moves up when there’s room.
-تنتقل كل واحدة إلى يومك حين يتسع الوقت.
+None of these are on today’s plan. Tap one to change it.
+لا شيء من هذه في خطة اليوم. اضغط على أحدها لتغيّره.
 
 And {0} more
 و{0} غيرها
@@ -9491,3 +9491,6 @@ What’s waiting
 
 Today’s, and how they’re worked out
 أوقات اليوم، وكيف تُحسب
+
+It comes off {0}.
+تُرفع من {0}.

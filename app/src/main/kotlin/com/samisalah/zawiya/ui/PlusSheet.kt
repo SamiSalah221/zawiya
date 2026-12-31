@@ -15,7 +15,6 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Clear
 import com.samisalah.zawiya.core.Hour
 import com.samisalah.zawiya.core.Hours
-import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Span
 import com.samisalah.zawiya.core.Task
@@ -38,27 +37,40 @@ internal class PlusSheet(private val a: MainActivity) {
         val today = Engine.currentDay()
         // the day they’re looking at, when they came from a part of it
         val looking = a.day?.takeIf { it.isAfter(today) } ?: today
-        var part: String? = t?.part ?: from
-        var due: LocalDate? = t?.due ?: if (from != null) looking else null
-        var chose = from != null
+        // a part that is today or later is lit. One whose day has gone by is empty again
+        var part: String? = if (t == null) from else t.partOn(today)
+        /** The day for the part, when one has been picked: by them, or by the day of My day they came from. */
+        var chosen: LocalDate? = if (t == null) looking.takeIf { from != null } else t.partDay.takeIf { part != null }
+        var due: LocalDate? = t?.due
+        var week = due == today.plusDays(6)
+        var chose = false
         var moved = t == null
         var pic: String? = t?.pic
         var mins: Int? = t?.minutes ?: if (t == null) 30 else null
         var pr = t?.priority ?: 2
         var more = false
 
+        // no content description: a screen reader would say it in place of what they typed
         val name = field(t?.title ?: first, "Its name").apply {
-            contentDescription = t("Its name"); imeOptions = EditorInfo.IME_ACTION_DONE
+            imeOptions = EditorInfo.IME_ACTION_DONE
         }
 
-        /** The day it goes on. A part of today that is over means tomorrow’s. */
+        /** No sun and no date of their own: it finds a spot today and every day after, with no deadline. “Any time” under More is how to say not today. */
+        fun anyDay() = part == null && due == null && !chose && (t == null || t.partDay != null)
+        /** The day it starts looking from: today, or the later day it was moved to. */
+        fun from() = t?.partDay?.takeIf { t.part == null && it.isAfter(today) } ?: today
+
+        /** The day for the lit sun. A part of today that the clock has passed means tomorrow’s. */
         fun on(): LocalDate? {
-            val p = part ?: return due
-            val d = due?.takeIf { !it.isBefore(today) } ?: today
+            val p = part ?: return null
+            val d = chosen?.takeIf { !it.isBefore(today) } ?: today
             return if (d == today && !Engine.shape(today).left(p, App.now())) today.plusDays(1) else d
         }
         fun called(p: String, d: LocalDate?) = tr(Engine.shape(d ?: today).slots.first { it.prayer.id == p }.label).toString()
         fun dayName(d: LocalDate) = if (d == today) tr("Today").toString() else if (d == today.plusDays(1)) tr("Tomorrow").toString() else if (d.isBefore(today) || d.isAfter(today.plusDays(6))) Say.short(d) else Say.weekday(d.dayOfWeek, TextStyle.FULL)
+
+        fun putOn(p: String, day: LocalDate) = if (day == today) t("Put it on {0}", called(p, day))
+            else if (day == today.plusDays(1)) t("Put it on tomorrow’s {0}", called(p, day)) else t("Put it on {0}, {1}", called(p, day), dayName(day))
 
         s.show {
             val whatBox = col(); val whenBox = col(); val putBox = col(); val moreBox = col()
@@ -75,6 +87,7 @@ internal class PlusSheet(private val a: MainActivity) {
             }
 
             var button: () -> Unit = {}
+            var days: () -> Unit = {}
             fun suns() {
                 whenBox.removeAllViews()
                 val shape = Engine.shape(on() ?: today)
@@ -82,9 +95,7 @@ internal class PlusSheet(private val a: MainActivity) {
                     val label = tr(shape.slots.first { it.prayer.id == h.id }.label).toString()
                     sun(h, label, part == h.id) {
                         part = if (part == h.id) null else h.id; moved = true
-                        if (part != null) { if (due == null || due!!.isBefore(today) || (chose && due == today.plusDays(6) && t == null)) due = today }
-                        else if (!chose) due = t?.due
-                        suns(); button()
+                        suns(); button(); days()
                     }
                 }
                 // five across where every name has room, else three, else two
@@ -99,45 +110,54 @@ internal class PlusSheet(private val a: MainActivity) {
                         repeat(n - some.size) { put(android.widget.Space(a), 7, 0, FILL, 1f) }
                     }, if (i == 0) 0 else 10)
                 }
-                val p = part
-                if (p != null && (due == null || due == today) && on() != today)
-                    whenBox.put(label(t("{0} has passed today, so it goes on tomorrow’s.", called(p, today)), 14f, ink.soft), 8)
+                // what Save will do with the sun, and nothing when it leaves the day as it is
+                val p = part; val day = on()
+                val was = t?.partOn(today); val wasDay = t?.partDay.takeIf { was != null }
+                val line = when {
+                    !moved || (t != null && p == was && day == wasDay) -> null
+                    p != null && (chosen ?: today) == today && day != today -> t("{0} has passed today, so it goes on tomorrow’s.", called(p, today))
+                    t == null -> null
+                    p != null -> putOn(p, day!!)
+                    was != null -> t("It comes off {0}.", called(was, wasDay))
+                    else -> null
+                }
+                if (line != null) whenBox.put(label(line, 14f, ink.soft), 8)
             }
 
             fun save() {
                 val n = name.text.toString().trim()
                 if (n.isEmpty()) { name.error = tr("Say what it is"); name.requestFocus(); return }
                 val same = App.store.tasks().firstOrNull { it.id != t?.id && Clear.same(it.title, n) }
-                val d = if (moved) on() else t?.due
-                val x = (t ?: Task("z" + App.now(), n, mins, d, pr, made = App.now())).copy(title = n, minutes = mins, due = d, priority = pr, pic = pic, part = part)
+                // a sun never touches the deadline, and an untouched one stays as it was
+                // a part whose day went by stays on it as it is: that is how it keeps finding a spot
+                val sun = if (moved) part else t?.part
+                val day = if (!moved) t?.partDay else on() ?: from().takeIf { anyDay() }
+                val x = (t ?: Task("z" + App.now(), n, mins, due, pr, made = App.now())).copy(title = n, minutes = mins, due = due, priority = pr, pic = pic, part = sun, partDay = day)
                 App.store.putTask(x); s.close(); a.draw(true)
                 val plan = Engine.planDay(today).entries
                 val at = plan.firstOrNull { it.task?.id == x.id }
-                val p = x.part
                 s.say(when {
                     same != null -> t("Added. You already have one called “{0}”.", same.title)
-                    p != null && d == today && at != null -> {
-                        val crowded = plan.any { it !== at && Span(it.s, it.e).hits(Span(at.s, at.e)) } || at.e - at.s < (x.minutes ?: 30) * MIN
-                        if (crowded) t("It’s on {0} at {1}, though there’s little room.", called(p, d), Engine.hm(at.s)) else t("It’s on {0} at {1}.", called(p, d), Engine.hm(at.s))
+                    moved && sun != null && day == today && at != null -> {
+                        val crowded = plan.any { it !== at && it.title != "Sleep" && Span(it.s, it.e).hits(Span(at.s, at.e)) } || at.s >= Engine.shape(today).part(sun).e
+                        if (crowded) t("It’s on {0} at {1}, though there’s little room.", called(sun, day), Engine.hm(at.s)) else t("It’s on {0} at {1}.", called(sun, day), Engine.hm(at.s))
                     }
-                    p != null && d != null && d.isAfter(today) -> t("It’s on {0}, {1}.", called(p, d), dayName(d))
+                    moved && sun != null && day != null && day.isAfter(today) -> t("It’s on {0}, {1}.", called(sun, day), dayName(day))
                     at != null -> t("It’s at {0}.", Engine.hm(at.s))
-                    d == today -> tr("There’s no room left today, so it waits below.").toString()
+                    due == today || sun == null && day == today -> tr("There’s no room left today, so it waits below.").toString()
                     else -> tr("Saved for later.").toString()
                 })
             }
 
             button = {
                 putBox.removeAllViews()
-                val p = part; val d = on()
+                val p = part; val day = on(); val by = due
                 val words = when {
                     t != null -> "Save"
-                    p != null && d == today -> t("Put it on {0}", called(p, d))
-                    p != null && d == today.plusDays(1) -> t("Put it on tomorrow’s {0}", called(p, d))
-                    p != null -> t("Put it on {0}, {1}", called(p, d), dayName(d!!))
-                    d == null -> "Keep it for later"
-                    d == today -> "Put it on my day"
-                    else -> t("Add it, due {0}", dayName(d))
+                    p != null -> putOn(p, day!!)
+                    by == today || anyDay() -> "Put it on my day"
+                    by == null -> "Keep it for later"
+                    else -> t("Add it, due {0}", dayName(by))
                 }
                 putBox.put(goldButton(words) { save() }.apply { tag = "put" })
             }
@@ -152,29 +172,44 @@ internal class PlusSheet(private val a: MainActivity) {
                 })
                 if (!more) return
                 fun part2(title: String, w: View) { moreBox.put(label(title, 15f, ink.soft, MEDIUM), 14); moreBox.put(w, 8) }
-                part2("How long?", pills(listOf(15, 30, 45, 60, 90, 120), mins ?: 0, { if (it % 60 == 0) t("{0} h", it / 60) else "$it" }) { mins = it; more() })
+                // six across are too narrow to tap on a small screen
+                moreBox.put(label("How long?", 15f, ink.soft, MEDIUM), 14)
+                listOf(15, 30, 45, 60, 90, 120).chunked(if (resources.displayMetrics.widthPixels < dp(380)) 3 else 6).forEach { some ->
+                    moreBox.put(pills(some, mins ?: 0, { if (it % 60 == 0) t("{0} h", it / 60) else "$it" }) { mins = it; more() }, 8)
+                }
                 val soon = listOf<Pair<String, LocalDate?>>("Today" to today, "Tomorrow" to today.plusDays(1), "This week" to today.plusDays(6), "Any time" to null)
-                fun pick(d: LocalDate?, loose: Boolean) {
-                    due = d; chose = true; moved = true
-                    if (loose) part = null
+                fun pick(d: LocalDate?, loose: Boolean, wholeWeek: Boolean = false) {
+                    moved = true
+                    // with a sun lit a day is the day for that sun. “This week” and “Any time” are no day, so they take the sun off
+                    if (part != null && !loose) chosen = d
+                    else {
+                        due = d; week = wholeWeek; chose = true
+                        chosen = d.takeUnless { loose }
+                        if (loose) part = null
+                    }
                     suns(); button(); more()
                 }
                 val none = "" to LocalDate.MIN
-                val now = soon.firstOrNull { (w, d) -> (chose || t != null) && d == due && (part == null || (w != "This week" && w != "Any time")) } ?: none
-                part2("Which day?", pills(soon, now, { it.first }) { (w, d) -> pick(d, w == "This week" || w == "Any time") })
-                val days = (2L..6L).map { today.plusDays(it) }
-                moreBox.put(pills(days, due?.takeIf { it in days && !(part == null && it == today.plusDays(6)) } ?: LocalDate.MIN, { Say.weekday(it.dayOfWeek, TextStyle.SHORT) }) { pick(it, false) }, 8)
+                // the sun’s day while one is lit, else the deadline
+                val lit = on() ?: due ?: from().takeIf { anyDay() }
+                val whole = week && part == null
+                val now = soon.firstOrNull { (w, d) -> d == lit && (w != "This week" || whole) } ?: none
+                part2("Which day?", pills(soon, now, { it.first }) { (w, d) -> pick(d, w == "This week" || w == "Any time", w == "This week") })
+                val rest = (2L..6L).map { today.plusDays(it) }
+                moreBox.put(pills(rest, lit?.takeIf { it in rest && !(whole && it == today.plusDays(6)) } ?: LocalDate.MIN, { Say.weekday(it.dayOfWeek, TextStyle.SHORT) }) { pick(it, false) }, 8)
                 part2("How much does it matter?", pills(listOf(1, 2, 3), pr, { when (it) { 1 -> "A lot"; 2 -> "Normal"; else -> "Whenever" } }) { pr = it; more() })
                 if (t != null) return
                 fun other(pic: Pic, title: String, sub: String, go: () -> Unit) = moreBox.put(creamRow(pic, title, sub) { s.close(); go() }, 8)
                 moreBox.put(label("Something else", 15f, ink.soft, MEDIUM), 14)
-                other(Pic.GYM, "Somewhere to be", "The gym, a visit. The phone can stay closed until you’re there") { a.places.lockIn(null) }
-                other(Pic.TIMER, "Work on one thing now", "Closes the phone while you do it") { a.tasks.work() }
+                // what they typed goes along
+                fun typed() = name.text.toString().trim()
+                other(Pic.GYM, "Somewhere to be", "The gym, a visit. The phone can stay closed until you’re there") { a.places.lockIn(null, typed()) }
+                other(Pic.TIMER, "Work on one thing now", "Closes the phone while you do it") { a.tasks.work(typed()) }
                 other(Pic.QURAN, "Quran pages", Engine.pagesToday().let { (n, g) -> if (n >= g) "Today’s are done" else t("{0} left today", com.samisalah.zawiya.core.Reports.plural(g - n, "page")) }) { a.open("quran") }
-                other(Pic.TICK, "A daily habit", "Small and steady") { a.open("habits") }
-                other(Pic.DUAS, "Someone to make dua for", "They come up between the adhan and the iqamah") { a.duas.edit(null) }
+                other(Pic.TICK, "A daily habit", "Small and steady") { a.open("habits"); typed().let { if (it.isNotEmpty()) HabitsPage(a).own(it) } }
+                other(Pic.DUAS, "Someone to make dua for", "They come up between the adhan and the iqamah") { a.duas.edit(null, typed()) }
                 other(Pic.CALENDAR, "Something from outside", "A calendar, or a list of tasks") { a.tasks.outside() }
-                other(Pic.ABOUT, "Find anything", "") { a.open("find") }
+                other(Pic.ABOUT, "Find anything", "") { a.find(typed()) }
             }
 
             put(name, 16)
@@ -185,6 +220,7 @@ internal class PlusSheet(private val a: MainActivity) {
             put(link("Cancel", ink) { s.close() }.apply { gravity = Gravity.CENTER }, 0)
             // done on the keyboard only puts it down, so the pictures and suns are in sight
             name.setOnEditorActionListener { v, _, _ -> context.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(v.windowToken, 0); v.clearFocus(); what(); true }
+            days = { more() }
             what(); suns(); button(); more()
         }
     }

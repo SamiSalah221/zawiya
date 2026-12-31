@@ -2155,8 +2155,8 @@ Due this day
 Not on today
 آج کے دن میں نہیں
 
-Each one moves up when there’s room.
-جگہ بنتے ہی ہر ایک اوپر آ جاتا ہے۔
+None of these are on today’s plan. Tap one to change it.
+ان میں سے کوئی بھی آج کے منصوبے میں نہیں۔ بدلنے کے لیے کسی پر دبائیں۔
 
 And {0} more
 اور مزید {0}
@@ -10440,3 +10440,6 @@ What’s waiting
 
 Today’s, and how they’re worked out
 آج کے اوقات، اور یہ کیسے نکالے جاتے ہیں
+
+It comes off {0}.
+یہ {0} سے ہٹ جائے گا۔

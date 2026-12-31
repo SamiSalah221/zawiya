@@ -113,12 +113,12 @@ internal class Places(private val a: MainActivity) {
 
     private fun place(p: Spot) = s.list(p.name, rows = listOf(
         Sheets.Row("I’m there now", "Moves it to this exact spot", R.drawable.ic_maps, c(4)) { a.here { l -> if (l == null || l.accuracy > 60f) s.say("Couldn’t get a sharp enough fix.") else { App.prefs.spots = App.prefs.spots.map { if (it.id == p.id) it.copy(lat = l.latitude, lng = l.longitude) else it }; done(); s.say("Saved.") } } },
-        Sheets.Row("Open from further away", t("For a big building or a parking lot. Now {0}", Say.far(p.radiusM.toFloat())), R.drawable.ic_focus, c(3)) { App.prefs.spots = App.prefs.spots.map { if (it.id == p.id) it.copy(radiusM = if (it.radiusM >= 480) 120 else it.radiusM * 2) else it }; done() },
+        Sheets.Row("Open from further away", t("For a big building or a parking lot. Now {0}", Say.far(p.radiusM.toFloat())), R.drawable.ic_focus, c(3), Pic.STEPS) { App.prefs.spots = App.prefs.spots.map { if (it.id == p.id) it.copy(radiusM = if (it.radiusM >= 480) 120 else it.radiusM * 2) else it }; done() },
         Sheets.Row("Remove", "Lock-ins there stop too", R.drawable.ic_broom, c(6)) { App.prefs.spots = App.prefs.spots.filter { it.id != p.id }; App.prefs.lockIns = App.prefs.lockIns.filter { it.spot != p.id }; App.prefs.eventSpots = App.prefs.eventSpots.filterValues { it != p.id }; done() }))
 
-    fun lockIn(w: LockIn?) {
+    fun lockIn(w: LockIn?, first: String = "") {
         if (w == null) return a.turn("lockins", true, App.prefs.lockIns.isNotEmpty() || App.prefs.spots.isNotEmpty() || App.prefs.eventSpots.isNotEmpty()) {
-            pick("Where do you need to be?") { p -> form(LockIn("l" + App.now().toString(36), p.name, p.id, setOf(1, 3, 5)), p.name, true) }
+            pick("Where do you need to be?") { p -> form(LockIn("l" + App.now().toString(36), first.ifEmpty { p.name }, p.id, setOf(1, 3, 5)), p.name, true) }
         }
         s.list(w.title, Say.stop(when_(w)), listOf(
             Sheets.Row("Change it", "", R.drawable.ic_pen, c(0)) { form(w, App.prefs.spots.firstOrNull { it.id == w.spot }?.name ?: "", false) },
@@ -169,7 +169,7 @@ internal class Places(private val a: MainActivity) {
         if (m == null) return find("Your masjid", "Its name", "") { n, lat, lng -> saved(App.prefs.masajid + Masjid(n, lat, lng, 120)); s.say(t("{0} is saved.", n)) }
         s.list(m.name, rows = listOfNotNull(
             Sheets.Row("I’m there now", "Moves it to this exact spot, sharper than the map", R.drawable.ic_maps, c(4)) { a.here { l -> if (l == null || l.accuracy > 60f) s.say("Couldn’t get a sharp enough fix. Try near a window or outside.") else { saved(App.prefs.masajid.map { if (it == m) it.copy(lat = l.latitude, lng = l.longitude) else it }); s.say("Saved.") } } },
-            if (App.prefs.masajid.firstOrNull() != m) Sheets.Row("Make it the main one", "Prayer times and directions follow it", R.drawable.ic_check, c(3)) { saved(listOf(m) + App.prefs.masajid.filter { it != m }) } else null,
+            if (App.prefs.masajid.firstOrNull() != m) Sheets.Row("Make it the main one", "Prayer times and directions follow it", R.drawable.ic_check, c(3), Pic.MASJID) { saved(listOf(m) + App.prefs.masajid.filter { it != m }) } else null,
             Sheets.Row("Remove", "", R.drawable.ic_broom, c(6)) { s.ask(t("Remove {0}?", m.name), "The phone won’t open there anymore.", "Remove") { saved(App.prefs.masajid.filter { it != m }) } }))
     }
 
