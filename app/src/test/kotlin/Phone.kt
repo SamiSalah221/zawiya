@@ -125,6 +125,21 @@ abstract class Phone {
 
     protected fun Activity.shows(s: String) = texts(window.decorView).any { s in it }
     protected fun Activity.press(s: String) { settle(); assertTrue("nothing to tap called \"$s\" in ${texts(window.decorView).filter { it.length < 60 }.distinct().take(80)}", tap(window.decorView, s)); settle() }
+    /** Opens a part of My day by the prayer’s id, when it’s shut. */
+    protected fun Activity.unfold(part: String) { settle(); find(window.decorView) { it.tag == "strip-$part" }?.let { it.performClick(); settle() } }
+    /** Taps [s] wherever it is on My day, opening one part after another until it turns up. */
+    protected fun Activity.reach(s: String) {
+        settle(); if (tap(window.decorView, s)) { settle(); return }
+        for (part in listOf("fajr", "dhuhr", "asr", "maghrib", "isha")) { unfold(part); if (tap(window.decorView, s)) { settle(); return } }
+        press(s)
+    }
+    /** The sheet for a prayer, from its sky. */
+    protected fun Activity.sheet(part: String) { unfold(part); find(window.decorView) { it.tag == "sky-$part" }!!.performClick(); settle() }
+    /** Opens the first idea on the day, in whichever part it is. */
+    protected fun Activity.idea() {
+        for (part in listOf("", "fajr", "dhuhr", "asr", "maghrib", "isha")) { unfold(part); find(window.decorView) { it.tag == "idea" }?.let { it.performClick(); settle(); return } }
+        throw AssertionError("no idea on the day")
+    }
     protected fun Activity.type(s: String) { (find(window.decorView) { it is EditText } as EditText).setText(s) }
     protected fun shot(a: Activity, name: String, tall: Float = 1f) = save(a.window.decorView, name, tall)
     protected fun main(tab: String = MainActivity.DAY, room: String? = null): MainActivity =

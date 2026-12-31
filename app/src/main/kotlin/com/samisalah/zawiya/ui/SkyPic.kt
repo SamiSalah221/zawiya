@@ -3,6 +3,9 @@ package com.samisalah.zawiya.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.ColorFilter
+import android.graphics.PixelFormat
+import android.graphics.drawable.Drawable
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -13,19 +16,19 @@ import com.samisalah.zawiya.core.Hours
 
 /**
  * The sky of one part of the day at any size: the sun or the moon and stars, a masjid on the ground. [horizon] is how far down the
- * ground begins, and [masjid] can be left off. It turns around for Arabic, Urdu and Persian, all but the moon.
+ * ground begins, and [masjid] can be left off. [orbSize] is the sun's radius in dp, or a part of the size when not given. It turns
+ * around for Arabic, Urdu and Persian, all but the moon.
  */
-@SuppressLint("ViewConstructor")
-class SkyPic(c: Context, private val hour: Hour, private val horizon: Float = .78f, private val masjid: Boolean = true) : View(c) {
+class SkyArt(private val context: Context, private val hour: Hour, private val horizon: Float = .78f, private val masjid: Boolean = true, private val orbSize: Int = 0) : Drawable() {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
-    init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
 
-    override fun onDraw(g: Canvas) {
-        val w = width.toFloat(); val h = height.toFloat(); val dp = context.dp(1).toFloat()
+    override fun draw(g: Canvas) {
+        val w = bounds.width().toFloat(); val h = bounds.height().toFloat(); val dp = context.dp(1).toFloat()
+        g.save(); g.translate(bounds.left.toFloat(), bounds.top.toFloat()); g.clipRect(0f, 0f, w, h)
         p.style = Paint.Style.FILL
         p.shader = LinearGradient(0f, 0f, 0f, h, hour.skyTop, hour.skyLow, Shader.TileMode.CLAMP); g.drawRect(0f, 0f, w, h, p); p.shader = null
-        val r = minOf(w, h) * .13f; val x = (if (RTL) 1 - hour.orbX else hour.orbX) * w; val y = hour.orbY * h
+        val r = if (orbSize > 0) orbSize * dp else minOf(w, h) * .13f; val x = (if (RTL) 1 - hour.orbX else hour.orbX) * w; val y = hour.orbY * h
         if (hour === Hours.ISHA) {
             p.color = WHITE
             val dot = (if (w < 120 * dp) 1.3f else 1.8f) * dp
@@ -52,9 +55,22 @@ class SkyPic(c: Context, private val hour: Hour, private val horizon: Float = .7
         path.reset(); path.moveTo(0f, low); path.cubicTo(w * .3f, low - h * .09f, w * .6f, low + h * .05f, w, low - h * .05f)
         path.lineTo(w, h); path.lineTo(0f, h); path.close(); g.drawPath(path, p)
         g.restore()
+        g.restore()
     }
+
+    override fun setAlpha(a: Int) = Unit
+    override fun setColorFilter(f: ColorFilter?) = Unit
+    @Deprecated("Deprecated in Java") override fun getOpacity() = PixelFormat.OPAQUE
 
     private companion object {
         val STARS = listOf(.12f to .2f, .24f to .42f, .36f to .14f, .68f to .2f, .8f to .42f, .9f to .16f, .62f to .5f)
     }
+}
+
+/** [SkyArt] as a view of its own, for a small sky beside something. */
+@SuppressLint("ViewConstructor")
+class SkyPic(c: Context, hour: Hour, horizon: Float = .78f, masjid: Boolean = true, orbSize: Int = 0) : View(c) {
+    private val art = SkyArt(c, hour, horizon, masjid, orbSize)
+    init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    override fun onDraw(g: Canvas) { art.setBounds(0, 0, width, height); art.draw(g) }
 }

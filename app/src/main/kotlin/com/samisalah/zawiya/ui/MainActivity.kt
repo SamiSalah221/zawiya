@@ -137,7 +137,7 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { enter(it, i.getStringExtra("room")) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("tab", tab); o.putStringArrayList("rooms", ArrayList(rooms)) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; if (!asked) main.post(::askLevel); draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; dayPage.reopened(); LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; if (!asked) main.post(::askLevel); draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
     // not on a turn of the phone, and a permission prompt or a sheet only pauses
     override fun onStop() { super.onStop(); if (!isChangingConfigurations) search.wipe() }

@@ -31,7 +31,7 @@ import kotlin.math.hypot
  * this view. A phone with its animations off starts at rest. The person stands in an arch of the guide’s own tile color.
  */
 @SuppressLint("ViewConstructor")
-internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting: Boolean = false, private val reel: Reel = Reel(), private val ink: Ink = Skin.SHUT_NIGHT) : FrameLayout(c) {
+internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting: Boolean = false, private val reel: Reel = Reel(), private val ink: Ink = Skin.SHUT_NIGHT, /** A picture only, with no button to play it. */ still: Boolean = false) : FrameLayout(c) {
     val clip = Motion.of(step, woman, sitting)
     private val film = Film(c)
     private val again = c.icon(R.drawable.ic_stop, ink.soft, 20) as ImageView
@@ -45,7 +45,7 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
         contentDescription = t(clip.says)
         film.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         addView(film, LayoutParams(FILL, FILL))
-        if (clip.moves) {
+        if (clip.moves && !still) {
             again.pad(c.dp(14), c.dp(14), c.dp(14), c.dp(14)); again.isClickable = true; again.isFocusable = true; again.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
             again.setOnClickListener { if (playing) stop() else play() }
             addView(again, LayoutParams(c.dp(48), c.dp(48), Gravity.BOTTOM or Gravity.END))

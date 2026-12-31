@@ -1902,9 +1902,6 @@ Not praying these days
 Nothing closes for prayer, and nothing is owed
 برای نماز چیزی قفل نمی‌شود، و چیزی بدهکار نیستی
 
-I’m praying again
-دوباره نماز می‌خوانم
-
 Make it yours
 مال خودت کن
 
@@ -1974,9 +1971,6 @@ I have to work tonight
 Bedtime moved two hours. Fajr didn’t.
 وقت خواب دو ساعت عقب رفت. نماز صبح نه.
 
-Due today
-موعدش امروز
-
 Due {0}.
 موعدش {0}.
 
@@ -1991,9 +1985,6 @@ Clear it
 
 Already handed in, or not yours
 قبلاً تحویل داده شده، یا مال تو نیست
-
-Morning {0}
-صبح {0}
 
 Sunrise
 طلوع آفتاب
@@ -10319,4 +10310,37 @@ Your phone won’t close. You can turn that on any time on the Apps tab.
 
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی در برگه‌ی «برنامه‌ها» روشن کن.
+
+I’m back
+برگشتم
+
+My day
+روز من
+
+Back to today
+برگشت به امروز
+
+1 of {0}
+1 از {0}
+
+Not on today yet, {0}
+هنوز در امروز نیست، {0}
+
+In bed by {0}, up at {1}
+خواب تا {0}، بیداری {1}
+
+due today
+موعدش امروز
+
+Add to {0}
+افزودن به {0}
+
+Sunrise {0}
+طلوع آفتاب {0}
+
+Fajr, {0}
+صبح، {0}
+
+Fajr isn’t marked yet
+نماز صبح هنوز ثبت نشده
 

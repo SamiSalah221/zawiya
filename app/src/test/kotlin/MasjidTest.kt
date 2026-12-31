@@ -135,7 +135,7 @@ class MasjidTest : Phone() {
 
     @Test fun skippingOne() {
         val a = main(MainActivity.APPS, "adhan"); shot(a, "95_adhan", 1.9f); assertTrue(a.shows("Asr is next, at 3:11 PM")); a.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); a.press("Undo"); assertEquals("", App.prefs.skipAdhan)
-        val b = day(); b.press("Maghrib"); assertFalse("only the next one", b.shows("Skip this adhan")); b.sheets.close(); settle(); b.press("Asr"); shot(b, "96_skip_sheet"); b.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); b.press("Asr"); assertTrue(b.shows("Let this adhan call")); b.sheets.close()
+        val b = day(); b.sheet("maghrib"); assertFalse("only the next one", b.shows("Skip this adhan")); b.sheets.close(); settle(); b.sheet("asr"); shot(b, "96_skip_sheet"); b.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); b.sheet("asr"); assertTrue(b.shows("Let this adhan call")); b.sheets.close()
         at("2026-12-29T15:11"); Beat.run(App.app); assertFalse("it doesn't call", "Asr" in said()); assertNotNull("the phone still closes", Engine.lock()); assertNull("and the prayer isn't touched", rec()?.doneAt)
         at("2026-12-29T17:29"); Beat.run(App.app); assertTrue("the next one calls", "Maghrib" in said())
     }

@@ -1900,9 +1900,6 @@ Not praying these days
 Nothing closes for prayer, and nothing is owed
 لا يُقفل شيء للصلاة، ولا قضاء عليك
 
-I’m praying again
-عدت إلى الصلاة
-
 Make it yours
 اجعلها كما تحب
 
@@ -1972,9 +1969,6 @@ I have to work tonight
 Bedtime moved two hours. Fajr didn’t.
 تأخر وقت النوم ساعتين. والفجر في وقته.
 
-Due today
-موعده اليوم
-
 Due {0}.
 موعده {0}.
 
@@ -1989,9 +1983,6 @@ Clear it
 
 Already handed in, or not yours
 سُلّم من قبل، أو ليس لك
-
-Morning {0}
-الصباح {0}
 
 Sunrise
 الشروق
@@ -9347,4 +9338,37 @@ Your phone won’t close. You can turn that on any time on the Apps tab.
 
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من تبويب «التطبيقات».
+
+I’m back
+عدت
+
+My day
+يومي
+
+Back to today
+العودة إلى اليوم
+
+1 of {0}
+1 من {0}
+
+Not on today yet, {0}
+لم تدخل اليوم بعد، {0}
+
+In bed by {0}, up at {1}
+النوم عند {0}، والاستيقاظ عند {1}
+
+due today
+موعدها اليوم
+
+Add to {0}
+أضف إلى {0}
+
+Sunrise {0}
+الشروق {0}
+
+Fajr, {0}
+الفجر، {0}
+
+Fajr isn’t marked yet
+لم يُسجَّل الفجر بعد
 

@@ -112,7 +112,7 @@ class ElsewhereTest : Phone() {
 
     @Test fun takingItBack() {
         here(); at("2026-12-29T15:20"); OtherMasjid.take(App.app, asr()); assertTrue(OtherMasjid.taken(asr()))
-        day().let { it.press("Asr"); shot(it, "el_sheet"); it.press("I’m not there after all") }
+        day().let { it.sheet("asr"); shot(it, "el_sheet"); it.press("I’m not there after all") }
         assertNull(rec()?.arrivedAt); assertEquals("", App.prefs.elsewhere); assertNotNull("and it asks again", Engine.lock())
     }
 

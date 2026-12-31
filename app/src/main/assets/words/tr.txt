@@ -1900,9 +1900,6 @@ Bu günlerde namaz yok
 Nothing closes for prayer, and nothing is owed
 Namaz için hiçbir şey kilitlenmez, borç da yazılmaz
 
-I’m praying again
-Yeniden kılıyorum
-
 Make it yours
 Kendine göre ayarla
 
@@ -1972,9 +1969,6 @@ Bu gece çalışmam lazım
 Bedtime moved two hours. Fajr didn’t.
 Yatma saati iki saat kaydı. Sabah namazı kaymadı.
 
-Due today
-Son günü bugün olanlar
-
 Due {0}.
 Son günü {0}.
 
@@ -1989,9 +1983,6 @@ Clear it
 
 Already handed in, or not yours
 Zaten teslim ettin ya da senin değil
-
-Morning {0}
-Güneş {0}
 
 Sunrise
 Güneşin doğuşu
@@ -10293,4 +10284,37 @@ Telefonun kilitlenmeyecek. Bunu istediğin zaman “Uygulamalar” sekmesinden a
 
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman “Uygulamalar” sekmesinden açabilirsin.
+
+I’m back
+Döndüm
+
+My day
+Günüm
+
+Back to today
+Bugüne dön
+
+1 of {0}
+1 / {0}
+
+Not on today yet, {0}
+Henüz bugüne sığmayan, {0}
+
+In bed by {0}, up at {1}
+Yatış {0}, kalkış {1}
+
+due today
+son günü bugün
+
+Add to {0}
+{0} vaktine ekle
+
+Sunrise {0}
+Güneşin doğuşu {0}
+
+Fajr, {0}
+Sabah, {0}
+
+Fajr isn’t marked yet
+Sabah namazı henüz işaretlenmedi
 

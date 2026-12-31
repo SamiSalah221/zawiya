@@ -74,8 +74,10 @@ class SemesterTest : Phone() {
 
     @Test fun aNewTermIsOfferedOnce() {
         val a = day(); assertFalse(a.shows("A new term is on your calendar")); spring()
-        for (i in 0 until 100) { a.draw(); settle(); if (a.shows("A new term is on your calendar")) break; Thread.sleep(30) }
-        assertTrue(a.shows("A new term is on your calendar")); shot(a, "semester_9_offer"); a.press("Check: A new term"); a.wait("4 classes"); a.go(MainActivity.DAY); settle(); assertFalse("once is enough", a.shows("A new term is on your calendar"))
+        fun offer() = a.dayPage.warnings(today, false).firstOrNull { it.id == "semester" }
+        for (i in 0 until 100) { a.draw(); settle(); if (offer() != null) break; Thread.sleep(30) }
+        // the strip shows one thing at a time, and the permissions this phone lacks come first
+        assertEquals("A new term is on your calendar", offer()!!.title); shot(a, "semester_9_offer"); offer()!!.tap(); settle(); a.wait("4 classes"); a.go(MainActivity.DAY); settle(); assertFalse("once is enough", a.shows("A new term is on your calendar"))
         App.prefs.semesterOffer = "2026-12-24"; a.draw(); assertFalse("and it goes away by itself", a.shows("A new term is on your calendar"))
     }
 

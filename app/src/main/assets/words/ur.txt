@@ -1900,9 +1900,6 @@ Not praying these days
 Nothing closes for prayer, and nothing is owed
 نماز کے لیے کچھ لاک نہیں ہوتا، اور کوئی نماز ذمے نہیں
 
-I’m praying again
-میں نماز دوبارہ شروع کر رہی ہوں
-
 Make it yours
 اسے اپنا بنائیں
 
@@ -1972,9 +1969,6 @@ I have to work tonight
 Bedtime moved two hours. Fajr didn’t.
 سونے کا وقت دو گھنٹے آگے ہو گیا۔ فجر کا نہیں۔
 
-Due today
-آج آخری دن
-
 Due {0}.
 آخری تاریخ {0}۔
 
@@ -1989,9 +1983,6 @@ Clear it
 
 Already handed in, or not yours
 پہلے ہی جمع ہو چکا، یا آپ کا نہیں
-
-Morning {0}
-صبح {0}
 
 Sunrise
 سورج نکلنا
@@ -10296,4 +10287,37 @@ Your phone won’t close. You can turn that on any time on the Apps tab.
 
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 زاویہ کھولیں گے تو نماز کے اوقات نظر آئیں گے۔ لاک آپ کسی بھی وقت ”ایپس“ ٹیب میں آن کر سکتے ہیں۔
+
+I’m back
+میں واپس آ گئی ہوں
+
+My day
+میرا دن
+
+Back to today
+آج پر واپس
+
+1 of {0}
+{0} میں سے 1
+
+Not on today yet, {0}
+ابھی آج کے دن میں نہیں، {0}
+
+In bed by {0}, up at {1}
+{0} تک بستر پر، {1} بجے اٹھنا
+
+due today
+آج آخری دن
+
+Add to {0}
+{0} میں شامل کریں
+
+Sunrise {0}
+سورج نکلنا {0}
+
+Fajr, {0}
+فجر، {0}
+
+Fajr isn’t marked yet
+فجر ابھی درج نہیں
 

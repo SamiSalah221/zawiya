@@ -1900,9 +1900,6 @@ Sin rezar estos días
 Nothing closes for prayer, and nothing is owed
 Nada se cierra para la oración, y no debes nada
 
-I’m praying again
-Ya vuelvo a rezar
-
 Make it yours
 Hazla tuya
 
@@ -1972,9 +1969,6 @@ Esta noche tengo que trabajar
 Bedtime moved two hours. Fajr didn’t.
 La hora de dormir se movió dos horas. El Fajr no.
 
-Due today
-Para hoy
-
 Due {0}.
 Para el {0}.
 
@@ -1989,9 +1983,6 @@ Quitar de la lista
 
 Already handed in, or not yours
 Ya está entregado, o no es tuyo
-
-Morning {0}
-Mañana {0}
 
 Sunrise
 Salida del sol
@@ -10296,4 +10287,37 @@ Tu teléfono no se cerrará. Puedes activarlo cuando quieras en la pestaña «Ap
 
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 Verás los horarios de oración cuando abras Zawiya. Puedes activar el cierre cuando quieras en la pestaña «Apps».
+
+I’m back
+Ya volví
+
+My day
+Mi día
+
+Back to today
+Volver a hoy
+
+1 of {0}
+1 de {0}
+
+Not on today yet, {0}
+Aún sin hueco hoy, {0}
+
+In bed by {0}, up at {1}
+A dormir a las {0}, arriba a las {1}
+
+due today
+para hoy
+
+Add to {0}
+Añadir a {0}
+
+Sunrise {0}
+Salida del sol {0}
+
+Fajr, {0}
+Fajr, {0}
+
+Fajr isn’t marked yet
+Fajr aún sin marcar
 

@@ -21,7 +21,7 @@ import org.json.JSONObject
 import java.time.LocalDate
 
 /** Everything the app remembers. Stays on the phone. */
-class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
+class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 4) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE prayer(k TEXT PRIMARY KEY, plan TEXT NOT NULL, iqamah INTEGER, arrived INTEGER, done INTEGER, how TEXT)")
         db.execSQL("CREATE TABLE qada(day TEXT NOT NULL, prayer TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(day, prayer))")
@@ -29,10 +29,16 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
         db.execSQL("CREATE TABLE session(id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, at INTEGER NOT NULL, pkg TEXT NOT NULL, kind TEXT NOT NULL, who TEXT, secs INTEGER NOT NULL)")
         db.execSQL("CREATE TABLE used(day TEXT NOT NULL, pkg TEXT NOT NULL, secs INTEGER NOT NULL, PRIMARY KEY(day, pkg))")
         db.execSQL("CREATE TABLE outbox(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, body TEXT NOT NULL)")
-        second(db); third(db)
+        second(db); third(db); fourth(db)
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) { if (old < 2) second(db); if (old < 3) third(db) }
+    override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) { if (old < 2) second(db); if (old < 3) third(db); if (old < 4) fourth(db) }
+
+    /** Added in 0.7: the picture they picked for a task, and when a task was finished, so it stays in its part of the day. */
+    private fun fourth(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE task ADD COLUMN pic TEXT")
+        db.execSQL("ALTER TABLE task ADD COLUMN ended INTEGER")
+    }
 
     /** Added in 0.3: which part of the day the phone took, how long work really takes, and what was cleared out. */
     private fun third(db: SQLiteDatabase) {
@@ -134,20 +140,20 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
 
     // ---- the day ----
 
-    fun tasks(): List<Task> = list("SELECT id, title, mins, due, prio, doing, unload, made, began FROM task WHERE done IS NULL") {
-        Task(it.getString(0), it.getString(1), if (it.isNull(2)) null else it.getInt(2), it.getString(3)?.let(LocalDate::parse), it.getInt(4), it.getInt(5) == 1, it.getInt(6) == 1, it.getLong(7), it.getLong(8))
+    fun tasks(): List<Task> = list("SELECT id, title, mins, due, prio, doing, unload, made, began, pic FROM task WHERE done IS NULL") {
+        Task(it.getString(0), it.getString(1), if (it.isNull(2)) null else it.getInt(2), it.getString(3)?.let(LocalDate::parse), it.getInt(4), it.getInt(5) == 1, it.getInt(6) == 1, it.getLong(7), it.getLong(8), it.getString(9))
     }
 
     fun putTask(t: Task) {
         writableDatabase.insertWithOnConflict("task", null, ContentValues().apply {
             put("id", t.id); put("title", t.title); put("mins", t.minutes); put("due", t.due?.toString()); put("prio", t.priority)
-            put("doing", if (t.doing) 1 else 0); put("unload", if (t.fromUnload) 1 else 0); put("made", t.made); put("began", t.began)
+            put("doing", if (t.doing) 1 else 0); put("unload", if (t.fromUnload) 1 else 0); put("made", t.made); put("began", t.began); put("pic", t.pic)
         }, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
     /** Off the list, and why. Only things he did that day count as work. */
-    fun finishTask(id: String, day: String, why: Why = Why.DONE) { writableDatabase.update("task", ContentValues().apply { put("done", day); put("why", why.id); put("doing", 0) }, "id = ?", arrayOf(id)) }
-    fun unfinishTask(id: String) { writableDatabase.update("task", ContentValues().apply { putNull("done"); putNull("why") }, "id = ?", arrayOf(id)) }
+    fun finishTask(id: String, day: String, why: Why = Why.DONE) { writableDatabase.update("task", ContentValues().apply { put("done", day); put("why", why.id); put("doing", 0); put("ended", com.samisalah.zawiya.App.now()) }, "id = ?", arrayOf(id)) }
+    fun unfinishTask(id: String) { writableDatabase.update("task", ContentValues().apply { putNull("done"); putNull("why"); putNull("ended") }, "id = ?", arrayOf(id)) }
     /** Cleared on a day without being done that day: id, title, why. */
     fun cleared(day: String): List<Triple<String, String, Why>> = list("SELECT id, title, why FROM task WHERE done = ? AND why IS NOT NULL AND why != 'done'", day) { Triple(it.getString(0), it.getString(1), Why.of(it.getString(2))) }
     /** Title and day of what he really finished since [from]. */
@@ -173,6 +179,11 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
     /** id and title of what was finished on a day. */
     fun finished(day: String): List<Pair<String, String>> = list("SELECT id, title FROM task WHERE done = ? AND (why IS NULL OR why = 'done')", day) { it.getString(0) to it.getString(1) }
 
+    /** What was finished on a day and is known to have been finished when: the task and the time. */
+    fun finishedAt(day: String): List<Pair<Task, Long>> = list("SELECT id, title, pic, ended FROM task WHERE done = ? AND ended IS NOT NULL AND (why IS NULL OR why = 'done') ORDER BY ended", day) {
+        Task(it.getString(0), it.getString(1), null, null, pic = it.getString(2)) to it.getLong(3)
+    }
+
     /** Swaps in Unload's current list. Things he added here, and things he already finished here, stay as they are. */
     fun replaceFromUnload(tasks: List<Task>, events: List<Event>) {
         val db = writableDatabase
@@ -183,7 +194,7 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
             db.delete("task", "unload = 1 AND done IS NULL", null)
             // things he said aren't real don't come back under a new id, and what he started keeps its start
             val unreal = list("SELECT title FROM task WHERE why = 'unreal'") { Clear.plain(it.getString(0)) }.toSet()
-            tasks.filter { it.id !in done && Clear.plain(it.title) !in unreal }.forEach { t -> putTask(old[t.id]?.let { o -> t.copy(made = o.made, began = o.began, doing = t.doing || o.began > 0) } ?: t) }
+            tasks.filter { it.id !in done && Clear.plain(it.title) !in unreal }.forEach { t -> putTask(old[t.id]?.let { o -> t.copy(made = o.made, began = o.began, doing = t.doing || o.began > 0, pic = o.pic) } ?: t) }
             db.delete("event", null, null)
             events.forEach { ev -> db.insert("event", null, ContentValues().apply { put("title", ev.title); put("s", ev.s); put("e", ev.e) }) }
             db.setTransactionSuccessful()
@@ -206,6 +217,7 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
         list("SELECT item, day FROM kept WHERE day >= ? AND how != 'let go'", from) { it.getString(0) to it.getString(1) }.groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
 
     fun added(day: String): List<Added> = list("SELECT id, item, title, s, e FROM added WHERE day = ? AND done = 0", day) { Added(it.getLong(0), it.getString(1), it.getString(2), it.getLong(3), it.getLong(4)) }
+    fun addedDone(day: String): List<Added> = list("SELECT id, item, title, s, e FROM added WHERE day = ? AND done = 1", day) { Added(it.getLong(0), it.getString(1), it.getString(2), it.getLong(3), it.getLong(4)) }
     fun addToDay(day: String, item: String, title: String, s: Long, e: Long) {
         writableDatabase.insert("added", null, ContentValues().apply { put("day", day); put("item", item); put("title", title); put("s", s); put("e", e) })
     }
