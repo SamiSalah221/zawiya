@@ -873,8 +873,8 @@ Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
 Zawiya lock
 قفل زاویه
 
-Pick your {0} app in Zawiya, under Apps.
-برنامه‌ی {0} خودت را در زاویه، زیر برنامه‌ها، انتخاب کن.
+Pick your {0} app in Zawiya, behind My phone.
+برنامه‌ی {0} خودت را در زاویه، زیر «گوشی من»، انتخاب کن.
 
 Couldn’t open that app.
 این برنامه باز نشد.
@@ -1098,8 +1098,8 @@ your app
 No adhkar anywhere on your day.
 هیچ‌جای روزت اذکاری نیست.
 
-The full Arabic is under Zawiya, and on your day.
-متن کامل عربی در زاویه و در روزت هست.
+The full Arabic is behind Pray, and on your day.
+متن کامل عربی در «نماز» و در روزت هست.
 
 Pick a different app
 برنامه‌ی دیگری انتخاب کن
@@ -2235,8 +2235,8 @@ Emergency exit
 Which one is your {0} app?
 برنامه‌ی {0} تو کدام است؟
 
-Zawiya remembers it. You can change it under Apps.
-زاویه یادش می‌ماند. زیر برنامه‌ها می‌توانی عوضش کنی.
+Zawiya remembers it. You can change it behind My phone.
+زاویه یادش می‌ماند. زیر «گوشی من» می‌توانی عوضش کنی.
 
 Masjid or home?
 مسجد یا خانه؟
@@ -7620,8 +7620,8 @@ Read them now
 After you pray
 بعد از نمازت
 
-Adhkar are off under Apps, so nothing comes up.
-اذکار در برنامه‌ها خاموش است، پس چیزی نمی‌آید.
+Adhkar are off behind My phone, so nothing comes up.
+اذکار در «گوشی من» خاموش است، پس چیزی نمی‌آید.
 
 Bring up the adhkar
 اذکار را بیاور
@@ -9699,11 +9699,11 @@ Done. You can change it any day.
 That’s it
 همین بود
 
-One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
-یک چیز که هیچ‌وقت استفاده نکردی کنار رفت. اگر بخواهی، پایین روزت زیر «بیشتر در زاویه» است.
+One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
+یک چیز که هیچ‌وقت استفاده نکردی کنار رفت. اگر بخواهی، در «گوشی من» زیر «بیشتر در زاویه» است.
 
-{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
-{0} چیز که هیچ‌وقت استفاده نکردی کنار رفتند. اگر بخواهی، پایین روزت زیر «بیشتر در زاویه» هستند.
+{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
+{0} چیز که هیچ‌وقت استفاده نکردی کنار رفتند. اگر بخواهی، در «گوشی من» زیر «بیشتر در زاویه» هستند.
 
 Go to today
 برو به امروز
@@ -9918,11 +9918,11 @@ Zawiya will only remind you
 Your phone won’t close
 گوشی‌ات قفل نمی‌شود
 
-Your phone won’t close. You can turn that on any time under Apps.
-گوشی‌ات قفل نمی‌شود. هر وقت خواستی زیر «برنامه‌ها» روشنش کن.
+Your phone won’t close. You can turn that on any time behind My phone.
+گوشی‌ات قفل نمی‌شود. هر وقت خواستی زیر «گوشی من» روشنش کن.
 
-You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
-وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی زیر «برنامه‌ها» روشن کن.
+You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
+وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی زیر «گوشی من» روشن کن.
 
 App info
 اطلاعات برنامه
@@ -10280,3 +10280,6 @@ Dark
 
 There are five.
 پنج تا هستند.
+
+{0} sunnah
+سنت {0}

@@ -113,6 +113,8 @@ internal class FrontCards(private val a: MainActivity) {
         for (x in sunnahs) if (x.id !in kept && (if (DayLevels.row(x.id) == "friday") x.band <= band else x.band == band && x.at <= now)) {
             val tick = { done({ day.mark(x.id) }) { day.mark(x.id) } }
             if (DayLevels.row(x.id) == "friday") fridays(x.id, x.title, x.sub, x.at, tick)
+            // the day page has it under the prayer’s own name. Here it stands alone, so it says which prayer it belongs to
+            else if (x.id in AROUND) card(x.id, Front.Kind.DUE, t("{0} sunnah", t(x.band.label)), x.title, at = x.at, prayer = true, tick = tick)
             else card(x.id, Front.Kind.DUE, x.title, x.sub, at = x.at, prayer = true, tick = tick)
         }
 
@@ -163,3 +165,6 @@ internal class FrontCards(private val a: MainActivity) {
         return t("{0}, {1}{2}", at, Reports.dur(((e.e - e.s) / 1000).toInt()), due)
     }
 }
+
+/** The sunnahs named only by how many come before and after. */
+private val AROUND = setOf("s-dhuhr", "s-maghrib2", "s-isha2")

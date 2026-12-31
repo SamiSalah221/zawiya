@@ -64,6 +64,7 @@ class HomeTest : Phone() {
     @Test fun theDay() {
         clear(); tasks()
         val a = home("day")
+        assertTrue("it says which prayer it goes with", a.shows("Dhuhr sunnah")); assertTrue(a.shows("Four before, two after"))
         assertTrue(a.shows("Find or add")); assertTrue(a.shows("My day")); assertTrue(a.shows("Pray")); assertTrue(a.shows("My phone"))
     }
 

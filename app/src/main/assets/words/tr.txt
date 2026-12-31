@@ -871,8 +871,8 @@ Sıkı mod açık. Zawiya’nın içinden kapatırsan 24 saat sonra biter.
 Zawiya lock
 Zawiya kilidi
 
-Pick your {0} app in Zawiya, under Apps.
-{0} uygulamanı Zawiya’da, Uygulamalar bölümünden seç.
+Pick your {0} app in Zawiya, behind My phone.
+{0} uygulamanı Zawiya’da, “Telefonum” bölümünden seç.
 
 Couldn’t open that app.
 O uygulama açılamadı.
@@ -1096,8 +1096,8 @@ senin uygulaman
 No adhkar anywhere on your day.
 Gününde hiç zikir görünmez.
 
-The full Arabic is under Zawiya, and on your day.
-Arapçasının tamamı Zawiya bölümünde ve gününde.
+The full Arabic is behind Pray, and on your day.
+Arapçasının tamamı “Namaz” bölümünde ve gününde.
 
 Pick a different app
 Başka bir uygulama seç
@@ -2233,8 +2233,8 @@ Acil çıkış
 Which one is your {0} app?
 {0} için hangi uygulamayı kullanıyorsun?
 
-Zawiya remembers it. You can change it under Apps.
-Zawiya bunu hatırlar. Uygulamalar bölümünden değiştirebilirsin.
+Zawiya remembers it. You can change it behind My phone.
+Zawiya bunu hatırlar. “Telefonum” bölümünden değiştirebilirsin.
 
 Masjid or home?
 Cami mi, ev mi?
@@ -7615,8 +7615,8 @@ Read them now
 After you pray
 Namazını kılınca
 
-Adhkar are off under Apps, so nothing comes up.
-Zikirler Uygulamalar bölümünde kapalı, bu yüzden bir şey çıkmaz.
+Adhkar are off behind My phone, so nothing comes up.
+Zikirler “Telefonum” bölümünde kapalı, bu yüzden bir şey çıkmaz.
 
 Bring up the adhkar
 Zikirleri önüme getir
@@ -8236,11 +8236,11 @@ Zawiya yalnızca hatırlatacak
 Your phone won’t close
 Telefonun kilitlenmeyecek
 
-Your phone won’t close. You can turn that on any time under Apps.
-Telefonun kilitlenmeyecek. Bunu istediğin zaman Uygulamalar’dan açabilirsin.
+Your phone won’t close. You can turn that on any time behind My phone.
+Telefonun kilitlenmeyecek. Bunu istediğin zaman “Telefonum” bölümünden açabilirsin.
 
-You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
-Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman Uygulamalar’dan açabilirsin.
+You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
+Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman “Telefonum” bölümünden açabilirsin.
 
 App info
 Uygulama bilgisi
@@ -9154,11 +9154,11 @@ Zaten camideyim
 That’s it
 Bu kadar
 
-One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
-Hiç kullanmadığın bir şey artık önünde durmuyor. İstersen gününün altındaki “Zawiya’da daha fazlası” bölümünde.
+One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
+Hiç kullanmadığın bir şey artık önünde durmuyor. İstersen “Telefonum” içindeki “Zawiya’da daha fazlası” bölümünde.
 
-{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
-Hiç kullanmadığın {0} artık önünde durmuyor. İstersen gününün altındaki “Zawiya’da daha fazlası” bölümünde.
+{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
+Hiç kullanmadığın {0} artık önünde durmuyor. İstersen “Telefonum” içindeki “Zawiya’da daha fazlası” bölümünde.
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 Fatiha’yı ve on kısa sureyi bir okuyucunun sesiyle, satır satır öğretir.
@@ -10254,3 +10254,6 @@ Açık
 
 Dark
 Koyu
+
+{0} sunnah
+{0} sünneti

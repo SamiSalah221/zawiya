@@ -871,8 +871,8 @@ Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
 Zawiya lock
 قفل زاوية
 
-Pick your {0} app in Zawiya, under Apps.
-اختر تطبيق {0} داخل زاوية، في صفحة التطبيقات.
+Pick your {0} app in Zawiya, behind My phone.
+اختر تطبيق {0} داخل زاوية، في «هاتفي».
 
 Couldn’t open that app.
 تعذّر فتح هذا التطبيق.
@@ -1096,8 +1096,8 @@ your app
 No adhkar anywhere on your day.
 لا أذكار في يومك.
 
-The full Arabic is under Zawiya, and on your day.
-الأذكار كاملة في صفحة زاوية، وفي يومك.
+The full Arabic is behind Pray, and on your day.
+الأذكار كاملة في «الصلاة»، وفي يومك.
 
 Pick a different app
 اختر تطبيقًا آخر
@@ -2233,8 +2233,8 @@ Emergency exit
 Which one is your {0} app?
 أيّها تطبيق {0} لديك؟
 
-Zawiya remembers it. You can change it under Apps.
-تتذكره زاوية، ويمكنك تغييره من صفحة التطبيقات.
+Zawiya remembers it. You can change it behind My phone.
+تتذكره زاوية، ويمكنك تغييره من «هاتفي».
 
 Masjid or home?
 في المسجد أم في البيت؟
@@ -7032,8 +7032,8 @@ Read them now
 After you pray
 بعد أن تصلي
 
-Adhkar are off under Apps, so nothing comes up.
-الأذكار متوقفة في صفحة التطبيقات، فلن يظهر شيء.
+Adhkar are off behind My phone, so nothing comes up.
+الأذكار متوقفة في «هاتفي»، فلن يظهر شيء.
 
 Bring up the adhkar
 أظهر لي الأذكار
@@ -7548,11 +7548,11 @@ Zawiya will only remind you
 Your phone won’t close
 لن يُقفل هاتفك
 
-Your phone won’t close. You can turn that on any time under Apps.
-لن يُقفل هاتفك. يمكنك تشغيل ذلك في أي وقت من التطبيقات.
+Your phone won’t close. You can turn that on any time behind My phone.
+لن يُقفل هاتفك. يمكنك تشغيل ذلك في أي وقت من «هاتفي».
 
-You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
-سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من التطبيقات.
+You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
+سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من «هاتفي».
 
 App info
 معلومات التطبيق
@@ -8307,11 +8307,11 @@ Already at a masjid
 That’s it
 تمّ
 
-One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
-شيء واحد لم تستخدمه قط صار بعيدًا عن طريقك. تجده في «المزيد في زاوية» أسفل يومك إن أردته.
+One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
+شيء واحد لم تستخدمه قط صار بعيدًا عن طريقك. تجده في «المزيد في زاوية» داخل «هاتفي» إن أردته.
 
-{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
-{0} لم تستخدمها قط صارت بعيدة عن طريقك. تجدها في «المزيد في زاوية» أسفل يومك إن أردتها.
+{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
+{0} لم تستخدمها قط صارت بعيدة عن طريقك. تجدها في «المزيد في زاوية» داخل «هاتفي» إن أردتها.
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 يعلّمك الفاتحة وعشر سور قصار، آية آية، بصوت قارئ.
@@ -9308,3 +9308,6 @@ Light
 
 Dark
 داكن
+
+{0} sunnah
+سنة {0}

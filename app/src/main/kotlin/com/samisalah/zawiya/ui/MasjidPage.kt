@@ -174,7 +174,7 @@ internal class MasjidPage(private val a: MainActivity) {
     /** The adhkar that come up once a prayer is done. */
     fun after(): Unit = with(a) {
         section("After you pray")
-        if (p.adhkar == "none") { page.put(small("Adhkar are off under Apps, so nothing comes up.", ink), 4); return@with }
+        if (p.adhkar == "none") { page.put(small("Adhkar are off behind My phone, so nothing comes up.", ink), 4); return@with }
         fun set(f: () -> Unit) { f(); Beat.schedule(this); draw(true) }
         box {
             put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn) { on -> turn("after", on) { set { p.afterOn = on } } })

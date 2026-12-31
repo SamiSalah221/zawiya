@@ -871,8 +871,8 @@ El modo estricto está activado. Desactívalo dentro de Zawiya, y termina 24 hor
 Zawiya lock
 Bloqueo de Zawiya
 
-Pick your {0} app in Zawiya, under Apps.
-Elige tu app de {0} en Zawiya, en la sección Apps.
+Pick your {0} app in Zawiya, behind My phone.
+Elige tu app de {0} en Zawiya, en «Mi teléfono».
 
 Couldn’t open that app.
 No se pudo abrir esa app.
@@ -1096,8 +1096,8 @@ tu app
 No adhkar anywhere on your day.
 Sin adhkar en tu día.
 
-The full Arabic is under Zawiya, and on your day.
-El árabe completo está en Zawiya, y en tu día.
+The full Arabic is behind Pray, and on your day.
+El árabe completo está en «Rezar», y en tu día.
 
 Pick a different app
 Elegir otra app
@@ -2233,8 +2233,8 @@ Salida de emergencia
 Which one is your {0} app?
 ¿Cuál es tu app de {0}?
 
-Zawiya remembers it. You can change it under Apps.
-Zawiya la recuerda. Puedes cambiarla en la sección Apps.
+Zawiya remembers it. You can change it behind My phone.
+Zawiya la recuerda. Puedes cambiarla en «Mi teléfono».
 
 Masjid or home?
 ¿Mezquita o casa?
@@ -7615,8 +7615,8 @@ Leerlos ahora
 After you pray
 Después de rezar
 
-Adhkar are off under Apps, so nothing comes up.
-Los adhkar están desactivados en Apps, así que no aparece nada.
+Adhkar are off behind My phone, so nothing comes up.
+Los adhkar están desactivados en «Mi teléfono», así que no aparece nada.
 
 Bring up the adhkar
 Mostrarme los adhkar
@@ -8239,11 +8239,11 @@ Zawiya solo te lo recordará
 Your phone won’t close
 Tu teléfono no se cerrará
 
-Your phone won’t close. You can turn that on any time under Apps.
-Tu teléfono no se cerrará. Puedes activarlo cuando quieras en Apps.
+Your phone won’t close. You can turn that on any time behind My phone.
+Tu teléfono no se cerrará. Puedes activarlo cuando quieras en «Mi teléfono».
 
-You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
-Verás los horarios de oración cuando abras Zawiya. Puedes activar el cierre cuando quieras en Apps.
+You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
+Verás los horarios de oración cuando abras Zawiya. Puedes activar el cierre cuando quieras en «Mi teléfono».
 
 App info
 Información de la app
@@ -9157,11 +9157,11 @@ Ya en una mezquita
 That’s it
 Eso es todo
 
-One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
-Una cosa que nunca usaste ya no está en medio. Si la quieres, está en «Más en Zawiya», al final de tu día.
+One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
+Una cosa que nunca usaste ya no está en medio. Si la quieres, está en «Más en Zawiya», dentro de «Mi teléfono».
 
-{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
-{0} que nunca usaste ya no están en medio. Si las quieres, están en «Más en Zawiya», al final de tu día.
+{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
+{0} que nunca usaste ya no están en medio. Si las quieres, están en «Más en Zawiya», dentro de «Mi teléfono».
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 Enseña al-Fatiha y diez suras cortas, una línea a la vez, con la voz de un recitador.
@@ -10257,3 +10257,6 @@ Claro
 
 Dark
 Oscuro
+
+{0} sunnah
+Sunnah de {0}

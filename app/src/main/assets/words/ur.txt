@@ -871,8 +871,8 @@ Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
 Zawiya lock
 زاویہ لاک
 
-Pick your {0} app in Zawiya, under Apps.
-زاویہ میں ایپس کے اندر {0} کے لیے اپنی ایپ چنیں۔
+Pick your {0} app in Zawiya, behind My phone.
+زاویہ میں ”میرا فون“ کے اندر {0} کے لیے اپنی ایپ چنیں۔
 
 Couldn’t open that app.
 وہ ایپ نہیں کھل سکی۔
@@ -1096,8 +1096,8 @@ your app
 No adhkar anywhere on your day.
 آپ کے دن میں کہیں اذکار نہیں ہوں گے۔
 
-The full Arabic is under Zawiya, and on your day.
-پوری عربی زاویہ کے صفحے پر ہے، اور آپ کے دن میں بھی۔
+The full Arabic is behind Pray, and on your day.
+پوری عربی ”نماز“ کے اندر ہے، اور آپ کے دن میں بھی۔
 
 Pick a different app
 کوئی اور ایپ چنیں
@@ -2233,8 +2233,8 @@ Emergency exit
 Which one is your {0} app?
 آپ {0} کے لیے کون سی ایپ استعمال کرتے ہیں؟
 
-Zawiya remembers it. You can change it under Apps.
-زاویہ یاد رکھے گا۔ آپ اسے ایپس میں جا کر بدل سکتے ہیں۔
+Zawiya remembers it. You can change it behind My phone.
+زاویہ یاد رکھے گا۔ آپ اسے ”میرا فون“ میں جا کر بدل سکتے ہیں۔
 
 Masjid or home?
 مسجد یا گھر؟
@@ -7615,8 +7615,8 @@ Read them now
 After you pray
 نماز پڑھنے کے بعد
 
-Adhkar are off under Apps, so nothing comes up.
-ایپس میں اذکار بند ہیں، اس لیے کچھ سامنے نہیں آئے گا۔
+Adhkar are off behind My phone, so nothing comes up.
+”میرا فون“ میں اذکار بند ہیں، اس لیے کچھ سامنے نہیں آئے گا۔
 
 Bring up the adhkar
 اذکار سامنے لائیں
@@ -8239,11 +8239,11 @@ Zawiya will only remind you
 Your phone won’t close
 آپ کا فون لاک نہیں ہوگا
 
-Your phone won’t close. You can turn that on any time under Apps.
-آپ کا فون لاک نہیں ہوگا۔ آپ اسے کسی بھی وقت ایپس میں آن کر سکتے ہیں۔
+Your phone won’t close. You can turn that on any time behind My phone.
+آپ کا فون لاک نہیں ہوگا۔ آپ اسے کسی بھی وقت ”میرا فون“ میں آن کر سکتے ہیں۔
 
-You’ll see prayer times when you open Zawiya. You can turn closing on any time under Apps.
-زاویہ کھولیں گے تو نماز کے اوقات نظر آئیں گے۔ لاک آپ کسی بھی وقت ایپس میں آن کر سکتے ہیں۔
+You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
+زاویہ کھولیں گے تو نماز کے اوقات نظر آئیں گے۔ لاک آپ کسی بھی وقت ”میرا فون“ میں آن کر سکتے ہیں۔
 
 App info
 ایپ کی معلومات
@@ -9157,11 +9157,11 @@ Already at a masjid
 That’s it
 بس اتنا ہی
 
-One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.
-ایک چیز جو آپ نے کبھی استعمال نہیں کی، راستے سے ہٹا دی گئی ہے۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملے گی۔
+One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
+ایک چیز جو آپ نے کبھی استعمال نہیں کی، راستے سے ہٹا دی گئی ہے۔ چاہیں تو ”میرا فون“ کے اندر ”زاویہ میں مزید“ میں ملے گی۔
 
-{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.
-{0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو آپ کے دن کے نیچے ”زاویہ میں مزید“ میں ملیں گی۔
+{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
+{0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو ”میرا فون“ کے اندر ”زاویہ میں مزید“ میں ملیں گی۔
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 سورۂ فاتحہ اور دس چھوٹی سورتیں ایک ایک سطر کر کے، قاری کی آواز کے ساتھ سکھاتا ہے۔
@@ -10257,3 +10257,6 @@ Light
 
 Dark
 گہرا
+
+{0} sunnah
+{0} کی سنتیں

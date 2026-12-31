@@ -212,7 +212,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     }
 
     private fun pick(t: Apps.Tool) {
-        plain(t("Which one is your {0} app?", if (t == Apps.Tool.CALLS) "calls" else t.label), "Zawiya remembers it. You can change it under Apps.")
+        plain(t("Which one is your {0} app?", if (t == Apps.Tool.CALLS) "calls" else t.label), "Zawiya remembers it. You can change it behind My phone.")
         Apps.candidates(context, t).take(6).forEachIndexed { i, (p, n) -> act(context.button(n, ink, false) { Apps.pick(t, p); picking = null; redraw(); host.openAllowed(t, (lock as? Lock.Away)?.due?.spot) }, if (i == 0) 24 else 10) }
         content.put(context.link("Never mind", ink) { cancelExit() }, 10)
     }

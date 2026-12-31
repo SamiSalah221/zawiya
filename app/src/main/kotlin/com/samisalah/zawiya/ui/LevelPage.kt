@@ -257,8 +257,8 @@ internal class LevelPage(private val a: MainActivity) {
         page.put(title("That’s it", ink, 28f))
         page.put(label((Stage.of(p.level) ?: Stage.FULL).label, 19f, ink.gold, BOLD), 16)
         val n = DayLevels.more(p.level, p.opened, p.unloadAt != 0L).size
-        if (n > 0) page.put(body(if (n == 1) t("One thing you never used is out of the way. It’s under More in Zawiya, at the bottom of your day, if you want it.")
-            else t("{0} you never used are out of the way. They’re under More in Zawiya, at the bottom of your day, if you want them.", Reports.plural(n, "thing")), ink), 10)
+        if (n > 0) page.put(body(if (n == 1) t("One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.")
+            else t("{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.", Reports.plural(n, "thing")), ink), 10)
         page.put(android.view.View(this), 0, FILL, 0, 1f)
         page.put(button("Go to today", ink, true) { go(MainActivity.DAY) }, 22)
     }
