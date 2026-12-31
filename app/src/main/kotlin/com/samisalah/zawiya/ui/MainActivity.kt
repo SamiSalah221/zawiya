@@ -258,7 +258,7 @@ class MainActivity : Activity() {
 
     /** Scrolls as little as it takes from [from] for all of [v] to be in sight, or for its top to lead when it's taller than the page. */
     internal fun reveal(v: View, from: Int) {
-        val most = (v.top - dp(6)).coerceAtLeast(0); val least = (v.bottom - scroll.height).coerceIn(0, most)
+        val most = (v.top - dp(6)).coerceAtLeast(0); val least = (v.bottom + dp(6) - scroll.height).coerceIn(0, most)
         scroll.scrollTo(0, from.coerceIn(least, most))
     }
 
