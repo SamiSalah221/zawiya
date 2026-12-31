@@ -292,7 +292,7 @@ internal class LevelPage(private val a: MainActivity) {
             "closed", "strict", "stand", "lights", "makeups", "calendars", "semester", "ask", "habits", "quran", "hearts", "library", "khutbah", "adhkar", "dhikr", "duas", "nights", "learned", "qibla" -> id
             else -> null
         }
-        if (room != null) open(room) else if (id == "report") { go(MainActivity.PHONE); open("usage") } else { draw(true); s.say(t("{0} is in view now.", Levels.get(id)?.name ?: "")) }
+        if (room != null) open(room) else if (id == "report") go(MainActivity.PHONE) else { draw(true); s.say(t("{0} is in view now.", Levels.get(id)?.name ?: "")) }
     }
 
     // ---- one suggestion ----

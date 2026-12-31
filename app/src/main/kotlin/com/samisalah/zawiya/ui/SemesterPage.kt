@@ -16,6 +16,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Letter
 import com.samisalah.zawiya.core.Prayer
@@ -146,7 +147,7 @@ internal class SemesterPage(private val a: MainActivity) {
             page.put(card(ink) {
                 pad(dp(14), dp(16), dp(14), dp(14)); put(TermView(this@with, pic))
                 fun key(color: Int, w: String) = put(row { put(View(a).apply { background = box(color, 0, 3) }, 0, dp(12), dp(12)); put(small(w, ink), 9, 0, WRAP, 1f) }, 6)
-                put(View(a), 4, FILL, 1); key(TermView.CLASS, if (j.course.work) "Your shift, week by week" else "Your class, week by week"); if (pic.weeks.any { it.fit != Semester.Fit.PLAN }) key(ink.gold, t("The time for {0}", now.label)); if (pic.weeks.any { it.fit == Semester.Fit.PLAN }) key(ink.warn, "Weeks when all of it is covered")
+                put(View(a), 4, FILL, 1); key(TermView.CLASS, if (j.course.work) "Your shift, week by week" else "Your class, week by week"); if (pic.weeks.any { it.fit != Semester.Fit.PLAN }) key(ink.gold, t("The time for {0}", now.label)); if (pic.weeks.any { it.fit == Semester.Fit.PLAN }) key(Hours.COVERED, "Weeks when all of it is covered")
             }, 12)
         }
     }
@@ -266,7 +267,7 @@ internal class TermView(c: Context, private val pic: Semester.Picture) : View(c)
         val gap = 1.5f * dp; val bar = minOf(cw * .56f, 16 * dp); val r = 3 * dp
         p.color = CLASS
         weeks.forEachIndexed { i, w -> if (w.held) g.drawRoundRect(x(i) + gap / 2, y(pic.start), x(i) + cw - gap / 2, y(pic.end), r, r, p) }
-        weeks.forEachIndexed { i, w -> val l = x(i) + (cw - bar) / 2; p.color = if (w.fit == Semester.Fit.PLAN) Night.warn else Night.gold; g.drawRoundRect(l, y(w.adhan), l + bar, y(w.ends), r, r, p) }
+        weeks.forEachIndexed { i, w -> val l = x(i) + (cw - bar) / 2; p.color = if (w.fit == Semester.Fit.PLAN) Hours.COVERED else Night.gold; g.drawRoundRect(l, y(w.adhan), l + bar, y(w.ends), r, r, p) }
         p.color = Night.soft; p.textAlign = if (RTL) Paint.Align.RIGHT else Paint.Align.LEFT; val edge = if (RTL) width.toFloat() else 0f; val mid = (p.descent() + p.ascent()) / 2
         g.drawText(a, edge, (y(pic.start) - mid).coerceAtLeast(p.textSize), p); g.drawText(b, edge, (y(pic.end) - mid).coerceAtLeast(y(pic.start) - mid + p.textSize * 1.1f), p)
         // a date now and then, as many as fit
