@@ -223,8 +223,10 @@ class MainActivity : Activity() {
         Walk.page = null; sheets.hush()
         val to = Doors.lead(t).id; val same = to == tab && rooms.isEmpty()
         tab = to; rooms.clear(); day = null
-        draw(); if (to == DAY) jump() else scroll.scrollTo(0, 0)
-        if (same) scroll.smoothScrollTo(0, if (to == DAY) nowAt?.top ?: 0 else 0)
+        draw()
+        // another tab's place never comes along, and on the same tab it glides back
+        if (!same) scroll.scrollTo(0, 0)
+        if (to == DAY) jump() else if (same) scroll.smoothScrollTo(0, 0)
     }
 
     internal fun open(room: String) { sheets.hush(); if (room.startsWith("guide")) Walk.page?.night = null; if (room == "whole") day = null; rooms.addLast(room); draw(); scroll.scrollTo(0, 0); jump(); page.translationX = dp(if (RTL) -28 else 28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
@@ -251,8 +253,14 @@ class MainActivity : Activity() {
         if (want) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, onBack) else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(onBack)
     }
 
-    /** Today opens at the present part of the day. */
-    internal fun jump() { if (day == null && (top == "whole" || top == null && tab == DAY)) scroll.post { nowAt?.let { scroll.scrollTo(0, (it.top - dp(6)).coerceAtLeast(0)) } } }
+    /** Today opens at the top, or far enough down that the present part of the day is in sight. */
+    internal fun jump() { if (day == null && (top == "whole" || top == null && tab == DAY)) scroll.post { nowAt?.let { reveal(it, 0) } ?: scroll.scrollTo(0, 0) } }
+
+    /** Scrolls as little as it takes from [from] for all of [v] to be in sight, or for its top to lead when it's taller than the page. */
+    internal fun reveal(v: View, from: Int) {
+        val most = (v.top - dp(6)).coerceAtLeast(0); val least = (v.bottom - scroll.height).coerceIn(0, most)
+        scroll.scrollTo(0, from.coerceIn(least, most))
+    }
 
     /** Brings something on the page near the top. */
     internal fun show(v: View) = scroll.smoothScrollTo(0, (v.top - dp(14)).coerceAtLeast(0))

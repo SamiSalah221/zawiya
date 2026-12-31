@@ -10305,3 +10305,6 @@ Atladın
 Didn’t happen
 Olmadı
 
+What’s waiting
+Bekleyenler
+

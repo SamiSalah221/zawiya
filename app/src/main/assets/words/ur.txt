@@ -10308,3 +10308,6 @@ Skipped
 Didn’t happen
 نہیں ہوا
 
+What’s waiting
+جو باقی ہے
+
