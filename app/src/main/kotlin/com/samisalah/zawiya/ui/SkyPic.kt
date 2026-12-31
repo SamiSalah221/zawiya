@@ -11,6 +11,8 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
 import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import com.samisalah.zawiya.core.Hour
 import com.samisalah.zawiya.core.Hours
 
@@ -34,6 +36,8 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
 
     var stage: Stage? = null
         set(v) { field = v; invalidateSelf() }
+    /** How far the words on it go, from the side they start on. */
+    var reach: () -> Float = { bounds.width() * .5f }
 
     override fun draw(g: Canvas) {
         val w = bounds.width().toFloat(); val h = bounds.height().toFloat(); val dp = context.dp(1).toFloat()
@@ -45,11 +49,6 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
             LinearGradient(0f, 0f, 0f, h, intArrayOf(hour.skyTop, hour.skyTop, if (at.top == null) hour.skyTop else hour.skyLow), floatArrayOf(0f, held, (at.ground / h).coerceIn(held + .01f, 1f)), Shader.TileMode.CLAMP)
         }
         g.drawRect(0f, 0f, w, h, p); p.shader = null
-        if (words) {
-            // it fades out before the sun, which keeps its own sky
-            p.shader = LinearGradient(if (RTL) w else 0f, 0f, if (RTL) w * .28f else w * .72f, 0f, intArrayOf(hour.veil, hour.veil, hour.veil and 0xFFFFFF), floatArrayOf(0f, .58f, 1f), Shader.TileMode.CLAMP)
-            g.drawRect(0f, 0f, w, h, p); p.shader = null
-        }
         val low = at?.ground ?: (h * horizon)
         // the room between the words and the ground, when this is a whole page
         val free = at?.top?.let { low - it }
@@ -67,6 +66,12 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
         } else {
             p.color = 0x47FFFFFF; g.drawCircle(x, y, r * 1.7f, p)
             p.color = hour.orb; g.drawCircle(x, y, r, p)
+        }
+        if (words) {
+            // as far as the longest line goes, and over the sun when a line does. Past that the sky is its own again
+            val full = minOf(reach() + 10 * dp, w); val end = full + w * .16f
+            p.shader = LinearGradient(if (RTL) w else 0f, 0f, if (RTL) w - end else end, 0f, intArrayOf(hour.veil, hour.veil, hour.veil and 0xFFFFFF), floatArrayOf(0f, full / end, 1f), Shader.TileMode.CLAMP)
+            g.drawRect(0f, 0f, w, h, p); p.shader = null
         }
         g.save(); if (RTL) g.scale(-1f, 1f, w / 2, 0f)
         if (masjid && scene) {
@@ -109,4 +114,19 @@ class SkyPic(c: Context, hour: Hour, horizon: Float = .78f, masjid: Boolean = tr
         set(v) { art.stage = v; invalidate() }
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
     override fun onDraw(g: Canvas) { art.setBounds(0, 0, width, height); art.draw(g) }
+}
+
+/** How far the longest line inside goes, from the side the reading starts on. */
+fun ViewGroup.wordsReach(): Float {
+    var far = 0f
+    fun look(v: View, left: Float) {
+        if (v.visibility != View.VISIBLE) return
+        if (v is TextView) v.layout?.let { l ->
+            val x = left + v.totalPaddingLeft
+            if (v.text.isNotEmpty()) for (i in 0 until l.lineCount) far = maxOf(far, if (RTL) width - x - l.getLineLeft(i) else x + l.getLineRight(i))
+        }
+        if (v is ViewGroup) for (i in 0 until v.childCount) v.getChildAt(i).let { look(it, left + it.left) }
+    }
+    look(this, 0f)
+    return far
 }

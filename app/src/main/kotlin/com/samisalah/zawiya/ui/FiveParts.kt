@@ -201,13 +201,13 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val fajr = if (!morning) "" else if (!logged && x.adhan < App.prefs.startedAt) t("Before you started here") else if (logged) t("Fajr, {0}", reads.state(x)) else if (Engine.resting) "" else t("Fajr isn’t marked yet")
         val free = if (empty) freeFor(h) else ""
         FrameLayout(a).apply {
-            tag = "sky-${h.id}"; background = SkyArt(a, h, .8f, true, 26, words = true); minimumHeight = dp(if (empty) 176 else 136)
+            tag = "sky-${h.id}"; background = SkyArt(a, h, .8f, true, 26, words = true).also { it.reach = { wordsReach() } }; minimumHeight = dp(if (empty) 176 else 136)
             isClickable = true; isFocusable = true; foreground = press(h.onSky); isAccessibilityHeading = true
             contentDescription = listOf(t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), line), fajr, free).filter { it.isNotEmpty() }.joinToString(" ")
             setOnClickListener { reads.prayerSheet(x) }
             val sky = this; val said = contentDescription
             // large text takes the whole width, so the calligraphy gets a line of its own under the words
-            val khatt = if (morning) null else KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 48, 92)
+            val khatt = if (morning) null else KhattView(a, if (x.jumuah) "jumuah" else h.id, if (big > 1.3f) h.onSky else h.pen, 48, 92)
             addView(col {
                 pad(dp(18), dp(12), dp(if (big > 1.3f) 18 else 110), dp(18))
                 put(row {
@@ -228,7 +228,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
     private fun count(sky: View, said: CharSequence, line: TextView) {
         reads.count(line)
         val tick = a.each
-        a.each = { tick(); sky.contentDescription = if (line.text.isEmpty()) said else t("{0}. {1}", said.toString().trimEnd('.'), line.text.toString()) }
+        a.each = { tick(); sky.invalidate(); sky.contentDescription = if (line.text.isEmpty()) said else t("{0}. {1}", said.toString().trimEnd('.'), line.text.toString()) }
     }
 
     /** What an empty part is free for, from what the day already says about this time. */
@@ -350,12 +350,12 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
             }
             val done = prayed(x) && !Engine.resting
             a.page.put(FrameLayout(a).apply {
-                background = SkyArt(a, h, .8f, true, if (here) 26 else 20, words = true)
+                background = SkyArt(a, h, .8f, true, if (here) 26 else 20, words = true).also { it.reach = { wordsReach() } }
                 minimumHeight = dp(if (here) 136 else 100); isClickable = true; isFocusable = true; foreground = press(h.onSky)
                 contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), sub); setOnClickListener { reads.prayerSheet(x) }
                 if (here) a.nowAt = this
                 val sky = this; val said = contentDescription
-                val khatt = KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 44, 88)
+                val khatt = KhattView(a, if (x.jumuah) "jumuah" else h.id, if (big > 1.3f) h.onSky else h.pen, 44, 88)
                 addView(col {
                     pad(dp(18), dp(12), dp(if (big > 1.3f) 18 else 110), dp(14))
                     put(row { put(label(t("{0} {1}", x.label, Engine.bare(x.adhan)), if (here) 29f else 24f, h.onSky, BOLD), 0, WRAP); if (done) put(badge(22), 8, dp(22), dp(22)) })
