@@ -1,6 +1,7 @@
 package com.samisalah.zawiya.ui
 
 import android.Manifest
+import android.app.NotificationManager
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Spell
 import com.samisalah.zawiya.core.Words
@@ -21,6 +22,19 @@ internal fun isOn(setting: String): Boolean = App.prefs.let { p ->
         "momentsOn" -> p.momentsOn; "reelsOff" -> p.reelsOff; "askOn" -> p.askOn; "spellOn" -> p.spellOn
         else -> error("no switch called $setting")
     }
+}
+
+/** Every setting as it's stored, to hand back to [putBack]. */
+internal fun stored(): Map<String, Any?> = App.prefs.stored.toMap()
+
+/**
+ * Puts a switch back exactly as [was] had it. One nobody had touched is untouched again, and the dhikr keeps the time it was
+ * waiting for. It writes what was there and asks nothing.
+ */
+internal fun MainActivity.putBack(setting: String, was: Map<String, Any?>) {
+    App.prefs.restore(was, if (setting == "momentsOn") listOf("momentsOn", "momentAt") else listOf(setting))
+    if (setting == "momentsOn" && !App.prefs.momentsOn) getSystemService(NotificationManager::class.java).cancel(Heart.ID_MOMENT)
+    Beat.schedule(this); GuardService.poke(); draw(true)
 }
 
 /** Some letters can't spell the Arabic out, and then there's no switch for it. */

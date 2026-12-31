@@ -1,5 +1,6 @@
 package com.samisalah.zawiya.ui
 
+import android.content.Intent
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
@@ -21,9 +22,12 @@ import com.samisalah.zawiya.core.Find
 import com.samisalah.zawiya.core.Hit
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Levels
+import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Stage
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.guard.Apps
+import com.samisalah.zawiya.guard.Engine
 
 /**
  * The search, a page of its own, and the page of everything. What was typed lives here and nowhere else: it isn't saved with the
@@ -42,6 +46,10 @@ internal class FindPage(private val a: MainActivity) {
     private var mine: Pair<Lang, Map<String, String>>? = null
 
     private val count = Runnable { tell() }
+    /** The card was already read out for what's in the box. */
+    private var told = false
+    /** The switch that was just flipped, so a screen reader can be put back on it. */
+    private var flipped: String? = null
 
     private fun words(): Map<String, String> {
         val l = Words.lang
@@ -53,10 +61,17 @@ internal class FindPage(private val a: MainActivity) {
 
     private fun shown(): Set<String> = Levels.shown(Stage.of(App.prefs.level), App.prefs.opened)
     private fun results(): List<Hit> = Find.find(typed, shown(), words()).take(MOST)
+    private fun hard() = Find.hard(typed, words())
 
     fun forget() {
         if (box != null) leave()
-        typed = ""; cursor = 0; mine = null
+        typed = ""; cursor = 0; mine = null; flipped = null
+    }
+
+    /** Zawiya went out of sight: nothing typed is left to be seen on the way back. */
+    fun wipe() {
+        typed = ""; cursor = 0; flipped = null
+        box?.setText("")
     }
 
     /** Puts the keyboard down, on the way to another page. */
@@ -64,17 +79,21 @@ internal class FindPage(private val a: MainActivity) {
         val f = box ?: return
         a.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(f.windowToken, 0)
         f.removeCallbacks(count); box = null; built = null; found = null; said = null
+        a.setRecentsScreenshotEnabled(true)
     }
 
     /** Fills in the results again where the page is already up, in the colors it has. False when it has to be built. */
     fun refresh(): Boolean {
         if (built?.parent !== a.page || made !== Night) return false
         fill()
+        focusBack()
         return true
     }
 
     fun draw(): Unit = with(a) {
         leave()
+        // what's typed here is nobody else's, so the list of recent apps keeps no picture of it
+        setRecentsScreenshotEnabled(false)
         made = Night
         val f = EditText(this).apply {
             // no saved state, no autofill, and the keyboard is asked not to learn from it
@@ -116,8 +135,14 @@ internal class FindPage(private val a: MainActivity) {
     /** How many were found, a moment after the typing stops, so it's heard once and not for each letter. */
     private fun tell() {
         val line = said ?: return
+        if (hard()) {
+            line.visibility = View.GONE; line.text = ""
+            if (!told) { told = true; box?.announceForAccessibility(t("{0}. {1}", t(Find.CARD_TITLE), t(Find.CARD_TEXT))) }
+            return
+        }
+        told = false
         val n = results().size
-        val now = if (typed.isBlank()) "" else if (n == 0) t("Nothing by that name. Try another word.") else t("{0} found", n)
+        val now = if (typed.isBlank()) "" else if (n == 0) t("Nothing by that name. Try another word.") else t("{0} found", Say.number(n))
         line.visibility = if (now.isEmpty()) View.GONE else View.VISIBLE
         if (line.text.toString() != now) line.text = now
     }
@@ -129,13 +154,28 @@ internal class FindPage(private val a: MainActivity) {
         said?.let { it.removeCallbacks(count); it.postDelayed(count, 350L) }
         if (typed.isBlank()) { said?.apply { text = ""; visibility = View.GONE }; empty(list); return }
         val hits = results()
+        // and no count from before is left standing over the card
+        if (hard()) { said?.visibility = View.GONE; card(list) }
         hits.forEachIndexed { i, h ->
             if (i > 1) list.put(View(a).apply { setBackgroundColor(Night.line) }, 0, FILL, a.dp(1))
             if (i == 0) best(list, h) else result(list, h)
         }
         // tasks are offered to whoever has them
-        Find.asTask(typed)?.takeIf { App.prefs.shows("tasks") }?.let { line -> list.put(a.link(line, Night) { task() }, 12) }
+        Find.asTask(typed, words())?.takeIf { App.prefs.shows("tasks") }?.let { line -> list.put(a.link(line, Night) { task() }, 12) }
     }
+
+    /** What comes first for someone who might not be safe: calm, and a way to reach a person. Nothing about it is kept. */
+    private fun card(list: LinearLayout) = with(a) {
+        list.put(col {
+            tag = "card"; background = box(ink.panel, ink.line, 24); pad(dp(20), dp(18), dp(20), dp(18))
+            put(label(Find.CARD_TITLE, 22f, ink.text, BOLD) { isAccessibilityHeading = true })
+            put(label(Find.CARD_TEXT, 16f, ink.text), 8)
+            dialer()?.let { i -> put(button(Find.CARD_BUTTON, Night, true) { leaveKeyboard(); runCatching { startActivity(i) } }, 16) }
+        }, 8)
+    }
+
+    /** The phone's own keypad with no number on it, which needs no permission. The one they use, so a closed phone lets it through. */
+    private fun dialer(): Intent? = listOfNotNull(Apps.intent(a, Apps.Tool.CALLS), Intent(Intent.ACTION_DIAL)).firstOrNull { it.resolveActivity(a.packageManager) != null }
 
     private fun empty(list: LinearLayout) = with(a) {
         list.put(label("Say it your way. Try", 16f, ink.text, MEDIUM), 8)
@@ -202,10 +242,26 @@ internal class FindPage(private val a: MainActivity) {
         }
         setOnClickListener {
             performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
+            // the keyboard goes down first, so a panel has the room
+            leaveKeyboard(); flipped = h.id
+            val was = stored()
             a.flip(setting, !on) { more ->
                 a.draw(true)
-                a.sheets.say(more ?: t(if (on) "{0} is off." else "{0} is on.", t(h.name)), "Undo") { a.flip(setting, on) { a.draw(true) } }
+                // without the permission nothing can show, so nothing says it's on
+                if (setting == "momentsOn" && !on && !a.has(android.Manifest.permission.POST_NOTIFICATIONS)) return@flip
+                a.sheets.say(more ?: t(if (on) "{0} is off." else "{0} is on.", t(h.name)), "Undo") { flipped = h.id; a.putBack(setting, was) }
             }
+        }
+    }
+
+    /** After a switch, once any panel is gone, the screen reader and the focus are on it again. */
+    fun focusBack() {
+        val id = flipped ?: return
+        a.page.post {
+            if (flipped != id || a.sheets.showing) return@post
+            val v = a.page.findViewWithTag<View>("switch:$id") ?: return@post
+            v.requestFocus(); v.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+            flipped = null
         }
     }
 
@@ -219,20 +275,27 @@ internal class FindPage(private val a: MainActivity) {
                 else -> a.open(h.room)
             }
         }
-        // what the level leaves out is put in view first, exactly as More in Zawiya does it
         val f = h.feature
-        if (h.hidden && f != null) { leaveKeyboard(); a.levels.bring(f, to) } else to()
+        if (!h.hidden || f == null) return to()
+        leaveKeyboard()
+        // what the level leaves out is put in view first, exactly as More in Zawiya does it
+        if (Engine.lock() == null) return a.levels.bring(f, to)
+        // while the phone is closed it's only looked at, and nothing is turned on
+        a.open(if (h.id == "add" || h.id == "focus") "whole" else h.room)
+        // some pages only list what's in view, so it says why this one may not be there
+        a.sheets.say(t("Not in view at your level"))
     }
 
     private fun leaveKeyboard() { box?.let { a.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(it.windowToken, 0) } }
 
     private fun task() { leaveKeyboard(); a.tasks.edit(null, typed.trim()) }
 
-    /** Enter opens the first one, or the task sheet when there is none. */
+    /** Enter opens the first one, or the task sheet when there is none. With the card up it only puts the keyboard down. */
     private fun enter() {
         if (typed.isBlank()) return
+        if (hard()) return leaveKeyboard()
         val first = results().firstOrNull()
-        if (first != null) go(first) else if (App.prefs.shows("tasks")) task()
+        if (first != null) go(first) else if (Find.asTask(typed, words()) != null && App.prefs.shows("tasks")) task()
     }
 
     /** Every page and thing, under the three doors, in short groups. What the level leaves out is at the end. */

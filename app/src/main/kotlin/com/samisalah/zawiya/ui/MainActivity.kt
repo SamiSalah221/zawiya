@@ -123,7 +123,7 @@ class MainActivity : Activity() {
             clipChildren = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             addView(scroll, FrameLayout.LayoutParams(FILL, FILL))
         }
-        sheets = Sheets(this, frame).apply { onChange = { catchBack(); icons() } }
+        sheets = Sheets(this, frame).apply { onChange = { catchBack(); icons(); search.focusBack() } }
         frame.setOnApplyWindowInsetsListener { _, i ->
             val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
             // with the keyboard up, everything sits above it
@@ -148,6 +148,8 @@ class MainActivity : Activity() {
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putString("before", before?.id); o.putStringArrayList("folds", ArrayList(foldsOpen.map { it.id })); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
     override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post(::askLevel); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
+    // not on a turn of the phone, and a permission prompt or a sheet only pauses
+    override fun onStop() { super.onStop(); if (!isChangingConfigurations) search.wipe() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
     private var tapped: String? = null

@@ -390,7 +390,7 @@ class Prefs(ctx: Context) {
     fun freeze(values: Map<String, Any>) {
         val e = p.edit()
         for ((k, v) in values) if (!p.contains(k)) when (v) {
-            is Boolean -> e.putBoolean(k, v); is Int -> e.putInt(k, v); is Float -> e.putFloat(k, v); is String -> e.putString(k, v); is Set<*> -> e.putStringSet(k, v.map { it.toString() }.toSet())
+            is Boolean -> e.putBoolean(k, v); is Int -> e.putInt(k, v); is Long -> e.putLong(k, v); is Float -> e.putFloat(k, v); is String -> e.putString(k, v); is Set<*> -> e.putStringSet(k, v.map { it.toString() }.toSet())
         }
         e.apply()
     }

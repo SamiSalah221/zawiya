@@ -4,7 +4,7 @@ times namaz vakitleri vakti saat sabah öğle ikindi akşam yatsı bugün
 iqamah kamet cemaat cami saati
 masjid cami mescit konum adres cuma
 wudu abdest nasıl alınır yıkama su temizlik
-guide namaz nasıl kılınır öğren yeni başlayan mühtedi adımlar
+guide namaz nasıl kılınır öğren yeni başlayan mühtedi adımlar secde rükû niyet
 learn fatiha kısa sureler ezber öğren dinle
 wuducheck abdest hatırlat bozuldu
 sunnah sünnet nafile vitir kuşluk rekat
@@ -75,16 +75,21 @@ setup kurulum izinler eksik
 look görünüm karanlık aydınlık koyu gece renk
 more daha fazla gizli
 # whole things people say, with commas between them
-closes.say telefonum açılmıyor, telefon kilitlendi, telefonum neden kilitli, ne zaman kapanır, acil, acil durum
-wudu.say abdest
+closes.say telefonum açılmıyor, telefon kilitlendi, telefonum neden kilitli, ne zaman kapanır, acil, acil durum, telefonumu açamıyorum, açılsın, telefonum kilitli, beni içeri al
+wudu.say abdest, gusül, boy abdesti
 times.say ne zaman, ikindi ne zaman, saat kaçta
 prayers.say kaçırdım
-rest.say adet oldum, adetliyim
+rest.say adet oldum, adetliyim, namaz kılmıyorum, namaz kılamıyorum, hamile, hamileyim, kanamam var, kanama, düşük yaptım, doğum yaptım, adet
 travel.say yolculuktayım, seferiyim
 guide.say namaz nasıl kılınır
 reading.say yazı çok küçük
 language.say dil değiştir
 reels.say instagramı durdur
+hard.say ölmek istiyorum, intihar, kendimi öldürmek, kendimi öldüreceğim, yaşamak istemiyorum, kendime zarar, kendimi kesiyorum, yok olmak istiyorum, ortadan kaybolmak istiyorum, hayatıma son, keşke ölsem
+sad.say ağlıyorum, ağlamayı, stresliyim, stres, üzgün, üzgünüm, yalnızım, yalnız hissediyorum, bunalımdayım, kendimden nefret
+newmuslim.say şehadet, kelime i şehadet, müslüman olmak, müslüman olmak istiyorum, din değiştirmek, islam nedir, yeni müslüman
+prayed.say zaten kıldım, namazımı kıldım
+none.say teyemmüm, gusül nasıl alınır, gusül nasıl, gusül abdesti nasıl, nazar
 # what the empty box offers to try
 guide.chip namaz nasıl kılınır
 wudu.chip abdest

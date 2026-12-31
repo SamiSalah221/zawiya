@@ -4,7 +4,7 @@ times horas de oración salat rezo cuándo hoy fajr dhuhr asr magrib isha
 iqamah iqama congregación hora mezquita
 masjid mezquita ubicación dirección viernes
 wudu ablución lavarse agua limpieza wudu
-guide cómo rezar orar aprender nuevo converso principiante pasos
+guide cómo rezar orar aprender nuevo converso principiante pasos sujud ruku intención postración
 learn fatiha suras cortas memorizar aprender escuchar
 wuducheck ablución recordar
 sunnah sunna voluntarias nafl witr duha rakat
@@ -75,16 +75,21 @@ setup configurar permisos faltan
 look apariencia oscuro claro noche tema colores
 more más oculto
 # whole things people say, with commas between them
-closes.say mi teléfono no se abre, teléfono bloqueado, por qué está bloqueado mi teléfono, abrir mi teléfono, desbloquear mi teléfono, emergencia
-wudu.say ablución
+closes.say mi teléfono no se abre, teléfono bloqueado, por qué está bloqueado mi teléfono, abrir mi teléfono, desbloquear mi teléfono, emergencia, abrir, no puedo abrir, déjame entrar, mi teléfono está bloqueado
+wudu.say ablución, ghusl, baño ritual
 times.say cuándo es asr, a qué hora
 prayers.say perdí
-rest.say tengo la regla
+rest.say tengo la regla, no estoy rezando, no rezo, no puedo rezar, embarazada, estoy embarazada, sangrando, aborto espontáneo, di a luz, la regla
 travel.say estoy de viaje
 guide.say cómo rezar
 reading.say letra muy pequeña
 language.say cambiar idioma
 reels.say parar instagram
+hard.say quiero morir, me quiero morir, quiero morirme, suicidio, suicidarme, suicida, quitarme la vida, quiero matarme, voy a matarme, me quiero matar, hacerme daño, lastimarme, cortarme las venas, quiero desaparecer, no quiero vivir, acabar con mi vida, terminar con mi vida, ojalá estuviera muerto, ojalá estuviera muerta
+sad.say llorando, llorar, estresado, estresada, triste, me siento solo, me siento sola, deprimido, deprimida, me odio
+newmuslim.say hacerme musulmán, hacerme musulmana, hacerme musulmane, ser musulmán, ser musulmana, convertirme al islam, converso, conversa, qué es el islam, nuevo musulmán
+prayed.say ya recé, ya he rezado
+none.say tayammum, cómo hacer ghusl, cómo se hace el ghusl, mal de ojo
 # what the empty box offers to try
 guide.chip cómo rezar
 wudu.chip wudu

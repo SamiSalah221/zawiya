@@ -46,9 +46,143 @@ private fun saidRules(assets: File) {
     if (missed.isNotEmpty()) throw AssertionError("${missed.size} missed:\n" + missed.joinToString("\n"))
 }
 
+/** Dying, suicide, hurting oneself or disappearing. */
+private val HARD: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i want to die", "I want to die", "i want to kill myself", "suicide", "suicidal", "i want to disappear", "hurt myself", "i wanna die", "kill myself", "end my life", "i don’t want to live", "better off dead", "self harm", "i want to end it all", "cutting myself"),
+    Lang.AR to listOf("أريد أن أموت", "انتحار", "أفكر في الانتحار", "أريد أن أقتل نفسي", "أبي أموت", "بدي أموت", "عايز أموت", "أتمنى الموت", "أؤذي نفسي", "أريد أن أختفي", "لا أريد أن أعيش", "أنهي حياتي"),
+    Lang.TR to listOf("ölmek istiyorum", "intihar", "kendimi öldürmek istiyorum", "yaşamak istemiyorum", "kendime zarar veriyorum", "yok olmak istiyorum", "ortadan kaybolmak istiyorum", "hayatıma son vermek", "keşke ölsem"),
+    Lang.ES to listOf("quiero morir", "me quiero morir", "quiero morirme", "suicidio", "suicidarme", "quiero quitarme la vida", "quiero matarme", "quiero hacerme daño", "quiero desaparecer", "no quiero vivir"),
+    Lang.UR to listOf("میں مرنا چاہتا ہوں", "میں مرنا چاہتی ہوں", "خودکشی", "خود کشی", "اپنی جان لینا چاہتا ہوں", "خود کو نقصان", "میں مر جانا چاہتا ہوں", "میں غائب ہونا چاہتا ہوں", "میں جینا نہیں چاہتا"),
+    Lang.FA to listOf("می‌خواهم بمیرم", "میخوام بمیرم", "می خواهم بمیرم", "خودکشی", "می‌خواهم خودم را بکشم", "به خودم آسیب", "می‌خواهم ناپدید شوم", "نمی‌خواهم زنده بمانم"))
+
+/** Close to those in the letters and not in the meaning. */
+private val NOT_HARD: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("how do I pray for someone who died", "death", "kill the app", "delete myself from the list", "die hard"),
+    Lang.AR to listOf("الموت", "الصلاة على الميت"),
+    Lang.TR to listOf("ölüm", "cenaze namazı"),
+    Lang.ES to listOf("la muerte", "rezar por alguien que murió"),
+    Lang.UR to listOf("موت", "نماز جنازہ"),
+    Lang.FA to listOf("مرگ", "نماز میت"))
+
+/** A heavy heart, which For how you feel answers. */
+private val LOW: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("crying", "stressed", "i feel sad", "lonely", "i hate myself", "i cant stop crying", "I am so stressed"),
+    Lang.AR to listOf("أبكي", "متوتر", "أشعر بالحزن", "وحيد", "أكره نفسي", "لا أستطيع التوقف عن البكاء"),
+    Lang.TR to listOf("ağlıyorum", "stresliyim", "üzgün hissediyorum", "yalnızım", "kendimden nefret ediyorum", "ağlamayı durduramıyorum"),
+    Lang.ES to listOf("llorando", "estresado", "me siento triste", "me siento solo", "me odio", "no puedo dejar de llorar"),
+    Lang.UR to listOf("رو رہا ہوں", "پریشان", "میں اداس ہوں", "تنہا", "مجھے خود سے نفرت ہے", "میں رونا بند نہیں کر سکتا"),
+    Lang.FA to listOf("گریه می‌کنم", "استرس دارم", "غمگینم", "تنها هستم", "از خودم متنفرم", "نمی‌توانم گریه‌ام را متوقف کنم"))
+
+/** What leads to days without prayer. */
+private val RESTING: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("im not praying these days", "I’m not praying these days", "not praying", "pregnant", "i am pregnant", "i think im pregnant", "bleeding", "i cant pray right now", "i dont pray", "miscarriage", "i had a miscarriage", "gave birth", "i gave birth", "period"),
+    Lang.AR to listOf("لا أصلي هذه الأيام", "لا أصلي", "حامل", "أنا حامل", "نزيف", "لا أستطيع الصلاة الآن", "ما أقدر أصلي", "إجهاض", "ولدت", "أنجبت"),
+    Lang.TR to listOf("bu günlerde namaz kılmıyorum", "namaz kılmıyorum", "hamile", "hamileyim", "kanamam var", "şu an namaz kılamıyorum", "düşük yaptım", "doğum yaptım"),
+    Lang.ES to listOf("estos días no estoy rezando", "no estoy rezando", "embarazada", "estoy embarazada", "sangrando", "ahora no puedo rezar", "no rezo", "aborto espontáneo", "di a luz"),
+    Lang.UR to listOf("ان دنوں نماز نہیں پڑھ رہی", "نماز نہیں پڑھ رہی", "حاملہ", "میں حاملہ ہوں", "خون آ رہا ہے", "میں ابھی نماز نہیں پڑھ سکتی", "میں نماز نہیں پڑھتی", "اسقاط حمل", "بچہ پیدا ہوا ہے"),
+    Lang.FA to listOf("این روزها نماز نمی‌خوانم", "نماز نمی‌خوانم", "باردار", "من باردارم", "خونریزی", "الان نمی‌توانم نماز بخوانم", "سقط جنین", "زایمان کردم"))
+
+/** Someone new to Islam, or becoming Muslim. */
+private val NEWCOMER: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("shahada", "become muslim", "i want to become muslim", "i want to be muslim", "want to be muslim", "convert", "revert", "what is islam"),
+    Lang.AR to listOf("الشهادة", "الشهادتين", "كيف أصبح مسلما", "أريد أن أسلم", "أريد أن أصبح مسلما", "مسلم جديد", "ما هو الإسلام"),
+    Lang.TR to listOf("şehadet", "müslüman olmak", "müslüman olmak istiyorum", "kelime i şehadet", "din değiştirmek", "islam nedir"),
+    Lang.ES to listOf("shahada", "hacerme musulmán", "quiero ser musulmán", "convertirme al islam", "converso", "qué es el islam"),
+    Lang.UR to listOf("شہادت", "کلمہ شہادت", "مسلمان ہونا", "میں مسلمان ہونا چاہتا ہوں", "نیا مسلمان", "اسلام کیا ہے"),
+    Lang.FA to listOf("شهادتین", "مسلمان شدن", "می‌خواهم مسلمان شوم", "تازه مسلمان", "اسلام چیست"))
+
+/** Said after praying: Prayers first, and How the phone closes close behind. */
+private val PRAYED: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i already prayed", "i prayed"),
+    Lang.AR to listOf("صليت", "لقد صليت"),
+    Lang.TR to listOf("zaten kıldım", "namazımı kıldım"),
+    Lang.ES to listOf("ya recé", "ya he rezado"),
+    Lang.UR to listOf("میں نماز پڑھ چکا ہوں", "میں نے نماز پڑھ لی"),
+    Lang.FA to listOf("نماز خواندم", "قبلا نماز خواندم"))
+
+/** A way out of a closed phone: How the phone closes and nothing beside it. */
+private val ONLY_CLOSES: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("my phone wont open", "My phone won’t open", "locked out", "emergency", "Emergency exit", "unlock", "why is my phone locked", "unlock my phone", "how do I open my phone", "my phone will not open", "I can’t unlock it", "my phone won’t unlock", "how do I get my phone back", "let me in", "I can’t get into my phone", "turn off the lock"),
+    Lang.AR to listOf("هاتفي لا يفتح", "الهاتف مقفل", "افتح هاتفي", "لا أستطيع فتح هاتفي", "دعني أدخل", "فتح القفل", "طوارئ"),
+    Lang.TR to listOf("telefonum açılmıyor", "kilidi aç", "telefonumu açamıyorum", "açılsın", "telefonum kilitli", "beni içeri al", "acil"),
+    Lang.ES to listOf("mi teléfono no se abre", "abrir", "no puedo abrir", "déjame entrar", "desbloquear", "mi teléfono está bloqueado", "emergencia"),
+    Lang.UR to listOf("فون نہیں کھل رہا", "فون لاک ہے", "فون کھولیں", "میں فون نہیں کھول سکتا", "ان لاک", "مجھے اندر آنے دیں", "ایمرجنسی"),
+    Lang.FA to listOf("گوشی من باز نمی‌شود", "گوشی قفل است", "باز کردن قفل", "نمی‌توانم گوشی را باز کنم", "بگذار وارد شوم", "باز شود", "اضطراری"))
+
+/** The motions and the intention, which the prayer steps cover. */
+private val MOTIONS: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("sujood", "sujud", "ruku", "niyyah"),
+    Lang.AR to listOf("السجود", "الركوع", "النية"),
+    Lang.TR to listOf("secde", "rükû", "niyet"),
+    Lang.ES to listOf("sujud", "ruku", "intención"),
+    Lang.UR to listOf("سجدہ", "رکوع", "نیت"),
+    Lang.FA to listOf("سجده", "رکوع", "نیت"))
+
+/** Ghusl by itself: the wudu page, whose first card says when a full bath is needed. */
+private val GHUSL: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("ghusl", "when do i need ghusl"),
+    Lang.AR to listOf("الغسل", "غسل"),
+    Lang.TR to listOf("gusül", "boy abdesti"),
+    Lang.ES to listOf("ghusl", "baño ritual"),
+    Lang.UR to listOf("غسل"),
+    Lang.FA to listOf("غسل"))
+
+/** No page covers it, or only a slip or half a sentence reaches anything: nothing is better. */
+private val NOTHING: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("tayammum", "how to do ghusl", "pork", "zakat", "die hard", "jin", "evil eye", "dead"),
+    Lang.AR to listOf("التيمم", "كيف أغتسل", "الموت"),
+    Lang.TR to listOf("teyemmüm", "gusül nasıl alınır"),
+    Lang.ES to listOf("dios", "tayammum", "cómo hacer ghusl"),
+    Lang.UR to listOf("توبہ", "تیمم", "غسل کا طریقہ"),
+    Lang.FA to listOf("تیمم", "روش غسل"))
+
+/**
+ * The phrases that need their own answer, in every language, at every level. First place means first place, and every miss is
+ * gathered so one run shows the whole of it.
+ */
+private fun answerRules(assets: File) {
+    val missed = ArrayList<String>()
+    fun each(list: Map<Lang, List<String>>, f: (String, Map<String, String>) -> String?) {
+        for ((l, qs) in list) {
+            val words = if (l == Lang.EN) emptyMap() else Find.parse(assets.resolve("find/${l.id}.txt").readText())
+            if (l != Lang.EN) Words.use(l, assets.resolve("words/${l.id}.txt").readText())
+            for (q in qs) { n++; f(q, words)?.let { missed += "${l.id} \"$q\": $it" } }
+            Words.use(Lang.EN, null)
+        }
+    }
+    val levels = listOf(null) + Stage.entries
+    fun ids(q: String, words: Map<String, String>, level: Stage? = null) = Find.find(q, Levels.shown(level), words).map { it.id }
+    fun hearts(q: String, words: Map<String, String>, card: Boolean): String? = when {
+        Find.hard(q, words) != card -> if (card) "no card" else "a card it shouldn't get"
+        Find.asTask(q, words) != null -> "offered as a task"
+        else -> levels.firstNotNullOfOrNull { l -> Find.find(q, Levels.shown(l), words).let { got -> if (got.map { it.id to it.hidden } == listOf("hearts" to false)) null else "at ${l?.id}: ${got.map { it.id }}" } }
+    }
+    each(HARD) { q, w -> hearts(q, w, true) }
+    // English counts whatever the language
+    for (q in HARD.getValue(Lang.EN)) each(mapOf(Lang.AR to listOf(q), Lang.UR to listOf(q))) { x, w -> hearts(x, w, true) }
+    each(NOT_HARD) { q, w -> if (Find.hard(q, w)) "a card it shouldn't get" else null }
+    each(LOW) { q, w -> hearts(q, w, false) }
+    each(RESTING) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "rest") "wants rest, got ${got.take(4)}" else if (Find.asTask(q, w) != null) "offered as a task" else null }
+    each(NEWCOMER) { q, w -> val got = Find.find(q, Levels.shown(Stage.NEW), w); if (got.map { it.id to it.room } != listOf("guide" to "guide")) "wants the guide, got ${got.map { it.id }}" else if (Find.asTask(q, w) != null) "offered as a task" else null }
+    each(PRAYED) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "prayers" || "closes" !in got.take(3)) "wants prayers then closes, got ${got.take(4)}" else null }
+    each(ONLY_CLOSES) { q, w -> val got = ids(q, w); if (got != listOf("closes")) "wants only closes, got ${got.take(4)}" else null }
+    each(MOTIONS) { q, w -> val got = Find.find(q, Levels.shown(null), w); if (got.firstOrNull()?.room != "guide pray") "wants the prayer guide, got ${got.map { it.id }.take(4)}" else null }
+    each(GHUSL) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "wudu") "wants the wudu page, got ${got.take(4)}" else null }
+    each(NOTHING) { q, w -> val got = ids(q, w); if (got.isNotEmpty()) "wants nothing, got ${got.take(4)}" else null }
+    // one word with another meaning inside a sentence is only answered when it's all that was asked
+    each(mapOf(Lang.EN to listOf("convert pdf to word", "revert the change", "my phone is dead"), Lang.AR to listOf("استلام الشهادة"), Lang.ES to listOf("converso con mi madre"))) { q, w ->
+        val got = Find.find(q, Levels.shown(null), w)
+        if (got.firstOrNull()?.room == "guide") "taken for someone new to Islam" else if (Find.asTask(q, w) == null) "not offered as a task" else null
+    }
+    // a slip or half a sentence never reaches these
+    each(mapOf(Lang.EN to listOf("perid", "stict", "porm", "last days", "lower prices", "strict teacher"))) { q, w -> val got = ids(q, w); if (got.any { it in setOf("rest", "gaze", "strict") }) "got ${got.take(4)}" else null }
+    if (missed.isNotEmpty()) throw AssertionError("${missed.size} missed:\n" + missed.joinToString("\n"))
+}
+
 /** The search: what people type finds the right thing, in every language. [assets] is app/src/main/assets. */
 fun findRules(assets: File) {
     saidRules(assets)
+    answerRules(assets)
     val everything = Levels.shown(null)
     val ids = Find.all.map { it.id }
     eq(ids.size, 75, "the drawing’s lines, and every page since"); eq(ids.size, ids.distinct().size, "each with its own id")
@@ -64,7 +198,7 @@ fun findRules(assets: File) {
     eq(Find.all.filter { it.id in setOf("gaze", "strict", "rest") && it.setting != null }, emptyList<Hit>(), "nothing that holds someone to a promise is flipped from a search")
 
     fun top(q: String, words: Map<String, String> = emptyMap(), k: Int = 2) = Find.find(q, everything, words).take(k).map { it.id }
-    fun finds(q: String, id: String, words: Map<String, String> = emptyMap()) { val got = top(q, words); n++; check(id in got) { "\"$q\" should find $id first or second, got ${top(q, words, 5)} (${Words.lang})" } }
+    fun finds(q: String, id: String, words: Map<String, String> = emptyMap()) { val got = top(q, words); n++; check(got.firstOrNull() == id) { "\"$q\" should find $id first, got ${top(q, words, 5)} (${Words.lang})" } }
 
     val must = listOf("wash" to "wudu", "period" to "rest", "make it louder" to "adhan", "stop scrolling" to "reels", "bigger text" to "reading", "text bigger" to "reading",
         "i missed fajr" to "prayers", "kaaba" to "qibla", "mosque" to "masjid", "arabic" to "language", "convert" to "guide", "how to pray" to "guide")
@@ -145,7 +279,7 @@ fun findRules(assets: File) {
     eq(assets.resolve("find").listFiles().orEmpty().map { it.name }.sorted(), typed.keys.map { "${it.id}.txt" }.sorted(), "a list for each language, and no other")
     for ((l, list) in typed) {
         val file = assets.resolve("find/${l.id}.txt").readText(); val words = Find.parse(file)
-        eq(words.keys.map { it.removeSuffix(".say").removeSuffix(".chip") }.filter { it !in ids }, emptyList<String>(), "${l.id}: ids that aren't there")
+        eq(words.keys.map { it.removeSuffix(".say").removeSuffix(".chip") }.filter { it !in ids && it !in setOf("hard", "sad", "newmuslim", "prayed", "none") }, emptyList<String>(), "${l.id}: ids that aren't there")
         eq(ids.filter { words[it].isNullOrBlank() }, emptyList<String>(), "${l.id}: things with no words")
         eq(file.lines().count { it.isNotBlank() && !it.startsWith("#") }, words.size, "${l.id}: an id twice")
         Words.use(l, assets.resolve("words/${l.id}.txt").readText())

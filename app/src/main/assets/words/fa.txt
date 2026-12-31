@@ -10400,3 +10400,12 @@ Everything Zawiya does
 
 # of app
 # برنامه
+
+You don’t have to carry this alone
+لازم نیست این را تنها به دوش بکشید
+
+If you might hurt yourself, call your local emergency number now, or go to someone near you and stay with them.
+اگر ممکن است به خودتان آسیب بزنید، همین حالا با شمارهٔ اورژانس محل خود تماس بگیرید، یا پیش کسی در نزدیکی‌تان بروید و کنارش بمانید.
+
+Open the phone
+باز کردن تلفن
