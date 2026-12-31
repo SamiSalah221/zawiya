@@ -21,8 +21,11 @@ object Hours {
     /** Scrolling on the Phone page. */
     const val SCROLLED = 0xFFD1261E.toInt()
 
+    /** The weeks a class covers all of a prayer’s time, beside [GOLD] for its time. */
+    const val COVERED = 0xFFFF8F6B.toInt()
+
     /** White words on a strong color, with gold for what is pressed. */
-    fun page(bg: Int, panel: Int, edge: Int) = Palette(bg, panel, c(0xFFFFFF), mix(bg, c(0xFFFFFF), .84f), mix(bg, c(0xFFFFFF), .22f), edge, GOLD, INK, GOLD, c(0xFFDCCF))
+    fun page(bg: Int, panel: Int, edge: Int) = Palette(bg, panel, c(0xFFFFFF), mix(bg, c(0xFFFFFF), .84f), mix(bg, c(0xFFFFFF), .22f), edge, GOLD, INK, GOLD, c(0xFFD3DE))
 
     private fun mix(a: Int, b: Int, part: Float): Int {
         fun at(s: Int) = Math.round((a shr s and 255) * (1 - part) + (b shr s and 255) * part)

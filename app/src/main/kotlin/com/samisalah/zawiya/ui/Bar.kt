@@ -24,6 +24,8 @@ class BottomBar(private val a: Activity, places: List<Triple<String, String, Pic
     private class Cell(val whole: LinearLayout, val square: View, val name: TextView)
     private val cells = LinkedHashMap<String, Cell>()
     private val row = a.row { gravity = Gravity.TOP }
+    /** One half on each side of the doorway, so it stands in the middle whichever places are there. */
+    private val halves = List(2) { a.row { gravity = Gravity.TOP } }
     private val gap = View(a)
     private val door: View = PlusDoor(a)
     private val p = Paint()
@@ -38,7 +40,6 @@ class BottomBar(private val a: Activity, places: List<Triple<String, String, Pic
         clipChildren = false; clipToPadding = false; setWillNotDraw(false)
         addView(row, LayoutParams(FILL, WRAP).apply { topMargin = rise + a.dp(1) })
         places.forEachIndexed { i, (id, name, pic) ->
-            if (i == 2) row.put(gap, 0, a.dp(66), 1)
             val square = a.row {
                 gravity = Gravity.CENTER
                 put(ImageView(a).apply { setImageResource(pic.res); scaleType = ImageView.ScaleType.FIT_CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, a.dp(32), a.dp(32))
@@ -52,8 +53,9 @@ class BottomBar(private val a: Activity, places: List<Triple<String, String, Pic
                 setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); go(id) }
             }
             cells[id] = Cell(whole, square, label)
-            row.put(whole, 0, 0, WRAP, 1f)
+            halves[if (i < 2) 0 else 1].put(whole, 0, 0, WRAP, 1f)
         }
+        row.put(halves[0], 0, 0, WRAP, 1f); row.put(gap, 0, a.dp(66), 1); row.put(halves[1], 0, 0, WRAP, 1f)
         addView(door.apply { isClickable = true; isFocusable = true; contentDescription = t("Add"); tag = "tab:add"; setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL))
     }
 
@@ -75,16 +77,35 @@ class BottomBar(private val a: Activity, places: List<Triple<String, String, Pic
         invalidate()
     }
 
-    /** One size for all four names: as large as they asked for, as long as the longest still fits its place, and never under 13.5. */
+    /**
+     * One size for all four names: as large as they asked for, as long as the names on each side still fit there, and never under 13.5.
+     * A long name gets a wider place than a short one beside it, so no word is ever broken in two.
+     */
     override fun onMeasure(w: Int, h: Int) {
-        val shown = cells.values.filter { it.whole.visibility == View.VISIBLE }
-        if (shown.isNotEmpty()) {
-            val room = (MeasureSpec.getSize(w) - paddingLeft - paddingRight - if (door.visibility == View.VISIBLE) a.dp(66) else 0) / shown.size - a.dp(2)
-            val floor = a.dp(13.5f).toFloat()
-            var size = maxOf(floor, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 13.5f, resources.displayMetrics))
-            val paint = Paint().apply { typeface = BOLD }
-            while (size > floor && shown.any { paint.textSize = size; paint.measureText(it.name.text.toString()) > room }) size -= 1f
-            shown.forEach { if (it.name.textSize != maxOf(size, floor)) it.name.setTextSize(TypedValue.COMPLEX_UNIT_PX, maxOf(size, floor)) }
+        val plus = door.visibility == View.VISIBLE
+        val sides = listOf(cells.values.take(2), cells.values.drop(2)).map { side -> side.filter { it.whole.visibility == View.VISIBLE } }
+        val whole = MeasureSpec.getSize(w) - paddingLeft - paddingRight
+        val floor = a.dp(13.5f).toFloat(); val tight = a.dp(4); val touch = a.dp(48).toFloat()
+        val paint = Paint().apply { typeface = BOLD }
+        fun need(c: Cell, size: Float): Float { paint.textSize = size; return maxOf(touch, paint.measureText(c.name.text.toString()) + tight) }
+        // without the doorway the four share the bar evenly, however many are on each side
+        val count = sides.sumOf { it.size }.coerceAtLeast(1)
+        sides.forEachIndexed { i, side -> (halves[i].layoutParams as LinearLayout.LayoutParams).weight = if (plus) 1f else side.size.toFloat(); halves[i].visibility = if (side.isEmpty()) View.GONE else View.VISIBLE }
+        val rooms = sides.map { side -> if (plus) (whole - a.dp(66)) / 2f else whole * side.size / count.toFloat() }
+        var size = maxOf(floor, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 13.5f, resources.displayMetrics))
+        while (size > floor && sides.indices.any { i -> sides[i].sumOf { need(it, size).toDouble() } > rooms[i] }) size -= 1f
+        size = maxOf(size, floor)
+        sides.forEachIndexed { i, side ->
+            // what's left over is shared out evenly
+            val spare = ((rooms[i] - side.sumOf { need(it, size).toDouble() }) / side.size.coerceAtLeast(1)).toFloat().coerceAtLeast(0f)
+            val total = side.sumOf { need(it, size).toDouble() }.toFloat()
+            // the narrowest phones and the longest names: the letters move a little closer
+            val squeeze = if (total > rooms[i] && total > 0) (rooms[i] / total).coerceIn(.88f, 1f) else 1f
+            side.forEach {
+                (it.whole.layoutParams as LinearLayout.LayoutParams).weight = need(it, size) + spare
+                if (it.name.textSize != size) it.name.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
+                if (it.name.textScaleX != squeeze) it.name.textScaleX = squeeze
+            }
         }
         super.onMeasure(w, h)
     }
