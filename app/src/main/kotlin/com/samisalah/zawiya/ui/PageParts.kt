@@ -120,18 +120,19 @@ open class FitRow(c: Context) : LinearLayout(c) {
         val at = indexOfChild(words)
         for (i in kept.indices) {
             val v = getChildAt(i); val lp = v.layoutParams as LayoutParams; val was = kept[i]
-            lp.width = was.width; lp.height = was.height; lp.weight = was.weight; lp.gravity = was.gravity; lp.topMargin = was.topMargin; lp.marginStart = was.marginStart
-            if (!up) continue
+            lp.width = was.width; lp.height = was.height; lp.weight = was.weight; lp.gravity = was.gravity; lp.topMargin = was.topMargin; lp.marginStart = was.marginStart; lp.marginEnd = was.marginEnd
+            if (!up) { lp.resolveLayoutDirection(layoutDirection); continue }
             lp.weight = 0f; lp.topMargin = if (i == 0) 0 else context.dp(8)
             // a card’s picture becomes a band across its head
-            if (was.height == LayoutParams.MATCH_PARENT) { lp.width = LayoutParams.MATCH_PARENT; lp.height = context.dp(56) }
+            if (was.height == LayoutParams.MATCH_PARENT) { lp.width = LayoutParams.MATCH_PARENT; lp.height = context.dp(56); lp.marginEnd = -paddingEnd; clipToPadding = false }
             if (i == at) { lp.width = LayoutParams.MATCH_PARENT; if (paddingLeft == 0 && kept[0].height != LayoutParams.MATCH_PARENT) lp.marginStart = 0 }
             if (i > at) lp.gravity = Gravity.END
+            lp.resolveLayoutDirection(layoutDirection) // it is in the middle of being measured, so the sides are settled here
         }
     }
 
     private fun fit(col: View, room: Int) {
-        val least = 13.5f * resources.displayMetrics.scaledDensity
+        val least = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 13.5f, resources.displayMetrics)
         for (t in texts(col)) {
             val space = room - col.paddingLeft - col.paddingRight - t.paddingLeft - t.paddingRight
             val word = longest(t)
