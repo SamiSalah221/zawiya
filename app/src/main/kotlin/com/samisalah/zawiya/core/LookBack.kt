@@ -10,7 +10,7 @@ object LookBack {
 
     /** The part a kept thing belongs to by what it is, or null when it could be any time. */
     fun part(item: String, seg: Seg? = Library.get(item)?.seg): Int? = when (item) {
-        "adhkar-am", "duha", "s-fajr2", "s-sit" -> 0
+        "adhkar-am", "duha", "s-fajr2", "s-sit", "home2" -> 0
         "qaylulah", "s-dhuhr", "s-jumuah", "s-ghusl" -> 1
         "dua-asr", "kahf" -> 2
         "s-maghrib2" -> 3

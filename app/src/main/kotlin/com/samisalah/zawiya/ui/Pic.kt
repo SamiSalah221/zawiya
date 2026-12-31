@@ -63,7 +63,17 @@ enum class Pic(val id: String, val res: Int, val color: Int) {
     CALENDAR("calendar", R.drawable.pic_calendar, 0xFFB05B86.toInt()),
     TIMER("timer", R.drawable.pic_timer, 0xFF9A5A28.toInt()),
     TIMES("times", R.drawable.pic_times, 0xFF3F7FA5.toInt()),
-    LANTERN("lantern", R.drawable.pic_lantern, 0xFF5A2F78.toInt());
+    LANTERN("lantern", R.drawable.pic_lantern, 0xFF5A2F78.toInt()),
+    WIND("wind", R.drawable.pic_wind, 0xFF4E6FA8.toInt()),
+    RAIN("rain", R.drawable.pic_rain, 0xFF47698A.toInt()),
+    WAVE("wave", R.drawable.pic_wave, 0xFF1F7F93.toInt()),
+    CRACKED("cracked", R.drawable.pic_cracked, 0xFF7B4470.toInt()),
+    PALM("palm", R.drawable.pic_palm, 0xFF27306B.toInt()),
+    FLAME("flame", R.drawable.pic_flame, 0xFF8E2F22.toInt()),
+    WALL("wall", R.drawable.pic_wall, 0xFF6F7A3A.toInt()),
+    WILTED("wilted", R.drawable.pic_wilted, 0xFF5A4A6E.toInt()),
+    STORM("storm", R.drawable.pic_storm, 0xFF2B2F57.toInt()),
+    BLOOM("bloom", R.drawable.pic_bloom, 0xFFC97A2B.toInt());
 
     companion object {
         /** The words for a kind of task that isn’t also the name of its picture. */

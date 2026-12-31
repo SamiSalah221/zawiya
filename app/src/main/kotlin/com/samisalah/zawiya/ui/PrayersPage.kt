@@ -1,11 +1,12 @@
 package com.samisalah.zawiya.ui
 
-import android.graphics.Outline
-import android.graphics.drawable.GradientDrawable
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
 import android.view.Gravity
 import android.view.View
-import android.view.ViewOutlineProvider
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
@@ -41,6 +42,7 @@ internal class PrayersPage(private val a: MainActivity) {
         page.put(col {
             setBackgroundColor(h.band); pad(dp(14), dp(16), dp(14), dp(40))
             suns(this, Engine.slots(d), d == today, h)
+            cards(2, main(), 8)
             // the days before are a step away
             put(row {
                 fun arrow(i: Int, what: String, on: Boolean, to: LocalDate) = put(row {
@@ -52,7 +54,6 @@ internal class PrayersPage(private val a: MainActivity) {
                 put(label(if (d == today) "Today" else Say.long(d), 17f, h.onBand, BOLD) { gravity = Gravity.CENTER }, 4, 0, WRAP, 1f)
                 arrow(R.drawable.ic_next, "Day after", d.isBefore(today), d.plusDays(1))
             }, 10)
-            cards(2, main(), 8)
             put(cream {
                 pad(dp(14), dp(8), dp(14), dp(10))
                 Engine.slots(d).forEach { x -> put(row {
@@ -74,20 +75,7 @@ internal class PrayersPage(private val a: MainActivity) {
         val on = if (live) slots.lastOrNull { it.adhan <= now && now < it.ends } else null
         val cell = (resources.displayMetrics.widthPixels - dp(28)) / 5
         val across = big <= 1.3f && widest(slots.map { tr(it.label).toString() }, 14.5f) + dp(4) <= cell
-        fun sky(x: Slot): View = FrameLayout(this).apply {
-            val of = Hours.of(x.prayer.id); val top = dp(30).toFloat(); val low = dp(8).toFloat()
-            background = SkyArt(this@with, of, .72f, false, 9)
-            clipToOutline = true
-            outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(v: View, o: Outline) {
-                    val path = android.graphics.Path()
-                    path.addRoundRect(0f, 0f, v.width.toFloat(), v.height.toFloat(), floatArrayOf(top, top, top, top, low, low, low, low), android.graphics.Path.Direction.CW)
-                    o.setPath(path)
-                }
-            }
-            if (x.key == on?.key) foreground = GradientDrawable().apply { setStroke(dp(3), WHITE); cornerRadii = floatArrayOf(top, top, top, top, low, low, low, low) }
-            if (prayed(x)) addView(doneBadge(), FrameLayout.LayoutParams(dp(26), dp(26), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(10) })
-        }
+        fun sky(x: Slot): View = PrayerArch(this@with, Hours.of(x.prayer.id), x.key == on?.key, prayed(x))
         fun tile(x: Slot, f: LinearLayout.() -> Unit) = LinearLayout(this).apply {
             isClickable = true; isFocusable = true; foreground = press(h.onBand)
             contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), dayPage.state(x))
@@ -99,11 +87,11 @@ internal class PrayersPage(private val a: MainActivity) {
             gravity = Gravity.TOP; isBaselineAligned = false
             slots.forEachIndexed { i, x -> put(tile(x) {
                 orientation = LinearLayout.VERTICAL; pad(dp(2), 0, dp(2), dp(2))
-                put(sky(x), 0, FILL, dp(96)); put(name(x), 4); put(time(x), 0)
+                put(sky(x), 0, FILL, dp(104)); put(name(x), 4); put(time(x), 0)
             }, 0, 0, WRAP, 1f) }
         }) else slots.forEachIndexed { i, x -> box.put(tile(x) {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(72)
-            put(sky(x), 0, dp(60), dp(68))
+            put(sky(x), 0, dp(60), dp(80))
             put(col { put(label(x.label, 18f, h.onBand, BOLD)); put(label(Engine.hm(x.adhan), 15f, h.onBand), 1) }, 14, 0, WRAP, 1f)
         }, if (i == 0) 0 else 8) }
     }
@@ -112,10 +100,10 @@ internal class PrayersPage(private val a: MainActivity) {
         val p = App.prefs; val now = App.now(); val m = p.masajid.firstOrNull()
         val next = Engine.slots(Engine.currentDay()).firstOrNull { x -> x.iqamahs.any { it > now } }
         listOfNotNull(
-            Card("Your masjid", Pic.MASJID, next?.let { x -> t("Iqamah {0}", Engine.hm(x.iqamahs.first { it > now })) } ?: m?.name ?: "No masjid saved yet", tag = "masjid", start = true) { open("masjid") },
-            if (Engine.makeUpsOn()) Card("To make up", Pic.MAKEUP, t("{0} left", Say.number(Engine.owed().values.sum())), tag = "makeups", start = true) { open("makeups") } else null,
-            if (inView("adhan")) Card("Adhan sound", Pic.ADHAN, "Test it here", tag = "adhan", start = true) { open("adhan") } else null,
-            if (inView("rest")) Card("Days off", Pic.PERIOD, if (Engine.resting) "On now" else "For a period, or after birth", tag = "rest", start = true) { open("rest") } else null,
+            Card("Your masjid", Pic.MASJID, next?.let { x -> t("Iqamah {0}", Engine.hm(x.iqamahs.first { it > now })) } ?: m?.name ?: "No masjid saved yet", tag = "masjid", start = true, tall = BIG) { open("masjid") },
+            if (Engine.makeUpsOn()) Card("To make up", Pic.MAKEUP, t("{0} left", Say.number(Engine.owed().values.sum())), tag = "makeups", start = true, tall = BIG) { open("makeups") } else null,
+            if (inView("adhan")) Card("Adhan sound", Pic.ADHAN, "Test it here", tag = "adhan", start = true, tall = BIG) { open("adhan") } else null,
+            if (inView("rest")) Card("Days off", Pic.PERIOD, if (Engine.resting) "On now" else "For a period, or after birth", tag = "rest", start = true, tall = BIG) { open("rest") } else null,
         )
     }
 
@@ -137,5 +125,29 @@ internal class PrayersPage(private val a: MainActivity) {
         put(a.title("The twelve rakat", ink, 22f), 18)
         put(a.col { saying(Texts.behind.flatMap { it.second }.first { it.first == "The twelve rakat" }.second, ink) }, 16)
         put(a.button("Close", ink, false) { s.close() }, 20)
+    }
+}
+
+/** How tall the pictures on the four first cards are, in dp. */
+private const val BIG = 150
+
+/** A prayer’s sky in a round topped arch, ringed in white while it’s that prayer’s time, with a white tick once it’s prayed. */
+@SuppressLint("ViewConstructor")
+private class PrayerArch(c: Context, hour: Hour, private val on: Boolean, private val done: Boolean) : View(c) {
+    private val sky = SkyArt(c, hour, .72f, false, 9)
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
+    init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    override fun onDraw(g: Canvas) {
+        val w = minOf(width.toFloat(), context.dp(72).toFloat()); val left = (width - w) / 2; val h = height.toFloat()
+        val top = w / 2; val low = context.dp(8).toFloat()
+        fun shape(inset: Float) { path.rewind(); path.addRoundRect(left + inset, inset, left + w - inset, h - inset, floatArrayOf(top, top, top, top, low, low, low, low), Path.Direction.CW) }
+        shape(0f); g.save(); g.clipPath(path); sky.setBounds(left.toInt(), 0, (left + w).toInt(), height); sky.draw(g); g.restore()
+        if (on) { val edge = context.dp(3).toFloat(); p.style = Paint.Style.STROKE; p.strokeWidth = edge; p.color = WHITE; shape(edge / 2); g.drawPath(path, p) }
+        if (done) {
+            val r = context.dp(14).toFloat(); val x = width / 2f; val y = h - r - context.dp(8)
+            p.style = Paint.Style.FILL; p.color = WHITE; g.drawCircle(x, y, r, p)
+            p.style = Paint.Style.STROKE; p.color = 0xFF1E7A4C.toInt(); p.strokeWidth = context.dp(3).toFloat(); p.strokeCap = Paint.Cap.ROUND
+            g.drawLine(x - r * .45f, y + r * .02f, x - r * .12f, y + r * .35f, p); g.drawLine(x - r * .12f, y + r * .35f, x + r * .48f, y - r * .32f, p)
+        }
     }
 }

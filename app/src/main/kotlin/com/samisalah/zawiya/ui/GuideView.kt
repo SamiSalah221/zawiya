@@ -154,11 +154,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
 
     private fun header() {
         val c = context
-        upper.put(c.row {
-            gravity = Gravity.CENTER; background = c.box(Color.TRANSPARENT, ink.line, 24); isClickable = true; isFocusable = true
-            contentDescription = t("Back"); setOnClickListener { tapped { back() } }
-            put(c.icon(R.drawable.ic_back, ink.text, 22), 0, c.dp(22), c.dp(22))
-        }, 0, c.dp(48), c.dp(48))
+        upper.put(c.backButton { tapped { back() } }, 0, c.dp(48), c.dp(48))
         val m = run.move
         val count = if (run.end == null && !run.why && !run.who && m.rakah > 0 && App.prefs.guideRakah) t("Rakah {0} of {1}", m.rakah, m.of) else ""
         // which prayer this is, so nobody follows the wrong one
@@ -254,7 +250,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
 
     private fun art(m: Move): List<Bit> = listOf(Bit.Art {
         val woman = when (m.step) { "clothes-women" -> true; "clothes-men" -> false; else -> App.prefs.guideWho == "woman" }
-        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel(), ink = shut)
+        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel(), ink = shut).apply { fills = true }
     })
 
     private fun saying(s: Said, amount: Int): List<List<Bit>> {

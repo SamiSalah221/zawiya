@@ -110,10 +110,7 @@ internal class FindPage(private val a: MainActivity) {
             setOnEditorActionListener { _, _, key -> if (key == null || key.action == android.view.KeyEvent.ACTION_DOWN) enter(); true }
         }
         val head = row {
-            put(row {
-                gravity = android.view.Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Back"); background = press(); setOnClickListener { back() }
-                put(icon(R.drawable.ic_back, ink.text, 24), 0, dp(24), dp(24))
-            }, 0, dp(48), dp(48))
+            put(backButton { back() }, 0, dp(48), dp(48))
             put(row {
                 background = box(ink.panel, ink.line, 28); minimumHeight = dp(56); pad(dp(18), 0, dp(14), 0)
                 put(icon(R.drawable.ic_search, ink.soft, 20), 0, dp(20), dp(20))

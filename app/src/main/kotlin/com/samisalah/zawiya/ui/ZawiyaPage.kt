@@ -52,6 +52,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     fun draw() = front.draw()
 
+    /** Out of every room, Prayers and Look back open on today again. */
+    fun fresh() { prayers.looking = null; back.picked = null }
+
     // ---- the rooms ----
 
     /** The page that is only Days without prayer. */
@@ -99,8 +102,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
 
     private fun hearts(): Unit = with(a) {
         head("For how you feel", "Tap what’s closest. Links that come from the text itself or an authentic report come first, and popular habits are marked as that.")
-        val pics = listOf(Pic.MOON, Pic.HEART, Pic.MORNING, Pic.LAMP, Pic.EVENING, Pic.TREE, Pic.LANTERN, Pic.BEADS)
-        page.cards(2, Hearts.all.mapIndexed { n, (f, turns) -> Card(f, pics[n % pics.size]) { s.show {
+        val pics = mapOf("Anxious" to Pic.WIND, "Sad" to Pic.RAIN, "Overwhelmed" to Pic.WAVE, "Guilty" to Pic.CRACKED, "Alone" to Pic.PALM, "Angry" to Pic.FLAME,
+            "Stuck" to Pic.WALL, "Grieving" to Pic.WILTED, "Afraid" to Pic.STORM, "Grateful" to Pic.BLOOM)
+        page.cards(2, Hearts.all.map { (f, turns) -> Card(f, pics[f] ?: Pic.HEART) { s.show {
                 put(title(f, ink, 24f), 18)
                 turns.forEach { t -> put(col {
                     put(label(t("{0}, surah {1}", t.name, t.surah), 17f, ink.text, BOLD)); put(small(t.why, ink), 2); put(arabic(t.ar, ink.text, 24f), 10); spelled(t.ar, ink); if (Say.meaning(t.en)) put(label(t.en, 15f, ink.soft), 6)

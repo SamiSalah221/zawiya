@@ -79,9 +79,12 @@ internal class QuranPage(private val a: MainActivity) {
     }
 
     private fun readOn(n: Int, read: Int, goal: Int) {
+        val day = Engine.currentDay(); val was = listOf("page", "pos", "read").map { it to App.prefs.quran(it) }; val tick = App.store.kept(day.toString())["tilawah"]
         val done = Engine.readPages(n)
         a.draw(true)
-        s.say(if (done) "You finished the Quran. Alhamdulillah. Back to page 1." else if (read < goal && read + n >= goal) "That’s today’s pages." else t("Read {0}", Reports.plural(n, "page")), "Undo") { Engine.readPages(-n); a.draw(true) }
+        s.say(if (done) "You finished the Quran. Alhamdulillah. Back to page 1." else if (read < goal && read + n >= goal) "That’s today’s pages." else t("Read {0}", Reports.plural(n, "page")), "Undo") {
+            was.forEach { (k, v) -> App.prefs.setQuran(k, v) }; Engine.keep(day, "tilawah", tick); a.draw(true)
+        }
     }
 
     /** The book on its stand, with the page they’re on and today’s pages written on it. With large text they go under it. */

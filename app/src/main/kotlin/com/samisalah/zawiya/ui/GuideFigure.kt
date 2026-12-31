@@ -36,6 +36,10 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
     private val film = Film(c)
     private val again = c.icon(R.drawable.ic_stop, ink.soft, 20) as ImageView
     var playing = false; private set
+    /** Its ground takes all the height it’s given, with the person standing at the bottom of it. */
+    var fills = false
+    /** Standing in a door: the door is its ground, and nothing counts under it. */
+    var bare = false
     private val one = clip.secs + PAUSE
     private val all = one * (if (clip.secs > LONG) 1 else 2)
     /** One moment to stay on, for a picture of it. */
@@ -81,6 +85,13 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
             cubicTo(w - Arch.C2_X, Arch.C2_Y, w, Arch.C1_Y, w, Arch.SPRING); lineTo(w, h); close()
         }
 
+        /** The same arch with its sides drawn up by [more]. */
+        private fun tall(more: Float) = Path().apply {
+            val w = Motion.W
+            moveTo(0f, Motion.H); lineTo(0f, Arch.SPRING - more); cubicTo(0f, Arch.C1_Y - more, Arch.C2_X, Arch.C2_Y - more, w / 2, -more)
+            cubicTo(w - Arch.C2_X, Arch.C2_Y - more, w, Arch.C1_Y - more, w, Arch.SPRING - more); lineTo(w, Motion.H); close()
+        }
+
         override fun onDraw(g: Canvas) {
             val k = minOf(width / Motion.W, height / Motion.H); if (k <= 0f) return
             var at = held ?: clip.rest; var next = at; var over = 0f
@@ -90,15 +101,19 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
                 if (gone >= all) post { if (playing) stop() }
                 else { val u = gone % one; at = minOf(u, clip.secs); over = 1 - (one - u) / FADE; next = if (gone + one >= all) clip.rest else 0f; postInvalidateOnAnimation() }
             }
-            g.save(); g.translate((width - Motion.W * k) / 2, (height - Motion.H * k) / 2); g.scale(k, k)
-            g.clipPath(arch)
+            val spare = if (fills) height / k - Motion.H else 0f
+            g.save(); g.translate((width - Motion.W * k) / 2, if (spare > 0) height - Motion.H * k else (height - Motion.H * k) / 2); g.scale(k, k)
+            g.clipPath(if (spare > 0) tall(spare) else arch)
             moment(g, at, k)
             // the next moment comes up over this one as a whole, ground and all, so no seam shows through
             if (over > 0f) { g.saveLayerAlpha(0f, 0f, Motion.W, Motion.H, (over.coerceAtMost(1f) * 255).toInt()); moment(g, next, k); g.restore() }
             g.restore()
         }
 
-        private fun moment(g: Canvas, at: Float, k: Float) { g.drawColor(ink.panel); g.save(); g.translate(0f, -Motion.TOP); for (s in clip.at(at)) paint(g, s, k); g.restore() }
+        private fun moment(g: Canvas, at: Float, k: Float) {
+            if (!bare) g.drawColor(ink.panel)
+            g.save(); g.translate(0f, -Motion.TOP); for (s in clip.at(at)) if (!(bare && s is Dot && s.role == Role.MARK)) paint(g, s, k); g.restore()
+        }
 
         private fun paint(g: Canvas, s: Shape, k: Float) {
             val alpha = (s.alpha.coerceIn(0f, 1f) * 255).toInt()

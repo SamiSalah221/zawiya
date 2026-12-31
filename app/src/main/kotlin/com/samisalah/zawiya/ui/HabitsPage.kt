@@ -56,7 +56,7 @@ internal class HabitsPage(private val a: MainActivity) {
             val dots = Engine.consistency(m.id, d).second.takeLast(10); val n = dots.count { it == true }; val lived = dots.count { it != null }
             val said = t("Kept {0} of the last {1}", n, Reports.plural(lived, "day")); val done = m.id in kept
             val since = lit?.takeIf { it.first == m.id }?.second ?: 0L
-            page.put(Lanterns(this, dots, since).apply { contentDescription = said }, 14, FILL, dp(70))
+            page.put(Lanterns(this, dots, since).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, 14, FILL, dp(70))
             val words = col {
                 minimumHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; isClickable = true; isFocusable = true; foreground = wash(12)
                 contentDescription = t("{0}. {1}", tr(m.title), said)

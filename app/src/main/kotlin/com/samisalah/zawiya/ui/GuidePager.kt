@@ -102,6 +102,12 @@ internal class GuidePager(c: Context, private val ink: Ink) : ViewGroup(c) {
             }
         }
         turn()
+        // whatever the words leave, the picture takes
+        for (p in out) {
+            val picture = p.firstOrNull()?.takeIf { it === art } ?: continue
+            val spare = room - p.withIndex().sumOf { (i, v) -> v.measuredHeight + if (i == 0) 0 else tops.getValue(v) }
+            if (spare > 0) measure(picture, width, picture.measuredHeight + spare)
+        }
         pages = out
         page = page.coerceIn(0, (out.size - 1).coerceAtLeast(0))
         settled(page)

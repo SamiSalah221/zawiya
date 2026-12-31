@@ -229,11 +229,7 @@ internal class SetupPage(private val a: MainActivity) {
         val header = FrameLayout(a).apply {
             minimumHeight = a.dp(if (short) 50 else 62)
             addView(DayDots(a, Hours.all.indexOf(hour), short), FrameLayout.LayoutParams(WRAP, WRAP, Gravity.CENTER))
-            if (s != Step.HELLO) addView(a.row {
-                gravity = Gravity.CENTER; background = RippleDrawable(ColorStateList.valueOf(0x33808080), a.box(0, ink.line, 24), a.box(Color.WHITE, 0, 24))
-                isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { goBack() }
-                put(a.icon(R.drawable.ic_back, ink.text, 22), 0, a.dp(22), a.dp(22))
-            }, FrameLayout.LayoutParams(a.dp(48), a.dp(48), Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = a.dp(8) })
+            if (s != Step.HELLO) addView(a.backButton { goBack() }, FrameLayout.LayoutParams(a.dp(48), a.dp(48), Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = a.dp(8) })
         }
         val all = SetupRoom(a, hour, short, header, scroll, content, actions)
         a.scroll.visibility = View.GONE

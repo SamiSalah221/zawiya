@@ -1,4 +1,7 @@
+import android.graphics.Rect
 import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Plan
@@ -9,7 +12,12 @@ import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Library
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Walk
+import com.samisalah.zawiya.ui.Card
+import com.samisalah.zawiya.ui.FruitBall
 import com.samisalah.zawiya.ui.GuideView
+import com.samisalah.zawiya.ui.Pic
+import com.samisalah.zawiya.ui.PlaceTree
+import com.samisalah.zawiya.ui.cards
 import com.samisalah.zawiya.ui.MainActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -42,7 +50,7 @@ class FivePagesTest : Phone() {
         pictures("en")
         for (room in listOf("shelves", "tree", "fountain")) {
             val a = main(MainActivity.ZAWIYA, room)
-            assertTrue("$room is a drawing", find(a.window.decorView) { it is PlaceArt } != null)
+            assertTrue("$room is a drawing", find(a.window.decorView) { it is PlaceArt || it is com.samisalah.zawiya.ui.PlaceTree } != null)
         }
     }
 
@@ -111,5 +119,74 @@ class FivePagesTest : Phone() {
         a.press(com.samisalah.zawiya.core.Say.long(today.minusDays(1)))
         assertTrue(a.shows("A calm day."))
         shot(a, "five_back_yesterday", 2f)
+    }
+
+    /** Every fruit keeps its own room: no name on a neighbor’s fruit or name, and nothing against the edge. */
+    @Test fun theTreeHasRoom() {
+        ready()
+        for (width in listOf(320, 411)) for (text in listOf(1f, 1.3f)) for (lang in listOf(Lang.EN, Lang.AR, Lang.TR, Lang.ES, Lang.UR, Lang.FA)) {
+            RuntimeEnvironment.setQualifiers("+w${width}dp"); RuntimeEnvironment.setFontScale(text); App.app.speak(lang)
+            val where = "${lang.id} at $width, text $text"
+            val a = main(MainActivity.ZAWIYA, "tree")
+            shot(a, "five_tree_${lang.id}_${width}_${(text * 10).toInt()}", 2f)
+            val tree = find(a.window.decorView) { it is PlaceTree } as PlaceTree
+            val fruit = ArrayList<List<Rect>>()
+            fun look(v: View) {
+                if (v !is ViewGroup) return
+                if (v.getChildAt(0) is FruitBall) fruit.add((0 until v.childCount).map { i ->
+                    val c = v.getChildAt(i); Rect(0, 0, c.width, c.height).also { tree.offsetDescendantRectToMyCoords(c, it) }
+                }) else for (i in 0 until v.childCount) look(v.getChildAt(i))
+            }
+            look(tree)
+            assertEquals(where, 11, fruit.size)
+            val edge = (6 * a.resources.displayMetrics.density).toInt()
+            for (boxes in fruit) for (x in boxes) assertTrue("$where: $x is against the edge of ${tree.width}", x.width() > 0 && x.left >= edge && x.right <= tree.width - edge)
+            for (i in fruit.indices) for (j in fruit.indices) if (i != j) for (x in fruit[i]) for (y in fruit[j])
+                assertTrue("$where: $x lies on $y", !Rect.intersects(x, y))
+        }
+    }
+
+    @Test fun aCardOnItsOwnLiesAcrossTheRow() {
+        ready()
+        val a = main()
+        val box = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL }
+        box.cards(2, List(3) { Card("Card $it", Pic.RUG, tag = "c$it") })
+        box.measure(View.MeasureSpec.makeMeasureSpec(1000, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        box.layout(0, 0, 1000, box.measuredHeight)
+        assertEquals(1000, find(box) { it.tag == "c2" }!!.width)
+        assertTrue(find(box) { it.tag == "c0" }!!.width < 500)
+    }
+
+    /** No plate on a drawing lies over the touch of another. */
+    @Test fun eachPlateKeepsItsOwnRoom() {
+        ready()
+        for (width in listOf(320, 411)) for (text in listOf(1f, 1.3f)) for (lang in listOf(Lang.EN, Lang.AR, Lang.TR, Lang.ES, Lang.UR, Lang.FA)) {
+            RuntimeEnvironment.setQualifiers("+w${width}dp"); RuntimeEnvironment.setFontScale(text); App.app.speak(lang)
+            for (room in listOf("shelves", "fountain")) {
+                val a = main(MainActivity.ZAWIYA, room); settle()
+                val art = find(a.window.decorView) { it is PlaceArt } as ViewGroup? ?: continue
+                save(a.window.decorView, "five_${room}_${lang.id}_${width}_${(text * 10).toInt()}", 2f)
+                fun rect(v: View) = Rect(0, 0, v.width, v.height).also { art.offsetDescendantRectToMyCoords(v, it) }
+                val spots = (0 until art.childCount).map { art.getChildAt(it) }.filter { it.tag != null && it.isClickable } as List<View>
+                for (x in spots) for (y in spots) if (x !== y)
+                    assertTrue("${lang.id} at $width, text $text: ${x.tag}’s name lies on ${y.tag}", !Rect.intersects(rect((x as ViewGroup).getChildAt(0)), rect(y)))
+            }
+        }
+    }
+
+    @Test fun lookBackNeverCountsADayBeforeTheApp() {
+        ready()
+        App.prefs.startedAt = t("2026-12-29T00:00")
+        val a = main(MainActivity.ZAWIYA, "back")
+        a.press(com.samisalah.zawiya.core.Say.long(today.minusDays(1)))
+        assertTrue(a.shows("Before you started here"))
+    }
+
+    @Test fun undoAfterTheLastPagePutsItBack() {
+        ready()
+        App.prefs.setQuran("page", "603"); App.prefs.setQuran("pos", "113:1")
+        val a = main(MainActivity.ZAWIYA, "quran")
+        a.press("I read a page"); assertEquals("1", App.prefs.quran("page"))
+        a.press("Undo"); assertEquals("603", App.prefs.quran("page")); assertEquals("113:1", App.prefs.quran("pos")); assertTrue("tilawah" !in App.store.kept("2026-12-29"))
     }
 }

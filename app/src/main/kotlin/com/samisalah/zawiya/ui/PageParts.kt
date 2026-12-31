@@ -71,6 +71,13 @@ internal fun Context.picRow(pic: Pic, name: CharSequence, quiet: CharSequence = 
     }
 }
 
+/** The round cream button that leads back, the same on every page that has one. */
+internal fun Context.backButton(tap: () -> Unit): View = row {
+    gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { tap() }
+    background = box(Hours.CARD, if (Night.light) 0x332A1430 else 0, 24); foreground = wash(24)
+    put(icon(com.samisalah.zawiya.R.drawable.ic_back, Hours.INK, 22), 0, dp(22), dp(22))
+}
+
 /** The mark on a card for what’s done. */
 internal fun Context.doneBadge(size: Int = 26): View = row {
     gravity = Gravity.CENTER; background = box(Hours.GOLD, 0, size / 2); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO

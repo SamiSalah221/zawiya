@@ -12,6 +12,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Library
 import com.samisalah.zawiya.core.LookBack
+import com.samisalah.zawiya.core.Prophetic
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Slot
@@ -23,17 +24,20 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 
 /** Look back: a week of days, the five parts of the one picked with what was done in each, and room for their own words. */
-internal class BackPage(private val a: MainActivity, private val prayersOn: (LocalDate) -> Unit) {
+internal class BackPage(private val a: MainActivity, private val prayersOn: (LocalDate?) -> Unit) {
     private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
-    private var picked: LocalDate? = null
+    /** The day they picked, when it isn’t today. */
+    internal var picked: LocalDate? = null
     private var draft: Pair<String, String>? = null
 
     private class Did(val name: String, val pic: Pic)
 
     fun draw(): Unit = with(a) {
         val today = Engine.currentDay(); val d = picked?.takeIf { !it.isAfter(today) && it.isAfter(today.minusDays(7)) } ?: today; val day = d.toString()
+        // a day before the app was there has nothing to say, and is never a day missed
+        val here = !d.isBefore(Engine.date(App.prefs.startedAt))
         page.pad(dp(16), dp(18), dp(16), dp(48))
         head("Look back", "Only on this phone.")
         week(today, d)
@@ -45,26 +49,31 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
         val parts = List(5) { ArrayList<Did>() }; val anyTime = ArrayList<Did>()
         fun into(part: Int?, x: Did) { if (part == null) anyTime.add(x) else parts[part].add(x) }
         slots.forEachIndexed { i, x -> if (x.key in done) parts[i].add(Did(if (done.getValue(x.key).how == "mosque") t("Prayed at the masjid") else t("Prayed"), Pic.RUG)) }
-        val (read, _) = Engine.pagesToday(d)
+        // only the last day read keeps its count, so any other day shows its tick and no number
+        val read = Engine.pagesToday(d).first
         if (read > 0) anyTime.add(Did(t("{0} of Quran", Reports.plural(read, "page")), Pic.QURAN))
         if ("adhkar-am" in kept) parts[0].add(Did(t("Morning adhkar"), Pic.MORNING))
         if ("dua-asr" in kept) parts[2].add(Did(t("Evening adhkar"), Pic.EVENING))
         if ("adhkar-pm" in kept) parts[4].add(Did(t("Before sleep"), Pic.SLEEP))
-        val names = (App.prefs.minimums + Library.all).associateBy { it.id }
-        for (id in kept.keys.filter { it !in setOf("adhkar-am", "dua-asr", "adhkar-pm") }) {
-            // only what has a name of its own: the rest are marks the app keeps for itself
-            val x = names[id] ?: continue
-            into(LookBack.part(id, x.seg), Did(t(x.title), TaskPic.guess(x.title)?.let(Pic::of) ?: Pic.TICK))
+        val own = (Library.all + App.prefs.minimums).associateBy { it.id }
+        val sunnahs = Prophetic.rows(Engine.shape(d), true, true).associateBy { it.id }
+        val shown = setOfNotNull("adhkar-am", "dua-asr", "adhkar-pm", if (read > 0) "tilawah" else null)
+        for (id in kept.keys - shown) {
+            // only what has a name: the rest are marks the app keeps for itself
+            val x = own[id]; val title = x?.title ?: sunnahs[id]?.title ?: continue
+            into(LookBack.part(id, x?.seg), Did(t(title), if (x == null) Pic.RUG else TaskPic.guess(title)?.let(Pic::of) ?: Pic.TICK))
         }
-        for ((task, at) in App.store.finishedAt(day)) into(LookBack.part(at, slots.map { it.adhan }), Did(task.title, Pic.of(TaskPic.of(task.title, task.pic)) ?: Pic.TICK))
+        val adhans = slots.map { it.adhan }
+        // done before Fajr on a day whose night hasn’t come yet
+        for ((task, at) in App.store.finishedAt(day)) into(LookBack.part(at, adhans).takeUnless { at < adhans[0] && App.now() < adhans[4] }, Did(task.title, Pic.of(TaskPic.of(task.title, task.pic)) ?: Pic.TICK))
         slots.forEachIndexed { i, x -> part(x, parts[i], i == 0) }
         if (anyTime.isNotEmpty()) page.put(cream { pad(dp(14), dp(10), dp(14), dp(12)); put(onCream("At no set time", 15.5f)); rows(anyTime, Hours.CARD_WORDS) }, 8)
         page.cards(2, listOfNotNull(
-            Card("The day’s prayers", Pic.RUG, if (excused) t("Not these days") else t("{0} of 5{1}", done.size, ""), tag = "prayers", start = true) { prayersOn(d); open("prayers") },
+            Card("The day’s prayers", Pic.RUG, if (!here) t("Before you started here") else if (excused) t("Not these days") else t("{0} of 5{1}", done.size, ""), tag = "prayers", start = true) { prayersOn(d.takeIf { it != today }); open("prayers") },
             if (inView("nights")) Card("Your nights", Pic.MOON, "A star for each day", tag = "nights", start = true) { open("nights") } else null,
         ), 14)
         words(d)
-        counted(d, done, excused)
+        if (here) counted(d, done, excused)
         page.put(col { saying(Texts.account, ink) }, 24)
     }
 
@@ -78,15 +87,17 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
             val color = if (d == on) Hours.CARD_WORDS else ink.text
             put(label(Say.weekday(d.dayOfWeek, TextStyle.SHORT), 13.5f, color) { gravity = Gravity.CENTER }, 0, WRAP)
             put(label(Say.number(d.dayOfMonth), 18f, color, BOLD) { gravity = Gravity.CENTER }, 0, WRAP)
-            setOnClickListener { picked = d; draw(true) }
+            setOnClickListener { picked = d.takeIf { it != today }; draw(true) }
         }
         val names = days.map { Say.weekday(it.dayOfWeek, TextStyle.SHORT) }
         val cell = (resources.displayMetrics.widthPixels - dp(32) - dp(4) * 6) / 7
         if (big <= 1.3f && cell >= dp(48) && widest(names, 13.5f, TEXT) + dp(6) <= cell) page.put(row { isBaselineAligned = false; days.forEachIndexed { i, d -> put(chip(d), if (i == 0) 0 else 4, 0, WRAP, 1f) } }, 14)
         else page.put(HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
-            addView(row { days.forEachIndexed { i, d -> put(chip(d), if (i == 0) 0 else 6, WRAP) } })
-            post { fullScroll(if (RTL) View.FOCUS_LEFT else View.FOCUS_RIGHT) }
+            val line = row { days.forEachIndexed { i, d -> put(chip(d), if (i == 0) 0 else 6, WRAP) } }
+            addView(line)
+            // the picked one stays in sight
+            post { val v = line.getChildAt(days.indexOf(on)); scrollTo(v.left - (width - v.width) / 2, 0) }
         }, 14)
     }
 
@@ -119,8 +130,9 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
     }
 
     private fun counted(d: LocalDate, done: Map<String, *>, excused: Boolean) = with(a) {
-        val day = d.toString(); val kept = App.store.kept(day)
-        val mins = App.prefs.minimums.filter { it.id !in Engine.off() && (!it.friday || d.dayOfWeek.value == 5) }
+        val day = d.toString(); val kept = App.store.kept(day).filterValues { it != "let go" }
+        val from = App.prefs.minimumsFrom
+        val mins = App.prefs.minimums.filter { from.isNotEmpty() && from <= day && it.id !in Engine.off() && (!it.friday || d.dayOfWeek.value == 5) }
         val r = Reports.build(App.store.used(day), App.store.sessions(day), App.prefs.feeds)
         val exits = App.store.exits(if (d == Engine.currentDay()) Engine.day() else day)
         val mosque = App.store.prayers(day).count { it.key in done.keys && it.value.how == "mosque" }
@@ -129,7 +141,7 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
             fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); pad(0, dp(6), 0, dp(6)); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM) { gravity = Gravity.END; maxWidth = resources.displayMetrics.widthPixels / 2 }, 12, WRAP) }) }
             if (excused) n("Prayers", "Not these days", true) else n("Prayers", t("{0} of 5{1}", done.size, if (mosque > 0) t(", {0} at the masjid", mosque) else ""), true)
             if (mins.isNotEmpty()) n("Habits", t("{0} of {1}", mins.count { it.id in kept }, mins.size))
-            n("Quran", Engine.pagesToday(d).let { t("{0} of {1}", it.first, Reports.plural(it.second, "page")) }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))
+            if (d == Engine.currentDay() || Engine.pagesToday(d).first > 0) n("Quran", Engine.pagesToday(d).let { t("{0} of {1}", it.first, Reports.plural(it.second, "page")) }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))
             if (exits > 0) n("Emergency exit", if (exits == 1) "Once" else Reports.plural(exits, "time"))
         }, 24)
         if (exits > 0) page.put(small("An exit takes nothing away from what you kept. It’s here so you can be honest with yourself.", ink), 8)

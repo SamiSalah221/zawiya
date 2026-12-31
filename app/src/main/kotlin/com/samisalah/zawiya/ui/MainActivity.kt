@@ -288,6 +288,7 @@ class MainActivity : Activity() {
         bar.only(if (shows("report")) emptySet() else setOf(PHONE), listOf("tasks", "lockins", "focus", "habits", "duas").any(shows))
         bar.mark(tab, ink); bars()
         val room = rooms.lastOrNull()
+        if (room == null) zawiya.fresh()
         Voice.stopUnless(room)
         page.keepScreenOn = Voice.playing != null
         // the whole day runs to the edges for its colors
@@ -314,7 +315,7 @@ class MainActivity : Activity() {
     internal fun wayOut(add: (() -> Unit)? = null, inset: Int = 0) {
         page.put(row {
             pad(dp(inset), dp(if (inset == 0) 0 else 8), dp(inset), 0)
-            put(roundButton(R.drawable.ic_back, "Back", ::back), 0, dp(48), dp(48))
+            put(backButton(::back), 0, dp(48), dp(48))
             put(View(this@MainActivity), 0, 0, 1, 1f)
             if (add != null) put(roundButton(R.drawable.ic_add, "Add", add), 0, dp(48), dp(48))
         })
@@ -323,7 +324,7 @@ class MainActivity : Activity() {
     /** The top of a room: back, its name, and one line about it. */
     internal fun head(title: String, sub: String = "") {
         page.put(row {
-            put(roundButton(R.drawable.ic_back, "Back", ::back), 0, dp(48), dp(48))
+            put(backButton(::back), 0, dp(48), dp(48))
             put(title(title, ink, 27f), 14, 0, WRAP, 1f)
         })
         if (sub.isNotEmpty()) page.put(body(sub, ink), 12)

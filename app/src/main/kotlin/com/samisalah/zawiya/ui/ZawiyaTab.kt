@@ -80,7 +80,7 @@ internal class ZawiyaTab(private val a: MainActivity) {
     private fun door(x: Door): View = with(a) {
         col {
             tag = x.room; isClickable = true; isFocusable = true; contentDescription = t(x.name); foreground = wash(16)
-            put(ArchDoor(this@with, x.pic), 0, FILL, dp(150))
+            put(ArchDoor(this@with, x.pic), 0, FILL)
             put(label(x.name, 15.5f, ink.text, BOLD) { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }, 4)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); open(x.room) }
         }
@@ -127,11 +127,13 @@ internal class ZawiyaTab(private val a: MainActivity) {
 private class ArchDoor(c: Context, private val pic: Pic) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path(); private val art = c.getDrawable(pic.res)!!
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    private fun wide(room: Int) = minOf(room, context.dp(112))
+    override fun onMeasure(w: Int, h: Int) = MeasureSpec.getSize(w).let { setMeasuredDimension(it, wide(it) * 195 / 100) }
     override fun onDraw(g: Canvas) {
-        val w = minOf(width.toFloat(), context.dp(104).toFloat()); val h = height.toFloat(); val x = (width - w) / 2; val edge = context.dp(5).toFloat()
+        val w = wide(width).toFloat(); val h = height.toFloat(); val x = (width - w) / 2; val edge = context.dp(5).toFloat()
         p.color = 0xFFFFE6B8.toInt(); tallArch(path, x, 0f, w, h); g.drawPath(path, p)
         p.color = pic.color; tallArch(path, x + edge, edge * 1.7f, w - edge * 2, h - edge * 1.7f); g.drawPath(path, p)
-        val s = w * .68f / 100f; val left = x + (w - 100 * s) / 2; val top = h * .68f - 35 * s
+        val s = w * .84f / 100f; val left = x + (w - 100 * s) / 2; val top = h * .68f - 35 * s
         art.setBounds(left.toInt(), top.toInt(), (left + 100 * s).toInt(), (top + 70 * s).toInt()); art.draw(g)
     }
 }
