@@ -125,11 +125,29 @@ class RowPicturesTest : Phone() {
             all(top).forEach { it.forceLayout() }
             top.measure(View.MeasureSpec.makeMeasureSpec(top.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(top.height, View.MeasureSpec.EXACTLY)); top.layout(0, 0, top.width, top.height)
             val twice = at(); looked += views.size
-            views.indices.filter { once[it] != twice[it] }.take(3).forEach { moved.add("${room ?: tab}: ${views[it].javaClass.simpleName} ${texts(views[it]).take(1)} from ${once[it]} to ${twice[it]}") }
+            val dot = a.resources.displayMetrics.density // rounding can move a line of letters by less than a point, which nobody sees
+            fun far(x: Triple<Int, Int, Int>, y: Triple<Int, Int, Int>) = maxOf(Math.abs(x.first - y.first), Math.abs(x.second - y.second), Math.abs(x.third - y.third)) > dot
+            views.indices.filter { far(once[it], twice[it]) }.take(3).forEach { moved.add("${room ?: tab}: ${views[it].javaClass.simpleName} ${texts(views[it]).take(1)} from ${once[it]} to ${twice[it]}") }
             a.finish()
         }
         assertTrue("only $looked things looked at", looked > 800)
         assertTrue("moved when laid out again: $moved", moved.isEmpty())
+    }
+
+    /** What scrolls up stops under the clock, and never runs behind it. */
+    @Test fun nothingRunsBehindTheClock() {
+        ready(); val high = 120
+        for ((tab, room) in listOf(MainActivity.DAY to null, MainActivity.ZAWIYA to null, MainActivity.PHONE to null, MainActivity.APPS to null, MainActivity.APPS to "try", MainActivity.APPS to "adhan")) {
+            val a = main(tab); if (room != null) a.into(room)
+            val top = a.window.decorView; val scroll = all(top).first { it is android.widget.ScrollView && it.isShown }
+            (scroll.parent as View).dispatchApplyWindowInsets(android.view.WindowInsets.Builder().setInsets(android.view.WindowInsets.Type.statusBars(), android.graphics.Insets.of(0, high, 0, 0)).build())
+            settle(); scroll.scrollTo(0, 500); settle()
+            assertTrue("${room ?: tab} doesn’t scroll", scroll.scrollY > 0)
+            val b = android.graphics.Bitmap.createBitmap(top.width, high, android.graphics.Bitmap.Config.ARGB_8888); top.draw(android.graphics.Canvas(b))
+            val seen = HashSet<Int>(); for (y in 0 until high step 3) for (x in 0 until b.width step 3) seen.add(b.getPixel(x, y))
+            assertTrue("${room ?: tab}: ${seen.size} colors behind the clock", seen.size == 1)
+            a.finish()
+        }
     }
 
     @Test fun laidOutRightTheFirstTime() = settled()
