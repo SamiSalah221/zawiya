@@ -24,14 +24,18 @@ import com.samisalah.zawiya.R
 class Sheets(private val a: Activity, private val root: FrameLayout) {
     private var open: View? = null
     private var note: View? = null
+    /** What to do when they close the sheet that’s up. Another sheet taking its place isn’t closing it. */
+    private var closing: (() -> Unit)? = null
+    /** A short message is on the screen, maybe with something to tap. */
+    val saying: Boolean get() = note != null
     private val main = Handler(Looper.getMainLooper())
     /** Room for the gesture bar. */
     var bottom = 0
     var onChange: () -> Unit = {}
     val showing: Boolean get() = open != null
 
-    fun show(build: LinearLayout.() -> Unit) {
-        close(false); hush()
+    fun show(closed: (() -> Unit)? = null, build: LinearLayout.() -> Unit) {
+        close(false); hush(); closing = closed
         val box = a.col {
             background = GradientDrawable().apply { setColor(Night.bg); val r = a.dp(28).toFloat(); cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }
             pad(a.dp(22), a.dp(10), a.dp(22), bottom + a.dp(18)); isClickable = true
@@ -55,9 +59,10 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
     fun close(tell: Boolean = true) {
         val v = open ?: return
         open = null
+        val done = closing; closing = null
         (a.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).hideSoftInputFromWindow(v.windowToken, 0)
         v.isClickable = false; v.animate().alpha(0f).setDuration(120).withEndAction { root.removeView(v) }.start()
-        if (tell) onChange()
+        if (tell) { onChange(); done?.invoke() }
     }
 
     /** A yes or no question. */
@@ -85,8 +90,8 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         hush()
         val v = a.row {
             // the two colors of the page turned around, so it stands out from either one
-            val old = Night === Skin.OLD; val under = if (old) WHITE else Night.text; val words = if (old) INK else Night.bg
-            val go = if (old) 0xFF1F5F8C.toInt() else if (Night === Skin.LIGHT) Skin.DARK.accent else Skin.LIGHT.accent
+            val under = Night.text; val words = Night.bg
+            val go = if (Night === Skin.LIGHT) Skin.DARK.accent else Skin.LIGHT.accent
             background = a.box(under, 0, 18); pad(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
             put(a.label(text, 15f, words, MEDIUM), 0, 0, WRAP, 1f)
             if (act != null) put(a.label(act, 15f, go, BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)

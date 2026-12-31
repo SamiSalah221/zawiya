@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Zawiya" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/navy</item>
+        <item name="android:windowBackground">@color/floor</item>
+        <item name="android:windowSplashScreenBackground">@color/floor</item>
         <item name="android:colorAccent">@color/gold</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
+    <!-- The date and time pickers, in the colors of the page they open from. -->
+    <style name="PickerDay" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#24616A</item>
+        <item name="android:colorBackgroundFloating">#FFF9EF</item>
+        <item name="android:datePickerStyle">@style/PickerDayDate</item>
+        <item name="android:timePickerStyle">@style/PickerDayTime</item>
+    </style>
+    <style name="PickerNight" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#F6D491</item>
+        <item name="android:colorBackgroundFloating">#2F2549</item>
+        <item name="android:datePickerStyle">@style/PickerNightDate</item>
+        <item name="android:timePickerStyle">@style/PickerNightTime</item>
+    </style>
+    <style name="PickerDayDate" parent="@android:style/Widget.Material.Light.DatePicker"><item name="android:headerBackground">#24616A</item></style>
+    <style name="PickerDayTime" parent="@android:style/Widget.Material.Light.TimePicker"><item name="android:headerBackground">#24616A</item></style>
+    <style name="PickerNightDate" parent="@android:style/Widget.Material.DatePicker"><item name="android:headerBackground">#24616A</item></style>
+    <style name="PickerNightTime" parent="@android:style/Widget.Material.TimePicker"><item name="android:headerBackground">#24616A</item></style>
 </resources>

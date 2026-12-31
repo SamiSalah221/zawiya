@@ -57,11 +57,13 @@ internal class DayPage(private val a: MainActivity) {
     internal lateinit var plan: DayPlan; private set
     internal lateinit var kept: Map<String, String>; private set
 
+    /** The night’s own band of sky. */
+    private val ISHA = 0xFF1B2145.toInt()
     private class Look(val bg: Int, val tile: Int, val fg: Int, val line: Int) { val soft = mix(fg, bg, .18f) }
     private val looks = mapOf(
         Band.FAJR to Look(0xFF2C3E6B.toInt(), 0xFF8FA0D8.toInt(), WHITE, 0xFF5B6FA8.toInt()), Band.MORNING to Look(0xFFBFDDED.toInt(), WHITE, INK, 0xFF6E9FB8.toInt()),
         Band.DHUHR to Look(0xFF7DBDE0.toInt(), 0xFFFFF3C9.toInt(), INK, 0xFF3F7FA5.toInt()), Band.ASR to Look(0xFFF2BC55.toInt(), 0xFFFFE3A3.toInt(), INK, 0xFF8A6620.toInt()),
-        Band.MAGHRIB to Look(0xFFE57B52.toInt(), 0xFFFFC2A3.toInt(), INK, 0xFF8F3E1F.toInt()), Band.ISHA to Look(0xFF1B2145.toInt(), 0xFF8E9BE0.toInt(), WHITE, 0xFF4A5590.toInt()))
+        Band.MAGHRIB to Look(0xFFE57B52.toInt(), 0xFFFFC2A3.toInt(), INK, 0xFF8F3E1F.toInt()), Band.ISHA to Look(ISHA, 0xFF8E9BE0.toInt(), WHITE, 0xFF4A5590.toInt()))
 
     /** Reads one day without drawing it. The Prayers room uses this too. */
     fun look(x: LocalDate) { now = App.now(); d = x; live = d == Engine.currentDay(now); shape = Engine.shape(d); plan = Engine.planDay(d, now); kept = App.store.kept(d.toString()) }
@@ -329,7 +331,7 @@ internal class DayPage(private val a: MainActivity) {
     /** [text] opens more about it, the mark on the left changes it. */
     private fun tick(on: Boolean, t: String, sub: String, l: Look, round: Boolean = false, text: (() -> Unit)? = null, set: () -> Unit): View = a.row {
         minimumHeight = a.dp(48)
-        put(TickView(a, l.fg, l.fg, on, round).apply { contentDescription = tr(t); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); set() } }, 0, a.dp(48), a.dp(48)); (getChildAt(0).layoutParams as LinearLayout.LayoutParams).marginStart = -a.dp(10)
+        put(TickView(a, l.fg, l.fg, on, round, mark = l.bg).apply { contentDescription = tr(t); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); set() } }, 0, a.dp(48), a.dp(48)); (getChildAt(0).layoutParams as LinearLayout.LayoutParams).marginStart = -a.dp(10)
         put(a.col { put(a.label(t, 15.5f, l.fg, MEDIUM)); if (sub.isNotEmpty()) put(a.label(sub, 13.5f, l.soft), 1); if (text != null) { isClickable = true; isFocusable = true; background = press(l.fg); setOnClickListener { text() } } }, 4, 0, WRAP, 1f)
     }
 
@@ -406,14 +408,14 @@ internal class DayPage(private val a: MainActivity) {
     } }
 
     private fun event(e: Entry, l: Look, gone: Boolean, on: Boolean): View = with(a) { col {
-        val night = l.bg == Skin.OLD.bg  // the Isha band is as dark as the old night
+        val night = l.bg == ISHA  // on the Isha band a class needs its own lighter card
         background = box(if (night) 0xFF39427C.toInt() else INK, 0, 16); pad(dp(16), dp(11), dp(16), dp(12)); alpha = if (gone) .62f else 1f; isClickable = true; isFocusable = true
         setOnClickListener { if (e.trip != null) trip(e) else tasks.event(e) }
         val went = e.trip?.let { App.store.went(d.toString())[it] }
         put(label(e.title, 16f, WHITE, BOLD))
         val line = (if (on) t("Now, until {0}", Engine.hm(e.e)) else t("{0} to {1}", Engine.bare(e.s), Engine.hm(e.e))) + (if (e.place.isNotEmpty() && e.place != e.title) t(", {0}", e.place) else "") + when { went == "there" -> t(". You went"); went == "skipped" -> t(". Skipped"); e.trip != null && gone -> t(". Didn’t happen"); else -> "" }
         put(label(line, 14f, 0xFFC9D1EE.toInt()), 2); contentDescription = t("{0}. {1}", e.title, line) + if (e.note.isEmpty()) "" else t(". {0}", e.note)
-        if (e.note.isNotEmpty()) put(label(Say.stop(t(e.note)), 14f, Skin.OLD.gold), 4)
+        if (e.note.isNotEmpty()) put(label(Say.stop(t(e.note)), 14f, 0xFFFFD98A.toInt()), 4)
     } }
 
     private fun trip(e: Entry) {

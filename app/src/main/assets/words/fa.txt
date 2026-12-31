@@ -7593,9 +7593,6 @@ See through
 Like the phone
 مثل گوشی
 
-Dark blue and gold, all day.
-سرمه‌ای و طلایی، تمام روز.
-
 Your wallpaper shows behind it, dimmed so the times still read.
 کاغذدیواری‌ات پشتش دیده می‌شود، کم‌نور تا وقت‌ها خوانا بمانند.
 
@@ -10409,3 +10406,24 @@ If you might hurt yourself, call your local emergency number now, or go to someo
 
 Call someone
 با کسی تماس بگیرید
+
+Zawiya looks different
+ظاهر زاویه عوض شده
+
+Everything you had is still here, behind three doors: Pray, My day and My phone.
+هر چه داشتی هنوز همین‌جاست، پشت سه در: نماز، روز من و گوشی من.
+
+Looking for something? Type it into Find, the way you would say it.
+دنبال چیزی می‌گردی؟ در «پیدا کن یا اضافه کن» همان‌طور که می‌گویی بنویس.
+
+Got it
+فهمیدم
+
+Dark and gold, all day.
+تیره و طلایی، تمام روز.
+
+Like Zawiya
+مثل زاویه
+
+They look the way Zawiya does.
+ظاهرشان مثل خود زاویه است.

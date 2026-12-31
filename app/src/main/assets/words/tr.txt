@@ -7588,9 +7588,6 @@ Saydam
 Like the phone
 Telefon gibi
 
-Dark blue and gold, all day.
-Bütün gün koyu mavi ve altın rengi.
-
 Your wallpaper shows behind it, dimmed so the times still read.
 Arkasında duvar kâğıdın görünür, vakitler okunsun diye biraz karartılır.
 
@@ -10383,3 +10380,24 @@ Kendine zarar verebileceğini hissediyorsan, hemen bulunduğun yerin acil numara
 
 Call someone
 Birini ara
+
+Zawiya looks different
+Zawiya’nın görünümü değişti
+
+Everything you had is still here, behind three doors: Pray, My day and My phone.
+Sende ne varsa hâlâ burada, üç kapının ardında: Namaz, Günüm ve Telefonum.
+
+Looking for something? Type it into Find, the way you would say it.
+Bir şey mi arıyorsun? “Bul ya da ekle” kutusuna, söyleyeceğin gibi yaz.
+
+Got it
+Anladım
+
+Dark and gold, all day.
+Bütün gün koyu ve altın rengi.
+
+Like Zawiya
+Zawiya gibi
+
+They look the way Zawiya does.
+Zawiya nasıl görünüyorsa öyle görünürler.

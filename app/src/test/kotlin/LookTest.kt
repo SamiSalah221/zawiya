@@ -9,10 +9,15 @@ import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Doors
+import com.samisalah.zawiya.core.Step
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Walk
+import com.samisalah.zawiya.ui.GuideView
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.Skin
+import com.samisalah.zawiya.ui.WidgetActivity
+import org.robolectric.Robolectric
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -25,6 +30,35 @@ class LookTest : Phone() {
     /** Words on something that draws itself, and words faded on purpose. Neither can be measured here. */
     private var drawn = 0
     private var faded = 0
+
+    @Test fun setupAndTheRestLight() = around("light")
+    @Test fun setupAndTheRestDark() = around("dark")
+
+    /** Setup, the guide step by step, and the page of widget colors. */
+    private fun around(look: String) {
+        App.prefs.look = look
+        App.prefs.lat = ICC.lat; App.prefs.lng = ICC.lng; App.prefs.level = 1; Engine.timesChanged()
+        for (s in Step.entries - Step.DONE) { App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main(); assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink); page(a, look, "setup_${s.id}", 1.4f) }
+        App.prefs.setup = "done"; App.prefs.guideWho = "man"; App.prefs.guideAsked = true
+        val ink = if (look == "light") Skin.SHUT_DAY else Skin.SHUT_NIGHT
+        // standing, bowing, prostrating and sitting, then two of wudu. A run left over from another test would keep its own look
+        for ((room, steps) in listOf("guide pray" to listOf("p-fatihah", "p-ruku", "p-sujud", "p-tashahhud"), "guide wudu" to listOf("hands", "face"))) {
+            Walk.page = null
+            val a = main(); a.open(room); settle()
+            for (step in steps) {
+                val run = Walk.page!!; run.at = run.moves.indexOfFirst { it.step == step }; assertTrue("$room has no $step", run.at >= 0); run.page = 0; run.why = false
+                a.draw(); settle()
+                assertSame("$step in the $look look", ink, (find(a.window.decorView) { it is GuideView } as GuideView).ink)
+                page(a, look, "guide_$step", 1f)
+                run.why = true; a.draw(); settle(); page(a, look, "guide_why_$step", 1f)
+            }
+        }
+        Walk.page = null
+        val w = Robolectric.buildActivity(WidgetActivity::class.java).setup().get()
+        // the preview on it is drawn by the launcher’s own parts, and its colors are measured by the rules
+        shot(w, "look_${look}_widgets"); read((w.window.decorView.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup).getChildAt(0).let { page -> (page as ViewGroup).also { it.removeViewAt(it.childCount - 2) } }, "$look widgets")
+        assertTrue("${wrong.size} hard to read:\n" + wrong.joinToString("\n"), wrong.isEmpty())
+    }
 
     @Test fun light() = walk("light")
     @Test fun dark() = walk("dark")

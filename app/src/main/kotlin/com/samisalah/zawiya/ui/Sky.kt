@@ -25,17 +25,6 @@ fun mix(a: Int, b: Int, t: Float): Int = Color.rgb(
     (Color.red(a) + (Color.red(b) - Color.red(a)) * t).roundToInt(), (Color.green(a) + (Color.green(b) - Color.green(a)) * t).roundToInt(),
     (Color.blue(a) + (Color.blue(b) - Color.blue(a)) * t).roundToInt())
 
-/** The sky at one prayer: its tiles, the dark they sit on, and the light the calligraphy is written in. */
-class Sky(val base: Int, val dark: Int, val light: Int)
-private val SKIES = mapOf(
-    "fajr" to Sky(0xFF3B5190.toInt(), 0xFF141E42.toInt(), 0xFFDCE6FF.toInt()),
-    "dhuhr" to Sky(0xFF2F7FB5.toInt(), 0xFF0F344E.toInt(), 0xFFFFF3C9.toInt()),
-    "asr" to Sky(0xFFE3A93C.toInt(), 0xFF47300A.toInt(), 0xFFFFE3A3.toInt()),
-    "maghrib" to Sky(0xFFD9653D.toInt(), 0xFF4A1E33.toInt(), 0xFFFFD98A.toInt()),
-    "isha" to Sky(0xFF3A4384.toInt(), 0xFF12163A.toInt(), 0xFFC9D1EE.toInt()))
-fun sky(prayer: String): Sky = SKIES.getValue(prayer)
-fun Sky.ink() = Ink(dark, mix(dark, WHITE, .1f), WHITE, mix(light, WHITE, .35f).let { mix(dark, it, .86f) }, mix(dark, WHITE, .22f), mix(dark, light, .75f), light, INK, light)
-
 /** The eight parts of a kept day, each with its own color of sky, bright enough for a night background. */
 val POINTS = listOf("Fajr" to 0xFF6C82C4.toInt(), "Quran" to 0xFFBFDDED.toInt(), "Dhuhr" to 0xFF2F7FB5.toInt(), "Work" to 0xFF7DBDE0.toInt(),
     "Asr" to 0xFFF2BC55.toInt(), "Maghrib" to 0xFFE57B52.toInt(), "Family" to 0xFFB8577A.toInt(), "Isha" to 0xFF8E9BE0.toInt())
@@ -83,28 +72,6 @@ object Niche {
         path(q, cx + w * .085f * deep, base + h * .02f, w, h * (1 - .075f * deep)); p.color = mix(color, Color.BLACK, .16f); g.drawPath(q, p)
         path(q, cx + w * .15f * deep, base + h * .03f, w, h * (1 - .15f * deep)); p.color = color; g.drawPath(q, p)
         p.color = mix(color, WHITE, .38f); g.drawRect(cx - w, base - h * .035f, cx + w, base, p)
-        g.restore()
-    }
-
-    /** A doorway framed in banded stone, the way they were built in Aleppo and Damascus. [inside] is what the opening shows. */
-    fun door(g: Canvas, p: Paint, q: Path, cx: Float, base: Float, w: Float, h: Float, band: Float, block: Float, a: Int, b: Int, inside: Int, dp: Float) {
-        p.style = Paint.Style.FILL; p.shader = null
-        // the shadow it throws on the wall
-        path(q, cx + 3 * dp, base, w + 2 * dp, h - 3 * dp, .84f); p.color = 0x55000000; g.drawPath(q, p)
-        path(q, cx, base, w, h, .84f); g.save(); g.clipPath(q)
-        val spring = base - (h - w * .77f); val wedges = 11; var k = 0; var y = spring
-        while (y < base) { p.color = if (k % 2 == 0) a else b; g.drawRect(cx - w, y, cx + w, y + block + 1, p); p.color = 0x3D000000; g.drawRect(cx - w, y + block - 1.1f * dp, cx + w, y + block, p); p.color = 0x26FFFFFF; g.drawRect(cx - w, y, cx + w, y + 1.1f * dp, p); y += block; k++ }
-        for (n in 0 until wedges) { p.color = if (n % 2 == 1) a else b; g.drawArc(cx - w * 1.2f, spring - w * 1.2f, cx + w * 1.2f, spring + w * 1.2f, 180f + n * 180f / wedges, 180f / wedges + .4f, true, p) }
-        p.strokeWidth = 1.1f * dp; for (n in 1 until wedges) { val t = (180 + n * 180f / wedges) * PI / 180; p.color = 0x3D000000; g.drawLine(cx, spring, cx + w * 1.2f * cos(t).toFloat(), spring + w * 1.2f * sin(t).toFloat(), p) }
-        // rounded: lit on the left, turning away on the right
-        p.shader = android.graphics.LinearGradient(cx - w / 2, 0f, cx + w / 2, 0f, intArrayOf(0x33FFFFFF, 0x00FFFFFF, 0x00000000, 0x55000000), floatArrayOf(0f, .3f, .7f, 1f), android.graphics.Shader.TileMode.CLAMP); g.drawRect(cx - w, base - h, cx + w, base, p); p.shader = null
-        g.restore()
-        val iw = w - 2 * band; val ih = h - band * 1.45f
-        path(q, cx + .8f * dp, base, iw + 3.2f * dp, ih + 2 * dp, .84f); p.color = mix(a, WHITE, .3f); g.drawPath(q, p)
-        path(q, cx, base, iw, ih, .84f); g.save(); g.clipPath(q)
-        p.color = mix(inside, Color.BLACK, .5f); g.drawRect(cx - w, base - h, cx + w, base, p)
-        path(q, cx + iw * .06f, base, iw, ih - iw * .05f, .84f); p.color = mix(inside, Color.BLACK, .22f); g.drawPath(q, p)
-        path(q, cx + iw * .11f, base, iw, ih - iw * .1f, .84f); p.shader = android.graphics.LinearGradient(0f, base - ih, 0f, base, mix(inside, Color.BLACK, .12f), inside, android.graphics.Shader.TileMode.CLAMP); g.drawPath(q, p); p.shader = null
         g.restore()
     }
 }
@@ -160,12 +127,17 @@ object Khatt {
 class KhattView(c: Context, private val name: String, color: Int, private val hDp: Int, private val maxWDp: Int = 160, /** Keeps the full width, so names line up in a list. */ private val even: Boolean = false) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    /** It's up in an arch instead, so here it takes no room. */
+    internal var out = false
+    /** Room of its own above and under it, which goes when it does. */
+    internal var above = 0; internal var below = 0
     override fun onMeasure(w: Int, h: Int) {
+        if (out) return setMeasuredDimension(0, 0)
         val word = Khatt[name]; val hh = context.dp(hDp)
         val ww = if (word == null) hh * 1.5f else hh * word.w / word.h
-        setMeasuredDimension(if (even) context.dp(maxWDp) else minOf(ww.roundToInt(), context.dp(maxWDp)), hh)
+        setMeasuredDimension(if (even) context.dp(maxWDp) else minOf(ww.roundToInt(), context.dp(maxWDp)), hh + above + below)
     }
-    override fun onDraw(g: Canvas) = Khatt.draw(g, name, width / 2f, height / 2f, width.toFloat(), height.toFloat(), p)
+    override fun onDraw(g: Canvas) { val h = height - above - below; Khatt.draw(g, name, width / 2f, above + h / 2f, width.toFloat(), h.toFloat(), p) }
 }
 
 /** A flat band of sky with two columns of tiles down its left side, laid as that part of the day passes. */
@@ -186,39 +158,6 @@ class BandTiles(private val c: Context, private val bg: Int, private val tile: I
     override fun setColorFilter(f: ColorFilter?) = Unit
     @Deprecated("Deprecated in Java") override fun getOpacity() = PixelFormat.OPAQUE
     companion object { const val CELL = 44 }
-}
-
-/** The top of a closed phone: a wall of carved hollows in the color of the hour. With [word], a doorway stands in the middle for it. */
-@SuppressLint("ViewConstructor")
-class MosaicHead(c: Context, private val sky: Sky, private val word: String?, private val hDp: Int, private val gone: Int = 0) : View(c) {
-    /** Changes every second or so, under the calligraphy. */
-    var line: String = ""
-        set(v) { if (v != field) { field = v; contentDescription = v; invalidate() } }
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
-    private val shades = listOf(sky.base, mix(sky.base, WHITE, .16f), mix(sky.base, sky.dark, .18f), mix(sky.base, WHITE, .3f), mix(sky.base, WHITE, .07f))
-
-    init { if (word == null) importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
-    override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(MeasureSpec.getSize(w), context.dp(hDp))
-
-    override fun onDraw(g: Canvas) {
-        val w = width.toFloat(); val h = height.toFloat(); val dp = context.dp(1).toFloat(); val cell = w / 7; val ch = cell * .98f; val rows = (h / ch).toInt() + 1
-        g.drawColor(mix(sky.base, sky.dark, .5f)); g.save(); g.clipRect(0f, 0f, w, h)
-        // tiers of hollows, each one standing over the gap between two below it
-        for (r in 0 until rows) for (x in 0..7) {
-            val cx = (x + if (r % 2 == 0) .5f else 0f) * cell; val base = h - (rows - 1 - r) * ch - 2 * dp
-            if (gone > 0 && r == rows / 2 && x in 2 until 2 + gone) { p.style = Paint.Style.STROKE; p.color = CORAL; p.strokeWidth = 1.8f * dp; Niche.path(path, cx, base, cell - 8 * dp, ch - 7 * dp); g.drawPath(path, p) }
-            else Niche.carve(g, p, path, cx, base, cell - 4 * dp, ch - 4 * dp, shades[((x * 7 + r * 13) xor (x * r)) % 5])
-        }
-        if (word != null) {
-            val dw = minOf(w * .6f, 236 * dp); val dh = h - 14 * dp; val band = 20 * dp; val iw = dw - 2 * band
-            Niche.door(g, p, path, w / 2, h, dw, dh, band, 19 * dp, mix(sky.light, WHITE, .1f), mix(sky.base, sky.dark, .12f), sky.dark, dp)
-            p.style = Paint.Style.FILL; p.color = sky.light; Khatt.draw(g, word, w / 2, h - dh * .42f, iw * .82f, dh * .32f, p)
-            p.color = WHITE; p.typeface = MEDIUM; p.textAlign = Paint.Align.CENTER; p.textSize = resources.displayMetrics.scaledDensity * 17f
-            while (p.measureText(line) > iw - 14 * dp && p.textSize > 20) p.textSize -= 1f
-            g.drawText(line, w / 2, h - 20 * dp, p)
-        }
-        g.restore()
-    }
 }
 
 /** Small star, filled when something is kept. [round] is the plain circle used for tasks. */

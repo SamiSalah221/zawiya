@@ -7588,9 +7588,6 @@ Transparente
 Like the phone
 Como el teléfono
 
-Dark blue and gold, all day.
-Azul oscuro y dorado, todo el día.
-
 Your wallpaper shows behind it, dimmed so the times still read.
 Tu fondo de pantalla se ve detrás, atenuado para que los horarios se lean bien.
 
@@ -10386,3 +10383,24 @@ Si puede que te hagas daño, llama ahora al número de emergencias de donde est�
 
 Call someone
 Llamar a alguien
+
+Zawiya looks different
+Zawiya se ve distinta
+
+Everything you had is still here, behind three doors: Pray, My day and My phone.
+Todo lo que tenías sigue aquí, detrás de tres puertas: Rezar, Mi día y Mi teléfono.
+
+Looking for something? Type it into Find, the way you would say it.
+¿Buscas algo? Escríbelo en “Buscar o añadir”, tal como lo dirías.
+
+Got it
+Entendido
+
+Dark and gold, all day.
+Oscuro y dorado, todo el día.
+
+Like Zawiya
+Como Zawiya
+
+They look the way Zawiya does.
+Se ven igual que Zawiya.

@@ -42,7 +42,7 @@ fun View.pad(start: Int, top: Int, end: Int, bottom: Int) = if (RTL) setPadding(
 /** The same words in the person’s language, when there’s a translation. */
 fun tr(s: CharSequence): CharSequence = if (s is String) Words.find(s) else s
 
-/** This page’s colors right now, for everything except the day’s own bands. What keeps the night asks for Skin.OLD by name. */
+/** This page’s colors right now, for everything except the day’s own bands. */
 val Night: Ink get() = Skin.now
 const val CORAL = 0xFFF0705A.toInt()
 

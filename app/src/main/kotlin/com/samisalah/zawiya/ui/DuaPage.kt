@@ -78,7 +78,7 @@ internal class DuaPage(private val a: MainActivity) {
         }
     }
 
-    private fun day(from: LocalDate, f: (LocalDate) -> Unit) = DatePickerDialog(a, { _, y, m, n -> f(LocalDate.of(y, m + 1, n)) }, from.year, from.monthValue - 1, from.dayOfMonth).apply { datePicker.minDate = today.atStartOfDay(Engine.zone).toInstant().toEpochMilli() }.show()
+    private fun day(from: LocalDate, f: (LocalDate) -> Unit) = DatePickerDialog(a, picker(), { _, y, m, n -> f(LocalDate.of(y, m + 1, n)) }, from.year, from.monthValue - 1, from.dayOfMonth).apply { datePicker.minDate = today.atStartOfDay(Engine.zone).toInstant().toEpochMilli() }.show()
 }
 
 /** A few names, and why now is the time. The same card on the day and on the closed phone. A tap marks someone as said for now. */

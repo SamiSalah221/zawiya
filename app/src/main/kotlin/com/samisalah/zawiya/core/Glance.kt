@@ -14,13 +14,16 @@ class Glance(
     /** Today by the clock. It turns at midnight. */ val date: LocalDate, /** This one turns at Maghrib. */ val hijri: Hijri,
     /** Fajr to Fajr, so Isha after midnight is still last night's. */ val lines: List<Line>, val sunrise: Long,
     val next: Slot, /** Dhuhr or Maghrib, kept on a journey to be prayed with the one that's on now. */ val waiting: Slot?,
-    /** The last third of the night. */ val third: Boolean, /** When any of this changes next. */ val until: Long, /** A made up one, for a picture, so its countdown stands still. */ val still: Boolean = false,
+    /** The last third of the night. */ val third: Boolean, /** When any of this changes next. */ val until: Long, /** A made up one, for a picture, so its countdown stands still. */ val still: Boolean = false, /** A day without prayer. */ val resting: Boolean = false,
 ) {
     enum class State { PAST, NOW, AHEAD }
     class Line(val slot: Slot, val state: State, val prayed: Boolean, /** The one it's being kept to be prayed with. */ val with: Prayer?)
 
     /** Null between sunrise and Dhuhr, when no prayer's time is on. */
     val now: Line? = lines.lastOrNull { it.state == State.NOW }
+
+    /** The one to pray, as behind Pray: what’s on until it’s prayed, then the next one. Nothing on a day without prayer. */
+    fun filled(l: Line): Boolean = !resting && if (lines.any { it.state == State.NOW && !it.prayed }) l.state == State.NOW && !l.prayed else l.slot.key == next.key
 
     // ---- in words ----
 
@@ -153,7 +156,7 @@ class Glance(
             val date = Instant.ofEpochMilli(at).atZone(zone).toLocalDate(); val sunset = slots.firstOrNull { it.date == date && it.prayer == Prayer.MAGHRIB }?.adhan ?: Long.MAX_VALUE
             val fajr = five[4].ends; val third = five[3].adhan + (fajr - five[3].adhan) * 2 / 3
             val turns = ahead.map { it.adhan } + five[0].ends + Timetable.at(date.plusDays(1), java.time.LocalTime.MIDNIGHT, zone) + (if (night) listOf(third) else emptyList()) + five.filter { it.jumuah }.flatMap { it.iqamahs }
-            return Glance(at, zone, date, Hijri.of(if (at >= sunset) date.plusDays(1) else date, shift), lines, five[0].ends, next, waiting, night && at >= third && at < fajr, turns.filter { it > at }.min(), still)
+            return Glance(at, zone, date, Hijri.of(if (at >= sunset) date.plusDays(1) else date, shift), lines, five[0].ends, next, waiting, night && at >= third && at < fajr, turns.filter { it > at }.min(), still, resting)
         }
 
         /** A made up afternoon, for the widget picker. */
