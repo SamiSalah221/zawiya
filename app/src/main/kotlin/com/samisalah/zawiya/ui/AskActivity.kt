@@ -27,7 +27,8 @@ class AskActivity : Activity() {
     private lateinit var page: LinearLayout
     private var pkg = ""
     private var mode = OPEN
-    private val ink = Skin.OLD
+    /** The closed phone’s colors, settled when a question comes up, so one question never mixes two looks. */
+    private var ink = Skin.SHUT_DAY
     /** A name on its way in. It stays if the page is drawn again. */
     private var typed = ""
     /** They said they're texting someone, so the page with the name is the one to draw again. */
@@ -47,7 +48,7 @@ class AskActivity : Activity() {
             addOnLayoutChangeListener { v, _, _, _, bottom, _, _, _, before -> if (bottom < before) v.post { inSight() } }
         }
         setContentView(FrameLayout(this).apply {
-            setBackgroundColor(ink.bg); addView(scroll)
+            addView(scroll)
             setOnApplyWindowInsetsListener { v, i ->
                 val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
                 v.setPadding(s.left, s.top, s.right, s.bottom); i
@@ -81,6 +82,7 @@ class AskActivity : Activity() {
     private fun read(i: Intent) {
         pkg = i.getStringExtra("pkg") ?: return finish()
         mode = i.getStringExtra("mode") ?: OPEN
+        ink = Skin.shut(); (page.parent.parent as View).setBackgroundColor(ink.bg)
         when { mode == PAUSE || mode == SITE -> pause(); naming || pkg in App.prefs.chats && mode == OPEN -> who(); else -> what() }
     }
 
@@ -120,7 +122,8 @@ class AskActivity : Activity() {
     /** Something he asked to keep closed. Nothing about it is saved. */
     private fun pause() {
         page.removeAllViews()
-        page.put(MosaicHead(this, sky("isha"), null, 150))
+        // on a short screen or with large words the arch would push the buttons down, so it isn’t there
+        if (resources.configuration.screenHeightDp >= 700 && big <= 1.2f) page.put(ArchHead(this, ink, null, 150, 0))
         page.put(title(if (mode == SITE) "You wanted this one closed" else "A pause", ink, 32f), 20)
         page.put(body(if (mode == SITE) "It’s on the list you made." else "Breathe once. This isn’t saved anywhere.", ink), 8)
         if (mode == PAUSE) page.put(col { saying(Texts.glance, ink) }, 22)

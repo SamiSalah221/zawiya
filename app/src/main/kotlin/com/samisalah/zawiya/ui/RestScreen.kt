@@ -65,20 +65,22 @@ class RestView(c: Context, private val changed: () -> Unit) : FrameLayout(c) {
 
     private fun dark(r: Rest) {
         setBackgroundColor(Color.BLACK); contentDescription = t("Resting. Double tap when you’re done.")
-        val light = if (r.prayer == null) Skin.OLD.gold else sky(name(r)).light
+        val light = Skin.SHUT_DAY.gold
         face = KhattView(context, name(r), mix(Color.BLACK, light, .62f), 104, 250).also { addView(it, LayoutParams(WRAP, WRAP, Gravity.CENTER)) }
         hint = context.label(if (r.prayer == null) "Quiet until you pick it up." else "Pick it up when you’ve prayed.", 15f, mix(Color.BLACK, WHITE, .62f)) { gravity = Gravity.CENTER; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
             .also { addView(it, LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(context.dp(32), 0, context.dp(32), context.dp(96)) }) }
     }
 
-    /** Everything that isn't dark, in the color of the hour. */
+    /** Everything that isn't dark, under the same wall and arch as the closed phone. */
     private fun lit(r: Rest, f: android.widget.LinearLayout.(Ink) -> Unit) {
-        val ink = if (r.prayer == null) Skin.OLD else sky(name(r)).ink(); setBackgroundColor(ink.bg); contentDescription = null
-        addView(ScrollView(context).apply { isFillViewport = true; isVerticalScrollBarEnabled = false; addView(context.col {
-            gravity = Gravity.CENTER_VERTICAL; pad(context.dp(28), context.dp(64), context.dp(28), context.dp(64))
-            put(KhattView(context, name(r), ink.gold, 84, 230), 0, WRAP).let { (it.layoutParams as android.widget.LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL }
-            f(ink)
-        }) }, LayoutParams(FILL, FILL))
+        val ink = Skin.shut(); setBackgroundColor(ink.bg); contentDescription = null
+        addView(ShutColumn(context).apply {
+            put(ArchHead(context, ink, name(r), minOf(300, resources.configuration.screenHeightDp * 3 / 8), context.statusTop()))
+            addView(ScrollView(context).apply { isFillViewport = true; isVerticalScrollBarEnabled = false; addView(context.col {
+                gravity = Gravity.CENTER_VERTICAL; pad(context.dp(28), 0, context.dp(28), context.dp(40))
+                f(ink)
+            }) }, android.widget.LinearLayout.LayoutParams(FILL, 0, 1f))
+        }, LayoutParams(FILL, FILL))
     }
 
     private fun asks(r: Rest) = lit(r) { ink ->
@@ -87,8 +89,8 @@ class RestView(c: Context, private val changed: () -> Unit) : FrameLayout(c) {
         // the same words and the same hold as the closed phone
         put(context.body(if (App.prefs.swears) "You’re swearing by Allah, so only hold this once it’s true." else "Only hold this once it’s true.", ink).apply { gravity = Gravity.CENTER }, 10)
         put(HoldButton(context, ink, if (App.prefs.swears) t("Wallahi, I have prayed {0}", name) else t("I have prayed {0}", name)) { answer { Stand.yes(false) } }, 26)
-        if (Engine.travelling && !r.late && next != null) put(HoldButton(context, ink, if (App.prefs.swears) t("Wallahi, {0} and {1} together", name, next.label) else t("I have prayed {0} and {1} together", name, next.label)) { answer { Stand.yes(true) } }, 10)
-        put(context.link("Not yet", ink) { answer { Stand.stop() } }.apply { gravity = Gravity.CENTER }, 14, WRAP)
+        if (Engine.travelling && !r.late && next != null) put(HoldButton(context, ink, if (App.prefs.swears) t("Wallahi, {0} and {1} together", name, next.label) else t("I have prayed {0} and {1} together", name, next.label), true) { answer { Stand.yes(true) } }, 10)
+        put(context.link("Not yet", ink) { answer { Stand.stop() } }.apply { gravity = Gravity.CENTER; minWidth = context.dp(48) }, 14, WRAP)
         (getChildAt(childCount - 1).layoutParams as android.widget.LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL
     }
 

@@ -22,7 +22,7 @@ class AfterActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        all = col().apply { layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR }
+        all = ShutColumn(this).apply { layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR }
         setContentView(all)
         onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { finish() }
         draw(intent)
@@ -32,16 +32,16 @@ class AfterActivity : Activity() {
 
     private fun draw(i: Intent) {
         val x = Prayer.entries.firstOrNull { it.id == i.getStringExtra("prayer") } ?: return finish()
-        val sky = sky(x.id); val ink = sky.ink(); val own = AfterPrayer.own(this)
+        val ink = Skin.shut(); val own = AfterPrayer.own(this)
         all.removeAllViews(); all.setBackgroundColor(ink.bg)
-        all.put(MosaicHead(this, sky, x.id, minOf(300, resources.configuration.screenHeightDp * 3 / 8)).apply { line = t("May Allah accept it.") })
+        all.put(ArchHead(this, ink, x.id, minOf(300, resources.configuration.screenHeightDp * 3 / 8), statusTop()).apply { line = t("May Allah accept it.") })
         val page = col().apply { pad(dp(24), dp(18), dp(24), dp(24)) }
         all.put(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; clipToPadding = false; addView(page)
             setOnApplyWindowInsetsListener { v, w -> v.setPadding(0, 0, 0, w.getInsets(WindowInsets.Type.systemBars()).bottom); w } }, 0, LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
         page.put(title(t("Adhkar after {0}", x.label), ink, 30f))
         page.put(body(Say.stop(t(if (own == null && AfterPrayer.long(x.id)) "Longer than after the other prayers" else "About 5 minutes")), ink, 17f), 6)
         page.put(button(if (own == null) "Read them now" else t("Open {0}", appName(this, own)), ink, true) { go(x.id) }, 20)
-        page.put(link("Not now", ink) { AfterPrayer.clear(this); finish() }.apply { gravity = Gravity.CENTER }, 8, LinearLayout.LayoutParams.WRAP_CONTENT)
+        page.put(link("Not now", ink) { AfterPrayer.clear(this); finish() }.apply { gravity = Gravity.CENTER; minWidth = dp(48) }, 8, LinearLayout.LayoutParams.WRAP_CONTENT)
         (page.getChildAt(page.childCount - 1).layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL
         // the first of them, to begin with right here
         Adhkar.sets.first { it.id == "after" }.all.first().let { y -> page.put(col { saying(Saying(y.ar, y.en, y.cite), ink) }, 22) }

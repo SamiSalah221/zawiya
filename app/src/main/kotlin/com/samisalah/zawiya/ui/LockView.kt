@@ -75,7 +75,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         isFocusableInTouchMode = true; layoutDirection = if (RTL) LAYOUT_DIRECTION_RTL else LAYOUT_DIRECTION_LTR
         bars().let { barTop = it.first; barBottom = it.second }
         scroll.addView(content)
-        addView(ctx.col().apply {
+        addView(ShutColumn(ctx).apply {
             whole = this
             put(crown)
             put(scroll, 0, FILL, 0, 1f)
@@ -165,7 +165,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun build() {
         val l = lock
-        paint(when { l is Lock.Prayer && !choosing && reason == null && picking == null -> sky(name(l.gate)).ink(); l is Trial.Shown -> sky(l.slot.prayer.id).ink(); else -> Skin.OLD })
+        paint(Skin.shut())
         when {
             reason != null -> waiting()
             choosing -> whyLeave()
@@ -186,11 +186,9 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         if (!choosing && reason == null && picking == null && visiting == null) context.masjidCard(ink, ((l as? Lock.Prayer)?.gate)) { host.changed() }?.let { content.addView(it, 0) }
     }
 
-    private fun name(g: Gate): String = when (g) { is Gate.Ask -> g.slot; is Gate.GoToMasjid -> g.slot; is Gate.PrayHome -> g.slot; is Gate.PrayLate -> g.slot; is Gate.Open -> null }?.prayer?.id ?: "isha"
-
     private fun paint(i: Ink) {
         ink = i; setBackgroundColor(i.bg)
-        (findViewWithTag<TextView>("exit"))?.apply { setTextColor(i.soft); visibility = if (choosing || reason != null) INVISIBLE else VISIBLE }
+        (findViewWithTag<TextView>("exit"))?.apply { setTextColor(if (i === Skin.OLD) i.soft else i.gold); visibility = if (choosing || reason != null) INVISIBLE else VISIBLE }
         dock.visibility = if (choosing || reason != null || picking != null) GONE else VISIBLE
     }
 
@@ -200,7 +198,9 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val all = Apps.dock().map { t -> Triple(t.label, t.icon) { tool(t) } }
         for ((n, i, f) in all) dock.put(context.col {
             gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(72)
-            put(DoorIcon(context, i, mix(ink.bg, ink.edge, .45f), WHITE, 50), 0, WRAP); put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug() }, 3)
+            // the guide keeps the night, and its small doorways
+            if (ink === Skin.OLD) put(DoorIcon(context, i, mix(ink.bg, ink.edge, .45f), WHITE, 50), 0, WRAP) else put(context.toolTile(i, ink), 0, context.dp(48), context.dp(44))
+            put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug() }, 3)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() }
         }, 0, 0, WRAP, 1f)
     }
@@ -217,9 +217,9 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         content.put(context.link("Never mind", ink) { cancelExit() }, 10)
     }
 
-    /** The mosaic with the prayer's name, and a line under it that can change. */
-    private fun head(s: Slot, line: String): MosaicHead {
-        val m = MosaicHead(context, sky(s.prayer.id), if (s.jumuah) "jumuah" else s.prayer.id, minOf(300, resources.configuration.screenHeightDp * 3 / 8))
+    /** The arch with the prayer's name, and a line under it that can change. */
+    private fun head(s: Slot, line: String): ArchHead {
+        val m = ArchHead(context, ink, if (s.jumuah) "jumuah" else s.prayer.id, minOf(300, resources.configuration.screenHeightDp * 3 / 8), barTop)
         crown.put(m); m.line = line; return m
     }
 
@@ -278,7 +278,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             h.line = if (left > 0) t("{0} left", Reports.dur((left / 1000).toInt())) else "It has started"
             where.text = metres.let { if (it == null) "Finding you" else away(it) }
         }
-        act(context.button("Directions", ink, true) { tool(Apps.Tool.MAPS) }, 16)
+        act(context.button("Directions", ink, !stuck()) { tool(Apps.Tool.MAPS) }, 16)
         if (stuck()) {
             content.put(context.body("GPS can’t confirm you’re there. If you are, hold this.", ink), 18)
             act(HoldButton(context, ink, oath("Wallahi, I’m at the masjid", "I’m at the masjid")) { Engine.arrived(s); host.changed() }, 10)
@@ -338,8 +338,8 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         if (App.now() < from) content.put(context.body(t("You can confirm from {0}.", Engine.hm(from)), ink), 18)
         else {
             content.put(context.body(oath("You’re swearing by Allah, so only hold this once it’s true.", "Only hold this once it’s true."), ink), 16)
-            act(HoldButton(context, ink, if (swears) t("Wallahi, I have prayed {0}", name) else t("I have prayed {0}", name)) { Engine.swore(s, late); host.changed() }, 10)
-            if (road && !late && next != null) act(HoldButton(context, ink, if (swears) t("Wallahi, {0} and {1} together", name, next.label) else t("I have prayed {0} and {1} together", name, next.label)) { Engine.swore(s, false, true); host.changed() }, 10)
+            act(HoldButton(context, ink, if (swears) t("Wallahi, I have prayed {0}", name) else t("I have prayed {0}", name), App.prefs.level == 1) { Engine.swore(s, late); host.changed() }, 10)
+            if (road && !late && next != null) act(HoldButton(context, ink, if (swears) t("Wallahi, {0} and {1} together", name, next.label) else t("I have prayed {0} and {1} together", name, next.label), true) { Engine.swore(s, false, true); host.changed() }, 10)
         }
         if (road && !late && next != null && rec(s) != Plan.LATER)
             content.put(context.link(t("I’ll join it with {0}", next.label), ink) { Engine.plan(s, Plan.LATER); host.changed() }, 6)
@@ -356,20 +356,20 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val has = App.prefs.wudu
         content.put(context.row {
             put(context.body(if (has) "You have wudu." else "Make wudu first.", ink), 0, 0, WRAP, 1f)
-            put(context.link(if (has) "I lost it" else "I have it", ink) { App.prefs.wudu = !has; App.prefs.wuduAt = App.now(); redraw() }, 12, WRAP)
+            put(context.link(if (has) "I lost it" else "I have it", ink) { App.prefs.wudu = !has; App.prefs.wuduAt = App.now(); redraw() }.apply { minWidth = context.dp(48) }, 12, WRAP)
         }, 10)
     }
 
     // ---- somewhere he promised to be ----
 
     private fun away(d: Due) {
-        crown.put(MosaicHead(context, sky("dhuhr"), null, 170))
+        crown.put(ArchHead(context, ink, null, 170, barTop))
         content.put(context.title(t("Time for {0}", d.title), ink, 30f))
         val at = if (App.now() < d.s) t("It starts at {0}.", Engine.hm(d.s)) else t("It started at {0}.", Engine.hm(d.s))
         content.put(context.body(t("{0} Your phone opens when you get to {1}, or at {2}.", at, d.spot.name, Engine.hm(d.e)), ink, 17f), 6)
         val where = context.label("", 20f, ink.text, BOLD); content.put(where, 12)
         live = { where.text = metres.let { if (it == null) "Finding you" else away(it) } }
-        act(context.button("Directions", ink, true) { tool(Apps.Tool.MAPS) }, 16)
+        act(context.button("Directions", ink, !stuck()) { tool(Apps.Tool.MAPS) }, 16)
         if (stuck()) {
             content.put(context.body("GPS can’t confirm you’re there. If you are, hold this.", ink), 18)
             act(HoldButton(context, ink, t("I’m at {0}", d.spot.name)) { Engine.went(d, "there"); host.changed() }, 10)
@@ -379,7 +379,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
             if (t == null) { live = {}; where.text = "There’s no open time left today." } else host.changed()
         }, 10)
         content.put(context.body("Not going today? Hold this.", ink), 18)
-        act(HoldButton(context, Ink(ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, mix(ink.bg, ink.edge, .5f), WHITE, ink.gold), "Skip it today") { Engine.went(d, "skipped"); host.changed() }, 10)
+        act(HoldButton(context, ink, "Skip it today", true) { Engine.went(d, "skipped"); host.changed() }, 10)
     }
 
     // ---- focus ----
@@ -395,20 +395,20 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         }
         act(context.button(if (t == null) "I’m done" else "It’s done", ink, true) { if (t != null) Engine.leave(t, com.samisalah.zawiya.core.Why.DONE) else Engine.stopFocus(); host.changed() }, 26)
         content.put(context.body("Stopping early? Hold this.", ink), 20)
-        act(HoldButton(context, Ink(ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, mix(ink.bg, ink.edge, .5f), WHITE, ink.gold), "Open my phone") { Engine.stopFocus(); host.changed() }, 10)
+        act(HoldButton(context, ink, "Open my phone", true) { Engine.stopFocus(); host.changed() }, 10)
         saying(Texts.early)
     }
 
     // ---- doom scrolling ----
 
     private fun scroll(until: Long) {
-        crown.put(MosaicHead(context, sky("isha"), null, 170, 4))
+        crown.put(ArchHead(context, ink, null, 170, barTop))
         content.put(context.title(t("Closed until {0}", Engine.hm(until)), ink, 32f))
         content.put(context.body("You said doom scrolling. Here’s what this time could be instead.", ink, 17f), 8)
         val mins = ((until - App.now()) / MIN).toInt() + 1
         val list = (App.store.tasks().sortedWith(compareBy({ it.priority }, { it.due })).firstOrNull()?.let { listOf(it.title) } ?: emptyList()) +
             Reports.instead(mins * 60, Engine.makeUpsOn()) + t("Time with someone near you")
-        list.forEach { s -> content.put(context.row { put(TickView(context, ink.gold, ink.gold, true).apply { isClickable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, context.dp(30), context.dp(30)); put(context.label(s, 19f, ink.text, MEDIUM), 12, 0, WRAP, 1f) }, 14) }
+        list.forEach { s -> content.put(context.row { put(TickView(context, ink.gold, ink.gold, true, mark = ink.bg).apply { isClickable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, context.dp(30), context.dp(30)); put(context.label(s, 19f, ink.text, MEDIUM), 12, 0, WRAP, 1f) }, 14) }
         saying(Texts.steady)
     }
 
