@@ -17,8 +17,11 @@ object Skin {
     val SHUT_DAY = Colors.SHUT_DAY.ink()
     val SHUT_NIGHT = Colors.SHUT_NIGHT.ink()
 
-    /** The closed phone’s colors at [at]. The Look setting counts here too. */
-    fun shut(at: Long = App.now()): Ink = if (runCatching { dark(at) }.getOrDefault(false)) SHUT_NIGHT else SHUT_DAY
+    /**
+     * The closed phone’s colors at [at]: those of the prayer whose time is in. A screen about one prayer takes that prayer’s instead.
+     * The guide and setup still go by the Look setting, with [SHUT_DAY] and [SHUT_NIGHT].
+     */
+    fun shut(at: Long = App.now()): Ink = of((runCatching { hour(at) }.getOrNull() ?: Hours.ISHA).inside)
 
     private fun Shut.ink() = Ink(floor, tile, words, soft, line, edge, warm, onWarm, warm, warn)
 
