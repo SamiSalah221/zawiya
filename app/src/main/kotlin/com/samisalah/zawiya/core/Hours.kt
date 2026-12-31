@@ -65,7 +65,7 @@ object Hours {
 
     /** Which place a room belongs to, by the name it opens with. Null follows the prayer. */
     fun place(room: String?): Palette? = when (room?.substringBefore(' ')?.substringBefore('/')) {
-        "usage" -> PHONE
+        "usage", "habits" -> PHONE
         "shelves", "library", "khutbah", "recited" -> LIBRARY
         "tree", "adhkar", "dhikr", "duas", "hearts" -> TREE
         "fountain", "guide" -> FOUNTAIN

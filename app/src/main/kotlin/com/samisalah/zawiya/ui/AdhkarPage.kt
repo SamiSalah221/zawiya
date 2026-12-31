@@ -40,13 +40,13 @@ internal class AdhkarPage(private val a: MainActivity) {
         which = null
         head("Adhkar", "Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.")
         if (App.prefs.adhkar == "own") Apps.mine(this, Apps.Tool.ADHKAR)?.let { p -> page.put(button(t("Open {0}", appName(this, p)), ink, true, "Your own adhkar app") { Apps.intent(this, Apps.Tool.ADHKAR)?.let(::startActivity) }, 18) }
-        val kept = App.store.kept(today.toString()).keys; val icons = listOf(R.drawable.ic_prayers, R.drawable.ic_day, R.drawable.ic_day, R.drawable.ic_moon, R.drawable.ic_clock, R.drawable.ic_maps, R.drawable.ic_heart, R.drawable.ic_adhkar); val order = listOf(0, 1, 4, 7, 3, 2, 5, 6)
-        page.put(card(ink) {
-            pad(dp(18), dp(4), dp(18), dp(4))
-            Adhkar.sets.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); val done = x.item != null && x.item in kept; val n = now(x).count { full(x, it) }; val of = now(x).size
-                put(item(x.title, if (done) "Said today" else if (n in 1 until of) t("{0} of {1} so far", n, of) else x.about, ink, DoorIcon(this@with, if (done) R.drawable.ic_check else icons[i % icons.size], c(order[i % 8]), if (order[i % 8] in setOf(2, 6)) WHITE else INK, 46)) { open("adhkar ${x.id}") }) }
-            put(rule(ink), 0, FILL, dp(1)); put(duas.item(46))
-        }, 20)
+        val kept = App.store.kept(today.toString()).keys
+        val pics = mapOf("after" to Pic.MASJID, "morning" to Pic.MORNING, "evening" to Pic.EVENING, "sleep" to Pic.SLEEP, "wake" to Pic.WAKING, "masjid" to Pic.PIN, "food" to Pic.MEAL, "salawat" to Pic.SALAWAT)
+        Adhkar.sets.forEachIndexed { i, x ->
+            val done = x.item != null && x.item in kept; val n = now(x).count { full(x, it) }; val of = now(x).size
+            page.put(picRow(pics[x.id] ?: Pic.BEADS, x.title, if (done) "Said today" else if (n in 1 until of) t("{0} of {1} so far", n, of) else x.about, end = if (done) doneBadge() else null) { open("adhkar ${x.id}") }, if (i == 0) 20 else 8)
+        }
+        page.put(duas.picItem(), 8)
         page.put(link("Use your own adhkar app, or none", ink) { open("apps") }, 12, WRAP)
     }
 

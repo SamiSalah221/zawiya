@@ -30,7 +30,7 @@ class BarTest : Phone() {
     @Test fun eachTabOpens() {
         val a = main()
         assertEquals(listOf(MainActivity.DAY), a.on())
-        for ((tab, words) in listOf(MainActivity.ZAWIYA to "Your corner", MainActivity.PHONE to "Phone today", MainActivity.APPS to "Your apps", MainActivity.DAY to "Asr")) {
+        for ((tab, words) in listOf(MainActivity.ZAWIYA to "Fountain", MainActivity.PHONE to "Phone today", MainActivity.APPS to "Your apps", MainActivity.DAY to "Asr")) {
             a.tap(tab); assertEquals(listOf(tab), a.on()); assertTrue("$tab has $words", a.shows(words))
         }
     }

@@ -72,7 +72,7 @@ fun LinearLayout.cards(across: Int, list: List<Card>, top: Int = 0) {
         put(context.row {
             isBaselineAligned = false
             some.forEachIndexed { k, x -> put(context.picCard(x), if (k == 0) 0 else context.dp(10), 0, FILL, 1f) }
-            repeat(n - some.size) { put(View(context), context.dp(10), 0, 1, 1f) }
+            repeat(n - some.size) { put(android.widget.Space(context), context.dp(10), 0, FILL, 1f) }
         }, if (i == 0) top else 10)
     }
 }

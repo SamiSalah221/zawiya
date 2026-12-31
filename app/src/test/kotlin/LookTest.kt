@@ -40,7 +40,8 @@ class LookTest : Phone() {
         App.prefs.lat = ICC.lat; App.prefs.lng = ICC.lng; App.prefs.level = 1; Engine.timesChanged()
         for (s in Step.entries - Step.DONE) { App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main(); assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink); page(a, look, "setup_${s.id}", 1.4f) }
         App.prefs.setup = "done"; App.prefs.guideWho = "man"; App.prefs.guideAsked = true
-        val ink = if (look == "light") Skin.SHUT_DAY else Skin.SHUT_NIGHT
+        // opened from inside the app, the guide wears the Fountain’s colors
+        val ink = Skin.of(com.samisalah.zawiya.core.Hours.FOUNTAIN)
         // standing, bowing, prostrating and sitting, then two of wudu. A run left over from another test would keep its own look
         for ((room, steps) in listOf("guide pray" to listOf("p-fatihah", "p-ruku", "p-sujud", "p-tashahhud"), "guide wudu" to listOf("hands", "face"))) {
             Walk.page = null

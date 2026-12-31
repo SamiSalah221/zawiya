@@ -3151,9 +3151,6 @@ Artır: {0}
 {0}. Press and hold for three seconds.
 {0}. Üç saniye basılı tut.
 
-Your corner
-Senin köşen
-
 Now: {0}. {1}
 Şimdi: {0}. {1}
 
@@ -3228,9 +3225,6 @@ Kıble
 
 Point the phone and turn
 Telefonu tut ve dön
-
-Prayer times and your masjid
-Namaz vakitleri ve camin
 
 Make ups
 Kaza namazları
@@ -10318,3 +10312,77 @@ Sabah, {0}
 Fajr isn’t marked yet
 Sabah namazı henüz işaretlenmedi
 
+Prayed at the masjid
+Camide kıldım
+
+At no set time
+Belli bir vakti yok
+
+The day’s prayers
+Günün namazları
+
+Your nights
+Gecelerin
+
+A star for each day
+Her güne bir yıldız
+
+Tap a step to see it done.
+Nasıl yapıldığını görmek için bir adıma dokun.
+
+Lit
+Yandı
+
+Light it
+Yak
+
+Pull something off the shelf
+Raftan bir şey al
+
+Pick one
+Birini seç
+
+All of them on one page
+Hepsi tek sayfada
+
+{0} steps
+{0} adım
+
+Pray
+Namaz
+
+Every motion
+Her hareket
+
+With the voice
+Sesli okuyuşla
+
+Walk through a door
+Bir kapıdan gir
+
+Iqamah {0}
+Kamet {0}
+
+To make up
+Kazaya kalan
+
+Adhan sound
+Ezan sesi
+
+Test it here
+Buradan dene
+
+Days off
+Muaf günler
+
+I read a page
+Bir sayfa okudum
+
+Short surahs
+Kısa sûreler
+
+Page
+Sayfa
+
+Your last two weeks
+Son iki haftan

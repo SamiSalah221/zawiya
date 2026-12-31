@@ -40,14 +40,18 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         fun touched() {}
         /** Leaving keeps their place, so this go isn't written down yet. */
         val keeps: Boolean get() = false
+        /** The colors of where it was opened from. */
+        val colors: Ink? get() = null
         /** They held the button and it's logged. */
         fun prayed() = leave()
         /** A button at the end that opens another part of the guide. */
         fun open(room: String) {}
     }
 
-    /** The closed phone’s colors, settled when the guide opens, so it never turns in the middle of a prayer. */
-    val ink: Ink = if (run.night ?: runCatching { Skin.dark() }.getOrDefault(false).also { run.night = it }) Skin.SHUT_NIGHT else Skin.SHUT_DAY
+    /** The closed phone’s own colors, settled when the guide opens, so it never turns in the middle of a prayer. */
+    private val shut: Ink = if (run.night ?: runCatching { Skin.dark() }.getOrDefault(false).also { run.night = it }) Skin.SHUT_NIGHT else Skin.SHUT_DAY
+    /** The page’s colors. The moving figures keep their own ground. */
+    val ink: Ink = host.colors ?: shut
     private val upper = c.row { minimumHeight = c.dp(52); pad(c.dp(16), c.dp(4), c.dp(16), 0) }
     private val bar = c.row { pad(c.dp(20), 0, c.dp(20), 0) }
     val pager = GuidePager(c, ink)
@@ -250,7 +254,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
 
     private fun art(m: Move): List<Bit> = listOf(Bit.Art {
         val woman = when (m.step) { "clothes-women" -> true; "clothes-men" -> false; else -> App.prefs.guideWho == "woman" }
-        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel(), ink = ink)
+        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel(), ink = shut)
     })
 
     private fun saying(s: Said, amount: Int): List<List<Bit>> {

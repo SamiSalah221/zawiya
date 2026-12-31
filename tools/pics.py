@@ -105,7 +105,7 @@ lib=p_(ap(8,764,374,672),'#8A5A34')+p_(ap(22,764,346,652),'#3B2413')+p_(ap(30,76
 lib+=f'<circle cx="195" cy="262" r="112" fill="#FFD98A" opacity=".22"></circle><circle cx="195" cy="262" r="78" fill="#FFD98A" opacity=".25"></circle>'+S_('quran',110,196,170)+shelf(322)
 lib+=bk(48,500,[88,100,92,104,86],BC)+shelf(500)+p_('M226,500V430H262V500Z','#2E7D5B')+p_('M262,500V414H298V500Z','#2C5E93')+p_('M298,500V424H334V500Z','#B24A5E')+p_('M280,440C288,430 296,440 292,450C288,458 281,462 280,462C279,462 272,458 268,450C264,440 272,430 280,440Z',GO)
 lib+=bk(46,676,[112,118,106,120,110,116,104],BC+BC,19)+shelf(676)+f'<g transform="translate(214,566) scale(1.45)">{r_(8,14,56,62,"#B24A5E",4)+r_(14,14,6,62,GO)+p_("M28,34H56M28,46H56M28,58H48","none",CR,3.4)+p_("M66,76L62,60L82,28L92,34L72,66Z",GO)}</g>'
-# the fruit of the tree: where each hangs, its picture and its own color. ui/TreePlace.kt has the same spots
+# the fruit of the tree: where each hangs, its picture and its own color. ui/Spots.kt is written from this
 FRUIT=[('masjid',118,132,'#2B8C86'),('dhikr',272,132,'#7D4B8E'),('morning',62,244,'#D0802A'),('evening',195,222,'#A8482C'),('sleep',328,244,'#3A3F86'),('waking',62,362,'#4C86B8'),('pin',195,340,'#6B57B0'),('meal',328,362,'#D9652F'),('salawat',128,456,'#C2963E'),('duas',262,456,'#2F7A6B')]
 tre=''.join(c_(x,y,r,c) for x,y,r,c in [(195,300,176,'#3F7A55'),(66,340,116,'#3F7A55'),(324,340,116,'#3F7A55'),(110,220,110,'#4F8F6B'),(280,220,110,'#4F8F6B'),(195,190,120,'#5B9E76'),(195,420,140,'#4F8F6B')])
 tre=f'<rect x="0" y="0" width="390" height="764" fill="#CFE8D4"/>'+p_('M160,764C176,690 176,600 170,480H220C214,600 214,690 236,764Z','#6B4630')+p_('M172,560C130,540 110,510 96,470M216,560C262,540 280,510 296,470','none','#6B4630',16)+tre+p_('M0,690C110,660 280,670 390,694V764H0Z','#7DB36F')
@@ -151,6 +151,8 @@ for n,(s,c) in PLACES.items(): vector('place_'+n,s,390,764)
 k='package com.samisalah.zawiya.ui\n\nimport com.samisalah.zawiya.R\n\n/** Every picture in the app and the color it stands on. Made by tools/pics.py, so change them there. */\nenum class Pic(val id: String, val res: Int, val color: Int) {\n'
 k+=',\n'.join(f'    {n.upper()}("{n}", R.drawable.pic_{n}, {argb(c).replace("#","0x")}.toInt())' for n,(c,s) in PIC.items())+';\n\n    companion object { fun of(id: String): Pic? = entries.firstOrNull { it.id == id } }\n}\n'
 open(os.path.join(ROOT,'app/src/main/kotlin/com/samisalah/zawiya/ui/Pic.kt'),'w',encoding='utf8',newline='\n').write(k)
+spots=', '.join(f'"{n}" to ({x} to {y})' for n,x,y,c in FRUIT)
+open(os.path.join(ROOT,'app/src/main/kotlin/com/samisalah/zawiya/ui/Spots.kt'),'w',encoding='utf8',newline='\n').write('package com.samisalah.zawiya.ui\n\n/** Where each fruit hangs on the tree, in the 390 by 764 it is drawn in. Made by tools/pics.py, so change them there. */\ninternal val FRUIT: Map<String, Pair<Int, Int>> = mapOf('+spots+')\n')
 print(len(PIC),'pictures,',len(PLACES),'places')
 if '--look' in sys.argv:
     os.makedirs(os.path.join(ROOT,'build'),exist_ok=True); s=''

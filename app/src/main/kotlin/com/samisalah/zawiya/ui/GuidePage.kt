@@ -5,6 +5,7 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Fade
 import com.samisalah.zawiya.core.Guide
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Run
 import com.samisalah.zawiya.core.Slot
@@ -21,10 +22,12 @@ internal fun guideRow(a: MainActivity): View = a.item("Learn to pray", "Wudu and
 /** The guide's pages: `guide`, and `guide first`, `guide wudu`, `guide pray` or `guide pray maghrib`. */
 internal class GuidePage(private val a: MainActivity) {
     private val ink: Ink get() = Night
+    private val steps = GuideSteps(a)
 
     fun room(what: String): Boolean {
         if (what.isEmpty()) { list(); return true }
         val part = what.split(' ')
+        if (part[0] == "steps") { steps.draw(part.getOrNull(1) ?: return false); return true }
         val named = part.getOrNull(1)?.let { n -> Prayer.entries.firstOrNull { it.id == n } ?: return false }
         val now = App.now()
         // the prayer whose time it is, or the next one once that time is over
@@ -45,6 +48,7 @@ internal class GuidePage(private val a: MainActivity) {
         a.head(if (part[0] == "first") "Your first day" else "The prayer guide")
         a.cover(GuideView(a, run, slot, object : GuideView.Host {
             override fun leave() { Walk.page = null; a.cover(null); a.back() }
+            override val colors = Skin.of(Hours.FOUNTAIN)
             override fun touched() = Walk.touch()
             override fun open(room: String) { Walk.page = null; a.cover(null); a.back(); a.open(room) }
         }))
@@ -55,20 +59,11 @@ internal class GuidePage(private val a: MainActivity) {
         val p = App.prefs
         head("The prayer guide", "Wudu and the prayer, one step at a time. Stand the phone in front of you.")
         page.put(small("No scholar has read this yet.", ink), 8)
-        page.put(card(ink) {
-            pad(dp(18), dp(4), dp(18), dp(4))
-            put(item("Your first day", "Short cards to start with", ink) { open("guide first") }); put(rule(ink), 0, FILL, dp(1))
-            put(item("How to make wudu", "Washing before you pray", ink) { open("guide wudu") }); put(rule(ink), 0, FILL, dp(1))
-            put(item("Walk me through a prayer", "The one whose time it is", ink) { open("guide pray") })
-        }, 16)
+        page.put(picRow(Pic.BOOKS, "Your first day", "Short cards to start with") { open("guide first") }, 16)
+        page.put(picRow(Pic.DROP, "How to make wudu", "Washing before you pray") { open("guide " + "steps wudu") }, 10)
+        page.put(picRow(Pic.RUG, "Walk me through a prayer", "The one whose time it is") { open("guide pray") }, 10)
         section("Any of the five")
-        page.put(card(ink) {
-            pad(dp(18), dp(4), dp(18), dp(4))
-            Prayer.entries.forEachIndexed { i, x ->
-                if (i > 0) put(rule(ink), 0, FILL, dp(1))
-                put(item(x.label, t("{0} rakat", Guide.rakat(x, Engine.travelling)), ink) { open("guide pray ${x.id}") })
-            }
-        }, 10)
+        page.cards(2, Prayer.entries.map { x -> Card(x.label, Pic.RUG, t("{0} rakat", Guide.rakat(x, Engine.travelling))) { open("guide steps ${x.id}") } }, 10)
         section("The person in the pictures")
         page.put(pills(listOf("man", "woman"), p.guideWho.ifEmpty { "man" }, { if (it == "man") "A man" else "A woman" }) { p.guideWho = it; draw(true) }, 10)
         page.put(switch("Show which rakah it is", null, p.guideRakah) { p.guideRakah = it }, 16)

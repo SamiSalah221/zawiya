@@ -45,10 +45,7 @@ internal class KhutbahPage(private val a: MainActivity) {
         val p = App.prefs; val all = p.khutbahs.sortedByDescending { it.friday }; val f = Khutbah.friday(today)
         head("What stayed with you", "One line from each khutbah. Midweek it comes back once, in your own words.")
         if (all.none { it.friday == f }) page.put(button(t("Write one for {0}", Say.long(f)), ink, all.isEmpty()) { write(f) }, 22)
-        if (all.isNotEmpty()) page.put(card(ink) {
-            pad(dp(18), dp(4), dp(18), dp(4))
-            all.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.text, if (x.friday.year == today.year) Say.long(x.friday) else Say.full(x.friday), ink) { write(x.friday) }) }
-        }, 16)
+        all.forEachIndexed { i, x -> page.put(picRow(Pic.MINBAR, x.text, if (x.friday.year == today.year) Say.long(x.friday) else Say.full(x.friday)) { write(x.friday) }, if (i == 0) 16 else 8) }
         page.put(switch("Remind me midweek", "One quiet notification on Tuesday evening. Your words aren’t in it", p.khutbahTell) { on -> turn("khutbah", on) { p.khutbahTell = on; if (on) told(); Beat.schedule(this) } }, 20)
         page.put(small(if (p.fridayOn) "It asks on your day after Jumu’ah, and never twice in a week." else "It isn’t asking now, because Friday extras are off under Add-ons.", ink), 10)
     }

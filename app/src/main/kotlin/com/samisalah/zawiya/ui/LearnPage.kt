@@ -88,15 +88,11 @@ internal class LearnPage(private val a: MainActivity) {
                 put(link("Say what you have, from the start", ink) { open("learn sofar ${last.surah}") }, 8, WRAP)
         }, 18)
         section("Your surahs", "One is enough to pray with. Take your time.")
-        page.put(card(ink) {
-            pad(dp(18), dp(4), dp(18), dp(4))
-            Surahs.all.forEachIndexed { i, s ->
-                if (i > 0) put(rule(ink), 0, FILL, dp(1))
+        Surahs.all.forEachIndexed { i, s ->
                 val have = s.verses.count { it.id in m }
                 val where = if (have == s.verses.size) t("Learned") else if (have == 0) t(s.means) else t("{0} of {1} lines", have, s.verses.size)
-                put(item(t(s.name), where, ink, null, if (have == s.verses.size) icon(com.samisalah.zawiya.R.drawable.ic_check, ink.gold, 22) else null) { open("learn surah ${s.n}") })
-            }
-        }, 12)
+                page.put(picRow(Pic.QURAN, t(s.name), where, end = if (have == s.verses.size) doneBadge() else null) { open("learn surah ${s.n}") }, if (i == 0) 12 else 8)
+        }
         section("Longer surahs", "Read and learn those in your own Quran app.")
         page.put(button("Open your Quran app", ink, false) {
             val i = Apps.intent(a, Apps.Tool.QURAN)

@@ -3151,9 +3151,6 @@ Más: {0}
 {0}. Press and hold for three seconds.
 {0}. Mantén pulsado tres segundos.
 
-Your corner
-Tu rincón
-
 Now: {0}. {1}
 Ahora: {0}. {1}
 
@@ -3228,9 +3225,6 @@ Qibla
 
 Point the phone and turn
 Apunta con el teléfono y gira
-
-Prayer times and your masjid
-Horarios de oración y tu mezquita
 
 Make ups
 Por recuperar
@@ -10321,3 +10315,77 @@ Fajr, {0}
 Fajr isn’t marked yet
 Fajr aún sin marcar
 
+Prayed at the masjid
+Rezada en la mezquita
+
+At no set time
+Sin hora fija
+
+The day’s prayers
+Las oraciones del día
+
+Your nights
+Tus noches
+
+A star for each day
+Una estrella por cada día
+
+Tap a step to see it done.
+Toca un paso para ver cómo se hace.
+
+Lit
+Encendido
+
+Light it
+Encender
+
+Pull something off the shelf
+Toma algo del estante
+
+Pick one
+Elige una
+
+All of them on one page
+Todos en una sola página
+
+{0} steps
+{0} pasos
+
+Pray
+Rezar
+
+Every motion
+Cada movimiento
+
+With the voice
+Con la recitación
+
+Walk through a door
+Entra por una puerta
+
+Iqamah {0}
+Iqamah {0}
+
+To make up
+Por recuperar
+
+Adhan sound
+Sonido del adhan
+
+Test it here
+Pruébalo aquí
+
+Days off
+Días libres
+
+I read a page
+Leí una página
+
+Short surahs
+Suras cortas
+
+Page
+Página
+
+Your last two weeks
+Tus últimas dos semanas

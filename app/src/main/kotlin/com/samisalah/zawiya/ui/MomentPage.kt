@@ -37,6 +37,6 @@ internal class MomentPage(private val a: MainActivity) {
     /** All of them, in the order they come around. */
     fun all(): Unit = with(a) {
         head("Dhikr through the day", "The ones that come around, each with its source. None of them is tied to a time or a place.")
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); HeartTexts.all.forEachIndexed { i, y -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(y.name, if (Say.meaning(y.en)) y.en else y.ar, ink) { open("dhikr ${y.id}") }) } }, 20)
+        HeartTexts.all.forEachIndexed { i, y -> page.put(picRow(Pic.DHIKR, y.name, if (Say.meaning(y.en)) y.en else y.ar) { open("dhikr ${y.id}") }, if (i == 0) 20 else 8) }
     }
 }

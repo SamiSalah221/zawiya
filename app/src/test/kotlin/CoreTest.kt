@@ -400,6 +400,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     taskPicRules()
     motionRules()
     archRules()
+    backRules()
 
     println("$n checks passed")
 }

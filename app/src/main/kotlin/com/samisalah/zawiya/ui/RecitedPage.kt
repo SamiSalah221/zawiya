@@ -43,10 +43,7 @@ internal class RecitedPage(private val a: MainActivity) {
 
     private fun all(): Unit = with(a) {
         head("What he recited", "By prayer and by time, as the reports have it.")
-        page.put(card(ink) {
-            pad(dp(18), dp(4), dp(18), dp(4))
-            Recited.all.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.title, x.said, ink) { open("recited ${x.id}") }) }
-        }, 18)
+        Recited.all.forEachIndexed { i, x -> page.put(picRow(Pic.VOICE, x.title, x.said) { open("recited ${x.id}") }, if (i == 0) 18 else 8) }
         page.put(small("In the six books Zawiya searched, no report gives each day of the week its own surah.", ink), 14)
         foot("What he recited")
     }

@@ -13,6 +13,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.MIN
@@ -142,6 +143,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         Walk.up()
         val v = GuideView(context, Walk.closed!!, Walk.slot, object : GuideView.Host {
             override val keeps = true
+            override val colors = Walk.slot?.let { Skin.of(Hours.of(it.prayer.id).inside) }
             override fun leave() { Walk.leave(); redraw(); host.changed() }
             override fun prayed() { Walk.end(); redraw(); host.changed() }
             override fun touched() = Walk.touch()

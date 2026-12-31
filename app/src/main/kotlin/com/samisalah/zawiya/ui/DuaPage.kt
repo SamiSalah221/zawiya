@@ -36,20 +36,22 @@ internal class DuaPage(private val a: MainActivity) {
         a.each = { was(); if (!gone && App.now() >= x.e) { gone = true; a.draw(true) } }
     }
 
-    /** Under the doors, once there's someone on it. */
-    fun front() { if (Duas.on(App.prefs.duas, today).isNotEmpty()) page.put(a.card(ink) { pad(a.dp(18), a.dp(4), a.dp(18), a.dp(4)); put(item(46)) }, 22) }
+    /** The way in from a list of settings. */
+    fun item(size: Int): View = a.item("The dua list", said(), ink, door(size)) { a.open("duas") }.apply { tag = "duas" }
 
-    /** The way in, from anywhere. */
-    fun item(size: Int): View {
+    /** And from the adhkar. */
+    fun picItem(): View = a.picRow(Pic.DUAS, "The dua list", said(), "duas") { a.open("duas") }
+
+    private fun said(): String {
         val on = Duas.on(App.prefs.duas, today); val few = on.take(2).joinToString(", ") { it.name }
-        return a.item("The dua list", if (on.isEmpty()) "People to make dua for, between the adhan and the iqamah" else if (on.size > 2) few + t(", and {0} more", on.size - 2) else few, ink, door(size)) { a.open("duas") }.apply { tag = "duas" }
+        return if (on.isEmpty()) "People to make dua for, between the adhan and the iqamah" else if (on.size > 2) few + t(", and {0} more", on.size - 2) else few
     }
 
     fun room(): Unit = with(a) {
         val all = App.prefs.duas; val on = Duas.on(all, today); val past = Duas.past(all, today)
         head("The dua list", "The people you make dua for. They come up a few at a time between the adhan and the iqamah, on your day and on the closed phone.")
         page.put(button(if (on.isEmpty()) "Add someone" else "Add someone else", ink, on.isEmpty()) { edit(null) }, 22)
-        fun people(l: List<Dua>, sub: (Dua) -> String) = page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); l.forEachIndexed { i, x -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(x.name, sub(x), ink) { edit(x) }) } }, 14)
+        fun people(l: List<Dua>, sub: (Dua) -> String) = l.forEachIndexed { i, x -> page.put(picRow(Pic.PEOPLE, x.name, sub(x)) { edit(x) }, if (i == 0) 14 else 8) }
         if (on.isNotEmpty()) people(on) { x -> listOfNotNull(x.about.ifEmpty { null }, x.until?.let { t("until {0}", Say.short(it)) }).joinToString(", ") }
         page.put(col { saying(HeartTexts.answered, ink) }, 26); page.put(col { saying(HeartTexts.ameen, ink) }, 22)
         if (past.isNotEmpty()) { section("Past", "Their day has gone by. Tap one to bring it back."); people(past) { x -> listOfNotNull(x.about.ifEmpty { null }, Say.full(x.until!!)).joinToString(", ") } }
