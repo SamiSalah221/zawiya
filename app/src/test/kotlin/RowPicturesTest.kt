@@ -38,7 +38,7 @@ class RowPicturesTest : Phone() {
         all(v).any { it.javaClass.simpleName == "TickView" } // a tick row, whose tick is its mark
 
     /** The classes that draw a picture of their own. */
-    private val art = setOf("SkyPic", "PrayerArch", "GuideFigure", "FruitBall", "ArchDoor", "SpotView", "NightsView")
+    private val art = setOf("PicArt", "PicTile", "SkyPic", "PrayerArch", "GuideFigure", "FruitBall", "ArchDoor", "SpotView", "NightsView")
 
     /** Things of one kind, which share their picture on that page. */
     private val alike = setOf("masjid" to Pic.MASJID, "calendars" to Pic.CALENDAR, "closed" to Pic.WEB, "semester" to Pic.TERM, "try" to Pic.ADHAN, "clean" to Pic.CALENDAR,
@@ -99,7 +99,7 @@ class RowPicturesTest : Phone() {
     @Test @Config(qualifiers = SMALL) fun theWidePictureLeavesTheButtonInSight() {
         ready(); App.prefs.standOn = false
         for (room in listOf("strict", "lights", "data", "updates", "stand")) {
-            val a = main(MainActivity.APPS, room)
+            val a = main(MainActivity.APPS); a.into(room)
             val views = all(a.window.decorView)
             assertTrue("$room has no wide picture", views.any { it.javaClass.simpleName == "PicTile" && it.width == a.resources.displayMetrics.widthPixels })
             val first = views.first { it is PicRow || it is PlainButton || it is ItemRow }
