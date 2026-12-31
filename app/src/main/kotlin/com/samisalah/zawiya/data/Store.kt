@@ -34,6 +34,9 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
 
     override fun onUpgrade(db: SQLiteDatabase, old: Int, new: Int) { if (old < 2) second(db); if (old < 3) third(db) }
 
+    /** A newer Zawiya was on this phone. What it added is only columns, which this one leaves alone. */
+    override fun onDowngrade(db: SQLiteDatabase, old: Int, new: Int) = Unit
+
     /** Added in 0.3: which part of the day the phone took, how long work really takes, and what was cleared out. */
     private fun third(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE part(day TEXT NOT NULL, part INTEGER NOT NULL, secs INTEGER NOT NULL, lost INTEGER NOT NULL, PRIMARY KEY(day, part))")

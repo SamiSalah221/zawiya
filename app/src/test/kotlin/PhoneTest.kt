@@ -406,6 +406,17 @@ class PhoneTest : Phone() {
 
     // ---- keeping what was there ----
 
+    /** What the next version leaves behind: more columns on a task, and a higher number. */
+    @Test fun afterANewerOne() {
+        val c = RuntimeEnvironment.getApplication(); App.store.close(); c.deleteDatabase("zawiya.db")
+        com.samisalah.zawiya.data.Store(c).let { it.tasks(); it.close() }
+        android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(c.getDatabasePath("zawiya.db"), null).use { db ->
+            for (x in listOf("pic TEXT", "ended INTEGER", "part TEXT", "partday TEXT")) db.execSQL("ALTER TABLE task ADD COLUMN $x")
+            db.execSQL("INSERT INTO task(id, title, prio, doing, unload, part, partday, pic) VALUES('n', 'New one', 2, 0, 0, 'asr', '2026-12-31', 'call')"); db.version = 5
+        }
+        val s = com.samisalah.zawiya.data.Store(c); val x = s.tasks().single(); assertEquals("New one", x.title); s.putTask(x.copy(title = "Changed")); assertEquals("Changed", s.tasks().single().title); s.close()
+    }
+
     private fun old(version: Int, f: (android.database.sqlite.SQLiteDatabase) -> Unit): Store {
         val c = RuntimeEnvironment.getApplication(); App.store.close(); c.deleteDatabase("zawiya.db")
         android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(c.getDatabasePath("zawiya.db"), null).use { db -> f(db); db.version = version }
