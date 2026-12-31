@@ -211,7 +211,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         for ((n, i, f) in all) dock.put(context.col {
             gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(if (short) 52 else 72)
             put(context.picTile(i), 0, context.dp(52), context.dp(44))
-            if (!short) put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug() }, 3)
+            if (!short) put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug(); setPadding(context.dp(3), 0, context.dp(3), 0) }, 3)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() }
         }, 0, 0, WRAP, 1f)
     }

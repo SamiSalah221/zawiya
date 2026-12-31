@@ -11,6 +11,8 @@ private fun c(hex: Int) = 0xFF000000.toInt() or hex
 class Hour(val id: String, val skyTop: Int, val skyLow: Int, val onSky: Int, val land: Int, val dome: Int, val orb: Int, val orbX: Float, val orbY: Float,
     val band: Int, val onBand: Int, val softBand: Int, val page: Int, val edge: Int, val trim: Int, val pen: Int) {
     val inside: Palette = Hours.page(page, edge, trim)
+    /** Lies between the sky and the words on it, see through, so they read as low as the ground: the top of the sky for white words, its light for dark ones. */
+    val veil: Int = if (onSky == 0xFFFFFFFF.toInt()) (0xF2 shl 24) or (skyTop and 0xFFFFFF) else (0x99 shl 24) or (skyLow and 0xFFFFFF)
 }
 
 /** The colors of the day: one set for each prayer, and one for each place that keeps its own. */
