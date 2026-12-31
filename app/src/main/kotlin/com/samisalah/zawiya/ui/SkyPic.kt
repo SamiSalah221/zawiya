@@ -56,6 +56,7 @@ class SkyPic(c: Context, private val hour: Hour, private val horizon: Float = .7
     }
 
     private companion object {
-        val STARS = listOf(.12f to .2f, .24f to .42f, .36f to .14f, .68f to .2f, .8f to .42f, .9f to .16f, .62f to .5f)
+        // all high up: one lower down reads as a dot on the prayer's name, or sits on the dome
+        val STARS = listOf(.1f to .2f, .22f to .1f, .35f to .17f, .47f to .28f, .76f to .1f, .86f to .19f, .94f to .11f)
     }
 }
