@@ -204,10 +204,10 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
     /** The apps that open while everything else is closed. */
     private fun tools() {
         dock.removeAllViews(); dock.pad(context.dp(12), 0, context.dp(12), 0)
-        val all = Apps.dock().map { t -> Triple(t.label, t.icon) { tool(t) } }
+        val all = Apps.dock().map { t -> Triple(t.label, when (t) { Apps.Tool.QURAN -> Pic.QURAN; Apps.Tool.MAPS -> Pic.PIN; Apps.Tool.ADHKAR -> Pic.BEADS; Apps.Tool.CLOCK -> Pic.CLOCK; Apps.Tool.CALLS -> Pic.CALL }) { tool(t) } }
         for ((n, i, f) in all) dock.put(context.col {
             gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(72)
-            put(context.toolTile(i, ink), 0, context.dp(48), context.dp(44))
+            put(context.picTile(i), 0, context.dp(52), context.dp(44))
             put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug() }, 3)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() }
         }, 0, 0, WRAP, 1f)

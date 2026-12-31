@@ -6,6 +6,7 @@ import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Prayer
+import com.samisalah.zawiya.core.Rec
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Lock
 import com.samisalah.zawiya.ui.ArchHead
@@ -34,6 +35,7 @@ class ShutSkyTest : Phone() {
         val day = Engine.shape(today).slots.map { it.adhan }
         for ((i, p) in Prayer.entries.withIndex()) {
             App.prefs.startedAt = t("2026-12-29T00:00")
+            for (x in Prayer.entries) App.store.putPrayer("2026-12-29/${x.id}", Rec())
             for (before in Prayer.entries.take(i)) pray("2026-12-29/${before.id}")
             App.fixedNow = day[i] + 60_000; Engine.tripsChanged()
             first("${p.id}_$variant", p.id)

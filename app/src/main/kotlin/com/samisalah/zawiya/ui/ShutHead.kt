@@ -63,7 +63,8 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     // under a sky only the wall and the words on it are its own, for the strip
     private var look = if (sky != null) Shut(sky.skyTop, 0, 0, sky.onSky, ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, ink.accent, ink.onAccent, ink.warn)
         else if (night) Colors.SHUT_NIGHT else Colors.SHUT_DAY
-    private val scene = sky?.let { SkyPic(c, it) }
+    /** A low sun stands between the masjid and the name, so nothing is written over it. */
+    private val scene = sky?.let { SkyPic(c, it, orbX = if (word != null && it.orbY > .35f) .45f else it.orbX) }
     private var underHeight = 0
     // the rest is for setup, which stands the same arch over a page of its own
     /** Its own heights in pixels, over [bar]: with the arch, the least the arch gets, and the strip without it. */

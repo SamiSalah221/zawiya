@@ -16,7 +16,8 @@ import com.samisalah.zawiya.core.Hours
  * ground begins, and [masjid] can be left off. It turns around for Arabic, Urdu and Persian, all but the moon.
  */
 @SuppressLint("ViewConstructor")
-class SkyPic(c: Context, private val hour: Hour, private val horizon: Float = .78f, private val masjid: Boolean = true) : View(c) {
+class SkyPic(c: Context, private val hour: Hour, private val horizon: Float = .78f, private val masjid: Boolean = true,
+    /** Where the sun or the moon stands across, when something else needs its place. */ private val orbX: Float = hour.orbX) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path()
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
@@ -25,7 +26,7 @@ class SkyPic(c: Context, private val hour: Hour, private val horizon: Float = .7
         val w = width.toFloat(); val h = height.toFloat(); val dp = context.dp(1).toFloat()
         p.style = Paint.Style.FILL
         p.shader = LinearGradient(0f, 0f, 0f, h, hour.skyTop, hour.skyLow, Shader.TileMode.CLAMP); g.drawRect(0f, 0f, w, h, p); p.shader = null
-        val r = minOf(w, h) * .13f; val x = (if (RTL) 1 - hour.orbX else hour.orbX) * w; val y = hour.orbY * h
+        val r = minOf(w, h) * .13f; val x = (if (RTL) 1 - orbX else orbX) * w; val y = hour.orbY * h
         if (hour === Hours.ISHA) {
             p.color = WHITE
             val dot = (if (w < 120 * dp) 1.3f else 1.8f) * dp
