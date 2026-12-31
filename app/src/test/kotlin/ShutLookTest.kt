@@ -278,7 +278,7 @@ class ShutLookTest : Phone() {
         }
         Apps.forget()
         val v = closed()
-        press(v, "Clock")
+        press(v, com.samisalah.zawiya.core.t("Clock"))
         return Seen(v, listOf("Which one is your Clock app?", "Zawiya remembers it. You can change it under Apps.") +
             Apps.candidates(c, Apps.Tool.CLOCK).take(6).map { "tap: " + it.second } + "tap: Never mind" + exit)
     }

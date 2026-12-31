@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.Shader
 import android.view.View
 import android.view.ViewGroup
@@ -36,8 +37,8 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
 
     var stage: Stage? = null
         set(v) { field = v; invalidateSelf() }
-    /** How far the words on it go, from the side they start on. */
-    var reach: () -> Float = { bounds.width() * .5f }
+    /** How far the words on it go: from the side they start on, and down. */
+    var reach: () -> PointF = { PointF(bounds.width() * .5f, 0f) }
 
     override fun draw(g: Canvas) {
         val w = bounds.width().toFloat(); val h = bounds.height().toFloat(); val dp = context.dp(1).toFloat()
@@ -49,7 +50,9 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
             LinearGradient(0f, 0f, 0f, h, intArrayOf(hour.skyTop, hour.skyTop, if (at.top == null) hour.skyTop else hour.skyLow), floatArrayOf(0f, held, (at.ground / h).coerceIn(held + .01f, 1f)), Shader.TileMode.CLAMP)
         }
         g.drawRect(0f, 0f, w, h, p); p.shader = null
-        val low = at?.ground ?: (h * horizon)
+        val said = if (words) reach() else null
+        // the ground begins under the last line, so no word stands on the hill
+        val low = at?.ground ?: maxOf(h * horizon, minOf((said?.y ?: 0f) + 6 * dp, h - 4 * dp))
         // the room between the words and the ground, when this is a whole page
         val free = at?.top?.let { low - it }
         val r = if (free != null) minOf(46 * dp, free / 4.4f) else if (words) minOf(orbSize * dp, w * .065f) else if (orbSize > 0) orbSize * dp else minOf(w, h) * .13f
@@ -69,7 +72,7 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
         }
         if (words) {
             // as far as the longest line goes, and over the sun when a line does. Past that the sky is its own again
-            val full = minOf(reach() + 10 * dp, w); val end = full + w * .16f
+            val full = minOf(said!!.x + 10 * dp, w); val end = full + w * .16f
             p.shader = LinearGradient(if (RTL) w else 0f, 0f, if (RTL) w - end else end, 0f, intArrayOf(hour.veil, hour.veil, hour.veil and 0xFFFFFF), floatArrayOf(0f, full / end, 1f), Shader.TileMode.CLAMP)
             g.drawRect(0f, 0f, w, h, p); p.shader = null
         }
@@ -84,7 +87,7 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
             g.drawRect(cx + q * .66f, low - q * .95f, cx + q * .79f, low + q * .05f, p); p.alpha = 255
         }
         // a whole page has its ground near the bottom, so the hills are measured there and stay low
-        val hill = if (at == null) h else minOf(h, 420 * dp)
+        val hill = if (words) minOf(h, 136 * dp) else if (at == null) h else minOf(h, 420 * dp)
         p.color = hour.land
         if (at != null) p.shader = LinearGradient(0f, low, 0f, low + 56 * dp, hour.land, at.foot, Shader.TileMode.CLAMP)
         path.reset(); path.moveTo(0f, low); path.cubicTo(w * .3f, low - hill * .09f, w * .6f, low + hill * .05f, w, low - hill * .05f)
@@ -116,17 +119,18 @@ class SkyPic(c: Context, hour: Hour, horizon: Float = .78f, masjid: Boolean = tr
     override fun onDraw(g: Canvas) { art.setBounds(0, 0, width, height); art.draw(g) }
 }
 
-/** How far the longest line inside goes, from the side the reading starts on. */
-fun ViewGroup.wordsReach(): Float {
-    var far = 0f
-    fun look(v: View, left: Float) {
+/** How far the longest line inside goes, from the side the reading starts on, and how far down the last one is. */
+fun ViewGroup.wordsReach(): PointF {
+    var far = 0f; var down = 0f
+    fun look(v: View, left: Float, top: Float) {
         if (v.visibility != View.VISIBLE) return
         if (v is TextView) v.layout?.let { l ->
             val x = left + v.totalPaddingLeft
+            if (v.text.isNotEmpty()) down = maxOf(down, top + v.totalPaddingTop + l.getLineBaseline(l.lineCount - 1) + v.paint.fontMetrics.descent * .6f)
             if (v.text.isNotEmpty()) for (i in 0 until l.lineCount) far = maxOf(far, if (RTL) width - x - l.getLineLeft(i) else x + l.getLineRight(i))
         }
-        if (v is ViewGroup) for (i in 0 until v.childCount) v.getChildAt(i).let { look(it, left + it.left) }
+        if (v is ViewGroup) for (i in 0 until v.childCount) v.getChildAt(i).let { look(it, left + it.left, top + it.top) }
     }
-    look(this, 0f)
-    return far
+    look(this, 0f, 0f)
+    return PointF(far, down)
 }
