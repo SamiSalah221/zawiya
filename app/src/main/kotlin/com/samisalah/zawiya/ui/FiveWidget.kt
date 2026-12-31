@@ -40,6 +40,8 @@ class FiveWidget : AppWidgetProvider() {
         private val SKIES = listOf(R.drawable.widget_sky_fajr to R.drawable.widget_sky_fajr_on, R.drawable.widget_sky_dhuhr to R.drawable.widget_sky_dhuhr_on,
             R.drawable.widget_sky_asr to R.drawable.widget_sky_asr_on, R.drawable.widget_sky_maghrib to R.drawable.widget_sky_maghrib_on, R.drawable.widget_sky_isha to R.drawable.widget_sky_isha_on)
 
+        /** Shorter than this, in dp, an arch is squashed. */
+        private const val ARCH_LEAST = 48f
         /** Under this, in dp, an arch is small enough to be worth moving the words for. */
         private const val ARCH_SMALL = 40f
         /** Between a time and the iqamah beside it, in dp. It's the margin in five_sky_row. */
@@ -82,17 +84,18 @@ class FiveWidget : AppWidgetProvider() {
             val top = if (f.day <= 0) r.line * f.count + 6 else if (f.one) r.line * f.count + 7 else r.line * (f.day + f.count) + 11
             fun arch(under: Int) = r.h - 2 * Glance.edge(r.h) - top - r.line * f.name - 1.2f * f.time - 3 - under / dp
             val column = (r.w - 2 * Glance.PAD) / 5 - Glance.GAP
-            // several khutbahs can make every arch smaller. Then the first one stands there, with how many more there are
+            // several khutbahs can squash the arches. Then the one ahead stands there, with how many come after it
             val i = g.lines.indexOfFirst { it.slot.jumuah && it.with == null && it.slot.iqamahs.size > 1 }
             if (i >= 0 && words[i].isNotEmpty()) {
-                val l = g.lines[i]
-                val first = g.iqamah(Glance.Line(l.slot.copy(iqamahs = l.slot.iqamahs.take(1)), l.state, l.prayed, l.with), if (f.khutbah == 2) 1 else f.khutbah, "\n")
+                val l = g.lines[i]; val all = l.slot.iqamahs
+                val n = all.indexOfFirst { it > g.at }.let { if (it < 0) all.lastIndex else it }
+                val one = g.iqamah(Glance.Line(l.slot.copy(iqamahs = listOf(all[n])), l.state, l.prayed, l.with), if (f.khutbah == 2) 1 else f.khutbah, "\n")
                 // the arch is as tall as its room, unless its column is too narrow for that
                 fun drawn(high: Int) = minOf(arch(high), column * 92 / 58)
                 val others = words.indices.filter { it != i }.maxOf { high(words[it]) }
-                if (f.khutbah == 2 || drawn(maxOf(others, high(words[i]))) < drawn(maxOf(others, high(first))) - 1) {
-                    val more = "+${l.slot.iqamahs.size - 1}"
-                    words[i] = listOf("$first $more", "$first$more").firstOrNull { s -> s.split('\n').all { paint.measureText(it) <= column * dp } } ?: "$first\n$more"
+                if (f.khutbah == 2 || drawn(maxOf(others, high(words[i]))) < minOf(ARCH_LEAST, drawn(maxOf(others, high(one)))) - 1) {
+                    val more = if (n < all.lastIndex) "+${all.lastIndex - n}" else ""
+                    words[i] = if (more.isEmpty()) one else listOf("$one $more", "$one$more").firstOrNull { s -> s.split('\n').all { paint.measureText(it) <= column * dp } } ?: "$one\n$more"
                 }
             }
             val high = words.maxOf(::high)

@@ -122,11 +122,21 @@ class WidgetTest : Phone() {
             // one prayer with no iqamah among four that have one
             each("no_iqamah_${l.id}", { without(Glances.now()!!, Prayer.MAGHRIB) }) { _, _ -> }
         }
-        // Friday last, since it starts the day over. Its khutbahs don't make the arches any smaller, where there's more than a line to spare
+        // Friday last, since it starts the day over. Where there's height to spare, its khutbahs don't squash the arches
         App.prefs.startedAt = t("2027-01-01T00:00")
         for (l in langs) {
             App.app.speak(l); Engine.timesChanged()
-            at("2027-01-01T12:45"); each("friday_three_${l.id}", { Glances.now()!! }) { size, tall -> if (size != "412x117") assertTrue("$size in ${l.id}: the arches are $tall, on a plain day ${plain["${l.id} $size"]}", tall >= plain.getValue("${l.id} $size") - 3) }
+            at("2027-01-01T12:45"); each("friday_three_${l.id}", { Glances.now()!! }) { size, tall -> if (size == "349x220") assertTrue("in ${l.id} the arches are $tall", tall >= 40 * App.app.resources.displayMetrics.density) }
+        }
+    }
+
+    /** A short widget has room for one khutbah: the one ahead and how many come after it, and at the end the last. */
+    @Test fun theKhutbahAhead() {
+        App.prefs.startedAt = t("2027-01-01T00:00")
+        fun said(time: String): List<String> { at("2027-01-01T$time"); return words(place(FiveWidget.view(App.app, listOf(SizeF(412f, 117f)), Glances.now()!!), SizeF(412f, 117f), "90_khutbah_${time.replace(":", "")}")) }
+        for ((time, ahead, after) in listOf(Triple("12:00", "12:30", "+2"), Triple("12:30", "1:30", "+1"), Triple("13:45", "2:40", ""), Triple("14:50", "2:40", ""))) {
+            val all = said(time); val it = all.single { s -> ahead in s }
+            if (after.isEmpty()) assertTrue("$time: $all", all.none { s -> "+" in s }) else assertTrue("$time: $all", after in it)
         }
     }
 
