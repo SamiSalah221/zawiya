@@ -6,7 +6,7 @@
 # 3. Replace light.CHANGE_ME below with your Govee light (add more lines for more lights)
 # 4. Restart Home Assistant
 # 5. Change CHANGE_ME_TO_SOMETHING_LONG_AND_RANDOM below. It works like a password, so make it long and keep it to yourself
-# 6. In Zawiya, open Add-ons, Lights, and paste:
+# 6. In the app, open Zawiya, Prayers, Lights, and paste:
 #    http://YOUR_HOME_ASSISTANT_IP:8123/api/webhook/CHANGE_ME_TO_SOMETHING_LONG_AND_RANDOM
 
 light:

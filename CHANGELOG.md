@@ -1,5 +1,32 @@
 # What changed
 
+## 0.7.0, December 31, 2026
+
+Zawiya had grown to about fifty pages, and people told me it was too much at once. So this version is about finding things and seeing them, not reading them. Nothing you had is gone, and when the phone closes and opens has not changed.
+
+**Your day**
+- **Five parts, one for each prayer,** each in its own color. The part you're in is open, with your tasks as pictures. The rest wait as colored strips.
+- **The week is always on top.** Tap a day to see it.
+- The whole app takes the color of the prayer whose time it is.
+
+**Finding things**
+- **Type it your own way.** Open Apps and write "stop scrolling", "bigger text" or "wash", in any of the six languages. It brings up the right page, and often the switch itself.
+- **Every choice has a picture,** on every page.
+
+**The places**
+- **Zawiya has eight arches:** Prayers, Quran, The tree, Fountain, Library, Qibla, Habits and Look back. Adhkar and what to say for how you feel are at the tree. Wudu and learning to pray are at the fountain.
+- **Wudu and the prayer are shown,** with a moving figure for each step, a man or a woman. No scholar has checked them yet, and it says so.
+- **Habits are strings of lanterns.** You light one for each day you keep. Missing a day resets nothing.
+- **Look back** goes through your day prayer by prayer.
+- **Phone** shows how long you scrolled around each prayer, next to everything else.
+
+**The rest**
+- **The closed phone** shows the sky at that prayer. The questions, the buttons and the emergency exit are the same.
+- **The plus** asks with pictures: what it is, and which prayer it goes with. Pick none and it finds an open time today.
+- **Setup** goes through a day, from Fajr to Isha, and shows you what to tap in your phone's settings.
+- **The widget** has five arches, each with its own sky.
+- The setting for a light or dark look is gone, since the colors follow the prayer now.
+
 ## 0.6.0, December 30, 2026
 
 Most of this came from watching someone set Zawiya up for the first time, and from asking what a person who is new to Islam would need. Everything you had stays. It asks you once which level fits you.

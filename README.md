@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://github.com/SamiSalah221/zawiya/releases/latest/download/Zawiya.apk"><b>Download Zawiya.apk</b></a> · <a href="GUIDE.md">Guide</a> · <a href="https://github.com/SamiSalah221/zawiya/issues/new/choose">Suggest something</a> · <a href="docs/ROADMAP.md">What's next</a></p>
 
-![The day, prayer time, picking a level, a step of the prayer guide, a short surah with its recitation, what is reported for Fajr on Friday, iqamah times, and the day in Arabic](docs/screens.png)
+![The day in five colors, the phone closed at Maghrib, the eight arches of Zawiya, where the phone took the day, a step of the prayer guide, habits as strings of lanterns, the search, and the day in Arabic](docs/screens.png)
 
 I wanted a phone that would not open anything until I had prayed. So I built that first, and then the rest of the day grew around it: the masjid, the classes, the Quran, the adhkar, the hours that go to scrolling. Prayer holds still and everything else moves around it.
 
@@ -14,8 +14,9 @@ It started as an app for one phone, mine. Now it belongs to whoever wants it.
 
 ## What it does
 
+- **Shows more than it says.** The day is in five parts, each in the color of its prayer, and every choice has a picture. If you can't find something, type it your own way and it brings up the page.
 - **Starts where you are.** New to Islam, just pray on time, prayers with sunnah and adhkar, or the full day. Pick one and the rest stays out of the way until you want it. Each part says what it does before you turn it on.
-- **Teaches the prayer.** Wudu and every motion and word, one step at a time, with the Arabic, how to say it, and what it means. It shows less as you learn. No scholar has read it yet, so go over it with someone you trust.
+- **Teaches the prayer.** Wudu and every motion and word, one step at a time, with a moving figure, the Arabic, how to say it, and what it means. It shows less as you learn. No scholar has read it yet, so go over it with someone you trust.
 - **Al-Fatihah and ten short surahs,** a line at a time, recited by Mahmoud Khalil Al-Hussary if you download it.
 - **Closes the phone at prayer time.** It asks if you are going to the masjid or praying at home. If you say masjid, it opens when you get there. If you say home, it opens when you say you prayed. If you're already at a masjid it doesn't know, say so and it opens. It can also close gently and open by itself after a while, or only remind you.
 - **Knows your masjid.** It follows the iqamah times your masjid posts and tells you when one moves. When you get there, the dua for going in comes up with a countdown, and the phone goes silent if you want it to.
@@ -42,7 +43,7 @@ After that it looks here for new versions and can put them in by itself.
 
 ## Where it stands
 
-This is early. It has a lot of checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16, and much of 0.6.0 is newer than that. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most. That goes for the prayer guide too. The Arabic, Turkish, Spanish, Urdu and Persian have not been read by a native speaker either, so expect lines that sound off, and [tell me or fix them](CONTRIBUTING.md#fix-a-translation).
+This is early. It has a lot of checks behind it, but it has only lived on one kind of phone, a Pixel on Android 16, and 0.7.0 is new even there. **No scholar has reviewed the texts yet.** Every one shows its source so you can check it yourself, and [docs/TEXTS.md](docs/TEXTS.md) keeps track of what has been reviewed and by whom. If you are a student of knowledge, that is the help I need most. That goes for the prayer guide too. The Arabic, Turkish, Spanish, Urdu and Persian have not been read by a native speaker either, so expect lines that sound off, and [tell me or fix them](CONTRIBUTING.md#fix-a-translation).
 
 It asks for strong permissions, and you should know why before you give them. [PRIVACY.md](PRIVACY.md) says what each one is for and everything the app touches, and [TERMS.md](TERMS.md) says what you can count on. The short version: no account, no server of mine, and nothing about you leaves your phone unless you connect it to something yourself.
 

@@ -12,8 +12,8 @@ android {
         applicationId = "com.samisalah.zawiya"
         minSdk = 33
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.6.0"
+        versionCode = 12
+        versionName = "0.7.0"
     }
     // Releases are signed with one fixed key, so a new version installs over the old one and nobody else's can. The key isn't in the
     // repository. Without it the APK comes out unsigned, and you can sign it with your own.

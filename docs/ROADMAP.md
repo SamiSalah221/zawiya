@@ -4,9 +4,9 @@ This changes with what people ask for. Put a 👍 on [the ideas you want](https:
 
 ## Just built, now it has to hold up
 
-[0.6.0](../CHANGELOG.md) is about people who just got here: a setup with its reasons, four levels, a guide to the prayer, short surahs with a recitation, and Farsi. Together with [0.5.0](../CHANGELOG.md) that is a lot at once, so the next versions are for what breaks. If something is off on your phone, [tell me](https://github.com/SamiSalah221/zawiya/issues/new/choose) before you tell me a new idea.
+[0.7.0](../CHANGELOG.md) is a new look for the whole app, and a search that understands plain words. [0.6.0](../CHANGELOG.md) was for people who just got here: levels, a guide to the prayer, short surahs, and Farsi. That is a lot at once, so the next versions are for what breaks. If something is off on your phone, [tell me](https://github.com/SamiSalah221/zawiya/issues/new/choose) before you tell me a new idea.
 
-- **The prayer guide** needs a scholar, or a teacher who has taught someone new. [What needs a look](TEXTS.md).
+- **The prayer guide,** with its moving figures, needs a scholar, or a teacher who has taught someone new. [What needs a look](TEXTS.md).
 - **The stand** needs its first real print. [The files are here](../stand).
 - **The languages** need someone who grew up with them to read every line.
 

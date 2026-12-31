@@ -49,7 +49,7 @@ It goes on the back of the stand, between the two thin ribs. There is 1.2 mm of 
 
 **Every phone reads in a different spot, so find yours first.** Many read near the top of their back, others closer to the middle.
 
-1. Leave the case on. In the app, go to Zawiya, Add-ons, Prayer stand, and tap Write the sticker.
+1. Leave the case on. In the app, go to Zawiya, Prayers, Prayer stand, and tap Write the sticker.
 2. Lay the back of the phone against the sticker and slide it slowly until you feel it. That writes the sticker, and it shows you the spot.
 3. Hold the sticker there and measure from the bottom edge of the phone to the middle of the sticker.
 4. The notches on the ribs are 1 cm apart. The lowest one is 7 cm above the shelf and the highest is 13 cm. Put the middle of the sticker at your number.

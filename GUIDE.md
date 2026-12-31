@@ -29,7 +29,7 @@ Now and then your day has one suggestion, with its reason. Nothing changes unles
 
 ## Learn to pray
 
-At the first level it's at the top of Zawiya. At the others it's in Add-ons. Stand the phone where you can see it, and tap when you're ready for the next step. **Why** shows the reports behind a step, and where scholars differ. When you know a part, it shows less of it.
+Zawiya, Fountain. You see every step as a picture. Tap one and it fills the screen and moves. Choose a man or a woman for the figure. Stand the phone where you can see it, and tap when you're ready for the next step. **Why** shows the reports behind a step, and where scholars differ. When you know a part, it shows less of it.
 
 No scholar has read it yet. Go over it with someone you trust, or at your masjid.
 
@@ -37,7 +37,7 @@ No scholar has read it yet. Go over it with someone you trust, or at your masjid
 
 ## Al-Fatihah and short surahs
 
-Zawiya, Quran. One line at a time, and lines you know come back so they stay.
+Zawiya, Quran, Short surahs. One line at a time, and lines you know come back so they stay.
 
 **Get the recitation** downloads Mahmoud Khalil Al-Hussary's teaching recitation from the Quran Foundation, about 8 MB. He reads slowly and leaves room to say it back. It works without internet for up to a week. In a week when you listened, it's fetched again over Wi-Fi. Otherwise it's deleted, and one tap brings it back.
 
@@ -57,12 +57,14 @@ If the prayer lock was switched off by an update, turn it back on in Settings, A
 
 | Place | What it holds |
 |---|---|
-| **Day** | Prayers, classes, tasks and the sunnahs, in the colors of the sky. Swipe the week strip or tap a day to look ahead |
-| **Zawiya** | Doorways, as many as your level needs. At the full day there are eight: Prayers, Quran, Adhkar, Habits, Library, Look back, Nights, Add-ons |
-| **Phone** | Where the phone took your day, who you texted, and what scrolling cost |
+| **Day** | Five parts, one for each prayer, each in its color. The one you're in is open, and you tap the others. The week is on top: tap a day to look ahead |
+| **Zawiya** | Arches, as many as your level needs. At the full day there are eight: Prayers, Quran, The tree, Fountain, Library, Qibla, Habits, Look back |
+| **Phone** | How long you scrolled around each prayer, next to everything else, and who you texted |
 | **Apps** | Which app is which, calendars, your masjid, suggestions, and every setting |
 
-The doorway in the middle of the bar adds anything. Swipe sideways to move between places, and swipe back to leave a room.
+The gold arch in the middle of the bar adds anything. Write its name, tap a picture for what it is, and a sun for which prayer it goes with. If you pick no sun, it finds an open time today. Swipe sideways to move between places, and swipe back to leave a room.
+
+**Can't find something?** Open Apps, tap **Find anything**, and type it the way you'd say it: "stop scrolling", "bigger text", "period". It works in all six languages.
 
 ## Tasks
 
@@ -77,7 +79,7 @@ The doorway in the middle of the bar adds anything. Swipe sideways to move betwe
 
 ## Quran
 
-Zawiya, Quran keeps your place, your pace and a finish date. **What you carry** is a map of the thirty juz. Tap one when you're working on it, and again when you know it. What you know then comes around to revise, a few pages a day, within the number of days you pick.
+Zawiya, Quran is an open book. It keeps your place, your pace and a finish date. **What you carry** is a map of the thirty juz. Tap one when you're working on it, and again when you know it. What you know then comes around to revise, a few pages a day, within the number of days you pick.
 
 ## Calendars
 
@@ -85,7 +87,7 @@ Apps, Calendars. Turn on any calendar already on your phone, or paste a link fro
 
 ## Lock-ins
 
-Zawiya, Add-ons, Lock-ins. Save where the gym is, pick your days, and either set a time or let Zawiya find one. When it's time to leave, the phone closes until you're there. **Prayer always wins:** a lock-in that would sit on a prayer moves. "Later today" moves it to the next open time, and holding "Skip it today" lets it go.
+Apps, Lock-ins. Save where the gym is, pick your days, and either set a time or let Zawiya find one. When it's time to leave, the phone closes until you're there. **Prayer always wins:** a lock-in that would sit on a prayer moves. "Later today" moves it to the next open time, and holding "Skip it today" lets it go.
 
 You can tie a class to a place too: tap it on your day, then "Close the phone until I'm there".
 
@@ -115,7 +117,7 @@ When you reach a masjid you saved around a prayer's time, the dua for going in c
 
 ## The prayer stand
 
-Zawiya, Add-ons, Prayer stand. Set your phone down when you pray. It goes dark and quiet, and when you pick it up it asks if you prayed.
+Zawiya, Prayers, Prayer stand. Set your phone down when you pray. It goes dark and quiet, and when you pick it up it asks if you prayed.
 
 It works with any spot in your home. Tap **Phone's down** on the closed screen, and that's it. With [a printed stand](stand) and a small NFC sticker in its back, setting the phone in it is enough. Write the sticker once from the same page. One stand works for everyone in the house.
 
@@ -129,7 +131,7 @@ Prayer times months ahead are worked out from the sun, so your masjid's can be a
 
 ## The dua list, and what stayed with you
 
-All three are under Zawiya, Add-ons.
+The dua list and the dhikr are at the tree, and what stayed with you is in the Library. All of it is under Zawiya.
 
 - **The dua list.** Keep the names of people who asked for your dua, always or until a date. They come up a few at a time between the adhan and the iqamah. No notification ever says a name.
 - **What stayed with you.** After Jumu'ah, your day asks for one line from the khutbah. It comes back once, on Tuesday evening.
@@ -137,7 +139,7 @@ All three are under Zawiya, Add-ons.
 
 ## Adhkar
 
-Zawiya, Adhkar. Each dhikr has its own counter, and each surah counts by itself. Tap anywhere on a card to count, and hold it to take one back. Your place is kept for the day, and the ones after salah start over with each prayer. After Fajr and Maghrib they are longer: the ten, and each of the three surahs three times.
+Zawiya, The tree. Pick one from it, or open **Adhkar** for all of them on one page. Each dhikr has its own counter, and each surah counts by itself. Tap anywhere on a card to count, and hold it to take one back. Your place is kept for the day, and the ones after salah start over with each prayer. After Fajr and Maghrib they are longer: the ten, and each of the three surahs three times.
 
 **They come up by themselves once you've prayed.** At home, that's the moment you say so. At the masjid, it's 12 minutes after iqamah: a silent notification, and the screen itself when you pick up the phone. It asks once for each prayer, never during a call, and never over your maps or your Quran at the masjid. On Friday it waits for the prayer after the khutbah. Change the minutes or turn it off under Apps, Adhan and reminders.
 
@@ -149,7 +151,7 @@ If something in a text looks wrong, open its source and tap **Something wrong he
 
 ## Days without prayer
 
-Zawiya, Add-ons, For women. Turn it on once, and then **I'm not praying these days** when they come. The phone doesn't close for prayer, there's no adhan, and nothing counts as missed or goes to make ups. Adhkar and the rest of your day stay. Turn it off when you're praying again, and the prayer whose time it is comes back. It stays on your phone.
+Apps, Days without prayer. Turn it on once, and then **I'm not praying these days** when they come. The phone doesn't close for prayer, there's no adhan, and nothing counts as missed or goes to make ups. Adhkar and the rest of your day stay. Turn it off when you're praying again, and the prayer whose time it is comes back. It stays on your phone.
 
 If it began or ended during a prayer's time, ask someone you trust whether to make that one up. Scholars differ.
 
@@ -160,7 +162,7 @@ If it began or ended during a prayer's time, ask someone you trust whether to ma
 3. **Focus,** when you closed it yourself to work on one thing.
 4. **Doom scrolling,** when you said that's what it was.
 
-How it closes for prayer is up to you, under Apps, How the phone closes:
+How it closes for prayer is up to you, under Apps, How it closes:
 
 | | What it does |
 |---|---|
@@ -192,7 +194,7 @@ The Hijri date is calculated, so a moon sighting can be a day off. Fix it under 
 
 ## What stays closed
 
-Zawiya, Add-ons, What stays closed. Reels and Shorts, any site you list, and lowering the gaze. Turning that last one off takes as long as you chose when you turned it on, and nothing about it is counted or saved.
+Apps, What stays closed. Reels and Shorts, any site you list, and lowering the gaze. Turning that last one off takes as long as you chose when you turned it on, and nothing about it is counted or saved.
 
 Reels and Shorts are found by names inside Instagram and YouTube, so an update of theirs can break it.
 
@@ -224,7 +226,7 @@ adb shell am broadcast -n com.samisalah.zawiya/.guard.RecoverReceiver
 
 ## Lights
 
-Follow the steps at the top of `home-assistant/zawiya.yaml`, then paste the webhook address in Zawiya, Add-ons, Lights. Keep that address private. The lights glow at 45 minutes left, breathe slowly from 20, get brighter in the last 8, and go back to how they were once you've prayed. The phone has to reach Home Assistant, so this works on your home Wi-Fi.
+Follow the steps at the top of `home-assistant/zawiya.yaml`, then paste the webhook address in Zawiya, Prayers, Lights. Keep that address private. The lights glow at 45 minutes left, breathe slowly from 20, get brighter in the last 8, and go back to how they were once you've prayed. The phone has to reach Home Assistant, so this works on your home Wi-Fi.
 
 ## Your data
 
