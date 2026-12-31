@@ -56,7 +56,7 @@ class BarTest : Phone() {
         val a = main(MainActivity.ZAWIYA)
         a.swipe(.8f, .2f); assertEquals(listOf(MainActivity.PHONE), a.on()); a.swipe(.2f, .8f); assertEquals(listOf(MainActivity.ZAWIYA), a.on())
         a.swipe(.6f, .45f); assertEquals("a small one does nothing", listOf(MainActivity.ZAWIYA), a.on())
-        a.into("quran"); a.swipe(.2f, .8f); assertNull("out of a room", a.top)
+        a.tap(MainActivity.ZAWIYA); a.into("quran"); a.swipe(.2f, .8f); assertNull("out of a room", a.top)
         a.tap(MainActivity.APPS); a.swipe(.8f, .2f); assertEquals("nothing past the last", listOf(MainActivity.APPS), a.on())
     }
 
