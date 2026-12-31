@@ -95,9 +95,11 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
     private fun name(width: Int, s: Float) {
         val dp = resources.displayMetrics.density
         val unit = dp * context.big
-        val wide = ways.map { it.name.paint.textSize.let { size -> it.name.paint.measureText(it.name.text.toString()) / size } }
-        val all = Home.names(width.toFloat(), wide, ways.map { it.size * minOf(1f, s / dp) * unit }, ways.map { Home.Box(it.hitX * s, it.hitW * s) }, context.dp(8).toFloat(), 18f * unit)
-        ways.forEachIndexed { i, x -> x.name.setTextSize(TypedValue.COMPLEX_UNIT_PX, all.sizes[i]); x.box = all.boxes[i] }
+        // side by side in the order the doors stand in, which isn’t the order they’re read in
+        val stand = ways.sortedBy { it.hitX }
+        val wide = stand.map { it.name.paint.textSize.let { size -> it.name.paint.measureText(it.name.text.toString()) / size } }
+        val all = Home.names(width.toFloat(), wide, stand.map { it.size * minOf(1f, s / dp) * unit }, stand.map { Home.Box(it.hitX * s, it.hitW * s) }, context.dp(8).toFloat(), 18f * unit)
+        stand.forEachIndexed { i, x -> x.name.setTextSize(TypedValue.COMPLEX_UNIT_PX, all.sizes[i]); x.box = all.boxes[i] }
     }
 
     override fun onMeasure(w: Int, h: Int) {

@@ -53,7 +53,7 @@ fun homeRules() {
     for ((what, lines) in said) for ((width, room) in listOf(412f to 620f, 412f to 560f, 360f to 476f, 390f to 600f)) {
         val (big, quiet) = lines
         val f = fit(width, room, 40f, big, quiet)
-        if (f.full) { clear(width, f, big, quiet, "$what at $width"); n++; check(f.big >= 24f && f.quiet >= 13.5f) { "never too small: $f" } }
+        if (f.full) { clear(width, f, big, quiet, "$what at $width"); n++; check(f.big >= 22f && f.quiet >= 13.5f) { "never too small: $f" } }
         if (width == 412f && room == 620f && what != "a long way of saying it") eq(f.full, true, "$what has the path on a big phone")
     }
     val short = fit(412f, 700f, 44f, listOf(line(6), line(10)), line(26)); val long = fit(412f, 700f, 44f, listOf(line(8), line(18)), line(26))

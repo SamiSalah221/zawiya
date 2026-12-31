@@ -145,7 +145,7 @@ object Home {
             val f = minOf(1f, (room - names) / (500f * s))
             if (f >= SQUEEZE) {
                 val top = 288f * s * f
-                words(width, top, big, quiet, most, mostQuiet, minOf(most, 24f * scale), minOf(mostQuiet, 13.5f * scale))?.let {
+                words(width, top, big, quiet, most, mostQuiet, minOf(most, 22f * scale), minOf(mostQuiet, 13.5f * scale))?.let {
                     return Fit(top, 212f * s * f, it.at, true, it.big, it.quiet)
                 }
             }

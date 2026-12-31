@@ -125,7 +125,7 @@ internal class FrontCards(private val a: MainActivity) {
             val friday = item == "kahf" || item == "salawat"
             // what belonged to an earlier part of the day doesn’t stand in front any more. It stays on the day page.
             // Quran reading that has passed is the pages that are left, below
-            if (item == "tilawah" && e.e <= now || !friday && item != "tilawah" && shape.band(e.s) < band) continue
+            if (item == "tilawah" && (e.e <= now || Engine.resting) || !friday && item != "tilawah" && shape.band(e.s) < band) continue
             if ((e.title == "Wind down" || e.title == "Sleep") && !p.shows("sleep")) continue
             if (e.title == "Sleep" || sunnahs.any { it.id == item }) continue
             val name = if (e.title == "Wind down") "Bedtime adhkar" else e.title
@@ -135,7 +135,7 @@ internal class FrontCards(private val a: MainActivity) {
         }
 
         val (read, goal) = Engine.pagesToday(today)
-        if (!simple && p.shows("quran") && read < goal && "tilawah" !in kept && plan.entries.none { it.item == "tilawah" && it.e > now })
+        if (!simple && !Engine.resting && p.shows("quran") && read < goal && "tilawah" !in kept && plan.entries.none { it.item == "tilawah" && it.e > now })
             card("quran", Front.Kind.DUE, "Quran", t("{0} left today", Reports.plural(goal - read, "page")), at = now, open = { a.open("quran") })
 
         // Ramadan's own, when they're near

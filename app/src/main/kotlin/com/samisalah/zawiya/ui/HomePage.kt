@@ -88,7 +88,11 @@ internal class HomePage(private val a: MainActivity) {
         val left = a.dayPage.left(at, now); val all = t("{0} in {1}", what, left); val i = all.indexOf(left)
         if (i < 0) return all
         // where the language puts the time first, it takes the first line
-        if (i == 0) return all.substring(left.length).trimStart('\u2069', ' ').let { if (it.isEmpty()) all else "$left\n$it" }
+        if (i <= 1) {
+            // and the little word that belongs to the time stays with it
+            val name = all.indexOf(what, i + left.length)
+            return if (name < 0) all else all.substring(0, name).trimEnd('\u2068', ' ') + "\n" + all.substring(name)
+        }
         val before = all.substring(0, i).trimEnd('\u2068', ' ')
         return if (before.isEmpty()) all else before + "\n" + all.substring(before.length).trimStart()
     }

@@ -13,6 +13,7 @@ import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.data.Link
 import com.samisalah.zawiya.guard.Calendars
+import com.samisalah.zawiya.guard.Calls
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.ui.Courtyard
 import com.samisalah.zawiya.ui.FrontCards
@@ -57,7 +58,8 @@ class HomeTest : Phone() {
         assertTrue("$at: ${all.size} things to tap, ${all.map { it.contentDescription ?: (it as? android.widget.TextView)?.text }}", all.size <= 6)
     }
 
-    private fun home(name: String, tall: Float = 1f): MainActivity = main().also { shot(it, "home_$name", tall); few(it, name) }
+    /** The clock jumps in these, so an adhan can look late. That was looked at already, except where the warning is what's shown. */
+    private fun home(name: String, tall: Float = 1f): MainActivity = Calls.notice(App.now()).let { Calls.seen(); main() }.also { shot(it, "home_$name", tall); few(it, name) }
 
     @Test fun theDay() {
         clear(); tasks()
@@ -114,7 +116,11 @@ class HomeTest : Phone() {
         assertNull("looking marks nothing", App.store.prayers("2026-12-29")["2026-12-29/asr"]?.doneAt)
     }
 
-    @Test @Config(fontScale = 2f) fun onVeryLargeText() { clear(); tasks(); home("large", 1.6f); home("large_window") }
+    @Test @Config(fontScale = 2f) fun onVeryLargeText() { clear(); tasks(); home("large", 1.6f); val a = home("large_window")
+        val names = listOf("My day", "Pray", "My phone").map { n -> tappable(a.scroll).first { (it as? android.widget.TextView)?.text?.toString() == n } }
+        val at = names.map { v -> IntArray(2).also { v.getLocationOnScreen(it) }[0] }
+        assertEquals("each name under its own door", at.sorted(), at)
+    }
     @Test @Config(qualifiers = "w360dp-h740dp-xhdpi") fun onASmallPhone() { clear(); tasks(); home("small") }
 
     @Test fun inOtherLanguages() {
