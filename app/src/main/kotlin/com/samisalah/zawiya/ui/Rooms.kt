@@ -24,7 +24,7 @@ internal class Rooms(private val a: MainActivity) {
         when (name) {
             "shelves" -> shelves(); "tree" -> tree(); "fountain" -> fountain()
             "usage" -> { a.wayOut(); phone.draw() }
-            "whole" -> { a.wayOut(); a.dayPage.draw() }
+            "whole" -> { a.wayOut(inset = 14); a.dayPage.draw() }
             else -> return false
         }
         return true

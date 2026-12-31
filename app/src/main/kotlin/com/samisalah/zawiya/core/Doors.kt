@@ -13,7 +13,7 @@ object Doors {
         fun phone(id: String, name: String, feature: String? = null) = add(Room(id, Door.PHONE, name, feature))
         fun apps(id: String, name: String, feature: String? = null) = add(Room(id, Door.APPS, name, feature))
 
-        day("whole", "See the whole day"); day("clean", "Clean out")
+        day("whole", "See the whole day")
 
         zawiya("prayers", "Prayers", "log"); zawiya("qibla", "Qibla", "qibla"); zawiya("times", "Prayer times", "times")
         zawiya("makeups", "Make ups", "makeups"); zawiya("quran", "Quran", "quran"); zawiya("revise", "What you carry", "hifz")
@@ -33,7 +33,7 @@ object Doors {
         // its switches are nearly all about worship
         apps("addons", "Add-ons")
         apps("calendars", "Calendars", "calendars"); apps("semester", "Your semester", "semester"); apps("lock-ins", "Lock-ins", "lockins")
-        apps("day", "Your day"); apps("learned", "What it learned", "learned")
+        apps("day", "Your day"); apps("clean", "Clean out"); apps("learned", "What it learned", "learned")
         apps("try", "Test the adhan and the lock", "try")
         apps("language", "Language", "language"); apps("reading", "Reading size", "reading"); apps("updates", "Updates", "updates")
         apps("data", "Your data", "data"); apps("setup", "Set up", "setup"); apps("suggest", "Suggestions", "feedback")
