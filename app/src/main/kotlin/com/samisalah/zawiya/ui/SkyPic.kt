@@ -45,6 +45,11 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
             LinearGradient(0f, 0f, 0f, h, intArrayOf(hour.skyTop, hour.skyTop, if (at.top == null) hour.skyTop else hour.skyLow), floatArrayOf(0f, held, (at.ground / h).coerceIn(held + .01f, 1f)), Shader.TileMode.CLAMP)
         }
         g.drawRect(0f, 0f, w, h, p); p.shader = null
+        if (words) {
+            // it fades out before the sun, which keeps its own sky
+            p.shader = LinearGradient(if (RTL) w else 0f, 0f, if (RTL) w * .28f else w * .72f, 0f, intArrayOf(hour.veil, hour.veil, hour.veil and 0xFFFFFF), floatArrayOf(0f, .58f, 1f), Shader.TileMode.CLAMP)
+            g.drawRect(0f, 0f, w, h, p); p.shader = null
+        }
         val low = at?.ground ?: (h * horizon)
         // the room between the words and the ground, when this is a whole page
         val free = at?.top?.let { low - it }
@@ -66,12 +71,12 @@ class SkyArt(private val context: Context, private val hour: Hour, private val h
         g.save(); if (RTL) g.scale(-1f, 1f, w / 2, 0f)
         if (masjid && scene) {
             val q = minOf(w * .3f, if (free == null) h * (if (words) .5f else .62f) else free * .9f); val cx = w * .2f
-            p.color = hour.dome
+            p.color = hour.dome; if (words) p.alpha = 0x66
             path.reset(); path.moveTo(cx - q / 2, low + 2 * dp); path.lineTo(cx - q / 2, low - q * .18f)
             path.cubicTo(cx - q / 2, low - q * .5f, cx - q * .12f, low - q * .55f, cx, low - q * .85f)
             path.cubicTo(cx + q * .12f, low - q * .55f, cx + q / 2, low - q * .5f, cx + q / 2, low - q * .18f)
             path.lineTo(cx + q / 2, low + 2 * dp); path.close(); g.drawPath(path, p)
-            g.drawRect(cx + q * .66f, low - q * .95f, cx + q * .79f, low + q * .05f, p)
+            g.drawRect(cx + q * .66f, low - q * .95f, cx + q * .79f, low + q * .05f, p); p.alpha = 255
         }
         // a whole page has its ground near the bottom, so the hills are measured there and stay low
         val hill = if (at == null) h else minOf(h, 420 * dp)

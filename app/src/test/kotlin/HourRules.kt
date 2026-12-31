@@ -19,6 +19,13 @@ fun hourRules() {
         read(h.onBand, h.band, 4.5, "${h.id}, its name on its part"); read(h.softBand, h.band, 4.5, "${h.id}, the quiet line on its part")
         read(h.onSky, h.skyTop, 4.5, "${h.id}, words at the top of its sky")
     }
+    // the words on an open sky go all the way down to the ground, with the masjid behind some of them
+    for (h in Hours.all) for (down in 0..80 step 5) {
+        fun at(s: Int) = Math.round((h.skyTop shr s and 255) * (1 - down / 100f) + (h.skyLow shr s and 255) * down / 100f)
+        val sky = Colors.over(h.veil, (0xFF shl 24) or (at(16) shl 16) or (at(8) shl 8) or at(0))
+        read(h.onSky, sky, 4.5, "${h.id}, words $down hundredths down its sky")
+        read(h.onSky, Colors.over(0x66000000 or (h.dome and 0xFFFFFF), sky), 4.5, "${h.id}, words on the masjid, $down down")
+    }
     // the prayer's name is written low in its sky and over the ground
     for (h in Hours.all) { read(h.pen, h.skyLow, 4.0, "${h.id}, its name low in the sky"); read(h.pen, h.land, 4.0, "${h.id}, its name over the ground") }
     page("phone", Hours.PHONE); page("library", Hours.LIBRARY); page("tree", Hours.TREE); page("fountain", Hours.FOUNTAIN); page("quran", Hours.QURAN); page("look back", Hours.BACK)
