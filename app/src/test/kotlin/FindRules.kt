@@ -132,6 +132,9 @@ fun findRules(assets: File) {
     eq(Find.plain("کتاب ی"), Find.plain("كتاب ي"), "Persian and Arabic kaf and ya are one")
     eq(Find.plain("Jumu’ah ŞÜKÜR İkindi ablución"), "jumuah sukur ikindi ablucion", "capitals, apostrophes and accents")
 
+    val few = Levels.shown(Stage.NEW, emptySet())
+    for (q in listOf("prayer", "adhkar", "day", "phone", "masjid")) { n++; check(Find.find(q, few).drop(1).map { it.hidden }.zipWithNext().none { (x, y) -> x && !y }) { "$q: what the level leaves out comes last" } }
+
     val typed = mapOf(
         Lang.AR to listOf("وُضوء" to "wudu", "الأذان" to "adhan", "اذان" to "adhan", "القبلة" to "qibla", "القبله" to "qibla", "الحيض" to "rest", "المسجد" to "masjid", "اللغة" to "language", "تكبير الخط" to "reading", "كيف أصلي" to "guide"),
         Lang.TR to listOf("abdest" to "wudu", "ezan sesi" to "adhan", "KIBLE" to "qibla", "kible" to "qibla", "adet" to "rest", "cami" to "masjid", "dil" to "language", "yazı büyüt" to "reading", "namaz nasıl kılınır" to "guide"),

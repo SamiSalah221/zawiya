@@ -79,7 +79,7 @@ internal class FindPage(private val a: MainActivity) {
         val f = EditText(this).apply {
             // no saved state, no autofill, and the keyboard is asked not to learn from it
             isSaveEnabled = false; importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
-            setText(typed); setSelection(cursor.coerceIn(0, typed.length)); hint = tr("Find or add anything")
+            setText(typed); setSelection(cursor.coerceIn(0, typed.length)); hint = tr("Find or add")
             textSize = 17f; typeface = TEXT; isSingleLine = true; background = null; setPadding(0, dp(14), 0, dp(14))
             setTextColor(ink.text); setHintTextColor(ink.soft); textCursorDrawable = textCursorDrawable?.mutate()?.apply { setTint(ink.accent) }
             inputType = InputType.TYPE_CLASS_TEXT

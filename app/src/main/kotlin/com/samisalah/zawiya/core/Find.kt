@@ -222,6 +222,8 @@ object Find {
         val full = only.ifEmpty { scored.filter { it.found == asked.size || it.said > 0 } }
         return full.ifEmpty { scored.filter { it.found > 0 } }.sortedWith(compareByDescending<Scored> { it.said }.thenByDescending { it.sum })
             .map { it.hit.copy(hidden = hidden(it.hit, shown)) }
+            // the best one stays first whatever it is, and after it comes what they already have
+            .let { l -> l.take(1) + l.drop(1).sortedBy { it.hidden } }
     }
 
     /** What the empty box offers to try: the thing each leads to, and the English. Other languages have theirs in assets/find. */
