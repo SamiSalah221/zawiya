@@ -106,7 +106,7 @@ class MainActivity : Activity() {
             addView(scroll, FrameLayout.LayoutParams(FILL, FILL))
             addView(bar, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
         }
-        sheets = Sheets(this, frame).apply { onChange = { catchBack() } }
+        sheets = Sheets(this, frame).apply { onChange = { catchBack(); icons() } }
         frame.setOnApplyWindowInsetsListener { _, i ->
             val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); val k = i.getInsets(WindowInsets.Type.ime()).bottom
             // with the keyboard up, everything sits above it and the bar steps aside
@@ -161,8 +161,13 @@ class MainActivity : Activity() {
     private fun paint() {
         Skin.now = if (setup.up || cover != null) Skin.OLD else inside
         frame.setBackgroundColor(ink.bg); bar.paint()
-        val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(if (ink === Skin.LIGHT) both else 0, both)
+        icons()
+    }
+
+    /** The system’s icons, dark on a light page. Behind a sheet the top of the screen is dimmed, so there they go light. */
+    private fun icons() {
+        val top = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS; val low = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS; val light = ink === Skin.LIGHT
+        window.insetsController?.setSystemBarsAppearance((if (light && !sheets.showing) top else 0) or (if (light) low else 0), top or low)
     }
 
     // ---- moving around ----
@@ -217,7 +222,9 @@ class MainActivity : Activity() {
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
         cover(null)
-        inside = Skin.inside(); paint()
+        // a sheet left open over sunset keeps its colors until it closes, since its rows are filled in with whatever the page has
+        if (!sheets.showing) inside = Skin.inside()
+        paint()
         val shows = App.prefs::shows
         if (tab == PHONE && !shows("report")) tab = DAY
         bar.only(if (shows("report")) emptySet() else setOf(PHONE), listOf("tasks", "lockins", "focus", "habits", "duas").any(shows))

@@ -36,6 +36,13 @@ class LookTest : Phone() {
         App.prefs.look = "dark"; assertEquals(true, Skin.dark(sunrise + 60_000))
     }
 
+    /** Someone opens a form, prays Maghrib and comes back to it. Its rows are filled in again with the colors it opened in. */
+    @Test fun aSheetLeftOpenOverSunset() {
+        App.prefs.look = "light"; val a = main(); a.press("Add"); settle(); assertEquals(true, a.sheets.showing)
+        App.prefs.look = "dark"; a.draw(); assertSame("still the light one", Skin.LIGHT, a.ink)
+        a.back(); settle(); a.draw(); assertSame("and once it closes, the dark", Skin.DARK, a.ink)
+    }
+
     private fun walk(look: String) {
         App.prefs.look = look
         App.store.putTask(Task("t1", "Return the library books", null, null, 2, made = App.now()))
