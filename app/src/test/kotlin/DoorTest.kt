@@ -93,6 +93,16 @@ class DoorTest : Phone() {
         a.goDoor(Door.PRAY); settle(); assertFalse("shut again from home", a.shows("What he recited"))
     }
 
+    @Test fun withTwoDoors() {
+        p.level = 1
+        val a = door(Door.PHONE); a.press("More, when you want it"); a.press("My day, for tasks"); assertEquals(Door.DAY, a.door)
+        a.back(); settle(); assertEquals("back where it came from", Door.PHONE, a.door); a.back(); settle(); assertNull(a.door)
+        a.goDoor(Door.PRAY); settle(); a.press("Times, adhan and"); a.press("Travel"); assertEquals("travel is with the prayers", "day", a.top)
+        a.back(); settle(); assertEquals(Door.PRAY, a.door)
+        p.restOn = true; Engine.setRest(true); a.goDoor(Door.PHONE); settle()
+        assertFalse("nobody beside them reads that it’s on", a.shows("Days without prayer. On"))
+    }
+
     @Test fun theLineAtTheTopOfMyPhone() {
         assertTrue("it says so when it can’t close", door(Door.PHONE).shows("The prayer lock is off"))
         locking { assertTrue("and until when it’s open", door(Door.PHONE).shows("Open until 3:11 PM")) }

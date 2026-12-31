@@ -93,4 +93,11 @@ fun dayLevelRules() {
     eq(closes(mapOf(dhuhr.key to Rec(Plan.LATER)), next = dhuhr, now = t - 4 * h, all = listOf(dhuhr, asr)), null, "joining it with the next one")
     val road = asr.copy(iqamahs = emptyList())
     eq(closes(mapOf(dhuhr.key to Rec(Plan.LATER)), next = road, all = listOf(dhuhr, road)), null, "travelling, it closes for the one joined into it, not for this one")
+
+    // and the next minute it closes for any of them
+    fun shuts(now: Long, recs: Map<String, Rec> = emptyMap(), all: List<Slot> = listOf(dhuhr, asr), style: Style = Style.FULL): Long? =
+        DayLevels.closesNext(now, all, recs, Rules(), 0L, How(style, 10, emptyMap()))?.let { (it - t) / m }
+    val prayed = dhuhr.key to Rec(doneAt = 1, how = "mosque"); val later = asr.copy(iqamahs = listOf(t + 60 * m))
+    eq(shuts(t - h, mapOf(prayed)), -20L, "the next one"); eq(shuts(t + 5 * m, mapOf(prayed, asr.key to Rec(Plan.MASJID)), listOf(dhuhr, later)), 20L, "the one that is in, when it’s time to leave")
+    eq(shuts(t - h, mapOf(dhuhr.key to Rec(Plan.LATER)), listOf(dhuhr, road)), 0L, "the one joined into it"); eq(shuts(t - h, mapOf(prayed), style = Style.REMIND), null, "only reminding")
 }

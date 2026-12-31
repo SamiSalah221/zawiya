@@ -71,7 +71,8 @@ internal class DayDoor(private val a: MainActivity) {
         }
 
         // drawn again when something on the day begins or ends
-        val turns = dayPage.plan.entries.flatMap { listOf(it.s, it.e) }.filter { it > now }.minOrNull()
+        val due = FrontCards(a).due(now)
+        val turns = (dayPage.plan.entries.flatMap { listOf(it.s, it.e) } + listOfNotNull(due?.ends, dayPage.shape.sunrise) + dayPage.shape.slots.map { it.adhan }).filter { it > now }.minOrNull()
         a.each = { if (turns != null && App.now() >= turns) a.draw(true) }
     }
 

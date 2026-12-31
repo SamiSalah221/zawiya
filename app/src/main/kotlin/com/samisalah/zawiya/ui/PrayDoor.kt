@@ -70,6 +70,7 @@ internal class PrayDoor(private val a: MainActivity) {
         fold(Door.PRAY, if (first) "Times, adhan and masjid" else "Times, adhan and extra prayers") {
             // someone with two doors has no My day, and the day of prayers with all that goes on it is here
             if (Door.DAY !in doors()) line("whole", R.drawable.ic_day, "Your prayers today", "") { open("whole") }
+            if (Door.DAY !in doors()) line("day", R.drawable.ic_moon, "Travel", "") { open("day") }
             if (resting) Behind.tiles.drop(2).filter(::there).forEach { x -> line(x, if (x == "qibla") R.drawable.ic_kaaba else R.drawable.ic_prayers, if (x == "qibla") "Qibla" else "Fountain", "") { open(x) } }
             Behind.prayFold.filter(::there).forEach { row(it) }
         }

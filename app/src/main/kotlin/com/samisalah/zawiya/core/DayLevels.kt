@@ -104,6 +104,16 @@ object DayLevels {
             .firstOrNull { at -> Closes.evaluate(at, slots, recs, rules, startedAt, how).gate.let { it.locked && it.slot?.key == next.key } }
     }
 
+    /**
+     * The next minute the phone closes for any prayer: the one that is in and still waits, one joined into the next, or the next
+     * itself. Null when nothing is going to close it.
+     */
+    fun closesNext(now: Long, slots: List<Slot>, recs: Map<String, Rec>, rules: Rules, startedAt: Long, how: How): Long? {
+        val next = slots.filter { it.adhan > now }.minByOrNull { it.adhan }; val last = slots.filter { it.adhan <= now }.maxByOrNull { it.adhan }
+        return listOfNotNull(last, next).flatMap { x -> listOfNotNull(x.opensAt(rules.leadMin), x.adhan, (recs[x.key]?.iqamah ?: x.iqamahs.firstOrNull())?.let { it - rules.leadMin * MIN }) }
+            .filter { it > now }.sorted().firstOrNull { Closes.evaluate(it, slots, recs, rules, startedAt, how).gate.locked }
+    }
+
     // ---- the one screen for whoever was here before ----
 
     /** A prayer is waiting, or it's around its adhan or its iqamah. Not a moment to ask anything. */

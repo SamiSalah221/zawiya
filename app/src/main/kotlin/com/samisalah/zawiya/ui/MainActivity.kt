@@ -66,6 +66,8 @@ class MainActivity : Activity() {
     internal var port = 0; private set
     /** The door they went through, or null on the first screen. */
     internal var door: Door? = null; private set
+    /** The door this one was opened from, when it wasn’t from the first screen. */
+    private var before: Door? = null
     /** The doors whose folded line is open. It stays open through the rooms, and closes when the door is opened from home. */
     internal val foldsOpen = HashSet<Door>()
     /** When something was last ticked behind a door. */
@@ -134,7 +136,7 @@ class MainActivity : Activity() {
         setContentView(frame)
         paint()
         if (b == null) enter(intent.getStringExtra("tab"), intent.getStringExtra("room"))
-        else { door = Door.entries.firstOrNull { it.id == b.getString("door") }; b.getStringArrayList("folds")?.forEach { id -> Door.entries.firstOrNull { it.id == id }?.let(foldsOpen::add) }; b.getStringArrayList("rooms")?.let(rooms::addAll); home.open = b.getBoolean("list") }
+        else { door = Door.entries.firstOrNull { it.id == b.getString("door") }; before = Door.entries.firstOrNull { it.id == b.getString("before") }; b.getStringArrayList("folds")?.forEach { id -> Door.entries.firstOrNull { it.id == id }?.let(foldsOpen::add) }; b.getStringArrayList("rooms")?.let(rooms::addAll); home.open = b.getBoolean("list") }
         if (b == null) { shared(intent); if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) tapped = intent.getStringExtra("prayer") }
     }
 
@@ -142,7 +144,7 @@ class MainActivity : Activity() {
     private fun enter(tab: String?, room: String?) { val way = Home.lead(tab, room); door = way.door; foldsOpen.clear(); day = null; rooms.clear(); rooms.addAll(way.rooms) }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { enter(it, i.getStringExtra("room")) }; tapped = i.getStringExtra("prayer"); shared(i) }
-    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putStringArrayList("folds", ArrayList(foldsOpen.map { it.id })); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
+    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putString("before", before?.id); o.putStringArrayList("folds", ArrayList(foldsOpen.map { it.id })); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
     override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post(::askLevel); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
@@ -215,11 +217,11 @@ class MainActivity : Activity() {
     internal fun go(t: String) { val way = Home.lead(t, null); move(way.door, way.rooms) }
 
     /** Through a door, or home with null. */
-    internal fun goDoor(d: Door?) = move(d, emptyList())
+    internal fun goDoor(d: Door?, from: Door? = null) { move(d, emptyList()); before = from }
 
     private fun move(d: Door?, with: List<String>) {
         Walk.page = null; sheets.hush()
-        door = d; foldsOpen.clear(); rooms.clear(); rooms.addAll(with); if (d != Door.DAY) home.open = false; day = null
+        door = d; before = null; foldsOpen.clear(); rooms.clear(); rooms.addAll(with); if (d != Door.DAY) home.open = false; day = null
         draw(); scroll.scrollTo(0, 0)
     }
 
@@ -236,7 +238,7 @@ class MainActivity : Activity() {
             // another day of the week goes back to today before the page closes
             top == "whole" && day != null -> { day = null; draw(); jump() }
             rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
-            door != null -> goDoor(null)
+            door != null -> goDoor(before)
             else -> finish()
         }
     }

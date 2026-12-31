@@ -193,7 +193,11 @@ internal class LevelPage(private val a: MainActivity) {
     }
 
     /** Until when the phone stays open, or nothing when it isn’t going to close. */
-    fun openUntil(now: Long): Long? = if (!p.placed) null else closesAt(now, Engine.around(now).first { it.adhan > now })
+    fun openUntil(now: Long): Long? {
+        if (!GuardService.running || Engine.resting || !p.placed) return null
+        val recs = App.store.prayers(Engine.date(now).minusDays(2).toString())
+        return DayLevels.closesNext(now, Engine.around(now), recs, p.rules, p.countFrom, Closing.how())?.takeIf { it >= p.exitUntil }
+    }
 
     /** The first lessons. */
     private fun learn(): Unit = with(a) {

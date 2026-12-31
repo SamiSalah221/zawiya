@@ -48,7 +48,7 @@ internal class MyPhoneDoor(private val a: MainActivity) {
 
         fold(Door.PHONE, if (first) "More, when you want it" else "Language, text size and more") {
             if (first) {
-                line(null, R.drawable.ic_day, "My day, for tasks and classes") { goDoor(Door.DAY) }
+                line(null, R.drawable.ic_day, "My day, for tasks and classes") { goDoor(Door.DAY, from = Door.PHONE) }
                 line(null, R.drawable.ic_adhkar, "Adhkar and extra prayers") { open("more") }
             }
             // what’s already above isn’t said twice, and More has its own row at the end
@@ -93,7 +93,8 @@ internal class MyPhoneDoor(private val a: MainActivity) {
             "closes" -> go(R.drawable.ic_lock, if (first) "How the phone closes" else "How it closes", closes.now())
             "language" -> go(R.drawable.ic_language, "Language", App.app.picked?.label ?: "")
             "reading" -> go(R.drawable.ic_adhkar, "Text size", Sizes.STEPS[p.arabicStep])
-            "rest" -> go(R.drawable.ic_moon, "Days without prayer", on(Engine.resting))
+            // whether it’s on stays off this page, which anyone beside them can read
+            "rest" -> go(R.drawable.ic_moon, "Days without prayer")
             "level" -> go(R.drawable.ic_zawiya, "Level", a.levels.now())
             "strict" -> go(R.drawable.ic_shut, "Strict mode", on(p.strict))
             "extras" -> go(R.drawable.ic_apps, "Others that may open", if (p.extras.isEmpty()) "None" else Say.number(p.extras.size))
