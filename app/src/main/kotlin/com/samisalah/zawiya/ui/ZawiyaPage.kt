@@ -146,31 +146,31 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val p = App.prefs; head("Add-ons", "Extras you can turn on or leave off. The day works without any of them.")
         if (p.shows("lockins") || p.shows("closed")) section("Places and focus", top = 26)
         rows(14,
-            "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }.apply { tag = "lock-ins" }) },
-            "closed" gives { put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") }.apply { tag = "closed" }) },
+            "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, rowTile(picFor("lock-ins"))) { open("lock-ins") }.apply { tag = "lock-ins" }) },
+            "closed" gives { put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, rowTile(picFor("closed"))) { open("closed") }.apply { tag = "closed" }) },
         )
         // at level 1 it has its own row at the top of the Zawiya page
         val guide = if (p.level != 1) arrayOf<Pair<String?, LinearLayout.() -> Unit>>("guide" gives { put(guideRow(this@with)) }) else emptyArray()
         if (guide.isNotEmpty() || listOf("sunnah", "friday", "ramadan", "wudu", "makeups", "duas", "khutbah", "dhikr").any(p::shows)) section("Worship")
         rows(14, *guide,
-            "sunnah" gives { put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { on -> flip("sunnahOn", on) }) },
-            "friday" gives { put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { on -> flip("fridayOn", on) }) },
-            "ramadan" gives { put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { on -> flip("ramadanOn", on) }) },
+            "sunnah" gives { put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn, icon = rowTile(picFor("sunnah"))) { on -> flip("sunnahOn", on) }) },
+            "friday" gives { put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn, icon = rowTile(picFor("friday"))) { on -> flip("fridayOn", on) }) },
+            "ramadan" gives { put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn, icon = rowTile(picFor("ramadan"))) { on -> flip("ramadanOn", on) }) },
             "wudu" gives {
-                put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { on -> flip("wuduOn", on) })
+                put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn, icon = rowTile(picFor("wuducheck"))) { on -> flip("wuduOn", on) })
                 if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); pad(0, 0, 0, dp(14)) })
             },
             "makeups" gives {
-                put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { on -> flip("makeUps", on) })
-                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", Say.number(Engine.owed().values.sum())), ink) { open("makeups") }.apply { tag = "makeups" })
+                put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn(), icon = rowTile(picFor("makeups"))) { on -> flip("makeUps", on) })
+                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", Say.number(Engine.owed().values.sum())), ink, rowTile(picFor("makeups"))) { open("makeups") }.apply { tag = "makeups" })
             },
             (listOf("duas", "khutbah", "dhikr").firstOrNull(p::shows) ?: "dhikr") gives { moments.worship(this) },
         )
         women()
         if (p.shows("stand") || p.shows("lights")) section("At home")
         rows(14,
-            "stand" gives { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, DoorIcon(this@with, R.drawable.ic_stand, c(7), INK, 44)) { open("stand") }.apply { tag = "stand" }) },
-            "lights" gives { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }.apply { tag = "lights" }) },
+            "stand" gives { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, rowTile(picFor("stand"))) { open("stand") }.apply { tag = "stand" }) },
+            "lights" gives { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, rowTile(picFor("lights"))) { open("lights") }.apply { tag = "lights" }) },
         )
         page.put(small("On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.", ink), 18)
     }
@@ -181,7 +181,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         section("For women")
         page.put(card(ink) {
             pad(dp(18), dp(4), dp(18), dp(4))
-            put(switch("Days without prayer", "For a period, or after birth", p.restOn) { on ->
+            put(switch("Days without prayer", "For a period, or after birth", p.restOn, icon = rowTile(picFor("rest"))) { on ->
                 // otherwise it would be a way around strict mode
                 if (on && p.strict) { s.say("Turn strict mode off first, then turn this on."); draw(true); return@switch }
                 // no panel here: nothing may stand between this and the switch under it
@@ -190,7 +190,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             if (p.restOn) {
                 if (!Engine.resting) put(small("Nothing changes until you switch on “I’m not praying these days”.", ink).apply { pad(0, 0, 0, dp(8)) })
                 put(rule(ink), 0, FILL, dp(1))
-                put(switch("I’m not praying these days", if (Engine.resting) t("Since {0}. Turn it off when you’re praying again", Say.short(Engine.date(p.restFrom))) else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting) { Engine.setRest(it); draw(true) })
+                put(switch("I’m not praying these days", if (Engine.resting) t("Since {0}. Turn it off when you’re praying again", Say.short(Engine.date(p.restFrom))) else "Nothing closes for prayer, no adhan, and nothing counts as missed", Engine.resting, icon = rowTile(Pic.PERIOD)) { Engine.setRest(it); draw(true) })
                 put(small("Adhkar, dua and the rest of your day stay as they are. If it began or ended during a prayer’s time, ask someone you trust whether to make that one up. Scholars differ. Fasts missed in Ramadan are made up, prayers aren’t. Bukhari 321, Muslim 335. This stays on your phone.", ink).apply { pad(0, dp(4), 0, dp(14)) })
             }
         }, 14)

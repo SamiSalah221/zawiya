@@ -106,7 +106,7 @@ internal class SemesterPage(private val a: MainActivity) {
         page.put(card(ink) {
             isClickable = true; isFocusable = true; foreground = press(); setOnClickListener { open(CLASS + j.course.id) }
             contentDescription = t("{0}. {1}", j.course.title, j.course.line) + ". " + j.hard.joinToString(" ") { "${it.what} ${it.whenever} ${it.how}" }
-            put(row { put(DoorIcon(a, R.drawable.ic_calendar, color(j.fit), INK, 46), 0, WRAP); put(col { put(label(j.course.title, 18f, ink.text, BOLD)); put(small(j.course.line, ink), 1) }, 14, 0, WRAP, 1f); put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20)) })
+            put(row { put(mini(Pic.TERM, 46).apply { (background as android.graphics.drawable.GradientDrawable).setStroke(dp(3), color(j.fit)) }, 0, dp(46), dp(46)); put(col { put(label(j.course.title, 18f, ink.text, BOLD)); put(small(j.course.line, ink), 1) }, 14, 0, WRAP, 1f); put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20)) })
             j.hard.take(3).forEach { finding(it, 14) }
             if (j.hard.size > 3) put(small(t("And {0} more", j.hard.size - 3), ink), 12)
         }, 12)

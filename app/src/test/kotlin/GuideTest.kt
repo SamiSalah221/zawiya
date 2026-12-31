@@ -87,9 +87,9 @@ class GuideTest : Phone() {
         pager.turnTo(0); lay(root)
     }
 
-    private fun closed(asked: Boolean = true): LockView {
+    private fun closed(asked: Boolean = true, shot: String = "guide_closed_pray"): LockView {
         App.prefs.guideAsked = asked; App.prefs.level = 1; App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:12")
-        val l = lockShot("guide_closed_pray")
+        val l = lockShot(shot)
         assertTrue(tap(l, t("Walk me through it"))); lay(l)
         return l
     }
@@ -102,7 +102,7 @@ class GuideTest : Phone() {
             val parts = listOf(Guide.WHOLE_WUDU) + Guide.prayer(Prayer.ASR).flatMap { listOf(it.part) + it.said.map { s -> s.id } }
             App.prefs.guideFade = parts.distinct().joinToString(";") { "$it,$help,0,0,-9,0,-9" }
         }
-        val l = closed(); val g = guide(l); val run = g.run
+        val l = closed(shot = "${shot}_start"); val g = guide(l); val run = g.run
         for (i in run.moves.indices) {
             val where = "${run.moves[i].step} at help $help"
             run.at = i; run.page = 0; run.why = false; g.draw(); fits(l, g, where)
@@ -128,6 +128,11 @@ class GuideTest : Phone() {
     @Test fun looks() = walkThrough(1, "guide")
     @Test fun looksInArabic() { App.app.speak(Lang.AR); walkThrough(1, "guide_ar") }
     @Test fun looksWithLess() = walkThrough(3, "guide_less")
+
+    @Test @Config(qualifiers = "w320dp-h480dp-notlong-320dpi", fontScale = 1.3f) fun theSmallestPhone() = walkThrough(1, "five_closed_small_en_13")
+    @Test @Config(qualifiers = "w320dp-h480dp-notlong-320dpi", fontScale = 2f) fun theSmallestPhoneWithTheLargestText() = walkThrough(1, "five_closed_small_en_20")
+    @Test @Config(qualifiers = "w320dp-h480dp-notlong-320dpi", fontScale = 1.3f) fun theSmallestPhoneInArabic() { App.app.speak(Lang.AR); walkThrough(1, "five_closed_small_ar_13") }
+    @Test @Config(qualifiers = "w320dp-h480dp-notlong-320dpi", fontScale = 2f) fun theSmallestPhoneInArabicWithTheLargestText() { App.app.speak(Lang.AR); walkThrough(1, "five_closed_small_ar_20") }
 
     private val done get() = App.store.prayers("2026-12-29")["2026-12-29/asr"]?.doneAt
 

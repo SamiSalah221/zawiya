@@ -111,6 +111,14 @@ PIC.update(
  bloom=('#C97A2B','<g transform="translate(50,33) rotate(0)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(45)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(90)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(135)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(180)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(225)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(270)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(315)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><circle cx="50" cy="33" r="10" fill="#FFD27A"/><path d="M50,58V70" fill="none" stroke="#5E8F4E" stroke-width="4"/>'),
 )
 
+# pages that had to share a picture with their neighbor
+PIC.update(
+ web=('#2E6E7A',c_(50,35,28,CR)+f'<ellipse cx="50" cy="35" rx="12" ry="28" fill="none" stroke="#2E6E7A" stroke-width="3.5"/>'+p_('M23,35H77M27,21H73M27,49H73','none','#2E6E7A',3.5)),
+ eye=('#3D5AA0',p_('M12,35C28,12 72,12 88,35C72,58 28,58 12,35Z',CR)+c_(50,35,13,'#3D5AA0')+c_(50,35,6,DK)+p_('M24,62L76,8','none',GO,6)),
+ shut=('#8C2F4E',ph(35,'#5A1E33')+r_(39,32,22,18,GO,3)+p_('M43,32V27A7,7 0 0 1 57,27V32','none',GO,4)),
+ fountain=('#1F6F86',p_('M22,46H78C76,58 66,64 50,64S24,58 22,46Z',CR)+r_(18,40,64,7,GO,3.5)+p_('M50,40V14M50,18C40,8 30,18 30,34M50,18C60,8 70,18 70,34','none','#BFE9FB',4.4)),
+)
+
 # what a row of an action sheet does
 PIC.update(
  edit=('#2F6FA8',p_('M28,60L33,43L66,10L80,24L47,57Z',GO)+p_('M66,10L73,3L87,17L80,24Z','#E79AA6')+p_('M28,60L33,43L47,57Z',CR)+p_('M28,60L30.5,51.5L36.5,57.5Z',DK)),

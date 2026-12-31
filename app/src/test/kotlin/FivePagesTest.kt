@@ -18,6 +18,9 @@ import com.samisalah.zawiya.ui.GuideView
 import com.samisalah.zawiya.ui.Pic
 import com.samisalah.zawiya.ui.PlaceTree
 import com.samisalah.zawiya.ui.cards
+import com.samisalah.zawiya.ui.picFor
+import com.samisalah.zawiya.core.Door
+import com.samisalah.zawiya.core.Everything
 import com.samisalah.zawiya.ui.MainActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -188,5 +191,13 @@ class FivePagesTest : Phone() {
         val a = main(MainActivity.ZAWIYA, "quran")
         a.press("I read a page"); assertEquals("1", App.prefs.quran("page"))
         a.press("Undo"); assertEquals("603", App.prefs.quran("page")); assertEquals("113:1", App.prefs.quran("pos")); assertTrue("tilawah" !in App.store.kept("2026-12-29"))
+    }
+
+    /** On the page of everything, no two things under one tab wear the same picture. */
+    @Test fun everythingHasAPictureOfItsOwn() {
+        for (d in Door.entries) {
+            val ids = Everything.groups.filter { it.door == d }.flatMap { it.ids }
+            assertEquals("$d: ${ids.groupBy(::picFor).filter { it.value.size > 1 }}", ids.size, ids.map(::picFor).distinct().size)
+        }
     }
 }

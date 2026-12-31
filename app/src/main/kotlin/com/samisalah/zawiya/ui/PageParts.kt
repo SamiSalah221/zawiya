@@ -78,6 +78,9 @@ internal fun Context.backButton(tap: () -> Unit): View = row {
     put(icon(com.samisalah.zawiya.R.drawable.ic_back, Hours.INK, 22), 0, dp(22), dp(22))
 }
 
+/** The picture on a row of settings, smaller with large letters so the words keep their room. */
+internal fun Context.rowTile(pic: Pic): View = mini(pic, if (big > 1.3f) 32 else 44)
+
 /** The mark on a card for what’s done. */
 internal fun Context.doneBadge(size: Int = 26): View = row {
     gravity = Gravity.CENTER; background = box(Hours.GOLD, 0, size / 2); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO

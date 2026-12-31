@@ -180,9 +180,9 @@ fun Context.icon(res: Int, tint: Int, size: Int = 24): View = android.widget.Ima
 }
 
 /** A setting that's on or off. */
-fun Context.switch(title: CharSequence, sub: CharSequence?, on: Boolean, ink: Ink = Night, set: (Boolean) -> Unit): View {
+fun Context.switch(title: CharSequence, sub: CharSequence?, on: Boolean, ink: Ink = Night, icon: View? = null, set: (Boolean) -> Unit): View {
     val s = SwitchView(this, on, ink)
-    return (item(title, sub, ink, null, s) { performSwitch(s, set) } as LinearLayout).apply {
+    return (item(title, sub, ink, icon, s) { performSwitch(s, set) } as LinearLayout).apply {
         accessibilityDelegate = object : View.AccessibilityDelegate() {
             override fun onInitializeAccessibilityNodeInfo(v: View, i: AccessibilityNodeInfo) { super.onInitializeAccessibilityNodeInfo(v, i); i.className = "android.widget.Switch"; i.isCheckable = true; i.isChecked = s.on }
         }

@@ -14,7 +14,7 @@ import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Walk
 
 /** The way into the guide from a list. The first time, the short cards for the first day come first. */
-internal fun guideRow(a: MainActivity): View = a.item("Learn to pray", "Wudu and the prayer, step by step", Night, DoorIcon(a, R.drawable.ic_prayers, POINTS[1].second, INK, 44)) {
+internal fun guideRow(a: MainActivity): View = a.item("Learn to pray", "Wudu and the prayer, step by step", Night, a.rowTile(picFor("guide"))) {
     a.open("guide")
     if (!App.prefs.guideFirst) a.open("guide first")
 }

@@ -15,6 +15,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Hours
+import com.samisalah.zawiya.core.Hour
 import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Everything
 import com.samisalah.zawiya.core.Find
@@ -302,30 +304,41 @@ internal class FindPage(private val a: MainActivity) {
         answer().enter?.let(::go) ?: leaveKeyboard()
     }
 
-    /** Every page and thing, under the three doors, in short groups. What the level leaves out is at the end. */
+    /** Every page and thing, under the four tabs, each tab on a band of its own, in short groups. What the level leaves out is at the end. */
     fun everything(): Unit = with(a) {
+        page.pad(0, 0, 0, dp(24))
         head("Everything Zawiya does")
+        for (i in 0 until page.childCount) (page.getChildAt(i).layoutParams as LinearLayout.LayoutParams).apply { marginStart = dp(16); marginEnd = dp(16); topMargin = dp(18) }
         val all = Find.all.associateBy { it.id }; val shown = shown()
-        fun LinearLayout.entry(h: Hit) {
-            put(col {
-                tag = "all:${h.id}"; isClickable = true; isFocusable = true; background = press(); minimumHeight = dp(56); pad(0, dp(8), 0, dp(8))
-                contentDescription = t("{0}. {1}", t(h.name), t(h.about))
-                put(label(h.name, 18f, ink.text, MEDIUM))
-                put(label(h.about, 14f, ink.soft), 1)
-                setOnClickListener { go(h.copy(hidden = Find.hidden(h, shown))) }
+        fun band(h: Hour, name: String, size: Float, top: Int, fill: LinearLayout.(Hour) -> Unit) = page.put(col {
+            setBackgroundColor(h.band); pad(dp(16), dp(14), dp(16), dp(16))
+            put(label(name, size, h.onBand, BOLD) { isAccessibilityHeading = true })
+            fill(h)
+        }, top)
+        fun LinearLayout.entry(x: Hit, h: Hour) {
+            put(row {
+                tag = "all:${x.id}"; isClickable = true; isFocusable = true; background = press(h.onBand); minimumHeight = dp(60); pad(0, dp(8), 0, dp(8))
+                contentDescription = t("{0}. {1}", t(x.name), t(x.about))
+                put(mini(picFor(x.id), 44).apply { (background as android.graphics.drawable.GradientDrawable).setStroke(dp(1), h.onBand and 0x55FFFFFF) }, 0, dp(44), dp(44))
+                put(col { put(label(x.name, 17f, h.onBand, MEDIUM)); put(label(x.about, 14f, h.onBand), 1) }, 12, 0, WRAP, 1f)
+                setOnClickListener { go(x.copy(hidden = Find.hidden(x, shown))) }
             })
         }
+        val hours = mapOf(Door.DAY to Hours.FAJR, Door.ZAWIYA to Hours.DHUHR, Door.PHONE to Hours.ASR, Door.APPS to Hours.MAGHRIB)
+        var first = true
         for (d in Door.entries) {
             val groups = Everything.groups.filter { it.door == d }.map { g -> g.name to g.ids.map(all::getValue).filter { !Find.hidden(it, shown) } }.filter { it.second.isNotEmpty() }
             if (groups.isEmpty()) continue
-            page.put(title(name(d), ink, 26f), 30)
-            for ((group, hits) in groups) { section(group, top = 18); page.put(col { hits.forEach { entry(it) } }, 4) }
+            band(hours.getValue(d), name(d), 26f, if (first) 18 else 0) { h ->
+                for ((group, hits) in groups) {
+                    put(label(group, 17f, h.onBand, BOLD) { isAccessibilityHeading = true }, 16)
+                    hits.forEach { entry(it, h) }
+                }
+            }
+            first = false
         }
         val rest = Everything.groups.flatMap { g -> g.ids.map(all::getValue) }.filter { Find.hidden(it, shown) }
-        if (rest.isNotEmpty()) {
-            page.put(title("More, when you want it", ink, 22f), 34)
-            page.put(col { rest.forEach { entry(it) } }, 8)
-        }
+        if (rest.isNotEmpty()) band(Hours.ISHA, "More, when you want it", 22f, 0) { h -> rest.forEach { entry(it, h) } }
     }
 }
 

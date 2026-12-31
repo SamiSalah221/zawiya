@@ -42,13 +42,13 @@ internal class StandPage(private val a: MainActivity) {
             page.put(small("When a prayer’s time is in, it’s for that prayer. Any other time it only rests, for reading Quran, dinner or sleep.", ink), 10)
             section("Quiet")
             if (Quiet.allowed()) page.put(small("While it rests, only calls and alarms make a sound.", ink), 6)
-            else page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Let it silence your phone", "Find Zāwiya on the next page and switch it on. Calls and alarms still ring", ink, DoorIcon(this@with, R.drawable.ic_moon, POINTS[7].second, INK, 44)) { leave(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }) }, 12)
+            else page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Let it silence your phone", "Find Zāwiya on the next page and switch it on. Calls and alarms still ring", ink, mini(Pic.MOON, 44)) { leave(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }) }, 12)
             section("The sticker", if (nfc == Stickers.Nfc.NONE) "" else "A small round NFC sticker in the back of the stand starts it by itself. It has to be written once.")
             sticker(nfc)
             section("Without a sticker"); page.put(small("Tap “Phone’s down” on the closed screen, or “Try it now” here. The rest is the same.", ink), 6)
         }
         section("Get a stand")
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Print one or get one", "The files are free, on GitHub", ink, DoorIcon(this@with, R.drawable.ic_stand, POINTS[4].second, INK, 44)) { web("${Update.HOME}/tree/main/stand") }) }, 12)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Print one or get one", "The files are free, on GitHub", ink, mini(Pic.STAND, 44)) { web("${Update.HOME}/tree/main/stand") }) }, 12)
     }
 
     private fun sticker(nfc: Stickers.Nfc): Unit = with(a) {
@@ -60,7 +60,7 @@ internal class StandPage(private val a: MainActivity) {
                 if (doing != Doing.NOTHING) { waiting(); return@with }
                 if (said.isNotEmpty()) page.put(label(said, 16f, ink.gold, MEDIUM) { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }, 14)
                 page.put(button(if (App.prefs.stands.isEmpty()) "Write the sticker" else "Write another sticker", ink, false) { begin(Doing.WRITE) }, 14)
-                if (App.prefs.stands.isNotEmpty()) page.put(item("Lock the sticker", "So nobody can write over it. This can’t be undone", ink, DoorIcon(this, R.drawable.ic_shut, POINTS[6].second, WHITE, 44)) {
+                if (App.prefs.stands.isNotEmpty()) page.put(item("Lock the sticker", "So nobody can write over it. This can’t be undone", ink, mini(Pic.LOCK, 44)) {
                     s.ask("Lock it for good?", "Nobody can write on this sticker again, not even you. It keeps working as your stand. Most people don’t need this.", "Lock it for good") { begin(Doing.LOCK) }
                 }, 8)
             }

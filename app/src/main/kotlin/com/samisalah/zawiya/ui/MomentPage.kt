@@ -22,9 +22,9 @@ internal class MomentPage(private val a: MainActivity) {
         val from = box.childCount
         fun line() { if (box.childCount > from) box.put(rule(ink), 0, FILL, dp(1)) }
         if (p.shows("duas")) { line(); box.put(duas.item(44)) }
-        if (p.shows("khutbah") && (p.fridayOn || p.khutbahs.isNotEmpty())) { line(); box.put(item("What stayed with you", "One line from each khutbah, back again midweek", ink, DoorIcon(this, R.drawable.ic_pen, POINTS[5].second, INK, 44)) { open("khutbah") }.apply { tag = "khutbah" }) }
+        if (p.shows("khutbah") && (p.fridayOn || p.khutbahs.isNotEmpty())) { line(); box.put(item("What stayed with you", "One line from each khutbah, back again midweek", ink, rowTile(picFor("khutbah"))) { open("khutbah") }.apply { tag = "khutbah" }) }
         if (!p.shows("dhikr")) return@with
-        line(); box.put(switch("Dhikr through the day", "One short dhikr at a time, without a sound. Never near a prayer or during a class", p.momentsOn) { on -> flip("momentsOn", on) })
+        line(); box.put(switch("Dhikr through the day", "One short dhikr at a time, without a sound. Never near a prayer or during a class", p.momentsOn, icon = rowTile(picFor("dhikr"))) { on -> flip("momentsOn", on) })
         if (p.momentsOn) box.put(col {
             put(small("One every", ink)); put(pills(Moments.EVERY, p.momentsEvery, { t("{0} h", it) }) { p.momentsEvery = it; Beat.schedule(this@with); draw(true) }, 6)
             put(link("See which ones", ink) { open("dhikr") }, 4, WRAP); pad(0, 0, 0, dp(8))

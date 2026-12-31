@@ -11,25 +11,35 @@ import com.samisalah.zawiya.guard.Apps
 /** The picture of where a row, a card or a found thing leads, by the name the page or the answer goes by. */
 fun picFor(id: String): Pic = when (id) {
     "qibla" -> Pic.KAABA
-    "times", "method" -> Pic.TIMES
+    "times" -> Pic.TIMES
     "iqamah" -> Pic.CLOCK
-    "masjid", "atmasjid", "at-masjid" -> Pic.MASJID
+    "masjid", "after" -> Pic.MASJID
+    "atmasjid", "at-masjid" -> Pic.PIN
     "wudu", "wuducheck" -> Pic.DROP
-    "guide", "prayers", "sunnah" -> Pic.RUG
-    "learn", "quran", "hifz", "revise", "recited" -> Pic.QURAN
+    "prayers", "sunnah" -> Pic.RUG
+    "guide" -> Pic.STEPS
+    "quran", "revise" -> Pic.QURAN
+    "learn" -> Pic.VOICE
+    "hifz" -> Pic.BAG
+    "recited" -> Pic.READ
     "makeups" -> Pic.MAKEUP
     "rest" -> Pic.MOON
     "travel" -> Pic.PLANE
-    "friday", "khutbah" -> Pic.MINBAR
-    "adhkar", "after" -> Pic.BEADS
+    "friday" -> Pic.SALAWAT
+    "khutbah" -> Pic.MINBAR
+    "adhkar" -> Pic.BEADS
     "morning" -> Pic.MORNING
     "evening" -> Pic.EVENING
-    "bedtime", "sleep" -> Pic.SLEEP
+    "bedtime" -> Pic.SLEEP
+    "sleep" -> Pic.WAKING
     "dhikr" -> Pic.DHIKR
     "duas" -> Pic.DUAS
     "hearts" -> Pic.HEART
-    "library", "shelves" -> Pic.BOOKS
-    "tasks", "whole", "add" -> Pic.WORK
+    "shelves" -> Pic.BOOKS
+    "library" -> Pic.FILE
+    "tasks" -> Pic.WORK
+    "whole" -> Pic.CALENDAR
+    "add", "more" -> Pic.PLUS
     "calendars" -> Pic.CALENDAR
     "semester" -> Pic.TERM
     "focus" -> Pic.TIMER
@@ -39,13 +49,17 @@ fun picFor(id: String): Pic = when (id) {
     "nights" -> Pic.LANTERN
     "closes" -> Pic.LOCK
     "apps", "extras" -> Pic.APPS
-    "reels", "sites", "closed" -> Pic.REELS
-    "gaze", "strict" -> Pic.SHIELD
+    "reels" -> Pic.REELS
+    "sites" -> Pic.WEB
+    "closed" -> Pic.SHUT
+    "gaze" -> Pic.EYE
+    "strict" -> Pic.SHIELD
     "ask" -> Pic.ASK
     "report", "usage" -> Pic.CALL
     "stand" -> Pic.STAND
     "adhan" -> Pic.ADHAN
-    "before", "try" -> Pic.LOUD
+    "before" -> Pic.TIMER
+    "try" -> Pic.LOUD
     "reading" -> Pic.SIZE
     "spell" -> Pic.READ
     "language" -> Pic.LANG
@@ -54,15 +68,15 @@ fun picFor(id: String): Pic = when (id) {
     "ramadan" -> Pic.LANTERN
     "data" -> Pic.SAVE
     "updates" -> Pic.UPDATE
-    "lights", "learned" -> Pic.LAMP
+    "learned" -> Pic.LAMP
+    "lights" -> Pic.HOME
     "suggest" -> Pic.PEOPLE
     "about" -> Pic.ABOUT
     "addons" -> Pic.ADDON
-    "fountain" -> Pic.DROP
+    "fountain" -> Pic.FOUNTAIN
     "yourday", "day" -> Pic.SLEEP
     "clean" -> Pic.BROOM
-    "setup" -> Pic.GEAR
-    "more" -> Pic.ADDON
+    "setup", "method" -> Pic.GEAR
     else -> Pic.ABOUT
 }
 

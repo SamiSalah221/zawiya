@@ -25,7 +25,7 @@ internal class DuaPage(private val a: MainActivity) {
     private val page get() = a.page
     private val s get() = a.sheets
     private val today: LocalDate get() = Engine.currentDay()
-    private fun door(size: Int) = DoorIcon(a, R.drawable.ic_heart, POINTS[2].second, WHITE, size)
+    private fun door(size: Int) = if (size == 44) a.rowTile(Pic.DUAS) else a.mini(Pic.DUAS, size)
 
     /** On the day, between the adhan and the iqamah. */
     fun now(box: LinearLayout, i: Ink) {

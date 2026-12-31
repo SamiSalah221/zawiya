@@ -210,24 +210,6 @@ class TickView(c: Context, private val fill: Int, private val edge: Int, private
 /** A darker edge for a pale color that would be lost on a light page, or null. */
 fun rim(color: Int, page: Int = Night.bg): Int? = if (isLight(page) && Colors.contrast(color, page) < 1.5) mix(color, Color.BLACK, .35f) else null
 
-/** An icon in a small doorway. */
-@SuppressLint("ViewConstructor")
-class DoorIcon(c: Context, icon: Int, private val fill: Int, tint: Int, private val sizeDp: Int) : View(c) {
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
-    private val d: Drawable? = c.getDrawable(icon)?.mutate()?.apply { setTint(tint) }
-    private val edge = rim(fill)
-    init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
-    override fun onMeasure(w: Int, h: Int) = context.dp(sizeDp).let { setMeasuredDimension((it * .86f).toInt(), it) }
-    override fun onDraw(g: Canvas) {
-        val w = width.toFloat(); val h = height.toFloat(); val x = w / 2; val lip = h * .055f
-        p.style = Paint.Style.FILL; p.color = mix(fill, Color.BLACK, .38f); Niche.path(path, x, h, w, h); g.drawPath(path, p)
-        p.color = mix(fill, WHITE, .3f); Niche.path(path, x - lip * .25f, h, w - lip, h - lip * .7f); g.drawPath(path, p)
-        p.color = fill; Niche.path(path, x + lip * .15f, h, w - lip * 2, h - lip * 1.9f); g.drawPath(path, p)
-        edge?.let { p.style = Paint.Style.STROKE; p.strokeWidth = context.dp(1.5f).toFloat(); p.color = it; Niche.path(path, x, h - p.strokeWidth / 2, w - p.strokeWidth, h - p.strokeWidth); g.drawPath(path, p) }
-        val k = (h * .215f).toInt(); val y = (h * .63f).toInt(); d?.setBounds(x.toInt() - k, y - k, x.toInt() + k, y + k); d?.draw(g)
-    }
-}
-
 /** The last four weeks as stars. A null day is from before he started. */
 @SuppressLint("ViewConstructor")
 class NightsView(c: Context, private val days: List<Set<Int>?>, private val cols: Int = 7) : View(c) {
