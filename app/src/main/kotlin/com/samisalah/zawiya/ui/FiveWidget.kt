@@ -99,12 +99,13 @@ class FiveWidget : AppWidgetProvider() {
                 }
             }
             val high = words.maxOf(::high)
-            // a short widget with wide columns has room beside each time, and the arches take the line that saves
+            // a short widget with wide columns has room beside each time, and the arches take the line that saves.
+            // It's one line for everyone, so of several khutbahs only the one ahead stands there when the rest don't fit
             if (f.iqamah in 1..2 && high > 0 && arch(high) < ARCH_SMALL) {
                 val bold = TextPaint(paint).apply { textSize = f.time * dp; typeface = Typeface.DEFAULT_BOLD }
                 val beside = words.mapIndexed { n, s ->
                     val l = g.lines[n]; val room = column * dp - bold.measureText(Engine.bare(l.slot.adhan)) - BESIDE * dp
-                    val ways = if (l.slot.jumuah && l.with == null && l.slot.iqamahs.size > 1) listOf(s.replace('\n', ' '), s.replace(' ', '\n')) else listOf(s)
+                    val ways = if (l.slot.jumuah && l.with == null && l.slot.iqamahs.size > 1) listOf(s.replace('\n', ' '), Engine.bare(l.slot.iqamahs.let { all -> all.firstOrNull { it > g.at } ?: all.last() })) else listOf(s)
                     ways.firstOrNull { w -> w.split('\n').all { paint.measureText(it) <= room } }
                 }
                 if (beside.all { it != null }) {

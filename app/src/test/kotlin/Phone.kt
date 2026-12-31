@@ -88,8 +88,10 @@ abstract class Phone {
     /** The lock switched on and running, as far as anything asking can tell. */
     protected fun locking(f: () -> Unit) {
         val me = GuardService::class.java.getDeclaredField("me").apply { isAccessible = true }
+        val on = android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES; val all = App.app.contentResolver
         me.set(null, Robolectric.buildService(GuardService::class.java).get())
-        try { f() } finally { me.set(null, null) }
+        android.provider.Settings.Secure.putString(all, on, "${App.app.packageName}/.guard.GuardService")
+        try { f() } finally { me.set(null, null); android.provider.Settings.Secure.putString(all, on, "") }
     }
 
     protected fun settle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(450))
