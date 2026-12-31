@@ -33,12 +33,12 @@ internal class MorePages(private val a: MainActivity) {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = Unit
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = Unit
         })
-        page.put(button("Send it", ink, true, "Opens GitHub with this written in. It needs a free account") {
-            if (words.isBlank()) { f.error = "Write something first"; return@button }
+        page.put(picRow(Pic.LETTER, "Send it", "Opens GitHub with this written in. It needs a free account", gold = true) {
+            if (words.isBlank()) { f.error = "Write something first"; return@picRow }
             web(Suggest.link(kind, words, version(), "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"))
         }, 14)
         page.put(small(t("Anyone can read what’s posted there, so leave out names and anything private.{0}", if (kind == Suggest.Kind.WRONG) t(" Your phone’s model and Zawiya’s version go with it, and you can take them out before posting.") else ""), ink), 10)
-        page.put(button("Vote on what’s next", ink, false, "Ideas from other people, most wanted first") { web(Suggest.VOTES) }, 22)
+        page.put(picRow(Pic.PEOPLE, "Vote on what’s next", "Ideas from other people, most wanted first") { web(Suggest.VOTES) }, 22)
     }
 
     fun language(): Unit = with(a) {
@@ -51,7 +51,7 @@ internal class MorePages(private val a: MainActivity) {
             Lang.entries.forEach { put(rule(ink), 0, FILL, dp(1)); one(it, it.label, if (it.checked) "" else "Not checked by a native speaker yet") }
         }, 20)
         page.put(small("Anything that isn’t translated yet shows in English. The Arabic of every dua and hadith is the same in all of them.", ink), 14)
-        page.put(button("Fix a translation", ink, false, "Opens the word files on GitHub") { web("${Update.HOME}/tree/main/app/src/main/assets/words") }, 20)
+        page.put(picRow(picFor("language"), "Fix a translation", "Opens the word files on GitHub") { web("${Update.HOME}/tree/main/app/src/main/assets/words") }, 20)
     }
 
     fun about(): Unit = with(a) {

@@ -139,7 +139,7 @@ internal class PhoneTab(private val a: MainActivity) {
         val r = Reports.build(App.store.used(d.toString()), App.store.sessions(d.toString()), App.prefs.feeds)
         val (secs, lost) = App.store.parts(d.toString())
         val ago = ChronoUnit.DAYS.between(d, Engine.date())
-        head("Who you texted, and your apps", (if (ago == 0L) tr("Today").toString() else if (ago == 1L) tr("Yesterday").toString() else Say.long(d)))
+        head("Who you texted, and your apps", (if (ago == 0L) tr("Today").toString() else if (ago == 1L) tr("Yesterday").toString() else Say.long(d)), pic = Pic.PEOPLE.takeIf { r.totalSecs < 60 })
         if (r.totalSecs < 60) page.put(body("Nothing yet.", ink), 18)
         if (r.lostSecs >= 60) {
             val worst = lost.indices.maxBy { lost[it] }

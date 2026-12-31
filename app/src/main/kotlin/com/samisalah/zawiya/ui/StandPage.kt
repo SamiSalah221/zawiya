@@ -30,7 +30,7 @@ internal class StandPage(private val a: MainActivity) {
 
     fun draw(): Unit = with(a) {
         val p = App.prefs; val nfc = Stickers.nfc(this)
-        head("Prayer stand", "Set your phone in it and pray. It goes dark and quiet, and when you pick it up, it asks if you prayed.")
+        head("Prayer stand", "Set your phone in it and pray. It goes dark and quiet, and when you pick it up, it asks if you prayed.", pic = picFor("stand").takeIf { !p.standOn && Stand.stranger == null })
         Stand.stranger?.let { id -> page.put(card(ink) {
             put(label("A stand this phone hasn’t met", 18f, ink.text, BOLD)); put(small("If it’s the one at home, or you just got it, use it here too. It keeps working for everyone else.", ink), 4)
             put(button("Use it with this phone", ink, true) { turn("stand", true) { p.stands = p.stands + id; p.standOn = true; Stand.stranger = null; Stand.pause(); draw(true); s.say("Your phone knows this stand now.") } }, 14)
@@ -38,7 +38,7 @@ internal class StandPage(private val a: MainActivity) {
         }, 20) }
         page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Use a stand", "A real one, or any spot where you put your phone down to pray", p.standOn, icon = rowTile(Pic.STAND)) { on -> turn("stand", on) { p.standOn = on; if (!on) { rest(); Stand.stop(); Quiet.drop() }; draw(true) } }) }, 20)
         if (p.standOn) {
-            page.put(button("Try it now", ink, true, "Tap, then set your phone down") { rest(); Stand.put(this) }, 20)
+            page.put(picRow(Pic.RUG, "Try it now", "Tap, then set your phone down", gold = true) { rest(); Stand.put(this) }, 20)
             page.put(small("When a prayer’s time is in, it’s for that prayer. Any other time it only rests, for reading Quran, dinner or sleep.", ink), 10)
             section("Quiet")
             if (Quiet.allowed()) page.put(small("While it rests, only calls and alarms make a sound.", ink), 6)
@@ -54,8 +54,8 @@ internal class StandPage(private val a: MainActivity) {
     private fun sticker(nfc: Stickers.Nfc): Unit = with(a) {
         when (nfc) {
             Stickers.Nfc.NONE -> page.put(small("This phone can’t read stickers, and it doesn’t need one.", ink), 6)
-            Stickers.Nfc.OFF -> page.put(button("Turn on NFC", ink, false, "Your phone needs it to read the sticker") { leave(Intent(Settings.ACTION_NFC_SETTINGS)) }, 14)
-            Stickers.Nfc.REFUSED -> page.put(button("Let stickers open Zawiya", ink, false, "Your phone was told not to") { leave(Intent(NfcAdapter.ACTION_CHANGE_TAG_INTENT_PREFERENCE)) }, 14)
+            Stickers.Nfc.OFF -> page.put(picRow(Pic.NFC, "Turn on NFC", "Your phone needs it to read the sticker") { leave(Intent(Settings.ACTION_NFC_SETTINGS)) }, 14)
+            Stickers.Nfc.REFUSED -> page.put(picRow(Pic.NFC, "Let stickers open Zawiya", "Your phone was told not to") { leave(Intent(NfcAdapter.ACTION_CHANGE_TAG_INTENT_PREFERENCE)) }, 14)
             Stickers.Nfc.READY -> {
                 if (doing != Doing.NOTHING) { waiting(); return@with }
                 if (said.isNotEmpty()) page.put(label(said, 16f, ink.gold, MEDIUM) { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }, 14)

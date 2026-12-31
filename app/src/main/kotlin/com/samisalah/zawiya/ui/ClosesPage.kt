@@ -57,7 +57,7 @@ internal class ClosesPage(private val a: MainActivity) {
             fun say(wallahi: Boolean) { p.wallahi = wallahi; GuardService.poke(); draw(true) }
             box {
                 pick(Pic.DUAS, t("Wallahi, I have prayed {0}", "Asr"), "Swearing by Allah", p.wallahi) { say(true) }; line()
-                pick(Pic.TICK, t("I have prayed {0}", "Asr"), "Plain words", !p.wallahi) { say(false) }
+                pick(Pic.VOICE, t("I have prayed {0}", "Asr"), "Plain words", !p.wallahi) { say(false) }
             }
             page.put(small("Scholars warn against swearing by Allah often, and the plain words are enough.", ink), 10)
         }

@@ -48,8 +48,8 @@ internal class Places(private val a: MainActivity) {
             put(a.title(title, ink, 22f), 18); put(name, 14)
             val list = a.col()
             fun ok(lat: Double, lng: Double, fallback: String) { val n = name.text.toString().trim().ifEmpty { fallback }; if (n.isEmpty()) { name.error = "Give it a name"; return }; s.close(); then(n, lat, lng) }
-            put(a.button("I’m there now", ink, true, "Saves this exact spot") {
-                if (name.text.isBlank()) { name.error = "Give it a name first"; return@button }
+            put(a.picRow(Pic.PIN, "I’m there now", "Saves this exact spot", gold = true) {
+                if (name.text.isBlank()) { name.error = "Give it a name first"; return@picRow }
                 list.removeAllViews(); list.put(a.small("Getting your location", ink), 8)
                 a.here { l -> list.removeAllViews(); if (l == null || l.accuracy > 60f) list.put(a.small("Couldn’t get a sharp enough fix. Try near a window, or search instead.", ink), 8) else ok(l.latitude, l.longitude, "") }
             }, 14)
@@ -85,7 +85,7 @@ internal class Places(private val a: MainActivity) {
     private fun clock(m: Int) = Say.clock(java.time.LocalTime.of(m / 60, m % 60))
 
     fun room() = with(a) {
-        head("Lock-ins", "Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.")
+        head("Lock-ins", "Places you promise yourself to be. When it’s time to leave, the phone closes until you’re there. Prayer always comes first.", pic = picFor("lock-ins").takeIf { App.prefs.lockIns.size <= 1 && App.prefs.spots.size <= 1 && App.prefs.eventSpots.isEmpty() })
         val all = App.prefs.lockIns; val spots = App.prefs.spots.associateBy { it.id }
         if (all.isEmpty()) page.put(card(ink) {
             put(label("The gym is a good first one", 17f, ink.text, MEDIUM))

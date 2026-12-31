@@ -103,7 +103,7 @@ class ElsewhereActivity : Activity() {
         page.put(field, 20)
         fun send() { val n = field.text.toString().trim(); if (n.isEmpty()) { field.error = t("Type a name"); return }; OtherMasjid.save(n); finish() }
         page.put(button("Save it", ink, true) { send() }, 12)
-        page.put(button("No, thanks", ink, false, "Zawiya won’t ask about this place again") { OtherMasjid.no(); finish() }, 10)
+        page.put(picRow(Pic.BACK, "No, thanks", "Zawiya won’t ask about this place again") { OtherMasjid.no(); finish() }, 10)
     }
 
     companion object { const val KEY = "key" }

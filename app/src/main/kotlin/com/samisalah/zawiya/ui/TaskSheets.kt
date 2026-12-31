@@ -116,7 +116,7 @@ internal class TaskSheets(private val a: MainActivity) {
 
     /** Everything that looks finished, copied or forgotten, with one tap for each. */
     fun cleanRoom(p: LinearLayout) = with(a) {
-        head("Clean out", "Things that look finished, copied or forgotten. Nothing leaves until you tap it.")
+        head("Clean out", "Things that look finished, copied or forgotten. Nothing leaves until you tap it.", pic = picFor("clean").takeIf { stale().size <= 2 && App.store.hidden().isEmpty() })
         val all = stale(); val now = App.now()
         if (all.isEmpty()) page.put(body("Nothing looks stale. Your list is clean.", ink), 26)
         for (x in all) page.put(card(ink) {

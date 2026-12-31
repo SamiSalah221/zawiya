@@ -39,9 +39,9 @@ internal class AdhkarPage(private val a: MainActivity) {
     fun all(): Unit = with(a) {
         which = null
         head("Adhkar", "Tap to count. Each one opens the whole report behind it: who told it, every word of it, and what scholars said.")
-        if (App.prefs.adhkar == "own") Apps.mine(this, Apps.Tool.ADHKAR)?.let { p -> page.put(button(t("Open {0}", appName(this, p)), ink, true, "Your own adhkar app") { Apps.intent(this, Apps.Tool.ADHKAR)?.let(::startActivity) }, 18) }
+        if (App.prefs.adhkar == "own") Apps.mine(this, Apps.Tool.ADHKAR)?.let { p -> page.put(picRow(Pic.APPS, t("Open {0}", appName(this, p)), "Your own adhkar app", gold = true) { Apps.intent(this, Apps.Tool.ADHKAR)?.let(::startActivity) }, 18) }
         val kept = App.store.kept(today.toString()).keys
-        val pics = mapOf("after" to Pic.MASJID, "morning" to Pic.MORNING, "evening" to Pic.EVENING, "sleep" to Pic.SLEEP, "wake" to Pic.WAKING, "masjid" to Pic.PIN, "food" to Pic.MEAL, "salawat" to Pic.SALAWAT)
+        val pics = mapOf("after" to Pic.BEADS, "morning" to Pic.MORNING, "evening" to Pic.EVENING, "sleep" to Pic.SLEEP, "wake" to Pic.WAKING, "masjid" to Pic.PIN, "food" to Pic.MEAL, "salawat" to Pic.SALAWAT)
         Adhkar.sets.forEachIndexed { i, x ->
             val done = x.item != null && x.item in kept; val n = now(x).count { full(x, it) }; val of = now(x).size
             page.put(picRow(pics[x.id] ?: Pic.BEADS, x.title, if (done) "Said today" else if (n in 1 until of) t("{0} of {1} so far", n, of) else x.about, end = if (done) doneBadge() else null) { open("adhkar ${x.id}") }, if (i == 0) 20 else 8)

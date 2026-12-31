@@ -1,0 +1,6 @@
+<!-- Made by tools/pics.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="70dp" android:viewportWidth="100" android:viewportHeight="70">
+    <path android:pathData="M32,8h14a6,6 0 0 1 6,6v32a6,6 0 0 1 -6,6h-14a6,6 0 0 1 -6,-6v-32a6,6 0 0 1 6,-6z" android:fillColor="#FFFFF6E6"/>
+    <path android:pathData="M33,14h12a2,2 0 0 1 2,2v24a2,2 0 0 1 -2,2h-12a2,2 0 0 1 -2,-2v-24a2,2 0 0 1 2,-2z" android:fillColor="#FF2D6F8E"/>
+    <path android:pathData="M60,20C65,26 65,34 60,40M69,14C77,23 77,37 69,46" android:strokeColor="#FFFFD27A" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

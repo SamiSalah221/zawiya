@@ -126,6 +126,17 @@ PIC.update(
  tone=('#6B57B0',p_('M40,50V16L70,9V43','none',CR,6)+e_(32,51,11,9,CR)+e_(62,45,11,9,CR)+p_('M40,26L70,19','none',GO,5)),
 )
 
+# what it learned, now that the lamp is the lights’ own
+PIC.update(
+ chart=('#3F7C8C',r_(24,32,12,18,CR,3)+r_(44,20,12,30,GO,3)+r_(64,10,12,40,CR,3)+r_(18,50,64,4,CR,2)),
+)
+
+# your day, and a sticker that's read by touch
+PIC.update(
+ yourday=('#B4683C',c_(26,18,9,GO)+r_(18,34,64,6,CR,3)+r_(18,45,44,6,CR,3)+r_(42,12,40,6,CR,3)+r_(50,23,32,6,CR,3)),
+ nfc=('#2D6F8E',r_(26,8,26,44,CR,6)+r_(31,14,16,28,'#2D6F8E',2)+p_('M60,20C65,26 65,34 60,40M69,14C77,23 77,37 69,46','none',GO,4.5)),
+)
+
 # parts of Zawiya in the list of what’s out of the way that had no picture to themselves
 PIC.update(
  doorway=('#2F7A6B',p_(ap(26,54,48,48),CR)+p_(ap(36,54,28,34),'#1F5248')+c_(57,40,2.6,GO)),

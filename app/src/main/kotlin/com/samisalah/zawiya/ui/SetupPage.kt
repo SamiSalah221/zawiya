@@ -256,7 +256,7 @@ internal class SetupPage(private val a: MainActivity) {
     private fun LinearLayout.note(s: String) = put(a.label(s, 16f, ink.text, BOLD).centred(), 16)
     private fun LinearLayout.gap() = if (childCount == 0) 0 else 11
     /** The one gold button. */
-    private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ground, true, null, tap).apply {
+    private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ground, true, tap).apply {
         minimumHeight = a.dp(60)
         // where the gold is nearly the color of what's behind it, an edge in the hour's deep color keeps it a button
         if (Colors.contrast(Hours.GOLD, ground.bg) < 1.6) foreground = a.box(Color.TRANSPARENT, 0, 30).apply { setStroke(a.dp(2), SetupSkies.hour(at).page) }

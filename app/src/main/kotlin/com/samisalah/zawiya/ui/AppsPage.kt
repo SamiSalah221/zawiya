@@ -98,17 +98,22 @@ internal class AppsPage(private val a: MainActivity) {
         val all = packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName }.distinct().filter { it != packageName && it !in pm }.map { it to appName(this, it) }
         fun kind(x: String) = if (x in App.prefs.feeds) 0 else if (x in App.prefs.chats) 1 else 2
         val names = listOf("Scrolling", "Texting", "Leave alone")
-        all.sortedWith(compareBy({ kind(it.first) }, { it.second.lowercase() })).forEachIndexed { i, (p, n) -> val state = label(names[kind(p)], 15f, if (kind(p) == 2) ink.soft else ink.gold, MEDIUM); page.put(item(n, null, ink, appTile(p), state) {
+        all.sortedWith(compareBy({ kind(it.first) }, { it.second.lowercase() })).forEachIndexed { i, (p, n) -> val state = label(names[kind(p)], 15f, if (kind(p) == 2) ink.soft else ink.gold, MEDIUM)
+            lateinit var row: View
+            fun read() { row.contentDescription = t("{0}. {1}", n, t(names[kind(p)])) }
+            row = item(n, null, ink, appTile(p), state) {
             val k = (kind(p) + 1) % 3; if (p in App.prefs.feeds && k != 0) Owner.feeds(this, false)
             App.prefs.feeds = if (k == 0) App.prefs.feeds + p else App.prefs.feeds - p; App.prefs.chats = if (k == 1) App.prefs.chats + p else App.prefs.chats - p
-            state.text = names[k]; state.setTextColor(if (k == 2) ink.soft else ink.gold); Apps.forget(); GuardService.poke()
-        }, if (i == 0) 14 else 0) }
+            state.text = names[k]; state.setTextColor(if (k == 2) ink.soft else ink.gold); read(); Apps.forget(); GuardService.poke()
+            }
+            read(); page.put(row, if (i == 0) 14 else 0)
+        }
     }
 
     // ---- setting up ----
 
     private fun setup(): Unit = with(a) {
-        val all = todo(); head("Set up", if (all.isEmpty()) "All done." else if (all.any { it.must }) "The first ones make the lock work. The rest make it yours." else "None of these are needed. They make it yours.")
+        val all = todo(); head("Set up", if (all.isEmpty()) "All done." else if (all.any { it.must }) "The first ones make the lock work. The rest make it yours." else "None of these are needed. They make it yours.", pic = picFor("setup").takeIf { all.size <= 3 })
         all.forEachIndexed { i, t -> page.put(picRow(t.pic, t.title, t.sub, gold = i == 0, tap = t.tap), if (i == 0) 22 else 12) }
         if (all.isEmpty()) page.put(picRow(Pic.MORNING, "Back to my day", gold = true) { go(MainActivity.DAY) }, 22)
         page.put(link("Test the adhan and the lock", ink) { open("try") }, 14, WRAP)
@@ -137,7 +142,7 @@ internal class AppsPage(private val a: MainActivity) {
                 .forEach { (t, x) -> put(label(t, 16f, ink.text, MEDIUM), 16); put(small(x, ink), 2) }
             put(small("Menus change now and then, so the names may differ a little.", ink), 16); put(button("Close", ink, false) { s.close() }, 16)
         } }, 0, WRAP)
-        section("Your whole term"); page.put(button("Check my semester", ink, false, "Where classes meet the prayers, before they do") { open("semester") }.apply { tag = "semester" }, 12)
+        section("Your whole term"); page.put(picRow(picFor("semester"), "Check my semester", "Where classes meet the prayers, before they do") { open("semester") }.apply { tag = "semester" }, 12)
         section("Getting to class"); page.put(pills(listOf(5, 10, 15, 20, 30), p.leaveMin, { t("{0} min", it) }) { p.leaveMin = it; Engine.tripsChanged(); Beat.schedule(this); draw(true) }, 10); page.put(small("Kept free before anything that has a place.", ink), 8)
         val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link(t("{0} cleared from your calendar", Reports.plural(gone.size, "thing")), ink) { open("clean") }.apply { tag = "clean" }, 14, WRAP)
     }
@@ -189,7 +194,7 @@ internal class AppsPage(private val a: MainActivity) {
     // ---- his day ----
 
     private fun day(): Unit = with(a) {
-        val p = App.prefs; head("Your day")
+        val p = App.prefs; head("Your day", pic = picFor("day"))
         if (p.shows("sleep")) { section("Sleep", "Bedtime is counted back from getting up for Fajr."); page.put(pills(listOf(6f, 6.5f, 7f, 7.5f, 8f), p.sleepHours, { if (it % 1f == 0f) t("{0} h", it.toInt()) else t("{0} h", it) }) { p.sleepHours = it; again() }, 10) }
         if (p.shows("open-time")) { section("Suggestions", "Small things from his day, offered in open time. You can always say not today."); page.put(pills(listOf(0, 1, 2, 3), p.suggestMax, { if (it == 0) "None" else "$it" }) { x -> turn("open-time", x > 0) { p.suggestMax = x; draw(true) } }, 10) }
         section("Travel", "Shorter prayers, and joining them if your school does. On its own, it follows how far you are from your masjid."); page.put(pills(listOf("auto", "on", "off"), p.travel, { when (it) { "auto" -> "On its own"; "on" -> "Travelling"; else -> "Never" } }) { p.travel = it; again() }, 10)
@@ -228,9 +233,9 @@ internal class AppsPage(private val a: MainActivity) {
         if (!p.gazeOn) {
             page.put(small("Closes adult sites. Turning it off takes as long as you choose now, so it can’t happen in a weak minute. Nothing is counted or saved, not even that it closed something.", ink), 16)
             page.put(pills(listOf(1, 12, 24, 72), p.gazeWait, { if (it == 1) "1 hour" else if (it == 72) "3 days" else t("{0} h", it) }) { p.gazeWait = it; draw(true) }, 12)
-            page.put(button("Turn it on", ink, true, t("Turning it off will take {0}", if (p.gazeWait == 1) "an hour" else if (p.gazeWait == 72) "3 days" else t("{0} hours", p.gazeWait))) { turn("closed", true) { p.gazeOn = true; p.gazeEnds = 0L; GuardService.poke(); draw(true); s.say("On. May Allah make it easy.") } }, 14)
+            page.put(picRow(picFor("gaze"), "Turn it on", t("Turning it off will take {0}", if (p.gazeWait == 1) "an hour" else if (p.gazeWait == 72) "3 days" else t("{0} hours", p.gazeWait)), gold = true) { turn("closed", true) { p.gazeOn = true; p.gazeEnds = 0L; GuardService.poke(); draw(true); s.say("On. May Allah make it easy.") } }, 14)
         } else if (p.gazeEnds == 0L) {
-            page.put(label("It’s on.", 17f, ink.gold, MEDIUM), 16); page.put(button("Ask to turn it off", ink, false, t("Takes {0}", Reports.dur(p.gazeWait * 3600))) { p.gazeEnds = App.now() + p.gazeWait * HOUR; draw(true) }, 12)
+            page.put(label("It’s on.", 17f, ink.gold, MEDIUM), 16); page.put(picRow(Pic.TIMER, "Ask to turn it off", t("Takes {0}", Reports.dur(p.gazeWait * 3600))) { p.gazeEnds = App.now() + p.gazeWait * HOUR; draw(true) }, 12)
         } else { page.put(label(t("It turns off {0}.", dayAnd(p.gazeEnds)), 17f, ink.text, MEDIUM), 16); page.put(button("Keep it on", ink, true) { p.gazeEnds = 0L; draw(true) }, 12) }
         page.put(item("For every app, not only the browser", "Your phone’s private DNS can filter all of it", ink, rowTile(Pic.SHIELD)) { s.show {
             put(title("Filter the whole phone", ink, 22f), 18); put(body("In your phone’s settings, search for Private DNS, choose the hostname option, and type a family filter such as family.cloudflare-dns.com. It covers every app on any network. Zawiya doesn’t change this for you.", ink), 8)
@@ -243,11 +248,11 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun strict(): Unit = with(a) {
         val p = App.prefs; val owner = Owner.active(this)
-        head("Strict mode", if (owner) "Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped." else "Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.")
-        if (!p.strict) page.put(button("Turn it on", ink, true, t("Turning it off again takes {0} hours", Engine.RELEASE_HOURS)) { turn("strict", true) { s.ask("Turn on strict mode?", t("You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.", Engine.RELEASE_HOURS), "Turn it on", "Not now") { p.strict = true; p.releaseAt = 0L; Owner.harden(this, true); draw() } } }, 22)
-        else if (Engine.releaseReady()) { page.put(button("Turn it off now", ink, false, "The wait is over") { Engine.release(); draw() }, 22); page.put(button("Keep it on", ink, true) { p.releaseAt = 0L; draw() }, 10) }
+        head("Strict mode", if (owner) "Full strength. Scrolling apps vanish while the phone is closed, and Zawiya can’t be uninstalled or force stopped." else "Keeps you out of the settings pages that could switch Zawiya off. To make scrolling apps vanish too, connect the phone to a computer once and follow the guide.", pic = picFor("strict"))
+        if (!p.strict) page.put(picRow(picFor("strict"), "Turn it on", t("Turning it off again takes {0} hours", Engine.RELEASE_HOURS), gold = true) { turn("strict", true) { s.ask("Turn on strict mode?", t("You won’t be able to switch Zawiya off right away. When you ask, it takes {0} hours. Calls and the emergency exit still work.", Engine.RELEASE_HOURS), "Turn it on", "Not now") { p.strict = true; p.releaseAt = 0L; Owner.harden(this, true); draw() } } }, 22)
+        else if (Engine.releaseReady()) { page.put(picRow(Pic.TICK, "Turn it off now", "The wait is over") { Engine.release(); draw() }, 22); page.put(button("Keep it on", ink, true) { p.releaseAt = 0L; draw() }, 10) }
         else if (p.releaseAt != 0L) { page.put(label(if (App.now() >= p.releaseAt) "The wait is over. Connect to the internet for a moment, so the time can be checked." else t("Turns off {0}. Come back then to confirm.", dayAnd(p.releaseAt)), 17f, ink.text, MEDIUM), 22); page.put(button("Keep it on", ink, true) { p.releaseAt = 0L; draw() }, 14) }
-        else page.put(button("Ask to turn it off", ink, false, t("Takes {0} hours", Engine.RELEASE_HOURS)) { Engine.askRelease(); draw() }, 22)
+        else page.put(picRow(Pic.TIMER, "Ask to turn it off", t("Takes {0} hours", Engine.RELEASE_HOURS)) { Engine.askRelease(); draw() }, 22)
         if (owner) page.put(switch("Hide scrolling apps completely", "Off greys them out, which keeps their spot on your home screen", p.hideFeeds, icon = rowTile(Pic.EYE)) { p.hideFeeds = it; GuardService.poke() }, 18)
     }
 
@@ -255,16 +260,16 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun updates(): Unit = with(a) {
         val p = App.prefs; val r = Updates.ready(this); val may = Updates.allowed(this)
-        head("Updates", t("You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.", version()))
+        head("Updates", t("You have {0}. Zawiya can put in a newer version of itself, and everything you have stays.", version()), pic = picFor("updates").takeIf { r == null })
         if (r != null) page.put(card(ink) {
             put(label(t("{0} is ready", r.name), 19f, ink.text, BOLD)); put(small("Zawiya closes for a few seconds, and tells you when it’s done.", ink), 4)
             if (p.updateNews.isNotEmpty()) { put(label("What’s new", 15f, ink.gold, BOLD), 16); put(label(p.updateNews, 15.5f, ink.text), 5) }
             put(button("Update now", ink, true) { if (Updates.allowed(this@with)) { s.say("Updating"); Updates.install(this@with) { s.say(it) } } else letUpdate() }, 16)
         }, 20)
-        if (!may) page.put(button("Let Zawiya update itself", ink, r == null, "Android asks for this once") { letUpdate() }, 20)
-        page.put(button("Look for a new version", ink, may && r == null, if (p.updateAt == 0L) "On the project’s page" else t("Last looked {0}. {1}", dayAnd(p.updateAt), p.updateSaid).trim()) { s.say("Looking"); Updates.check(this, true) { said -> if (!isDestroyed) { draw(true); s.say(said) } } }, if (may) 20 else 12)
+        if (!may) page.put(picRow(Pic.SHIELD, "Let Zawiya update itself", "Android asks for this once", gold = r == null) { letUpdate() }, 20)
+        page.put(picRow(picFor("updates"), "Look for a new version", if (p.updateAt == 0L) "On the project’s page" else t("Last looked {0}. {1}", dayAnd(p.updateAt), p.updateSaid).trim(), gold = may && r == null) { s.say("Looking"); Updates.check(this, true) { said -> if (!isDestroyed) { draw(true); s.say(said) } } }, if (may) 20 else 12)
         page.put(switch("Look twice a day", "On Zawiya’s page on GitHub. It sends nothing about you", p.updateLook, icon = rowTile(Pic.CLOCK)) { p.updateLook = it }, 18)
-        page.put(switch("Put it in without asking", "Never while the phone is closed, or while you’re in Zawiya", p.updateSelf, icon = rowTile(picFor("updates"))) { p.updateSelf = it }, 2)
+        page.put(switch("Put it in without asking", "Never while the phone is closed, or while you’re in Zawiya", p.updateSelf, icon = rowTile(Pic.TICK)) { p.updateSelf = it }, 2)
         page.put(link("Update from a file", ink) { file(15, "*/*") }, 10, WRAP)
         page.put(small("It only takes a version signed by Zawiya. Strict mode lets updates through, and still keeps Zawiya from being removed.", ink), 8)
     }
@@ -272,14 +277,14 @@ internal class AppsPage(private val a: MainActivity) {
     // ---- learned, data, lights ----
 
     private fun learned(): Unit = with(a) {
-        val all = App.store.timed(); val pace = Learn.pace(all); head("What it learned", "Plain numbers from things you started and finished here. Nothing else.")
+        val all = App.store.timed(); val pace = Learn.pace(all); head("What it learned", "Plain numbers from things you started and finished here. Nothing else.", pic = picFor("learned").takeIf { all.size <= 3 })
         page.put(label(if (all.size < Learn.ENOUGH) "Not enough yet" else if (pace == 1.0) "You take about what you plan" else t("Things take you {0} times what you plan", pace), 22f, ink.text, BOLD), 24)
         page.put(body(if (all.size < Learn.ENOUGH) t("It’s timed {0}. After {1}, it starts sizing your day from them. Tap a task and choose Start to time it.", Reports.plural(all.size, "thing"), Learn.ENOUGH) else t("So your day gives each one that much room. It goes by the middle of your last {0}.", minOf(all.size, 20)), ink), 8)
         if (all.isNotEmpty()) { section("Your last ones"); all.takeLast(8).reversed().forEach { page.put(row { minimumHeight = dp(44); put(label(t("Planned {0}", Reports.dur(it.planned * 60)), 16f, ink.text), 0, 0, WRAP, 1f); put(label(t("Took {0}", Reports.dur(it.took * 60)), 16f, ink.gold, MEDIUM), 12, WRAP) }) }; page.put(button("Forget all of it", ink, false) { s.ask("Forget what it learned?", "Your day goes back to the lengths you type.", "Forget it") { App.store.forgetTimed(); draw() } }, 20) }
     }
 
     private fun data(): Unit = with(a) {
-        val day = Engine.currentDay(); head("Your data", "It’s all on this phone. A copy is a plain file, so keep it somewhere private. It includes your calendar links.")
+        val day = Engine.currentDay(); head("Your data", "It’s all on this phone. A copy is a plain file, so keep it somewhere private. It includes your calendar links.", pic = picFor("data"))
         page.put(picRow(Pic.SAVE, "Save a copy", "Prayers, habits, tasks, places, everything", gold = true) { save("Zawiya copy $day.json", "application/json", Copy.save()) }, 22)
         page.put(picRow(Pic.FILE, "Bring a copy back", "For a new phone. It replaces what’s here") { file(14, "*/*") }, 12)
         page.put(picRow(Pic.CALENDAR, "Send today to another calendar", "A file any calendar app can open") { save("Zawiya $day.ics", "text/calendar", Copy.ics(Engine.planDay(day))) }, 12)
@@ -287,7 +292,7 @@ internal class AppsPage(private val a: MainActivity) {
     }
 
     private fun lights(): Unit = with(a) {
-        val p = App.prefs; head("Lights", "Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.")
+        val p = App.prefs; head("Lights", "Through Home Assistant. They change as a prayer’s time runs out, and go back once you’ve prayed.", pic = picFor("lights"))
         val f = field(p.homeUrl, "http://homeassistant.local:8123/api/webhook/…").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; textSize = 15f; id = android.view.View.generateViewId() }
         page.put(label("Webhook address", 15f, ink.soft, MEDIUM).apply { labelFor = f.id }, 22); page.put(f, 6)
         page.put(button("Save and test", ink, true) { val u = f.text.toString().trim(); if (u.isNotEmpty() && !u.startsWith("http://") && !u.startsWith("https://")) { f.error = "Start with http:// or https://"; return@button }; p.homeUrl = u; if (u.isEmpty()) s.say("Lights are off.") else turn("lights", true) { House.sendDay(App.now()); House.flush { r -> runOnUiThread { s.say(r) } } } }, 14)

@@ -58,7 +58,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
     // ---- the rooms ----
 
     /** The page that is only Days without prayer. */
-    fun restOnly() { with(a) { head("Days without prayer"); women() } }
+    fun restOnly() { with(a) { head("Days without prayer", pic = picFor("rest").takeIf { !App.prefs.restOn }); women() } }
 
     fun room(name: String): Boolean {
         val part = name.substringAfter(' ', "")
@@ -79,7 +79,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         page.put(v, 28)
         page.put(label(t("{0}° from north, clockwise", Math.round(b)), 17f, ink.text, MEDIUM) { gravity = Gravity.CENTER }, 18)
         page.put(small(if (v.works) "If it drifts, move the phone in a figure eight." else "This phone has no compass, so use the angle with one you trust.", ink).apply { gravity = Gravity.CENTER }, 6)
-        page.put(button("Use where I am now", ink, false, t("Otherwise it’s from {0}", if (!p.away && p.masajid.isNotEmpty()) p.masajid[0].name else "the last place it knew")) { here { l -> if (l == null) s.say("Couldn’t tell where you are.") else { page.removeView(v); page.addView(QiblaView(this, Qibla.bearing(l.latitude, l.longitude), l.latitude, l.longitude), 2, v.layoutParams); s.say("That’s from right here.") } } }, 24)
+        page.put(picRow(Pic.PIN, "Use where I am now", t("Otherwise it’s from {0}", if (!p.away && p.masajid.isNotEmpty()) p.masajid[0].name else "the last place it knew")) { here { l -> if (l == null) s.say("Couldn’t tell where you are.") else { page.removeView(v); page.addView(QiblaView(this, Qibla.bearing(l.latitude, l.longitude), l.latitude, l.longitude), 2, v.layoutParams); s.say("That’s from right here.") } } }, 24)
     }
 
     /** The thirty juz, and what comes around today. */
@@ -162,7 +162,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             },
             "makeups" gives {
                 put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn(), icon = rowTile(picFor("makeups"))) { on -> flip("makeUps", on) })
-                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", Say.number(Engine.owed().values.sum())), ink, rowTile(Pic.PLUS)) { open("makeups") }.apply { tag = "makeups" })
+                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", Say.number(Engine.owed().values.sum())), ink, rowTile(picFor("makeups"))) { open("makeups") }.apply { tag = "makeups" })
             },
             (listOf("duas", "khutbah", "dhikr").firstOrNull(p::shows) ?: "dhikr") gives { moments.worship(this) },
         )

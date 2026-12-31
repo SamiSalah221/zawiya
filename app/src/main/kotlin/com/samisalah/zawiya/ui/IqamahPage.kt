@@ -37,7 +37,7 @@ internal class IqamahPage(private val a: MainActivity) {
 
     fun draw(): Unit = with(a) {
         val p = App.prefs; val today = Engine.date(); val tt = Engine.timetable(); val live = MasjidTimes.id() != null; val slots = Engine.slots(today)
-        head("Iqamah", "Every masjid sets its own, and moves them through the year.")
+        head("Iqamah", "Every masjid sets its own, and moves them through the year.", pic = picFor("iqamah").takeIf { p.masajid.isEmpty() })
         if (p.masajid.isEmpty()) { page.put(button("Add my masjid", ink, true) { places.masjid(null) }, 20); return@with }
 
         page.put(card(ink) {
@@ -51,7 +51,7 @@ internal class IqamahPage(private val a: MainActivity) {
                     r.at == null -> t("{0} after the adhan", Reports.plural(r.after, "minute"))
                     iq != null && Engine.date(iq) == today && Instant.ofEpochMilli(iq).atZone(Engine.zone).toLocalTime() != r.at -> t("Posted as {0}, but the adhan has reached it", Say.clock(r.at))
                     else -> t("Set, until they move it")
-                }) + if (mine != null) t(". Set by you") else "", ink, rowTile(listOf(Pic.WAKING, Pic.MORNING, Pic.TIMES, Pic.EVENING, Pic.MOON)[i]), row {
+                }) + if (mine != null) t(". Set by you") else "", ink, skyTile(com.samisalah.zawiya.core.Hours.of(x.id)), row {
                     put(label((if (sl.estimated) t("about ") else "") + if (iq == null) "" else Engine.hm(iq), 17f, ink.gold, MEDIUM), 0, WRAP); put(icon(R.drawable.ic_next, ink.soft, 18), 6, WRAP)
                 }) { set(x) })
             }

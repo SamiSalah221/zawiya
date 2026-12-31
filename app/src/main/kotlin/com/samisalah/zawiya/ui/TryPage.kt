@@ -29,8 +29,8 @@ internal class TryPage(private val a: MainActivity) {
 
     fun draw(): Unit = with(a) {
         head("Test the adhan and the lock", "So you know they work before you need them.")
-        page.put(button("Play the adhan now", ink, true, "A real notification, marked as a test") { play() }, 22)
-        page.put(button(t("Close the phone for {0} seconds", Trying.SECS), ink, false, "The real closed screen. It opens by itself") { close() }, 12)
+        page.put(picRow(Pic.TONE, "Play the adhan now", "A real notification, marked as a test", gold = true) { play() }, 22)
+        page.put(picRow(picFor("closed"), t("Close the phone for {0} seconds", Trying.SECS), "The real closed screen. It opens by itself") { close() }, 12)
 
         val all = needs(); section("What they need", if (all.all { it.ok }) "Everything is in place." else "Fix what’s marked, and they’ll come on time.")
         box { all.forEachIndexed { i, n -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(row(n)) } }

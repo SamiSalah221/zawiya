@@ -76,7 +76,7 @@ internal class PlacePage(private val a: MainActivity) {
         fun fruit(title: String, room: String, pic: Pic, color: Long) =
             Fruit(title, room, pic, color.toInt(), if (due != null && room.startsWith(due)) "Now" else if (room == "dhikr" && App.prefs.momentsOn) "On" else "")
         val hung = listOf(
-            fruit("After each prayer", "adhkar after", Pic.MASJID, 0xFF2B8C86), fruit("Dhikr through the day", "dhikr", Pic.DHIKR, 0xFF7D4B8E),
+            fruit("After each prayer", "adhkar after", Pic.BEADS, 0xFF2B8C86), fruit("Dhikr through the day", "dhikr", Pic.DHIKR, 0xFF7D4B8E),
             fruit("Morning", "adhkar morning", Pic.MORNING, 0xFFD0802A), fruit("Evening", "adhkar evening", Pic.EVENING, 0xFFA8482C),
             fruit("Before sleep", "adhkar sleep", Pic.SLEEP, 0xFF3A3F86), fruit("On waking", "adhkar wake", Pic.WAKING, 0xFF4C86B8),
             fruit("The masjid", "adhkar masjid", Pic.PIN, 0xFF6B57B0), fruit("With food", "adhkar food", Pic.MEAL, 0xFFD9652F),

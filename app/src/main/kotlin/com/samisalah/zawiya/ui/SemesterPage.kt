@@ -1,5 +1,6 @@
 package com.samisalah.zawiya.ui
 
+import android.graphics.Color
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -62,7 +63,7 @@ internal class SemesterPage(private val a: MainActivity) {
     private fun term() {
         with(a) {
             Semesters.seen(); val p = App.prefs
-            head("Your semester", "Every class or shift ahead, held up against every prayer.")
+            head("Your semester", "Every class or shift ahead, held up against every prayer.", pic = picFor("semester").takeIf { !p.placed || !Calendars.any(this) && p.classes.isEmpty() })
             if (!p.placed) { page.put(body("First Zawiya needs to know where you pray.", ink), 22); page.put(button("Use my location", ink, true) { locate() }, 18); page.put(button("Add my masjid instead", ink, false) { places.masjid(null) }, 12); return }
             if (!Calendars.any(this) && p.classes.isEmpty()) { empty(); return }
             val r = Semesters.term(this, ::fresh); if (r == null) { waiting(); return }
@@ -77,7 +78,7 @@ internal class SemesterPage(private val a: MainActivity) {
                 if (unfolded) l.forEach { j -> page.put(item(j.course.title, j.course.line, ink, rowTile(Pic.TERM)) { open(CLASS + j.course.id) }, 2) }
             }
             if (r.fridays && p.semesterJumuah) page.put(item("Add your Jumu’ah times", "Then Fridays are checked too", ink, mini(Pic.MASJID, 44)) { open("masjid") }, 14)
-            page.put(button("Type a class in", ink, false, "Good for trying out a schedule before you sign up") { form(null) }, 24)
+            page.put(picRow(Pic.EDIT, "Type a class in", "Good for trying out a schedule before you sign up") { form(null) }, 24)
             if (p.masajid.isNotEmpty()) page.put(switch("Check Jumu’ah", "Turn it off if you pray Dhuhr on Fridays", p.semesterJumuah, icon = rowTile(Pic.MINBAR)) { p.semesterJumuah = it; draw(true) }, 14)
             if (r.left > 0) page.put(link(t("{0} left out. Bring back", Reports.plural(r.left, "thing")), ink) { p.semesterOut = emptySet(); draw(true) }, 10, WRAP)
             if (r.missing > 0) page.put(small(t("There are {0} when the sun doesn’t rise or set where you are. Ask your masjid how they pray on those.", Reports.plural(r.missing, "day")), ink), 16)
@@ -91,8 +92,8 @@ internal class SemesterPage(private val a: MainActivity) {
             put(label("Bring in your classes first", 19f, ink.text, BOLD))
             put(small("Most schools give a calendar link, and so do many jobs. Once it’s in, Zawiya goes through every class and every prayer until the term ends, clock changes too.", ink), 5)
         }, 24)
-        page.put(button("Add a calendar", ink, true, "From your phone, or a link") { open("calendars") }, 18)
-        page.put(button("Type a class in", ink, false, "Good for trying out a schedule before you sign up") { form(null) }, 12)
+        page.put(picRow(picFor("calendars"), "Add a calendar", "From your phone, or a link", gold = true) { open("calendars") }, 18)
+        page.put(picRow(Pic.EDIT, "Type a class in", "Good for trying out a schedule before you sign up") { form(null) }, 12)
     }
 
     /** What happens, when, and the way through. */
@@ -123,7 +124,7 @@ internal class SemesterPage(private val a: MainActivity) {
             if (j.hard.isEmpty()) page.put(label("Every prayer has room.", 19f, ink.text, BOLD), 22)
             else page.put(card(ink) { j.hard.forEachIndexed { i, f -> finding(f, if (i == 0) 0 else 18) } }, 22)
             if (asks.isNotEmpty()) {
-                page.put(button(if (k.work) "Write to my manager" else "Write to the professor", ink, true, "A short email, ready for you to change") { write(k, k.work) }, 18)
+                page.put(picRow(Pic.LETTER, if (k.work) "Write to my manager" else "Write to the professor", "A short email, ready for you to change", gold = true) { write(k, k.work) }, 18)
                 page.put(link(if (k.work) "Write to a professor instead" else "Write to a manager instead", ink) { write(k, !k.work) }, 4, WRAP)
                 if (!k.work && k.first.isAfter(Engine.date())) page.put(small("It hasn’t started yet, so another section might sit better with the prayers.", ink), 8)
                 if (!k.work && asks.any { it.jumuah }) page.put(small("Many campuses have a Jumu’ah of their own, closer and at other times. The Muslim students there will know.", ink), 8)
@@ -184,7 +185,7 @@ internal class SemesterPage(private val a: MainActivity) {
             part("Subject", now.subject, 1) { now.subject = it }; part("The email", now.body, 12) { now.body = it }
             page.put(small("The parts in brackets are yours to fill in.", ink), 8)
             page.put(button("Open in my email app", ink, true) { send(now) }, 16)
-            page.put(button("Copy it", ink, false, "Without the subject") { copy(now.body, "Copied.") }, 12)
+            page.put(picRow(Pic.PASTE, "Copy it", "Without the subject") { copy(now.body, "Copied.") }, 12)
             page.put(link("Start over", ink) { drafts.remove(key); draw(true) }, 8, WRAP)
         }
     }
@@ -212,11 +213,11 @@ internal class SemesterPage(private val a: MainActivity) {
                     gravity = Gravity.CENTER; minHeight = a.dp(48); isClickable = true; isFocusable = true; isSelected = d in x.days; contentDescription = Say.weekday(DayOfWeek.of(d))
                     background = a.box(if (d in x.days) ink.accent else 0, if (d in x.days) 0 else mix(ink.bg, ink.edge, .6f), 24); setOnClickListener { x = x.copy(days = if (d in x.days) x.days - d else x.days + d); fill() }
                 }, if (d == 1) 0 else 6, 0, WRAP, 1f) }, 14)
-                fun time(m: Int, sub: String, set: (Int) -> Unit) = a.button(Say.clock(Semester.minute(m)), ink, false, sub) { TimePickerDialog(a, picker(), { _, h, n -> set(h * 60 + n); fill() }, m / 60, m % 60, Words.h24 ?: Words.lang.h24).show() }
+                fun time(m: Int, sub: String, set: (Int) -> Unit) = dayButton(Say.clock(Semester.minute(m)), sub) { TimePickerDialog(a, picker(), { _, h, n -> set(h * 60 + n); fill() }, m / 60, m % 60, Words.h24 ?: Words.lang.h24).show() }
                 // moving the start keeps the length
                 pair(time(x.start, "Starts") { m -> x = x.copy(start = m, end = Math.floorMod(m + Math.floorMod(x.end - x.start, 1440), 1440)) }, time(x.end, "Ends") { x = x.copy(end = it) })
                 if (x.end <= x.start) put(a.small("It ends the next day.", ink), 6)
-                pair(a.button(Say.short(x.first), ink, false, "First day") { day(x.first) { x = x.copy(first = it); fill() } }, a.button(Say.short(x.last), ink, false, "Last day") { day(x.last) { x = x.copy(last = it); fill() } })
+                pair(dayButton(Say.short(x.first), "First day") { day(x.first) { x = x.copy(first = it); fill() } }, dayButton(Say.short(x.last), "Last day") { day(x.last) { x = x.copy(last = it); fill() } })
             } }
             fill()
             put(a.button(if (old == null) "Check it" else "Save", ink, true) {
@@ -235,7 +236,7 @@ internal class SemesterPage(private val a: MainActivity) {
         s.show {
             put(a.title("Which dates?", ink, 22f), 18); put(a.small("The term you’re thinking about, from its first day to its last.", ink), 5)
             val box = a.col(); put(box, 8)
-            fun fill() { box.removeAllViews(); box.pair(a.button(Say.short(from), ink, false, "First day") { day(from) { d -> to = d.plusDays(java.time.temporal.ChronoUnit.DAYS.between(from, to)); from = d; fill() } }, a.button(Say.short(to), ink, false, "Last day") { day(to) { to = it; fill() } }) }
+            fun fill() { box.removeAllViews(); box.pair(dayButton(Say.short(from), "First day") { day(from) { d -> to = d.plusDays(java.time.temporal.ChronoUnit.DAYS.between(from, to)); from = d; fill() } }, dayButton(Say.short(to), "Last day") { day(to) { to = it; fill() } }) }
             fill()
             put(a.button("Check these", ink, true) { if (to.isBefore(from)) s.say("The last day is before the first one.") else if (to.isAfter(from.plusWeeks(LONG))) s.say("That’s longer than a school year. Pick a closer last day.") else set("$from $to") }, 18)
             put(a.button(t("The next {0} weeks", Semester.WEEKS), ink, false) { set("") }, 10)
@@ -243,6 +244,14 @@ internal class SemesterPage(private val a: MainActivity) {
     }
 
     private companion object { const val CLASS = "semester/class/"; const val LETTER = "semester/letter/"; const val LONG = 44L }
+
+    /** A day of the term to pick, with what it is under it. */
+    private fun dayButton(day: String, what: String, tap: () -> Unit): View = a.col {
+        gravity = Gravity.CENTER; minimumHeight = a.dp(58); pad(a.dp(12), a.dp(11), a.dp(12), a.dp(11))
+        background = a.box(Color.TRANSPARENT, ink.edge, 30); foreground = a.wash(30)
+        put(a.label(day, 17f, ink.text, MEDIUM) { gravity = Gravity.CENTER }); put(a.label(what, 13.5f, ink.soft) { gravity = Gravity.CENTER }, 2)
+        isClickable = true; isFocusable = true; tag = "day-pick"; contentDescription = t("{0}. {1}", day, t(what)); setOnClickListener { tap() }
+    }
 }
 
 /** Weeks across, hours down. The class stays where it is, and the prayer moves through it. */

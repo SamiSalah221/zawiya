@@ -123,6 +123,11 @@ class MainActivity : Activity() {
             setup.insets(s.top, if (k > 0) 0 else s.bottom)
             sheets.bottom = if (k > 0) 0 else s.bottom
             keyboard = k; clearTop = s.top; clearBottom = s.bottom
+            wide?.let { w ->
+                w.visibility = if (k > 0) View.GONE else View.VISIBLE
+                // the page moved up by the picture, so bring the field being typed in back into sight once it’s laid out
+                if (k > 0) scroll.post { currentFocus?.let { f -> f.requestRectangleOnScreen(android.graphics.Rect(0, 0, f.width, f.height), true) } }
+            }
             (scroll.layoutParams as FrameLayout.LayoutParams).topMargin = s.top
             bar.setPadding(0, 0, 0, s.bottom); bars()
             cover?.setPadding(0, clearTop, 0, clearBottom); paint(); i
@@ -323,12 +328,24 @@ class MainActivity : Activity() {
         })
     }
 
-    /** The top of a room: back, its name, and one line about it. */
-    internal fun head(title: String, sub: String = "") {
+    /** The picture across the head of a page that would be mostly empty without it. It steps aside while the keyboard is up. */
+    private var wide: View? = null
+
+    /** A page’s way back and its name. [pic] goes wide under them, on the pages that have little else. */
+    internal fun head(title: String, sub: String = "", pic: Pic? = null) {
+        wide = null
         page.put(row {
             put(backButton(::back), 0, dp(48), dp(48))
             put(title(title, ink, 27f), 14, 0, WRAP, 1f)
         })
+        if (pic != null) {
+            val c = resources.configuration; val low = c.screenHeightDp < 600 || c.screenWidthDp < 340 || big > 1.3f
+            val art = PicTile(this, pic, .9f); wide = art; art.visibility = if (keyboard > 0) View.GONE else View.VISIBLE
+            // edge to edge, out past the page’s own sides
+            page.clipToPadding = false
+            page.put(art, 16, FILL, dp(if (low) 110 else 200))
+            (art.layoutParams as LinearLayout.LayoutParams).apply { marginStart = -page.paddingStart; marginEnd = -page.paddingEnd }
+        }
         if (sub.isNotEmpty()) page.put(body(sub, ink), 12)
     }
 

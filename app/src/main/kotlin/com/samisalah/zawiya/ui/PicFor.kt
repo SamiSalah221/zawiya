@@ -13,7 +13,7 @@ fun picFor(id: String): Pic = when (id) {
     "qibla" -> Pic.KAABA
     "times" -> Pic.TIMES
     "iqamah" -> Pic.CLOCK
-    "masjid", "after" -> Pic.MASJID
+    "masjid" -> Pic.MASJID
     "atmasjid", "at-masjid" -> Pic.PIN
     "wudu", "wuducheck" -> Pic.DROP
     "prayers", "sunnah" -> Pic.RUG
@@ -27,11 +27,10 @@ fun picFor(id: String): Pic = when (id) {
     "travel" -> Pic.PLANE
     "friday" -> Pic.SALAWAT
     "khutbah" -> Pic.MINBAR
-    "adhkar" -> Pic.BEADS
+    "adhkar", "after" -> Pic.BEADS
     "morning" -> Pic.MORNING
     "evening" -> Pic.EVENING
-    "bedtime" -> Pic.SLEEP
-    "sleep" -> Pic.WAKING
+    "bedtime", "sleep" -> Pic.SLEEP
     "dhikr" -> Pic.DHIKR
     "duas" -> Pic.DUAS
     "hearts" -> Pic.HEART
@@ -68,13 +67,13 @@ fun picFor(id: String): Pic = when (id) {
     "ramadan" -> Pic.LANTERN
     "data" -> Pic.SAVE
     "updates" -> Pic.UPDATE
-    "learned" -> Pic.LAMP
-    "lights" -> Pic.HOME
+    "learned" -> Pic.CHART
+    "lights" -> Pic.LAMP
     "suggest" -> Pic.PEOPLE
     "about" -> Pic.ABOUT
     "addons" -> Pic.ADDON
     "fountain" -> Pic.FOUNTAIN
-    "yourday", "day" -> Pic.SLEEP
+    "yourday", "day" -> Pic.YOURDAY
     "clean" -> Pic.BROOM
     "setup", "method" -> Pic.GEAR
     else -> Pic.ABOUT
@@ -97,7 +96,7 @@ fun featurePic(id: String): Pic = when (id) {
     "unload" -> Pic.PASTE
     "open-time" -> Pic.HOURGLASS
     "nudges" -> Pic.BELL
-    "export" -> Pic.UPDATE
+    "export" -> Pic.CALENDAR
     "khatmah" -> Pic.CALMOON
     "widgets" -> Pic.APPS
     else -> picFor(id)

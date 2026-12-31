@@ -139,15 +139,15 @@ fun Context.box(fill: Int, stroke: Int = 0, r: Int = 18): GradientDrawable = Gra
 }
 
 /** [strong] is the main action, otherwise an outlined one. */
-fun Context.button(s: CharSequence, ink: Ink, strong: Boolean, sub: CharSequence? = null, tap: () -> Unit): View = col {
+/** One action on one line. Something with a line under its name is a [picRow], which has a picture. */
+fun Context.button(s: CharSequence, ink: Ink, strong: Boolean, tap: () -> Unit): View = PlainButton(this).apply {
     val fg = if (strong) ink.onAccent else ink.text
     minimumHeight = dp(58); gravity = Gravity.CENTER
     pad(dp(if (big > 1.4f) 12 else 22), dp(11), dp(if (big > 1.4f) 12 else 22), dp(11))
     background = RippleDrawable(ColorStateList.valueOf(0x33808080), box(if (strong) ink.accent else Color.TRANSPARENT, if (strong) 0 else ink.edge, 30), box(Color.WHITE, 0, 30))
     put(label(s, 17f, fg, MEDIUM) { gravity = Gravity.CENTER })
-    if (sub != null) put(label(sub, 13.5f, if (strong) (fg and 0x00FFFFFF) or 0xD9000000.toInt() else ink.soft) { gravity = Gravity.CENTER }, 2)
     isClickable = true; isFocusable = true
-    contentDescription = if (sub == null) tr(s) else t("{0}. {1}", tr(s), tr(sub))
+    contentDescription = tr(s)
     setOnClickListener { tap() }
 }
 
@@ -165,17 +165,20 @@ fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Nigh
     pictured = icon != null
     minimumHeight = dp(64); pad(0, dp(9), 0, dp(9))
     if (icon != null) put(icon, 0, WRAP)
-    put(col {
-        put(label(title, 16f, ink.text, MEDIUM)); if (!sub.isNullOrEmpty()) put(label(sub, 14f, ink.soft), 1)
-    }, if (icon != null) 14 else 0, 0, WRAP, 1f)
+    words = col { put(label(title, 16f, ink.text, MEDIUM)); if (!sub.isNullOrEmpty()) put(label(sub, 14f, ink.soft), 1) }
+    put(words!!, if (icon != null) 14 else 0, 0, WRAP, 1f)
     (end ?: if (tap != null) icon(com.samisalah.zawiya.R.drawable.ic_next, ink.soft, 20) else null)?.let { put(it, 10, WRAP, WRAP) }
     if (tap != null) { isClickable = true; isFocusable = true; background = press(ink.text); contentDescription = if (sub.isNullOrEmpty()) tr(title) else t("{0}. {1}", tr(title), tr(sub)); setOnClickListener { tap() } }
 }
 
+/** A [button], which the tests know by its kind. */
+class PlainButton(c: Context) : LinearLayout(c) {
+    init { orientation = VERTICAL }
+}
+
 /** A row of settings, which says whether it came with a picture. */
-class ItemRow(c: Context) : LinearLayout(c) {
+class ItemRow(c: Context) : FitRow(c) {
     var pictured = false
-    init { orientation = HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
 }
 
 /** A touch shows as a faint wash of the color of the words. */

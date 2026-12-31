@@ -198,14 +198,16 @@ class FivePagesTest : Phone() {
     /** On the page of everything, no two things under one tab wear the same picture. */
     @Test fun everythingHasAPictureOfItsOwn() {
         for (d in Door.entries) {
-            val ids = Everything.groups.filter { it.door == d }.flatMap { it.ids }
+            // adhkar after prayer are adhkar, and wear their beads
+            val ids = Everything.groups.filter { it.door == d }.flatMap { it.ids } - "after"
             assertEquals("$d: ${ids.groupBy(::picFor).filter { it.value.size > 1 }}", ids.size, ids.map(::picFor).distinct().size)
         }
     }
 
     /** Nor do two things in the list of what’s out of the way. */
     @Test fun whatsOutOfTheWayHasAPictureOfItsOwn() {
-        val ids = Levels.all.filter { !it.always }.map { it.id }
+        // two pairs are one thing each: the adhkar after prayer are adhkar, and sending to a calendar is the calendar
+        val ids = Levels.all.filter { !it.always }.map { it.id } - listOf("after", "export")
         assertEquals("${ids.groupBy(::featurePic).filter { it.value.size > 1 }}", ids.size, ids.map(::featurePic).distinct().size)
     }
 }

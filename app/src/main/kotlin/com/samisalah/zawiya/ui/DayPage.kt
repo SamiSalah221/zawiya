@@ -73,8 +73,8 @@ internal class DayPage(private val a: MainActivity) {
             put(title("Where are you?", Night, 30f), 26)
             put(body("Zawiya builds the day around the prayers, so it starts with where you pray. This stays on your phone, and nothing closes until it knows.", Night), 10)
             put(button("Use my location", Night, true) { locate() }, 26)
-            put(button("Add my masjid instead", Night, false, "By name, link or numbers") { places.masjid(null) }, 12)
-            put(button("Type my city", Night, false, "No location and no internet needed") { masjidPage.city() }, 12)
+            put(picRow(Pic.MASJID, "Add my masjid instead", "By name, link or numbers") { places.masjid(null) }, 12)
+            put(picRow(Pic.HOME, "Type my city", "No location and no internet needed") { masjidPage.city() }, 12)
             put(link("What else it needs", Night) { open("setup") }, 14, WRAP)
         })
     }
@@ -105,7 +105,7 @@ internal class DayPage(private val a: MainActivity) {
         put(a.body("Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.", Night), 8)
         put(a.col { saying(Texts.shorten, Night) }, 20); put(a.col { saying(Texts.join, Night) }, 20); put(a.col { saying(Texts.journey, Night) }, 20)
         put(a.small("Scholars differ on how long a stay still counts as travel, and the Hanafi school keeps every prayer in its own time on the road too. Ask yours.", Night), 16)
-        put(a.button("I’m not travelling", Night, false, "Until you’re home again") { App.prefs.travel = "off"; s.close(); Engine.timesChanged(); GuardService.poke(); a.draw(true) }, 20)
+        put(a.picRow(picFor("travel"), "I’m not travelling", "Until you’re home again") { App.prefs.travel = "off"; s.close(); Engine.timesChanged(); GuardService.poke(); a.draw(true) }, 20)
         put(a.button("Close", Night, true) { s.close() }, 10)
     }
 

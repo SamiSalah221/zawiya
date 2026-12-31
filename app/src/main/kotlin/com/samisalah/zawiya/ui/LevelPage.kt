@@ -205,7 +205,7 @@ internal class LevelPage(private val a: MainActivity) {
     /** [first] is the one screen for someone who was here before there were levels. */
     private fun pick(first: Boolean): Unit = with(a) {
         val on = choice ?: Stage.of(p.level) ?: Stage.FULL
-        if (first) page.put(title("Pick what fits you", ink, 28f)) else head("Level")
+        if (first) page.put(title("Pick what fits you", ink, 28f)) else head("Level", pic = picFor("level"))
         page.put(body("Everything you use stays as it is. This only decides what else you see.", ink), 10)
         page.put(card(ink) {
             pad(dp(18), dp(4), dp(12), dp(4))

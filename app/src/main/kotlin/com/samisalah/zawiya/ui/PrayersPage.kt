@@ -58,8 +58,10 @@ internal class PrayersPage(private val a: MainActivity) {
                 pad(dp(14), dp(8), dp(14), dp(10))
                 Engine.slots(d).forEach { x -> put(row {
                     minimumHeight = dp(48); isClickable = true; isFocusable = true; foreground = wash(10); setOnClickListener { dayPage.prayerSheet(x) }
-                    put(onCream(x.label, 15.5f), 0, 0, WRAP, 1f)
-                    put(onCream(dayPage.state(x), 14f, false).apply { gravity = Gravity.END }, 10, 0, WRAP, 1.6f)
+                    put(skyTile(Hours.of(x.prayer.id)), 0, WRAP)
+                    // with large text the state goes under the name, so neither is broken
+                    if (big > 1.3f) put(col { put(onCream(x.label, 15.5f)); put(onCream(dayPage.state(x), 14f, false), 1) }, 10, 0, WRAP, 1f)
+                    else { put(onCream(x.label, 15.5f), 10, 0, WRAP, 1f); put(onCream(dayPage.state(x), 14f, false).apply { gravity = Gravity.END }, 10, 0, WRAP, 1.6f) }
                 }, 4) }
                 put(onCream("Tap one to fix how it was logged.", 13.5f, false), 10)
             }, 12)

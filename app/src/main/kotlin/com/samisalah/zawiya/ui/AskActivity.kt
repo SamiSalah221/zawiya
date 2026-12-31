@@ -156,7 +156,7 @@ class AskActivity : Activity() {
         val counts = App.store.sessions(Engine.day()).filter { it.kind == Kind.TEXT }.groupingBy { it.who?.lowercase() ?: "" }.eachCount()
         known.forEachIndexed { i, n ->
             val c = counts[n.lowercase()] ?: 0
-            page.put(button(n, ink, false, if (c == 0) null else t("{0} today", Reports.plural(c, "time"))) { go(Kind.TEXT, n) }, if (i == 0) 24 else 8)
+            page.put(picRow(Pic.PEOPLE, n, if (c == 0) "" else t("{0} today", Reports.plural(c, "time"))) { go(Kind.TEXT, n) }, if (i == 0) 24 else 8)
         }
         page.put(field, 24)
         page.put(button(t("Start, {0} minutes", Kind.TEXT.budgetMin), ink, true) { send() }, 10)

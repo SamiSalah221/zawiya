@@ -50,7 +50,7 @@ internal class MasjidPage(private val a: MainActivity) {
         AtMasjid.again(this)
         head("At the masjid", "When you reach a masjid you saved around a prayer’s time, Zawiya notices by itself. You don’t have to say you’re going.")
         masjidCard(ink) { draw(true) }?.let { page.put(it, 20) }
-        if (p.masajid.isEmpty()) page.put(button("Add my masjid", ink, true, "So Zawiya knows where it is") { places.masjid(null) }, 20)
+        if (p.masajid.isEmpty()) page.put(picRow(Pic.MASJID, "Add my masjid", "So Zawiya knows where it is", gold = true) { places.masjid(null) }, 20)
         else {
             if (!GuardService.running || !has(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) {
                 page.put(small("It can’t look for you yet. It needs the prayer lock switched on, and location allowed all the time.", ink), 16)
@@ -66,7 +66,7 @@ internal class MasjidPage(private val a: MainActivity) {
             put(switch("The duas", "For going in and for going out", p.duasOn && p.shows("atmasjid"), icon = rowTile(Pic.DUAS)) { on -> LevelStart.onlyAtMasjid("duas"); turn("atmasjid", on) { p.duasOn = on; Beat.schedule(this@with) } }); line()
             put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn && p.shows("atmasjid"), icon = rowTile(Pic.TIMER)) { on -> LevelStart.onlyAtMasjid("count"); turn("atmasjid", on) { p.countOn = on; Beat.schedule(this@with) } })
         }
-        if (p.quietOn && !AtMasjid.allowed(this)) page.put(button("Allow Do Not Disturb", ink, true, "Android hasn’t let Zawiya use it yet") { allowQuiet() }, 14)
+        if (p.quietOn && !AtMasjid.allowed(this)) page.put(picRow(Pic.BELL, "Allow Do Not Disturb", "Android hasn’t let Zawiya use it yet", gold = true) { allowQuiet() }, 14)
         page.put(small("If your phone can’t tell that you left, the sound still comes back by itself, after 90 minutes at the most. It’s two hours for Jumu’ah, and two and a half for Isha in Ramadan.", ink), 14)
         page.put(small("Who can still ring is up to your phone’s own Do Not Disturb settings. If you change the sound yourself while you’re there, Zawiya leaves it alone.", ink), 10)
         section("What it reminds you of")
@@ -98,12 +98,12 @@ internal class MasjidPage(private val a: MainActivity) {
         section("Where you are"); val x = Where.city
         if (x == null) {
             page.put(small("Prayer times follow your phone. If you’d rather not use location, type your city.", ink), 4)
-            page.put(button("Type my city", ink, false, "No location and no internet needed") { city() }, 12)
+            page.put(picRow(Pic.HOME, "Type my city", "No location and no internet needed") { city() }, 12)
         } else {
             page.put(label(Where.name(x), 18f, ink.text, MEDIUM), 10); Where.about(x).let { if (it.isNotEmpty()) page.put(small(it, ink), 1) }
             page.put(small("You picked this one, so it holds until you follow your phone again.", ink), 6)
             if (Where.clockOff()) page.put(col { clockNote(this) }, 10) else page.put(link("Change the city", ink) { city() }, 2, WRAP)
-            page.put(button("Follow where I am", ink, false, "Uses your phone’s location again") { follow() }, 8)
+            page.put(picRow(Pic.PIN, "Follow where I am", "Uses your phone’s location again") { follow() }, 8)
         }
     }
 
@@ -228,7 +228,7 @@ internal fun Context.masjidCard(ink: Ink, gate: Gate? = null, done: () -> Unit):
             } else put(col { leaving() }, 14)
         }
         val s = when (gate) { is Gate.Ask -> gate.slot; is Gate.PrayHome -> gate.slot; else -> null }
-        if (s != null && s.key == v.key) put(button(t("I’m here for {0}", name), ink, true, "Your phone opens, and it’s logged after iqamah") { AtMasjid.praying(v); done() }, 14)
+        if (s != null && s.key == v.key) put(picRow(Pic.TICK, t("I’m here for {0}", name), "Your phone opens, and it’s logged after iqamah", gold = true) { AtMasjid.praying(v); done() }, 14)
         if (AtMasjid.quiet) { put(small(t("Your phone is quiet. The sound comes back when you leave, or at {0} at the latest.", Engine.hm(v.until)), ink), 12); put(link("Bring the sound back now", ink) { AtMasjid.loud(context); done() }, 0, WRAP) }
     }
 }
