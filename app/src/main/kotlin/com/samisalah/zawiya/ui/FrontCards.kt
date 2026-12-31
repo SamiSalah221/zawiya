@@ -6,6 +6,7 @@ import com.samisalah.zawiya.core.DayLevels
 import com.samisalah.zawiya.core.Entry
 import com.samisalah.zawiya.core.Front
 import com.samisalah.zawiya.core.HOUR
+import com.samisalah.zawiya.core.Home
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Slot
@@ -30,11 +31,11 @@ internal class FrontCards(private val a: MainActivity) {
     private val day get() = a.dayPage
     private val p get() = App.prefs
 
-    /** The prayer whose time is in and isn't logged. The day page must have read today first. */
+    /** The prayer whose time is in and isn’t logged, with the time it is to be prayed in. */
     fun due(now: Long): Slot? {
         if (Engine.resting) return null
-        val recs = App.store.prayers(day.shape.date.minusDays(1).toString())
-        return day.shape.slots.lastOrNull { it.adhan <= now && now < it.ends && it.adhan >= p.startedAt && recs[it.key]?.let { r -> r.doneAt == null && r.how == null } != false }
+        val around = Engine.around(now)
+        return Home.due(now, around, App.store.prayers(around.first().date.toString()), p.startedAt)
     }
 
     /** Ticks, says so, and offers to take it back. */
@@ -81,7 +82,11 @@ internal class FrontCards(private val a: MainActivity) {
         visitShown(now)?.let { v ->
             card("masjid", Front.Kind.PRAYER, t("You’re at {0}", v.masjid), if (AtMasjid.quiet) "Your phone is quiet" else "At the masjid", at = 0, open = { a.goDoor(Door.DAY) })
         }
-        due(now)?.let { x -> card("prayer", Front.Kind.PRAYER, x.label, day.state(x), at = x.adhan, prayer = true, open = { day.prayerSheet(x) }) }
+        due(now)?.let { x ->
+            // the sheet and its words are about the prayer itself, not the time it was moved to
+            val own = Engine.around(now).first { it.key == x.key }
+            card("prayer", Front.Kind.PRAYER, x.label, day.state(own), at = x.adhan, prayer = true, open = { day.prayerSheet(own) })
+        }
         if (OtherMasjid.question() != null) card("save-masjid", Front.Kind.TODO, "Save this masjid?", "Give it a name", at = 0, open = { a.goDoor(Door.DAY) })
 
         // ---- learning ----
@@ -105,7 +110,8 @@ internal class FrontCards(private val a: MainActivity) {
             card(id, if (front) Front.Kind.DAY else Front.Kind.DUE, name, line, at = at, tick = tick)
         }
         val sunnahs = if (extra) day.sunnahRows() else emptyList()
-        for (x in sunnahs) if (x.id !in kept && (x.band == band || (DayLevels.row(x.id) == "friday" && x.band < band))) {
+        // and not before their time is in. Friday’s own are for the whole day
+        for (x in sunnahs) if (x.id !in kept && (if (DayLevels.row(x.id) == "friday") x.band <= band else x.band == band && x.at <= now)) {
             val tick = { done({ day.mark(x.id) }) { day.mark(x.id) } }
             if (DayLevels.row(x.id) == "friday") fridays(x.id, x.title, x.sub, x.at, tick)
             else card(x.id, Front.Kind.DUE, x.title, x.sub, at = x.at, prayer = true, tick = tick)
@@ -116,16 +122,20 @@ internal class FrontCards(private val a: MainActivity) {
         for (e in shown) {
             val item = e.item
             if (item == null || item in kept || (e.kind != Block.ADDED && e.kind != Block.ROUTINE) || e.s > now) continue
+            val friday = item == "kahf" || item == "salawat"
+            // what belonged to an earlier part of the day doesn’t stand in front any more. It stays on the day page.
+            // Quran reading that has passed is the pages that are left, below
+            if (item == "tilawah" && e.e <= now || !friday && item != "tilawah" && shape.band(e.s) < band) continue
             if ((e.title == "Wind down" || e.title == "Sleep") && !p.shows("sleep")) continue
             if (e.title == "Sleep" || sunnahs.any { it.id == item }) continue
             val name = if (e.title == "Wind down") "Bedtime adhkar" else e.title
             val tick = { done({ day.markEntry(item, e.added) }) { e.added?.let(App.store::unfinishAdded); Engine.keep(today, item, null) } }
-            if (item == "kahf" || item == "salawat") fridays(item, name, Engine.hm(e.s), e.s, tick)
-            else card("item $item", Front.Kind.DUE, name, Engine.hm(e.s), at = e.s, tick = tick)
+            if (friday) fridays(item, name, "Now", e.s, tick)
+            else card("item $item", Front.Kind.DUE, name, "Now", at = e.s, tick = tick)
         }
 
         val (read, goal) = Engine.pagesToday(today)
-        if (!simple && p.shows("quran") && read < goal && plan.entries.none { it.item == "tilawah" })
+        if (!simple && p.shows("quran") && read < goal && "tilawah" !in kept && plan.entries.none { it.item == "tilawah" && it.e > now })
             card("quran", Front.Kind.DUE, "Quran", t("{0} left today", Reports.plural(goal - read, "page")), at = now, open = { a.open("quran") })
 
         // Ramadan's own, when they're near

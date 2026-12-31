@@ -29,7 +29,8 @@ fun frontRules() {
     }
     eq(ids(asr, late, lock), listOf("LOCK_OFF", "ADHAN", "asr"), "two warnings both show, the lock first")
     eq(ids(late, allow, asr), listOf("PERMISSION", "ADHAN", "asr"), "without the lock")
-    eq(ids(asr, late, allow, lock), listOf("LOCK_OFF", "PERMISSION", "ADHAN"), "three warnings fill it")
+    eq(ids(asr, late, allow, lock), listOf("LOCK_OFF", "PERMISSION", "asr"), "three warnings, and the due prayer keeps a place")
+    eq(ids(friday, late, allow, lock), listOf("LOCK_OFF", "PERMISSION", "ADHAN"), "with no prayer due, three fill it")
 
     val stale = Front.Thing("stale", Front.Kind.WARNING)
     eq(ids(stale, late, asr), listOf("ADHAN", "stale", "asr"), "a warning of no kind waits behind the lock, a permission and the adhan")
@@ -42,7 +43,9 @@ fun frontRules() {
     eq(ids(travel(true), cls), listOf("class", "travel"), "the back of two")
     eq(ids(travel(true)), listOf("travel"), "and alone it is still there")
     eq(ids(lock, asr, adhkar, travel(true)), listOf("LOCK_OFF", "asr", "travel"), "behind a warning")
-    eq(ids(lock, late, asr, travel(true)), listOf("LOCK_OFF", "ADHAN", "travel"), "behind two")
+    eq(ids(lock, late, asr, travel(true)), listOf("LOCK_OFF", "ADHAN", "asr"), "behind two, the prayer that is due keeps a place")
+    eq(ids(lock, late, allow, asr), listOf("LOCK_OFF", "PERMISSION", "asr"), "three warnings still leave the due prayer its place")
+    eq(ids(lock, late, allow, thing("there", Front.Kind.PRAYER)), listOf("LOCK_OFF", "PERMISSION", "ADHAN"), "a card that isn’t a prayer to pray waits like the rest")
     eq(ids(lock, late, allow, travel(true)), listOf("LOCK_OFF", "PERMISSION", "ADHAN"), "three warnings leave no room")
 
     // days without prayer
@@ -73,7 +76,9 @@ fun frontRules() {
         val warnings = may.count { it.kind == Front.Kind.WARNING }
         n++; check(all.size == minOf(may.size, 3)) { "$mix at $at gave ${all.size} of ${may.size}" }
         n++; check(all.map { it.id }.distinct().size == all.size) { "a double in $all" }
-        n++; check(all.take(minOf(warnings, 3)).all { it.kind == Front.Kind.WARNING }) { "a warning not in front: $all" }
+        val due = may.any { it.kind == Front.Kind.PRAYER && it.prayer }
+        n++; check(!due || all.any { it.kind == Front.Kind.PRAYER && it.prayer }) { "a due prayer lost its place: $all of $mix" }
+        n++; check(all.take(minOf(warnings, if (due) 2 else 3)).all { it.kind == Front.Kind.WARNING }) { "a warning not in front: $all" }
         n++; check(all.all { it in may }) { "something that shouldn't show: $all at $at" }
         n++; check((f.end != null) == all.isEmpty() && (f.first == null) == all.isEmpty()) { "end words and things together: $f" }
     }

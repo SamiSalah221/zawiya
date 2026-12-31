@@ -33,6 +33,7 @@ data class Front(val first: Front.Thing?, val more: List<Front.Thing>, val end: 
                 .sortedWith(compareBy<Thing>({ it.kind }, { if (it.kind == Kind.WARNING) it.warning?.ordinal ?: Warning.entries.size else 0 }, { it.at }))
             val warnings = may.filter { it.kind == Kind.WARNING }
             var rest = may.filter { it.kind != Kind.WARNING }
+            val due = rest.firstOrNull { it.kind == Kind.PRAYER && it.prayer }
             // Travel not yet opened leads everything but a warning and a prayer that is due. Once opened it waits at the back.
             val trip = rest.firstOrNull { it.travel }
             if (trip != null) {
@@ -40,7 +41,9 @@ data class Front(val first: Front.Thing?, val more: List<Front.Thing>, val end: 
                 rest = if (!trip.opened) { val due = rest.takeWhile { it.kind == Kind.PRAYER }; due + trip + rest.drop(due.size) }
                     else rest.take(maxOf(2 - warnings.size, 0)) + trip
             }
-            val three = (warnings + rest).take(3)
+            var three = (warnings + rest).take(3)
+            // a prayer that is due always has one of the three places, however much is wrong
+            if (due != null && due !in three) three = three.take(2) + due
             return Front(three.firstOrNull(), three.drop(1), if (three.isEmpty()) end(now) else null)
         }
 

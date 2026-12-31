@@ -8,6 +8,8 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -28,7 +30,7 @@ import kotlin.math.sin
  * Right to left, the whole place is mirrored, and the calligraphy isn’t. Nothing in it moves by itself.
  */
 @SuppressLint("ViewConstructor")
-internal class Courtyard(c: Context, private val yard: Yard, private val night: Boolean, private val words: View, doors: List<Door>,
+internal class Courtyard(c: Context, private val yard: Yard, private val night: Boolean, private val words: View, val big: TextView, val quiet: TextView, doors: List<Door>,
     private val word: String, private val tap: (Door) -> Unit) : ViewGroup(c) {
     /** Where the sun or the moon is, or null when the times can’t say, and then the path is drawn without it. */
     var sky: Home.Sky? = null; set(v) { if (field != v) { field = v; invalidate() } }
@@ -36,7 +38,7 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
     var room = 0
 
     /** Where each door stands in the drawing, its left side, its width, and how much of the wall it takes. */
-    private class Way(val door: Door, val x: Float, val w: Float, val tall: Float, val hitX: Float, val hitW: Float, val size: Float, val name: TextView)
+    private class Way(val door: Door, val x: Float, val w: Float, val tall: Float, val hitX: Float, val hitW: Float, val size: Float, val name: TextView) { var box = Home.Box(0f, 0f) }
 
     private val ways: List<Way> = doors.map { d ->
         val name = object : TextView(c) {
@@ -44,7 +46,7 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
         }.apply {
             id = View.generateViewId()
             text = tr(when (d) { Door.DAY -> "My day"; Door.PRAY -> "Pray"; Door.PHONE -> "My phone" }); contentDescription = text
-            typeface = BOLD; setTextColor(Colors.ON_FLOOR); gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            typeface = BOLD; maxLines = 1; setTextColor(Colors.ON_FLOOR); gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
             minWidth = context.dp(48); minHeight = context.dp(48); setPadding(context.dp(2), 0, context.dp(2), context.dp(8))
             isClickable = true; isFocusable = true; background = press(Colors.ON_FLOOR)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); tap(d) }
@@ -61,8 +63,10 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val oval = RectF()
-    private var fit = Home.Fit(0f, 0f, 0f, true)
+    /** How the last measure came out. */
+    var placed = Home.Fit(0f, 0f, 0f, true, 0f, 0f); private set
     private var names = 0
+    private var built: Pair<Int, Home.Fit>? = null
 
     init {
         setWillNotDraw(false)
@@ -70,45 +74,64 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
         ways.forEach { addView(it.name) }
     }
 
-    private val s get() = width / 390f
+    /** How wide the drawing’s own 390 is, in pixels. A wide or short window has wall to both sides of it. */
+    var across = 0f; private set
+    private val s get() = across / 390f
+    private val side get() = (width - across) / 2
 
-    /** As large as it can be with its longest word still whole. */
-    private fun size(t: TextView, base: Float, wide: Int, s: Float) {
-        var sp = base * minOf(1f, s / resources.displayMetrics.density)
-        val longest = t.text.toString().split(' ', '\n').maxByOrNull { t.paint.measureText(it) } ?: return
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
-        while (sp > 8f && t.paint.measureText(longest) > wide - context.dp(6)) { sp -= .5f; t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp) }
+    /** [t]’s words as they’d be laid out at [size] pixels, [wide] pixels across. Measuring this way changes nothing on the screen. */
+    private fun laid(t: TextView, size: Float, wide: Int): StaticLayout =
+        StaticLayout.Builder.obtain(t.text, 0, t.text.length, TextPaint(t.paint).apply { textSize = size }, wide).setLineSpacing(0f, t.lineSpacingMultiplier)
+            .setIncludePad(t.includeFontPadding).setUseLineSpacingFromFallbacks(true).build()
+
+    /** The lines of a text, each measured at a size of 100 pixels. */
+    private fun lines(t: TextView): List<Home.Line> {
+        val x = laid(t, 100f, 100_000)
+        val tall = x.height / (100f * maxOf(1, x.lineCount))
+        return List(x.lineCount) { Home.Line(x.getLineWidth(it) / 100f * 1.02f, tall) }
+    }
+
+    /** Each door’s name on one line, under its door where it can be. */
+    private fun name(width: Int, s: Float) {
+        val dp = resources.displayMetrics.density
+        val unit = dp * context.big
+        val wide = ways.map { it.name.paint.textSize.let { size -> it.name.paint.measureText(it.name.text.toString()) / size } }
+        val all = Home.names(width.toFloat(), wide, ways.map { it.size * minOf(1f, s / dp) * unit }, ways.map { Home.Box(it.hitX * s, it.hitW * s) }, context.dp(8).toFloat(), 18f * unit)
+        ways.forEachIndexed { i, x -> x.name.setTextSize(TypedValue.COMPLEX_UNIT_PX, all.sizes[i]); x.box = all.boxes[i] }
     }
 
     override fun onMeasure(w: Int, h: Int) {
-        val width = MeasureSpec.getSize(w); val s = width / 390f; val dp = resources.displayMetrics.density
+        val width = MeasureSpec.getSize(w); val dp = resources.displayMetrics.density
+        across = Home.drawn(width / dp, room / dp, 34f) * dp
+        val s = this.s
+        name(across.toInt(), s)
         names = context.dp(34)
         ways.forEach { x ->
-            val wide = (x.hitW * s).toInt(); size(x.name, x.size, wide, s)
-            x.name.measure(MeasureSpec.makeMeasureSpec(wide, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED)
-            names = maxOf(names, x.name.lineCount * x.name.lineHeight + context.dp(12))
+            x.name.measure(MeasureSpec.makeMeasureSpec(x.box.w.toInt(), MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED)
+            names = maxOf(names, x.name.lineHeight + context.dp(12))
         }
-        val large = context.big >= 1.5f
-        fun measure(units: Float) = words.measure(MeasureSpec.makeMeasureSpec((units * s).toInt(), MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED)
-        fun fitted() = Home.fit(width / dp, room / dp, words.measuredHeight / dp, names / dp, large)
-        measure(if (large) 370f else 270f); fit = fitted()
-        // without the path there’s the whole width to write on
-        if (!fit.full && !large) { measure(370f); fit = fitted() }
-        val tall = ((fit.top + fit.wall) * dp).toInt() + names
+        val scale = context.big
+        val most = 37f * minOf(1f, across / dp / 390f) * scale; val mostQuiet = 16f * scale
+        val wrapped = (370f * s).toInt()
+        val plain = (laid(big, most * dp, wrapped).height + laid(quiet, mostQuiet * dp, wrapped).height) / dp + 4f
+        placed = Home.fit(across / dp, room / dp, names / dp, scale >= 1.5f, lines(big), lines(quiet).first(), plain, most, mostQuiet, scale)
+        big.setTextSize(TypedValue.COMPLEX_UNIT_PX, placed.big * dp); quiet.setTextSize(TypedValue.COMPLEX_UNIT_PX, placed.quiet * dp)
+        words.measure(MeasureSpec.makeMeasureSpec(if (placed.full) across.toInt() else wrapped, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED)
+        val tall = ((placed.top + placed.wall) * dp).toInt() + names
         ways.forEach { x ->
-            val top = (fit.top + fit.wall * (1 - x.tall)) * dp - 15 * s
-            x.name.measure(MeasureSpec.makeMeasureSpec((x.hitW * s).toInt(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(tall - top.toInt(), MeasureSpec.EXACTLY))
+            val top = (placed.top + placed.wall * (1 - x.tall)) * dp - 15 * s
+            x.name.measure(MeasureSpec.makeMeasureSpec(x.box.w.toInt(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(tall - top.toInt(), MeasureSpec.EXACTLY))
         }
         setMeasuredDimension(width, tall)
     }
 
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
-        val s = (r - l) / 390f
-        build((r - l).toFloat())
-        val at = ((r - l) - words.measuredWidth) / 2; val y = context.dp(fit.words)
+        val key = (r - l) to placed
+        if (key != built) { build(); built = key }
+        val at = ((r - l) - words.measuredWidth) / 2; val y = context.dp(placed.words)
         words.layout(at, y, at + words.measuredWidth, y + words.measuredHeight)
         ways.forEach { x ->
-            val left = ((if (RTL) 390f - x.hitX - x.hitW else x.hitX) * s).toInt()
+            val left = (side + if (RTL) across - x.box.x - x.box.w else x.box.x).toInt()
             x.name.layout(left, b - t - x.name.measuredHeight, left + x.name.measuredWidth, b - t)
         }
     }
@@ -130,14 +153,14 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
         lineTo(x + w, base); close()
     }
 
-    private fun build(width: Float) {
-        val s = width / 390f; val dp = resources.displayMetrics.density
-        val top = fit.top * dp; val wall = fit.wall * dp; val base = top + wall
+    private fun build() {
+        val s = this.s; val dp = resources.displayMetrics.density
+        val top = placed.top * dp; val wall = placed.wall * dp; val base = top + wall
         // how much the drawing is squeezed from its own height
         val k = wall / (212f * s)
         air = LinearGradient(0f, 0f, 0f, top + 40 * s, yard.skyTop, yard.skyLow, Shader.TileMode.CLAMP)
         behind.clear(); doorways.clear(); front.clear()
-        if (fit.full) dome(s, top + 34 * s)
+        if (placed.full) dome(s, top + 34 * s)
         for (x in ways) {
             val h = wall * x.tall
             arch(doorways, yard.trim, (x.x - 9) * s, base, (x.w + 18) * s, h + 15 * s)
@@ -145,8 +168,13 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
             arch(doorways, when (x.door) { Door.DAY -> yard.dayDoor; Door.PRAY -> yard.glow; Door.PHONE -> yard.phoneDoor }, (x.x + x.w * .1f) * s, base, x.w * .9f * s, h - 8 * s)
         }
         shape(front, yard.hill) {
-            moveTo(34 * s, base); lineTo(34 * s, base - 26 * k * s)
-            cubicTo(52 * s, base - 36 * k * s, 84 * s, base - 34 * k * s, 108 * s, base - 25 * k * s); lineTo(108 * s, base); close()
+            if (day) {
+                moveTo(34 * s, base); lineTo(34 * s, base - 26 * k * s)
+                cubicTo(52 * s, base - 36 * k * s, 84 * s, base - 34 * k * s, 108 * s, base - 25 * k * s); lineTo(108 * s, base)
+            } else {
+                moveTo(0f, base); lineTo(0f, base - 20 * k * s); cubicTo(30 * s, base - 34 * k * s, 84 * s, base - 32 * k * s, 112 * s, base)
+            }
+            close()
         }
         // the shaded side of the moon, around the moon’s middle
         moon.reset(); moon.moveTo(4 * s, -13.5f * s)
@@ -155,40 +183,46 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
         moon.close()
     }
 
+    private val day get() = ways.any { it.door == Door.DAY }
+
     private fun draw(g: Canvas, all: List<Shape>) { p.style = Paint.Style.FILL; for (x in all) { p.color = x.color; g.drawPath(x.path, p) } }
     private fun circle(g: Canvas, x: Float, y: Float, r: Float, color: Int) { p.style = Paint.Style.FILL; p.color = color; g.drawCircle(x, y, r, p) }
     private fun block(g: Canvas, l: Float, t: Float, r: Float, b: Float, color: Int, round: Float = 0f) { p.style = Paint.Style.FILL; p.color = color; g.drawRoundRect(l, t, r, b, round, round, p) }
 
     override fun onDraw(g: Canvas) {
         val w = width.toFloat(); val s = this.s; val dp = resources.displayMetrics.density
-        val top = fit.top * dp; val wall = fit.wall * dp; val base = top + wall
+        val top = placed.top * dp; val wall = placed.wall * dp; val base = top + wall
         val k = wall / (212f * s)
         p.shader = air; p.style = Paint.Style.FILL
         g.drawRect(0f, 0f, w, base, p); p.shader = null
-        g.save()
-        if (RTL) { g.scale(-1f, 1f, w / 2, 0f) }
+        // the 390 of the drawing stands in the middle, and mirrors there
+        fun middle() { g.save(); if (RTL) g.scale(-1f, 1f, w / 2, 0f); g.translate(side, 0f) }
+        middle()
         if (night) for ((x, y) in STARS) if (y * s < top) circle(g, x * s, y * s, 1.8f * s, Colors.ON_FLOOR)
-        if (fit.full) {
+        if (placed.full) {
             draw(g, behind)
             block(g, 193.5f * s, top - 62 * s, 196.5f * s, top - 46 * s, yard.domeShade)
             path(g, s, top)
         }
+        g.restore()
 
+        // the wall runs to both edges, over the foot of the dome
         block(g, 0f, top, w, base, yard.wall)
         block(g, 0f, top, w, top + 8 * s, yard.trim)
+        middle()
         draw(g, doorways)
-        // the garden is in front of My day, and stays where there is no door for it
+        // the garden is in front of My day, and stands larger on its own where there is no door for it
         draw(g, front)
-        tree(g, 72 * s, base - 18 * k * s, .8f * k * s)
+        if (day) tree(g, 72 * s, base - 18 * k * s, .8f * k * s) else tree(g, 62 * s, base - 22 * k * s, 1.25f * k * s)
         if (ways.any { it.door == Door.PHONE }) phone(g, 327 * s, base - 6 * k * s, k * s)
 
+        g.restore()
         block(g, 0f, base, w, height.toFloat(), yard.floor)
         block(g, 0f, base, w, base + 7 * s, yard.edge)
-        g.restore()
 
         val pray = ways.firstOrNull { it.door == Door.PRAY } ?: return
         p.style = Paint.Style.FILL; p.color = yard.letters
-        Khatt.draw(g, word, (pray.x + pray.w / 2) * s, base - 54 * k * s, 96 * s, 54 * k * s, p)
+        Khatt.draw(g, word, side + (pray.x + pray.w / 2) * s, base - 54 * k * s, 96 * s, 54 * k * s, p)
     }
 
     private fun dome(s: Float, b: Float) {

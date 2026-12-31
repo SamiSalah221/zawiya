@@ -66,6 +66,8 @@ class MainActivity : Activity() {
     internal var port = 0; private set
     /** The door they went through, or null on the first screen. */
     internal var door: Door? = null; private set
+    /** The door My day was opened from, when it has no door of its own on the first screen. Back returns there. */
+    private var under: Door? = null
     /** The guide, over the whole screen while it's open. */
     internal var cover: GuideView? = null; private set
     private var clearTop = 0
@@ -128,15 +130,15 @@ class MainActivity : Activity() {
         setContentView(frame)
         paint()
         if (b == null) enter(intent.getStringExtra("tab"), intent.getStringExtra("room"))
-        else { door = Door.entries.firstOrNull { it.id == b.getString("door") }; b.getStringArrayList("rooms")?.let(rooms::addAll); home.open = b.getBoolean("list") }
+        else { door = Door.entries.firstOrNull { it.id == b.getString("door") }; under = Door.entries.firstOrNull { it.id == b.getString("under") }; b.getStringArrayList("rooms")?.let(rooms::addAll); home.open = b.getBoolean("list") }
         if (b == null) { shared(intent); if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) tapped = intent.getStringExtra("prayer") }
     }
 
     /** In from outside, by the names widgets, notifications and the stand use. */
-    private fun enter(tab: String?, room: String?) { val way = Home.lead(tab, room); door = way.door; rooms.clear(); rooms.addAll(way.rooms) }
+    private fun enter(tab: String?, room: String?) { val way = Home.lead(tab, room); door = way.door; under = null; rooms.clear(); rooms.addAll(way.rooms) }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { enter(it, i.getStringExtra("room")) }; tapped = i.getStringExtra("prayer"); shared(i) }
-    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
+    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putString("under", under?.id); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
     override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post(::askLevel); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
@@ -208,7 +210,7 @@ class MainActivity : Activity() {
 
     private fun move(d: Door?, with: List<String>) {
         Walk.page = null; sheets.hush()
-        door = d; rooms.clear(); rooms.addAll(with); if (d != Door.DAY) home.open = false; day = null
+        door = d; under = null; rooms.clear(); rooms.addAll(with); if (d != Door.DAY) home.open = false; day = null
         draw(); if (d == Door.DAY) jump() else scroll.scrollTo(0, 0)
     }
 
@@ -221,7 +223,7 @@ class MainActivity : Activity() {
             cover != null -> cover!!.back()
             rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
             day != null -> { day = null; draw(); jump() }
-            door != null -> goDoor(null)
+            door != null -> goDoor(under)
             else -> finish()
         }
     }
@@ -272,7 +274,7 @@ class MainActivity : Activity() {
     private fun pray() {
         wayOut()
         // someone with two doors has the day of prayers in here
-        if (Door.DAY !in doors()) page.put(item("Your prayers today", null, ink) { goDoor(Door.DAY) }, 8)
+        if (Door.DAY !in doors()) page.put(item("Your prayers today", null, ink) { goDoor(Door.DAY); under = Door.PRAY }, 8)
         zawiya.draw()
     }
 

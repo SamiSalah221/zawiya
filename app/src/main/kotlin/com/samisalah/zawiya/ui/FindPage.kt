@@ -2,6 +2,7 @@ package com.samisalah.zawiya.ui
 
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.inputmethod.InputMethodManager
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Find
@@ -41,7 +42,8 @@ internal class FindPage(private val a: MainActivity) {
                 override fun onTextChanged(t: CharSequence?, start: Int, before: Int, count: Int) = Unit
                 override fun afterTextChanged(e: Editable?) = fill(e?.toString().orEmpty())
             })
-            field.requestFocus()
+            // asking for focus alone leaves the keyboard down
+            field.requestFocus(); field.postDelayed({ a.getSystemService(InputMethodManager::class.java)?.showSoftInput(field, 0) }, 220)
         }
     }
 

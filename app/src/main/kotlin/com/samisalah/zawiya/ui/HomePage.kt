@@ -1,5 +1,6 @@
 package com.samisalah.zawiya.ui
 
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
@@ -15,6 +16,7 @@ import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Slot
 import com.samisalah.zawiya.core.Timetable
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.guard.AfterPrayer
 import com.samisalah.zawiya.guard.Engine
 
 /**
@@ -24,6 +26,8 @@ import com.samisalah.zawiya.guard.Engine
 internal class HomePage(private val a: MainActivity) {
     /** Whether the other two are showing. */
     var open = false
+    /** When a circle was last tapped. It outlives the redraw the tap brings. */
+    private var ticked = -AGAIN
     private val cards = FrontCards(a)
     private val find = FindPage(a)
 
@@ -48,7 +52,7 @@ internal class HomePage(private val a: MainActivity) {
         val more = front.more.map { by.getValue(it.id) }
 
         val word = when { Engine.resting -> "zawiya"; else -> (next.waiting ?: due ?: next.slot).let { if (it.jumuah) "jumuah" else it.prayer.id } }
-        val yards = Courtyard(a, yard, dark, sky.head, doors(), word) { goDoor(it) }.apply { this.sky = path(now) }
+        val yards = Courtyard(a, yard, dark, sky.head, sky.big, sky.quiet, doors(), word) { goDoor(it) }.apply { this.sky = path(now) }
 
         val home = Fitted(yards)
         home.put(yards)
@@ -72,8 +76,8 @@ internal class HomePage(private val a: MainActivity) {
     // ---- the next prayer ----
 
     private fun sky(words: Int, soft: Int): Sky {
-        val scale = minOf(1f, a.resources.displayMetrics.run { widthPixels / density } / 390f)
-        val big = a.label("", 37f * scale, words, BOLD) { gravity = Gravity.CENTER; setLineSpacing(0f, .95f); includeFontPadding = false; isAccessibilityHeading = true }
+        // the courtyard sets both sizes, to what fits under the sun’s path
+        val big = a.label("", 37f, words, BOLD) { gravity = Gravity.CENTER; setLineSpacing(0f, .95f); includeFontPadding = false; isAccessibilityHeading = true }
         val quiet = a.label("", 16f, soft, MEDIUM) { gravity = Gravity.CENTER }
         val head = a.col { id = View.generateViewId(); put(big); put(quiet, 4); isFocusable = true }
         return Sky(head, big, quiet)
@@ -82,19 +86,22 @@ internal class HomePage(private val a: MainActivity) {
     /** “Asr in” over “1 h 11 min”, where the language puts the time last. */
     private fun counted(what: String, at: Long, now: Long): String {
         val left = a.dayPage.left(at, now); val all = t("{0} in {1}", what, left); val i = all.indexOf(left)
-        if (i <= 0) return all
+        if (i < 0) return all
+        // where the language puts the time first, it takes the first line
+        if (i == 0) return all.substring(left.length).trimStart('\u2069', ' ').let { if (it.isEmpty()) all else "$left\n$it" }
         val before = all.substring(0, i).trimEnd('\u2068', ' ')
         return if (before.isEmpty()) all else before + "\n" + all.substring(before.length).trimStart()
     }
 
-    private fun write(sky: Sky, next: DayPage.Next, due: Slot?) {
+    /** True when the words changed. */
+    private fun write(sky: Sky, next: DayPage.Next, due: Slot?): Boolean {
         val now = App.now(); val day = a.dayPage
         val waiting = next.waiting
         val big: String; val quiet: String
         if (waiting != null) {
             big = counted(next.what, next.at, now); quiet = t("{0} {1}", waiting.label, Engine.bare(waiting.adhan))
         } else if (due != null) {
-            big = t(due.label) + "\n" + t(day.state(due)); quiet = t("at {0}", Engine.hm(due.adhan))
+            big = t(due.label) + "\n" + t(day.state(Engine.around(now).first { it.key == due.key })); quiet = t("at {0}", Engine.hm(due.adhan))
         } else {
             val x = next.slot; val iqamah = App.store.prayers(x.date.toString())[x.key]?.iqamah ?: x.iqamahs.firstOrNull()?.takeIf { !x.estimated }
             big = counted(next.what, next.at, now)
@@ -105,9 +112,12 @@ internal class HomePage(private val a: MainActivity) {
                 else -> t("at {0}", Engine.hm(x.adhan))
             }
         }
-        if (sky.big.text.toString() != big) sky.big.text = big
-        if (sky.quiet.text.toString() != quiet) sky.quiet.text = quiet
+        // a short window has no height for two lines
+        val line = if (a.resources.configuration.screenHeightDp < SHORT) big.replace('\n', ' ') else big
+        val changed = sky.big.text.toString() != line || sky.quiet.text.toString() != quiet
+        if (changed) { sky.big.text = line; sky.quiet.text = quiet }
         sky.head.contentDescription = "$big, $quiet"
+        return changed
     }
 
     private fun path(now: Long): Home.Sky? {
@@ -123,12 +133,14 @@ internal class HomePage(private val a: MainActivity) {
     private fun keep(sky: Sky, yard: Courtyard) {
         val day = a.dayPage; val now = App.now(); val x = day.next(); val due = cards.due(now); val shape = day.shape
         val turns = (listOfNotNull(x.at, due?.ends, shape.sunrise, shape.slots[3].adhan, shape.slots[4].ends)
+            // the adhkar after a prayer at the masjid come a while after its iqamah
+            + AfterPrayer.times(now)
             + day.plan.entries.flatMap { listOf(it.s, it.e) }).filter { it > now }.minOrNull() ?: x.at
         var minute = now / 60_000
         a.each = {
             val n = App.now()
             if (n >= turns) a.draw(true) else {
-                write(sky, x, due)
+                if (write(sky, x, due)) yard.requestLayout()
                 if (n / 60_000 != minute) { minute = n / 60_000; yard.sky = path(n) }
             }
         }
@@ -142,7 +154,11 @@ internal class HomePage(private val a: MainActivity) {
             gravity = Gravity.CENTER; background = a.box(0, Colors.CARD_ROSE, 24)
             put(a.icon(R.drawable.ic_check, Colors.CARD_ROSE, 20), 0, a.dp(20), a.dp(20))
         }, 0, a.dp(40), a.dp(40))
-        setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); c.tick!!() }
+        setOnClickListener {
+            // the next thing’s circle lands under the same finger, so a second tap right after is let go
+            val at = SystemClock.uptimeMillis()
+            if (at - ticked >= AGAIN) { ticked = at; performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); c.tick!!() }
+        }
     }
 
     private fun arrow(): View = a.icon(R.drawable.ic_next, Colors.CARD_ROSE, 24)
@@ -182,9 +198,12 @@ internal class HomePage(private val a: MainActivity) {
         put(a.label(end.words, if (end.until == null) 18f else 15.5f, Colors.CARD_SOFT), 1)
     }
 
-    private fun fold(n: Int): View = a.label(if (open) "Just the first one" else if (n == 1) "And 1 more" else t("And {0} more", Say.number(n)), 15.5f, Colors.ON_FLOOR, MEDIUM) {
-        id = View.generateViewId(); gravity = Gravity.CENTER; minHeight = a.dp(48); minWidth = a.dp(200); isClickable = true; isFocusable = true; background = press(Colors.ON_FLOOR)
-        contentDescription = text
+    private fun fold(n: Int): View = a.row {
+        val said = if (open) t("Just the first one") else if (n == 1) t("And 1 more") else t("And {0} more", Say.number(n))
+        id = View.generateViewId(); gravity = Gravity.CENTER; minimumHeight = a.dp(48); minimumWidth = a.dp(200); isClickable = true; isFocusable = true; background = press(Colors.ON_FLOOR)
+        put(a.label(said, 15.5f, Colors.ON_FLOOR, MEDIUM), 0, WRAP)
+        put(a.icon(R.drawable.ic_down, Colors.ON_FLOOR, 16).apply { if (open) rotation = 180f }, 6, a.dp(16), a.dp(16))
+        contentDescription = said
         setOnClickListener { open = !open; a.draw(true) }
     }
 
@@ -214,5 +233,11 @@ internal class HomePage(private val a: MainActivity) {
             yard.room = port - rest
             super.onMeasure(w, h)
         }
+    }
+
+    private companion object {
+        const val AGAIN = 500L
+        /** Under this many dp of screen height, the words on the sky are one line. */
+        const val SHORT = 520
     }
 }
