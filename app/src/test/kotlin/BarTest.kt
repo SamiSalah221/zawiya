@@ -56,7 +56,7 @@ class BarTest : Phone() {
         val a = main(MainActivity.ZAWIYA)
         a.swipe(.8f, .2f); assertEquals(listOf(MainActivity.PHONE), a.on()); a.swipe(.2f, .8f); assertEquals(listOf(MainActivity.ZAWIYA), a.on())
         a.swipe(.6f, .45f); assertEquals("a small one does nothing", listOf(MainActivity.ZAWIYA), a.on())
-        a.into("quran"); a.swipe(.2f, .8f); assertNull("out of a room", a.top)
+        a.tap(MainActivity.ZAWIYA); a.into("quran"); a.swipe(.2f, .8f); assertNull("out of a room", a.top)
         a.tap(MainActivity.APPS); a.swipe(.8f, .2f); assertEquals("nothing past the last", listOf(MainActivity.APPS), a.on())
     }
 
@@ -94,6 +94,25 @@ class BarTest : Phone() {
     private fun pictures(name: String) { for ((tab, n) in tabs) shot(main(tab), "bar_${name}_$n") }
     @Test fun inArabic() { App.app.speak(Lang.AR); pictures("ar") }
     @Test fun inUrdu() { App.app.speak(Lang.UR); pictures("ur") }
+    /** In every language, on a narrow phone too, no name is broken in the middle of a word, and the doorway covers no place. */
+    private fun nothingBroken() {
+        for (l in Lang.entries) for (level in listOf(4, 1)) {
+            App.app.speak(l); com.samisalah.zawiya.App.prefs.level = level
+            val a = main(); settle()
+            val door = android.graphics.Rect().also { a.part("add").getGlobalVisibleRect(it) }
+            for ((tab, _) in tabs) {
+                val v = a.part(tab); if (!v.isShown) continue
+                val name = find(v) { it is android.widget.TextView } as android.widget.TextView; val lay = name.layout
+                for (k in 1 until lay.lineCount) assertTrue("${l.id} $tab: ${name.text}", name.text[lay.getLineEnd(k - 1) - 1].isWhitespace())
+                assertEquals("${l.id} $tab is whole", 0, lay.getEllipsisCount(lay.lineCount - 1))
+                val r = android.graphics.Rect().also { v.getGlobalVisibleRect(it) }
+                if (a.part("add").isShown) assertFalse("${l.id} $tab at level $level is clear of the doorway", android.graphics.Rect.intersects(r, android.graphics.Rect(door.left + 4, r.top, door.right - 4, r.bottom)))
+            }
+        }
+    }
+    @Test @Config(qualifiers = "+w320dp-h640dp") fun namesStayWholeOnANarrowPhone() = nothingBroken()
+    @Test @Config(qualifiers = "+w360dp-h780dp") fun namesStayWhole() = nothingBroken()
+
     @Test @Config(fontScale = 2f) fun withTheLargestText() = pictures("big")
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun onASmallPhoneWithTheLargestText() = pictures("small")
 }

@@ -43,10 +43,10 @@ fun doorsRules(main: File) {
     eq(Doors.of("nowhere"), null, "no tab for a page that isn't there")
     // every page, by its tab. A new one goes on one of these
     val homes = mapOf(
-        Door.DAY to "whole clean",
+        Door.DAY to "whole",
         Door.ZAWIYA to "prayers qibla times makeups quran revise hearts adhkar dhikr duas library khutbah recited learn guide habits back nights shelves tree fountain",
         Door.PHONE to "usage closes closed strict ask extras",
-        Door.APPS to "masjid iqamah at-masjid adhan rest stand lights addons calendars semester lock-ins day learned try language reading updates data setup suggest about level pick-level picked more apps")
+        Door.APPS to "masjid iqamah at-masjid adhan rest stand lights addons calendars semester lock-ins day clean learned try language reading updates data setup suggest about level pick-level picked more apps")
     for (d in Door.entries) eq(Doors.rooms.filter { it.door == d }.map { it.id }.sorted(), homes.getValue(d).split(' ').sorted(), "under ${d.id}")
     eq(Door.entries.map { it.id }, listOf("today", "zawiya", "phone", "apps"), "four tabs, in the order of the bar")
 

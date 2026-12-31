@@ -177,7 +177,7 @@ class MainActivity : Activity() {
     /** The next adhan came while a page was open. It waits while they’re typing, or a sheet or the guide is up. */
     private fun turned() {
         if (sheets.showing || setup.up || cover != null || colors() === inside) return
-        if (currentFocus !is android.widget.EditText || top == "find") draw(true)
+        if (currentFocus !is android.widget.EditText) draw(true)
     }
 
     /** The guide wears the closed phone’s colors. Everything else takes the page’s, and so do the system’s own icons. */
@@ -263,8 +263,9 @@ class MainActivity : Activity() {
         cover(null)
         val shows = App.prefs::shows
         if (tab == PHONE && !shows("report")) tab = DAY
-        // a sheet left open over an adhan keeps its colors until it closes, since its rows are filled in with whatever the page has
-        if (!sheets.showing) inside = colors()
+        // a sheet left open over an adhan keeps its colors until it closes, since its rows are filled in with whatever the page has,
+        // and so does the search while they’re typing, so the keyboard stays up
+        if (!sheets.showing && !(top == "find" && currentFocus is android.widget.EditText)) inside = colors()
         paint()
         // what was typed is forgotten once the search is gone, however it went
         if ("find" !in rooms) search.forget()
