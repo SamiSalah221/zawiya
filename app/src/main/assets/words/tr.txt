@@ -1900,9 +1900,6 @@ Bu günlerde namaz yok
 Nothing closes for prayer, and nothing is owed
 Namaz için hiçbir şey kilitlenmez, borç da yazılmaz
 
-I’m praying again
-Yeniden kılıyorum
-
 Make it yours
 Kendine göre ayarla
 
@@ -1972,9 +1969,6 @@ Bu gece çalışmam lazım
 Bedtime moved two hours. Fajr didn’t.
 Yatma saati iki saat kaydı. Sabah namazı kaymadı.
 
-Due today
-Son günü bugün olanlar
-
 Due {0}.
 Son günü {0}.
 
@@ -1989,9 +1983,6 @@ Clear it
 
 Already handed in, or not yours
 Zaten teslim ettin ya da senin değil
-
-Morning {0}
-Güneş {0}
 
 Sunrise
 Güneşin doğuşu
@@ -2145,15 +2136,6 @@ Now, until {0}
 
 {0} to {1}
 {0} ile {1} arası
-
-. You went
-. Gittin
-
-. Skipped
-. Atladın
-
-. Didn’t happen
-. Olmadı
 
 {0} to {1}. {2}
 {0} ile {1} arası. {2}
@@ -9040,9 +9022,6 @@ Bugünkü namazların
 There are five. Zawiya walks you through each one.
 Beş tanedir. Zawiya her birini sana adım adım gösterir.
 
-Next, {0}
-Sıradaki, {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 Sahur {0} saatinde biter. İftar {1} saatinde.
 
@@ -10284,3 +10263,45 @@ Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman “
 
 Tap to change the language
 Dili değiştirmek için dokun
+I’m back
+Döndüm
+
+My day
+Günüm
+
+Back to today
+Bugüne dön
+
+1 of {0}
+1 / {0}
+
+Not on today yet, {0}
+Henüz bugüne sığmayan, {0}
+
+In bed by {0}, up at {1}
+Yatış {0}, kalkış {1}
+
+due today
+son günü bugün
+
+Add to {0}
+{0} vaktine ekle
+
+Sunrise {0}
+Güneşin doğuşu {0}
+
+Fajr, {0}
+Sabah, {0}
+
+Fajr isn’t marked yet
+Sabah namazı henüz işaretlenmedi
+
+You went
+Gittin
+
+Skipped
+Atladın
+
+Didn’t happen
+Olmadı
+

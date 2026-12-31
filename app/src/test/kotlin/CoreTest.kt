@@ -398,6 +398,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     colorRules()
     setupSkyRules()
     hourRules()
+    taskPicRules()
     motionRules()
     archRules()
 

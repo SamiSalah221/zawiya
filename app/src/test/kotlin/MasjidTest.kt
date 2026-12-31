@@ -135,7 +135,7 @@ class MasjidTest : Phone() {
 
     @Test fun skippingOne() {
         val a = main(MainActivity.APPS, "adhan"); shot(a, "95_adhan", 1.9f); assertTrue(a.shows("Asr is next, at 3:11 PM")); a.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); a.press("Undo"); assertEquals("", App.prefs.skipAdhan)
-        val b = day(); b.press("Maghrib"); assertFalse("only the next one", b.shows("Skip this adhan")); b.sheets.close(); settle(); b.press("Asr"); shot(b, "96_skip_sheet"); b.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); b.press("Asr"); assertTrue(b.shows("Let this adhan call")); b.sheets.close()
+        val b = day(); b.sheet("maghrib"); assertFalse("only the next one", b.shows("Skip this adhan")); b.sheets.close(); settle(); b.sheet("asr"); shot(b, "96_skip_sheet"); b.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); b.sheet("asr"); assertTrue(b.shows("Let this adhan call")); b.sheets.close()
         at("2026-12-29T15:11"); Beat.run(App.app); assertFalse("it doesn't call", "Asr" in said()); assertNotNull("the phone still closes", Engine.lock()); assertNull("and the prayer isn't touched", rec()?.doneAt)
         at("2026-12-29T17:29"); Beat.run(App.app); assertTrue("the next one calls", "Maghrib" in said())
     }
@@ -158,7 +158,8 @@ class MasjidTest : Phone() {
     @Test fun pickingACity() {
         App.app.getSharedPreferences("zawiya", 0).edit().remove("masajid").remove("method").remove("lat").remove("lng").commit(); Engine.timesChanged()
         val a = main(); shot(a, "97_welcome"); a.press("Type my city"); a.type("istanb"); wait("the list") { a.shows("Türkiye") || a.shows("Turkey") }; shot(a, "98_city"); a.press("Istanbul"); assertEquals("TR", Where.city?.cc); assertEquals("Diyanet's times for Turkey", Method.TURKEY, App.prefs.method); assertEquals("in Istanbul", 41.01, App.prefs.lat, .02)
-        assertTrue("the first screen names a prayer", listOf("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Jumu’ah").any { a.shows("$it in\n") || a.shows("$it\n") }); a.press("And "); assertTrue("and it says why times look off", a.shows("Your phone’s clock isn’t on Istanbul’s time")); shot(a, "99_other_clock")
+        val said = texts(a.window.decorView).map { it.replace("\u2068", "").replace("\u2069", "") }
+        assertTrue("My day names a prayer and its time", said.any { Regex("^(Fajr|Dhuhr|Asr|Maghrib|Isha|Jumu’ah), [0-9]{1,2}:[0-9]{2}").containsMatchIn(it) }); assertTrue("and it says why times look off", a.shows("Your phone’s clock isn’t on Istanbul’s time")); shot(a, "99_other_clock")
         a.open("masjid"); settle(); shot(a, "99_where", 1.6f); assertTrue(a.shows("You picked this one")); a.press("Change the city"); a.type("غزه"); wait("Arabic letters") { a.shows("غزة") }; assertTrue(a.shows("Palestine")); shot(a, "98_city_arabic"); a.press("غزة"); assertEquals("PS", Where.city?.cc)
         Where.follow(Location("test").apply { latitude = ICC.lat; longitude = ICC.lng }); assertNull(Where.city); assertFalse(day().shows("Your phone’s clock isn’t on")); assertTrue(main(MainActivity.APPS, "masjid").shows("Prayer times follow your phone"))
     }

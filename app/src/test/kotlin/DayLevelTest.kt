@@ -105,7 +105,7 @@ class DayLevelTest : Phone() {
         val a = day(); shot(a, "level1_day", 1.6f)
         assertTrue(a.shows("Your prayers today")); assertTrue(a.shows("Midday, 4 rakat") || a.shows("Prayed at the masjid") || a.shows("At the masjid"))
         for (no in listOf("Morning adhkar", "Quran reading", "Duha", "sunnah")) assertFalse(no, a.shows(no))
-        for (row in listOf("Learn Al-Fatihah", "Walk me through a prayer", "How to make wudu", "Zawiya walks you through each one")) assertTrue(row, a.shows(row))
+        for (row in listOf("Learn Al-Fatihah", "Learn to pray", "Make wudu", "Zawiya walks you through each one")) assertTrue(row, a.shows(row))
         assertNull("looking at the day opens nothing", a.cover); assertFalse("and answers nothing", p.guideAsked)
         val z = main(MainActivity.ZAWIYA)
         val doors = texts(z.window.decorView)   // whole words: the hadith of the day may speak of the Quran
@@ -133,7 +133,7 @@ class DayLevelTest : Phone() {
         for (l in listOf(Lang.EN, Lang.AR)) {
             App.app.speak(l)
             for (n in 1..3) { p.level = n; check("level $n in $l", com.samisalah.zawiya.core.t("More in Zawiya")) }
-            p.level = 1; check("level 1 in $l", com.samisalah.zawiya.core.t("Your prayers today"))
+            p.level = 1; check("level 1 in $l", com.samisalah.zawiya.core.t("{0} {1}", "Fajr", Engine.bare(Engine.shape(today).slots[0].adhan)))
         }
     }
 

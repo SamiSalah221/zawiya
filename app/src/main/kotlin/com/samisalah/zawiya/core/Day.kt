@@ -88,6 +88,7 @@ data class Task(
     val id: String, val title: String, val minutes: Int?, val due: LocalDate?, /** 1 is now, 3 is whenever. */ val priority: Int = 2,
     val doing: Boolean = false, val fromUnload: Boolean = false,
     /** When it was added, and when he started it. 0 when not known. */ val made: Long = 0, val began: Long = 0,
+    /** The picture they picked for it, by name. Null lets the words decide. */ val pic: String? = null,
 ) {
     fun estimate(): Int = minutes ?: when (priority) { 1 -> 50; 3 -> 25; else -> 35 }
     fun daysLeft(today: LocalDate): Long? = due?.let { ChronoUnit.DAYS.between(today, it) }

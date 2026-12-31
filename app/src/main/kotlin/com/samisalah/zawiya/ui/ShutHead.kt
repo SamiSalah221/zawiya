@@ -63,7 +63,8 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     // under a sky only the wall and the words on it are its own, for the strip
     private var look = if (sky != null) Shut(sky.skyTop, 0, 0, sky.onSky, ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, ink.accent, ink.onAccent, ink.warn)
         else if (night) Colors.SHUT_NIGHT else Colors.SHUT_DAY
-    private val scene = sky?.let { SkyPic(c, it) }
+    /** A low sun stands between the masjid and the name, so nothing is written over it. */
+    private val scene = sky?.let { SkyPic(c, it, orbX = if (word != null && it.orbY > .35f) .52f else it.orbX) }
     private var underHeight = 0
     // the rest is for setup, which stands the same arch over a page of its own
     /** Its own heights in pixels, over [bar]: with the arch, the least the arch gets, and the strip without it. */
@@ -117,8 +118,8 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     /** Whether there's only room for the strip on a screen [across] wide. */
     internal fun goes(across: Int): Boolean = !arched || !inArch(across) || room in 0 until least() + under(across)
 
-    /** What a sky has under it: the edge of the floor, and the line when there is one. */
-    private fun under(across: Int): Int = if (sky == null) 0 else context.dp(8) + if (line.isEmpty()) 0 else context.dp(12) + said(across).height
+    /** What a sky has under it: the edge of the floor, and the line when there is one, with room for the tails of its letters. */
+    private fun under(across: Int): Int = if (sky == null) 0 else context.dp(8) + if (line.isEmpty()) 0 else context.dp(12) + said(across).height + context.dp(5)
     private fun said(across: Int): StaticLayout {
         letters(sp(16f))
         val q = TextPaint(p).apply { textAlign = Paint.Align.LEFT; color = look.words }

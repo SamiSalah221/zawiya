@@ -114,50 +114,19 @@ internal class LevelPage(private val a: MainActivity) {
     fun day(today: LocalDate, shape: DayShape): Unit = with(a) {
         val now = App.now(); val first = p.level == Stage.NEW.n
         masjidPage.onDay(); saveMasjidCard(); dayPage.notices(today)
+        // the five skies run to both edges, and what’s under them keeps the margin
+        dayPage.skies(today, first); nowAt = null
         inset { simpleDay(today, shape, now, first) }
     }
 
     private fun simpleDay(today: LocalDate, shape: DayShape, now: Long, first: Boolean): Unit = with(a) {
         val next = Engine.around(now).first { it.adhan > now }
-        page.put(col {
-            gravity = Gravity.CENTER_HORIZONTAL; pad(dp(20), dp(12), dp(20), dp(8))
-            put(KhattView(a, next.prayer.id, ink.gold, 64, 180), 0, WRAP)
-            val t = label("", 27f, ink.text, BOLD) { gravity = Gravity.CENTER }; put(t, 8); dayPage.count(t)
-        })
-        section("Your prayers today", if (first) "There are five. Zawiya walks you through each one." else "", 14)
-        val recs = App.store.prayers(today.toString())
-        val mine = shape.slots
-        val present = mine.lastOrNull { it.adhan <= now && now < it.ends && recs[it.key]?.doneAt == null } ?: mine.firstOrNull { it.adhan > now }
-        val v = card(ink) {
-            pad(dp(18), dp(6), dp(18), dp(6))
-            mine.forEachIndexed { i, x ->
-                if (i > 0) put(rule(ink), 0, FILL, dp(1))
-                val r = recs[x.key] ?: Rec()
-                // what it is, until there's something to say about how it went
-                val sub = when {
-                    r.how != null || Engine.resting || x.adhan < p.startedAt -> dayPage.state(x)
-                    !first || x.jumuah || Engine.travelling -> dayPage.state(x)
-                    else -> rakats.getValue(x.prayer)
-                }
-                val mark = if (x.key == present?.key) t("Next, {0}", Engine.hm(x.adhan)) else Engine.hm(x.adhan)
-                put(row {
-                    minimumHeight = dp(56); isClickable = true; isFocusable = true; background = press(); contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), sub)
-                    setOnClickListener { dayPage.prayerSheet(x) }
-                    val time = label(mark, 14.5f, if (x.key == present?.key) ink.gold else ink.soft)
-                    // with large text, side by side cuts words in the middle
-                    val under = resources.configuration.fontScale > 1.5f
-                    put(col { put(label(x.label, 18f, ink.text, BOLD)); if (sub.isNotEmpty()) put(label(sub, 14f, ink.soft), 1); if (under) { put(time, 1); pad(0, dp(8), 0, dp(8)) } }, 0, 0, WRAP, 1f)
-                    if (!under) put(time, 10, WRAP)
-                })
-            }
-        }
-        page.put(v, 12); nowAt = null
         // the dua list and Friday's question keep their place, for whoever has them
         if (p.shows("duas")) a.duas.now(page, ink)
         if (p.shows("khutbah")) a.khutbah.now(page, Band.DHUHR, true, ink)
         if (!first) {
             if (p.level == Stage.ON_TIME.n) closes(now, next)?.let { page.put(body(it, ink), 14) }
-            if (shape.kind.ramadan && p.shows("ramadan")) page.put(body(t("Suhoor ends at {0}. Iftar is at {1}.", Engine.hm(mine[0].adhan), Engine.hm(mine[3].adhan)), ink), 6)
+            if (shape.kind.ramadan && p.shows("ramadan")) page.put(body(t("Suhoor ends at {0}. Iftar is at {1}.", Engine.hm(shape.slots[0].adhan), Engine.hm(shape.slots[3].adhan)), ink), 6)
         }
         if (Levelled.wudu && !Engine.resting) page.put(dayPage.wuduRow(), 8)
         if (first) learn()
@@ -204,10 +173,24 @@ internal class LevelPage(private val a: MainActivity) {
     private fun learn(): Unit = with(a) {
         val rows = listOf(
             Triple("learn", "Learn Al-Fatihah", "The part you say in every prayer"),
-            Triple("guide pray", "Walk me through a prayer", "The one whose time it is"),
-            Triple("guide wudu", "How to make wudu", "Washing before you pray"),
         )
         section("Ten minutes, when you have them", top = 24)
+        // the moving figures themselves, still until the guide is open
+        page.put(row {
+            isBaselineAligned = false
+            listOf(Triple("guide pray", "Learn to pray", "p-ruku") to Pic.RUG, Triple("guide wudu", "Make wudu", "face") to Pic.DROP).forEachIndexed { i, (what, pic) ->
+                val (room, name, step) = what
+                put(col {
+                    background = box(com.samisalah.zawiya.core.Hours.CARD, 0, 20); clipToOutline = true; isClickable = true; isFocusable = true; contentDescription = t(name); foreground = press(com.samisalah.zawiya.core.Hours.INK)
+                    setOnClickListener { open(room) }
+                    // the figure stands on the color of its own picture
+                    val on = Skin.SHUT_NIGHT.let { Ink(it.bg, pic.color, it.text, it.soft, it.line, it.edge, it.accent, it.onAccent, it.gold) }
+                    val figure = GuideFigure(a, step, App.prefs.guideWho == "woman", ink = on, still = true).apply { held = 0f; importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS; setBackgroundColor(pic.color) }
+                    put(figure, 0, FILL, dp(172))
+                    put(label(name, 16f, com.samisalah.zawiya.core.Hours.CARD_WORDS, BOLD) { gravity = Gravity.CENTER; pad(dp(8), dp(8), dp(8), dp(10)) })
+                }, if (i == 0) 0 else 10, 0, FILL, 1f)
+            }
+        }, 10)
         page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); rows.forEachIndexed { i, (room, name, sub) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(name, sub, ink) { open(room) }) } }, 10)
     }
 

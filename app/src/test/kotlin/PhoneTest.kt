@@ -152,12 +152,12 @@ class PhoneTest : Phone() {
         val a = day(); shot(a, "20_day"); shot(a, "21_day_all", 3.4f)
         assertTrue("the class is on it", a.shows("Algorithms")); assertTrue("so is what's due", a.shows("Lab report"))
         assertTrue("Asr's iqamah lands in class, so it moves", Engine.planDay(today).entries.first { it.slot?.prayer == Prayer.ASR }.let { it.note.isNotEmpty() })
-        a.press("Done: Send the flag design proof")
+        a.reach("Done: Send the flag design proof")
         assertEquals("ticked a moment after it came in, so it was done before", "Send the flag design proof", App.store.cleared("2026-12-29").single().second)
         a.press("I just did it"); assertEquals(listOf("Send the flag design proof"), App.store.finished("2026-12-29").map { it.second })
         Engine.fromUnload(unload); assertFalse("finished things don't come back with a new import", App.store.tasks().any { it.id == "t1" })
-        a.draw(); a.press("Add it"); assertEquals(1, App.store.added("2026-12-29").size)
-        a.press("Two rakat after, at home"); assertTrue("s-maghrib2" in App.store.kept("2026-12-29"))
+        a.draw(); a.idea(); a.press("Add it"); assertEquals(1, App.store.added("2026-12-29").size)
+        a.reach("Two rakat after, at home"); assertTrue("s-maghrib2" in App.store.kept("2026-12-29"))
     }
 
     @Test fun addingAndClearing() {
@@ -165,10 +165,10 @@ class PhoneTest : Phone() {
         a.type("Call the print shop"); a.press("45"); a.press("A lot"); a.press("Put it on my day")
         App.store.tasks().single().let { assertEquals("Call the print shop", it.title); assertEquals(45, it.minutes); assertEquals(1, it.priority); assertEquals(today, it.due) }
         assertTrue(a.shows("It’s at"))
-        a.press("Call the print shop"); shot(a, "24_task"); a.press("Clear it"); shot(a, "25_clear"); a.press("It isn’t a real task")
+        a.reach("Call the print shop"); shot(a, "24_task"); a.press("Clear it"); shot(a, "25_clear"); a.press("It isn’t a real task")
         assertEquals(0, App.store.tasks().size); assertEquals(Why.UNREAL, App.store.cleared("2026-12-29").single().third)
         a.press("Undo"); assertEquals(1, App.store.tasks().size)
-        a.press("Call the print shop"); a.press("Start with the phone open"); at("2026-12-29T14:50"); a.draw(); a.press("Done: Call the print shop")
+        a.reach("Call the print shop"); a.press("Start with the phone open"); at("2026-12-29T14:50"); a.draw(); a.reach("Done: Call the print shop")
         assertEquals(1, App.store.finished("2026-12-29").size); assertEquals("planned 45, took 50", listOf(45 to 50), App.store.timed().map { it.planned to it.took })
     }
 
@@ -181,7 +181,7 @@ class PhoneTest : Phone() {
     }
 
     @Test fun clearingAClass() {
-        classes(); val a = day(); a.press("Algorithms"); shot(a, "27_class"); a.press("Clear every one")
+        classes(); val a = day(); a.reach("Algorithms"); shot(a, "27_class"); a.press("Clear every one")
         assertFalse(a.shows("Science Hall")); assertTrue(Engine.events(Engine.shape(today.plusDays(2))).isEmpty())
         a.press("Undo"); assertTrue(Engine.events(Engine.shape(today)).any { it.title == "Algorithms" })
     }
@@ -189,7 +189,7 @@ class PhoneTest : Phone() {
     @Test fun night() {
         for (p in listOf("asr", "maghrib", "isha")) pray("2026-12-29/$p")
         at("2026-12-29T21:30"); assertTrue(Engine.windingDown()); Engine.fromUnload(unload)
-        val a = day(); shot(a, "28_night"); a.press("Tomorrow"); shot(a, "29_tomorrow", 3f)
+        val a = day(); shot(a, "28_night"); a.press("In bed by"); a.press("Tomorrow"); shot(a, "29_tomorrow", 3f)
         assertTrue(a.shows("Reply about the booth")); assertEquals("2026-12-30", a.day.toString()); a.back(); assertNull(a.day)
         Engine.workLate(2); assertFalse("working late opens the day back up", Engine.windingDown())
         at("2026-12-29T23:35"); assertTrue("and it closes again after", Engine.windingDown())
@@ -223,12 +223,12 @@ class PhoneTest : Phone() {
     }
 
     @Test fun aClassThatCloses() {
-        classes(); App.prefs.spots = listOf(Spot("c", "Science Hall", 33.41, -111.93)); val a = day(); a.press("Algorithms"); a.press("Close the phone until I’m there"); a.press("Science Hall"); a.press("Every time")
+        classes(); App.prefs.spots = listOf(Spot("c", "Science Hall", 33.41, -111.93)); val a = day(); a.reach("Algorithms"); a.press("Close the phone until I’m there"); a.press("Science Hall"); a.press("Every time")
         pray("2026-12-29/asr"); at("2026-12-29T14:50"); assertTrue(Engine.lock() is Lock.Away); at("2026-12-29T16:16"); assertNull("over when class is", Engine.lock())
     }
 
     @Test fun focus() {
-        Engine.fromUnload(unload); val a = day(); a.press("Send the flag design proof"); a.press("Start, and close the phone")
+        Engine.fromUnload(unload); val a = day(); a.reach("Send the flag design proof"); a.press("Start, and close the phone")
         assertTrue(Engine.lock() is Lock.Focus); val v = lockShot("36_focus"); assertTrue(tap(v, "It’s done")); assertNull(Engine.lock()); assertEquals(1, App.store.finished("2026-12-29").size)
         Engine.focus(null, "Study", 60); at("2026-12-29T14:45"); assertTrue(Engine.lock() is Lock.Focus)
         at("2026-12-29T15:12"); assertTrue("prayer comes before focus", Engine.lock() == null || Engine.lock() is Lock.Prayer)
@@ -346,7 +346,7 @@ class PhoneTest : Phone() {
         assertNull("the phone opens", Engine.lock()); assertEquals("prayed ones stay prayed", "mosque", App.store.prayers("2026-12-29")["2026-12-29/dhuhr"]?.how)
         for (x in listOf("2026-12-29T17:40", "2026-12-29T21:00", "2026-12-30T06:30", "2026-12-30T13:00", "2026-12-31T12:40")) { at(x); assertNull("nothing closes at $x", Engine.lock()) }
         assertEquals("nothing is missed or owed", emptyMap<String, Int>(), App.store.missedSince("2026-12-29")); assertTrue(day().shows("Not praying these days")); day().let { shot(it, "83_rest_day", 1.4f); assertFalse("no sunnah prayers on the day either", it.shows("Four before") || it.shows("Witr") || it.shows("Tap when you have it")) }; assertTrue(main(room = "back").shows("Not these days"))
-        day().press("I’m praying again: Not praying these days"); assertFalse(Engine.resting); assertNotNull("the prayer whose time it is comes back", Engine.lock()); assertEquals("and only that one", Engine.EXCUSED, App.store.prayers("2026-12-30")["2026-12-31/fajr"]?.how)
+        day().press("I’m back: Not praying these days"); assertFalse(Engine.resting); assertNotNull("the prayer whose time it is comes back", Engine.lock()); assertEquals("and only that one", Engine.EXCUSED, App.store.prayers("2026-12-30")["2026-12-31/fajr"]?.how)
         App.prefs.restOn = false; App.prefs.strict = true; main(MainActivity.ZAWIYA, "addons").press("Days without prayer"); assertFalse("it isn't a way around strict mode", App.prefs.restOn)
     }
 
@@ -370,13 +370,13 @@ class PhoneTest : Phone() {
         at("2026-12-29T15:11"); com.samisalah.zawiya.guard.Beat.run(App.app); assertTrue("and the adhan itself", said().any { it == "Asr" })
         at("2026-12-29T14:00"); Engine.fromUnload(unload); com.samisalah.zawiya.guard.Beat.run(App.app); val n = nm.allNotifications.first { it.extras.getString("android.title") == "Send the flag design proof" }; assertEquals("Start, close the phone", n.actions.single().title)
         com.samisalah.zawiya.guard.BeatReceiver().onReceive(App.app, Intent(com.samisalah.zawiya.guard.BeatReceiver.FOCUS + "t1")); assertTrue("and it does", Engine.lock() is Lock.Focus); Engine.stopFocus()
-        App.prefs.backHome = "2026-12-29"; at("2026-12-29T09:00"); assertTrue(day().shows("Two rakat at the masjid")); assertTrue("sunrise window is on the day", day().shows("No voluntary prayer until 7:46"))
+        App.prefs.backHome = "2026-12-29"; at("2026-12-29T09:00"); assertTrue(day().shows("Two rakat at the masjid")); day().let { it.sheet("fajr"); assertTrue("sunrise window is on the day, behind a tap on the morning’s sky", it.shows("No voluntary prayer until 7:46")) }
     }
 
     @Test fun fixingAPrayer() {
-        val a = day(); a.press("Dhuhr"); a.press("I prayed it at home"); assertEquals("home", App.store.prayers("2026-12-29")["2026-12-29/dhuhr"]?.how)
+        val a = day(); a.sheet("dhuhr"); a.press("I prayed it at home"); assertEquals("home", App.store.prayers("2026-12-29")["2026-12-29/dhuhr"]?.how)
         a.press("Undo"); assertEquals("mosque", App.store.prayers("2026-12-29")["2026-12-29/dhuhr"]?.how)
-        a.press("Dhuhr"); a.press("I haven’t prayed it yet"); assertNull(App.store.prayers("2026-12-29")["2026-12-29/dhuhr"]?.doneAt); assertNotNull("and the phone closes for it", Engine.lock())
+        a.sheet("dhuhr"); a.press("I haven’t prayed it yet"); assertNull(App.store.prayers("2026-12-29")["2026-12-29/dhuhr"]?.doneAt); assertNotNull("and the phone closes for it", Engine.lock())
     }
 
     @Test fun makeUpsAreAnExtra() {
@@ -456,7 +456,7 @@ class PhoneTest : Phone() {
         for (l in Lang.entries.drop(1)) {
             App.app.speak(l); assertEquals(l, Words.lang); at("2026-12-29T14:00"); Engine.timesChanged()
             val a = day(); assertEquals(if (l.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR, find(a.window.decorView) { it is android.widget.ScrollView }!!.layoutDirection)
-            find(a.window.decorView) { it.background is com.samisalah.zawiya.ui.BandTiles }!!.let { v -> assertTrue("the arches have room on their side", (if (l.rtl) v.paddingRight > v.paddingLeft * 3 else v.paddingLeft > v.paddingRight * 3)) }
+            (find(a.window.decorView) { (it.tag as? String)?.startsWith("sky-") == true } as android.view.ViewGroup).getChildAt(0).let { v -> assertTrue("the name of the prayer stays clear of its calligraphy", if (l.rtl) v.paddingLeft > v.paddingRight * 3 else v.paddingRight > v.paddingLeft * 3) }
             shot(a, "${l.id}_day", 2f); shot(main(MainActivity.ZAWIYA), "${l.id}_zawiya", 1.6f); shot(main(MainActivity.PHONE), "${l.id}_phone"); shot(main(MainActivity.APPS), "${l.id}_apps", 2f)
             shot(main(MainActivity.ZAWIYA, "adhkar after"), "${l.id}_adhkar", 1.6f); shot(main(MainActivity.APPS, "masjid"), "${l.id}_masjid", 1.6f); shot(main(MainActivity.APPS, "language"), "${l.id}_language")
             at("2026-12-29T15:12"); lockShot("${l.id}_lock"); App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:25"); lockShot("${l.id}_oath"); App.store.putPrayer("2026-12-29/asr", Rec())

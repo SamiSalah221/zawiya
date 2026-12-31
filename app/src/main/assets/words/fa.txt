@@ -1902,9 +1902,6 @@ Not praying these days
 Nothing closes for prayer, and nothing is owed
 برای نماز چیزی قفل نمی‌شود، و چیزی بدهکار نیستی
 
-I’m praying again
-دوباره نماز می‌خوانم
-
 Make it yours
 مال خودت کن
 
@@ -1974,9 +1971,6 @@ I have to work tonight
 Bedtime moved two hours. Fajr didn’t.
 وقت خواب دو ساعت عقب رفت. نماز صبح نه.
 
-Due today
-موعدش امروز
-
 Due {0}.
 موعدش {0}.
 
@@ -1991,9 +1985,6 @@ Clear it
 
 Already handed in, or not yours
 قبلاً تحویل داده شده، یا مال تو نیست
-
-Morning {0}
-صبح {0}
 
 Sunrise
 طلوع آفتاب
@@ -2147,15 +2138,6 @@ Now, until {0}
 
 {0} to {1}
 {0} تا {1}
-
-. You went
-. رفتی
-
-. Skipped
-. رد شد
-
-. Didn’t happen
-. انجام نشد
 
 {0} to {1}. {2}
 {0} تا {1}. {2}
@@ -9645,9 +9627,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 پنج تاست. زاویه یکی‌یکی همراهت می‌آید.
 
-Next, {0}
-بعدی، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 سحری تا {0}. افطار ساعت {1}.
 
@@ -10310,3 +10289,45 @@ You’ll see prayer times when you open Zawiya. You can turn closing on any time
 
 Tap to change the language
 برای تغییر زبان بزنید
+I’m back
+برگشتم
+
+My day
+روز من
+
+Back to today
+برگشت به امروز
+
+1 of {0}
+1 از {0}
+
+Not on today yet, {0}
+هنوز در امروز نیست، {0}
+
+In bed by {0}, up at {1}
+خواب تا {0}، بیداری {1}
+
+due today
+موعدش امروز
+
+Add to {0}
+افزودن به {0}
+
+Sunrise {0}
+طلوع آفتاب {0}
+
+Fajr, {0}
+صبح، {0}
+
+Fajr isn’t marked yet
+نماز صبح هنوز ثبت نشده
+
+You went
+رفتی
+
+Skipped
+رد شد
+
+Didn’t happen
+انجام نشد
+
