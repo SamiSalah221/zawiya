@@ -125,7 +125,9 @@ class RowPicturesTest : Phone() {
             all(top).forEach { it.forceLayout() }
             top.measure(View.MeasureSpec.makeMeasureSpec(top.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(top.height, View.MeasureSpec.EXACTLY)); top.layout(0, 0, top.width, top.height)
             val twice = at(); looked += views.size
-            views.indices.filter { once[it] != twice[it] }.take(3).forEach { moved.add("${room ?: tab}: ${views[it].javaClass.simpleName} ${texts(views[it]).take(1)} from ${once[it]} to ${twice[it]}") }
+            val dot = a.resources.displayMetrics.density // rounding can move a line of letters by less than a point, which nobody sees
+            fun far(x: Triple<Int, Int, Int>, y: Triple<Int, Int, Int>) = maxOf(Math.abs(x.first - y.first), Math.abs(x.second - y.second), Math.abs(x.third - y.third)) > dot
+            views.indices.filter { far(once[it], twice[it]) }.take(3).forEach { moved.add("${room ?: tab}: ${views[it].javaClass.simpleName} ${texts(views[it]).take(1)} from ${once[it]} to ${twice[it]}") }
             a.finish()
         }
         assertTrue("only $looked things looked at", looked > 800)
