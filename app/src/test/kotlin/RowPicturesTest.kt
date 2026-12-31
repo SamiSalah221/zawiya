@@ -109,6 +109,33 @@ class RowPicturesTest : Phone() {
         }
     }
 
+    /**
+     * Every page is laid out right the first time, as a person sees it. A picture of a page lays it out once more, which hid a wide
+     * picture that stopped short of the edge on every page long enough to scroll.
+     */
+    private fun settled() {
+        ready(); App.prefs.standOn = false
+        val moved = ArrayList<String>(); var looked = 0
+        val pages = listOf<Pair<String, String?>>(MainActivity.DAY to null, MainActivity.ZAWIYA to null, MainActivity.PHONE to null, MainActivity.APPS to null) + Doors.rooms.map { MainActivity.APPS to it.id }
+        for ((tab, room) in pages) {
+            val a = main(tab); if (room != null) a.into(room)
+            val top = a.window.decorView; val views = all(top).filter { it.isShown }
+            fun at() = views.map { v -> IntArray(2).also { v.getLocationInWindow(it) }.let { Triple(it[0], v.width, v.height) } }
+            val once = at()
+            all(top).forEach { it.forceLayout() }
+            top.measure(View.MeasureSpec.makeMeasureSpec(top.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(top.height, View.MeasureSpec.EXACTLY)); top.layout(0, 0, top.width, top.height)
+            val twice = at(); looked += views.size
+            views.indices.filter { once[it] != twice[it] }.take(3).forEach { moved.add("${room ?: tab}: ${views[it].javaClass.simpleName} ${texts(views[it]).take(1)} from ${once[it]} to ${twice[it]}") }
+            a.finish()
+        }
+        assertTrue("only $looked things looked at", looked > 800)
+        assertTrue("moved when laid out again: $moved", moved.isEmpty())
+    }
+
+    @Test fun laidOutRightTheFirstTime() = settled()
+    @Test @Config(qualifiers = SMALL, fontScale = 1.3f) fun laidOutRightOnASmallPhone() = settled()
+    @Test fun laidOutRightInArabic() { App.app.speak(Lang.AR); settled() }
+
     @Test fun everyRowHasItsPicture() = walk("en")
     @Test @Config(fontScale = 1.3f) fun withLargerText() = walk(null)
     @Test @Config(fontScale = 2f) fun withTheLargestText() = walk("big")

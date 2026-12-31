@@ -28,7 +28,7 @@ jobs:
       - name: The word files
         run: python3 tools/words.py --check
       - name: Every test
-        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests WideDiagTest
+        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests RowPicturesTest
       - name: Build
         run: ./gradlew --no-daemon :app:assembleRelease
       - name: Keep the app and a picture of each screen
