@@ -34,7 +34,7 @@ class HeartTest : Phone() {
     // ---- the dua list ----
 
     @Test fun addingSomeone() {
-        val a = day(); a.press("Add"); a.press("Someone to make dua for"); shot(a, "heart_add")
+        val a = day(); a.press("Add"); a.press("More"); a.press("Someone to make dua for"); shot(a, "heart_add")
         a.press("Add to the list"); assertTrue("it needs a name", App.prefs.duas.isEmpty())
         a.fields().let { it[0].setText("Yusuf"); it[1].setText("his exam on Thursday") }; a.press("A week"); assertEquals("changing the day keeps what's written", "Yusuf", a.fields()[0].text.toString()); a.press("Add to the list")
         App.prefs.duas.single().let { assertEquals("Yusuf", it.name); assertEquals("his exam on Thursday", it.about); assertEquals(LocalDate.parse("2027-01-05"), it.until) }

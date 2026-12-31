@@ -245,38 +245,6 @@ class NightsView(c: Context, private val days: List<Set<Int>?>, private val cols
     }
 }
 
-/** Where the day went. Each point is a part of the day, and it reaches further the more time the phone took. */
-@SuppressLint("ViewConstructor")
-class PhoneStar(c: Context, private val names: List<String>, private val secs: List<Int>, private val hot: Set<Int>) : View(c) {
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
-    init { contentDescription = names.indices.filter { secs[it] >= 60 }.joinToString(t(". ")) { t("{0}, {1}", names[it], Reports.dur(secs[it])) }.ifEmpty { t("No time on the phone yet") } }
-    override fun onMeasure(w: Int, h: Int) { val ww = MeasureSpec.getSize(w); setMeasuredDimension(ww, (ww * .98f).toInt()) }
-    override fun onDraw(g: Canvas) {
-        val cx = width / 2f; val cy = height / 2f; val r = width * .355f; val top = maxOf(secs.max(), 1)
-        // the names stand around the star, so they can only grow a little
-        val sp = resources.displayMetrics.let { minOf(it.scaledDensity, 1.3f * it.density) }
-        for (i in 0 until 8) {
-            Star.piece(path, cx, cy, r - context.dp(2), i, .3f); p.color = mix(Night.bg, Night.edge, .3f); g.drawPath(path, p)
-            if (secs[i] >= 60) { Star.piece(path, cx, cy, r - context.dp(2), i, .3f, maxOf(.1f, secs[i].toFloat() / top)); p.color = if (i in hot) CORAL else COLORS[i]; g.drawPath(path, p)
-                rim(p.color)?.let { p.style = Paint.Style.STROKE; p.strokeWidth = context.dp(1.2f).toFloat(); p.color = it; g.drawPath(path, p); p.style = Paint.Style.FILL } }
-        }
-        p.style = Paint.Style.STROKE; p.color = Night.bg; p.strokeWidth = context.dp(4).toFloat()
-        for (i in 0 until 8) { Star.piece(path, cx, cy, r, i, .3f); g.drawPath(path, p) }
-        p.style = Paint.Style.FILL; p.textAlign = Paint.Align.CENTER; p.textSize = 13.5f * sp
-        for (i in 0 until 8) {
-            val on = secs[i] >= 60; val a = t(names[i]); val b = if (on) Reports.dur(secs[i]) else t("none")
-            p.typeface = MEDIUM; val half = maxOf(p.measureText(a), p.measureText(b)) / 2 + context.dp(2)
-            val out = r + context.dp(if (i % 4 == 0) 24 else if (i % 4 == 2) 34 else 30)
-            val x = Star.at(cx, out, i, true).coerceIn(half, width - half); val y = Star.at(cy, out, i, false)
-            p.typeface = TEXT; p.color = if (on) Night.text else Night.soft; g.drawText(a, x, y - context.dp(2), p)
-            p.typeface = if (on) MEDIUM else TEXT; g.drawText(b, x, y + 14f * sp, p)
-        }
-    }
-    companion object {
-        val COLORS = listOf(0xFF6C82C4, 0xFFBFDDED, 0xFF7DBDE0, 0xFF2F9BD6, 0xFFF2BC55, 0xFFE57B52, 0xFF8E9BE0, 0xFFC9A0FF).map { it.toInt() }
-    }
-}
-
 /** How steady one small thing has been: filled when kept, outlined when not, faint before he started. */
 @SuppressLint("ViewConstructor")
 class DotsView(c: Context, private val days: List<Boolean?>) : View(c) {

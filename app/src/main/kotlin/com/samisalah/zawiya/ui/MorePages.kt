@@ -68,7 +68,7 @@ internal class MorePages(private val a: MainActivity) {
         section("Look inside")
         page.put(card(ink) {
             pad(dp(18), dp(4), dp(18), dp(4))
-            fun go(t: String, sub: String, icon: Int, i: Int, url: String) = put(item(t, sub, ink, DoorIcon(this@with, icon, POINTS[i].second, INK, 46)) { web(url) })
+            fun go(t: String, sub: String, icon: Int, i: Int, url: String) = put(item(t, sub, ink, mini(mapOf(R.drawable.ic_library to Pic.BOOKS, R.drawable.ic_shut to Pic.SHIELD, R.drawable.ic_quran to Pic.QURAN, R.drawable.ic_pen to Pic.LETTER)[icon] ?: Pic.ABOUT, 44)) { web(url) })
             go("The code", "On GitHub, for anyone to check", R.drawable.ic_library, 1, Update.HOME); put(rule(ink), 0, FILL, dp(1))
             go("What’s reviewed", "Where the texts came from, and what a scholar has checked", R.drawable.ic_check, 3, "${Update.HOME}/blob/main/docs/TEXTS.md"); put(rule(ink), 0, FILL, dp(1))
             go("Privacy", "Everything it touches, in plain words", R.drawable.ic_shut, 5, "${Update.HOME}/blob/main/PRIVACY.md")

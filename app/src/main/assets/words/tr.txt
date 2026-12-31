@@ -1105,9 +1105,6 @@ Gününü dolduranlar
 Calendars
 Takvimler
 
-None yet. Classes, work, your masjid
-Henüz yok. Dersler, iş, camin
-
 {0} on your day
 Gününde {0}
 
@@ -1120,9 +1117,6 @@ Görev aktar
 Tasks from Unload
 Unload’dan görevler
 
-Paste a list from anywhere
-Herhangi bir yerden liste yapıştır
-
 Last {0}
 Son: {0}
 
@@ -1131,9 +1125,6 @@ Sözlerin
 
 The gym, or anywhere you promised to be
 Spor salonu ya da gitmeye söz verdiğin herhangi bir yer
-
-How it works for you
-Senin için nasıl çalışsın
 
 Masjid and prayer times
 Cami ve namaz vakitleri
@@ -1180,9 +1171,6 @@ Açık
 Off
 Kapalı
 
-Your things
-Sana ait olanlar
-
 What it learned
 Öğrendikleri
 
@@ -1204,9 +1192,6 @@ Sendeki sürüm {0}
 Add-ons
 Ekler
 
-Make ups, Friday, wudu, Ramadan, lights
-Kaza, cuma, abdest, ramazan, ışıklar
-
 Finish setting up
 Kurulumu tamamla
 
@@ -1215,9 +1200,6 @@ Kurulumu tamamla
 
 # of thing
 # şey | # şey
-
-Made with you
-Seninle birlikte
 
 Suggestions
 Öneriler
@@ -2650,18 +2632,6 @@ Sonraki gün
 Nothing yet.
 Henüz bir şey yok.
 
-{0} on it, {1}.
-Telefonda {0}, {1}.
-
-none of it lost to scrolling
-hiçbiri kaydırmaya gitmedi
-
-{0} lost to scrolling
-{0} kaydırmaya gitti
-
-Coral means more than half was scrolling.
-Mercan rengi, yarısından fazlası kaydırmaydı demek.
-
 Most of the scrolling was {0}.
 Kaydırmanın çoğu {0} oldu.
 
@@ -2898,12 +2868,6 @@ Son {0} günün. {1}.
 
 # of full star
 # tam yıldız | # tam yıldız
-
-No time on the phone yet
-Henüz telefonda geçen vakit yok
-
-none
-yok
 
 Something to do
 Yapılacak bir iş
@@ -6387,9 +6351,6 @@ Yazı boyutu
 
 How large the Arabic and its meaning are
 Arapçası ve anlamı ne kadar büyük olsun
-
-Sleep, travel, suggestions
-Uyku, yolculuk, öneriler
 
 Adhan and reminders
 Ezan ve hatırlatmalar
@@ -10261,12 +10222,6 @@ Alışkanlıklar ve geriye bakış
 Your day and places
 Günün ve yerlerin
 
-What looks finished or copied
-Bitmiş ya da kopya görünenler
-
-Today’s, and how they’re worked out
-Bugünün vakitleri ve nasıl hesaplandıkları
-
 The full Arabic is under Zawiya, and on your day.
 Arapçanın tamamı Zawiya bölümünde ve gününde.
 
@@ -10318,3 +10273,104 @@ Sabah, {0}
 Fajr isn’t marked yet
 Sabah namazı henüz işaretlenmedi
 
+You put it on {0}.
+Bunu sen {0} vaktine koydun.
+
+Find anything
+Her şeyi bul
+
+Open when the phone is closed
+Telefon kilitliyken açık kalanlar
+
+None yet
+Henüz yok
+
+Prayer
+Namaz
+
+Your phone
+Telefonun
+
+Zawiya itself
+Zawiya’nın kendisi
+
+Phone time isn’t being counted. It’s counted while the prayer lock is on.
+Telefon süresi şu an sayılmıyor. Namaz kilidi açıkken sayılır.
+
+Scrolling, {0}
+Kaydırma, {0}
+
+Everything else, {0}
+Diğer her şey, {0}
+
+Who you texted, and your apps
+Kime yazdın ve uygulamaların
+
+{0}. {1} on the phone, {2} scrolling
+{0}. Telefonda {1}, kaydırmada {2}
+
+Close Reels
+Reels’i kapat
+
+Ask before I scroll
+Kaydırmadan önce sor
+
+Apps left open
+Açık bırakılan uygulamalar
+
+# of app
+# uygulama | # uygulama
+
+Task
+Görev
+
+Call
+Arama
+
+Study
+Ders
+
+Errand
+Ayak işi
+
+Meal
+Yemek
+
+As it is
+Olduğu gibi
+
+{0} has passed today, so it goes on tomorrow’s.
+Bugün {0} geçti, bu yüzden yarına konuyor.
+
+It’s on {0} at {1}, though there’s little room.
+{0} vaktine, saat {1} için konuldu, ama yer az.
+
+It’s on {0} at {1}.
+{0} vaktine, saat {1} için konuldu.
+
+It’s on {0}, {1}.
+{0} vaktine konuldu, {1}.
+
+Put it on {0}
+{0} vaktine koy
+
+Put it on tomorrow’s {0}
+Yarının {0} vaktine koy
+
+Put it on {0}, {1}
+{0} vaktine koy, {1}
+
+Keep it for later
+Sonraya sakla
+
+Add it, due {0}
+Ekle, son gün {0}
+
+Less
+Daha az
+
+More
+Daha fazla
+
+Which day?
+Hangi gün?

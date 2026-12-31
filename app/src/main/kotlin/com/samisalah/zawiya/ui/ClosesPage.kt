@@ -61,6 +61,6 @@ internal class ClosesPage(private val a: MainActivity) {
             }
             page.put(small("Scholars warn against swearing by Allah often, and the plain words are enough.", ink), 10)
         }
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Test the adhan and the lock", "Close the phone for 10 seconds, and hear the adhan", ink, DoorIcon(this@with, R.drawable.ic_check, POINTS[3].second, INK, 46)) { open("try") }.apply { tag = "try" }) }, 26)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Test the adhan and the lock", "Close the phone for 10 seconds, and hear the adhan", ink, mini(Pic.LOUD, 44)) { open("try") }.apply { tag = "try" }) }, 26)
     }
 }

@@ -1105,9 +1105,6 @@ Lo que llena tu día
 Calendars
 Calendarios
 
-None yet. Classes, work, your masjid
-Ninguno todavía. Clases, trabajo, tu mezquita
-
 {0} on your day
 {0} en tu día
 
@@ -1120,9 +1117,6 @@ Traer tareas
 Tasks from Unload
 Tareas de Unload
 
-Paste a list from anywhere
-Pega una lista de donde sea
-
 Last {0}
 Última vez: {0}
 
@@ -1131,9 +1125,6 @@ Compromisos
 
 The gym, or anywhere you promised to be
 El gimnasio, o cualquier lugar al que prometiste ir
-
-How it works for you
-Cómo funciona para ti
 
 Masjid and prayer times
 Mezquita y horarios de oración
@@ -1180,9 +1171,6 @@ Activado
 Off
 Desactivado
 
-Your things
-Tus cosas
-
 What it learned
 Lo que aprendió
 
@@ -1204,9 +1192,6 @@ Tienes la {0}
 Add-ons
 Extras
 
-Make ups, Friday, wudu, Ramadan, lights
-Por recuperar, viernes, wudu, Ramadán, luces
-
 Finish setting up
 Terminar de configurar
 
@@ -1215,9 +1200,6 @@ Terminar de configurar
 
 # of thing
 # cosa | # cosas
-
-Made with you
-Hecha contigo
 
 Suggestions
 Sugerencias
@@ -2650,18 +2632,6 @@ Día siguiente
 Nothing yet.
 Nada todavía.
 
-{0} on it, {1}.
-{0} de uso, {1}.
-
-none of it lost to scrolling
-nada de puro scroll
-
-{0} lost to scrolling
-{0} de puro scroll
-
-Coral means more than half was scrolling.
-El color coral indica que más de la mitad fue scroll.
-
 Most of the scrolling was {0}.
 La mayor parte del scroll fue {0}.
 
@@ -2898,12 +2868,6 @@ Tus últimos {0} días. {1}.
 
 # of full star
 # estrella completa | # estrellas completas
-
-No time on the phone yet
-Todavía no hay tiempo de teléfono
-
-none
-nada
 
 Something to do
 Algo que hacer
@@ -6387,9 +6351,6 @@ Tamaño de lectura
 
 How large the Arabic and its meaning are
 El tamaño del árabe y de su significado
-
-Sleep, travel, suggestions
-Sueño, viajes, sugerencias
 
 Adhan and reminders
 Adhan y recordatorios
@@ -10264,12 +10225,6 @@ Hábitos y repaso
 Your day and places
 Tu día y tus lugares
 
-What looks finished or copied
-Lo que parece terminado o repetido
-
-Today’s, and how they’re worked out
-Los de hoy y cómo se calculan
-
 The full Arabic is under Zawiya, and on your day.
 El árabe completo está en Zawiya y en tu día.
 
@@ -10321,3 +10276,104 @@ Fajr, {0}
 Fajr isn’t marked yet
 Fajr aún sin marcar
 
+You put it on {0}.
+La pusiste en {0}.
+
+Find anything
+Busca cualquier cosa
+
+Open when the phone is closed
+Abierto con el teléfono cerrado
+
+None yet
+Ninguno todavía
+
+Prayer
+Oración
+
+Your phone
+Tu teléfono
+
+Zawiya itself
+La propia Zawiya
+
+Phone time isn’t being counted. It’s counted while the prayer lock is on.
+El tiempo del teléfono no se está contando. Se cuenta con el bloqueo de oración activado.
+
+Scrolling, {0}
+Desplazándote, {0}
+
+Everything else, {0}
+Todo lo demás, {0}
+
+Who you texted, and your apps
+A quién escribiste y tus apps
+
+{0}. {1} on the phone, {2} scrolling
+{0}. {1} en el teléfono, {2} desplazándote
+
+Close Reels
+Cerrar Reels
+
+Ask before I scroll
+Pregúntame antes de desplazarme
+
+Apps left open
+Apps que quedan abiertas
+
+# of app
+# app | # apps
+
+Task
+Tarea
+
+Call
+Llamada
+
+Study
+Estudio
+
+Errand
+Recado
+
+Meal
+Comida
+
+As it is
+Como está
+
+{0} has passed today, so it goes on tomorrow’s.
+{0} ya pasó hoy, así que va para mañana.
+
+It’s on {0} at {1}, though there’s little room.
+Está en {0} a las {1}, aunque hay poco espacio.
+
+It’s on {0} at {1}.
+Está en {0} a las {1}.
+
+It’s on {0}, {1}.
+Está en {0}, {1}.
+
+Put it on {0}
+Ponerla en {0}
+
+Put it on tomorrow’s {0}
+Ponerla en {0} de mañana
+
+Put it on {0}, {1}
+Ponerla en {0}, {1}
+
+Keep it for later
+Guardar para después
+
+Add it, due {0}
+Añadirla, para {0}
+
+Less
+Menos
+
+More
+Más
+
+Which day?
+¿Qué día?

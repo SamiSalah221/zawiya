@@ -177,7 +177,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
             if (extra.childCount > 0) put(extra, 4)
             put(label(t("Add to {0}", x.label), 16f, Color.WHITE, BOLD) {
                 gravity = Gravity.CENTER; minHeight = dp(48); background = box(a.ink.bg, 0, 24); setTextColor(a.ink.text); pad(dp(16), dp(8), dp(16), dp(8))
-                isClickable = true; isFocusable = true; setOnClickListener { tasks.add() }
+                isClickable = true; isFocusable = true; setOnClickListener { tasks.add(h.id) }
             }, 12, FILL)
             (getChildAt(childCount - 1).layoutParams as LinearLayout.LayoutParams).apply { marginStart = dp(14); marginEnd = dp(14) }
         })

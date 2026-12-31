@@ -62,7 +62,13 @@ enum class Pic(val id: String, val res: Int, val color: Int) {
     STEPS("steps", R.drawable.pic_steps, 0xFF3F8A7A.toInt()),
     CALENDAR("calendar", R.drawable.pic_calendar, 0xFFB05B86.toInt()),
     TIMER("timer", R.drawable.pic_timer, 0xFF9A5A28.toInt()),
+    TIMES("times", R.drawable.pic_times, 0xFF3F7FA5.toInt()),
     LANTERN("lantern", R.drawable.pic_lantern, 0xFF5A2F78.toInt());
 
-    companion object { fun of(id: String): Pic? = entries.firstOrNull { it.id == id } }
+    companion object {
+        /** The words for a kind of task that isn’t also the name of its picture. */
+        private val also = mapOf("study" to "klass", "errand" to "bag", "family" to "people", "travel" to "plane", "clean" to "broom")
+
+        fun of(id: String): Pic? = (also[id] ?: id).let { n -> entries.firstOrNull { it.id == n } }
+    }
 }

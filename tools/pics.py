@@ -93,6 +93,7 @@ PIC.update(
  steps=('#3F8A7A',r_(16,46,20,18,CR,2)+r_(40,32,20,32,CR,2)+r_(64,18,20,46,CR,2)+c_(74,9,6,GO)),
  calendar=('#B05B86',r_(20,10,60,54,CR,7)+r_(20,10,60,14,GO,6)+o(*[r_(27+c*13,31+q*11,8,7,'#D9A6BF' if (c,q)!=(2,1) else '#B05B86',2) for c in range(4) for q in range(3)])),
  timer=('#9A5A28',p_('M32,8H68M32,62H68','none',GO,5.5)+p_('M36,11H64C64,26 54,30 54,35C54,40 64,44 64,59H36C36,44 46,40 46,35C46,30 36,26 36,11Z',CR)+p_('M42,55C44,47 56,47 58,55Z',GO)+p_('M43,20H57C55,26 51,28 50,31C49,28 45,26 43,20Z',GO)),
+ times=('#3F7FA5',p_('M28,52A22,22 0 0 1 72,52Z',GO)+p_('M12,52H88M24,62H76','none',CR,5)+p_('M50,10V20M22,22L30,30M78,22L70,30M12,40H20M80,40H88','none',CR,4)),
  lantern=('#5A2F78',p_('M50,3V10','none',GO,3.4)+p_('M38,20C40,12 60,12 62,20Z',GO)+p_('M36,20H64L70,34L62,54H38L30,34Z',CR)+p_('M50,28C56,36 56,46 50,49C44,46 44,36 50,28Z','#D9652F')+r_(35,55,30,8,GO,2)),
 )
 
@@ -149,7 +150,7 @@ def vector(name,svg,w,h):
 for n,(c,s) in PIC.items(): vector('pic_'+n,s,100,70)
 for n,(s,c) in PLACES.items(): vector('place_'+n,s,390,764)
 k='package com.samisalah.zawiya.ui\n\nimport com.samisalah.zawiya.R\n\n/** Every picture in the app and the color it stands on. Made by tools/pics.py, so change them there. */\nenum class Pic(val id: String, val res: Int, val color: Int) {\n'
-k+=',\n'.join(f'    {n.upper()}("{n}", R.drawable.pic_{n}, {argb(c).replace("#","0x")}.toInt())' for n,(c,s) in PIC.items())+';\n\n    companion object { fun of(id: String): Pic? = entries.firstOrNull { it.id == id } }\n}\n'
+k+=',\n'.join(f'    {n.upper()}("{n}", R.drawable.pic_{n}, {argb(c).replace("#","0x")}.toInt())' for n,(c,s) in PIC.items())+';\n\n    companion object {\n        /** The words for a kind of task that isn’t also the name of its picture. */\n        private val also = mapOf("study" to "klass", "errand" to "bag", "family" to "people", "travel" to "plane", "clean" to "broom")\n\n        fun of(id: String): Pic? = (also[id] ?: id).let { n -> entries.firstOrNull { it.id == n } }\n    }\n}\n'
 open(os.path.join(ROOT,'app/src/main/kotlin/com/samisalah/zawiya/ui/Pic.kt'),'w',encoding='utf8',newline='\n').write(k)
 print(len(PIC),'pictures,',len(PLACES),'places')
 if '--look' in sys.argv:

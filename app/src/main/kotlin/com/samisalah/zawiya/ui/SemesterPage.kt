@@ -73,10 +73,10 @@ internal class SemesterPage(private val a: MainActivity) {
             by[Semester.Fit.TIGHT]?.let { section("Good to know"); it.forEach(::card) }
             if (r.once.isNotEmpty()) { section("Just once"); r.once.forEach(::card) }
             by[Semester.Fit.FINE]?.let { l ->
-                page.put(item(t("{0} with room for every prayer", if (l.all { it.course.work }) Reports.plural(l.size, "shift") else Reports.plural(l.size, "class")), if (unfolded) "Tap to fold them away" else "Tap to see them", ink, DoorIcon(this, R.drawable.ic_check, c(3), INK, 46)) { unfolded = !unfolded; draw(true) }, 24)
+                page.put(item(t("{0} with room for every prayer", if (l.all { it.course.work }) Reports.plural(l.size, "shift") else Reports.plural(l.size, "class")), if (unfolded) "Tap to fold them away" else "Tap to see them", ink, mini(Pic.TICK, 44)) { unfolded = !unfolded; draw(true) }, 24)
                 if (unfolded) l.forEach { j -> page.put(item(j.course.title, j.course.line, ink) { open(CLASS + j.course.id) }, 2) }
             }
-            if (r.fridays && p.semesterJumuah) page.put(item("Add your Jumu’ah times", "Then Fridays are checked too", ink, DoorIcon(this, R.drawable.ic_prayers, c(4), INK, 46)) { open("masjid") }, 14)
+            if (r.fridays && p.semesterJumuah) page.put(item("Add your Jumu’ah times", "Then Fridays are checked too", ink, mini(Pic.MASJID, 44)) { open("masjid") }, 14)
             page.put(button("Type a class in", ink, false, "Good for trying out a schedule before you sign up") { form(null) }, 24)
             if (p.masajid.isNotEmpty()) page.put(switch("Check Jumu’ah", "Turn it off if you pray Dhuhr on Fridays", p.semesterJumuah) { p.semesterJumuah = it; draw(true) }, 14)
             if (r.left > 0) page.put(link(t("{0} left out. Bring back", Reports.plural(r.left, "thing")), ink) { p.semesterOut = emptySet(); draw(true) }, 10, WRAP)

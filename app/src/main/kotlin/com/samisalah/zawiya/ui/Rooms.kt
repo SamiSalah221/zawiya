@@ -17,13 +17,14 @@ import java.time.LocalDate
 /** The short pages that gather the books, the remembrance and the learning, and the two pages that are also a tab. */
 internal class Rooms(private val a: MainActivity) {
     private val page get() = a.page
-    private val phone = PhonePage(a)
+    private val phone = PhoneTab(a)
     private val today: LocalDate get() = Engine.currentDay()
 
     fun room(name: String): Boolean {
+        if (name.startsWith("usage more")) { phone.more(name.substringAfterLast(' ')); return true }
         when (name) {
             "shelves" -> shelves(); "tree" -> tree(); "fountain" -> fountain()
-            "usage" -> { a.wayOut(); phone.draw() }
+            "usage" -> { a.wayOut(inset = 14); phone.draw() }
             "whole" -> { a.wayOut(inset = 14); a.dayPage.draw() }
             else -> return false
         }

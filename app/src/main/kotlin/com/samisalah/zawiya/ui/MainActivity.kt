@@ -88,7 +88,7 @@ class MainActivity : Activity() {
     internal val dayPage = DayPage(this)
     internal val setup = SetupPage(this)
     private val zawiya = ZawiyaPage(this)
-    private val phone = PhonePage(this)
+    private val phone = PhoneTab(this)
     private val apps = AppsPage(this)
     private val more = Rooms(this)
     internal val levels = LevelPage(this)

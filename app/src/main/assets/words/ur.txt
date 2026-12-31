@@ -1105,9 +1105,6 @@ What fills your day
 Calendars
 کیلنڈر
 
-None yet. Classes, work, your masjid
-ابھی کوئی نہیں۔ کلاسیں، کام، آپ کی مسجد
-
 {0} on your day
 آپ کے دن میں {0}
 
@@ -1120,9 +1117,6 @@ Bring in tasks
 Tasks from Unload
 کام جو Unload سے آئے
 
-Paste a list from anywhere
-کہیں سے بھی فہرست پیسٹ کریں
-
 Last {0}
 آخری بار {0}
 
@@ -1131,9 +1125,6 @@ Lock-ins
 
 The gym, or anywhere you promised to be
 جم، یا کوئی بھی جگہ جہاں پہنچنے کا آپ نے وعدہ کیا ہو
-
-How it works for you
-آپ کے لیے کیسے چلتا ہے
 
 Masjid and prayer times
 مسجد اور نماز کے اوقات
@@ -1180,9 +1171,6 @@ On
 Off
 بند
 
-Your things
-آپ کی چیزیں
-
 What it learned
 اس نے کیا سیکھا
 
@@ -1204,9 +1192,6 @@ You have {0}
 Add-ons
 اضافی چیزیں
 
-Make ups, Friday, wudu, Ramadan, lights
-قضا نمازیں، جمعہ، وضو، رمضان، بتیاں
-
 Finish setting up
 سیٹ اپ مکمل کریں
 
@@ -1215,9 +1200,6 @@ Finish setting up
 
 # of thing
 1 چیز | # چیزیں
-
-Made with you
-آپ کے ساتھ مل کر بنا
 
 Suggestions
 تجاویز
@@ -2650,18 +2632,6 @@ Day after
 Nothing yet.
 ابھی کچھ نہیں۔
 
-{0} on it, {1}.
-فون پر {0}، {1}۔
-
-none of it lost to scrolling
-اسکرولنگ کی نذر کچھ نہیں ہوا
-
-{0} lost to scrolling
-اسکرولنگ کی نذر {0}
-
-Coral means more than half was scrolling.
-مرجانی رنگ کا مطلب ہے کہ آدھے سے زیادہ وقت اسکرولنگ میں گیا۔
-
 Most of the scrolling was {0}.
 زیادہ تر اسکرولنگ {0} ہوئی۔
 
@@ -2898,12 +2868,6 @@ Your last {0} days. {1}.
 
 # of full star
 1 پورا ستارہ | # پورے ستارے
-
-No time on the phone yet
-ابھی فون پر کوئی وقت نہیں گزرا
-
-none
-کچھ نہیں
 
 Something to do
 کوئی کام
@@ -6387,9 +6351,6 @@ Reading size
 
 How large the Arabic and its meaning are
 عربی اور اس کا مطلب کتنا بڑا نظر آئے
-
-Sleep, travel, suggestions
-نیند، سفر، تجاویز
 
 Adhan and reminders
 اذان اور یاد دہانیاں
@@ -10264,12 +10225,6 @@ Habits and looking back
 Your day and places
 آپ کا دن اور آپ کی جگہیں
 
-What looks finished or copied
-جو مکمل یا دہرایا ہوا لگتا ہے
-
-Today’s, and how they’re worked out
-آج کے اوقات، اور یہ کیسے نکالے جاتے ہیں
-
 The full Arabic is under Zawiya, and on your day.
 پوری عربی ”زاویہ“ میں اور آپ کے دن میں ہے۔
 
@@ -10321,3 +10276,104 @@ Fajr, {0}
 Fajr isn’t marked yet
 فجر ابھی درج نہیں
 
+You put it on {0}.
+آپ نے اسے {0} پر رکھا۔
+
+Find anything
+کچھ بھی تلاش کریں
+
+Open when the phone is closed
+فون لاک ہو تو کھلا
+
+None yet
+ابھی کوئی نہیں
+
+Prayer
+نماز
+
+Your phone
+آپ کا فون
+
+Zawiya itself
+خود زاویہ
+
+Phone time isn’t being counted. It’s counted while the prayer lock is on.
+فون کا وقت ابھی نہیں گنا جا رہا۔ نماز لاک آن ہو تو گنا جاتا ہے۔
+
+Scrolling, {0}
+اسکرولنگ، {0}
+
+Everything else, {0}
+باقی سب، {0}
+
+Who you texted, and your apps
+آپ نے کسے پیغام بھیجا، اور آپ کی ایپس
+
+{0}. {1} on the phone, {2} scrolling
+{0}۔ فون پر {1}، اسکرولنگ {2}
+
+Close Reels
+ریلز بند کریں
+
+Ask before I scroll
+اسکرول سے پہلے پوچھیں
+
+Apps left open
+کھلی رہنے والی ایپس
+
+# of app
+1 ایپ | # ایپس
+
+Task
+کام
+
+Call
+کال
+
+Study
+پڑھائی
+
+Errand
+باہر کا کام
+
+Meal
+کھانا
+
+As it is
+جیسا ہے
+
+{0} has passed today, so it goes on tomorrow’s.
+آج {0} گزر چکا، اس لیے یہ کل پر جائے گا۔
+
+It’s on {0} at {1}, though there’s little room.
+یہ {0} پر {1} بجے رکھا گیا، اگرچہ جگہ کم ہے۔
+
+It’s on {0} at {1}.
+یہ {0} پر {1} بجے رکھا گیا۔
+
+It’s on {0}, {1}.
+یہ {0} پر رکھا گیا، {1}۔
+
+Put it on {0}
+{0} پر رکھیں
+
+Put it on tomorrow’s {0}
+کل کے {0} پر رکھیں
+
+Put it on {0}, {1}
+{0} پر رکھیں، {1}
+
+Keep it for later
+بعد کے لیے رکھیں
+
+Add it, due {0}
+شامل کریں، آخری دن {0}
+
+Less
+کم
+
+More
+مزید
+
+Which day?
+کس دن؟

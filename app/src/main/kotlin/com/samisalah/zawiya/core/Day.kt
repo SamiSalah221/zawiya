@@ -57,6 +57,12 @@ class DayShape(val date: LocalDate, val slots: List<Slot>, tomorrow: List<Slot>,
 
     fun at(h: Int, m: Int): Long = Timetable.at(date, LocalTime.of(h, m), zone)
 
+    /** One of the five parts, from its first moment to its last. The morning is part of Fajr’s. */
+    fun part(id: String): Span = Hours.bands(Hours.of(id)).map(::span).let { l -> val s = l.minOf { it.s }; Span(s, maxOf(s, minOf(l.maxOf { it.e }, bed))) }
+
+    /** Whether there is any of a part left to put something on. */
+    fun left(id: String, now: Long): Boolean = (now + 5 * MIN - 1) / (5 * MIN) * (5 * MIN) < part(id).e
+
     companion object { const val READY = 20; const val TRAVEL = 15; const val TARAWEEH = 60 }
 }
 
@@ -89,6 +95,7 @@ data class Task(
     val doing: Boolean = false, val fromUnload: Boolean = false,
     /** When it was added, and when he started it. 0 when not known. */ val made: Long = 0, val began: Long = 0,
     /** The picture they picked for it, by name. Null lets the words decide. */ val pic: String? = null,
+    /** The part of the day they put it on, by its prayer: "asr". It goes with [due]. */ val part: String? = null,
 ) {
     fun estimate(): Int = minutes ?: when (priority) { 1 -> 50; 3 -> 25; else -> 35 }
     fun daysLeft(today: LocalDate): Long? = due?.let { ChronoUnit.DAYS.between(today, it) }
@@ -154,12 +161,17 @@ object Planner {
         val fixed = fixed(p)
         val out = ArrayList(fixed)
         // on Eid only what he already started stays on the day
-        val whole = p.tasks.filter { if (d.kind.eid) it.doing else it.plannable(today) }
+        // one put on a part of a later day waits for that day
+        val later = p.tasks.filter { it.part != null && !it.doing && it.due?.isAfter(today) == true }.map { it.id }.toSet()
+        val whole = p.tasks.filter { if (it.id in later) false else if (d.kind.eid) it.doing || (it.part != null && it.due == today) else it.plannable(today) }
         val list = whole.sortedWith(compareByDescending<Task> { it.score(today) }.thenBy { it.due ?: LocalDate.MAX }.thenBy { it.id })
-        val work = list.flatMap { parts(it, p.pace) }
+        val pinned = pinned(p, list, start, fixed)
+        out += pinned
+        val on = pinned.map { it.task!!.id }.toSet()
+        val work = list.filter { it.id !in on }.flatMap { parts(it, p.pace) }
         val placed = HashSet<String>()
         var cur = start
-        val ahead = fixed.filter { it.e > cur }.sortedBy { it.s }
+        val ahead = (fixed + pinned).filter { it.e > cur }.sortedBy { it.s }
         var i = 0
         while (cur < d.bed) {
             val next = ahead.getOrNull(i)
@@ -188,7 +200,39 @@ object Planner {
         var over = need - free
         for (t in due.sortedBy { it.score(today) }) { if (over <= 0) break; if (t.doing) continue; move += t; over -= mins(t) }
         val entries = out.sortedWith(compareBy<Entry> { it.s }.thenBy { it.kind.ordinal })
-        return DayPlan(entries, free, need, move, p.tasks.filter { t -> work.none { it.task.id == t.id && it.key in placed } }.sortedByDescending { it.score(today) }, suggest(p, entries))
+        return DayPlan(entries, free, need, move, p.tasks.filter { t -> t.id !in on && t.id !in later && work.none { it.task.id == t.id && it.key in placed } }.sortedByDescending { it.score(today) }, suggest(p, entries))
+    }
+
+    /**
+     * What they put on a part of this day goes there before anything else is fitted in, whatever the part is usually kept for, and it
+     * always starts inside that part. It takes the first clear stretch there is room for, inside the part if it can, running on past
+     * its end if it must. With no clear stretch it goes over other things, though never over a prayer or past bedtime. With no room
+     * even for that, it starts when it can and is cut short at the next prayer or at bedtime. Once the part is over, or has nothing
+     * but prayer left in it, it’s fitted in like anything else.
+     */
+    private fun pinned(p: PlanInput, list: List<Task>, start: Long, fixed: List<Entry>): List<Entry> {
+        val d = p.shape; val out = ArrayList<Entry>()
+        val prayers = fixed.filter { it.kind == Block.PRAYER }.map { Span(it.s, it.e) }
+        for (t in list) {
+            val id = t.part ?: continue
+            if (t.due != d.date || Hours.all.none { it.id == id }) continue
+            val span = d.part(id)
+            val from = maxOf(start, (span.s + 5 * MIN - 1) / (5 * MIN) * (5 * MIN))
+            val len = sized(t, p.pace) * MIN
+            val starts = generateSequence(from) { it + 5 * MIN }.takeWhile { it < span.e }.toList()
+            val taken = fixed + out
+            fun clear(s: Long) = taken.none { Span(it.s, it.e).hits(Span(s, s + len)) }
+            fun free(s: Long, n: Long) = prayers.none { it.hits(Span(s, s + n)) } && s + n <= d.bed
+            val at = starts.firstOrNull { it + len <= span.e && clear(it) && free(it, len) }
+                ?: starts.firstOrNull { clear(it) && free(it, len) }
+                ?: starts.firstOrNull { free(it, len) }
+                ?: starts.firstOrNull { free(it, 5 * MIN) }
+                ?: continue
+            val wall = minOf(d.bed, prayers.filter { it.s > at }.minOfOrNull { it.s } ?: d.bed)
+            val name = d.slots.first { it.prayer.id == id }.label
+            out += Entry(Block.TASK, t.title, at, minOf(at + len, wall), task = t, why = t("You put it on {0}.", t(name)))
+        }
+        return out
     }
 
     /** Work never takes the family window, and only things that can't wait go between Asr and Maghrib. */

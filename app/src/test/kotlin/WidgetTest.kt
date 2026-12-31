@@ -156,7 +156,7 @@ class BigTextTest : Phone() {
             val tabs = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() in setOf("Day", "Zawiya", "Phone", "Apps") }; assertTrue("the bar", tabs.size >= 4 && tabs.none { cut(it).isNotEmpty() }) }
         screen(MainActivity.DAY, null, "today", 2.6f); day().let { shot(it, "big_${n}_my_day", 2.6f); look(it.window.decorView, "my day") }; screen(MainActivity.ZAWIYA, null, "zawiya", 1.8f); screen(MainActivity.PHONE, null, "phone", 1.4f); screen(MainActivity.APPS, null, "apps", 2.8f)
         for ((t, r) in listOf(MainActivity.ZAWIYA to "prayers", MainActivity.ZAWIYA to "quran", MainActivity.ZAWIYA to "hearts", MainActivity.ZAWIYA to "adhkar after", MainActivity.ZAWIYA to "habits", MainActivity.ZAWIYA to "back", MainActivity.APPS to "masjid", MainActivity.APPS to "times", MainActivity.APPS to "day", MainActivity.APPS to "reading")) screen(t, r, r.replace(' ', '_'), if (r == "masjid") 2.8f else 1.7f)
-        val a = day(); a.press("Add"); a.press("Something to do"); shot(a, "big_${n}_task"); look(a.window.decorView, "task")
+        val a = day(); a.press("Add"); shot(a, "big_${n}_task"); look(a.window.decorView, "task")
         at("2026-12-29T15:12"); look(lockShot("big_${n}_lock"), "lock"); App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:25"); look(lockShot("big_${n}_oath"), "oath")
         assertTrue("nothing is cut\n$left", left.isEmpty())
     }

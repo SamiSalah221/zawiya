@@ -161,8 +161,8 @@ class PhoneTest : Phone() {
     }
 
     @Test fun addingAndClearing() {
-        val a = day(); a.press("Add"); shot(a, "22_add"); a.press("Something to do"); shot(a, "23_task_form")
-        a.type("Call the print shop"); a.press("45"); a.press("A lot"); a.press("Put it on my day")
+        val a = day(); a.press("Add"); shot(a, "22_add")
+        a.type("Call the print shop"); a.press("More"); a.press("Today"); a.press("45"); a.press("A lot"); shot(a, "23_task_form"); a.press("Put it on my day")
         App.store.tasks().single().let { assertEquals("Call the print shop", it.title); assertEquals(45, it.minutes); assertEquals(1, it.priority); assertEquals(today, it.due) }
         assertTrue(a.shows("It’s at"))
         a.reach("Call the print shop"); shot(a, "24_task"); a.press("Clear it"); shot(a, "25_clear"); a.press("It isn’t a real task")
@@ -400,7 +400,7 @@ class PhoneTest : Phone() {
 
     @Test fun placesFromText() {
         val a = day(); assertEquals(33.424 to -111.936, a.places.numbers("33.424, -111.936")); assertEquals(33.424 to -111.936, a.places.numbers("https://www.google.com/maps/@33.424,-111.936,17z")); assertNull(a.places.numbers("the gym"))
-        a.press("Add"); a.press("Somewhere to be"); a.type("Gym"); val f = ArrayList<EditText>(); fun all(v: View) { if (v is EditText) f += v; if (v is ViewGroup) for (i in 0 until v.childCount) all(v.getChildAt(i)) }; all(a.window.decorView)
+        a.press("Add"); a.press("More"); a.press("Somewhere to be"); a.type("Gym"); val f = ArrayList<EditText>(); fun all(v: View) { if (v is EditText) f += v; if (v is ViewGroup) for (i in 0 until v.childCount) all(v.getChildAt(i)) }; all(a.window.decorView)
         f.last().setText("33.41, -111.92"); f.first().setText("Gym"); shot(a, "77_place"); a.press("Search"); assertEquals("Gym", App.prefs.spots.single().name); assertTrue(a.shows("What’s at Gym?"))
     }
 
