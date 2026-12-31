@@ -162,7 +162,7 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
     fun next(): Boolean {
         seen += parts()
         if (at >= moves.lastIndex) return false
-        at++; page = 0
+        at++; page = 0; reel = Reel()
         return true
     }
 
@@ -170,7 +170,7 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
     fun back(): Boolean {
         if (why) why = false
         else if (end != null) end = null
-        else if (at > 0) { at--; page = Int.MAX_VALUE }
+        else if (at > 0) { at--; page = Int.MAX_VALUE; reel = Reel() }
         else return false
         return true
     }
