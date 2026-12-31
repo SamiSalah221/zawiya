@@ -94,7 +94,7 @@ internal class MasjidPage(private val a: MainActivity) {
     // ---- in "Masjid and prayer times" ----
 
     fun links(): Unit = with(a) {
-        page.put(item("At the masjid", if (p.quietOn) "Goes quiet, the duas, a countdown" else "The duas, and a countdown to iqamah", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 46)) { open("at-masjid") }, 14)
+        page.put(item("At the masjid", if (p.quietOn) "Goes quiet, the duas, a countdown" else "The duas, and a countdown to iqamah", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 46)) { open("at-masjid") }.apply { tag = "at-masjid" }, 14)
         section("Where you are"); val x = Where.city
         if (x == null) {
             page.put(small("Prayer times follow your phone. If you’d rather not use location, type your city.", ink), 4)
@@ -174,7 +174,7 @@ internal class MasjidPage(private val a: MainActivity) {
     /** The adhkar that come up once a prayer is done. */
     fun after(): Unit = with(a) {
         section("After you pray")
-        if (p.adhkar == "none") { page.put(small("Adhkar are off behind My phone, so nothing comes up.", ink), 4); return@with }
+        if (p.adhkar == "none") { page.put(small("Adhkar are off on the Apps tab, so nothing comes up.", ink), 4); return@with }
         fun set(f: () -> Unit) { f(); Beat.schedule(this); draw(true) }
         box {
             put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn) { on -> turn("after", on) { set { p.afterOn = on } } })

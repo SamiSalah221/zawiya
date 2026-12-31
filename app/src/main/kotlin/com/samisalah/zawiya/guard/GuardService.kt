@@ -334,7 +334,7 @@ class GuardService : AccessibilityService(), LockView.Host {
     override fun changed() = check()
 
     override fun openAllowed(which: Apps.Tool, to: Spot?) {
-        val i = Apps.intent(this, which, to) ?: return toast(t("Pick your {0} app in Zawiya, behind My phone.", which.label))
+        val i = Apps.intent(this, which, to) ?: return toast(t("Pick your {0} app in Zawiya, under Apps.", which.label))
         graceUntil = App.now() + 2500
         hide()
         try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { toast("Couldn’t open that app.") }

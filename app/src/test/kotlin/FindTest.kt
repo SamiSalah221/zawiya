@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config
 class FindTest : Phone() {
     private val p get() = App.prefs
 
-    private fun search(): MainActivity = main().also { it.press(say("Find or add")); assertEquals("find", it.top) }
+    private fun search(): MainActivity = main(MainActivity.APPS).also { it.press(say("Find or add")); assertEquals("find", it.top) }
     private fun MainActivity.box() = find(window.decorView) { it is EditText } as EditText
     private fun MainActivity.ask(s: String) { box().setText(s); box().setSelection(s.length); settle() }
     private fun MainActivity.at(tag: String): View? = find(window.decorView) { it.tag == tag }
@@ -79,7 +79,7 @@ class FindTest : Phone() {
     @Test fun backFromAPageComesBackToWhatWasTyped() {
         val a = search(); a.ask("qibla"); a.touch("find:qibla"); assertEquals("qibla", a.top)
         a.back(); settle(); assertEquals("find", a.top); assertEquals("qibla", a.box().text.toString())
-        a.back(); settle(); assertNull(a.top); assertNull(a.door)
+        a.back(); settle(); assertNull(a.top)
         a.press("Find or add"); assertEquals("forgotten once it closed", "", a.box().text.toString())
     }
 
@@ -237,7 +237,7 @@ class FindTest : Phone() {
     // ---- leaving ----
 
     @Test fun leavingZawiyaEmptiesTheBoxAndAPauseDoesNot() {
-        val c = Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java)).setup()
+        val c = Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", MainActivity.APPS)).setup()
         val a = c.get(); settle(); a.press("Find or add"); a.ask("i’m on my period")
         c.pause().resume(); settle(); assertEquals("i’m on my period", a.box().text.toString())
         c.pause().stop(); settle(); assertEquals("", a.box().text.toString()); assertNull(a.at("find:rest"))

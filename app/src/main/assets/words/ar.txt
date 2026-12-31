@@ -871,8 +871,8 @@ Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
 Zawiya lock
 قفل زاوية
 
-Pick your {0} app in Zawiya, behind My phone.
-اختر تطبيق {0} داخل زاوية، في «هاتفي».
+Pick your {0} app in Zawiya, under Apps.
+اختر تطبيق {0} داخل زاوية، في صفحة التطبيقات.
 
 Couldn’t open that app.
 تعذّر فتح هذا التطبيق.
@@ -1095,9 +1095,6 @@ your app
 
 No adhkar anywhere on your day.
 لا أذكار في يومك.
-
-The full Arabic is behind Pray, and on your day.
-الأذكار كاملة في «الصلاة»، وفي يومك.
 
 Pick a different app
 اختر تطبيقًا آخر
@@ -2233,8 +2230,8 @@ Emergency exit
 Which one is your {0} app?
 أيّها تطبيق {0} لديك؟
 
-Zawiya remembers it. You can change it behind My phone.
-تتذكره زاوية، ويمكنك تغييره من «هاتفي».
+Zawiya remembers it. You can change it under Apps.
+تتذكره زاوية، ويمكنك تغييره من صفحة التطبيقات.
 
 Masjid or home?
 في المسجد أم في البيت؟
@@ -7029,9 +7026,6 @@ Read them now
 After you pray
 بعد أن تصلي
 
-Adhkar are off behind My phone, so nothing comes up.
-الأذكار متوقفة في «هاتفي»، فلن يظهر شيء.
-
 Bring up the adhkar
 أظهر لي الأذكار
 
@@ -7544,12 +7538,6 @@ Zawiya will only remind you
 
 Your phone won’t close
 لن يُقفل هاتفك
-
-Your phone won’t close. You can turn that on any time behind My phone.
-لن يُقفل هاتفك. يمكنك تشغيل ذلك في أي وقت من «هاتفي».
-
-You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
-سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من «هاتفي».
 
 App info
 معلومات التطبيق
@@ -8205,9 +8193,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 هي خمس. زاوية يمشي معك في كل واحدة.
 
-There are five.
-هي خمس.
-
 Next, {0}
 التالية، {0}
 
@@ -8303,12 +8288,6 @@ Already at a masjid
 
 That’s it
 تمّ
-
-One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
-شيء واحد لم تستخدمه قط صار بعيدًا عن طريقك. تجده في «المزيد في زاوية» داخل «هاتفي» إن أردته.
-
-{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
-{0} لم تستخدمها قط صارت بعيدة عن طريقك. تجدها في «المزيد في زاوية» داخل «هاتفي» إن أردتها.
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 يعلّمك الفاتحة وعشر سور قصار، آية آية، بصوت قارئ.
@@ -9168,35 +9147,11 @@ Nothing until {0}
 Sleep well
 نومًا هنيئًا
 
-My day
-يومي
-
-Pray
-الصلاة
-
-My phone
-هاتفي
-
 Find or add
 ابحث أو أضف
 
 Not in view at your level
 ليست ظاهرة في مستواك
-
-Your phone is quiet
-هاتفك صامت
-
-Break your fast at {0}
-أفطر في {0}
-
-at {0}, iqamah {1}
-في {0}، والإقامة {1}
-
-Just the first one
-الأول فقط
-
-And 1 more
-وواحد آخر
 
 Settings
 الإعدادات
@@ -9210,92 +9165,23 @@ Fountain
 See the whole day
 اعرض اليوم كله
 
-Nothing left today
-لم يبق شيء اليوم
-
-{0}, all before {1}
-{0}، كلها قبل {1}
-
-Calendars and sleep
-التقويمات والنوم
-
 At prayer time
 عند وقت الصلاة
 
 So far
 حتى الآن
 
-on your phone
-على هاتفك
-
 More, when you want it
 المزيد، متى أردت
-
-Language, text size and more
-اللغة وحجم الخط وغيرها
-
-My day, for tasks and classes
-يومي، للمهام والدروس
-
-Adhkar and extra prayers
-الأذكار والنوافل
-
-Closed until you get there
-مقفل حتى تصل
-
-Open until {0}
-مفتوح حتى {0}
-
-Nothing closes for prayer
-لا يُقفل شيء للصلاة
-
-It closes until you’ve prayed
-يُقفل حتى تصلي
-
-It closes, then opens by itself after {0}
-يُقفل، ثم يفتح من نفسه بعد {0}
-
-It only reminds you
-يذكّرك فقط
-
-Close Reels and Shorts
-إغلاق ريلز وشورتس
-
-Ask before I scroll
-اسألني قبل التصفح
-
-Apps that stay open
-التطبيقات التي تبقى مفتوحة
 
 How it closes
 طريقة القفل
 
-Text size
-حجم الخط
-
-Times, adhan and masjid
-الأوقات والأذان والمسجد
-
-Times, adhan and extra prayers
-الأوقات والأذان والنوافل
-
-Quran, {0} today
-القرآن، {0} اليوم
-
 Read and look up
 للقراءة والبحث
 
-Adhkar, any time
-الأذكار، في أي وقت
-
 Learn wudu and prayer
 تعلّم الوضوء والصلاة
-
-Which way to face
-اتجاه القبلة
-
-Off for now
-متوقف حاليًا
 
 With the sun
 مع الشمس
@@ -9305,9 +9191,6 @@ Light
 
 Dark
 داكن
-
-{0} sunnah
-سنة {0}
 
 Where each thing is from
 مصدر كل شيء
@@ -9332,12 +9215,6 @@ Your tasks
 
 Calendars and school
 التقويم والدراسة
-
-Habits and places
-العادات والأماكن
-
-Sleep and looking back
-النوم والمراجعة
 
 Reading and language
 القراءة واللغة
@@ -9423,9 +9300,6 @@ Everything Zawiya does
 {0} km
 {0} كم
 
-# of app
-تطبيق واحد | تطبيقان | # تطبيقات | # تطبيقًا
-
 You don’t have to carry this alone
 لست وحدك في هذا
 
@@ -9435,18 +9309,6 @@ If you might hurt yourself, call your local emergency number now, or go to someo
 Call someone
 اتصل بأحد
 
-Zawiya looks different
-شكل زاوية تغيّر
-
-Everything you had is still here, behind three doors: Pray, My day and My phone.
-كل ما كان عندك ما زال هنا، خلف ثلاثة أبواب: الصلاة، ويومي، وهاتفي.
-
-Looking for something? Type it into Find, the way you would say it.
-تبحث عن شيء؟ اكتبه في «ابحث أو أضف» كما تقوله.
-
-Got it
-فهمت
-
 Dark and gold, all day.
 داكن وذهبي، طوال اليوم.
 
@@ -9455,3 +9317,34 @@ Like Zawiya
 
 They look the way Zawiya does.
 يظهران بمظهر زاوية نفسه.
+
+Habits and looking back
+العادات والمراجعة
+
+Your day and places
+يومك وأماكنك
+
+What looks finished or copied
+ما يبدو منتهيًا أو مكررًا
+
+Today’s, and how they’re worked out
+أوقات اليوم، وكيف تُحسب
+
+The full Arabic is under Zawiya, and on your day.
+العربية كاملة في «زاوية»، وفي يومك.
+
+One thing you never used is out of the way. It’s under More in Zawiya, on the Apps tab, if you want it.
+شيء واحد لم تستخدمه قط صار بعيدًا عن طريقك. تجده في «المزيد في زاوية» في تبويب «التطبيقات» إن أردته.
+
+{0} you never used are out of the way. They’re under More in Zawiya, on the Apps tab, if you want them.
+{0} لم تستخدمها قط صارت بعيدة عن طريقك. تجدها في «المزيد في زاوية» في تبويب «التطبيقات» إن أردتها.
+
+Adhkar are off on the Apps tab, so nothing comes up.
+الأذكار متوقفة في تبويب «التطبيقات»، فلن يظهر شيء.
+
+Your phone won’t close. You can turn that on any time on the Apps tab.
+لن يُقفل هاتفك. يمكنك تشغيل ذلك في أي وقت من تبويب «التطبيقات».
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
+سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من تبويب «التطبيقات».
+

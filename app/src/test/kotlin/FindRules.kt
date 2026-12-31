@@ -322,8 +322,8 @@ fun findRules(assets: File) {
         n++; check(h.feature == null || Levels.get(h.feature!!) != null) { "${h.id}: Levels has no ${h.feature}" }
         n++; check(h.setting == null || Regex("var ${h.setting}: Boolean").containsMatchIn(prefs)) { "${h.id}: Prefs has no switch ${h.setting}" }
     }
-    // a thing sits behind the same door as its page, but for one: the travel switch is on Your day, and travel is about prayer
-    eq(Find.all.filter { h -> Doors.of(h.room).let { it != null && it.door != h.door } }.map { it.id }, listOf("travel"), "behind another door than its page")
+    // a thing sits under the same tab as its page
+    eq(Find.all.filter { h -> Doors.of(h.room).let { it != null && it.door != h.door } }.map { it.id }, emptyList<String>(), "under another tab than its page")
     eq(Find.all.filter { it.id in setOf("gaze", "strict", "rest") && it.setting != null }, emptyList<Hit>(), "nothing that holds someone to a promise is flipped from a search")
 
     fun top(q: String, words: Map<String, String> = emptyMap(), k: Int = 2) = Find.find(q, everything, words).take(k).map { it.id }
@@ -362,7 +362,7 @@ fun findRules(assets: File) {
         for (r in Doors.rooms) {
             val got = Find.find(say(r.name), everything, words).take(6)
             // the two pages that come up by themselves are answered by the level page, which is where their choice is made
-            val want = if (r.id in Behind.asked) "level" else r.id
+            val want = if (r.id in Doors.asked) "level" else r.id
             n++; check(got.any { it.room.substringBefore(' ') == want }) { "${l.id}: the page ${r.id} isn't found as \"${say(r.name)}\", got ${got.map { it.id }}" }
         }
         // what the empty box offers leads where it says, at every level, and never to what the level leaves out
@@ -375,10 +375,10 @@ fun findRules(assets: File) {
     }
     eq(Find.chips(null, everything).map { it.first }, listOf("wudu", "qibla", "bigger text", "stop scrolling", "period", "make it louder"), "the drawing’s six")
 
-    // everything is on the page of everything, once, under its own door
+    // everything is on the page of everything, once, under its own tab
     eq(Everything.groups.flatMap { it.ids }.sorted(), ids.sorted(), "each in one group")
-    for (g in Everything.groups) eq(g.ids.filter { id -> Find.all.first { it.id == id }.door != g.door }, emptyList<String>(), "${g.name}: behind its own door")
-    eq(Everything.groups.map { it.door }.distinct(), Door.entries.toList(), "the three doors in order")
+    for (g in Everything.groups) eq(g.ids.filter { id -> Find.all.first { it.id == id }.door != g.door }, emptyList<String>(), "${g.name}: under its own tab")
+    eq(Everything.groups.map { it.door }.distinct(), Door.entries.toList(), "the four tabs in order")
 
     // one letter out, in a word of four or more, and the many spellings of one word
     for ((q, id) in listOf("wdu" to "wudu", "wuduu" to "wudu", "wduu" to "wudu", "wudi" to "wudu", "zohr" to "times", "quraan" to "quran", "azkar" to "adhkar", "juma" to "friday")) finds(q, id)

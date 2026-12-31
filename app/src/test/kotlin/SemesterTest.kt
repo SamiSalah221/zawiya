@@ -75,7 +75,7 @@ class SemesterTest : Phone() {
     @Test fun aNewTermIsOfferedOnce() {
         val a = day(); assertFalse(a.shows("A new term is on your calendar")); spring()
         for (i in 0 until 100) { a.draw(); settle(); if (a.shows("A new term is on your calendar")) break; Thread.sleep(30) }
-        assertTrue(a.shows("A new term is on your calendar")); shot(a, "semester_9_offer"); a.press("Check: A new term"); a.wait("4 classes"); a.whole(); settle(); assertFalse("once is enough", a.shows("A new term is on your calendar"))
+        assertTrue(a.shows("A new term is on your calendar")); shot(a, "semester_9_offer"); a.press("Check: A new term"); a.wait("4 classes"); a.go(MainActivity.DAY); settle(); assertFalse("once is enough", a.shows("A new term is on your calendar"))
         App.prefs.semesterOffer = "2026-12-24"; a.draw(); assertFalse("and it goes away by itself", a.shows("A new term is on your calendar"))
     }
 

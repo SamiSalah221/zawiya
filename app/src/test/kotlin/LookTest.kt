@@ -5,10 +5,10 @@ import android.graphics.drawable.RippleDrawable
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Doors
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Step
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.guard.Engine
@@ -23,7 +23,7 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Every page inside the app in the light look and the dark one, and every line of words on them against what’s behind it. */
+/** Every page inside the app in the colors of each prayer, and every line of words on them against what’s behind it. */
 class LookTest : Phone() {
     private val wrong = LinkedHashSet<String>()
     private var seen = 0
@@ -60,8 +60,11 @@ class LookTest : Phone() {
         assertTrue("${wrong.size} hard to read:\n" + wrong.joinToString("\n"), wrong.isEmpty())
     }
 
-    @Test fun light() = walk("light")
-    @Test fun dark() = walk("dark")
+    @Test fun atFajr() = walk(0, false)
+    @Test fun atDhuhr() = walk(1, true)
+    @Test fun atAsr() = walk(2, false)
+    @Test fun atMaghrib() = walk(3, false)
+    @Test fun atIsha() = walk(4, true)
 
     @Test fun bySun() {
         val day = Engine.shape(today)
@@ -71,57 +74,49 @@ class LookTest : Phone() {
         App.prefs.look = "dark"; assertEquals(true, Skin.dark(sunrise + 60_000))
     }
 
-    /** Someone opens a form, prays Maghrib and comes back to it. Its rows are filled in again with the colors it opened in. */
-    @Test fun aSheetLeftOpenOverSunset() {
-        App.prefs.look = "light"; val a = day(); a.press("Add"); settle(); assertEquals(true, a.sheets.showing)
-        App.prefs.look = "dark"; a.draw(); assertSame("still the light one", Skin.LIGHT, a.ink)
-        a.back(); settle(); a.draw(); assertSame("and once it closes, the dark", Skin.DARK, a.ink)
+    /** Someone opens a form, the next adhan comes and they go back to it. Its rows are filled in again with the colors it opened in. */
+    @Test fun aSheetLeftOpenOverAnAdhan() {
+        val a = day(); a.press("Add"); settle(); assertEquals(true, a.sheets.showing)
+        App.fixedNow = Engine.shape(today).slots[2].adhan + 60_000; a.draw(); assertSame("still the colors of Dhuhr", Skin.of(Hours.DHUHR.inside), a.ink)
+        a.back(); settle(); a.draw(); assertSame("and once it closes, of Asr", Skin.of(Hours.ASR.inside), a.ink)
     }
 
-    private val FOLDS = listOf(Door.PRAY to "Times, adhan and extra prayers", Door.DAY to "Calendars and sleep", Door.PHONE to "Language, text size and more")
-
-    private fun walk(look: String) {
-        App.prefs.look = look
+    /** The four tabs at one prayer, and with [all] every page on top of them as well. */
+    private fun walk(prayer: Int, all: Boolean) {
+        App.fixedNow = Engine.shape(today).slots[prayer].adhan + 60_000
+        val hour = Hours.all[prayer]; val look = hour.id
         App.store.putTask(Task("t1", "Return the library books", null, null, 2, made = App.now()))
         App.store.putTask(Task("t2", "Lab report", 45, today, 1, made = App.now()))
         val a = main()
-        assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink)
-
-        a.go(MainActivity.DAY); settle(); page(a, look, "home", 2.2f)
-        // the three doors, folded shut and open, with and without a day of prayer
-        for (rest in listOf(false, true)) {
-            if (rest) { App.prefs.restOn = true; Engine.setRest(true) }
-            for ((door, fold) in FOLDS) {
-                val name = door.id + if (rest) "_rest" else ""
-                a.goDoor(door); settle(); page(a, look, "door_$name", 2.2f)
-                a.press(fold); page(a, look, "door_${name}_open", 2.6f)
+        for (tab in listOf(MainActivity.DAY, MainActivity.ZAWIYA, MainActivity.PHONE, MainActivity.APPS)) {
+            a.go(tab); settle()
+            assertSame("$tab at $look", Skin.of(if (tab == MainActivity.PHONE) Hours.PHONE else hour.inside), a.ink)
+            page(a, look, "tab_$tab", 2.6f)
+        }
+        if (all) {
+            val rooms = Doors.rooms.map { it.id } + listOf("adhkar morning", "adhkar after asr", "library The prayers", "guide wudu")
+            var opened = 0
+            for (room in rooms) {
+                a.go(MainActivity.ZAWIYA); a.open(room); settle()
+                // the guide covers the screen and keeps the night, and a page that isn’t there goes back to the tab
+                if (a.top != room || room == "guide wudu") continue
+                opened++; page(a, look, room.replace(' ', '_'), 1.6f)
             }
+            assertTrue("only $opened pages opened", opened >= 25)
+
+            // the search, empty, with a switch among what it found and with nothing, and the page of everything
+            a.go(MainActivity.APPS); a.open("find"); settle(); page(a, look, "find", 1.2f)
+            for ((q, name) in listOf("wudu check" to "find_switch", "qqqq" to "find_nothing")) { (find(a.window.decorView) { it is android.widget.EditText } as android.widget.EditText).setText(q); settle(); page(a, look, name, 1.4f) }
+            a.open("everything"); settle(); page(a, look, "everything", 3.6f)
+
+            // what slides up and pops up
+            a.go(MainActivity.DAY); settle()
+            a.press("Add"); page(a, look, "sheet_add", 1f); a.back(); settle()
+            a.sheets.say("Saved.", "Undo") { }; page(a, look, "message", 1f); a.sheets.hush()
+
+            // the day that is only the five prayers
+            for (level in 1..3) { App.prefs.level = level; a.go(MainActivity.DAY); settle(); page(a, look, "day_level_$level", 2f) }
         }
-        Engine.setRest(false); App.prefs.restOn = false
-        a.whole(); settle(); page(a, look, "whole_day", 2.2f)
-        val rooms = Doors.rooms.map { it.id } + listOf("adhkar morning", "adhkar after asr", "library The prayers", "guide wudu")
-        var opened = 0
-        for (room in rooms) {
-            a.go(MainActivity.ZAWIYA); a.open(room); settle()
-            // the guide covers the screen and keeps the night, and a page that isn’t there goes back to the day
-            if (a.top != room || room == "guide wudu") continue
-            opened++; page(a, look, room.replace(' ', '_'), 1.6f)
-        }
-        assertTrue("only $opened pages opened", opened >= 25)
-
-        // the search, empty, with a switch among what it found and with nothing, and the page of everything
-        a.go(MainActivity.ZAWIYA); a.open("find"); settle(); page(a, look, "find", 1.2f)
-        for ((q, name) in listOf("wudu check" to "find_switch", "qqqq" to "find_nothing")) { (find(a.window.decorView) { it is android.widget.EditText } as android.widget.EditText).setText(q); settle(); page(a, look, name, 1.4f) }
-        a.open("everything"); settle(); page(a, look, "everything", 3.6f)
-
-        // what slides up and pops up
-        a.goDoor(Door.DAY); settle()
-        a.press("Add"); page(a, look, "sheet_add", 1f); a.back(); settle()
-        a.sheets.say("Saved.", "Undo") { }; page(a, look, "message", 1f); a.sheets.hush()
-
-        // the day that is only the five prayers
-        for (level in 1..3) { App.prefs.level = level; a.go(MainActivity.DAY); settle(); page(a, look, "home_level_$level", 1f); a.goDoor(Door.DAY); settle(); page(a, look, "door_day_level_$level", 1.6f); a.whole(); settle(); page(a, look, "day_level_$level", 2f) }
-
         println("$look: $seen lines measured, $drawn on drawn backgrounds and $faded faded ones skipped")
         assertTrue("${wrong.size} hard to read:\n" + wrong.joinToString("\n"), wrong.isEmpty())
     }

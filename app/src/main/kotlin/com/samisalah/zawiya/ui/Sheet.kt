@@ -31,6 +31,8 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
     private val main = Handler(Looper.getMainLooper())
     /** Room for the gesture bar. */
     var bottom = 0
+    /** How far the bar stands above the bottom, so a message doesn’t cover it. */
+    var lift = 0
     var onChange: () -> Unit = {}
     val showing: Boolean get() = open != null
 
@@ -91,13 +93,13 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         val v = a.row {
             // the two colors of the page turned around, so it stands out from either one
             val under = Night.text; val words = Night.bg
-            val go = if (Night === Skin.LIGHT) Skin.DARK.accent else Skin.LIGHT.accent
+            val go = if (Night.light) Skin.DARK.accent else Skin.LIGHT.accent
             background = a.box(under, 0, 18); pad(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
             put(a.label(text, 15f, words, MEDIUM), 0, 0, WRAP, 1f)
             if (act != null) put(a.label(act, 15f, go, BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
-        root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + a.dp(90)) }); note = v
+        root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + maxOf(a.dp(90), lift + a.dp(10))) }); note = v
         main.postDelayed({ if (note === v) hush() }, if (act == null) 4000L else 8000L)
     }
     fun hush() { note?.let { root.removeView(it) }; note = null }

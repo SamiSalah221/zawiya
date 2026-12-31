@@ -333,7 +333,7 @@ class PhoneTest : Phone() {
     // ---- for everyone ----
 
     @Test fun suggestions() {
-        val a = main(MainActivity.APPS); a.press("Language, text size and more"); a.press("Suggestions"); shot(a, "80_suggest", 1.2f); a.press("Send it"); assertNull("not an empty one", shadowOf(a).nextStartedActivity)
+        val a = main(MainActivity.APPS); a.press("Suggestions"); shot(a, "80_suggest", 1.2f); a.press("Send it"); assertNull("not an empty one", shadowOf(a).nextStartedActivity)
         a.type("A widget with all five prayers"); a.press("Something’s wrong"); assertTrue("switching keeps the words", (find(a.window.decorView) { it is EditText } as EditText).text.toString() == "A widget with all five prayers"); a.press("An idea"); a.press("Send it")
         shadowOf(a).nextStartedActivity.let { assertEquals(Intent.ACTION_VIEW, it.action); assertEquals(Suggest.link(Suggest.Kind.IDEA, "A widget with all five prayers", "", ""), it.dataString) }
         a.press("Vote on what’s next"); assertEquals(Suggest.VOTES, shadowOf(a).nextStartedActivity.dataString)

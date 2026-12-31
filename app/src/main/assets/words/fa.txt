@@ -873,8 +873,8 @@ Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
 Zawiya lock
 قفل زاویه
 
-Pick your {0} app in Zawiya, behind My phone.
-برنامه‌ی {0} خودت را در زاویه، زیر «گوشی من»، انتخاب کن.
+Pick your {0} app in Zawiya, under Apps.
+برنامه‌ی {0} خودت را در زاویه، زیر برنامه‌ها، انتخاب کن.
 
 Couldn’t open that app.
 این برنامه باز نشد.
@@ -1097,9 +1097,6 @@ your app
 
 No adhkar anywhere on your day.
 هیچ‌جای روزت اذکاری نیست.
-
-The full Arabic is behind Pray, and on your day.
-متن کامل عربی در «نماز» و در روزت هست.
 
 Pick a different app
 برنامه‌ی دیگری انتخاب کن
@@ -2235,8 +2232,8 @@ Emergency exit
 Which one is your {0} app?
 برنامه‌ی {0} تو کدام است؟
 
-Zawiya remembers it. You can change it behind My phone.
-زاویه یادش می‌ماند. زیر «گوشی من» می‌توانی عوضش کنی.
+Zawiya remembers it. You can change it under Apps.
+زاویه یادش می‌ماند. زیر برنامه‌ها می‌توانی عوضش کنی.
 
 Masjid or home?
 مسجد یا خانه؟
@@ -7617,9 +7614,6 @@ Read them now
 After you pray
 بعد از نمازت
 
-Adhkar are off behind My phone, so nothing comes up.
-اذکار در «گوشی من» خاموش است، پس چیزی نمی‌آید.
-
 Bring up the adhkar
 اذکار را بیاور
 
@@ -9696,12 +9690,6 @@ Done. You can change it any day.
 That’s it
 همین بود
 
-One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
-یک چیز که هیچ‌وقت استفاده نکردی کنار رفت. اگر بخواهی، در «گوشی من» زیر «بیشتر در زاویه» است.
-
-{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
-{0} چیز که هیچ‌وقت استفاده نکردی کنار رفتند. اگر بخواهی، در «گوشی من» زیر «بیشتر در زاویه» هستند.
-
 Go to today
 برو به امروز
 
@@ -9914,12 +9902,6 @@ Zawiya will only remind you
 
 Your phone won’t close
 گوشی‌ات قفل نمی‌شود
-
-Your phone won’t close. You can turn that on any time behind My phone.
-گوشی‌ات قفل نمی‌شود. هر وقت خواستی زیر «گوشی من» روشنش کن.
-
-You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
-وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی زیر «گوشی من» روشن کن.
 
 App info
 اطلاعات برنامه
@@ -10137,35 +10119,11 @@ Nothing until {0}
 Sleep well
 خوب بخوابی
 
-My day
-روز من
-
-Pray
-نماز
-
-My phone
-گوشی من
-
 Find or add
 پیدا کن یا اضافه کن
 
 Not in view at your level
 در سطح تو دیده نمی‌شود
-
-Your phone is quiet
-گوشی‌ات بی‌صداست
-
-Break your fast at {0}
-ساعت {0} افطار کن
-
-at {0}, iqamah {1}
-ساعت {0}، اقامه {1}
-
-Just the first one
-فقط اولی
-
-And 1 more
-و 1 تای دیگر
 
 Settings
 تنظیمات
@@ -10179,92 +10137,23 @@ Fountain
 See the whole day
 دیدن کل روز
 
-Nothing left today
-امروز چیزی نمانده
-
-{0}, all before {1}
-{0}، همه پیش از {1}
-
-Calendars and sleep
-تقویم‌ها و خواب
-
 At prayer time
 وقت نماز
 
 So far
 تا حالا
 
-on your phone
-روی گوشی‌ات
-
 More, when you want it
 بیشتر، هر وقت خواستی
-
-Language, text size and more
-زبان، اندازه‌ی متن و بیشتر
-
-My day, for tasks and classes
-روز من، برای کارها و کلاس‌ها
-
-Adhkar and extra prayers
-اذکار و نمازهای مستحب
-
-Closed until you get there
-قفل تا وقتی برسی
-
-Open until {0}
-باز تا {0}
-
-Nothing closes for prayer
-برای نماز چیزی قفل نمی‌شود
-
-It closes until you’ve prayed
-قفل می‌شود تا وقتی بخوانی
-
-It closes, then opens by itself after {0}
-قفل می‌شود و بعد از {0} خودش باز می‌شود
-
-It only reminds you
-فقط یادآوری می‌کند
-
-Close Reels and Shorts
-بستن ریلز و شورتس
-
-Ask before I scroll
-پیش از اسکرول از من بپرس
-
-Apps that stay open
-برنامه‌هایی که باز می‌مانند
 
 How it closes
 چطور قفل شود
 
-Text size
-اندازه‌ی متن
-
-Times, adhan and masjid
-وقت‌ها، اذان و مسجد
-
-Times, adhan and extra prayers
-وقت‌ها، اذان و نمازهای مستحب
-
-Quran, {0} today
-قرآن، امروز {0}
-
 Read and look up
 خواندن و جستن
 
-Adhkar, any time
-اذکار، هر وقت
-
 Learn wudu and prayer
 یاد گرفتن وضو و نماز
-
-Which way to face
-رو به کدام طرف
-
-Off for now
-فعلاً خاموش
 
 With the sun
 با خورشید
@@ -10274,12 +10163,6 @@ Light
 
 Dark
 تیره
-
-There are five.
-پنج تا هستند.
-
-{0} sunnah
-سنت {0}
 
 Where each thing is from
 هر چیز از کجاست
@@ -10304,12 +10187,6 @@ Your tasks
 
 Calendars and school
 تقویم و درس
-
-Habits and places
-عادت‌ها و جاها
-
-Sleep and looking back
-خواب و مرور روز
 
 Reading and language
 خواندن و زبان
@@ -10395,9 +10272,6 @@ Everything Zawiya does
 {0} km
 {0} کیلومتر
 
-# of app
-# برنامه
-
 You don’t have to carry this alone
 لازم نیست این را تنها به دوش بکشید
 
@@ -10407,18 +10281,6 @@ If you might hurt yourself, call your local emergency number now, or go to someo
 Call someone
 با کسی تماس بگیرید
 
-Zawiya looks different
-ظاهر زاویه عوض شده
-
-Everything you had is still here, behind three doors: Pray, My day and My phone.
-هر چه داشتی هنوز همین‌جاست، پشت سه در: نماز، روز من و گوشی من.
-
-Looking for something? Type it into Find, the way you would say it.
-دنبال چیزی می‌گردی؟ در «پیدا کن یا اضافه کن» همان‌طور که می‌گویی بنویس.
-
-Got it
-فهمیدم
-
 Dark and gold, all day.
 تیره و طلایی، تمام روز.
 
@@ -10427,3 +10289,34 @@ Like Zawiya
 
 They look the way Zawiya does.
 ظاهرشان مثل خود زاویه است.
+
+Habits and looking back
+عادت‌ها و نگاه به گذشته
+
+Your day and places
+روز تو و جاهای تو
+
+What looks finished or copied
+آنچه تمام‌شده یا تکراری به نظر می‌رسد
+
+Today’s, and how they’re worked out
+وقت‌های امروز و اینکه چطور حساب می‌شوند
+
+The full Arabic is under Zawiya, and on your day.
+متن کامل عربی در «زاویه» و در روز توست.
+
+One thing you never used is out of the way. It’s under More in Zawiya, on the Apps tab, if you want it.
+یک چیز که هیچ‌وقت استفاده نکردی کنار رفت. اگر بخواهی، در برگه‌ی «برنامه‌ها» زیر «بیشتر در زاویه» است.
+
+{0} you never used are out of the way. They’re under More in Zawiya, on the Apps tab, if you want them.
+{0} چیز که هیچ‌وقت استفاده نکردی کنار رفتند. اگر بخواهی، در برگه‌ی «برنامه‌ها» زیر «بیشتر در زاویه» هستند.
+
+Adhkar are off on the Apps tab, so nothing comes up.
+اذکار در برگه‌ی «برنامه‌ها» خاموش است، پس چیزی نمی‌آید.
+
+Your phone won’t close. You can turn that on any time on the Apps tab.
+گوشی‌ات قفل نمی‌شود. هر وقت خواستی در برگه‌ی «برنامه‌ها» روشنش کن.
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
+وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی در برگه‌ی «برنامه‌ها» روشن کن.
+

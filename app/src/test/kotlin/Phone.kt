@@ -37,7 +37,6 @@ import com.samisalah.zawiya.guard.Lock
 import com.samisalah.zawiya.guard.Updates
 import com.samisalah.zawiya.ui.AskActivity
 import com.samisalah.zawiya.ui.LockView
-import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.NextWidget
 import com.samisalah.zawiya.ui.Qibla
@@ -76,7 +75,6 @@ abstract class Phone {
         with(com.samisalah.zawiya.guard.Recitation) { changed = {}; stop(); files = com.samisalah.zawiya.core.Voices.all; fetch = { _, _ -> error("no internet in tests") }; metered = { true } }
         App.prefs.startedAt = t("2026-12-29T00:00"); App.prefs.masajid = listOf(ICC); App.prefs.method = Method.MASJID
         App.prefs.hadBefore = false   // nobody here is asked to pick a level, unless a test says they are
-        App.prefs.newLook = "no"   // nobody is told about the new look either
         org.robolectric.Shadows.shadowOf(App.app.packageManager).setCanRequestPackageInstalls(false)   // it outlives the test that sets it
         Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget()
         at("2026-12-29T14:00")
@@ -131,8 +129,8 @@ abstract class Phone {
     protected fun shot(a: Activity, name: String, tall: Float = 1f) = save(a.window.decorView, name, tall)
     protected fun main(tab: String = MainActivity.DAY, room: String? = null): MainActivity =
         Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", tab)).setup().get().also { if (room != null) it.open(room); settle() }
-    /** The day page, the way a person gets there: the first screen, the My day door, then the whole day. */
-    protected fun day(): MainActivity = main().also { it.whole(); settle() }
-    /** A page behind a door, from wherever they are, so that back leads to the door. */
+    /** The whole day, which is the first tab. */
+    protected fun day(): MainActivity = main().also { settle() }
+    /** A page on top of a tab, from wherever they are, so that back leads to the tab. */
     protected fun MainActivity.into(room: String) { settle(); open(room); settle() }
 }

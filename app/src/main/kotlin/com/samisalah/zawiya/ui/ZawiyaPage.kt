@@ -19,6 +19,7 @@ import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Say
+import com.samisalah.zawiya.core.Behind
 import com.samisalah.zawiya.core.Hearts
 import com.samisalah.zawiya.core.Hijri
 import com.samisalah.zawiya.core.Item
@@ -45,7 +46,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.tan
 
-/** What he keeps between him and Allah, one room each. They stand behind the doors. */
+/** The corner itself: what he keeps between him and Allah, one room each. */
 internal class ZawiyaPage(private val a: MainActivity) {
     private val ink: Ink get() = Night
     private val page get() = a.page
@@ -56,6 +57,78 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private val learn = LearnPage(a)
     private fun c(i: Int) = POINTS[i].second
     private val whole = Say
+
+    // ---- the front ----
+
+    fun draw(): Unit = with(a) {
+        val d = today; val shape = Engine.shape(d)
+        page.put(row {
+            put(col {
+                put(label("Your corner", 15f, ink.soft)); put(label(shape.kind.hijri?.label ?: "", 19f, ink.text, BOLD), 1)
+            }, 0, 0, WRAP, 1f)
+            put(KhattView(this@with, "zawiya", ink.gold, 66, 190).apply { contentDescription = "Zawiya"; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES }, 12, WRAP)
+        })
+        val p = App.prefs
+        // without a place there are no prayer times to go by
+        step().takeIf { p.placed }?.let { (t, sub, icon, go) ->
+            page.put(row {
+                background = box(ink.panel, 0, 22); pad(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
+                put(DoorIcon(this@with, icon, ink.gold, INK, 48), 0, WRAP)
+                put(col { put(label("For now", 13.5f, ink.gold, MEDIUM)); put(label(t, 18f, ink.text, BOLD), 1); if (sub.isNotEmpty()) put(label(sub, 14.5f, ink.soft), 1) }, 14, 0, WRAP, 1f)
+                put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20))
+            }, 20)
+        }
+        fun door(n: String, icon: Int, color: Long, dark: Boolean, room: String) = Arcade.Door(n, icon, color.toInt(), dark, room) { open(room) }
+        if (App.prefs.level == 1) page.put(guideRow(this), 16)
+        page.put(Arcade(this, listOf<Arcade.Door>(
+            door("Prayers", R.drawable.ic_prayers, 0xFF6C82C4, false, "prayers"), door("Quran", R.drawable.ic_quran, 0xFFBFDDED, true, "quran"),
+            door("Adhkar", R.drawable.ic_adhkar, 0xFF2F7FB5, false, "adhkar"), door("Habits", R.drawable.ic_check, 0xFFF2BC55, true, "habits"),
+            door("Library", R.drawable.ic_library, 0xFFE57B52, true, "library"), door("Look back", R.drawable.ic_pen, 0xFFB8577A, false, "back"),
+            door("Nights", R.drawable.ic_moon, 0xFF39427C, false, "nights"), door("Add-ons", R.drawable.ic_add, 0xFFFFD98A, true, "addons")
+        ).filter { behind[it.name]?.let(p::shows) != false }), 26)
+        // the pages that have no arch of their own
+        page.put(card(ink) {
+            pad(dp(18), dp(4), dp(18), dp(4))
+            if (Behind.shelves.any(::inView)) line("shelves", R.drawable.ic_library, "Library shelves") { open("shelves") }
+            if (Behind.tree.any(::inView)) line("tree", R.drawable.ic_adhkar, "The tree") { open("tree") }
+            if (Behind.fountain.any(::inView)) line("fountain", R.drawable.ic_prayers, "Fountain") { open("fountain") }
+            line("recited", R.drawable.ic_quran, "What he recited") { open("recited") }
+        }, 22)
+        if (p.shows("duas")) duas.front()
+        if (p.shows("nights")) {
+            section("Last two weeks", top = 24)
+            page.put(NightsView(this, Engine.nights(14), 7).apply { isClickable = true; isFocusable = true; setOnClickListener { open("nights") } }, 12)
+        }
+        val q = Texts.daily[Math.floorMod(d.toEpochDay(), Texts.daily.size.toLong()).toInt()]
+        page.put(View(this).apply { setBackgroundColor(ink.line) }, 28, FILL, dp(1))
+        page.put(col { saying(q, ink) }, 22)
+        levels.moreRow()
+    }
+
+    /** The part of Zawiya behind each door that a level can leave out. */
+    private val behind = mapOf("Quran" to "quran", "Adhkar" to "adhkar", "Habits" to "habits", "Library" to "library", "Look back" to "lookback", "Nights" to "nights")
+
+    private data class Step(val title: String, val sub: String, val icon: Int, val go: () -> Unit)
+
+    /** One thing that fits this hour. Never more than one. */
+    private fun step(): Step? {
+        val now = App.now(); val d = today; val sh = Engine.shape(d); val kept = App.store.kept(d.toString()); val x = sh.slots
+        val p = App.prefs; val mine = p.adhkar == "zawiya" && p.shows("adhkar"); val (read, goal) = Engine.pagesToday(d)
+        fun adhkar(id: String, t: String, sub: String) = Step(t, sub, R.drawable.ic_adhkar) { a.open("adhkar $id") }
+        val quran = if (p.shows("quran") && read < goal) Step(t("{0} of Quran", Reports.plural(goal - read, "page")), (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else t("From page {0}", it) }, R.drawable.ic_quran) { a.open("quran") } else null
+        val owed = App.store.kept(d.minusDays(1).toString()).let { k -> App.prefs.minimums.firstOrNull { p.shows("habits") && App.prefs.minimumsFrom.isNotEmpty() && App.prefs.minimumsFrom <= d.minusDays(1).toString() && !it.friday && it.id !in Engine.off() && it.id !in k } }
+        val after = if (mine && p.shows("after")) AfterPrayer.waiting(now)?.slot?.prayer else null
+        return when {
+            after != null -> adhkar("after ${after.id}", t("Adhkar after {0}", after.label), if (AfterPrayer.long(after.id)) "Longer than after the other prayers" else "About 5 minutes")
+            p.shows("sleep") && Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", t("A few minutes, then bed by {0}", Engine.hm(sh.bed))) else if (p.shows("lookback") && App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
+            now in x[0].adhan until sh.duha.s && mine && "adhkar-am" !in kept -> adhkar("morning", "Morning adhkar", t("He stayed until sunrise, {0}", Engine.hm(sh.sunrise)))
+            now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))
+            sh.friday && App.prefs.fridayOn && p.shows("friday") && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
+            quran != null -> quran
+            owed != null -> Step(t("Yesterday’s {0}", t(owed.title).replaceFirstChar { it.lowercase(Words.lang.locale) }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
+            else -> null
+        }
+    }
 
     // ---- the rooms ----
 
@@ -95,9 +168,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
         page.put(small("Tap one to fix how it was logged.", ink), 8)
         val n = Prophetic.twelve(App.store.kept(d.toString()).keys)
         if (App.prefs.sunnahOn && App.prefs.shows("sunnah") && !Engine.resting) page.put(item(t("{0} of {1} sunnah rakat", n, Prophetic.TWELVE), if (n == Prophetic.TWELVE) "A house in Paradise is promised for these twelve" else "Tick them on the day, beside each prayer", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 44)) { s.show { put(title("The twelve rakat", ink, 22f), 18); put(col { saying(Texts.behind.flatMap { it.second }.first { it.first == "The twelve rakat" }.second, ink) }, 16); put(button("Close", ink, false) { s.close() }, 20) } }, 18)
-        page.put(item("Qibla", "Point the phone and turn", ink, DoorIcon(this, R.drawable.ic_kaaba, c(4), INK, 44)) { open("qibla") }, 2)
-        page.put(item("Prayer times and your masjid", if (App.prefs.masajid.isEmpty()) "No masjid saved yet" else App.prefs.masajid[0].name, ink, DoorIcon(this, R.drawable.ic_clock, c(0), INK, 44)) { open("masjid") }, 2)
-        if (Engine.makeUpsOn()) page.put(item("Make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink, DoorIcon(this, R.drawable.ic_add, c(7), INK, 44)) { open("makeups") }, 2)
+        page.put(item("Qibla", "Point the phone and turn", ink, DoorIcon(this, R.drawable.ic_kaaba, c(4), INK, 44)) { open("qibla") }.apply { tag = "qibla" }, 2)
+        page.put(item("Prayer times and your masjid", if (App.prefs.masajid.isEmpty()) "No masjid saved yet" else App.prefs.masajid[0].name, ink, DoorIcon(this, R.drawable.ic_clock, c(0), INK, 44)) { open("masjid") }.apply { tag = "masjid" }, 2)
+        if (Engine.makeUpsOn()) page.put(item("Make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink, DoorIcon(this, R.drawable.ic_add, c(7), INK, 44)) { open("makeups") }.apply { tag = "makeups" }, 2)
     }
 
     private fun qibla(): Unit = with(a) {
@@ -131,11 +204,11 @@ internal class ZawiyaPage(private val a: MainActivity) {
         }, 22)
         page.put(item("Change my place", "Page, surah and ayah", ink, DoorIcon(this, R.drawable.ic_pen, c(1), INK, 44)) { place() }, 14)
         page.put(item("Finish by a date", p.quran("by").let { x -> if (x.isEmpty()) t("Or keep {0} a day", Reports.plural(goal, "page")) else Say.full(LocalDate.parse(x)) }, ink, DoorIcon(this, R.drawable.ic_calendar, c(4), INK, 44)) { finishBy() }, 2)
-        page.put(item("Al-Fatihah and short surahs", "Learn them a line at a time, with the voice", ink, DoorIcon(this, R.drawable.ic_quran, c(5), INK, 44)) { open("learn") }, 2)
+        page.put(item("Al-Fatihah and short surahs", "Learn them a line at a time, with the voice", ink, DoorIcon(this, R.drawable.ic_quran, c(5), INK, 44)) { open("learn") }.apply { tag = "learn" }, 2)
         page.put(item("Memorizing", listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(t(", ")) { t(it) }.ifEmpty { "New ayat after Fajr, the hour teachers kept for it" }, ink, DoorIcon(this, R.drawable.ic_quran, c(3), INK, 44)) { edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 2)
         val rev = Engine.revise(d); val held = Juz.carried(p.quran("juz"))
-        page.put(item("What you carry", if (rev.isNotEmpty()) t("Today: {0}", Juz.label(rev)) else p.quran("revising").ifEmpty { "Mark what you’ve memorized, and it comes around to revise" }, ink, DoorIcon(this, R.drawable.ic_quran, c(7), INK, 44), if (held > 0) label(t("{0} juz", held), 15f, ink.gold, MEDIUM) else null) { open("revise") }, 2)
-        page.put(item("For how you feel", "Surahs to turn to when you’re anxious, grateful or stuck", ink, DoorIcon(this, R.drawable.ic_heart, c(6), WHITE, 44)) { open("hearts") }, 2)
+        page.put(item("What you carry", if (rev.isNotEmpty()) t("Today: {0}", Juz.label(rev)) else p.quran("revising").ifEmpty { "Mark what you’ve memorized, and it comes around to revise" }, ink, DoorIcon(this, R.drawable.ic_quran, c(7), INK, 44), if (held > 0) label(t("{0} juz", held), 15f, ink.gold, MEDIUM) else null) { open("revise") }.apply { tag = "revise" }, 2)
+        page.put(item("For how you feel", "Surahs to turn to when you’re anxious, grateful or stuck", ink, DoorIcon(this, R.drawable.ic_heart, c(6), WHITE, 44)) { open("hearts") }.apply { tag = "hearts" }, 2)
         page.put(col { saying(Texts.refresh, ink) }, 26)
     }
 
@@ -301,8 +374,8 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val p = App.prefs; head("Add-ons", "Extras you can turn on or leave off. The day works without any of them.")
         if (p.shows("lockins") || p.shows("closed")) section("Places and focus", top = 26)
         rows(14,
-            "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }) },
-            "closed" gives { put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") }) },
+            "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 44)) { open("lock-ins") }.apply { tag = "lock-ins" }) },
+            "closed" gives { put(item("What stays closed", "Reels, Shorts, sites, and lowering your gaze", ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 44)) { open("closed") }.apply { tag = "closed" }) },
         )
         // at level 1 it has its own row at the top of the Zawiya page
         val guide = if (p.level != 1) arrayOf<Pair<String?, LinearLayout.() -> Unit>>("guide" gives { put(guideRow(this@with)) }) else emptyArray()
@@ -317,15 +390,15 @@ internal class ZawiyaPage(private val a: MainActivity) {
             },
             "makeups" gives {
                 put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { on -> flip("makeUps", on) })
-                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
+                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") }.apply { tag = "makeups" })
             },
             (listOf("duas", "khutbah", "dhikr").firstOrNull(p::shows) ?: "dhikr") gives { moments.worship(this) },
         )
         women()
         if (p.shows("stand") || p.shows("lights")) section("At home")
         rows(14,
-            "stand" gives { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, DoorIcon(this@with, R.drawable.ic_stand, c(7), INK, 44)) { open("stand") }) },
-            "lights" gives { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }) },
+            "stand" gives { put(item("Prayer stand", if (p.standOn) "On" else "Set your phone down to pray, and it goes quiet", ink, DoorIcon(this@with, R.drawable.ic_stand, c(7), INK, 44)) { open("stand") }.apply { tag = "stand" }) },
+            "lights" gives { put(item("Lights", if (p.homeUrl.isEmpty()) "They change as a prayer’s time runs out" else "Connected to Home Assistant", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 44)) { open("lights") }.apply { tag = "lights" }) },
         )
         page.put(small("On the Home Screen, hold an empty spot and look under Widgets for Zawiya, for the next prayer at a glance.", ink), 18)
     }

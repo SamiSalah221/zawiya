@@ -505,7 +505,7 @@ internal class SetupPage(private val a: MainActivity) {
     private fun noLock(c: LinearLayout, b: LinearLayout) {
         val told = a.has(Manifest.permission.POST_NOTIFICATIONS)
         c.heading(if (told) "Zawiya will only remind you" else "Your phone won’t close")
-        c.words(if (told) "Your phone won’t close. You can turn that on any time behind My phone." else "You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.")
+        c.words(if (told) "Your phone won’t close. You can turn that on any time on the Apps tab." else "You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.")
         b.main("Turn it on") { turnOn() }
         if (!told) b.other("Allow alerts") { a.leave(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) }
         b.other("Go to today") { move(Step.DONE) }

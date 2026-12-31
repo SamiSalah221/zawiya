@@ -479,10 +479,6 @@ class Prefs(ctx: Context) {
     /** They’ve opened the travel note on this trip. Cleared once they’re home. */
     var travelSeen: Boolean get() = flag("travelSeen", false); set(v) = set("travelSeen", v)
 
-    // the card about the new look. It stays on this phone, so a saved copy put back never brings it again
-    /** "due" until it’s been on the screen, then "shown". "no" for whoever set up with this look already there. */
-    var newLook: String get() = p.getString("newLook", "") ?: ""; set(v) = p.edit().putString("newLook", v).apply()
-
     companion object {
         private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom", "reciteHave", "reciteTried", "recitePlayed", "reciteSaid", "newLook")
         val FEEDS = setOf(

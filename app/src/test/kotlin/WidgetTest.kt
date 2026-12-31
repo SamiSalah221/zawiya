@@ -128,7 +128,7 @@ class WidgetTest : Phone() {
     private fun arabic(v: View) = seen(v).filterIsInstance<TextView>().filter { it.typeface === ARABIC }
 
     @Test fun readingSize() {
-        val was = main(room = "adhkar morning").let { arabic(it.window.decorView)[0].textSize }; val a = main(MainActivity.APPS); a.press("Language, text size and more"); a.press("Text size"); shot(a, "94_reading", 1.2f); val words = Adhkar.sets.first { it.id == "morning" }.all.first { it.id == "noharm" }.en
+        val was = main(room = "adhkar morning").let { arabic(it.window.decorView)[0].textSize }; val a = main(MainActivity.APPS); a.press("Reading size"); shot(a, "94_reading", 1.2f); val words = Adhkar.sets.first { it.id == "morning" }.all.first { it.id == "noharm" }.en
         fun step(n: Int) = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() == "Largest" }[n].performClick()
         fun meaning() = seen(a.window.decorView).filterIsInstance<TextView>().first { it.text.toString() == words }.textSize
         val before = arabic(a.window.decorView)[0].textSize; val small = meaning(); step(0); settle(); assertEquals(3, App.prefs.arabicStep); assertTrue("the example grows", arabic(a.window.decorView)[0].textSize > before * 1.4f); assertEquals("the meaning stays", small, meaning())
@@ -153,7 +153,7 @@ class BigTextTest : Phone() {
         val left = StringBuilder(); fun look(v: View, s: String) { val c = cut(v); if (c.isNotEmpty()) left.append("$s: ${c.joinToString(" | ")}\n") }
         fun screen(tab: String, room: String?, s: String, tall: Float) { val a = main(tab, room); shot(a, "big_${n}_$s", tall); look(a.window.decorView, s)
             if (s != "today") return
-            val doors = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() in setOf("My day", "Pray", "My phone") && it.isClickable }; assertTrue("the doors", doors.size == 3 && doors.none { cut(it).isNotEmpty() }) }
+            val tabs = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() in setOf("Day", "Zawiya", "Phone", "Apps") }; assertTrue("the bar", tabs.size >= 4 && tabs.none { cut(it).isNotEmpty() }) }
         screen(MainActivity.DAY, null, "today", 2.6f); day().let { shot(it, "big_${n}_my_day", 2.6f); look(it.window.decorView, "my day") }; screen(MainActivity.ZAWIYA, null, "zawiya", 1.8f); screen(MainActivity.PHONE, null, "phone", 1.4f); screen(MainActivity.APPS, null, "apps", 2.8f)
         for ((t, r) in listOf(MainActivity.ZAWIYA to "prayers", MainActivity.ZAWIYA to "quran", MainActivity.ZAWIYA to "hearts", MainActivity.ZAWIYA to "adhkar after", MainActivity.ZAWIYA to "habits", MainActivity.ZAWIYA to "back", MainActivity.APPS to "masjid", MainActivity.APPS to "times", MainActivity.APPS to "day", MainActivity.APPS to "reading")) screen(t, r, r.replace(' ', '_'), if (r == "masjid") 2.8f else 1.7f)
         val a = day(); a.press("Add"); a.press("Something to do"); shot(a, "big_${n}_task"); look(a.window.decorView, "task")

@@ -36,10 +36,13 @@ internal class DuaPage(private val a: MainActivity) {
         a.each = { was(); if (!gone && App.now() >= x.e) { gone = true; a.draw(true) } }
     }
 
+    /** Under the doors, once there's someone on it. */
+    fun front() { if (Duas.on(App.prefs.duas, today).isNotEmpty()) page.put(a.card(ink) { pad(a.dp(18), a.dp(4), a.dp(18), a.dp(4)); put(item(46)) }, 22) }
+
     /** The way in, from anywhere. */
     fun item(size: Int): View {
         val on = Duas.on(App.prefs.duas, today); val few = on.take(2).joinToString(", ") { it.name }
-        return a.item("The dua list", if (on.isEmpty()) "People to make dua for, between the adhan and the iqamah" else if (on.size > 2) few + t(", and {0} more", on.size - 2) else few, ink, door(size)) { a.open("duas") }
+        return a.item("The dua list", if (on.isEmpty()) "People to make dua for, between the adhan and the iqamah" else if (on.size > 2) few + t(", and {0} more", on.size - 2) else few, ink, door(size)) { a.open("duas") }.apply { tag = "duas" }
     }
 
     fun room(): Unit = with(a) {

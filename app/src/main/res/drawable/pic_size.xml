@@ -1,0 +1,5 @@
+<!-- Made by tools/pics.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="100dp" android:height="70dp" android:viewportWidth="100" android:viewportHeight="70">
+    <path android:pathData="M37.38 56.12Q36.36 56.12 35.24 55.86Q34.11 55.60 33.08 54.74Q32.05 53.87 31.31 52.12L30.60 50.39H22.41L19.88 56.00H18.28L27.37 35.67H28.75L35.65 52.12Q36.21 53.47 37.01 54.28Q37.81 55.08 38.86 55.20V55.97Q38.61 56.03 38.17 56.08Q37.72 56.12 37.38 56.12ZM23.06 49.01H30.02L26.63 40.97Z" android:fillColor="#FFFFD27A"/>
+    <path android:pathData="M84.77 58.27Q82.52 58.27 80.03 57.69Q77.54 57.11 75.25 55.20Q72.97 53.29 71.33 49.41L69.76 45.59H51.62L46.03 58.00H42.48L62.60 12.98H65.67L80.95 49.41Q82.18 52.41 83.95 54.18Q85.72 55.95 88.04 56.23V57.93Q87.50 58.07 86.51 58.17Q85.52 58.27 84.77 58.27ZM53.05 42.52H68.47L60.96 24.72Z" android:fillColor="#FFFFF6E6"/>
+</vector>

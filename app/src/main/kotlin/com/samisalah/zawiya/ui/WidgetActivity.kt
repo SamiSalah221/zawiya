@@ -23,7 +23,7 @@ class WidgetActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        ink = Skin.inside()
+        ink = Skin.plain()
         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)))
         page = col().apply { pad(dp(22), dp(26), dp(22), dp(26)) }
         setContentView(ScrollView(this).apply {
@@ -31,7 +31,7 @@ class WidgetActivity : Activity() {
             setOnApplyWindowInsetsListener { v, i -> val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()); v.setPadding(s.left, s.top, s.right, s.bottom); i }
         })
         val icons = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(if (ink === Skin.LIGHT) icons else 0, icons)
+        window.insetsController?.setSystemBarsAppearance(if (ink.light) icons else 0, icons)
         draw()
     }
 

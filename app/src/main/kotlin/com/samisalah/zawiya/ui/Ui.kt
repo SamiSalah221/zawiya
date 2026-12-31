@@ -26,12 +26,18 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Colors
 
 const val INK = 0xFF0F1B2D.toInt()
 const val WHITE = Color.WHITE
 
 /** One set of colors for words, lines and buttons on a background. */
-class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int, /** For what went wrong, or needs a look. */ val warn: Int = CORAL)
+class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int, /** For what went wrong, or needs a look. */ val warn: Int = CORAL) {
+    /** A light page wants dark words, dark system icons and a date picker to match. */
+    val light: Boolean get() = isLight(bg)
+}
+
+fun isLight(color: Int): Boolean = Colors.contrast(Color.BLACK, color) > Colors.contrast(Color.WHITE, color)
 
 /** For dialogs and white cards. */
 val Day = Ink(0xFFE3EDF4.toInt(), WHITE, INK, 0xFF3D4B5C.toInt(), 0x260F1B2D, 0xFF5C6B7E.toInt(), INK, WHITE, 0xFF1F5F8C.toInt())
@@ -192,7 +198,7 @@ class SwitchView(c: Context, on: Boolean, private val ink: Ink) : View(c) {
     override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(context.dp(56), context.dp(32))
     override fun onDraw(g: Canvas) {
         val h = height.toFloat(); val r = h / 2
-        p.color = if (on) ink.accent else mix(ink.panel, ink.edge, if (ink === Skin.LIGHT) .8f else .45f); g.drawRoundRect(0f, 0f, width.toFloat(), h, r, r, p)
+        p.color = if (on) ink.accent else mix(ink.panel, ink.edge, if (ink.light) .8f else .45f); g.drawRoundRect(0f, 0f, width.toFloat(), h, r, r, p)
         p.color = if (on) ink.onAccent else WHITE; g.drawCircle(if (on != RTL) width - r else r, r, r - context.dp(4), p)
     }
 }
@@ -223,7 +229,7 @@ fun Context.stepper(what: String, value: String, ink: Ink, less: (() -> Unit)?, 
 
 fun Context.field(v: String, hint: String, ink: Ink = Night, lines: Int = 1) = android.widget.EditText(this).apply {
     setText(v); setHint(tr(hint)); textSize = 17f; typeface = TEXT; isSingleLine = lines == 1; if (lines > 1) { minLines = lines; gravity = Gravity.TOP }
-    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, if (ink === Skin.LIGHT) .85f else .75f)); background = box(ink.panel, ink.edge, 14); pad(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
+    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, if (ink.light) .85f else .75f)); background = box(ink.panel, ink.edge, 14); pad(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
     textCursorDrawable = textCursorDrawable?.mutate()?.apply { setTint(ink.accent) }
     inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or if (lines > 1) android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
 }

@@ -14,6 +14,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Colors
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.t
 import kotlin.math.PI
@@ -72,6 +73,28 @@ object Niche {
         path(q, cx + w * .085f * deep, base + h * .02f, w, h * (1 - .075f * deep)); p.color = mix(color, Color.BLACK, .16f); g.drawPath(q, p)
         path(q, cx + w * .15f * deep, base + h * .03f, w, h * (1 - .15f * deep)); p.color = color; g.drawPath(q, p)
         p.color = mix(color, WHITE, .38f); g.drawRect(cx - w, base - h * .035f, cx + w, base, p)
+        g.restore()
+    }
+
+    /** A doorway framed in banded stone, the way they were built in Aleppo and Damascus. [inside] is what the opening shows. */
+    fun door(g: Canvas, p: Paint, q: Path, cx: Float, base: Float, w: Float, h: Float, band: Float, block: Float, a: Int, b: Int, inside: Int, dp: Float) {
+        p.style = Paint.Style.FILL; p.shader = null
+        // the shadow it throws on the wall
+        path(q, cx + 3 * dp, base, w + 2 * dp, h - 3 * dp, .84f); p.color = 0x55000000; g.drawPath(q, p)
+        path(q, cx, base, w, h, .84f); g.save(); g.clipPath(q)
+        val spring = base - (h - w * .77f); val wedges = 11; var k = 0; var y = spring
+        while (y < base) { p.color = if (k % 2 == 0) a else b; g.drawRect(cx - w, y, cx + w, y + block + 1, p); p.color = 0x3D000000; g.drawRect(cx - w, y + block - 1.1f * dp, cx + w, y + block, p); p.color = 0x26FFFFFF; g.drawRect(cx - w, y, cx + w, y + 1.1f * dp, p); y += block; k++ }
+        for (n in 0 until wedges) { p.color = if (n % 2 == 1) a else b; g.drawArc(cx - w * 1.2f, spring - w * 1.2f, cx + w * 1.2f, spring + w * 1.2f, 180f + n * 180f / wedges, 180f / wedges + .4f, true, p) }
+        p.strokeWidth = 1.1f * dp; for (n in 1 until wedges) { val t = (180 + n * 180f / wedges) * PI / 180; p.color = 0x3D000000; g.drawLine(cx, spring, cx + w * 1.2f * cos(t).toFloat(), spring + w * 1.2f * sin(t).toFloat(), p) }
+        // rounded: lit on the left, turning away on the right
+        p.shader = android.graphics.LinearGradient(cx - w / 2, 0f, cx + w / 2, 0f, intArrayOf(0x33FFFFFF, 0x00FFFFFF, 0x00000000, 0x55000000), floatArrayOf(0f, .3f, .7f, 1f), android.graphics.Shader.TileMode.CLAMP); g.drawRect(cx - w, base - h, cx + w, base, p); p.shader = null
+        g.restore()
+        val iw = w - 2 * band; val ih = h - band * 1.45f
+        path(q, cx + .8f * dp, base, iw + 3.2f * dp, ih + 2 * dp, .84f); p.color = mix(a, WHITE, .3f); g.drawPath(q, p)
+        path(q, cx, base, iw, ih, .84f); g.save(); g.clipPath(q)
+        p.color = mix(inside, Color.BLACK, .5f); g.drawRect(cx - w, base - h, cx + w, base, p)
+        path(q, cx + iw * .06f, base, iw, ih - iw * .05f, .84f); p.color = mix(inside, Color.BLACK, .22f); g.drawPath(q, p)
+        path(q, cx + iw * .11f, base, iw, ih - iw * .1f, .84f); p.shader = android.graphics.LinearGradient(0f, base - ih, 0f, base, mix(inside, Color.BLACK, .12f), inside, android.graphics.Shader.TileMode.CLAMP); g.drawPath(q, p); p.shader = null
         g.restore()
     }
 }
@@ -163,7 +186,7 @@ class BandTiles(private val c: Context, private val bg: Int, private val tile: I
 /** Small star, filled when something is kept. [round] is the plain circle used for tasks. */
 @SuppressLint("ViewConstructor")
 class TickView(c: Context, private val fill: Int, private val edge: Int, private val on: Boolean, private val round: Boolean = false,
-               /** The check itself. The dark look fills with cream and pale gold, where a white one is lost. */ private val mark: Int = if (fill == Skin.DARK.text || fill == Skin.DARK.gold) Skin.DARK.bg else WHITE) : View(c) {
+               /** The check itself. The dark look fills with cream and pale gold, where a white one is lost. */ private val mark: Int = if (fill == Skin.DARK.text || fill == Skin.DARK.gold) Skin.DARK.bg else if (fill == Hours.GOLD || (!Night.light && fill == Night.text)) Night.bg else WHITE) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
     init {
         isClickable = true; isFocusable = true; isSelected = on
@@ -185,7 +208,7 @@ class TickView(c: Context, private val fill: Int, private val edge: Int, private
 }
 
 /** A darker edge for a pale color that would be lost on a light page, or null. */
-fun rim(color: Int, page: Int = Night.bg): Int? = if (page == Skin.LIGHT.bg && Colors.contrast(color, page) < 1.5) mix(color, Color.BLACK, .35f) else null
+fun rim(color: Int, page: Int = Night.bg): Int? = if (isLight(page) && Colors.contrast(color, page) < 1.5) mix(color, Color.BLACK, .35f) else null
 
 /** An icon in a small doorway. */
 @SuppressLint("ViewConstructor")

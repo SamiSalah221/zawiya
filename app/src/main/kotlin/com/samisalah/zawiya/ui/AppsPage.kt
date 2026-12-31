@@ -50,22 +50,73 @@ internal class AppsPage(private val a: MainActivity) {
 
     fun draw(): Unit = with(a) {
         val p = App.prefs
-        head("Your apps", "Say which app is which, and those stay open when the phone is closed.")
+        page.put(title("Your apps", ink, 27f)); page.put(body("Say which app is which, and those stay open when the phone is closed.", ink), 5)
+        box { put(item("Find or add", null, ink, DoorIcon(this@with, R.drawable.ic_search, ink.gold, INK, 46)) { open("find") }.apply { tag = "find" }) }
+        tools()
+        box { put(item("Reading size", "How large the Arabic and its meaning are", ink, DoorIcon(this@with, R.drawable.ic_adhkar, c(1), INK, 46)) { open("reading") }.apply { tag = "reading" }) }
+
+        if (p.shows("calendars") || p.shows("tasks") || p.shows("unload") || p.shows("lockins")) section("What fills your day")
+        val n = p.links.count { it.on } + Calendars.phone(this).count { it.on }
+        rows(12,
+            "calendars" gives { put(item("Calendars", if (n == 0) "None yet. Classes, work, your masjid" else t("{0} on your day", Reports.plural(n, "calendar")), ink, DoorIcon(this@with, R.drawable.ic_calendar, c(6), WHITE, 46)) { open("calendars") }.apply { tag = "calendars" })
+            },
+            (if (p.shows("unload")) "unload" else "tasks") gives { put(item(if (p.unloadAt == 0L) "Bring in tasks" else "Tasks from Unload", if (p.unloadAt == 0L) "Paste a list from anywhere" else t("Last {0}", dayAnd(p.unloadAt)), ink, DoorIcon(this@with, R.drawable.ic_pen, c(5), INK, 46)) { fromUnload() })
+            },
+            "tasks" gives { put(item("Clean out", "What looks finished or copied", ink, DoorIcon(this@with, R.drawable.ic_broom, c(6), WHITE, 46)) { open("clean") }.apply { tag = "clean" }) },
+            "lockins" gives { put(item("Lock-ins", if (p.lockIns.isEmpty()) "The gym, or anywhere you promised to be" else p.lockIns.joinToString(t(", ")) { it.title }, ink, DoorIcon(this@with, R.drawable.ic_maps, c(4), INK, 46)) { open("lock-ins") }.apply { tag = "lock-ins" }) },
+        )
+        section("How it works for you")
+        box {
+            put(item("Level", levels.now(), ink, DoorIcon(this@with, R.drawable.ic_zawiya, c(4), INK, 46)) { open("level") }.apply { tag = "level" }); line()
+            put(item("Days without prayer", if (Engine.resting) "On now" else "For a period, or after birth", ink, DoorIcon(this@with, R.drawable.ic_moon, c(6), WHITE, 46)) { open("rest") }.apply { tag = "rest" }); line()
+            put(item("Masjid and prayer times", p.masajid.firstOrNull()?.name ?: "No masjid saved yet", ink, DoorIcon(this@with, R.drawable.ic_prayers, c(0), INK, 46)) { open("masjid") }.apply { tag = "masjid" }); line()
+            put(item("Language", App.app.picked?.label ?: "The same as your phone", ink, DoorIcon(this@with, R.drawable.ic_language, c(1), INK, 46)) { open("language") }.apply { tag = "language" }); line()
+            put(item("Prayer times", "Today’s, and how they’re worked out", ink, DoorIcon(this@with, R.drawable.ic_clock, c(2), INK, 46)) { open("times") }.apply { tag = "times" }); line()
+            put(item("Your day", "Sleep, travel, suggestions", ink, DoorIcon(this@with, R.drawable.ic_day, c(4), INK, 46)) { open("day") }.apply { tag = "day" }); line()
+            put(item("Adhan and reminders", "Its sound, and a word before iqamah", ink, DoorIcon(this@with, R.drawable.ic_adhan, c(1), INK, 46)) { open("adhan") }.apply { tag = "adhan" }); line()
+            if (p.shows("ask")) { put(item("Apps it asks about", if (!p.askOn) t("Off") else t("{0} for scrolling, {1} for texting", p.feeds.count(::installed), p.chats.count(::installed)), ink, DoorIcon(this@with, R.drawable.ic_phone, c(3), INK, 46)) { open("ask") }.apply { tag = "ask" }); line() }
+            if (p.shows("closed")) { put(item("What stays closed", listOfNotNull(if (p.reelsOff) "Reels and Shorts" else null, if (p.sites.isEmpty()) null else Reports.plural(p.sites.size, "site"), if (p.gazeOn) "lowering your gaze" else null).joinToString(t(", ")) { t(it) }.ifEmpty { "Nothing extra yet" }, ink, DoorIcon(this@with, R.drawable.ic_shut, c(5), INK, 46)) { open("closed") }.apply { tag = "closed" }); line() }
+            put(item("How it closes", closes.now(), ink, DoorIcon(this@with, R.drawable.ic_lock, c(1), INK, 46)) { open("closes") }.apply { tag = "closes" })
+            if (p.shows("strict")) { line(); put(item("Strict mode", if (p.strict) "On" else "Off", ink, DoorIcon(this@with, R.drawable.ic_shut, c(6), WHITE, 46)) { open("strict") }.apply { tag = "strict" }) }
+        }
+        section("Your things")
+        box {
+            if (p.shows("learned")) { put(item("What it learned", "How long things really take you", ink, DoorIcon(this@with, R.drawable.ic_clock, c(7), INK, 46)) { open("learned") }.apply { tag = "learned" }); line() }
+            put(item("Your data", "Save a copy, bring one back, send a day out", ink, DoorIcon(this@with, R.drawable.ic_library, c(1), INK, 46)) { open("data") }.apply { tag = "data" }); line()
+            put(item("Updates", Updates.ready(this@with)?.let { t("{0} is ready", it.name) } ?: t("You have {0}", version()), ink, DoorIcon(this@with, R.drawable.ic_update, c(3), INK, 46)) { open("updates") }.apply { tag = "updates" }); line()
+            put(item("Add-ons", "Make ups, Friday, wudu, Ramadan, lights", ink, DoorIcon(this@with, R.drawable.ic_add, c(4), INK, 46)) { open("addons") }.apply { tag = "addons" })
+            line(); val left = todo().size; put(item(if (left == 0) "Set up" else "Finish setting up", if (left == 0) "All done." else t("{0} left", Reports.plural(left, "thing")), ink, DoorIcon(this@with, R.drawable.ic_gear, ink.gold, INK, 46)) { open("setup") }.apply { tag = "setup" })
+            line(); put(item("Test the adhan and the lock", null, ink, DoorIcon(this@with, R.drawable.ic_adhan, c(1), INK, 46)) { open("try") }.apply { tag = "try" })
+        }
+        section("Made with you")
+        box {
+            put(item("Suggestions", "An idea, a problem, or your masjid’s times", ink, DoorIcon(this@with, R.drawable.ic_pen, c(4), INK, 46)) { open("suggest") }.apply { tag = "suggest" }); line()
+            put(item("About Zawiya", "Free, open, and what it can see", ink, DoorIcon(this@with, R.drawable.ic_zawiya, c(0), INK, 46)) { open("about") }.apply { tag = "about" })
+        }
+        levels.moreRow()
+        page.put(small(t("Zawiya {0}. Nothing about you leaves this phone, except to what you connect yourself.", version()), ink), 26)
+    }
+
+    /** Which app is which, and the adhkar. It’s on the Apps tab, and a page of its own for whoever is sent to it. */
+    private fun tools(): Unit = with(a) {
+        val p = App.prefs
         box {
             Apps.Tool.entries.filter { it != Apps.Tool.ADHKAR }.forEachIndexed { i, t -> if (i > 0) line(); val m = Apps.mine(this@with, t); put(item(t.label, m?.let { appName(this@with, it) } ?: "Tap to pick yours", ink, DoorIcon(this@with, t.icon, c(listOf(1, 4, 0, 7, 3)[t.ordinal]), INK, 46)) { which(t) }) }
-            line(); put(item("Others that may open", if (p.extras.isEmpty()) "None" else p.extras.joinToString(t(", ")) { appName(this@with, it) }, ink, DoorIcon(this@with, R.drawable.ic_apps, c(3), INK, 46)) { open("extras") })
+            line(); put(item("Others that may open", if (p.extras.isEmpty()) "None" else p.extras.joinToString(t(", ")) { appName(this@with, it) }, ink, DoorIcon(this@with, R.drawable.ic_apps, c(3), INK, 46)) { open("extras") }.apply { tag = "extras" })
         }
         if (p.shows("adhkar")) {
         section("Adhkar")
         page.put(pills(listOf("zawiya", "own", "none"), p.adhkar, { when (it) { "zawiya" -> "In Zawiya"; "own" -> "My own app"; else -> "Neither" } }) { x -> turn("adhkar", x != "none") { p.adhkar = x; Apps.forget(); if (x == "own" && Apps.mine(this, Apps.Tool.ADHKAR) == null) which(Apps.Tool.ADHKAR); draw(true) } }, 12)
-        page.put(small(when (p.adhkar) { "own" -> t("Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.", Apps.mine(this, Apps.Tool.ADHKAR)?.let { appName(this, it) } ?: "your app"); "none" -> "No adhkar anywhere on your day."; else -> "The full Arabic is behind Pray, and on your day." }, ink), 10)
+        page.put(small(when (p.adhkar) { "own" -> t("Zawiya reminds you and opens {0}. Its own adhkar stay out of the way.", Apps.mine(this, Apps.Tool.ADHKAR)?.let { appName(this, it) } ?: "your app"); "none" -> "No adhkar anywhere on your day."; else -> "The full Arabic is under Zawiya, and on your day." }, ink), 10)
         if (p.adhkar == "own") page.put(link("Pick a different app", ink) { which(Apps.Tool.ADHKAR) }, 0, WRAP)
         }
     }
 
+    private fun toolsPage() { a.head("Your apps", "Say which app is which, and those stay open when the phone is closed."); tools() }
+
     fun room(name: String): Boolean {
         if (semester.room(name)) return true
-        when (name) { "apps" -> draw(); "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); "reading" -> ReadingPage(a).draw(); "iqamah" -> iqamah.draw(); "adhan" -> adhan(); "at-masjid" -> a.masjidPage.room(); else -> return false }
+        when (name) { "apps" -> toolsPage(); "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); "reading" -> ReadingPage(a).draw(); "iqamah" -> iqamah.draw(); "adhan" -> adhan(); "at-masjid" -> a.masjidPage.room(); else -> return false }
         return true
     }
 
@@ -106,7 +157,7 @@ internal class AppsPage(private val a: MainActivity) {
     private fun setup(): Unit = with(a) {
         val all = todo(); head("Set up", if (all.isEmpty()) "All done." else if (all.any { it.must }) "The first ones make the lock work. The rest make it yours." else "None of these are needed. They make it yours.")
         all.forEachIndexed { i, t -> page.put(button(t.title, ink, i == 0, t.sub, t.tap), if (i == 0) 22 else 12) }
-        if (all.isEmpty()) page.put(button("Back to my day", ink, true) { goDoor(Door.DAY) }, 22)
+        if (all.isEmpty()) page.put(button("Back to my day", ink, true) { go(MainActivity.DAY) }, 22)
         page.put(link("Test the adhan and the lock", ink) { open("try") }, 14, WRAP)
     }
 
@@ -133,9 +184,9 @@ internal class AppsPage(private val a: MainActivity) {
                 .forEach { (t, x) -> put(label(t, 16f, ink.text, MEDIUM), 16); put(small(x, ink), 2) }
             put(small("Menus change now and then, so the names may differ a little.", ink), 16); put(button("Close", ink, false) { s.close() }, 16)
         } }, 0, WRAP)
-        section("Your whole term"); page.put(button("Check my semester", ink, false, "Where classes meet the prayers, before they do") { open("semester") }, 12)
+        section("Your whole term"); page.put(button("Check my semester", ink, false, "Where classes meet the prayers, before they do") { open("semester") }.apply { tag = "semester" }, 12)
         section("Getting to class"); page.put(pills(listOf(5, 10, 15, 20, 30), p.leaveMin, { t("{0} min", it) }) { p.leaveMin = it; Engine.tripsChanged(); Beat.schedule(this); draw(true) }, 10); page.put(small("Kept free before anything that has a place.", ink), 8)
-        val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link(t("{0} cleared from your calendar", Reports.plural(gone.size, "thing")), ink) { open("clean") }, 14, WRAP)
+        val gone = App.store.hidden(); if (gone.isNotEmpty()) page.put(link(t("{0} cleared from your calendar", Reports.plural(gone.size, "thing")), ink) { open("clean") }.apply { tag = "clean" }, 14, WRAP)
     }
 
     private fun firstCalendar(go: () -> Unit) = a.turn("calendars", true, App.prefs.links.isNotEmpty() || Calendars.allowed(a), go)
@@ -171,7 +222,7 @@ internal class AppsPage(private val a: MainActivity) {
         page.put(button(if (p.masajid.isEmpty()) "Add my masjid" else "Add another", ink, p.masajid.isEmpty()) { places.masjid(null) }, 12)
         masjidPage.links()
         val last = Engine.timetable().lastDay
-        page.put(item("Iqamah times", iqamah.line(), ink, DoorIcon(this, R.drawable.ic_clock, c(3), INK, 46)) { open("iqamah") }, 12)
+        page.put(item("Iqamah times", iqamah.line(), ink, DoorIcon(this, R.drawable.ic_clock, c(3), INK, 46)) { open("iqamah") }.apply { tag = "iqamah" }, 12)
         page.put(link("Load a timetable file", ink) { file(11, "*/*") }, 6, WRAP)
         section("Jumu’ah", if (p.jumuahAt.isEmpty() && last != null) "From your timetable." else "When the khutbah starts.")
         p.jumuahAt.forEachIndexed { i, t -> page.put(row { put(label(Say.clock(t), 17f, ink.text, MEDIUM), 0, 0, WRAP, 1f); fun to(x: LocalTime?) { p.jumuahAt = p.jumuahAt.toMutableList().also { if (x == null) it.removeAt(i) else it[i] = x }.sorted(); again() }; put(stepper("khutbah time", "", ink, { to(t.minusMinutes(5)) }) { to(t.plusMinutes(5)) }, 8, WRAP); put(link("Remove", ink) { to(null) }, 12, WRAP) }, 8) }
@@ -200,7 +251,7 @@ internal class AppsPage(private val a: MainActivity) {
         box {
             put(switch("The adhan", "A notification when each prayer comes in", p.adhanOn) { p.adhanOn = it; Beat.schedule(this@with) }); line()
             put(item("Its sound", "Pick any adhan saved on this phone", ink) { leave(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName).putExtra(Settings.EXTRA_CHANNEL_ID, Notes.ADHAN)) }); line()
-            put(item("Test the adhan and the lock", "And see when the last ones really came", ink) { open("try") }); line()
+            put(item("Test the adhan and the lock", "And see when the last ones really came", ink) { open("try") }.apply { tag = "try" }); line()
             if (p.shows("nudges")) { put(switch("Leaving and starting", "When it’s time to go to class, or begin something", p.nudges) { on -> turn("nudges", on) { p.nudges = on; Beat.schedule(this@with) } }); line() }
             if (p.unloadAt != 0L) put(switch("Send each prayer to Unload", "A quiet notification your email forwarder can pick up", p.unloadNotes) { p.unloadNotes = it })
         }

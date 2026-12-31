@@ -871,8 +871,8 @@ Strict mode is on. Turn it off inside Zawiya, and it ends 24 hours later.
 Zawiya lock
 زاویہ لاک
 
-Pick your {0} app in Zawiya, behind My phone.
-زاویہ میں ”میرا فون“ کے اندر {0} کے لیے اپنی ایپ چنیں۔
+Pick your {0} app in Zawiya, under Apps.
+زاویہ میں ایپس کے اندر {0} کے لیے اپنی ایپ چنیں۔
 
 Couldn’t open that app.
 وہ ایپ نہیں کھل سکی۔
@@ -1095,9 +1095,6 @@ your app
 
 No adhkar anywhere on your day.
 آپ کے دن میں کہیں اذکار نہیں ہوں گے۔
-
-The full Arabic is behind Pray, and on your day.
-پوری عربی ”نماز“ کے اندر ہے، اور آپ کے دن میں بھی۔
 
 Pick a different app
 کوئی اور ایپ چنیں
@@ -2233,8 +2230,8 @@ Emergency exit
 Which one is your {0} app?
 آپ {0} کے لیے کون سی ایپ استعمال کرتے ہیں؟
 
-Zawiya remembers it. You can change it behind My phone.
-زاویہ یاد رکھے گا۔ آپ اسے ”میرا فون“ میں جا کر بدل سکتے ہیں۔
+Zawiya remembers it. You can change it under Apps.
+زاویہ یاد رکھے گا۔ آپ اسے ایپس میں جا کر بدل سکتے ہیں۔
 
 Masjid or home?
 مسجد یا گھر؟
@@ -7612,9 +7609,6 @@ Read them now
 After you pray
 نماز پڑھنے کے بعد
 
-Adhkar are off behind My phone, so nothing comes up.
-”میرا فون“ میں اذکار بند ہیں، اس لیے کچھ سامنے نہیں آئے گا۔
-
 Bring up the adhkar
 اذکار سامنے لائیں
 
@@ -8235,12 +8229,6 @@ Zawiya will only remind you
 
 Your phone won’t close
 آپ کا فون لاک نہیں ہوگا
-
-Your phone won’t close. You can turn that on any time behind My phone.
-آپ کا فون لاک نہیں ہوگا۔ آپ اسے کسی بھی وقت ”میرا فون“ میں آن کر سکتے ہیں۔
-
-You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
-زاویہ کھولیں گے تو نماز کے اوقات نظر آئیں گے۔ لاک آپ کسی بھی وقت ”میرا فون“ میں آن کر سکتے ہیں۔
 
 App info
 ایپ کی معلومات
@@ -9055,9 +9043,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 یہ پانچ ہیں۔ زاویہ ہر ایک میں آپ کے ساتھ چلتا ہے۔
 
-There are five.
-یہ پانچ ہیں۔
-
 Next, {0}
 اگلی، {0}
 
@@ -9153,12 +9138,6 @@ Already at a masjid
 
 That’s it
 بس اتنا ہی
-
-One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
-ایک چیز جو آپ نے کبھی استعمال نہیں کی، راستے سے ہٹا دی گئی ہے۔ چاہیں تو ”میرا فون“ کے اندر ”زاویہ میں مزید“ میں ملے گی۔
-
-{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
-{0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو ”میرا فون“ کے اندر ”زاویہ میں مزید“ میں ملیں گی۔
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 سورۂ فاتحہ اور دس چھوٹی سورتیں ایک ایک سطر کر کے، قاری کی آواز کے ساتھ سکھاتا ہے۔
@@ -10117,35 +10096,11 @@ Nothing until {0}
 Sleep well
 اچھی نیند
 
-My day
-میرا دن
-
-Pray
-نماز
-
-My phone
-میرا فون
-
 Find or add
 ڈھونڈیں یا شامل کریں
 
 Not in view at your level
 آپ کے لیول پر نظر نہیں آتا
-
-Your phone is quiet
-آپ کا فون خاموش ہے
-
-Break your fast at {0}
-{0} پر افطار کریں
-
-at {0}, iqamah {1}
-{0} پر، اقامت {1}
-
-Just the first one
-صرف پہلا
-
-And 1 more
-اور 1 مزید
 
 Settings
 ترتیبات
@@ -10159,92 +10114,23 @@ Fountain
 See the whole day
 پورا دن دیکھیں
 
-Nothing left today
-آج کچھ باقی نہیں
-
-{0}, all before {1}
-{0}، سب {1} سے پہلے
-
-Calendars and sleep
-کیلنڈر اور نیند
-
 At prayer time
 نماز کے وقت
 
 So far
 اب تک
 
-on your phone
-آپ کے فون پر
-
 More, when you want it
 مزید، جب آپ چاہیں
-
-Language, text size and more
-زبان، لکھائی کا سائز اور مزید
-
-My day, for tasks and classes
-میرا دن، کاموں اور کلاسوں کے لیے
-
-Adhkar and extra prayers
-اذکار اور نفل نمازیں
-
-Closed until you get there
-آپ کے پہنچنے تک لاک
-
-Open until {0}
-{0} تک کھلا ہے
-
-Nothing closes for prayer
-نماز کے لیے کچھ لاک نہیں ہوتا
-
-It closes until you’ve prayed
-نماز پڑھنے تک لاک ہو جاتا ہے
-
-It closes, then opens by itself after {0}
-لاک ہوتا ہے، پھر {0} بعد خود کھل جاتا ہے
-
-It only reminds you
-صرف یاد دلاتا ہے
-
-Close Reels and Shorts
-ریلز اور شارٹس بند کریں
-
-Ask before I scroll
-اسکرول سے پہلے مجھ سے پوچھیں
-
-Apps that stay open
-جو ایپس کھلی رہتی ہیں
 
 How it closes
 کیسے لاک ہو
 
-Text size
-لکھائی کا سائز
-
-Times, adhan and masjid
-اوقات، اذان اور مسجد
-
-Times, adhan and extra prayers
-اوقات، اذان اور نفل نمازیں
-
-Quran, {0} today
-قرآن، آج {0}
-
 Read and look up
 پڑھیں اور دیکھیں
 
-Adhkar, any time
-اذکار، کسی بھی وقت
-
 Learn wudu and prayer
 وضو اور نماز سیکھیں
-
-Which way to face
-کس طرف رخ کریں
-
-Off for now
-فی الحال بند
 
 With the sun
 سورج کے ساتھ
@@ -10254,9 +10140,6 @@ Light
 
 Dark
 گہرا
-
-{0} sunnah
-{0} کی سنتیں
 
 Where each thing is from
 ہر چیز کہاں سے ہے
@@ -10281,12 +10164,6 @@ Your tasks
 
 Calendars and school
 کیلنڈر اور پڑھائی
-
-Habits and places
-عادتیں اور جگہیں
-
-Sleep and looking back
-نیند اور دن پر نظر
 
 Reading and language
 پڑھنا اور زبان
@@ -10372,9 +10249,6 @@ Everything Zawiya does
 {0} km
 {0} کلومیٹر
 
-# of app
-1 ایپ | # ایپس
-
 You don’t have to carry this alone
 آپ کو یہ بوجھ اکیلے نہیں اٹھانا
 
@@ -10384,18 +10258,6 @@ If you might hurt yourself, call your local emergency number now, or go to someo
 Call someone
 کسی کو کال کریں
 
-Zawiya looks different
-زاویہ کی شکل بدل گئی ہے
-
-Everything you had is still here, behind three doors: Pray, My day and My phone.
-آپ کے پاس جو کچھ تھا وہ سب یہیں ہے، تین دروازوں کے پیچھے: نماز، میرا دن اور میرا فون۔
-
-Looking for something? Type it into Find, the way you would say it.
-کچھ ڈھونڈ رہے ہیں؟ «ڈھونڈیں یا شامل کریں» میں ویسے ہی لکھیں جیسے آپ کہیں گے۔
-
-Got it
-سمجھ گیا
-
 Dark and gold, all day.
 گہرا اور سنہرا، سارا دن۔
 
@@ -10404,3 +10266,34 @@ Like Zawiya
 
 They look the way Zawiya does.
 یہ ویسے ہی دکھتے ہیں جیسے زاویہ۔
+
+Habits and looking back
+عادتیں اور پیچھے مڑ کر دیکھنا
+
+Your day and places
+آپ کا دن اور آپ کی جگہیں
+
+What looks finished or copied
+جو مکمل یا دہرایا ہوا لگتا ہے
+
+Today’s, and how they’re worked out
+آج کے اوقات، اور یہ کیسے نکالے جاتے ہیں
+
+The full Arabic is under Zawiya, and on your day.
+پوری عربی ”زاویہ“ میں اور آپ کے دن میں ہے۔
+
+One thing you never used is out of the way. It’s under More in Zawiya, on the Apps tab, if you want it.
+ایک چیز جو آپ نے کبھی استعمال نہیں کی، راستے سے ہٹا دی گئی ہے۔ چاہیں تو ”ایپس“ ٹیب میں ”زاویہ میں مزید“ میں ملے گی۔
+
+{0} you never used are out of the way. They’re under More in Zawiya, on the Apps tab, if you want them.
+{0} جو آپ نے کبھی استعمال نہیں کیں، راستے سے ہٹا دی گئی ہیں۔ چاہیں تو ”ایپس“ ٹیب میں ”زاویہ میں مزید“ میں ملیں گی۔
+
+Adhkar are off on the Apps tab, so nothing comes up.
+”ایپس“ ٹیب میں اذکار بند ہیں، اس لیے کچھ سامنے نہیں آئے گا۔
+
+Your phone won’t close. You can turn that on any time on the Apps tab.
+آپ کا فون لاک نہیں ہوگا۔ آپ اسے کسی بھی وقت ”ایپس“ ٹیب میں آن کر سکتے ہیں۔
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
+زاویہ کھولیں گے تو نماز کے اوقات نظر آئیں گے۔ لاک آپ کسی بھی وقت ”ایپس“ ٹیب میں آن کر سکتے ہیں۔
+

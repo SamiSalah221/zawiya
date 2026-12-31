@@ -1,6 +1,5 @@
 import android.app.NotificationManager
 import android.widget.TextView
-import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.App
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertNotNull
@@ -65,7 +64,7 @@ class DayLevelTest : Phone() {
         assertFalse("nothing is suggested the moment they pick", a.shows("One small step?"))
         assertEquals("all still in view", emptyList<String>(), mine.filter { !p.shows(it) })
         for ((room, name) in listOf("shelves" to "Quran", "tree" to "Adhkar")) assertTrue(name, name in texts(main(MainActivity.ZAWIYA, room).window.decorView))
-        val folded = main(); folded.goDoor(Door.DAY); folded.press("Calendars and sleep"); assertTrue("Habits", "Habits" in texts(folded.window.decorView))
+        assertTrue("Habits", "Habits" in texts(main(MainActivity.ZAWIYA).window.decorView))
         val add = main(MainActivity.ZAWIYA, "addons")
         for (row in listOf("The sunnahs on your day", "Friday extras", "Wudu check", "Dhikr through the day", "Prayer stand", "What stays closed")) assertTrue(row, add.shows(row))
         shot(day(), "level_kept_day", 2.2f)
@@ -111,8 +110,8 @@ class DayLevelTest : Phone() {
         val z = main(MainActivity.ZAWIYA)
         val doors = texts(z.window.decorView)   // whole words: the hadith of the day may speak of the Quran
         for (no in listOf("Quran", "Adhkar", "Habits", "Library")) assertFalse(no, no in doors)
-        z.press("Times, adhan and masjid"); assertTrue(z.shows("More in Zawiya")); shot(z, "level1_zawiya")
-        val apps = main(MainActivity.APPS); assertTrue(apps.shows("Days without prayer")); apps.press("More, when you want it"); assertFalse(apps.shows("Strict mode")); shot(apps, "level1_apps", 2.2f)
+        assertTrue(z.shows("More in Zawiya")); shot(z, "level1_zawiya")
+        val apps = main(MainActivity.APPS); assertTrue(apps.shows("Days without prayer")); assertFalse(apps.shows("Strict mode")); shot(apps, "level1_apps", 2.2f)
 
         // a Friday and the day after, beat by beat: only prayer speaks
         val from = t("2027-01-01T00:00")

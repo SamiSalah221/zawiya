@@ -871,8 +871,8 @@ Sıkı mod açık. Zawiya’nın içinden kapatırsan 24 saat sonra biter.
 Zawiya lock
 Zawiya kilidi
 
-Pick your {0} app in Zawiya, behind My phone.
-{0} uygulamanı Zawiya’da, “Telefonum” bölümünden seç.
+Pick your {0} app in Zawiya, under Apps.
+{0} uygulamanı Zawiya’da, Uygulamalar bölümünden seç.
 
 Couldn’t open that app.
 O uygulama açılamadı.
@@ -1095,9 +1095,6 @@ senin uygulaman
 
 No adhkar anywhere on your day.
 Gününde hiç zikir görünmez.
-
-The full Arabic is behind Pray, and on your day.
-Arapçasının tamamı “Namaz” bölümünde ve gününde.
 
 Pick a different app
 Başka bir uygulama seç
@@ -2233,8 +2230,8 @@ Acil çıkış
 Which one is your {0} app?
 {0} için hangi uygulamayı kullanıyorsun?
 
-Zawiya remembers it. You can change it behind My phone.
-Zawiya bunu hatırlar. “Telefonum” bölümünden değiştirebilirsin.
+Zawiya remembers it. You can change it under Apps.
+Zawiya bunu hatırlar. Uygulamalar bölümünden değiştirebilirsin.
 
 Masjid or home?
 Cami mi, ev mi?
@@ -7612,9 +7609,6 @@ Read them now
 After you pray
 Namazını kılınca
 
-Adhkar are off behind My phone, so nothing comes up.
-Zikirler “Telefonum” bölümünde kapalı, bu yüzden bir şey çıkmaz.
-
 Bring up the adhkar
 Zikirleri önüme getir
 
@@ -8232,12 +8226,6 @@ Zawiya yalnızca hatırlatacak
 
 Your phone won’t close
 Telefonun kilitlenmeyecek
-
-Your phone won’t close. You can turn that on any time behind My phone.
-Telefonun kilitlenmeyecek. Bunu istediğin zaman “Telefonum” bölümünden açabilirsin.
-
-You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.
-Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman “Telefonum” bölümünden açabilirsin.
 
 App info
 Uygulama bilgisi
@@ -9052,9 +9040,6 @@ Bugünkü namazların
 There are five. Zawiya walks you through each one.
 Beş tanedir. Zawiya her birini sana adım adım gösterir.
 
-There are five.
-Beş tanedir.
-
 Next, {0}
 Sıradaki, {0}
 
@@ -9150,12 +9135,6 @@ Zaten camideyim
 
 That’s it
 Bu kadar
-
-One thing you never used is out of the way. It’s under More in Zawiya, behind My phone, if you want it.
-Hiç kullanmadığın bir şey artık önünde durmuyor. İstersen “Telefonum” içindeki “Zawiya’da daha fazlası” bölümünde.
-
-{0} you never used are out of the way. They’re under More in Zawiya, behind My phone, if you want them.
-Hiç kullanmadığın {0} artık önünde durmuyor. İstersen “Telefonum” içindeki “Zawiya’da daha fazlası” bölümünde.
 
 Teaches al-Fatihah and ten short surahs, one line at a time, with a reciter’s voice.
 Fatiha’yı ve on kısa sureyi bir okuyucunun sesiyle, satır satır öğretir.
@@ -10114,35 +10093,11 @@ Nothing until {0}
 Sleep well
 İyi uykular
 
-My day
-Günüm
-
-Pray
-Namaz
-
-My phone
-Telefonum
-
 Find or add
 Bul ya da ekle
 
 Not in view at your level
 Seviyende görünmüyor
-
-Your phone is quiet
-Telefonun sessizde
-
-Break your fast at {0}
-Orucunu {0} saatinde aç
-
-at {0}, iqamah {1}
-{0}, kamet {1}
-
-Just the first one
-Yalnız ilki
-
-And 1 more
-Ve 1 tane daha
 
 Settings
 Ayarlar
@@ -10156,92 +10111,23 @@ Fountain
 See the whole day
 Bütün günü gör
 
-Nothing left today
-Bugün bir şey kalmadı
-
-{0}, all before {1}
-{0}, hepsi {1} öncesinde
-
-Calendars and sleep
-Takvimler ve uyku
-
 At prayer time
 Namaz vaktinde
 
 So far
 Şimdiye kadar
 
-on your phone
-telefonunda
-
 More, when you want it
 İstediğinde daha fazlası
-
-Language, text size and more
-Dil, yazı boyutu ve dahası
-
-My day, for tasks and classes
-Günüm: işler ve dersler
-
-Adhkar and extra prayers
-Zikirler ve nafile namazlar
-
-Closed until you get there
-Varana kadar kilitli
-
-Open until {0}
-{0} olana kadar açık
-
-Nothing closes for prayer
-Namaz için hiçbir şey kilitlenmez
-
-It closes until you’ve prayed
-Namazını kılana kadar kilitlenir
-
-It closes, then opens by itself after {0}
-Kilitlenir, {0} sonra kendiliğinden açılır
-
-It only reminds you
-Sadece hatırlatır
-
-Close Reels and Shorts
-Reels ve Shorts’u kapat
-
-Ask before I scroll
-Kaydırmadan önce sor
-
-Apps that stay open
-Açık kalan uygulamalar
 
 How it closes
 Nasıl kilitlensin
 
-Text size
-Yazı boyutu
-
-Times, adhan and masjid
-Vakitler, ezan ve cami
-
-Times, adhan and extra prayers
-Vakitler, ezan ve nafileler
-
-Quran, {0} today
-Kur’an, bugün {0}
-
 Read and look up
 Oku ve bak
 
-Adhkar, any time
-Zikirler, her zaman
-
 Learn wudu and prayer
 Abdest ve namazı öğren
-
-Which way to face
-Hangi yöne dönülür
-
-Off for now
-Şimdilik kapalı
 
 With the sun
 Güneşe göre
@@ -10251,9 +10137,6 @@ Açık
 
 Dark
 Koyu
-
-{0} sunnah
-{0} sünneti
 
 Where each thing is from
 Her şeyin kaynağı
@@ -10278,12 +10161,6 @@ Görevlerin
 
 Calendars and school
 Takvimler ve okul
-
-Habits and places
-Alışkanlıklar ve yerler
-
-Sleep and looking back
-Uyku ve geriye bakış
 
 Reading and language
 Okuma ve dil
@@ -10369,9 +10246,6 @@ Zawiya’nın yaptığı her şey
 {0} km
 {0} km
 
-# of app
-# uygulama | # uygulama
-
 You don’t have to carry this alone
 Bunu tek başına taşımak zorunda değilsin
 
@@ -10381,18 +10255,6 @@ Kendine zarar verebileceğini hissediyorsan, hemen bulunduğun yerin acil numara
 Call someone
 Birini ara
 
-Zawiya looks different
-Zawiya’nın görünümü değişti
-
-Everything you had is still here, behind three doors: Pray, My day and My phone.
-Sende ne varsa hâlâ burada, üç kapının ardında: Namaz, Günüm ve Telefonum.
-
-Looking for something? Type it into Find, the way you would say it.
-Bir şey mi arıyorsun? “Bul ya da ekle” kutusuna, söyleyeceğin gibi yaz.
-
-Got it
-Anladım
-
 Dark and gold, all day.
 Bütün gün koyu ve altın rengi.
 
@@ -10401,3 +10263,34 @@ Zawiya gibi
 
 They look the way Zawiya does.
 Zawiya nasıl görünüyorsa öyle görünürler.
+
+Habits and looking back
+Alışkanlıklar ve geriye bakış
+
+Your day and places
+Günün ve yerlerin
+
+What looks finished or copied
+Bitmiş ya da kopya görünenler
+
+Today’s, and how they’re worked out
+Bugünün vakitleri ve nasıl hesaplandıkları
+
+The full Arabic is under Zawiya, and on your day.
+Arapçanın tamamı Zawiya bölümünde ve gününde.
+
+One thing you never used is out of the way. It’s under More in Zawiya, on the Apps tab, if you want it.
+Hiç kullanmadığın bir şey artık önünde durmuyor. İstersen “Uygulamalar” sekmesindeki “Zawiya’da daha fazlası” bölümünde.
+
+{0} you never used are out of the way. They’re under More in Zawiya, on the Apps tab, if you want them.
+Hiç kullanmadığın {0} artık önünde durmuyor. İstersen “Uygulamalar” sekmesindeki “Zawiya’da daha fazlası” bölümünde.
+
+Adhkar are off on the Apps tab, so nothing comes up.
+Zikirler “Uygulamalar” sekmesinde kapalı, bu yüzden bir şey çıkmaz.
+
+Your phone won’t close. You can turn that on any time on the Apps tab.
+Telefonun kilitlenmeyecek. Bunu istediğin zaman “Uygulamalar” sekmesinden açabilirsin.
+
+You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
+Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman “Uygulamalar” sekmesinden açabilirsin.
+

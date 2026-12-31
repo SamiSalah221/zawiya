@@ -15,7 +15,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
-import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Everything
 import com.samisalah.zawiya.core.Find
@@ -190,36 +189,36 @@ internal class FindPage(private val a: MainActivity) {
         val chips = Flow(this, dp(10))
         for ((text, id) in Find.chips(Stage.of(App.prefs.level), shown(), words())) chips.addView(label(text, 16f, ink.text, MEDIUM) {
             tag = "chip:$id"; minHeight = dp(48); gravity = android.view.Gravity.CENTER; pad(dp(20), dp(6), dp(20), dp(6))
-            background = box(if (ink === Skin.DARK) ink.panel else Colors.FIND_BOX, 0, 24); isClickable = true; isFocusable = true
+            background = box(ink.panel, 0, 24); isClickable = true; isFocusable = true
             setOnClickListener { box?.let { it.setText(text); it.setSelection(it.text.length) } }
         })
         list.put(chips, 14)
         list.put(link("See everything Zawiya does", ink) { open("everything") }, 22, WRAP)
     }
 
-    /** The name of a door, as it's written on the first screen. */
-    private fun name(d: Door) = when (d) { Door.PRAY -> "Pray"; Door.DAY -> "My day"; Door.PHONE -> "My phone" }
+    /** The name of a tab, as it’s written on the bar. */
+    private fun name(d: Door) = when (d) { Door.DAY -> "Day"; Door.ZAWIYA -> "Zawiya"; Door.PHONE -> "Phone"; Door.APPS -> "Apps" }
 
     private fun line(h: Hit) = if (h.hidden) "Not in view at your level" else h.about
 
     /** The switch a result carries. What the level leaves out has none: it's opened first, the way More in Zawiya does. */
     private fun setting(h: Hit): String? = h.setting?.takeIf { !h.hidden && canSwitch(it) }
 
-    /** The best one, large, in the color of the tiles. */
+    /** The best one, large, on a card with a gold edge. */
     private fun best(list: LinearLayout, h: Hit) = with(a) {
         list.put(col {
-            background = box(yard().floor, 0, 24); clipToOutline = true
+            background = box(ink.panel, ink.gold, 24); clipToOutline = true
             put(col {
-                tag = "find:${h.id}"; isClickable = true; isFocusable = true; background = press(Colors.ON_FLOOR); pad(dp(20), dp(16), dp(20), dp(16))
+                tag = "find:${h.id}"; isClickable = true; isFocusable = true; background = press(); pad(dp(20), dp(16), dp(20), dp(16))
                 contentDescription = t("{0}. {1}", t(h.name), t("{0}. {1}", t(line(h)), t(name(h.door))))
-                put(label(name(h.door), 14f, 0xFFFFD98A.toInt(), MEDIUM))
-                put(label(h.name, 24f, Colors.ON_FLOOR, BOLD), 2)
-                put(label(line(h), 15f, Colors.TILE_SOFT), 4)
+                put(label(name(h.door), 14f, ink.gold, MEDIUM))
+                put(label(h.name, 24f, ink.text, BOLD), 2)
+                put(label(line(h), 15f, ink.soft), 4)
                 setOnClickListener { go(h) }
             })
             setting(h)?.let { s ->
                 put(row {
-                    setBackgroundColor(ink.panel); pad(dp(20), dp(4), dp(14), dp(4)); minimumHeight = dp(56)
+                    pad(dp(20), dp(4), dp(14), dp(4)); minimumHeight = dp(56)
                     put(label(if (isOn(s)) "On" else "Off", 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f)
                     put(toggle(h, s), 10, dp(56), dp(48))
                 })

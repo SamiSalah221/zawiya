@@ -128,9 +128,9 @@ internal class DayPage(private val a: MainActivity) {
                     setOnClickListener { go(x) }
                     val c = if (on) Night.onAccent else Night.text
                     // on the picked day, what’s due is in a color that reads on the gold or the teal under it
-                    val dueDot = if (!on) Night.warn else if (Night === Skin.LIGHT) Skin.DARK.accent else 0xFFB5452A.toInt()
+                    val dueDot = if (!on) Night.warn else if (Night.light) Skin.DARK.accent else 0xFFB5452A.toInt()
                     put(label(Say.weekday(x.dayOfWeek, TextStyle.SHORT), 13f, c) { gravity = Gravity.CENTER; snug() }); put(label("${x.dayOfMonth}", 17f, c, BOLD) { gravity = Gravity.CENTER; snug() })
-                    put(row { gravity = Gravity.CENTER; for (k in 0 until minOf(n, 3)) put(View(a).apply { background = box(if (on) Night.onAccent else if (Night === Skin.LIGHT) Night.accent else 0xFF7DBDE0.toInt(), 0, 3) }, if (k == 0) 0 else 3, dp(5), dp(5)); if (due) put(View(a).apply { background = box(dueDot, 0, 3) }, if (n == 0) 0 else 3, dp(5), dp(5)) }, 3, FILL, dp(6))
+                    put(row { gravity = Gravity.CENTER; for (k in 0 until minOf(n, 3)) put(View(a).apply { background = box(if (on) Night.onAccent else if (Night.light) Night.accent else 0xFF7DBDE0.toInt(), 0, 3) }, if (k == 0) 0 else 3, dp(5), dp(5)); if (due) put(View(a).apply { background = box(dueDot, 0, 3) }, if (n == 0) 0 else 3, dp(5), dp(5)) }, 3, FILL, dp(6))
                 }, if (i == 0L) 0 else 3, 0, WRAP, 1f)
             }
         })

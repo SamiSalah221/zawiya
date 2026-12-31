@@ -1,48 +1,35 @@
 import android.Manifest
 import android.appwidget.AppWidgetManager
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.PowerManager
-import android.view.View
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Colors
-import com.samisalah.zawiya.core.Door
-import com.samisalah.zawiya.core.Lang
-import com.samisalah.zawiya.core.Prayer
-import com.samisalah.zawiya.core.Tone
-import com.samisalah.zawiya.core.t
-import com.samisalah.zawiya.core.Run
 import com.samisalah.zawiya.core.Guide
-import com.samisalah.zawiya.guard.Calls
-import com.samisalah.zawiya.guard.Copy
+import com.samisalah.zawiya.core.Prayer
+import com.samisalah.zawiya.core.Run
+import com.samisalah.zawiya.core.Tone
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Walk
 import com.samisalah.zawiya.ui.ArchHead
-import com.samisalah.zawiya.ui.KhattView
-import com.samisalah.zawiya.ui.Widgets
 import com.samisalah.zawiya.ui.GuideView
+import com.samisalah.zawiya.ui.KhattView
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.Skin
 import com.samisalah.zawiya.ui.WidgetActivity
+import com.samisalah.zawiya.ui.Widgets
 import com.samisalah.zawiya.ui.picker
-import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
-import org.robolectric.annotation.Config
-import java.io.File
 
-/** The card that says the app looks different, and pictures of what else changed its colors. */
-class NewLookTest : Phone() {
+/** What keeps its own colors: the guide, the widgets and setup. And the pickers, and the name on the first page of setup. */
+class LooksTest : Phone() {
     private val p get() = App.prefs
-    private val title = "Zawiya looks different"
 
     @After fun closeGuide() { Walk.page = null }
 
@@ -52,71 +39,7 @@ class NewLookTest : Phone() {
         android.provider.Settings.Secure.putString(app.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, "${app.packageName}/.guard.GuardService")
         shadowOf(app).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_BACKGROUND_LOCATION, Manifest.permission.POST_NOTIFICATIONS)
         shadowOf(app.getSystemService(PowerManager::class.java)).setIgnoringBatteryOptimizations(app.packageName, true)
-        p.setup = "done"; p.newLook = ""
-    }
-
-    /** The clock jumps in these, so an adhan can look late. That is looked at first, or it would stand in the card’s way. */
-    private fun home(): MainActivity = Calls.notice(App.now()).let { Calls.seen(); main() }
-
-    private fun card(name: String) {
-        old(); val a = home()
-        assertTrue("the card is up", a.sheets.showing); assertEquals("not seen until it’s closed", "due", p.newLook); shot(a, name)
-        assertTrue(a.shows(t(title))); a.press(t("Got it")); assertFalse(a.sheets.showing); assertEquals("shown", p.newLook)
-    }
-
-    @Test fun onceForSomeoneWhoWasHere() { card("new_look"); assertFalse("never twice", home().sheets.showing) }
-    @Test fun inArabic() { App.app.speak(Lang.AR); card("new_look_ar") }
-    @Test @Config(fontScale = 2f) fun withLargeText() = card("new_look_big")
-    @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 1.3f) fun onASmallPhone() = card("new_look_small")
-
-    @Test fun neverForSomeoneNew() {
-        old(); p.setup = "hello"
-        assertFalse(home().sheets.showing); assertEquals("no", p.newLook)
-        p.setup = "done"; assertFalse("and not once they’re through either", home().sheets.showing)
-    }
-
-    @Test fun itWaitsForAPrayer() {
-        old(); at("2026-12-29T16:20")
-        assertFalse(home().sheets.showing); assertEquals("still owed", "due", p.newLook)
-        pray("2026-12-29/asr"); assertTrue(home().sheets.showing)
-    }
-
-    private fun up(a: MainActivity) = a.sheets.showing && a.shows(title)
-
-    @Test fun backAndATouchOutsideCloseItToo() {
-        old(); val a = home(); assertTrue(up(a)); a.back(); settle(); assertEquals("shown", p.newLook)
-        p.newLook = "due"; val b = home(); assertTrue(up(b)); b.press("Close"); assertEquals("shown", p.newLook)
-    }
-
-    /** A new text size or the phone turning dark rebuilds the screen under it. */
-    @Test fun aRebuiltScreenBringsItBack() {
-        old(); val c = Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", MainActivity.DAY)); Calls.notice(App.now()); Calls.seen(); c.setup(); settle()
-        assertTrue(up(c.get())); c.recreate(); settle(); assertTrue("it’s back", up(c.get())); assertEquals("due", p.newLook)
-    }
-
-    @Test fun anotherSheetStandsInItsWay() {
-        old(); p.newLook = "no"; val a = home(); p.newLook = "due"
-        a.sheets.ask("A question", "", "Yes") {}; a.draw(); settle(); assertFalse(up(a)); assertEquals("due", p.newLook)
-        a.sheets.close(); a.draw(); settle(); assertTrue("and then it comes", up(a))
-        a.sheets.ask("A question", "", "Yes") {}; settle(); assertEquals("pushed aside isn’t closed", "due", p.newLook)
-    }
-
-    @Test fun itComesOnTheWayBackToTheFirstScreen() {
-        old(); p.newLook = "no"; val a = home(); a.goDoor(Door.DAY); settle(); p.newLook = "due"; a.draw(); settle(); assertFalse("not behind a door", a.sheets.showing)
-        a.goDoor(null); settle(); assertTrue(up(a))
-    }
-
-    @Test fun aLateAdhanComesFirst() {
-        old(); Calls.notice(App.now())
-        at("2026-12-29T16:20"); pray("2026-12-29/asr")
-        assertFalse("Asr’s adhan never came", up(main())); assertEquals("due", p.newLook)
-        Calls.seen(); assertTrue(up(main()))
-    }
-
-    /** Some people have one of these for months, so the card doesn’t wait for them. */
-    @Test fun aLastingWarningDoesNotHoldItBack() {
-        p.setup = "done"; p.newLook = ""
-        val a = home(); assertTrue("there is something to set up", a.todo().any { it.must }); assertTrue(up(a))
+        p.setup = "done"
     }
 
     /** Opening the guide from its page settles its colors again. A redraw doesn’t, and nor does leaving it on the closed phone. */
@@ -159,12 +82,6 @@ class NewLookTest : Phone() {
         assertEquals("some tall enough for the arch and some not", setOf(true, false), seen)
     }
 
-    @Test fun aSavedCopyDoesNotBringItBack() {
-        p.newLook = "due"; val copy = Copy.save()
-        assertFalse("never in a saved copy", JSONObject(copy).getJSONObject("prefs").has("newLook"))
-        p.newLook = "shown"; Copy.bring(copy); assertEquals("shown", p.newLook)
-    }
-
     /** The guide takes the closed phone’s colors when it opens, and keeps them however the sun moves. */
     @Test fun theGuideByDayAndByNight() {
         for ((look, ink) in listOf("light" to Skin.SHUT_DAY, "dark" to Skin.SHUT_NIGHT)) for (who in listOf("man", "woman")) {
@@ -182,14 +99,14 @@ class NewLookTest : Phone() {
         p.look = "dark"
         for (s in listOf("hello", "times", "why", "held", "ready")) { p.setup = s; shot(main(), "${name}_$s") }
     }
-    @Test fun setupAtNight() { old(); p.newLook = "no"; setupByNight("setup_night") }
+    @Test fun setupAtNight() { old(); setupByNight("setup_night") }
 
+    /** The date and time pickers match the page under them: dark on the pages inside, and by the Look setting during setup. */
     @Test fun pickers() {
-        for (look in listOf("light", "dark")) {
-            p.look = look; val a = main(); assertEquals(if (look == "light") com.samisalah.zawiya.R.style.PickerDay else com.samisalah.zawiya.R.style.PickerNight, picker())
-            for ((name, d) in listOf("date" to android.app.DatePickerDialog(a, picker(), null, 2026, 11, 29), "time" to android.app.TimePickerDialog(a, picker(), { _, _, _ -> }, 13, 30, false))) {
-                d.show(); settle(); save(d.window!!.decorView, "picker_${name}_$look", .8f); d.dismiss()
-            }
+        val a = main()
+        assertEquals(com.samisalah.zawiya.R.style.PickerNight, picker())
+        for ((name, d) in listOf("date" to android.app.DatePickerDialog(a, picker(), null, 2026, 11, 29), "time" to android.app.TimePickerDialog(a, picker(), { _, _, _ -> }, 13, 30, false))) {
+            d.show(); settle(); save(d.window!!.decorView, "picker_$name", .8f); d.dismiss()
         }
     }
 
