@@ -22,12 +22,14 @@ object Doors {
         pray("stand", "Prayer stand", "stand"); pray("lights", "Lights", "lights")
         // its switches are nearly all about worship
         pray("addons", "Add-ons")
+        // the short pages behind three of the tiles
+        pray("shelves", "Library"); pray("tree", "The tree"); pray("fountain", "Fountain")
 
-        day("day", "Your day"); day("calendars", "Calendars", "calendars"); day("semester", "Your semester", "semester")
+        day("whole", "See the whole day"); day("day", "Your day"); day("calendars", "Calendars", "calendars"); day("semester", "Your semester", "semester")
         day("habits", "Habits", "habits"); day("back", "Look back", "lookback"); day("nights", "Nights", "nights")
         day("lock-ins", "Lock-ins", "lockins"); day("clean", "Clean out"); day("learned", "What it learned", "learned")
 
-        phone("closes", "How the phone closes", "lock"); phone("closed", "What stays closed", "closed"); phone("strict", "Strict mode", "strict")
+        phone("usage", "Phone today", "report"); phone("closes", "How the phone closes", "lock"); phone("closed", "What stays closed", "closed"); phone("strict", "Strict mode", "strict")
         phone("extras", "Others that may open", "extras"); phone("ask", "Apps it asks about", "ask"); phone("try", "Test the adhan and the lock", "try")
         phone("language", "Language", "language"); phone("reading", "Reading size", "reading"); phone("updates", "Updates", "updates")
         phone("data", "Your data", "data"); phone("setup", "Set up", "setup"); phone("suggest", "Suggestions", "feedback")

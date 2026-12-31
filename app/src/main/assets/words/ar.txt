@@ -9203,3 +9203,108 @@ And 1 more
 
 Settings
 الإعدادات
+
+The tree
+الشجرة
+
+Fountain
+النافورة
+
+See the whole day
+اعرض اليوم كله
+
+Nothing left today
+لم يبق شيء اليوم
+
+{0}, all before {1}
+{0}، كلها قبل {1}
+
+Calendars and sleep
+التقويمات والنوم
+
+At prayer time
+عند وقت الصلاة
+
+So far
+حتى الآن
+
+on your phone
+على هاتفك
+
+More, when you want it
+المزيد، متى أردت
+
+Language, text size and more
+اللغة وحجم الخط وغيرها
+
+My day, for tasks and classes
+يومي، للمهام والدروس
+
+Adhkar and extra prayers
+الأذكار والنوافل
+
+Closed until you get there
+مقفل حتى تصل
+
+Open until {0}
+مفتوح حتى {0}
+
+Nothing closes for prayer
+لا يُقفل شيء للصلاة
+
+It closes until you’ve prayed
+يُقفل حتى تصلي
+
+It closes, then opens by itself after {0}
+يُقفل، ثم يفتح من نفسه بعد {0}
+
+It only reminds you
+يذكّرك فقط
+
+Close Reels and Shorts
+إغلاق ريلز وشورتس
+
+Ask before I scroll
+اسألني قبل التصفح
+
+Apps that stay open
+التطبيقات التي تبقى مفتوحة
+
+How it closes
+طريقة القفل
+
+Text size
+حجم الخط
+
+Times, adhan and masjid
+الأوقات والأذان والمسجد
+
+Times, adhan and extra prayers
+الأوقات والأذان والنوافل
+
+Quran, {0} today
+القرآن، {0} اليوم
+
+Read and look up
+للقراءة والبحث
+
+Adhkar, any time
+الأذكار، في أي وقت
+
+Learn wudu and prayer
+تعلّم الوضوء والصلاة
+
+Which way to face
+اتجاه القبلة
+
+Off for now
+متوقف حاليًا
+
+With the sun
+مع الشمس
+
+Light
+فاتح
+
+Dark
+داكن

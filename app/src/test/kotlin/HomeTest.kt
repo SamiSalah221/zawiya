@@ -105,7 +105,7 @@ class HomeTest : Phone() {
 
     @Test fun level1() {
         p.level = 1; clear(); val a = home("level1"); assertFalse("two doors", a.shows("My day")); assertTrue(a.shows("Learn Al-Fatihah"))
-        a.goDoor(Door.PRAY); settle(); assertTrue("the day of prayers is in here", a.shows("Your prayers today"))
+        a.goDoor(Door.PRAY); a.press("Times, adhan and masjid"); assertTrue("the day of prayers is in here", a.shows("Your prayers today"))
     }
     @Test fun level2() { p.level = 2; clear(); tasks(); home("level2") }
     @Test fun level3() { p.level = 3; clear(); tasks(); home("level3") }
@@ -190,7 +190,7 @@ class HomeTest : Phone() {
         assertNull(from(MainActivity.DAY, null).door)
         assertEquals(Door.PRAY, from(MainActivity.ZAWIYA, null).door)
         assertEquals(Door.PHONE, from(MainActivity.PHONE, null).door)
-        val a = from(MainActivity.APPS, null); assertEquals(Door.PHONE, a.door); assertEquals("apps", a.top)
+        val a = from(MainActivity.APPS, null); assertEquals(Door.PHONE, a.door); assertNull(a.top)
     }
 
     @Test @Config(qualifiers = "w915dp-h412dp-land-xhdpi") fun inLandscape() { clear(); tasks(); home("landscape") }
@@ -209,8 +209,8 @@ class HomeTest : Phone() {
 
     @Test fun backFromThePrayersGoesToPray() {
         p.level = 1
-        val a = main(); a.press("Pray"); a.press("Your prayers today"); assertEquals(Door.DAY, a.door)
-        a.back(); settle(); assertEquals(Door.PRAY, a.door)
+        val a = main(); a.press("Pray"); a.press("Times, adhan and masjid"); a.press("Your prayers today"); assertEquals("whole", a.top)
+        a.back(); settle(); assertEquals(Door.PRAY, a.door); assertNull(a.top)
         a.back(); settle(); assertNull(a.door)
     }
 

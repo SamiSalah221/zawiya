@@ -21,12 +21,15 @@ fun doorsRules(main: File) {
         return out
     }
 
-    val four = listOf("AppsPage.kt", "LevelPage.kt", "SemesterPage.kt", "ZawiyaPage.kt")
-    eq(ui.listFiles().orEmpty().filter { "fun room(name: String)" in it.readText() }.map { it.name }.sorted(), four, "the files that open pages by name. A new one goes in this list")
+    val files = listOf("AppsPage.kt", "DayDoor.kt", "LevelPage.kt", "MyPhoneDoor.kt", "PrayDoor.kt", "SemesterPage.kt", "ZawiyaPage.kt")
+    eq(ui.listFiles().orEmpty().filter { "fun room(name: String)" in it.readText() }.map { it.name }.sorted(), files, "the files that open pages by name. A new one goes in this list")
     val pages = LinkedHashSet<String>()
-    for (f in four) { val x = names(ui.resolve(f).readText()); n++; check(x.isNotEmpty()) { "no pages read from $f" }; pages += x }
+    for (f in files) { val x = names(ui.resolve(f).readText()); n++; check(x.isNotEmpty()) { "no pages read from $f" }; pages += x }
 
     eq(Doors.rooms.map { it.id }.let { it.size - it.distinct().size }, 0, "one door each")
+    // the screens are built from these lists, so a page on none of them would be lost
+    eq(Doors.rooms.filter { it.id !in Behind.of(it.door) && it.id !in Behind.asked }.map { it.id }, emptyList<String>(), "behind its door, and on none of its lists")
+    eq(Door.entries.flatMap { d -> Behind.of(d).filter { Doors.of(it)?.door != d } }, emptyList<String>(), "listed behind the wrong door")
     eq(pages.filter { Doors.of(it) == null }, emptyList<String>(), "pages with no door")
     eq(Doors.rooms.map { it.id }.filter { it !in pages }, emptyList<String>(), "doors with no page")
     for (r in Doors.rooms) { n++; check(r.name.isNotBlank() && (r.feature == null || Levels.get(r.feature!!) != null)) { "${r.id}: needs a name, and a feature Levels knows" } }
@@ -38,9 +41,9 @@ fun doorsRules(main: File) {
 
     eq(listOf("adhkar morning", "guide wudu", "learn go", "dhikr salawat", "library sleep", "semester/class/a b", "semester/letter/x").map { Doors.of(it)?.id }, listOf("adhkar", "guide", "learn", "dhikr", "library", "semester", "semester"), "a room with a part follows its first word")
     eq(Doors.of("nowhere"), null, "no door for a page that isn't there")
-    eq(listOf("qibla", "iqamah", "stand", "lights", "rest", "makeups", "library").map { Doors.of(it)?.door }.distinct(), listOf(Door.PRAY), "praying things")
-    eq(listOf("calendars", "semester", "habits", "nights", "back", "lock-ins", "learned").map { Doors.of(it)?.door }.distinct(), listOf(Door.DAY), "the day's things")
-    eq(listOf("closes", "closed", "strict", "extras", "language", "reading", "updates", "data", "level", "more", "about", "suggest", "setup").map { Doors.of(it)?.door }.distinct(), listOf(Door.PHONE), "the phone's things")
+    eq(listOf("qibla", "iqamah", "stand", "lights", "rest", "makeups", "library", "shelves", "tree", "fountain").map { Doors.of(it)?.door }.distinct(), listOf(Door.PRAY), "praying things")
+    eq(listOf("calendars", "semester", "habits", "nights", "back", "lock-ins", "learned", "whole", "clean").map { Doors.of(it)?.door }.distinct(), listOf(Door.DAY), "the day's things")
+    eq(listOf("closes", "closed", "strict", "extras", "language", "reading", "updates", "data", "level", "more", "about", "suggest", "setup", "usage").map { Doors.of(it)?.door }.distinct(), listOf(Door.PHONE), "the phone's things")
     eq(Door.entries.map { it.id }, listOf("pray", "mine", "phone"), "three doors")
 
     // the old names, as MainActivity has them

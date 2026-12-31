@@ -66,8 +66,10 @@ class MainActivity : Activity() {
     internal var port = 0; private set
     /** The door they went through, or null on the first screen. */
     internal var door: Door? = null; private set
-    /** The door My day was opened from, when it has no door of its own on the first screen. Back returns there. */
-    private var under: Door? = null
+    /** The doors whose folded line is open. It stays open through the rooms, and closes when the door is opened from home. */
+    internal val foldsOpen = HashSet<Door>()
+    /** When something was last ticked behind a door. */
+    internal var tickedAt = -1000L
     /** The guide, over the whole screen while it's open. */
     internal var cover: GuideView? = null; private set
     private var clearTop = 0
@@ -95,8 +97,10 @@ class MainActivity : Activity() {
     private val home = HomePage(this)
     internal val setup = SetupPage(this)
     private val zawiya = ZawiyaPage(this)
-    private val phone = PhonePage(this)
     private val apps = AppsPage(this)
+    private val prayDoor = PrayDoor(this)
+    private val dayDoor = DayDoor(this)
+    private val phoneDoor = MyPhoneDoor(this)
     internal val levels = LevelPage(this)
 
     private val main = Handler(Looper.getMainLooper())
@@ -130,15 +134,15 @@ class MainActivity : Activity() {
         setContentView(frame)
         paint()
         if (b == null) enter(intent.getStringExtra("tab"), intent.getStringExtra("room"))
-        else { door = Door.entries.firstOrNull { it.id == b.getString("door") }; under = Door.entries.firstOrNull { it.id == b.getString("under") }; b.getStringArrayList("rooms")?.let(rooms::addAll); home.open = b.getBoolean("list") }
+        else { door = Door.entries.firstOrNull { it.id == b.getString("door") }; b.getStringArrayList("folds")?.forEach { id -> Door.entries.firstOrNull { it.id == id }?.let(foldsOpen::add) }; b.getStringArrayList("rooms")?.let(rooms::addAll); home.open = b.getBoolean("list") }
         if (b == null) { shared(intent); if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) tapped = intent.getStringExtra("prayer") }
     }
 
     /** In from outside, by the names widgets, notifications and the stand use. */
-    private fun enter(tab: String?, room: String?) { val way = Home.lead(tab, room); door = way.door; under = null; rooms.clear(); rooms.addAll(way.rooms) }
+    private fun enter(tab: String?, room: String?) { val way = Home.lead(tab, room); door = way.door; foldsOpen.clear(); day = null; rooms.clear(); rooms.addAll(way.rooms) }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { enter(it, i.getStringExtra("room")) }; tapped = i.getStringExtra("prayer"); shared(i) }
-    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putString("under", under?.id); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
+    override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putStringArrayList("folds", ArrayList(foldsOpen.map { it.id })); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
     override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post(::askLevel); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
@@ -178,8 +182,12 @@ class MainActivity : Activity() {
         icons()
     }
 
+    /** A door’s own page, with its wall at the top. */
+    private fun atDoor() = door != null && rooms.isEmpty() && cover == null && !setup.up
+
     /** Behind the first screen the sky runs under the status bar and the floor under the gestures. */
     private fun paintBack() {
+        if (atDoor() && (App.prefs.placed || door == Door.PHONE)) { frame.background = doorBack(clearTop); return }
         if (!atHome()) { frame.setBackgroundColor(ink.bg); return }
         val y = if (ink === Skin.DARK) Colors.YARD_NIGHT else Colors.YARD_DAY
         frame.background = LayerDrawable(arrayOf(ColorDrawable(y.floor), ColorDrawable(y.skyTop))).apply { setLayerGravity(1, Gravity.TOP or Gravity.FILL_HORIZONTAL); setLayerHeight(1, clearTop) }
@@ -210,34 +218,38 @@ class MainActivity : Activity() {
 
     private fun move(d: Door?, with: List<String>) {
         Walk.page = null; sheets.hush()
-        door = d; under = null; rooms.clear(); rooms.addAll(with); if (d != Door.DAY) home.open = false; day = null
-        draw(); if (d == Door.DAY) jump() else scroll.scrollTo(0, 0)
+        door = d; foldsOpen.clear(); rooms.clear(); rooms.addAll(with); if (d != Door.DAY) home.open = false; day = null
+        draw(); scroll.scrollTo(0, 0)
     }
 
-    internal fun open(room: String) { sheets.hush(); rooms.addLast(room); draw(); scroll.scrollTo(0, 0); page.translationX = dp(if (RTL) -28 else 28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
+    /** The whole day, which is one tap behind My day. Anything from the first screen that needs it comes here. */
+    internal fun whole() { goDoor(Door.DAY); open("whole") }
+
+    internal fun open(room: String) { sheets.hush(); if (room == "whole") day = null; rooms.addLast(room); draw(); scroll.scrollTo(0, 0); jump(); page.translationX = dp(if (RTL) -28 else 28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
 
     internal fun back() {
         when {
             sheets.showing -> sheets.close()
             setup.up -> setup.goBack()
             cover != null -> cover!!.back()
+            // another day of the week goes back to today before the page closes
+            top == "whole" && day != null -> { day = null; draw(); jump() }
             rooms.isNotEmpty() -> { sheets.hush(); rooms.removeLast(); draw(); scroll.scrollTo(0, 0) }
-            day != null -> { day = null; draw(); jump() }
-            door != null -> goDoor(under)
+            door != null -> goDoor(null)
             else -> finish()
         }
     }
 
     /** Only takes over the back gesture when there's something to go back to. */
     private fun catchBack() {
-        val want = sheets.showing || if (setup.up) setup.canGoBack else rooms.isNotEmpty() || door != null || day != null
+        val want = sheets.showing || if (setup.up) setup.canGoBack else rooms.isNotEmpty() || door != null
         if (want == catching) return
         catching = want
         if (want) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, onBack) else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(onBack)
     }
 
     /** Today opens at the present part of the day. */
-    internal fun jump() { if (door == Door.DAY && rooms.isEmpty() && day == null) scroll.post { nowAt?.let { scroll.scrollTo(0, (it.top - dp(6)).coerceAtLeast(0)) } } }
+    internal fun jump() { if (top == "whole" && day == null) scroll.post { nowAt?.let { scroll.scrollTo(0, (it.top - dp(6)).coerceAtLeast(0)) } } }
 
     /** Brings something on the page near the top. */
     internal fun show(v: View) = scroll.smoothScrollTo(0, (v.top - dp(14)).coerceAtLeast(0))
@@ -256,12 +268,16 @@ class MainActivity : Activity() {
         Voice.stopUnless(room)
         page.keepScreenOn = Voice.playing != null
         val behind = door
-        if (room != null || behind == Door.PRAY || behind == Door.PHONE) page.pad(dp(22), dp(18), dp(22), dp(48))
+        // the whole day runs to the edges for its colors, and a door’s page has its wall
+        if (room != null && room != "whole") page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
-            room != null -> if (!levels.room(room) && !zawiya.room(room) && !apps.room(room)) { rooms.clear(); draw(); return }
-            behind == Door.PRAY -> pray()
-            behind == Door.DAY -> mine()
-            behind == Door.PHONE -> myPhone()
+            room != null -> if (!levels.room(room) && !zawiya.room(room) && !apps.room(room) && !prayDoor.room(room) && !dayDoor.room(room) && !phoneDoor.room(room)) { rooms.clear(); draw(); return }
+            behind != null -> {
+                page.pad(0, 0, 0, 0)
+                // without a place there are no prayer times yet, and the welcome asks for one
+                if (!App.prefs.placed && behind != Door.PHONE) { page.pad(dp(22), dp(18), dp(22), dp(48)); wayOut(); dayPage.welcome() }
+                else when (behind) { Door.PRAY -> prayDoor.draw(); Door.DAY -> dayDoor.draw(); Door.PHONE -> phoneDoor.draw() }
+            }
             else -> { page.pad(0, 0, 0, 0); home.draw() }
         }
         each(); catchBack()
@@ -271,33 +287,12 @@ class MainActivity : Activity() {
     /** The doors on the first screen for this person, today. */
     internal fun doors(): List<Door> = Doors.shown(App.prefs.level, levels.simple())
 
-    private fun pray() {
-        wayOut()
-        // someone with two doors has the day of prayers in here
-        if (Door.DAY !in doors()) page.put(item("Your prayers today", null, ink) { goDoor(Door.DAY); under = Door.PRAY }, 8)
-        zawiya.draw()
-    }
-
-    private fun mine() {
-        // the plus from the bar, at the top of the day now
-        wayOut(if (listOf("tasks", "lockins", "focus", "habits", "duas").any(App.prefs::shows)) ({ tasks.add() }) else null, 12)
-        dayPage.draw()
-    }
-
-    private fun myPhone() {
-        wayOut()
-        // where the level leaves out the report, the settings are the page
-        if (!App.prefs.shows("report")) { apps.draw(); return }
-        page.put(item("Settings", null, ink, icon(R.drawable.ic_gear, ink.text)) { open(Home.SETTINGS) }, 6)
-        phone.draw()
-    }
-
     private fun roundButton(icon: Int, what: String, tap: () -> Unit) = row {
         gravity = Gravity.CENTER; background = box(Color.TRANSPARENT, ink.line, 24); isClickable = true; isFocusable = true; contentDescription = t(what); setOnClickListener { tap() }
         put(icon(icon, ink.text, 22), 0, dp(22), dp(22))
     }
 
-    /** The round button that leads home, at the top of what is behind a door. */
+    /** The round button that leads back, at the top of a page without a name of its own. */
     internal fun wayOut(add: (() -> Unit)? = null, inset: Int = 0) {
         page.put(row {
             pad(dp(inset), dp(if (inset == 0) 0 else 8), dp(inset), 0)
@@ -341,7 +336,7 @@ class MainActivity : Activity() {
         if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", t("Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr", App.prefs.method.label), false) { open("times") })
         if (App.prefs.masajid.isEmpty()) add(Todo("Add your masjid", "For iqamah times, and for opening the phone when you arrive", false) { places.masjid(null) })
         if (App.prefs.shows("calendars") && !Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false) { open("calendars") })
-        if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false) { open(Home.SETTINGS) })
+        if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false) { open("apps") })
     }
 
     // ---- bringing things in ----
@@ -374,7 +369,7 @@ class MainActivity : Activity() {
     internal fun link(url: String) { sheets.say("Checking that calendar"); Calendars.add(url) { s -> sheets.say(s); if (page.childCount > 0) draw(true) } }
 
     /** Opens the suggestions box with a start already written. */
-    internal fun suggest(k: Suggest.Kind, first: String) { go(APPS); apps.more.start(k, first); open("suggest") }
+    internal fun suggest(k: Suggest.Kind, first: String) { goDoor(Door.PHONE); apps.more.start(k, first); open("suggest") }
     internal fun version(): String = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
 
     /** Tasks from somewhere else: one on each line, or Unload's file. */

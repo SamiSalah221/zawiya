@@ -52,7 +52,7 @@ internal class FindPage(private val a: MainActivity) {
         s.close()
         when (hit.room) {
             "today" -> { a.goDoor(Door.DAY); if (hit.id == "add") a.tasks.add() }
-            "phone" -> a.goDoor(Door.PHONE)
+            "phone" -> { a.goDoor(Door.PHONE); if (App.prefs.shows("report")) a.open("usage") }
             else -> a.open(hit.room)
         }
     }

@@ -10172,3 +10172,111 @@ And 1 more
 
 Settings
 تنظیمات
+
+The tree
+درخت
+
+Fountain
+حوض
+
+See the whole day
+دیدن کل روز
+
+Nothing left today
+امروز چیزی نمانده
+
+{0}, all before {1}
+{0}، همه پیش از {1}
+
+Calendars and sleep
+تقویم‌ها و خواب
+
+At prayer time
+وقت نماز
+
+So far
+تا حالا
+
+on your phone
+روی گوشی‌ات
+
+More, when you want it
+بیشتر، هر وقت خواستی
+
+Language, text size and more
+زبان، اندازه‌ی متن و بیشتر
+
+My day, for tasks and classes
+روز من، برای کارها و کلاس‌ها
+
+Adhkar and extra prayers
+اذکار و نمازهای مستحب
+
+Closed until you get there
+قفل تا وقتی برسی
+
+Open until {0}
+باز تا {0}
+
+Nothing closes for prayer
+برای نماز چیزی قفل نمی‌شود
+
+It closes until you’ve prayed
+قفل می‌شود تا وقتی بخوانی
+
+It closes, then opens by itself after {0}
+قفل می‌شود و بعد از {0} خودش باز می‌شود
+
+It only reminds you
+فقط یادآوری می‌کند
+
+Close Reels and Shorts
+بستن ریلز و شورتس
+
+Ask before I scroll
+پیش از اسکرول از من بپرس
+
+Apps that stay open
+برنامه‌هایی که باز می‌مانند
+
+How it closes
+چطور قفل شود
+
+Text size
+اندازه‌ی متن
+
+Times, adhan and masjid
+وقت‌ها، اذان و مسجد
+
+Times, adhan and extra prayers
+وقت‌ها، اذان و نمازهای مستحب
+
+Quran, {0} today
+قرآن، امروز {0}
+
+Read and look up
+خواندن و جستن
+
+Adhkar, any time
+اذکار، هر وقت
+
+Learn wudu and prayer
+یاد گرفتن وضو و نماز
+
+Which way to face
+رو به کدام طرف
+
+Off for now
+فعلاً خاموش
+
+With the sun
+با خورشید
+
+Light
+روشن
+
+Dark
+تیره
+
+There are five.
+پنج تا هستند.

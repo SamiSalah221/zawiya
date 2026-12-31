@@ -10152,3 +10152,108 @@ Y 1 más
 
 Settings
 Ajustes
+
+The tree
+El árbol
+
+Fountain
+La fuente
+
+See the whole day
+Ver el día completo
+
+Nothing left today
+No queda nada por hoy
+
+{0}, all before {1}
+{0}, todo antes de las {1}
+
+Calendars and sleep
+Calendarios y sueño
+
+At prayer time
+A la hora de la oración
+
+So far
+Hasta ahora
+
+on your phone
+en tu teléfono
+
+More, when you want it
+Más, cuando quieras
+
+Language, text size and more
+Idioma, tamaño del texto y más
+
+My day, for tasks and classes
+Mi día, para tareas y clases
+
+Adhkar and extra prayers
+Adhkar y oraciones voluntarias
+
+Closed until you get there
+Cerrado hasta que llegues
+
+Open until {0}
+Abierto hasta las {0}
+
+Nothing closes for prayer
+Nada se cierra para la oración
+
+It closes until you’ve prayed
+Se cierra hasta que hayas rezado
+
+It closes, then opens by itself after {0}
+Se cierra y se abre solo después de {0}
+
+It only reminds you
+Solo te lo recuerda
+
+Close Reels and Shorts
+Cerrar Reels y Shorts
+
+Ask before I scroll
+Pregúntame antes de deslizar
+
+Apps that stay open
+Apps que siguen abiertas
+
+How it closes
+Cómo se cierra
+
+Text size
+Tamaño del texto
+
+Times, adhan and masjid
+Horarios, adhan y mezquita
+
+Times, adhan and extra prayers
+Horarios, adhan y oraciones voluntarias
+
+Quran, {0} today
+Corán, {0} hoy
+
+Read and look up
+Leer y consultar
+
+Adhkar, any time
+Adhkar, en cualquier momento
+
+Learn wudu and prayer
+Aprende el wudu y la oración
+
+Which way to face
+Hacia dónde mirar
+
+Off for now
+Apagado por ahora
+
+With the sun
+Según el sol
+
+Light
+Claro
+
+Dark
+Oscuro

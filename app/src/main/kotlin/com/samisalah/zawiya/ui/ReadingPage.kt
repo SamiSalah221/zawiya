@@ -28,5 +28,6 @@ internal class ReadingPage(private val a: MainActivity) {
             put(label(Say.cite(y.cite), 13.5f, ink.gold, MEDIUM), 8)
         }, 26)
         page.put(small("Your phone’s own text size still counts on top of this.", ink), 14)
+        section("Look"); page.put(pills(listOf("sun", "light", "dark"), p.look, { when (it) { "sun" -> "With the sun"; "light" -> "Light"; else -> "Dark" } }) { p.look = it; draw(true) }, 12)
     }
 }

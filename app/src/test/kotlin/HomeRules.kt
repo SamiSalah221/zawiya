@@ -9,7 +9,7 @@ fun homeRules() {
     eq(Home.lead("zawiya", null), Home.Way(Door.PRAY, emptyList()), "the corner is Pray")
     eq(Home.lead("phone", null), Home.Way(Door.PHONE, emptyList()), "the phone")
     eq(Home.lead("report", null), Home.Way(Door.PHONE, emptyList()), "the report")
-    for (old in listOf("apps", "settings")) eq(Home.lead(old, null), Home.Way(Door.PHONE, listOf("apps")), "$old is the settings behind My phone")
+    for (old in listOf("apps", "settings")) eq(Home.lead(old, null), Home.Way(Door.PHONE, emptyList()), "$old is My phone, where the settings are")
     for (nothing in listOf(null, "x")) eq(Home.lead(nothing, null), Home.Way(null, emptyList()), "a name nobody knows")
     eq(Home.lead("zawiya", "adhkar after asr"), Home.Way(Door.PRAY, listOf("adhkar after asr")), "the adhkar notification")
     eq(Home.lead("apps", "updates"), Home.Way(Door.PHONE, listOf("updates")), "the update one")

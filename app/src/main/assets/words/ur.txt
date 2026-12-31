@@ -10152,3 +10152,108 @@ And 1 more
 
 Settings
 ترتیبات
+
+The tree
+درخت
+
+Fountain
+حوض
+
+See the whole day
+پورا دن دیکھیں
+
+Nothing left today
+آج کچھ باقی نہیں
+
+{0}, all before {1}
+{0}، سب {1} سے پہلے
+
+Calendars and sleep
+کیلنڈر اور نیند
+
+At prayer time
+نماز کے وقت
+
+So far
+اب تک
+
+on your phone
+آپ کے فون پر
+
+More, when you want it
+مزید، جب آپ چاہیں
+
+Language, text size and more
+زبان، لکھائی کا سائز اور مزید
+
+My day, for tasks and classes
+میرا دن، کاموں اور کلاسوں کے لیے
+
+Adhkar and extra prayers
+اذکار اور نفل نمازیں
+
+Closed until you get there
+آپ کے پہنچنے تک لاک
+
+Open until {0}
+{0} تک کھلا ہے
+
+Nothing closes for prayer
+نماز کے لیے کچھ لاک نہیں ہوتا
+
+It closes until you’ve prayed
+نماز پڑھنے تک لاک ہو جاتا ہے
+
+It closes, then opens by itself after {0}
+لاک ہوتا ہے، پھر {0} بعد خود کھل جاتا ہے
+
+It only reminds you
+صرف یاد دلاتا ہے
+
+Close Reels and Shorts
+ریلز اور شارٹس بند کریں
+
+Ask before I scroll
+اسکرول سے پہلے مجھ سے پوچھیں
+
+Apps that stay open
+جو ایپس کھلی رہتی ہیں
+
+How it closes
+کیسے لاک ہو
+
+Text size
+لکھائی کا سائز
+
+Times, adhan and masjid
+اوقات، اذان اور مسجد
+
+Times, adhan and extra prayers
+اوقات، اذان اور نفل نمازیں
+
+Quran, {0} today
+قرآن، آج {0}
+
+Read and look up
+پڑھیں اور دیکھیں
+
+Adhkar, any time
+اذکار، کسی بھی وقت
+
+Learn wudu and prayer
+وضو اور نماز سیکھیں
+
+Which way to face
+کس طرف رخ کریں
+
+Off for now
+فی الحال بند
+
+With the sun
+سورج کے ساتھ
+
+Light
+روشن
+
+Dark
+گہرا

@@ -17,6 +17,14 @@ fun colorRules() {
     }
     measure("light", Colors.LIGHT); measure("dark", Colors.DARK)
 
+    // the pages behind the three doors: the name and its line on the wall, the words on a tile, and on the folded line
+    fun read(c: Int, bg: Int, what: String) { n++; check(Colors.contrast(c, bg) >= 4.5) { "$what: ${"%.2f".format(Colors.contrast(c, bg))} to 1" } }
+    for ((look, y) in listOf("light" to Colors.YARD_DAY, "dark" to Colors.YARD_NIGHT)) {
+        read(y.words, y.wall, "$look, the door’s name on its wall"); read(y.soft, y.wall, "$look, the line under it")
+        read(Colors.ON_FLOOR, y.floor, "$look, a tile’s name"); read(Colors.TILE_SOFT, y.floor, "$look, what’s next on a tile")
+    }
+    for ((what, c) in listOf("words" to Colors.LIGHT.text, "soft words" to Colors.LIGHT.soft, "gold words" to Colors.LIGHT.gold)) read(c, Colors.FIND_BOX, "light, $what on the folded line")
+
     eq(Math.round(Colors.contrast(0xFF000000.toInt(), 0xFFFFFFFF.toInt())), 21L, "black on white")
     eq(Math.round(Colors.contrast(0xFFFFFFFF.toInt(), 0xFFFFFFFF.toInt())), 1L, "white on white")
     eq(Colors.over(0x80000000.toInt(), 0xFFFFFFFF.toInt()), 0xFF7F7F7F.toInt(), "half black over white")

@@ -11,16 +11,12 @@ object Home {
 
     /**
      * Widgets, notifications, the stand and the shortcuts open the app by a [tab] name and maybe a [room]. A room goes back to its
-     * door and then home. The old settings tab is a page behind My phone now.
+     * door and then home. What the old settings tab held is behind My phone now.
      */
     fun lead(tab: String?, room: String?): Way = when {
         room != null -> Way(Doors.of(room)?.door ?: Doors.lead(tab), listOf(room))
-        tab == "apps" || tab == "settings" -> Way(Door.PHONE, listOf(SETTINGS))
         else -> Way(Doors.lead(tab), emptyList())
     }
-
-    /** The page of settings that used to be a tab. */
-    const val SETTINGS = "apps"
 
     // ---- the prayer whose time is in ----
 

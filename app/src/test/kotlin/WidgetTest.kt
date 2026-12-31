@@ -128,7 +128,7 @@ class WidgetTest : Phone() {
     private fun arabic(v: View) = seen(v).filterIsInstance<TextView>().filter { it.typeface === ARABIC }
 
     @Test fun readingSize() {
-        val was = main(room = "adhkar morning").let { arabic(it.window.decorView)[0].textSize }; val a = main(MainActivity.APPS); a.press("Reading size"); shot(a, "94_reading", 1.2f); val words = Adhkar.sets.first { it.id == "morning" }.all.first { it.id == "noharm" }.en
+        val was = main(room = "adhkar morning").let { arabic(it.window.decorView)[0].textSize }; val a = main(MainActivity.APPS); a.press("Language, text size and more"); a.press("Text size"); shot(a, "94_reading", 1.2f); val words = Adhkar.sets.first { it.id == "morning" }.all.first { it.id == "noharm" }.en
         fun step(n: Int) = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() == "Largest" }[n].performClick()
         fun meaning() = seen(a.window.decorView).filterIsInstance<TextView>().first { it.text.toString() == words }.textSize
         val before = arabic(a.window.decorView)[0].textSize; val small = meaning(); step(0); settle(); assertEquals(3, App.prefs.arabicStep); assertTrue("the example grows", arabic(a.window.decorView)[0].textSize > before * 1.4f); assertEquals("the meaning stays", small, meaning())

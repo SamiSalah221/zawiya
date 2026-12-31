@@ -89,7 +89,7 @@ class LockTest : Phone() {
 
     @Test fun choosingHowItCloses() {
         assertEquals("everyone starts on the full one", Style.FULL, Closing.style); assertTrue(App.prefs.wallahi)
-        val a = main(MainActivity.APPS); assertTrue(a.shows("Closed until you’ve prayed")); a.press("How the phone closes"); shot(a, "93_closes"); assertFalse(a.shows("Opens by itself after"))
+        val a = main(MainActivity.APPS); assertTrue(a.shows("Closed until you’ve prayed")); a.press("How it closes"); shot(a, "93_closes"); assertFalse(a.shows("Opens by itself after"))
         a.press("Gentle"); assertEquals(Style.GENTLE, Closing.style); a.press("20 min"); assertEquals(20, App.prefs.gentleMin); shot(a, "94_closes_gentle", 1.5f)
         a.press("I have prayed Asr"); assertFalse(App.prefs.wallahi); a.press("Wallahi, I have prayed Asr"); assertTrue(App.prefs.wallahi)
         a.press("Only remind me"); assertEquals(Style.REMIND, Closing.style); assertFalse("nothing to say when it never closes", a.shows("Swearing by Allah")); a.press("Full"); assertEquals(Style.FULL, Closing.style)

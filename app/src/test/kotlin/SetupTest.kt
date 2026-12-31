@@ -80,7 +80,7 @@ class SetupTest : Phone() {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(12)); assertFalse(Trial.on)
             assertEquals(Step.READY.id, p.setup); assertEquals("counting starts here", App.now(), p.countFrom)
             assertTrue(a.shows("Asr is on now. Zawiya starts with Maghrib")); assertNull("the one that's on is left alone", Engine.lock())
-            a.press("Go to today"); assertEquals("done", p.setup); assertEquals(View.VISIBLE, a.scroll.visibility); a.goDoor(Door.DAY); settle(); assertTrue(a.shows("Fajr"))
+            a.press("Go to today"); assertEquals("done", p.setup); assertEquals(View.VISIBLE, a.scroll.visibility); a.whole(); settle(); assertTrue(a.shows("Fajr"))
             at("2026-12-29T18:00"); assertNotNull("and the next one closes it", Engine.lock())
         } finally { s.onDestroy() }
     }

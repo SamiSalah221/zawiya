@@ -10149,3 +10149,108 @@ Ve 1 tane daha
 
 Settings
 Ayarlar
+
+The tree
+Ağaç
+
+Fountain
+Şadırvan
+
+See the whole day
+Bütün günü gör
+
+Nothing left today
+Bugün bir şey kalmadı
+
+{0}, all before {1}
+{0}, hepsi {1} öncesinde
+
+Calendars and sleep
+Takvimler ve uyku
+
+At prayer time
+Namaz vaktinde
+
+So far
+Şimdiye kadar
+
+on your phone
+telefonunda
+
+More, when you want it
+İstediğinde daha fazlası
+
+Language, text size and more
+Dil, yazı boyutu ve dahası
+
+My day, for tasks and classes
+Günüm: işler ve dersler
+
+Adhkar and extra prayers
+Zikirler ve nafile namazlar
+
+Closed until you get there
+Varana kadar kilitli
+
+Open until {0}
+{0} olana kadar açık
+
+Nothing closes for prayer
+Namaz için hiçbir şey kilitlenmez
+
+It closes until you’ve prayed
+Namazını kılana kadar kilitlenir
+
+It closes, then opens by itself after {0}
+Kilitlenir, {0} sonra kendiliğinden açılır
+
+It only reminds you
+Sadece hatırlatır
+
+Close Reels and Shorts
+Reels ve Shorts’u kapat
+
+Ask before I scroll
+Kaydırmadan önce sor
+
+Apps that stay open
+Açık kalan uygulamalar
+
+How it closes
+Nasıl kilitlensin
+
+Text size
+Yazı boyutu
+
+Times, adhan and masjid
+Vakitler, ezan ve cami
+
+Times, adhan and extra prayers
+Vakitler, ezan ve nafileler
+
+Quran, {0} today
+Kur’an, bugün {0}
+
+Read and look up
+Oku ve bak
+
+Adhkar, any time
+Zikirler, her zaman
+
+Learn wudu and prayer
+Abdest ve namazı öğren
+
+Which way to face
+Hangi yöne dönülür
+
+Off for now
+Şimdilik kapalı
+
+With the sun
+Güneşe göre
+
+Light
+Açık
+
+Dark
+Koyu

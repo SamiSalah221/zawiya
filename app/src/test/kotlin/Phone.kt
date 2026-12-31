@@ -121,6 +121,8 @@ abstract class Phone {
     protected fun shot(a: Activity, name: String, tall: Float = 1f) = save(a.window.decorView, name, tall)
     protected fun main(tab: String = MainActivity.DAY, room: String? = null): MainActivity =
         Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", tab)).setup().get().also { if (room != null) it.open(room); settle() }
-    /** The day page, the way a person gets there: the first screen, then the My day door. */
-    protected fun day(): MainActivity = main().also { it.goDoor(Door.DAY); settle() }
+    /** The day page, the way a person gets there: the first screen, the My day door, then the whole day. */
+    protected fun day(): MainActivity = main().also { it.whole(); settle() }
+    /** A page behind a door, from wherever they are, so that back leads to the door. */
+    protected fun MainActivity.into(room: String) { settle(); open(room); settle() }
 }

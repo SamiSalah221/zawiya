@@ -44,6 +44,8 @@ class LookTest : Phone() {
         a.back(); settle(); a.draw(); assertSame("and once it closes, the dark", Skin.DARK, a.ink)
     }
 
+    private val FOLDS = listOf(Door.PRAY to "Times, adhan and extra prayers", Door.DAY to "Calendars and sleep", Door.PHONE to "Language, text size and more")
+
     private fun walk(look: String) {
         App.prefs.look = look
         App.store.putTask(Task("t1", "Return the library books", null, null, 2, made = App.now()))
@@ -51,10 +53,18 @@ class LookTest : Phone() {
         val a = main()
         assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink)
 
-        for ((tab, name) in listOf(MainActivity.DAY to "home", MainActivity.ZAWIYA to "zawiya", MainActivity.PHONE to "phone", MainActivity.APPS to "apps")) {
-            a.go(tab); settle(); page(a, look, name, 2.2f)
+        a.go(MainActivity.DAY); settle(); page(a, look, "home", 2.2f)
+        // the three doors, folded shut and open, with and without a day of prayer
+        for (rest in listOf(false, true)) {
+            if (rest) { App.prefs.restOn = true; Engine.setRest(true) }
+            for ((door, fold) in FOLDS) {
+                val name = door.id + if (rest) "_rest" else ""
+                a.goDoor(door); settle(); page(a, look, "door_$name", 2.2f)
+                a.press(fold); page(a, look, "door_${name}_open", 2.6f)
+            }
         }
-        a.goDoor(Door.DAY); settle(); page(a, look, "my_day", 2.2f)
+        Engine.setRest(false); App.prefs.restOn = false
+        a.whole(); settle(); page(a, look, "whole_day", 2.2f)
         val rooms = Doors.rooms.map { it.id } + listOf("adhkar morning", "adhkar after asr", "library The prayers", "guide wudu")
         var opened = 0
         for (room in rooms) {
@@ -71,7 +81,7 @@ class LookTest : Phone() {
         a.sheets.say("Saved.", "Undo") { }; page(a, look, "message", 1f); a.sheets.hush()
 
         // the day that is only the five prayers
-        for (level in 1..3) { App.prefs.level = level; a.go(MainActivity.DAY); settle(); page(a, look, "home_level_$level", 1f); a.goDoor(Door.DAY); settle(); page(a, look, "day_level_$level", 2f) }
+        for (level in 1..3) { App.prefs.level = level; a.go(MainActivity.DAY); settle(); page(a, look, "home_level_$level", 1f); a.goDoor(Door.DAY); settle(); page(a, look, "door_day_level_$level", 1.6f); a.whole(); settle(); page(a, look, "day_level_$level", 2f) }
 
         println("$look: $seen lines measured, $drawn on drawn backgrounds and $faded faded ones skipped")
         assertTrue("${wrong.size} hard to read:\n" + wrong.joinToString("\n"), wrong.isEmpty())

@@ -243,16 +243,16 @@ class PhoneTest : Phone() {
         for (p in listOf("fajr", "dhuhr", "asr", "maghrib", "isha")) pray("2026-12-28/$p"); App.store.keep("2026-12-28", "family", "done"); App.store.keep("2026-12-28", "tilawah", "done")
         App.prefs.setQuran("page", "49"); App.prefs.setQuran("pos", "2:283"); App.prefs.setQuran("by", "2027-01-31"); App.store.reflect("2026-12-28", "Made it to the masjid for Fajr.")
         val a = main(MainActivity.ZAWIYA); shot(a, "40_zawiya", 1.45f)
-        a.press("Prayers"); shot(a, "41_prayers", 1.3f); a.press("Asr"); shot(a, "42_prayer_sheet"); a.sheets.close(); settle(); a.back()
-        a.press("Quran"); shot(a, "43_quran", 1.35f); a.press("Read 5 pages"); assertEquals("54", App.prefs.quran("page")); assertTrue("tilawah" in App.store.kept("2026-12-29")); a.press("One page back"); assertEquals("53", App.prefs.quran("page"))
+        a.into("prayers"); shot(a, "41_prayers", 1.3f); a.press("Asr"); shot(a, "42_prayer_sheet"); a.sheets.close(); settle(); a.back()
+        a.into("quran"); shot(a, "43_quran", 1.35f); a.press("Read 5 pages"); assertEquals("54", App.prefs.quran("page")); assertTrue("tilawah" in App.store.kept("2026-12-29")); a.press("One page back"); assertEquals("53", App.prefs.quran("page"))
         a.press("What you carry"); a.press("Juz 30"); a.press("Juz 30"); a.press("Juz 29"); a.press("Juz 29"); a.press("Juz 28"); a.press("Juz 1,"); a.press("Juz 1,"); assertEquals(3, com.samisalah.zawiya.core.Juz.carried(App.prefs.quran("juz"))); shot(a, "56_carry", 1.35f); assertTrue("the last row is there", a.shows("Old, in turn")); a.press("I revised it"); assertTrue("murajaah" in App.store.kept("2026-12-29")); a.back()
         a.press("For how you feel"); shot(a, "44_hearts"); a.press("Anxious"); shot(a, "45_anxious", 1.2f); a.sheets.close(); settle(); a.back(); a.back()
-        a.press("Adhkar"); shot(a, "46_adhkar"); a.back()
-        a.press("Habits"); shot(a, "48_habits", 1.2f); a.back()
-        a.press("Library"); shot(a, "49_library", 1.2f); a.press("The evening and night"); shot(a, "50_shelf", 2.4f); a.back(); a.back()
-        a.press("Look back"); shot(a, "51_back", 1.3f); a.type("Steady day."); a.draw(); assertTrue("words survive a redraw", a.shows("Steady day.")); a.press("Keep it"); assertEquals("Steady day.", App.store.reflection("2026-12-29")); a.back()
-        a.press("Nights"); shot(a, "52_nights"); a.back()
-        a.press("Add-ons"); shot(a, "53_addons", 1.6f); a.press("Open make ups"); shot(a, "54_makeups", 1.2f)
+        a.into("adhkar"); shot(a, "46_adhkar"); a.back()
+        a.into("habits"); shot(a, "48_habits", 1.2f); a.back()
+        a.into("library"); shot(a, "49_library", 1.2f); a.press("The evening and night"); shot(a, "50_shelf", 2.4f); a.back(); a.back()
+        a.into("back"); shot(a, "51_back", 1.3f); a.type("Steady day."); a.draw(); assertTrue("words survive a redraw", a.shows("Steady day.")); a.press("Keep it"); assertEquals("Steady day.", App.store.reflection("2026-12-29")); a.back()
+        a.into("nights"); shot(a, "52_nights"); a.back()
+        a.into("addons"); shot(a, "53_addons", 1.6f); a.press("Open make ups"); shot(a, "54_makeups", 1.2f)
         assertEquals(2010, Engine.owed().values.sum()); a.press("More: Fajr make ups"); a.press("More: Fajr make ups"); assertEquals(2008, Engine.owed().values.sum()); a.press("Less: Fajr make ups"); assertEquals(2009, Engine.owed().values.sum())
         Engine.fromUnload(unload.replace("400", "9999")); assertEquals("a second import can't change the balance", 2009, Engine.owed().values.sum())
         for (s in Texts.behind) { a.go(MainActivity.ZAWIYA); a.open("library ${s.first}"); assertTrue(a.shows(s.second[0].first)) }
@@ -333,7 +333,7 @@ class PhoneTest : Phone() {
     // ---- for everyone ----
 
     @Test fun suggestions() {
-        val a = main(MainActivity.APPS); a.press("Suggestions"); shot(a, "80_suggest", 1.2f); a.press("Send it"); assertNull("not an empty one", shadowOf(a).nextStartedActivity)
+        val a = main(MainActivity.APPS); a.press("Language, text size and more"); a.press("Suggestions"); shot(a, "80_suggest", 1.2f); a.press("Send it"); assertNull("not an empty one", shadowOf(a).nextStartedActivity)
         a.type("A widget with all five prayers"); a.press("Something’s wrong"); assertTrue("switching keeps the words", (find(a.window.decorView) { it is EditText } as EditText).text.toString() == "A widget with all five prayers"); a.press("An idea"); a.press("Send it")
         shadowOf(a).nextStartedActivity.let { assertEquals(Intent.ACTION_VIEW, it.action); assertEquals(Suggest.link(Suggest.Kind.IDEA, "A widget with all five prayers", "", ""), it.dataString) }
         a.press("Vote on what’s next"); assertEquals(Suggest.VOTES, shadowOf(a).nextStartedActivity.dataString)

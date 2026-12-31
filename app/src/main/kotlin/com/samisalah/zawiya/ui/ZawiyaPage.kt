@@ -45,7 +45,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.tan
 
-/** The corner itself: what he keeps between him and Allah, one room each. */
+/** What he keeps between him and Allah, one room each. They stand behind the doors. */
 internal class ZawiyaPage(private val a: MainActivity) {
     private val ink: Ink get() = Night
     private val page get() = a.page
@@ -56,69 +56,6 @@ internal class ZawiyaPage(private val a: MainActivity) {
     private val learn = LearnPage(a)
     private fun c(i: Int) = POINTS[i].second
     private val whole = Say
-
-    // ---- the front ----
-
-    fun draw(): Unit = with(a) {
-        val d = today; val shape = Engine.shape(d)
-        page.put(row {
-            put(col {
-                put(label("Your corner", 15f, ink.soft)); put(label(shape.kind.hijri?.label ?: "", 19f, ink.text, BOLD), 1)
-            }, 0, 0, WRAP, 1f)
-            put(KhattView(this@with, "zawiya", ink.gold, 66, 190).apply { contentDescription = "Zawiya"; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES }, 12, WRAP)
-        })
-        val p = App.prefs
-        step()?.let { (t, sub, icon, go) ->
-            page.put(row {
-                background = box(ink.panel, 0, 22); pad(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
-                put(DoorIcon(this@with, icon, ink.accent, ink.onAccent, 48), 0, WRAP)
-                put(col { put(label("For now", 13.5f, ink.gold, MEDIUM)); put(label(t, 18f, ink.text, BOLD), 1); if (sub.isNotEmpty()) put(label(sub, 14.5f, ink.soft), 1) }, 14, 0, WRAP, 1f)
-                put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20))
-            }, 20)
-        }
-        fun door(n: String, icon: Int, color: Long, dark: Boolean, room: String) = Arcade.Door(n, icon, color.toInt(), dark) { open(room) }
-        if (App.prefs.level == 1) page.put(guideRow(this), 16)
-        page.put(Arcade(this, listOf<Arcade.Door>(
-            door("Prayers", R.drawable.ic_prayers, 0xFF6C82C4, false, "prayers"), door("Quran", R.drawable.ic_quran, 0xFFBFDDED, true, "quran"),
-            door("Adhkar", R.drawable.ic_adhkar, 0xFF2F7FB5, false, "adhkar"), door("Habits", R.drawable.ic_check, 0xFFF2BC55, true, "habits"),
-            door("Library", R.drawable.ic_library, 0xFFE57B52, true, "library"), door("Look back", R.drawable.ic_pen, 0xFFB8577A, false, "back"),
-            door("Nights", R.drawable.ic_moon, 0xFF39427C, false, "nights"), door("Add-ons", R.drawable.ic_add, 0xFFFFD98A, true, "addons")
-        ).filter { behind[it.name]?.let(p::shows) != false }), 26)
-        if (p.shows("duas")) duas.front()
-        if (p.shows("nights")) {
-            section("Last two weeks", top = 24)
-            page.put(NightsView(this, Engine.nights(14), 7).apply { isClickable = true; isFocusable = true; setOnClickListener { open("nights") } }, 12)
-        }
-        val q = Texts.daily[Math.floorMod(d.toEpochDay(), Texts.daily.size.toLong()).toInt()]
-        page.put(View(this).apply { setBackgroundColor(ink.line) }, 28, FILL, dp(1))
-        page.put(col { saying(q, ink) }, 22)
-        levels.moreRow()
-    }
-
-    /** The part of Zawiya behind each door that a level can leave out. */
-    private val behind = mapOf("Quran" to "quran", "Adhkar" to "adhkar", "Habits" to "habits", "Library" to "library", "Look back" to "lookback", "Nights" to "nights")
-
-    private data class Step(val title: String, val sub: String, val icon: Int, val go: () -> Unit)
-
-    /** One thing that fits this hour. Never more than one. */
-    private fun step(): Step? {
-        val now = App.now(); val d = today; val sh = Engine.shape(d); val kept = App.store.kept(d.toString()); val x = sh.slots
-        val p = App.prefs; val mine = p.adhkar == "zawiya" && p.shows("adhkar"); val (read, goal) = Engine.pagesToday(d)
-        fun adhkar(id: String, t: String, sub: String) = Step(t, sub, R.drawable.ic_adhkar) { a.open("adhkar $id") }
-        val quran = if (p.shows("quran") && read < goal) Step(t("{0} of Quran", Reports.plural(goal - read, "page")), (App.prefs.quran("page").toIntOrNull() ?: 0).let { if (it == 0) "Set the page you’re on first" else t("From page {0}", it) }, R.drawable.ic_quran) { a.open("quran") } else null
-        val owed = App.store.kept(d.minusDays(1).toString()).let { k -> App.prefs.minimums.firstOrNull { p.shows("habits") && App.prefs.minimumsFrom.isNotEmpty() && App.prefs.minimumsFrom <= d.minusDays(1).toString() && !it.friday && it.id !in Engine.off() && it.id !in k } }
-        val after = if (mine && p.shows("after")) AfterPrayer.waiting(now)?.slot?.prayer else null
-        return when {
-            after != null -> adhkar("after ${after.id}", t("Adhkar after {0}", after.label), if (AfterPrayer.long(after.id)) "Longer than after the other prayers" else "About 5 minutes")
-            p.shows("sleep") && Engine.windingDown(now) -> if (mine && "adhkar-pm" !in kept) adhkar("sleep", "Before sleep", t("A few minutes, then bed by {0}", Engine.hm(sh.bed))) else if (p.shows("lookback") && App.store.reflection(d.toString()).isEmpty()) Step("Look back on the day", "A line or two is plenty", R.drawable.ic_pen) { a.open("back") } else null
-            now in x[0].adhan until sh.duha.s && mine && "adhkar-am" !in kept -> adhkar("morning", "Morning adhkar", t("He stayed until sunrise, {0}", Engine.hm(sh.sunrise)))
-            now >= x[2].adhan && now < x[3].adhan && mine && "dua-asr" !in kept -> adhkar("evening", "Evening adhkar", t("Until Maghrib, {0}", Engine.hm(x[3].adhan)))
-            sh.friday && App.prefs.fridayOn && p.shows("friday") && "kahf" !in kept && now < x[3].adhan -> Step("Surat al-Kahf", "For Friday, before Maghrib", R.drawable.ic_quran) { a.open("habits") }
-            quran != null -> quran
-            owed != null -> Step(t("Yesterday’s {0}", t(owed.title).replaceFirstChar { it.lowercase(Words.lang.locale) }), "You can still make it up", R.drawable.ic_check) { a.open("habits") }
-            else -> null
-        }
-    }
 
     // ---- the rooms ----
 

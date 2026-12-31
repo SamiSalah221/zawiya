@@ -11,7 +11,6 @@ import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Slot
 import com.samisalah.zawiya.core.Stage
-import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.AfterPrayer
 import com.samisalah.zawiya.guard.AtMasjid
@@ -69,7 +68,7 @@ internal class FrontCards(private val a: MainActivity) {
             }
             "calls" -> card("calls", Front.Kind.WARNING, n.title, n.sub, warning = Front.Warning.ADHAN, prayer = true, open = n.tap)
             // moving tasks is done by the button that says so, on the day
-            "move" -> card("move", Front.Kind.TODO, n.title, n.sub, at = 0, open = { a.goDoor(Door.DAY) })
+            "move" -> card("move", Front.Kind.TODO, n.title, n.sub, at = 0, open = { a.whole() })
             "risk" -> card("risk", Front.Kind.TODO, n.title, n.sub, at = 0, open = n.tap)
             else -> card(n.id, Front.Kind.TODO, n.title, n.sub, open = n.tap)
         }
@@ -80,14 +79,14 @@ internal class FrontCards(private val a: MainActivity) {
         // ---- praying ----
 
         visitShown(now)?.let { v ->
-            card("masjid", Front.Kind.PRAYER, t("You’re at {0}", v.masjid), if (AtMasjid.quiet) "Your phone is quiet" else "At the masjid", at = 0, open = { a.goDoor(Door.DAY) })
+            card("masjid", Front.Kind.PRAYER, t("You’re at {0}", v.masjid), if (AtMasjid.quiet) "Your phone is quiet" else "At the masjid", at = 0, open = { a.whole() })
         }
         due(now)?.let { x ->
             // the sheet and its words are about the prayer itself, not the time it was moved to
             val own = Engine.around(now).first { it.key == x.key }
             card("prayer", Front.Kind.PRAYER, x.label, day.state(own), at = x.adhan, prayer = true, open = { day.prayerSheet(own) })
         }
-        if (OtherMasjid.question() != null) card("save-masjid", Front.Kind.TODO, "Save this masjid?", "Give it a name", at = 0, open = { a.goDoor(Door.DAY) })
+        if (OtherMasjid.question() != null) card("save-masjid", Front.Kind.TODO, "Save this masjid?", "Give it a name", at = 0, open = { a.whole() })
 
         // ---- learning ----
 
@@ -140,7 +139,7 @@ internal class FrontCards(private val a: MainActivity) {
 
         // Ramadan's own, when they're near
         if (!simple && shape.kind.ramadan && p.shows("ramadan")) plan.entries.firstOrNull { e -> e.item == null && ("Suhoor" in e.title || "Iftar" in e.title || "Taraweeh" in e.title) && e.e > now && e.s - now < HOUR }
-            ?.let { card("ramadan", Front.Kind.DAY, it.title, Engine.hm(it.s), at = it.s, open = { a.goDoor(Door.DAY) }) }
+            ?.let { card("ramadan", Front.Kind.DAY, it.title, Engine.hm(it.s), at = it.s, open = { a.whole() }) }
 
         // ---- today's tasks and classes ----
 
@@ -152,9 +151,9 @@ internal class FrontCards(private val a: MainActivity) {
                 }
                 if (e.kind == Block.EVENT && e.e > now) card("event ${e.title} ${e.s}", Front.Kind.TODO, e.title,
                     if (now >= e.s) t("Now, until {0}", Engine.hm(e.e)) else t("{0} to {1}", Engine.bare(e.s), Engine.hm(e.e)), at = e.s,
-                    open = { if (e.trip != null) a.goDoor(Door.DAY) else a.tasks.event(e) })
+                    open = { if (e.trip != null) a.whole() else a.tasks.event(e) })
             }
-            Engine.events(shape).filter { it.due && Engine.date(it.s) == today }.forEach { e -> card("due ${e.title}", Front.Kind.TODO, e.title, t("Due {0}.", Say.long(today)), at = e.s, open = { a.goDoor(Door.DAY) }) }
+            Engine.events(shape).filter { it.due && Engine.date(it.s) == today }.forEach { e -> card("due ${e.title}", Front.Kind.TODO, e.title, t("Due {0}.", Say.long(today)), at = e.s, open = { a.whole() }) }
         }
     }
 

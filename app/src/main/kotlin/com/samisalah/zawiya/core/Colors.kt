@@ -30,6 +30,9 @@ object Colors {
     const val CARD = 0xFFFFF1DF.toInt(); const val CARD_WORDS = 0xFF2A1430.toInt(); const val CARD_SOFT = 0xFF5A2F3C.toInt()
     const val CARD_ROSE = 0xFF8A2F1D.toInt(); const val FIND_BOX = 0xFFF9E0CB.toInt(); const val ON_FLOOR = 0xFFFFFFFF.toInt()
 
+    /** The second line on a tile behind a door. The tiles are the floor’s color. */
+    const val TILE_SOFT = 0xFFD7EEF0.toInt()
+
     private fun part(c: Int): Double { val x = c / 255.0; return if (x <= .04045) x / 12.92 else Math.pow((x + .055) / 1.055, 2.4) }
     private fun light(c: Int) = .2126 * part(c shr 16 and 255) + .7152 * part(c shr 8 and 255) + .0722 * part(c and 255)
 

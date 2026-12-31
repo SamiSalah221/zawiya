@@ -89,6 +89,12 @@ internal class LevelPage(private val a: MainActivity) {
         Stage.FULL to "Your tasks and classes too, fit around prayer.",
     )
 
+    companion object {
+        /** What each of the five is, for someone new. */
+        val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "Midday, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
+            Prayer.MAGHRIB to "At sunset, 3 rakat", Prayer.ISHA to "At night, 4 rakat")
+    }
+
     // ---- the day that starts from the five prayers, at levels 1 to 3 ----
 
     /** The day runs to the edges of the screen for its colors. What's added here keeps the margin every other page has. */
@@ -103,9 +109,6 @@ internal class LevelPage(private val a: MainActivity) {
     /** Level 3 with nothing else of theirs on the day. */
     private fun beside(): Boolean = DayLevels.beside(p.level, p.hadBefore == true, p.opened, p.stored.keys,
         App.store.tasks().isNotEmpty() || p.lockIns.isNotEmpty() || p.eventSpots.isNotEmpty() || Calendars.any(a))
-
-    private val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "Midday, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
-        Prayer.MAGHRIB to "At sunset, 3 rakat", Prayer.ISHA to "At night, 4 rakat")
 
     fun day(today: LocalDate, shape: DayShape): Unit = with(a) {
         val now = App.now(); val first = p.level == Stage.NEW.n
@@ -177,12 +180,20 @@ internal class LevelPage(private val a: MainActivity) {
 
     /** When the phone closes next, or nothing if it isn't going to. */
     private fun closes(now: Long, next: Slot): String? {
+        val at = closesAt(now, next) ?: return null
+        return t("Your phone closes at {0}, for {1}.", Engine.hm(at), next.label)
+    }
+
+    /** The minute it closes next, by the rules that close it. */
+    private fun closesAt(now: Long, next: Slot): Long? {
         if (!GuardService.running || Engine.resting || !p.placed) return null
         val recs = App.store.prayers(Engine.date(now).minusDays(2).toString())
         // the emergency exit holds it open for a while, whatever the time says
-        val at = DayLevels.closesAt(now, next, Engine.around(now), recs, p.rules, p.countFrom, Closing.how())?.takeIf { it >= p.exitUntil } ?: return null
-        return t("Your phone closes at {0}, for {1}.", Engine.hm(at), next.label)
+        return DayLevels.closesAt(now, next, Engine.around(now), recs, p.rules, p.countFrom, Closing.how())?.takeIf { it >= p.exitUntil }
     }
+
+    /** Until when the phone stays open, or nothing when it isn’t going to close. */
+    fun openUntil(now: Long): Long? = if (!p.placed) null else closesAt(now, Engine.around(now).first { it.adhan > now })
 
     /** The first lessons. */
     private fun learn(): Unit = with(a) {
@@ -293,7 +304,7 @@ internal class LevelPage(private val a: MainActivity) {
             "closed", "strict", "stand", "lights", "makeups", "calendars", "semester", "ask", "habits", "quran", "hearts", "library", "khutbah", "adhkar", "dhikr", "duas", "nights", "learned", "qibla" -> id
             else -> null
         }
-        if (room != null) open(room) else if (id == "report") goDoor(Door.PHONE) else { draw(true); s.say(t("{0} is in view now.", Levels.get(id)?.name ?: "")) }
+        if (room != null) open(room) else if (id == "report") { goDoor(Door.PHONE); open("usage") } else { draw(true); s.say(t("{0} is in view now.", Levels.get(id)?.name ?: "")) }
     }
 
     // ---- one suggestion ----
