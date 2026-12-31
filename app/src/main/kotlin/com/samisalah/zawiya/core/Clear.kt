@@ -38,16 +38,17 @@ object Clear {
 
     data class Stale(val task: Task, val guess: Why, val reason: String)
 
-    /** What looks finished, copied or forgotten. [finished] is title and day. */
-    fun stale(tasks: List<Task>, finished: List<Pair<String, String>>, today: LocalDate): List<Stale> {
+    /** What looks finished, copied or forgotten. [finished] is title and day. What’s [onToday]’s plan is never offered. */
+    fun stale(tasks: List<Task>, finished: List<Pair<String, String>>, today: LocalDate, onToday: Set<String> = emptySet()): List<Stale> {
         val out = ArrayList<Stale>()
         val seen = HashMap<String, Task>()
-        for (t in tasks.sortedWith(compareBy<Task> { it.made }.thenBy { it.id })) {
+        // of two copies, the one on the day is the one that stays
+        for (t in tasks.sortedWith(compareBy<Task> { it.id !in onToday }.thenBy { it.made }.thenBy { it.id })) {
             val k = plain(t.title)
             val before = finished.firstOrNull { same(it.first, t.title) }
             val late = t.daysLeft(today)
             when {
-                t.doing -> Unit
+                t.doing || t.id in onToday -> Unit
                 k in seen -> out += Stale(t, Why.UNREAL, "A copy of one you already have")
                 before != null -> out += Stale(t, Why.BEFORE, t("You finished one like it on {0}", day(LocalDate.parse(before.second))))
                 late != null && late < -2 -> out += Stale(t, Why.BEFORE, t("Its date passed {0} ago", Reports.plural(-late.toInt(), "day")))

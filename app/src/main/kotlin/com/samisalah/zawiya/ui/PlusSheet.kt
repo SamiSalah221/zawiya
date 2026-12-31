@@ -40,7 +40,9 @@ internal class PlusSheet(private val a: MainActivity) {
         // a part that is today or later is lit. One whose day has gone by is empty again
         var part: String? = if (t == null) from else t.partOn(today)
         /** The day for the part, when one has been picked: by them, or by the day of My day they came from. */
-        var chosen: LocalDate? = if (t == null) looking.takeIf { from != null } else t.partDay.takeIf { part != null }
+        var chosen: LocalDate? = if (t == null) looking.takeIf { from != null } else t.partDay?.takeIf { !it.isBefore(today) }
+        /** [chosen] was picked with no sun lit, so it’s their deadline. */
+        var asDeadline = false
         var due: LocalDate? = t?.due
         var week = due == today.plusDays(6)
         var chose = false
@@ -55,10 +57,8 @@ internal class PlusSheet(private val a: MainActivity) {
             imeOptions = EditorInfo.IME_ACTION_DONE
         }
 
-        /** No sun and no date of their own: it finds a spot today and every day after, with no deadline. “Any time” under More is how to say not today. */
-        fun anyDay() = part == null && due == null && !chose && (t == null || t.partDay != null)
-        /** The day it starts looking from: today, or the later day it was moved to. */
-        fun from() = t?.partDay?.takeIf { t.part == null && it.isAfter(today) } ?: today
+        /** The day it’s kept for with no sun lit, with or without a deadline. “Any time” under More is how to say no day. */
+        fun stays(): LocalDate? = if (part != null) null else Task.sunless(today, chosen, asDeadline, due == null && !chose && (t == null || t.partDay != null))
 
         /** The day for the lit sun. A part of today that the clock has passed means tomorrow’s. */
         fun on(): LocalDate? {
@@ -113,12 +113,17 @@ internal class PlusSheet(private val a: MainActivity) {
                 // what Save will do with the sun, and nothing when it leaves the day as it is
                 val p = part; val day = on()
                 val was = t?.partOn(today); val wasDay = t?.partDay.takeIf { was != null }
+                val by = due; val kept = stays()?.takeIf { by == null || by.isAfter(today) }
                 val line = when {
                     !moved || (t != null && p == was && day == wasDay) -> null
                     p != null && (chosen ?: today) == today && day != today -> t("{0} has passed today, so it goes on tomorrow’s.", called(p, today))
-                    t == null -> null
-                    p != null -> putOn(p, day!!)
+                    p != null -> if (t == null) null else putOn(p, day!!)
+                    was != null && kept == today && by == null -> t("It comes off {0}, and finds a spot today.", called(was, wasDay))
+                    was != null && kept == today.plusDays(1) -> t("It comes off {0}, and waits for tomorrow.", called(was, wasDay))
+                    was != null && kept != null && kept != today -> t("It comes off {0}, and waits for {1}.", called(was, wasDay), dayName(kept))
                     was != null -> t("It comes off {0}.", called(was, wasDay))
+                    kept == today.plusDays(1) -> tr("It waits for tomorrow.").toString()
+                    kept != null && kept != today -> t("It waits for {0}.", dayName(kept))
                     else -> null
                 }
                 if (line != null) whenBox.put(label(line, 14f, ink.soft), 8)
@@ -130,21 +135,27 @@ internal class PlusSheet(private val a: MainActivity) {
                 val same = App.store.tasks().firstOrNull { it.id != t?.id && Clear.same(it.title, n) }
                 // a sun never touches the deadline, and an untouched one stays as it was
                 // a part whose day went by stays on it as it is: that is how it keeps finding a spot
-                val sun = if (moved) part else t?.part
-                val day = if (!moved) t?.partDay else on() ?: from().takeIf { anyDay() }
+                val day = if (!moved) t?.partDay else on() ?: stays()
+                val sun = when {
+                    !moved -> t?.part
+                    part != null -> part
+                    due == null && day == null && (chose || t?.part == Task.ANY_TIME) -> Task.ANY_TIME
+                    else -> null
+                }
+                val lit = part
                 val x = (t ?: Task("z" + App.now(), n, mins, due, pr, made = App.now())).copy(title = n, minutes = mins, due = due, priority = pr, pic = pic, part = sun, partDay = day)
                 App.store.putTask(x); s.close(); a.draw(true)
                 val plan = Engine.planDay(today).entries
                 val at = plan.firstOrNull { it.task?.id == x.id }
                 s.say(when {
                     same != null -> t("Added. You already have one called “{0}”.", same.title)
-                    moved && sun != null && day == today && at != null -> {
-                        val crowded = plan.any { it !== at && it.title != "Sleep" && Span(it.s, it.e).hits(Span(at.s, at.e)) } || at.s >= Engine.shape(today).part(sun).e
-                        if (crowded) t("It’s on {0} at {1}, though there’s little room.", called(sun, day), Engine.hm(at.s)) else t("It’s on {0} at {1}.", called(sun, day), Engine.hm(at.s))
+                    moved && lit != null && day == today && at != null -> {
+                        val crowded = plan.any { it !== at && it.title != "Sleep" && Span(it.s, it.e).hits(Span(at.s, at.e)) } || at.s >= Engine.shape(today).part(lit).e
+                        if (crowded) t("It’s on {0} at {1}, though there’s little room.", called(lit, day), Engine.hm(at.s)) else t("It’s on {0} at {1}.", called(lit, day), Engine.hm(at.s))
                     }
-                    moved && sun != null && day != null && day.isAfter(today) -> t("It’s on {0}, {1}.", called(sun, day), dayName(day))
+                    moved && lit != null && day != null && day.isAfter(today) -> t("It’s on {0}, {1}.", called(lit, day), dayName(day))
                     at != null -> t("It’s at {0}.", Engine.hm(at.s))
-                    due == today || sun == null && day == today -> tr("There’s no room left today, so it waits below.").toString()
+                    due == today || day == today -> tr("There’s no room left today, so it waits below.").toString()
                     else -> tr("Saved for later.").toString()
                 })
             }
@@ -155,7 +166,7 @@ internal class PlusSheet(private val a: MainActivity) {
                 val words = when {
                     t != null -> "Save"
                     p != null -> putOn(p, day!!)
-                    by == today || anyDay() -> "Put it on my day"
+                    by == today || by == null && stays() == today -> "Put it on my day"
                     by == null -> "Keep it for later"
                     else -> t("Add it, due {0}", dayName(by))
                 }
@@ -181,9 +192,9 @@ internal class PlusSheet(private val a: MainActivity) {
                 fun pick(d: LocalDate?, loose: Boolean, wholeWeek: Boolean = false) {
                     moved = true
                     // with a sun lit a day is the day for that sun. “This week” and “Any time” are no day, so they take the sun off
-                    if (part != null && !loose) chosen = d
+                    if (part != null && !loose) { chosen = d; asDeadline = false }
                     else {
-                        due = d; week = wholeWeek; chose = true
+                        due = d; week = wholeWeek; chose = true; asDeadline = true
                         chosen = d.takeUnless { loose }
                         if (loose) part = null
                     }
@@ -191,7 +202,7 @@ internal class PlusSheet(private val a: MainActivity) {
                 }
                 val none = "" to LocalDate.MIN
                 // the sun’s day while one is lit, else the deadline
-                val lit = on() ?: due ?: from().takeIf { anyDay() }
+                val lit = on() ?: due ?: stays()
                 val whole = week && part == null
                 val now = soon.firstOrNull { (w, d) -> d == lit && (w != "This week" || whole) } ?: none
                 part2("Which day?", pills(soon, now, { it.first }) { (w, d) -> pick(d, w == "This week" || w == "Any time", w == "This week") })

@@ -6,6 +6,7 @@ import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.data.Store
 import com.samisalah.zawiya.guard.Copy
+import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.ui.MainActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -81,6 +82,20 @@ class PlusPhoneTest : Phone() {
         App.store.putTask(Task("e", "Essay", 30, null, partDay = today))
         val a = main(); a.tasks.edit(App.store.tasks().single()); settle(); a.view("sun-asr")?.performClick(); settle(); a.view("sun-asr")?.performClick(); a.press("Save")
         App.store.tasks().single().let { assertNull(it.part); assertEquals(today, it.partDay); assertNull(it.due) }
+    }
+
+    @Test fun anyTimeStaysOffHoweverMuchItMatters() {
+        at("2026-12-29T09:00")
+        val a = main(); a.press("Add"); a.type("Read about wudu"); a.press("More"); a.press("Any time"); a.press("A lot"); a.press("Keep it for later")
+        App.store.tasks().single().let { assertEquals(Task.ANY_TIME, it.part); assertNull(it.due); assertTrue(Engine.planDay(today).entries.none { e -> e.task?.id == it.id }) }
+    }
+
+    @Test fun takingASunOffKeepsItsDay() {
+        at("2026-12-29T09:00")
+        App.store.putTask(Task("e", "Essay", 30, null, part = "asr", partDay = today.plusDays(3)))
+        val a = main(); a.tasks.edit(App.store.tasks().single()); settle(); a.view("sun-asr")?.performClick(); settle(); sheet(a, "plus_sun_off")
+        assertTrue(a.shows("waits for")); a.press("Save")
+        App.store.tasks().single().let { assertNull(it.part); assertEquals(today.plusDays(3), it.partDay); assertNull(it.due) }
     }
 
     @Test fun aDayPillWithASunSetsOnlyItsDay() {

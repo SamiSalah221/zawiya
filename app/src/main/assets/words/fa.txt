@@ -10466,3 +10466,22 @@ None of these are on today’s plan. Tap one to change it.
 
 It comes off {0}.
 از {0} برداشته می‌شود.
+
+It comes off {0}, and finds a spot today.
+از {0} برداشته می‌شود و امروز جایی پیدا می‌کند.
+
+It comes off {0}, and waits for tomorrow.
+از {0} برداشته می‌شود و تا فردا می‌ماند.
+
+It comes off {0}, and waits for {1}.
+از {0} برداشته می‌شود و تا {1} می‌ماند.
+
+It waits for tomorrow.
+تا فردا می‌ماند.
+
+It waits for {0}.
+تا {0} می‌ماند.
+
+It has no date
+تاریخی ندارد
+

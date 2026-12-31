@@ -92,9 +92,9 @@ internal class DayPage(private val a: MainActivity) {
         if (Engine.travelling) add(Notice("travel", R.drawable.ic_plane, POINTS[1].second, "You’re travelling", "Four rakat become two, and you can join prayers", "How") { travel() })
         Engine.risk(d)?.let { r -> add(Notice("risk", R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) }) }
         if (room() && plan.move.isNotEmpty()) { val over = plan.dueMin - plan.freeMin; add(Notice("move", R.drawable.ic_calendar, POINTS[4].second, t("Today is over by {0}", Reports.dur(over * 60)), t("Moving {0} makes it fit", plan.move.joinToString(t(" and ")) { it.title }), "Move") {
-            val was = plan.move; was.forEach { App.store.putTask(it.copy(due = today.plusDays(1))) }; a.draw(true); s.say("Moved to tomorrow.", "Undo") { was.forEach(App.store::putTask); a.draw(true) } }) }
+            val was = plan.move; was.forEach { App.store.putTask(it.tomorrow(today)) }; a.draw(true); s.say("Moved to tomorrow.", "Undo") { was.forEach(App.store::putTask); a.draw(true) } }) }
         if (room()) Calls.notice(now)?.let { c -> add(Notice("calls", R.drawable.ic_clock, POINTS[4].second, if (c.sent == null) t("The adhan for {0} didn’t come", c.label) else t("The adhan for {0} came {1} late", c.label, Reports.plural(c.late, "minute")), "See what’s holding it back", "Look") { Calls.seen(); a.open("try") }) }
-        val stale = Engine.stale()
+        val stale = a.tasks.stale()
         if (room() && stale.isNotEmpty()) add(Notice("stale", R.drawable.ic_broom, POINTS[6].second, if (stale.size == 1) t("“{0}” looks stale", stale[0].task.title) else t("{0} things look finished or copied", stale.size), if (stale.size == 1) stale[0].reason else "Clean them out so the day is real", "Look") { a.open("clean") })
     }
 

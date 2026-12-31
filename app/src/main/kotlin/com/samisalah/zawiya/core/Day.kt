@@ -99,9 +99,44 @@ data class Task(
     val doing: Boolean = false, val fromUnload: Boolean = false,
     /** When it was added, and when he started it. 0 when not known. */ val made: Long = 0, val began: Long = 0,
     /** The picture they picked for it, by name. Null lets the words decide. */ val pic: String? = null,
-    /** The part of the day they put it on, by its prayer: "asr". It goes with [partDay]. */ val part: String? = null,
+    /** The part of the day they put it on, by its prayer: "asr", with [partDay]. Or [Task.ANY_TIME], which is on no part. */ val part: String? = null,
     /** The day they’ll do it, on that part. A deadline is [due], and the two are never the same thing. */ val partDay: LocalDate? = null,
 ) {
+    companion object {
+        /** Kept in [part] when they said “Any time”: not on any day until they say so, however much it matters. */
+        const val ANY_TIME = "any"
+
+        /**
+         * The day a task with no sun is kept for. The day its sun was for, or one picked while a sun was lit, stays.
+         * [asDeadline] says [chosen] was picked with no sun, so it is a deadline and not a day to wait for. [free] is one
+         * with no date of its own, which starts today.
+         */
+        fun sunless(today: LocalDate, chosen: LocalDate?, asDeadline: Boolean, free: Boolean): LocalDate? =
+            chosen?.takeIf { !asDeadline && !it.isBefore(today) } ?: today.takeIf { free }
+    }
+
+    /**
+     * Off today and on to tomorrow. A sun goes to tomorrow’s, one with no date starts from tomorrow and gets none, and a
+     * deadline moves only when it was today or gone by.
+     */
+    fun tomorrow(today: LocalDate): Task {
+        val next = today.plusDays(1)
+        return copy(part = part.takeIf { partOn(today) != null }, partDay = next, due = due?.let { if (it.isAfter(today)) it else next })
+    }
+
+    /** Who gets the day first: due today or late, then put on a sun today, then due tomorrow, later this week, then no date. */
+    fun rank(today: LocalDate): Int {
+        val n = daysLeft(today)
+        return when {
+            doing || (n != null && n <= 0) -> 0
+            partOn(today) != null && partDay == today -> 1
+            n == 1L -> 2
+            n != null && n <= 7 -> 3
+            n == null -> 4
+            else -> 5
+        }
+    }
+
     /** The part it’s on, today or later. Null once that day has gone by. */
     fun partOn(today: LocalDate): String? = part?.takeIf { p -> partDay != null && !partDay.isBefore(today) && Hours.all.any { it.id == p } }
 
@@ -118,7 +153,7 @@ data class Task(
     /** Has a reason to be on today's plan. Old overdue things wait in the list instead of crowding the day. */
     fun plannable(today: LocalDate): Boolean {
         val n = reach(today)
-        return doing || (n != null && n in 0..7) || (n == null && priority == 1)
+        return doing || (n != null && n in 0..7) || (n == null && priority == 1 && part != ANY_TIME)
     }
 
     fun score(today: LocalDate): Int {
@@ -169,22 +204,37 @@ data class PlanInput(
 )
 
 object Planner {
+    /** Due today or late comes before what’s on a sun: a sun that leaves such a one no room gives up its spot and waits. */
     fun plan(p: PlanInput): DayPlan {
+        val today = p.shape.date
+        var best = lay(p, emptySet())
+        val suns = best.entries.mapNotNull { it.task }.filter { it.rank(today) == 1 }.map { it.id }.toSet()
+        if (suns.isEmpty()) return best
+        fun due(x: DayPlan) = x.entries.filter { it.task?.rank(today) == 0 }.sumOf { it.e - it.s }
+        var off = suns; var tried = lay(p, off)
+        if (due(tried) <= due(best)) return best
+        // only the ones in the way stay off
+        for (id in suns) lay(p, off - id).let { if (due(it) >= due(tried)) { off = off - id; tried = it } }
+        return tried
+    }
+
+    private fun lay(p: PlanInput, off: Set<String>): DayPlan {
         val d = p.shape; val today = d.date
         val start = (maxOf(p.now, d.wake) + 5 * MIN - 1) / (5 * MIN) * (5 * MIN)
         val fixed = fixed(p)
         val out = ArrayList(fixed)
         // on Eid only what he already started stays on the day
         fun here(t: Task) = t.partOn(today) != null && t.partDay == today
-        // one put on a part of a later day waits for that day, unless its deadline is already here
-        fun ahead(t: Task) = t.partOn(today) != null && t.partDay != today && t.due?.isAfter(today) != false || t.part == null && t.due == null && t.partDay?.isAfter(today) == true
+        // one kept for a later day waits for that day, unless its deadline is already here
+        fun ahead(t: Task) = t.partDay?.isAfter(today) == true && t.due?.isAfter(today) != false
         val later = p.tasks.filter { !it.doing && ahead(it) }.map { it.id }.toSet()
         val whole = p.tasks.filter { if (it.id in later) false else if (d.kind.eid) it.doing || here(it) else here(it) || it.plannable(today) }
-        val list = whole.sortedWith(compareByDescending<Task> { it.score(today) }.thenBy { it.due ?: LocalDate.MAX }.thenBy { it.id })
-        val pinned = pinned(p, list, start, fixed)
+        val list = whole.sortedWith(compareBy<Task> { it.rank(today) }.thenByDescending { it.score(today) }.thenBy { it.due ?: LocalDate.MAX }.thenBy { it.id })
+        val full = HashSet(off)
+        val pinned = pinned(p, list, start, fixed, full)
         out += pinned
         val on = pinned.map { it.task!!.id }.toSet()
-        val work = list.filter { it.id !in on }.flatMap { parts(it, p.pace) }
+        val work = list.filter { it.id !in on && it.id !in full }.flatMap { parts(it, p.pace) }
         val placed = HashSet<String>()
         var cur = start
         val ahead = (fixed + pinned).filter { it.e > cur }.sortedBy { it.s }
@@ -211,12 +261,14 @@ object Planner {
         val free = freeMin(start, d.bed, fixed)
         fun mins(t: Task) = sized(t, p.pace)
         val due = list.filter { (it.daysLeft(today) ?: if (it.priority == 1) 0L else 9L) <= 0L || it.doing }
-        val need = due.sumOf(::mins)
+        // what’s on a sun today takes the time a deadline needs too
+        val taking = if (due.none { (it.daysLeft(today) ?: 1L) <= 0L }) due else due + list.filter { here(it) && it !in due }
+        val need = taking.sumOf(::mins)
         val move = ArrayList<Task>()
         var over = need - free
-        for (t in due.sortedBy { it.score(today) }) { if (over <= 0) break; if (t.doing) continue; move += t; over -= mins(t) }
+        for (t in taking.sortedWith(compareByDescending<Task> { it.rank(today) }.thenBy { it.score(today) })) { if (over <= 0) break; if (t.doing) continue; move += t; over -= mins(t) }
         val entries = out.sortedWith(compareBy<Entry> { it.s }.thenBy { it.kind.ordinal })
-        return DayPlan(entries, free, need, move, p.tasks.filter { t -> t.id !in on && t.id !in later && work.none { it.task.id == t.id && it.key in placed } }.sortedByDescending { it.score(today) }, suggest(p, entries))
+        return DayPlan(entries, free, need, move, p.tasks.filter { t -> t.id !in on && t.id !in later && work.none { it.task.id == t.id && it.key in placed } }.sortedWith(compareBy<Task> { it.rank(today) }.thenByDescending { it.score(today) }), suggest(p, entries))
     }
 
     /**
@@ -224,10 +276,11 @@ object Planner {
      * now. Then what they put on a part of this day, whatever the part is usually kept for. Each takes the first stretch in its
      * part that is clear of everything on the day, with bedtime still ahead of it. Failing that, clear of prayers, Taraweeh, the adhkar,
      * classes, lock-ins and the others put down, so over a meal or a routine. Failing that, clear of prayers, Taraweeh and the others.
-     * Failing that, right after the last of those, even past bedtime. Two of them never
+     * Failing that, right after the last of those, even past bedtime, but never past tomorrow’s get up time: then it goes in [full]
+     * and waits. Two of them never
      * lie on each other. Once the clock has passed a part it’s fitted in like anything else.
      */
-    private fun pinned(p: PlanInput, list: List<Task>, start: Long, fixed: List<Entry>): List<Entry> {
+    private fun pinned(p: PlanInput, list: List<Task>, start: Long, fixed: List<Entry>, full: MutableSet<String>): List<Entry> {
         val d = p.shape; val out = ArrayList<Entry>()
         fun span(e: Entry) = Span(e.s, e.e)
         fun up(t: Long) = (t + 5 * MIN - 1) / (5 * MIN) * (5 * MIN)
@@ -241,14 +294,16 @@ object Planner {
             while (true) s = up(taken.filter { it.hits(Span(s, s + len)) }.maxOfOrNull { it.e } ?: return s)
         }
         // on a day still ahead, nothing has been started yet
-        val going = if (p.now < d.wake - 2 * HOUR) emptyList() else list.filter { it.doing && it.part != null }
+        val going = if (p.now < d.wake - 2 * HOUR) emptyList() else list.filter { it.doing && it.part != null && it.part != Task.ANY_TIME }
         for (t in going) {
             val len = sized(t, p.pace) * MIN
             val at = after(start, 5 * MIN, hard())
-            val wall = prayers.filter { it.s > at }.minOfOrNull { it.s } ?: Long.MAX_VALUE
+            val wall = minOf(prayers.filter { it.s > at }.minOfOrNull { it.s } ?: d.nextWake, d.nextWake)
+            if (at >= wall) { full += t.id; continue }
             out += Entry(Block.TASK, t.title, at, minOf(at + len, wall), task = t, why = t("You already started it"))
         }
         for (t in list) {
+            if (t.id in full) continue
             val id = t.partOn(d.date) ?: continue
             if (t.partDay != d.date || t in going || !d.left(id, p.now)) continue
             val part = d.part(id)
@@ -260,6 +315,7 @@ object Planner {
             // a meal is only sat on when there is nowhere else in the part
             val at = inside.firstOrNull { it + len <= part.e && clear(it, all) } ?: inside.firstOrNull { clear(it, hard() + busy) }
                 ?: inside.firstOrNull { clear(it, hard()) } ?: after(from, len, hard())
+            if (at + len > d.nextWake) { full += t.id; continue }
             val name = d.slots.first { it.prayer.id == id }.label
             out += Entry(Block.TASK, t.title, at, at + len, task = t, why = t("You put it on {0}.", t(name)))
         }
@@ -296,7 +352,7 @@ object Planner {
     private fun why(p: Part, s: Seg, today: LocalDate, pace: Double): String {
         val t = p.task
         val n = t.daysLeft(today)
-        val a = when { t.doing -> "You already started it"; n == 0L -> "It’s due today"; n == 1L -> "It’s due tomorrow"; n != null -> t("It’s due in {0} days", n); else -> "You marked it as now" }
+        val a = when { t.doing -> "You already started it"; n == 0L -> "It’s due today"; n == 1L -> "It’s due tomorrow"; n != null -> t("It’s due in {0} days", n); t.priority == 1 -> "You marked it as now"; else -> "It has no date" }
         return t("{0}, and this is the first open space long enough for {1} minutes.", a, p.minutes) + (if (s == Seg.BARAKAH || s == Seg.MORNING) t(" Mornings go to focused work first.") else "") +
             if (pace != 1.0) t(" Your work usually takes {0} times what you plan, so it has more room.", pace) else ""
     }
