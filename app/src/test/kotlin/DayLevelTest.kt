@@ -69,7 +69,7 @@ class DayLevelTest : Phone() {
         val doors = texts(z.window.decorView); for (door in listOf("Quran", "Adhkar", "Habits")) assertTrue(door, door in doors)
         val add = main(MainActivity.ZAWIYA, "addons")
         for (row in listOf("The sunnahs on your day", "Friday extras", "Wudu check", "Dhikr through the day", "Prayer stand", "What stays closed")) assertTrue(row, add.shows(row))
-        shot(main(), "level_kept_day", 2.2f)
+        shot(day(), "level_kept_day", 2.2f)
     }
 
     @Test fun withoutAPick() {
@@ -104,7 +104,7 @@ class DayLevelTest : Phone() {
         Notes.channels(App.app); p.level = Stage.NEW.n;
         val above = Levels.all.filter { it.level != Stage.NEW && !it.always }.map { it.id }
         assertEquals(emptyList<String>(), above.filter { p.shows(it) })
-        val a = main(); shot(a, "level1_day", 1.6f)
+        val a = day(); shot(a, "level1_day", 1.6f)
         assertTrue(a.shows("Your prayers today")); assertTrue(a.shows("Midday, 4 rakat") || a.shows("Prayed at the masjid") || a.shows("At the masjid"))
         for (no in listOf("Morning adhkar", "Quran reading", "Duha", "sunnah")) assertFalse(no, a.shows(no))
         for (row in listOf("Learn Al-Fatihah", "Walk me through a prayer", "How to make wudu", "Zawiya walks you through each one")) assertTrue(row, a.shows(row))
@@ -127,7 +127,7 @@ class DayLevelTest : Phone() {
     /** Nothing on the day touches the side of the screen, in either direction. */
     @Test fun theDayKeepsItsMargin() {
         fun check(where: String, name: String) {
-            val a = main(); settle(); val root = a.window.decorView; val v = find(root) { it is TextView && it.text.toString() == name }
+            val a = day(); settle(); val root = a.window.decorView; val v = find(root) { it is TextView && it.text.toString() == name }
             assertTrue("$name is on $where", v != null)
             val at = IntArray(2); v!!.getLocationInWindow(at); val edge = (16 * root.resources.displayMetrics.density).toInt()
             assertTrue("$name on $where starts at ${at[0]}", at[0] >= edge && at[0] + v.width <= root.width - edge)
@@ -142,7 +142,7 @@ class DayLevelTest : Phone() {
     @Test fun levelTwo() {
         p.level = Stage.ON_TIME.n
         locking {
-            val a = main(); shot(a, "level2_day"); assertTrue(a.shows("Your phone closes at")); assertTrue(a.shows("More in Zawiya"))
+            val a = day(); shot(a, "level2_day"); assertTrue(a.shows("Your phone closes at")); assertTrue(a.shows("More in Zawiya"))
             assertTrue("the iqamah is on its row", a.shows("Iqamah"))
         }
     }
@@ -156,11 +156,11 @@ class DayLevelTest : Phone() {
 
     @Test fun theClosingLineOnlyWhenItWill() {
         p.level = Stage.ON_TIME.n
-        assertFalse("the lock isn’t on", main().shows("Your phone closes at"))
+        assertFalse("the lock isn’t on", day().shows("Your phone closes at"))
         locking {
-            assertTrue(main().shows("Your phone closes at"))
-            p.closing = "remind"; assertFalse("it only reminds", main().shows("Your phone closes at"))
-            p.closing = "full"; p.exitUntil = App.now() + 24 * 60 * MIN; assertFalse("held open by the exit", main().shows("Your phone closes at"))
+            assertTrue(day().shows("Your phone closes at"))
+            p.closing = "remind"; assertFalse("it only reminds", day().shows("Your phone closes at"))
+            p.closing = "full"; p.exitUntil = App.now() + 24 * 60 * MIN; assertFalse("held open by the exit", day().shows("Your phone closes at"))
         }
     }
 
@@ -236,7 +236,7 @@ class DayLevelTest : Phone() {
     @Test fun aYesToGoingQuietStartsNothingElse() {
         shadowOf(App.app.getSystemService(NotificationManager::class.java)).setNotificationPolicyAccessGranted(true)
         p.level = Stage.NEW.n; steady()
-        val a = main(); a.press("Yes, go quiet there")
+        val a = day(); a.press("Yes, go quiet there")
         assertTrue("it says what it does first", a.shows(Explains.of("atmasjid")!!.what)); assertFalse(p.quietOn)
         a.press("Turn it on"); assertTrue(p.quietOn); assertFalse(p.duasOn); assertFalse(p.countOn)
         a.press("Undo"); assertFalse(p.quietOn); assertTrue("as it was stored", p.duasOn && p.countOn); assertFalse(p.shows("atmasjid"))
@@ -250,24 +250,24 @@ class DayLevelTest : Phone() {
 
     @Test fun aYesToAfterPrayerAddsOnlyThat() {
         p.level = Stage.ON_TIME.n; steady("add:s-fajr2")
-        assertFalse("not while it would bring the other adhkar", main().shows("Adhkar after prayer"))
+        assertFalse("not while it would bring the other adhkar", day().shows("Adhkar after prayer"))
         p.opened = setOf("adhkar"); p.adhkar = "zawiya"; p.afterOn = false; p.offers = ""; steady("add:s-fajr2")
-        val a = main(); a.press("Yes, add it"); assertTrue(p.afterOn); assertEquals("zawiya", p.adhkar); assertTrue("after" in p.opened)
+        val a = day(); a.press("Yes, add it"); assertTrue(p.afterOn); assertEquals("zawiya", p.adhkar); assertTrue("after" in p.opened)
         a.press("Undo"); assertFalse(p.afterOn); assertFalse("after" in p.opened)
     }
 
     @Test fun aYesToASunnahAddsThatOne() {
         p.level = Stage.ON_TIME.n; p.sunnahOn = false; steady()
-        assertFalse("none while the sunnahs are off", main().shows("Two rakat before Fajr"))
+        assertFalse("none while the sunnahs are off", day().shows("Two rakat before Fajr"))
         p.sunnahOn = true; p.offers = ""; steady()
-        val a = main(); assertTrue(a.shows("Two rakat before Fajr")); a.press("Yes, add it"); assertTrue("s-fajr2" in p.opened); assertFalse("witr" in p.opened)
+        val a = day(); assertTrue(a.shows("Two rakat before Fajr")); a.press("Yes, add it"); assertTrue("s-fajr2" in p.opened); assertFalse("witr" in p.opened)
     }
 
     // ---- level 3's day ----
 
     @Test fun levelThreesDay() {
         p.level = Stage.SUNNAH.n
-        val a = main(); shot(a, "level3_beside", 2.4f)
+        val a = day(); shot(a, "level3_beside", 2.4f)
         for (x in listOf("Your prayers today", "Iqamah", "Beside them, if you like", "Two rakat before Fajr", "Witr", "Adhkar after prayer", "More in Zawiya")) assertTrue(x, a.shows(x))
         assertFalse(a.shows("Quran reading"))
         // every sunnah of the day is there to tick
@@ -276,8 +276,8 @@ class DayLevelTest : Phone() {
         // and each says which prayer it goes with, since "Two rakat after" alone doesn’t
         val names = texts(a.window.decorView)
         for (b in Prophetic.rows(shape).map { it.band.label }.toSet()) { val i = names.lastIndexOf(b); assertTrue(b, i > names.indexOf("Beside them, if you like")) }
-        p.opened = setOf("habits"); assertFalse("habits keep the whole day", main().shows("Beside them, if you like"))
-        p.opened = emptySet(); p.hadBefore = true; p.levelAsks = 2; assertFalse("so does having been here before", main().shows("Beside them, if you like"))
+        p.opened = setOf("habits"); assertFalse("habits keep the whole day", day().shows("Beside them, if you like"))
+        p.opened = emptySet(); p.hadBefore = true; p.levelAsks = 2; assertFalse("so does having been here before", day().shows("Beside them, if you like"))
     }
 
     // ---- days without prayer ----
@@ -300,7 +300,7 @@ class DayLevelTest : Phone() {
         p.level = Stage.ON_TIME.n; steady()
         fun inView() = Levels.all.map { it.id }.filter { p.shows(it) }
         val was = inView(); val before = p.stored.keys.toSet()
-        val a = main(); a.press("Yes, add it"); a.press("Undo")
+        val a = day(); a.press("Yes, add it"); a.press("Undo")
         for (k in listOf("opened", "explained", "minimums", "minimumsFrom", "adhkar", "sunnahOn", "afterOn", "duasOn", "countOn", "quietOn", "quietAsked")) assertEquals(k, k in before, k in p.stored)
         LevelStart.pick(App.app, Stage.ON_TIME)
         assertEquals("and picking the level again brings nothing extra", was, inView())
@@ -319,7 +319,7 @@ class DayLevelTest : Phone() {
     @Test fun whatUnloadSendsShows() {
         p.level = Stage.NEW.n
         Engine.fromUnload("""{"zawiya":1,"tasks":[{"id":"u1","t":"Read chapter four"}]}""")
-        assertTrue(p.shows("tasks")); assertFalse("the day holds it", main().shows("Your prayers today"))
+        assertTrue(p.shows("tasks")); assertFalse("the day holds it", day().shows("Your prayers today"))
     }
 
     @Test fun ramadanIshaAtTheMasjid() {
@@ -332,7 +332,7 @@ class DayLevelTest : Phone() {
     }
 
     @Test fun levelThreeAndTheFirstTime() {
-        p.level = Stage.SUNNAH.n; shot(main(), "level3_day", 2.6f)
+        p.level = Stage.SUNNAH.n; shot(day(), "level3_day", 2.6f)
         p.level = Stage.NEW.n
         val a = main(MainActivity.DAY, "more"); shot(a, "level_more", 3f)
         a.press("Habits"); assertTrue(a.shows(Explains.of("habits")!!.what)); shot(a, "level_explain")
@@ -344,21 +344,21 @@ class DayLevelTest : Phone() {
     @Test fun arabic() {
         App.app.speak(Lang.AR)
         old(); val a = main(); shot(a, "ar_level_pick", 1.4f); a.press(com.samisalah.zawiya.core.t("Keep going")); shot(a, "ar_level_picked"); p.hadBefore = false
-        p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "ar_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "ar_level_more", 3f)
-        p.level = Stage.ON_TIME.n; shot(main(), "ar_level2_day", 1.4f)
-        p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(main(), "ar_level3_day", 2.2f)
+        p.level = Stage.NEW.n; p.opened = emptySet(); shot(day(), "ar_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "ar_level_more", 3f)
+        p.level = Stage.ON_TIME.n; shot(day(), "ar_level2_day", 1.4f)
+        p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(day(), "ar_level3_day", 2.2f)
     }
 
     @Test fun farsi() {
         App.app.speak(Lang.FA)
         old(); val a = main(); shot(a, "fa_level_pick", 1.4f); a.press(com.samisalah.zawiya.core.t("Keep going")); shot(a, "fa_level_picked"); p.hadBefore = false
-        p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "fa_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "fa_level_more", 3f)
-        p.level = Stage.ON_TIME.n; shot(main(), "fa_level2_day", 1.4f)
-        p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(main(), "fa_level3_day", 2.2f)
+        p.level = Stage.NEW.n; p.opened = emptySet(); shot(day(), "fa_level1_day", 1.8f); shot(main(MainActivity.DAY, "more"), "fa_level_more", 3f)
+        p.level = Stage.ON_TIME.n; shot(day(), "fa_level2_day", 1.4f)
+        p.restore(emptyMap(), listOf("minimums")); p.level = Stage.SUNNAH.n; shot(day(), "fa_level3_day", 2.2f)
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun largeTextOnASmallPhone() {
         old(); shot(main(), "big_level_pick", 2.6f)
-        p.level = Stage.NEW.n; p.opened = emptySet(); shot(main(), "big_level1_day", 3f); shot(main(MainActivity.ZAWIYA), "big_level1_zawiya", 3f)
+        p.level = Stage.NEW.n; p.opened = emptySet(); shot(day(), "big_level1_day", 3f); shot(main(MainActivity.ZAWIYA), "big_level1_zawiya", 3f)
     }
 }

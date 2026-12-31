@@ -9,6 +9,7 @@ import com.samisalah.zawiya.core.Band
 import com.samisalah.zawiya.core.Change
 import com.samisalah.zawiya.core.Closes
 import com.samisalah.zawiya.core.DayShape
+import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Rec
 import com.samisalah.zawiya.core.Slot
@@ -292,7 +293,7 @@ internal class LevelPage(private val a: MainActivity) {
             "closed", "strict", "stand", "lights", "makeups", "calendars", "semester", "ask", "habits", "quran", "hearts", "library", "khutbah", "adhkar", "dhikr", "duas", "nights", "learned", "qibla" -> id
             else -> null
         }
-        if (room != null) open(room) else if (id == "report") go(MainActivity.PHONE) else { draw(true); s.say(t("{0} is in view now.", Levels.get(id)?.name ?: "")) }
+        if (room != null) open(room) else if (id == "report") goDoor(Door.PHONE) else { draw(true); s.say(t("{0} is in view now.", Levels.get(id)?.name ?: "")) }
     }
 
     // ---- one suggestion ----

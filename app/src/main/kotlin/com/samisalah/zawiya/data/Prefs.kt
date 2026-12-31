@@ -475,6 +475,10 @@ class Prefs(ctx: Context) {
     /** "sun" goes by the sun, dark from Maghrib to sunrise. "light" and "dark" stay as they are. */
     var look: String get() = p.getString("look", "sun") ?: "sun"; set(v) = p.edit().putString("look", v).apply()
 
+    // the first screen. It goes in a copy
+    /** They’ve opened the travel note on this trip. Cleared once they’re home. */
+    var travelSeen: Boolean get() = flag("travelSeen", false); set(v) = set("travelSeen", v)
+
     companion object {
         private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom", "reciteHave", "reciteTried", "recitePlayed", "reciteSaid")
         val FEEDS = setOf(

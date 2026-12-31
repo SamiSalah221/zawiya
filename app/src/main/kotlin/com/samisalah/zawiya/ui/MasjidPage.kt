@@ -198,14 +198,16 @@ internal class MasjidPage(private val a: MainActivity) {
     }
 }
 
+/** The visit the card is about, while there is something to say about it. */
+internal fun visitShown(now: Long = App.now()): Arrive.Visit? = AtMasjid.visit?.takeIf { v -> v.on(now) || (v.left != 0L && now - v.left in 0..10 * MIN && v.came && Levelled.duas) }
+
 /**
  * The masjid he's at: how long until iqamah, the dua, and whether the phone is quiet. Null when he isn't at one. The closed phone shows it too, and [gate]
  * is what it's asking there, so he can say he's here for that prayer with one tap.
  */
 internal fun Context.masjidCard(ink: Ink, gate: Gate? = null, done: () -> Unit): View? {
-    val now = App.now(); val v = AtMasjid.visit ?: return null; val p = App.prefs
+    val now = App.now(); val v = visitShown(now) ?: return null; val p = App.prefs
     val out = v.left != 0L && now - v.left in 0..10 * MIN
-    if (!v.on(now) && !(out && v.came && Levelled.duas)) return null
     val x = AtMasjid.slot(v); val name = x?.label ?: ""
     fun LinearLayout.leaving() { put(label("On your way out", 17f, ink.text, MEDIUM)); put(col { AtMasjid.goingOut.let { saying(Saying(it.ar, it.en, it.cite), ink) } }, 8) }
     return card(ink) {

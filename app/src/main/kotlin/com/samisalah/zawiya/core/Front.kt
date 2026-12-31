@@ -5,7 +5,7 @@ data class Front(val first: Front.Thing?, val more: List<Front.Thing>, val end: 
     /** Strongest first. */
     enum class Kind { WARNING, PRAYER, DAY, DUE, TODO }
 
-    /** Why something is wrong, the lock first. */
+    /** Why something is wrong, the lock first. A warning with none of these comes after them. */
     enum class Warning { LOCK_OFF, PERMISSION, ADHAN }
 
     /**
@@ -30,7 +30,7 @@ data class Front(val first: Front.Thing?, val more: List<Front.Thing>, val end: 
                 // the lock and the adhan are about prayer whoever made the card
                 .filterNot { now.rest && (it.prayer || it.kind == Kind.PRAYER || it.warning == Warning.LOCK_OFF || it.warning == Warning.ADHAN) }
                 .filter { now.level != 1 || it.kind == Kind.WARNING || it.kind == Kind.PRAYER || it.learning }
-                .sortedWith(compareBy<Thing>({ it.kind }, { it.warning?.ordinal ?: 0 }, { it.at }))
+                .sortedWith(compareBy<Thing>({ it.kind }, { if (it.kind == Kind.WARNING) it.warning?.ordinal ?: Warning.entries.size else 0 }, { it.at }))
             val warnings = may.filter { it.kind == Kind.WARNING }
             var rest = may.filter { it.kind != Kind.WARNING }
             // Travel not yet opened leads everything but a warning and a prayer that is due. Once opened it waits at the back.

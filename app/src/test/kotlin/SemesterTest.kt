@@ -1,6 +1,7 @@
 import android.content.Intent
 import android.net.Uri
 import android.widget.EditText
+import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Semester
@@ -72,9 +73,9 @@ class SemesterTest : Phone() {
     }
 
     @Test fun aNewTermIsOfferedOnce() {
-        val a = main(); assertFalse(a.shows("A new term is on your calendar")); spring()
+        val a = day(); assertFalse(a.shows("A new term is on your calendar")); spring()
         for (i in 0 until 100) { a.draw(); settle(); if (a.shows("A new term is on your calendar")) break; Thread.sleep(30) }
-        assertTrue(a.shows("A new term is on your calendar")); shot(a, "semester_9_offer"); a.press("Check: A new term"); a.wait("4 classes"); a.go(MainActivity.DAY); assertFalse("once is enough", a.shows("A new term is on your calendar"))
+        assertTrue(a.shows("A new term is on your calendar")); shot(a, "semester_9_offer"); a.press("Check: A new term"); a.wait("4 classes"); a.goDoor(Door.DAY); assertFalse("once is enough", a.shows("A new term is on your calendar"))
         App.prefs.semesterOffer = "2026-12-24"; a.draw(); assertFalse("and it goes away by itself", a.shows("A new term is on your calendar"))
     }
 

@@ -20,7 +20,7 @@ import android.widget.ScrollView
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.R
 
-/** Panels that slide up from the bottom, and the short messages that sit above the bar. */
+/** Panels that slide up from the bottom, and the short messages near the bottom of the screen. */
 class Sheets(private val a: Activity, private val root: FrameLayout) {
     private var open: View? = null
     private var note: View? = null
@@ -80,7 +80,7 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         put(a.button("Close", Night, false) { close() }, 14)
     }
 
-    /** One line above the bar, gone after a few seconds, with something to tap if he wants to change it. */
+    /** One line above the box at the bottom, gone after a few seconds, with something to tap if he wants to change it. */
     fun say(text: String, act: String? = null, f: (() -> Unit)? = null) {
         hush()
         val v = a.row {
@@ -92,62 +92,10 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
             if (act != null) put(a.label(act, 15f, go, BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
-        root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + a.dp(100)) }); note = v
+        root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + a.dp(90)) }); note = v
         main.postDelayed({ if (note === v) hush() }, if (act == null) 4000L else 8000L)
     }
     fun hush() { note?.let { root.removeView(it) }; note = null }
-}
-
-/** The bar at the bottom: two places, a doorway for adding, two places. */
-@SuppressLint("ViewConstructor")
-class BottomBar(private val a: Activity, private val places: List<Triple<String, String, Int>>, private val go: (String) -> Unit, private val add: () -> Unit) : FrameLayout(a) {
-    private val cells = HashMap<String, Pair<android.widget.ImageView, android.widget.TextView>>()
-    private val row = a.row { gravity = Gravity.TOP }
-    private val gap = View(a)
-    private val line = View(a)
-    private val door: View = PlusDoor(a)
-
-    /** A place or the doorway that has nothing behind it for this person steps out of the way. */
-    fun only(without: Set<String>, plus: Boolean) {
-        cells.forEach { (id, v) -> (v.second.parent as View).visibility = if (id in without) View.GONE else View.VISIBLE }
-        gap.visibility = if (plus) View.VISIBLE else View.GONE; door.visibility = gap.visibility
-    }
-
-    init {
-        clipChildren = false; clipToPadding = false
-        addView(line, LayoutParams(FILL, a.dp(1)).apply { topMargin = a.dp(22) })
-        addView(row.apply { setBackgroundColor(Color.TRANSPARENT) }, LayoutParams(FILL, a.dp(64)).apply { topMargin = a.dp(24) })
-        places.forEachIndexed { i, (id, name, icon) ->
-            if (i == 2) row.put(gap, 0, 0, FILL, 1f)
-            val im = a.icon(icon, Night.soft) as android.widget.ImageView
-            val tx = a.label(name, 12.5f, Night.soft) { gravity = Gravity.CENTER; snug() }
-            cells[id] = im to tx
-            row.put(a.col { gravity = Gravity.CENTER; put(im, 0, a.dp(24), a.dp(24)); put(tx, 3); isClickable = true; isFocusable = true; contentDescription = t(name); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); go(id) } }, 0, 0, FILL, 1f)
-        }
-        addView(door.apply { isClickable = true; isFocusable = true; contentDescription = t("Add"); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL).apply { topMargin = a.dp(4) })
-    }
-
-    /** Takes the page’s colors again. */
-    fun paint() { line.setBackgroundColor(Night.line); door.invalidate(); invalidate() }
-
-    override fun dispatchDraw(g: Canvas) { p.color = Night.bg; g.drawRect(0f, a.dp(22).toFloat(), width.toFloat(), height.toFloat(), p); super.dispatchDraw(g) }
-    private val p = Paint()
-
-    fun mark(id: String) = cells.forEach { (k, v) ->
-        val on = k == id; val c = if (on) Night.gold else Night.soft
-        v.first.imageTintList = android.content.res.ColorStateList.valueOf(c); v.second.setTextColor(c); v.second.typeface = if (on) BOLD else TEXT; (v.second.parent as View).isSelected = on
-    }
-
-    /** A doorway to add something. */
-    private class PlusDoor(c: Context) : View(c) {
-        private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
-        override fun onDraw(g: Canvas) {
-            val w = width.toFloat(); val h = height.toFloat()
-            val dp = context.dp(1).toFloat(); Niche.door(g, p, path, w / 2, h, w, h, 6.5f * dp, 9 * dp, 0xFFE9B04A.toInt(), 0xFFB67A22.toInt(), Night.accent, dp)
-            p.style = Paint.Style.STROKE; p.color = Night.onAccent; p.strokeWidth = context.dp(2.4f).toFloat(); p.strokeCap = Paint.Cap.ROUND; val k = w * .16f; val y = h * .64f
-            g.drawLine(w / 2 - k, y, w / 2 + k, y, p); g.drawLine(w / 2, y - k, w / 2, y + k, p)
-        }
-    }
 }
 
 /** The way into Zawiya: striped doorways, like the ones on buildings from Salah ad-Din's time. Each one is a room. */

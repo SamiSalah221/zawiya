@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.HOUR
 import com.samisalah.zawiya.core.Learn
@@ -103,7 +104,7 @@ internal class AppsPage(private val a: MainActivity) {
 
     fun room(name: String): Boolean {
         if (semester.room(name)) return true
-        when (name) { "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); "reading" -> ReadingPage(a).draw(); "iqamah" -> iqamah.draw(); "adhan" -> adhan(); "at-masjid" -> a.masjidPage.room(); else -> return false }
+        when (name) { "apps" -> { a.wayOut(); draw() }; "setup" -> setup(); "calendars" -> calendars(); "masjid" -> masjid(); "day" -> day(); "ask" -> ask(); "extras" -> extras(); "closed" -> closed(); "strict" -> strict(); "learned" -> learned(); "data" -> data(); "lights" -> lights(); "updates" -> updates(); "times" -> times(); "suggest" -> more.suggest(); "about" -> more.about(); "language" -> more.language(); "closes" -> closes.draw(); "try" -> TryPage(a).draw(); "reading" -> ReadingPage(a).draw(); "iqamah" -> iqamah.draw(); "adhan" -> adhan(); "at-masjid" -> a.masjidPage.room(); else -> return false }
         return true
     }
 
@@ -144,7 +145,7 @@ internal class AppsPage(private val a: MainActivity) {
     private fun setup(): Unit = with(a) {
         val all = todo(); head("Set up", if (all.isEmpty()) "All done." else if (all.any { it.must }) "The first ones make the lock work. The rest make it yours." else "None of these are needed. They make it yours.")
         all.forEachIndexed { i, t -> page.put(button(t.title, ink, i == 0, t.sub, t.tap), if (i == 0) 22 else 12) }
-        if (all.isEmpty()) page.put(button("Back to my day", ink, true) { go(MainActivity.DAY) }, 22)
+        if (all.isEmpty()) page.put(button("Back to my day", ink, true) { goDoor(Door.DAY) }, 22)
         page.put(link("Test the adhan and the lock", ink) { open("try") }, 14, WRAP)
     }
 

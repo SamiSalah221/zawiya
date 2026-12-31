@@ -192,7 +192,7 @@ internal class SetupPage(private val a: MainActivity) {
     private fun remove() {
         val v = root ?: return
         a.frame.removeView(v); root = null; scroller = null; drawn = null
-        a.scroll.visibility = View.VISIBLE; a.bar.visibility = View.VISIBLE
+        a.scroll.visibility = View.VISIBLE
     }
 
     /** Draws the step they're on. False when there's no setup to show, and the rest of the app draws as usual. */
@@ -221,8 +221,8 @@ internal class SetupPage(private val a: MainActivity) {
             put(scroll, 0, FILL, 0, 1f)
             if (!short) put(actions)
         }
-        a.scroll.visibility = View.GONE; a.bar.visibility = View.GONE
-        a.frame.addView(all, a.frame.indexOfChild(a.bar) + 1, FrameLayout.LayoutParams(FILL, FILL))
+        a.scroll.visibility = View.GONE
+        a.frame.addView(all, a.frame.indexOfChild(a.scroll) + 1, FrameLayout.LayoutParams(FILL, FILL))
         margins(all); root = all; scroller = scroll; drawn = s
 
         screen(s, content, actions)

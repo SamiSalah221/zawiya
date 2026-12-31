@@ -51,7 +51,7 @@ class LockTest : Phone() {
         assertNull("not prayed, not missed", rec("asr")?.how); assertNull(rec("asr")?.doneAt)
         assertEquals("Iqamah at 4:00 PM.", said()["Asr is still waiting"]); assertEquals("a quiet one", NotificationManager.IMPORTANCE_LOW, real.getNotificationChannel("waiting").importance)
         for (x in listOf("15:23", "15:40", "16:30", "17:20")) { at("2026-12-29T$x"); assertNull("it doesn't close again at $x", Engine.lock()) }
-        val a = main(); a.press("Asr"); a.press("I prayed it at home"); assertEquals("home", rec("asr")?.how); assertFalse("logging it clears the note", "Asr is still waiting" in said())
+        val a = day(); a.press("Asr"); a.press("I prayed it at home"); assertEquals("home", rec("asr")?.how); assertFalse("logging it clears the note", "Asr is still waiting" in said())
         at("2026-12-29T17:30"); assertNotNull("the next prayer is a new one", Engine.lock())
     }
 
@@ -159,12 +159,12 @@ class LockTest : Phone() {
     @Test fun lateAdhans() {
         Beat.run(App.app); at("2026-12-29T15:18"); Beat.run(App.app); assertEquals("This came 7 minutes late. Asr came in at 3:11 PM. Iqamah at 4:00 PM.", said()["Asr"]); assertEquals(7, Calls.log().single().late)
         pray("2026-12-29/asr"); at("2026-12-29T17:45"); Beat.run(App.app); assertNull("too late to send", said()["Maghrib"]); assertNull(Calls.log().last().sent)
-        val a = main(); assertTrue(a.shows("The adhan for Maghrib didn’t come")); shot(a, "99_late"); a.press("Look: The adhan for Maghrib didn’t come"); shot(a, "99_late_log", 1.4f); assertTrue(a.shows("7 minutes late")); assertTrue(a.shows("Didn’t come"))
-        assertFalse("once he's looked it's gone", main().shows("The adhan for")); at("2026-12-29T18:43"); Beat.run(App.app); assertEquals("on time says nothing more", "Iqamah at 7:00 PM.", said()["Isha"]); assertEquals(0, Calls.log().last().late)
+        val a = day(); assertTrue(a.shows("The adhan for Maghrib didn’t come")); shot(a, "99_late"); a.press("Look: The adhan for Maghrib didn’t come"); shot(a, "99_late_log", 1.4f); assertTrue(a.shows("7 minutes late")); assertTrue(a.shows("Didn’t come"))
+        assertFalse("once he's looked it's gone", day().shows("The adhan for")); at("2026-12-29T18:43"); Beat.run(App.app); assertEquals("on time says nothing more", "Iqamah at 7:00 PM.", said()["Isha"]); assertEquals(0, Calls.log().last().late)
     }
 
     @Test fun nothingIsLateWhenItWasOff() {
-        App.prefs.adhanOn = false; Beat.run(App.app); at("2026-12-29T15:40"); Beat.run(App.app); App.prefs.adhanOn = true; at("2026-12-29T16:00"); Beat.run(App.app); assertEquals(0, Calls.log().size); assertFalse(main().shows("The adhan for"))
+        App.prefs.adhanOn = false; Beat.run(App.app); at("2026-12-29T15:40"); Beat.run(App.app); App.prefs.adhanOn = true; at("2026-12-29T16:00"); Beat.run(App.app); assertEquals(0, Calls.log().size); assertFalse(day().shows("The adhan for"))
     }
 
     // ---- the lock went off ----

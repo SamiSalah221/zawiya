@@ -9101,3 +9101,105 @@ A person turns their head to the right, then to the left
 
 A person standing still
 شخص قائم ساكن
+
+All five, and your masjid’s iqamah
+الصلوات الخمس، وإقامة مسجدك
+
+Add one, or change your main one
+أضف مسجدًا، أو غيّر مسجدك الأساسي
+
+Every motion and what to say
+كل حركة وما يقال فيها
+
+Fix how one was logged
+صحّح كيف سُجّلت صلاة
+
+Shorter prayers when you’re far from home
+صلاة أقصر حين تكون بعيدًا عن بيتك
+
+A few minutes, then bed
+دقائق قليلة، ثم النوم
+
+Your place, and how many pages today
+موضعك، وكم صفحة اليوم
+
+Today’s tasks
+مهام اليوم
+
+Fit around prayer
+تتّسع لها أوقات ما بين الصلوات
+
+What you kept, day by day
+ما حافظت عليه، يومًا بيوم
+
+Closes adult sites. Turning it off takes a while
+يحجب المواقع الإباحية. وإيقافه يأخذ وقتًا
+
+Where today went
+أين ذهب يومك
+
+Keeps you from switching Zawiya off
+يمنعك من إيقاف زاوية
+
+How to open a closed phone
+كيف تفتح هاتفًا مقفلًا
+
+A quiet word before you need to leave
+تنبيه هادئ قبل أن يحين وقت خروجك
+
+English, Arabic, Turkish, Spanish, Urdu, Farsi
+الإنجليزية، العربية، التركية، الإسبانية، الأردية، الفارسية
+
+New, the five, with sunnah, or the full day
+جديد، أو الخمس، أو مع السنن، أو اليوم كله
+
+The method, and a later Asr
+طريقة الحساب، وتأخير العصر
+
+A newer version, and putting it in
+إصدار أحدث، وتثبيته
+
+Add “{0}” as a task
+أضف «{0}» إلى المهام
+
+Rest, or read a little
+استرح، أو اقرأ قليلًا
+
+Nothing until {0}
+لا شيء حتى {0}
+
+Sleep well
+نومًا هنيئًا
+
+My day
+يومي
+
+Pray
+الصلاة
+
+My phone
+هاتفي
+
+Find or add
+ابحث أو أضف
+
+Not in view at your level
+ليست ظاهرة في مستواك
+
+Your phone is quiet
+هاتفك صامت
+
+Break your fast at {0}
+أفطر في {0}
+
+at {0}, iqamah {1}
+في {0}، والإقامة {1}
+
+Just the first one
+الأول فقط
+
+And 1 more
+وواحد آخر
+
+Settings
+الإعدادات

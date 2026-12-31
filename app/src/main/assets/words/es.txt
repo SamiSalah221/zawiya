@@ -10050,3 +10050,105 @@ Una persona gira la cabeza a la derecha y luego a la izquierda
 
 A person standing still
 Una persona de pie, quieta
+
+All five, and your masjid’s iqamah
+Las cinco, y la iqamah de tu mezquita
+
+Add one, or change your main one
+Añade una o cambia tu mezquita principal
+
+Every motion and what to say
+Cada movimiento y qué decir
+
+Fix how one was logged
+Corrige cómo se anotó una
+
+Shorter prayers when you’re far from home
+Oraciones más cortas cuando estás lejos de casa
+
+A few minutes, then bed
+Unos minutos y a la cama
+
+Your place, and how many pages today
+Dónde vas y cuántas páginas hoy
+
+Today’s tasks
+Las tareas de hoy
+
+Fit around prayer
+Encajan entre las oraciones
+
+What you kept, day by day
+Lo que has mantenido, día a día
+
+Closes adult sites. Turning it off takes a while
+Bloquea sitios para adultos. Quitarlo lleva un rato
+
+Where today went
+En qué se fue el día
+
+Keeps you from switching Zawiya off
+Impide que apagues Zawiya
+
+How to open a closed phone
+Cómo abrir un teléfono cerrado
+
+A quiet word before you need to leave
+Un aviso suave antes de que tengas que salir
+
+English, Arabic, Turkish, Spanish, Urdu, Farsi
+Inglés, árabe, turco, español, urdu, persa
+
+New, the five, with sunnah, or the full day
+Nuevo, las cinco, con la sunnah o el día entero
+
+The method, and a later Asr
+El método, y un Asr más tarde
+
+A newer version, and putting it in
+Una versión nueva, e instalarla
+
+Add “{0}” as a task
+Añadir “{0}” como tarea
+
+Rest, or read a little
+Descansa, o lee un poco
+
+Nothing until {0}
+Nada hasta {0}
+
+Sleep well
+Que descanses
+
+My day
+Mi día
+
+Pray
+Rezar
+
+My phone
+Mi teléfono
+
+Find or add
+Buscar o añadir
+
+Not in view at your level
+No está a la vista en tu nivel
+
+Your phone is quiet
+Tu teléfono está en silencio
+
+Break your fast at {0}
+Rompe el ayuno a las {0}
+
+at {0}, iqamah {1}
+a las {0}, iqamah {1}
+
+Just the first one
+Solo la primera
+
+And 1 more
+Y 1 más
+
+Settings
+Ajustes

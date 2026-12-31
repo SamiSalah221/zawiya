@@ -10047,3 +10047,105 @@ Biri başını önce sağa, sonra sola çeviriyor
 
 A person standing still
 Kıpırdamadan ayakta duran biri
+
+All five, and your masjid’s iqamah
+Beş vakit ve mescidinin kamet saatleri
+
+Add one, or change your main one
+Bir tane ekle ya da ana mescidini değiştir
+
+Every motion and what to say
+Her hareket ve ne okunacağı
+
+Fix how one was logged
+Nasıl kaydedildiğini düzelt
+
+Shorter prayers when you’re far from home
+Evden uzaktayken daha kısa namazlar
+
+A few minutes, then bed
+Birkaç dakika, sonra uyku
+
+Your place, and how many pages today
+Kaldığın yer ve bugün kaç sayfa
+
+Today’s tasks
+Bugünün görevleri
+
+Fit around prayer
+Namazların arasına sığdır
+
+What you kept, day by day
+Neleri sürdürdün, gün gün
+
+Closes adult sites. Turning it off takes a while
+Yetişkin sitelerini kapatır. Kapatmak zaman alır
+
+Where today went
+Bugün nereye gitti
+
+Keeps you from switching Zawiya off
+Zawiya’yı kapatmanı engeller
+
+How to open a closed phone
+Kapalı telefon nasıl açılır
+
+A quiet word before you need to leave
+Çıkman gerekmeden önce sessiz bir hatırlatma
+
+English, Arabic, Turkish, Spanish, Urdu, Farsi
+İngilizce, Arapça, Türkçe, İspanyolca, Urduca, Farsça
+
+New, the five, with sunnah, or the full day
+Yeni, beş vakit, sünnetlerle ya da tam gün
+
+The method, and a later Asr
+Hesaplama yöntemi ve geç ikindi
+
+A newer version, and putting it in
+Yeni bir sürüm ve kurulumu
+
+Add “{0}” as a task
+“{0}” görevini ekle
+
+Rest, or read a little
+Dinlen ya da biraz oku
+
+Nothing until {0}
+{0} vaktine kadar bir şey yok
+
+Sleep well
+İyi uykular
+
+My day
+Günüm
+
+Pray
+Namaz
+
+My phone
+Telefonum
+
+Find or add
+Bul ya da ekle
+
+Not in view at your level
+Seviyende görünmüyor
+
+Your phone is quiet
+Telefonun sessizde
+
+Break your fast at {0}
+Orucunu {0} saatinde aç
+
+at {0}, iqamah {1}
+{0}, kamet {1}
+
+Just the first one
+Yalnız ilki
+
+And 1 more
+Ve 1 tane daha
+
+Settings
+Ayarlar

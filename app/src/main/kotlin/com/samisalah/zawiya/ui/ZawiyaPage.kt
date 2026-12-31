@@ -190,7 +190,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
                     setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); if (Engine.readPages(n)) s.say("You finished the Quran. Alhamdulillah. Back to page 1.") else if (n > 0 && read < goal && read + n >= goal) s.say("That’s today’s pages."); draw(true) }
                 }, if (i == 0) 0 else 7, 0, WRAP, 1f) }
             }, 12)
-            put(button(t("Open {0}", Apps.mine(this@with, Apps.Tool.QURAN)?.let { x -> appName(this@with, x) } ?: "your Quran app"), ink, true) { val i = Apps.intent(this@with, Apps.Tool.QURAN); if (i == null) { go(MainActivity.APPS); s.say("Say which app is your Quran first.") } else startActivity(i) }, 14)
+            put(button(t("Open {0}", Apps.mine(this@with, Apps.Tool.QURAN)?.let { x -> appName(this@with, x) } ?: "your Quran app"), ink, true) { val i = Apps.intent(this@with, Apps.Tool.QURAN); if (i == null) { open("apps"); s.say("Say which app is your Quran first.") } else startActivity(i) }, 14)
         }, 22)
         page.put(item("Change my place", "Page, surah and ayah", ink, DoorIcon(this, R.drawable.ic_pen, c(1), INK, 44)) { place() }, 14)
         page.put(item("Finish by a date", p.quran("by").let { x -> if (x.isEmpty()) t("Or keep {0} a day", Reports.plural(goal, "page")) else Say.full(LocalDate.parse(x)) }, ink, DoorIcon(this, R.drawable.ic_calendar, c(4), INK, 44)) { finishBy() }, 2)

@@ -10070,3 +10070,105 @@ A person turns their head to the right, then to the left
 
 A person standing still
 کسی که آرام ایستاده
+
+All five, and your masjid’s iqamah
+هر پنج نماز، و اقامه‌ی مسجدت
+
+Add one, or change your main one
+یکی اضافه کن، یا مسجد اصلی‌ات را عوض کن
+
+Every motion and what to say
+هر حرکت و آنچه باید بگویی
+
+Fix how one was logged
+درست کن که نماز چطور ثبت شده
+
+Shorter prayers when you’re far from home
+نماز کوتاه‌تر وقتی از خانه دوری
+
+A few minutes, then bed
+چند دقیقه، بعد خواب
+
+Your place, and how many pages today
+جایی که هستی، و امروز چند صفحه
+
+Today’s tasks
+کارهای امروز
+
+Fit around prayer
+لابه‌لای نمازها جا می‌گیرند
+
+What you kept, day by day
+آنچه نگه داشتی، روز به روز
+
+Closes adult sites. Turning it off takes a while
+سایت‌های بزرگسالان را می‌بندد. برداشتنش زمان می‌برد
+
+Where today went
+امروز کجا رفت
+
+Keeps you from switching Zawiya off
+نمی‌گذارد زاویه را خاموش کنی
+
+How to open a closed phone
+چطور گوشی قفل‌شده را باز کنی
+
+A quiet word before you need to leave
+یک یادآوری آرام پیش از وقت رفتن
+
+English, Arabic, Turkish, Spanish, Urdu, Farsi
+انگلیسی، عربی، ترکی، اسپانیایی، اردو، فارسی
+
+New, the five, with sunnah, or the full day
+تازه‌وارد، پنج نماز، با سنت‌ها، یا کل روز
+
+The method, and a later Asr
+روش محاسبه، و عصرِ دیرتر
+
+A newer version, and putting it in
+نسخه‌ی تازه‌تر، و نصبش
+
+Add “{0}” as a task
+«{0}» را به کارها اضافه کن
+
+Rest, or read a little
+استراحت کن، یا کمی بخوان
+
+Nothing until {0}
+تا {0} چیزی نیست
+
+Sleep well
+خوب بخوابی
+
+My day
+روز من
+
+Pray
+نماز
+
+My phone
+گوشی من
+
+Find or add
+پیدا کن یا اضافه کن
+
+Not in view at your level
+در سطح تو دیده نمی‌شود
+
+Your phone is quiet
+گوشی‌ات بی‌صداست
+
+Break your fast at {0}
+ساعت {0} افطار کن
+
+at {0}, iqamah {1}
+ساعت {0}، اقامه {1}
+
+Just the first one
+فقط اولی
+
+And 1 more
+و 1 تای دیگر
+
+Settings
+تنظیمات

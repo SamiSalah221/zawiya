@@ -36,6 +36,7 @@ import com.samisalah.zawiya.guard.Lock
 import com.samisalah.zawiya.guard.Updates
 import com.samisalah.zawiya.ui.AskActivity
 import com.samisalah.zawiya.ui.LockView
+import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.NextWidget
 import com.samisalah.zawiya.ui.Qibla
@@ -120,4 +121,6 @@ abstract class Phone {
     protected fun shot(a: Activity, name: String, tall: Float = 1f) = save(a.window.decorView, name, tall)
     protected fun main(tab: String = MainActivity.DAY, room: String? = null): MainActivity =
         Robolectric.buildActivity(MainActivity::class.java, Intent(RuntimeEnvironment.getApplication(), MainActivity::class.java).putExtra("tab", tab)).setup().get().also { if (room != null) it.open(room); settle() }
+    /** The day page, the way a person gets there: the first screen, then the My day door. */
+    protected fun day(): MainActivity = main().also { it.goDoor(Door.DAY); settle() }
 }

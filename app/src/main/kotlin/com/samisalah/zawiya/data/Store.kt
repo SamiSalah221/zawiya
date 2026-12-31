@@ -210,6 +210,7 @@ class Store(ctx: Context) : SQLiteOpenHelper(ctx, "zawiya.db", null, 3) {
         writableDatabase.insert("added", null, ContentValues().apply { put("day", day); put("item", item); put("title", title); put("s", s); put("e", e) })
     }
     fun finishAdded(id: Long) { writableDatabase.update("added", ContentValues().apply { put("done", 1) }, "id = ?", arrayOf(id.toString())) }
+    fun unfinishAdded(id: Long) { writableDatabase.update("added", ContentValues().apply { put("done", 0) }, "id = ?", arrayOf(id.toString())) }
 
     fun closed(day: String): Set<String> = list("SELECT item FROM closed WHERE day = ?", day) { it.getString(0) }.toSet()
     fun close(day: String, item: String) {

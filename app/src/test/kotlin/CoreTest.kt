@@ -395,6 +395,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     doorsRules(File(args[0]).absoluteFile.parentFile.parentFile.parentFile)
     findRules(File(args[0]).absoluteFile.parentFile.parentFile)
     frontRules()
+    homeRules()
     colorRules()
     motionRules()
 

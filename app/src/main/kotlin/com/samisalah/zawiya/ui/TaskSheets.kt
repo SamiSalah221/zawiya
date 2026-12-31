@@ -25,20 +25,20 @@ internal class TaskSheets(private val a: MainActivity) {
     private val ink: Ink get() = Night
     private fun c(i: Int) = POINTS[i].second
 
-    /** The doorway in the middle of the bar. */
+    /** The plus at the top of the day. */
     fun add() = s.list("Add", rows = listOf(
         Sheets.Row("Something to do", "Goes in the first space that fits", R.drawable.ic_check, c(3)) { edit(null) },
         Sheets.Row("Somewhere to be", "The gym, a visit. The phone can stay closed until you’re there", R.drawable.ic_maps, c(4)) { a.places.lockIn(null) },
         Sheets.Row("Work on one thing now", "Closes the phone while you do it", R.drawable.ic_focus, c(5)) { firstFocus { focus() } },
-        Sheets.Row("Quran pages", pages(), R.drawable.ic_quran, c(1)) { a.go(MainActivity.ZAWIYA); a.open("quran") },
-        Sheets.Row("A daily habit", "Small and steady", R.drawable.ic_adhkar, c(0)) { a.go(MainActivity.ZAWIYA); a.open("habits") },
+        Sheets.Row("Quran pages", pages(), R.drawable.ic_quran, c(1)) { a.open("quran") },
+        Sheets.Row("A daily habit", "Small and steady", R.drawable.ic_adhkar, c(0)) { a.open("habits") },
         Sheets.Row("Someone to make dua for", "They come up between the adhan and the iqamah", R.drawable.ic_heart, c(2)) { a.duas.edit(null) },
         Sheets.Row("Something from outside", "A calendar, or a list of tasks", R.drawable.ic_calendar, c(6)) { outside() }))
 
     private fun pages() = Engine.pagesToday().let { (n, g) -> if (n >= g) "Today’s are done" else t("{0} left today", Reports.plural(g - n, "page")) }
 
     private fun outside() = s.list("Bring something in", rows = listOf(
-        Sheets.Row("A calendar", "Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid", R.drawable.ic_calendar, c(6)) { a.go(MainActivity.DAY); a.open("calendars") },
+        Sheets.Row("A calendar", "Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid", R.drawable.ic_calendar, c(6)) { a.open("calendars") },
         Sheets.Row(if (App.prefs.unloadAt == 0L) "A list of tasks" else "Tasks from Unload", if (App.prefs.unloadAt == 0L) "Paste it, one on each line" else t("Last on {0}", Say.short(Engine.date(App.prefs.unloadAt))), R.drawable.ic_pen, c(5)) { a.fromUnload() }))
 
     // ---- a task ----

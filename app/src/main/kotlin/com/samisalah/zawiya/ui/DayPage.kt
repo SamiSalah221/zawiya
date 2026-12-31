@@ -52,9 +52,10 @@ internal class DayPage(private val a: MainActivity) {
     private lateinit var d: LocalDate
     private var live = false
     private var now = 0L
-    private lateinit var shape: DayShape
-    private lateinit var plan: DayPlan
-    private lateinit var kept: Map<String, String>
+    /** The day last read by look(). Nothing below may be asked before it. */
+    internal lateinit var shape: DayShape; private set
+    internal lateinit var plan: DayPlan; private set
+    internal lateinit var kept: Map<String, String>; private set
 
     private class Look(val bg: Int, val tile: Int, val fg: Int, val line: Int) { val soft = mix(fg, bg, .18f) }
     private val looks = mapOf(
@@ -87,7 +88,7 @@ internal class DayPage(private val a: MainActivity) {
     }
 
     /** Before Zawiya knows where this is, any prayer time would be wrong, so it asks first and shows none. */
-    private fun welcome(): Unit = with(a) {
+    fun welcome(): Unit = with(a) {
         page.put(col {
             pad(dp(22), dp(26), dp(22), dp(10))
             put(KhattView(a, "zawiya", Night.gold, 84, 220), 0, WRAP)
@@ -143,22 +144,28 @@ internal class DayPage(private val a: MainActivity) {
         })
     }
 
-    fun notices(today: LocalDate) {
-        var n = 0
-        if (Engine.resting) { n++; notice(R.drawable.ic_moon, POINTS[6].second, "Not praying these days", "Nothing closes for prayer, and nothing is owed", "I’m praying again") { Engine.setRest(false); a.draw(true) } }
+    /** One thing that wants him, and what its button does. [id] says which it is to the first screen. */
+    class Notice(val id: String, val icon: Int, val color: Int, val title: String, val sub: String, val act: String, val tap: () -> Unit)
+
+    /** Everything to mention at the top of the day. With [capped], what can wait is left out once three are up. */
+    fun warnings(today: LocalDate, capped: Boolean): List<Notice> = buildList {
+        fun room() = !capped || size < 3
+        if (Engine.resting) add(Notice("rest", R.drawable.ic_moon, POINTS[6].second, "Not praying these days", "Nothing closes for prayer, and nothing is owed", "I’m praying again") { Engine.setRest(false); a.draw(true) })
         val todo = a.todo()
-        if (todo.isNotEmpty()) { n++; notice(R.drawable.ic_gear, Night.accent, if (todo.any { it.must }) "Finish setting up" else "Make it yours", t("{0} left", Reports.plural(todo.size, "thing")), "Open") { a.open("setup") } }
-        if (App.prefs.shows("semester") && Semesters.offer(a, today)) { n++; notice(R.drawable.ic_calendar, POINTS[3].second, "A new term is on your calendar", "See where its classes meet the prayers", "Check") { a.open("semester") } }
-        if (Engine.travelling) { n++; notice(R.drawable.ic_plane, POINTS[1].second, "You’re travelling", "Four rakat become two, and you can join prayers", "How") { travel() } }
-        Engine.risk(d)?.let { r -> n++; notice(R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) } }
-        if (n < 3 && plan.move.isNotEmpty()) { n++; val over = plan.dueMin - plan.freeMin; notice(R.drawable.ic_calendar, POINTS[4].second, t("Today is over by {0}", Reports.dur(over * 60)), t("Moving {0} makes it fit", plan.move.joinToString(t(" and ")) { it.title }), "Move") {
-            val was = plan.move; was.forEach { App.store.putTask(it.copy(due = today.plusDays(1))) }; a.draw(true); s.say("Moved to tomorrow.", "Undo") { was.forEach(App.store::putTask); a.draw(true) } } }
-        if (n < 3) Calls.notice(now)?.let { c -> n++; notice(R.drawable.ic_clock, POINTS[4].second, if (c.sent == null) t("The adhan for {0} didn’t come", c.label) else t("The adhan for {0} came {1} late", c.label, Reports.plural(c.late, "minute")), "See what’s holding it back", "Look") { Calls.seen(); a.open("try") } }
+        if (todo.isNotEmpty()) add(Notice("setup", R.drawable.ic_gear, Night.accent, if (todo.any { it.must }) "Finish setting up" else "Make it yours", t("{0} left", Reports.plural(todo.size, "thing")), "Open") { a.open("setup") })
+        if (App.prefs.shows("semester") && Semesters.offer(a, today)) add(Notice("semester", R.drawable.ic_calendar, POINTS[3].second, "A new term is on your calendar", "See where its classes meet the prayers", "Check") { a.open("semester") })
+        if (Engine.travelling) add(Notice("travel", R.drawable.ic_plane, POINTS[1].second, "You’re travelling", "Four rakat become two, and you can join prayers", "How") { travel() })
+        Engine.risk(d)?.let { r -> add(Notice("risk", R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) }) }
+        if (room() && plan.move.isNotEmpty()) { val over = plan.dueMin - plan.freeMin; add(Notice("move", R.drawable.ic_calendar, POINTS[4].second, t("Today is over by {0}", Reports.dur(over * 60)), t("Moving {0} makes it fit", plan.move.joinToString(t(" and ")) { it.title }), "Move") {
+            val was = plan.move; was.forEach { App.store.putTask(it.copy(due = today.plusDays(1))) }; a.draw(true); s.say("Moved to tomorrow.", "Undo") { was.forEach(App.store::putTask); a.draw(true) } }) }
+        if (room()) Calls.notice(now)?.let { c -> add(Notice("calls", R.drawable.ic_clock, POINTS[4].second, if (c.sent == null) t("The adhan for {0} didn’t come", c.label) else t("The adhan for {0} came {1} late", c.label, Reports.plural(c.late, "minute")), "See what’s holding it back", "Look") { Calls.seen(); a.open("try") }) }
         val stale = Engine.stale()
-        if (n < 3 && stale.isNotEmpty()) { n++; notice(R.drawable.ic_broom, POINTS[6].second, if (stale.size == 1) t("“{0}” looks stale", stale[0].task.title) else t("{0} things look finished or copied", stale.size), if (stale.size == 1) stale[0].reason else "Clean them out so the day is real", "Look") { a.open("clean") } }
+        if (room() && stale.isNotEmpty()) add(Notice("stale", R.drawable.ic_broom, POINTS[6].second, if (stale.size == 1) t("“{0}” looks stale", stale[0].task.title) else t("{0} things look finished or copied", stale.size), if (stale.size == 1) stale[0].reason else "Clean them out so the day is real", "Look") { a.open("clean") })
     }
 
-    private fun travel() = s.show {
+    fun notices(today: LocalDate) = warnings(today, true).forEach { notice(it.icon, it.color, it.title, it.sub, it.act, it.tap) }
+
+    fun travel() = s.show {
         put(a.title("Praying on the road", Night, 22f), 18)
         put(a.body("Dhuhr, Asr and Isha are two rakat. Fajr stays two and Maghrib stays three. If you’re on the move, join Dhuhr with Asr, or Maghrib with Isha, in the time of either one. While you’re settled somewhere, he prayed each in its own time.", Night), 8)
         put(a.col { saying(Texts.shorten, Night) }, 20); put(a.col { saying(Texts.join, Night) }, 20); put(a.col { saying(Texts.journey, Night) }, 20)
@@ -232,7 +239,7 @@ internal class DayPage(private val a: MainActivity) {
     // sunnah prayers stay off the day while someone isn't praying
     private fun sunnahsOn() = App.prefs.sunnahOn && !(Engine.resting && !d.isBefore(Engine.currentDay(now)))
 
-    private fun sunnahRows(): List<Sunnah> = if (!sunnahsOn()) emptyList() else
+    fun sunnahRows(): List<Sunnah> = if (!sunnahsOn()) emptyList() else
         Prophetic.rows(shape, App.prefs.fridayOn && App.prefs.shows("friday"), App.prefs.backHome == d.toString()).filter { App.prefs.shows(DayLevels.row(it.id)) && (it.id != "s-sit" || App.prefs.adhkar != "none") }
 
     /** Friday's two readings, then the day's sunnahs under the name of their time, for the day that starts from the five prayers. */
@@ -244,13 +251,25 @@ internal class DayPage(private val a: MainActivity) {
         }
     }
 
+    /** What is counted down to: the iqamah of a prayer that is in and not logged, or else the next adhan. */
+    class Next(val what: String, val at: Long, /** The prayer whose iqamah it is, when it is one. */ val waiting: Slot?, val slot: Slot)
+
+    fun next(): Next {
+        val next = Engine.around(now).first { it.adhan > now }; val iq = shape.slots.firstOrNull { x -> x.adhan <= now && x.iqamahs.any { it > now } && App.store.prayers(d.toString())[x.key]?.doneAt == null }
+        val n = App.now()
+        iq?.let { x -> x.iqamahs.firstOrNull { it > n }?.let { return Next(if (x.jumuah) "Khutbah" else "Iqamah", it, x, x) } }
+        return Next(next.label, next.adhan, null, next)
+    }
+
+    /** How long until [at], to the minute. */
+    fun left(at: Long, n: Long = App.now()): String = ((at - n) / 1000).toInt().let { if (it < 60) "under a minute" else Reports.dur(it) }
+
     /** What comes next, big enough to read from across the desk. */
     fun count(t: android.widget.TextView) {
-        val next = Engine.around(now).first { it.adhan > now }; val iq = shape.slots.firstOrNull { x -> x.adhan <= now && x.iqamahs.any { it > now } && App.store.prayers(d.toString())[x.key]?.doneAt == null }
+        val x = next()
         a.each = {
-            val n = App.now(); val (what, at) = iq?.let { x -> x.iqamahs.firstOrNull { it > n }?.let { (if (x.jumuah) "Khutbah" else "Iqamah") to it } } ?: (next.label to next.adhan)
-            val left = ((at - n) / 1000).toInt()
-            if (n >= at) a.draw(true) else t.text = t("{0} in {1}", what, if (left < 60) "under a minute" else Reports.dur(left))
+            val n = App.now()
+            if (n >= x.at) a.draw(true) else t.text = t("{0} in {1}", x.what, left(x.at, n))
         }
     }
 
@@ -316,9 +335,15 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun keep(id: String, how: String? = "done") { Engine.keep(d, id, if (id in kept) null else how); a.draw(true) }
 
-    private fun sunnah(x: Sunnah, l: Look) = tick(x.id in kept, x.title, x.sub, l, text = { about(x) }) {
-        if (!d.isAfter(Engine.currentDay())) { keep(x.id); if (x.id == "fast") Beat() } else if (x.id == "fast") { keep(x.id); Beat() } else s.say("That day isn’t here yet.")
+    private fun sunnah(x: Sunnah, l: Look) = tick(x.id in kept, x.title, x.sub, l, text = { about(x) }) { mark(x.id) }
+
+    /** A sunnah’s own circle. Fasting can be said for a day that isn’t here, and moves the night before it. */
+    fun mark(id: String) {
+        if (!d.isAfter(Engine.currentDay())) { keep(id); if (id == "fast") Beat() } else if (id == "fast") { keep(id); Beat() } else s.say("That day isn’t here yet.")
     }
+
+    /** The circle beside something on the day. [added] is what they put there from a suggestion. */
+    fun markEntry(item: String?, added: Long?) { if (item != null) { Engine.keep(d, item, "done"); added?.let(App.store::finishAdded) }; a.draw(true) }
     @Suppress("FunctionName") private fun Beat() { Engine.tripsChanged(); com.samisalah.zawiya.guard.Beat.schedule(a) }
 
     private val say = mapOf("s-fajr2" to "Two before Fajr", "s-sit" to "Sitting until sunrise", "s-ghusl" to "Ghusl", "duha" to "Duha", "qaylulah" to "Midday rest", "s-dhuhr" to "The twelve rakat", "s-maghrib2" to "The twelve rakat", "s-isha2" to "The twelve rakat",
@@ -349,7 +374,7 @@ internal class DayPage(private val a: MainActivity) {
             Block.REST -> null
             Block.TASK -> { { task(e.task!!, t("{0}, {1}{2}", if (e.task!!.doing) t("Started {0}", if (e.task!!.began > 0) Engine.hm(e.task!!.began) else "already") else if (on) "Now" else t, Reports.dur(((e.e - e.s) / 1000).toInt()), due(e.task!!)), e, l) } }
             Block.EVENT -> { { event(e, l, gone, on) } }
-            Block.ADDED -> { { tick(e.item in kept, e.title, t, l) { if (e.item != null) { Engine.keep(d, e.item!!, "done"); e.added?.let(App.store::finishAdded) }; a.draw(true) } } }
+            Block.ADDED -> { { tick(e.item in kept, e.title, t, l) { markEntry(e.item, e.added) } } }
             Block.ROUTINE -> when {
                 (e.title == "Wind down" || e.title == "Sleep") && !App.prefs.shows("sleep") -> null
                 e.item != null && !(gone && e.item !in kept && e.title == "Wind down") -> { { tick(e.item in kept, if (e.title == "Wind down") "Bedtime adhkar" else e.title, t, l, text = { room(e.item!!) }) { keep(e.item!!) } } }
@@ -369,7 +394,7 @@ internal class DayPage(private val a: MainActivity) {
         put(a.button("Close", Night, false) { s.close() }, 18)
     }
 
-    private fun room(item: String) = when (item) { "adhkar-am" -> a.open("adhkar morning"); "adhkar-pm" -> a.open("adhkar sleep"); "tilawah", "hifz", "murajaah" -> a.open("quran"); else -> a.open("library") }
+    fun room(item: String) = when (item) { "adhkar-am" -> a.open("adhkar morning"); "adhkar-pm" -> a.open("adhkar sleep"); "tilawah", "hifz", "murajaah" -> a.open("quran"); else -> a.open("library") }
 
     private fun due(t: Task): String = when (val n = t.daysLeft(d)) { null -> ""; 0L -> t(", due today"); 1L -> t(", due tomorrow"); else -> if (n < 0) t(", was due {0}", Say.short(t.due!!)) else if (n < 7) t(", due {0}", Say.weekday(t.due!!.dayOfWeek)) else t(", due {0}", Say.short(t.due!!)) }
 

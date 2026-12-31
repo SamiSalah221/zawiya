@@ -5,6 +5,7 @@ import android.graphics.Rect
 import android.view.accessibility.AccessibilityEvent
 import android.widget.ScrollView
 import android.widget.TextView
+import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Kind
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Closing
@@ -63,7 +64,7 @@ class SetupTest : Phone() {
         // as if counting had been going all day, so only setup's hold keeps Asr from closing
         p.startedAt = t("2026-12-29T00:00")
         val c = open(); val a = c.get(); here(a)
-        fun held(step: Step) { assertEquals(step.id, p.setup); assertNull("nothing closes at ${step.id}", Engine.lock()); assertFalse(Engine.gate().locked); assertEquals("no bar", View.GONE, a.bar.visibility) }
+        fun held(step: Step) { assertEquals(step.id, p.setup); assertNull("nothing closes at ${step.id}", Engine.lock()); assertFalse(Engine.gate().locked); assertEquals("nothing of the app behind it", View.GONE, a.scroll.visibility) }
         held(Step.HELLO); a.press("Continue"); held(Step.LEVEL); a.press("Prayers plus sunnah and adhkar"); held(Step.PLACE)
         a.press("Use my location"); held(Step.TIMES); assertTrue("one tap, and it goes on", a.shows("Do these look right?"))
         a.press("These look right"); held(Step.FIRM); a.press("Continue"); held(Step.WHY)
@@ -79,14 +80,14 @@ class SetupTest : Phone() {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(12)); assertFalse(Trial.on)
             assertEquals(Step.READY.id, p.setup); assertEquals("counting starts here", App.now(), p.countFrom)
             assertTrue(a.shows("Asr is on now. Zawiya starts with Maghrib")); assertNull("the one that's on is left alone", Engine.lock())
-            a.press("Go to today"); assertEquals("done", p.setup); assertEquals(View.VISIBLE, a.bar.visibility); assertTrue(a.shows("Fajr"))
+            a.press("Go to today"); assertEquals("done", p.setup); assertEquals(View.VISIBLE, a.scroll.visibility); a.goDoor(Door.DAY); settle(); assertTrue(a.shows("Fajr"))
             at("2026-12-29T18:00"); assertNotNull("and the next one closes it", Engine.lock())
         } finally { s.onDestroy() }
     }
 
     @Test fun someoneWhoWasHereKeepsEverything() {
         val started = p.startedAt; p.closing = "gentle"; p.wallahi = false
-        val a = main(); assertEquals("done", p.setup); assertFalse(a.shows("Welcome to Zawiya")); assertTrue(a.shows("Fajr"))
+        val a = day(); assertEquals("done", p.setup); assertFalse(a.shows("Welcome to Zawiya")); assertTrue(a.shows("Fajr"))
         assertEquals(started, p.startedAt); assertEquals("gentle", p.closing); assertFalse(p.wallahi); assertEquals(0, p.level); assertTrue("the question stays on", p.askOn)
     }
 

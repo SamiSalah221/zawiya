@@ -10050,3 +10050,105 @@ A person turns their head to the right, then to the left
 
 A person standing still
 ساکت کھڑا شخص
+
+All five, and your masjid’s iqamah
+پانچوں نمازیں، اور آپ کی مسجد کی اقامت
+
+Add one, or change your main one
+ایک شامل کریں، یا اپنی اصل مسجد بدلیں
+
+Every motion and what to say
+ہر حرکت اور اس میں کیا پڑھنا ہے
+
+Fix how one was logged
+درست کریں کہ نماز کیسے درج ہوئی
+
+Shorter prayers when you’re far from home
+گھر سے دور ہوں تو نماز قصر
+
+A few minutes, then bed
+چند منٹ، پھر نیند
+
+Your place, and how many pages today
+آپ کہاں تک پہنچے، اور آج کتنے صفحے
+
+Today’s tasks
+آج کے کام
+
+Fit around prayer
+نمازوں کے درمیان بٹھائے گئے
+
+What you kept, day by day
+آپ نے کیا نبھایا، دن بہ دن
+
+Closes adult sites. Turning it off takes a while
+فحش ویب سائٹس بند کرتا ہے۔ اسے ہٹانے میں وقت لگتا ہے
+
+Where today went
+آج کا دن کہاں گیا
+
+Keeps you from switching Zawiya off
+آپ کو زاویہ بند کرنے سے روکتا ہے
+
+How to open a closed phone
+بند فون کیسے کھولیں
+
+A quiet word before you need to leave
+نکلنے سے پہلے ایک نرم سی یاد دہانی
+
+English, Arabic, Turkish, Spanish, Urdu, Farsi
+انگریزی، عربی، ترکی، ہسپانوی، اردو، فارسی
+
+New, the five, with sunnah, or the full day
+نیا، پانچ نمازیں، سنتوں کے ساتھ، یا پورا دن
+
+The method, and a later Asr
+حساب کا طریقہ، اور عصر دیر سے
+
+A newer version, and putting it in
+نیا ورژن، اور اسے لگانا
+
+Add “{0}” as a task
+“{0}” کو کاموں میں شامل کریں
+
+Rest, or read a little
+آرام کریں، یا تھوڑا پڑھیں
+
+Nothing until {0}
+{0} تک کچھ نہیں
+
+Sleep well
+اچھی نیند
+
+My day
+میرا دن
+
+Pray
+نماز
+
+My phone
+میرا فون
+
+Find or add
+ڈھونڈیں یا شامل کریں
+
+Not in view at your level
+آپ کے لیول پر نظر نہیں آتا
+
+Your phone is quiet
+آپ کا فون خاموش ہے
+
+Break your fast at {0}
+{0} پر افطار کریں
+
+at {0}, iqamah {1}
+{0} پر، اقامت {1}
+
+Just the first one
+صرف پہلا
+
+And 1 more
+اور 1 مزید
+
+Settings
+ترتیبات

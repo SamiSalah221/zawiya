@@ -31,6 +31,10 @@ fun frontRules() {
     eq(ids(late, allow, asr), listOf("PERMISSION", "ADHAN", "asr"), "without the lock")
     eq(ids(asr, late, allow, lock), listOf("LOCK_OFF", "PERMISSION", "ADHAN"), "three warnings fill it")
 
+    val stale = Front.Thing("stale", Front.Kind.WARNING)
+    eq(ids(stale, late, asr), listOf("ADHAN", "stale", "asr"), "a warning of no kind waits behind the lock, a permission and the adhan")
+    eq(ids(stale, asr, lock), listOf("LOCK_OFF", "stale", "asr"), "and still ahead of the prayer")
+
     // travel
     eq(ids(friday, cls, travel(false), adhkar), listOf("travel", "friday", "adhkar"), "travel leads until it is opened")
     eq(ids(asr, travel(false), cls), listOf("asr", "travel", "class"), "but not over a prayer that is due")

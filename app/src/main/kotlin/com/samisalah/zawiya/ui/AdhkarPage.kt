@@ -47,7 +47,7 @@ internal class AdhkarPage(private val a: MainActivity) {
                 put(item(x.title, if (done) "Said today" else if (n in 1 until of) t("{0} of {1} so far", n, of) else x.about, ink, DoorIcon(this@with, if (done) R.drawable.ic_check else icons[i % icons.size], c(order[i % 8]), if (order[i % 8] in setOf(2, 6)) WHITE else INK, 46)) { open("adhkar ${x.id}") }) }
             put(rule(ink), 0, FILL, dp(1)); put(duas.item(46))
         }, 20)
-        page.put(link("Use your own adhkar app, or none", ink) { go(MainActivity.APPS) }, 12, WRAP)
+        page.put(link("Use your own adhkar app, or none", ink) { open("apps") }, 12, WRAP)
     }
 
     /** "after" is for the prayer whose time it is, and "after asr" for that one. */

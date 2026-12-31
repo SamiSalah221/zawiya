@@ -100,7 +100,7 @@ internal class LearnPage(private val a: MainActivity) {
         section("Longer surahs", "Read and learn those in your own Quran app.")
         page.put(button("Open your Quran app", ink, false) {
             val i = Apps.intent(a, Apps.Tool.QURAN)
-            if (i == null) { go(MainActivity.APPS); sheets.say("Say which app is your Quran first.") } else startActivity(i)
+            if (i == null) { open("apps"); sheets.say("Say which app is your Quran first.") } else startActivity(i)
         }, 12)
         if (Recitation.any() || App.prefs.reciteHave) page.put(link("Remove the recordings", ink) { Recitation.remove(); draw(true); sheets.say("Removed.") }, 26, WRAP)
     }

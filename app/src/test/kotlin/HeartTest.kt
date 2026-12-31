@@ -34,7 +34,7 @@ class HeartTest : Phone() {
     // ---- the dua list ----
 
     @Test fun addingSomeone() {
-        val a = main(); a.press("Add"); a.press("Someone to make dua for"); shot(a, "heart_add")
+        val a = day(); a.press("Add"); a.press("Someone to make dua for"); shot(a, "heart_add")
         a.press("Add to the list"); assertTrue("it needs a name", App.prefs.duas.isEmpty())
         a.fields().let { it[0].setText("Yusuf"); it[1].setText("his exam on Thursday") }; a.press("A week"); assertEquals("changing the day keeps what's written", "Yusuf", a.fields()[0].text.toString()); a.press("Add to the list")
         App.prefs.duas.single().let { assertEquals("Yusuf", it.name); assertEquals("his exam on Thursday", it.about); assertEquals(LocalDate.parse("2027-01-05"), it.until) }
@@ -51,12 +51,12 @@ class HeartTest : Phone() {
     }
 
     @Test fun betweenTheAdhanAndTheIqamah() {
-        people(); assertFalse(main().shows("Make dua for"))
-        at("2026-12-29T15:20"); val a = main(); assertTrue(a.shows("Make dua for") && a.shows("Yusuf") && a.shows("Maryam") && a.shows("Grandfather")); assertFalse("a few at a time", a.shows("Bilal")); assertFalse("not the past ones", a.shows("Hana")); shot(a, "heart_day", 1.6f)
+        people(); assertFalse(day().shows("Make dua for"))
+        at("2026-12-29T15:20"); val a = day(); assertTrue(a.shows("Make dua for") && a.shows("Yusuf") && a.shows("Maryam") && a.shows("Grandfather")); assertFalse("a few at a time", a.shows("Bilal")); assertFalse("not the past ones", a.shows("Hana")); shot(a, "heart_day", 1.6f)
         a.press("Yusuf"); assertTrue(a.shows("Yusuf. his exam on Thursday. Said")); a.press("Yusuf"); assertFalse("a second tap takes it back", a.shows("Yusuf. his exam on Thursday. Said"))
         for (x in listOf("Yusuf", "Maryam", "Grandfather")) a.press(x); assertTrue("then the next", a.shows("Bilal")); assertFalse(a.shows("Maryam"))
-        at("2026-12-29T16:00"); assertNull(Heart.between()); assertFalse("gone at the iqamah", main().shows("Make dua for"))
-        at("2026-12-29T17:30"); main().let { assertTrue("the ones who waited longest come first at Maghrib", it.shows("Yusuf") && it.shows("Maryam")) }
+        at("2026-12-29T16:00"); assertNull(Heart.between()); assertFalse("gone at the iqamah", day().shows("Make dua for"))
+        at("2026-12-29T17:30"); day().let { assertTrue("the ones who waited longest come first at Maghrib", it.shows("Yusuf") && it.shows("Maryam")) }
     }
 
     @Test fun onTheClosedPhone() {
@@ -84,19 +84,19 @@ class HeartTest : Phone() {
     // ---- what stayed ----
 
     @Test fun afterJumuah() {
-        at("2027-01-01T15:20"); assertFalse("not while a khutbah may be going", main().shows("What stayed with you")); at("2027-01-01T15:26")
-        val a = main(); assertTrue(a.shows("What stayed with you from the khutbah?")); shot(a, "heart_friday", 2f); a.press("Write a line"); a.type("Call your parents before they ask"); shot(a, "heart_write"); a.press("Keep it")
+        at("2027-01-01T15:20"); assertFalse("not while a khutbah may be going", day().shows("What stayed with you")); at("2027-01-01T15:26")
+        val a = day(); assertTrue(a.shows("What stayed with you from the khutbah?")); shot(a, "heart_friday", 2f); a.press("Write a line"); a.type("Call your parents before they ask"); shot(a, "heart_write"); a.press("Keep it")
         assertEquals(listOf(Kept(LocalDate.parse("2027-01-01"), "Call your parents before they ask")), App.prefs.khutbahs); assertFalse("once", a.shows("What stayed with you from the khutbah?"))
-        at("2027-01-05T14:00"); assertFalse("rests until Tuesday evening", main().shows("From Friday’s khutbah"))
-        at("2027-01-05T18:00"); val b = main(); assertTrue(b.shows("From Friday’s khutbah") && b.shows("Call your parents before they ask")); shot(b, "heart_midweek", 1.6f); b.press("Not yet"); assertFalse(b.shows("From Friday’s khutbah")); b.press("Undo"); assertTrue(b.shows("From Friday’s khutbah"))
-        at("2027-01-06T12:00"); val c = main(); c.press("Did it"); assertEquals("did", App.prefs.khutbahs[0].back); assertFalse(main().shows("From Friday’s khutbah"))
+        at("2027-01-05T14:00"); assertFalse("rests until Tuesday evening", day().shows("From Friday’s khutbah"))
+        at("2027-01-05T18:00"); val b = day(); assertTrue(b.shows("From Friday’s khutbah") && b.shows("Call your parents before they ask")); shot(b, "heart_midweek", 1.6f); b.press("Not yet"); assertFalse(b.shows("From Friday’s khutbah")); b.press("Undo"); assertTrue(b.shows("From Friday’s khutbah"))
+        at("2027-01-06T12:00"); val c = day(); c.press("Did it"); assertEquals("did", App.prefs.khutbahs[0].back); assertFalse(day().shows("From Friday’s khutbah"))
         App.prefs.khutbahs = App.prefs.khutbahs + Kept(LocalDate.parse("2026-12-25"), "Slow down in ruku"); val r = main(MainActivity.ZAWIYA, "khutbah"); assertTrue(r.shows("Slow down in ruku")); shot(r, "heart_khutbah"); r.press("Slow down in ruku"); r.type("Slow down in ruku and sujud"); r.press("Keep it"); assertTrue(r.shows("Slow down in ruku and sujud")); assertTrue("Slow down in ruku and sujud" in Copy.save())
     }
 
     @Test fun skippingTheQuestion() {
-        at("2027-01-01T15:30"); val a = main(); a.press("Not this week"); assertFalse(a.shows("What stayed with you from the khutbah?")); assertFalse("not again that week", main().shows("What stayed with you from the khutbah?"))
-        at("2027-01-08T15:30"); assertTrue("but the next Friday", main().shows("What stayed with you from the khutbah?")); App.prefs.fridayOn = false; assertFalse("and not with Friday extras off", main().shows("What stayed with you from the khutbah?"))
-        App.prefs.fridayOn = true; App.store.putPrayer("2027-01-08/dhuhr", Rec(Plan.HOME, doneAt = App.now(), how = "home")); assertFalse("nor to someone who prayed at home", main().shows("What stayed with you from the khutbah?"))
+        at("2027-01-01T15:30"); val a = day(); a.press("Not this week"); assertFalse(a.shows("What stayed with you from the khutbah?")); assertFalse("not again that week", day().shows("What stayed with you from the khutbah?"))
+        at("2027-01-08T15:30"); assertTrue("but the next Friday", day().shows("What stayed with you from the khutbah?")); App.prefs.fridayOn = false; assertFalse("and not with Friday extras off", day().shows("What stayed with you from the khutbah?"))
+        App.prefs.fridayOn = true; App.store.putPrayer("2027-01-08/dhuhr", Rec(Plan.HOME, doneAt = App.now(), how = "home")); assertFalse("nor to someone who prayed at home", day().shows("What stayed with you from the khutbah?"))
     }
 
     @Test fun theMidweekReminder() {
@@ -125,9 +125,9 @@ class HeartTest : Phone() {
     // ---- days without prayer, and other languages ----
 
     @Test fun daysWithoutPrayer() {
-        people(); App.prefs.restOn = true; Engine.setRest(true); at("2026-12-29T15:20"); assertNull(Engine.lock()); assertTrue("the dua list stays", main().shows("Make dua for"))
-        App.prefs.momentsOn = true; assertNotNull("so does the dhikr", Heart.moment()); at("2027-01-01T15:30"); Engine.lock(); assertTrue("and the khutbah line", main().shows("What stayed with you from the khutbah?"))
+        people(); App.prefs.restOn = true; Engine.setRest(true); at("2026-12-29T15:20"); assertNull(Engine.lock()); assertTrue("the dua list stays", day().shows("Make dua for"))
+        App.prefs.momentsOn = true; assertNotNull("so does the dhikr", Heart.moment()); at("2027-01-01T15:30"); Engine.lock(); assertTrue("and the khutbah line", day().shows("What stayed with you from the khutbah?"))
     }
 
-    @Test fun inArabic() { App.app.speak(Lang.AR); people(); at("2026-12-29T15:20"); shot(main(), "heart_ar_day", 1.6f); lockShot("heart_ar_lock"); shot(main(MainActivity.ZAWIYA, "duas"), "heart_ar_duas", 1.5f) }
+    @Test fun inArabic() { App.app.speak(Lang.AR); people(); at("2026-12-29T15:20"); shot(day(), "heart_ar_day", 1.6f); lockShot("heart_ar_lock"); shot(main(MainActivity.ZAWIYA, "duas"), "heart_ar_duas", 1.5f) }
 }

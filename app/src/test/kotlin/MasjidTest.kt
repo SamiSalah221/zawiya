@@ -49,19 +49,19 @@ class MasjidTest : Phone() {
         ready(); at("2026-12-29T15:45"); look(3000f); assertEquals("not yet", 1, filter); assertNull(AtMasjid.here())
         look(40f); assertEquals("quiet", 2, filter); assertNotNull(AtMasjid.here())
         note("Asr iqamah at 4:00 PM").let { n -> assertTrue("it counts down", n.extras.getBoolean("android.showChronometer") && n.extras.getBoolean("android.chronometerCountDown")); val big = n.extras.getCharSequence("android.bigText").toString(); assertTrue("the dua for going in", AtMasjid.goingIn.ar in big && "Two rakat before you sit." in big); assertEquals("and never a sound", null, real.getNotificationChannel(n.channelId).sound) }
-        val a = main(); assertTrue(a.shows("You’re at ICC Tempe") && a.shows("Asr iqamah in") && a.shows("Your phone is quiet")); shot(a, "90_at_masjid", 1.3f)
+        val a = day(); assertTrue(a.shows("You’re at ICC Tempe") && a.shows("Asr iqamah in") && a.shows("Your phone is quiet")); shot(a, "90_at_masjid", 1.3f)
         assertNull("noticing doesn't log a prayer for someone who didn't say he was going", rec()?.arrivedAt); assertNotNull("so the phone still asks", Engine.lock())
         val v = lockShot("91_lock_at_masjid"); assertTrue(texts(v).any { it == "You’re at ICC Tempe" }); assertTrue(tap(v, "I’m here for Asr")); assertNull("one tap opens it", Engine.lock())
         at("2026-12-29T16:11"); assertNull(Engine.lock()); assertEquals("and it's logged after iqamah", "mosque", rec()?.how); assertEquals("still quiet", 2, filter)
-        at("2026-12-29T16:20"); look(900f); assertEquals("the sound is back", 1, filter); assertTrue("On your way out" in said()); assertFalse("the countdown is gone", "Asr iqamah at 4:00 PM" in said()); main().let { assertTrue(it.shows("On your way out")); shot(it, "92_leaving") }
-        at("2026-12-29T16:40"); assertFalse("and so is the card, after a while", main().shows("On your way out"))
+        at("2026-12-29T16:20"); look(900f); assertEquals("the sound is back", 1, filter); assertTrue("On your way out" in said()); assertFalse("the countdown is gone", "Asr iqamah at 4:00 PM" in said()); day().let { assertTrue(it.shows("On your way out")); shot(it, "92_leaving") }
+        at("2026-12-29T16:40"); assertFalse("and so is the card, after a while", day().shows("On your way out"))
     }
 
     @Test fun theCountdownKeepsPlainDigits() {
         val was = Locale.getDefault(); Locale.setDefault(Locale("fa", "IR"))
         try {
             ready(); App.app.speak(Lang.FA); at("2026-12-29T15:45"); look(40f)
-            val a = main(); val c = find(a.window.decorView) { it is Chronometer } as Chronometer
+            val a = day(); val c = find(a.window.decorView) { it is Chronometer } as Chronometer
             assertTrue(c.text.toString(), c.text.matches(Regex("1[45]:[0-9]{2}")))
         } finally { Locale.setDefault(was) }
     }
@@ -79,7 +79,7 @@ class MasjidTest : Phone() {
             quiet("its own alarm") { HushReceiver().onReceive(App.app, Intent(HushReceiver.END)) }
             quiet("a clock that went back") { at("2026-12-29T13:00"); Beat.run(App.app) }
             quiet("the switch") { AtMasjid.quietly(App.app, false) }
-            quiet("saying so on the screen") { main().press("Bring the sound back now") }
+            quiet("saying so on the screen") { day().press("Bring the sound back now") }
             quiet("a lost visit") { App.prefs.visit = ""; Beat.run(App.app) }
             quiet("starting again, or a restart of the phone") { AtMasjid.wake(App.app) }
             look(40f); assertEquals("and quiet again if he's still there", 2, filter); AtMasjid.loud(App.app); look(40f); assertEquals("but not once it was brought back", 1, filter)
@@ -108,7 +108,7 @@ class MasjidTest : Phone() {
     }
 
     @Test fun aNeighborIsLeftAlone() {
-        App.prefs.atIn = true; at("2026-12-29T15:45"); look(40f); assertTrue("no notification", said().none { it != null && ("iqamah at" in it || "You’re at" in it) }); assertTrue("the day still counts down", main().shows("Asr iqamah in")); assertNull(rec()?.arrivedAt)
+        App.prefs.atIn = true; at("2026-12-29T15:45"); look(40f); assertTrue("no notification", said().none { it != null && ("iqamah at" in it || "You’re at" in it) }); assertTrue("the day still counts down", day().shows("Asr iqamah in")); assertNull(rec()?.arrivedAt)
     }
 
     /** What the phone did before this, and still does: it opens for someone who said he's going. */
@@ -135,7 +135,7 @@ class MasjidTest : Phone() {
 
     @Test fun skippingOne() {
         val a = main(MainActivity.APPS, "adhan"); shot(a, "95_adhan", 1.9f); assertTrue(a.shows("Asr is next, at 3:11 PM")); a.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); a.press("Undo"); assertEquals("", App.prefs.skipAdhan)
-        val b = main(); b.press("Maghrib"); assertFalse("only the next one", b.shows("Skip this adhan")); b.sheets.close(); settle(); b.press("Asr"); shot(b, "96_skip_sheet"); b.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); b.press("Asr"); assertTrue(b.shows("Let this adhan call")); b.sheets.close()
+        val b = day(); b.press("Maghrib"); assertFalse("only the next one", b.shows("Skip this adhan")); b.sheets.close(); settle(); b.press("Asr"); shot(b, "96_skip_sheet"); b.press("Skip this adhan"); assertEquals("2026-12-29/asr", App.prefs.skipAdhan); b.press("Asr"); assertTrue(b.shows("Let this adhan call")); b.sheets.close()
         at("2026-12-29T15:11"); Beat.run(App.app); assertFalse("it doesn't call", "Asr" in said()); assertNotNull("the phone still closes", Engine.lock()); assertNull("and the prayer isn't touched", rec()?.doneAt)
         at("2026-12-29T17:29"); Beat.run(App.app); assertTrue("the next one calls", "Maghrib" in said())
     }
@@ -160,7 +160,7 @@ class MasjidTest : Phone() {
         val a = main(); shot(a, "97_welcome"); a.press("Type my city"); a.type("istanb"); wait("the list") { a.shows("Türkiye") || a.shows("Turkey") }; shot(a, "98_city"); a.press("Istanbul"); assertEquals("TR", Where.city?.cc); assertEquals("Diyanet's times for Turkey", Method.TURKEY, App.prefs.method); assertEquals("in Istanbul", 41.01, App.prefs.lat, .02)
         assertTrue("the day is there", a.shows("Fajr")); assertTrue("and it says why times look off", a.shows("Your phone’s clock isn’t on Istanbul’s time")); shot(a, "99_other_clock")
         a.open("masjid"); settle(); shot(a, "99_where", 1.6f); assertTrue(a.shows("You picked this one")); a.press("Change the city"); a.type("غزه"); wait("Arabic letters") { a.shows("غزة") }; assertTrue(a.shows("Palestine")); shot(a, "98_city_arabic"); a.press("غزة"); assertEquals("PS", Where.city?.cc)
-        Where.follow(Location("test").apply { latitude = ICC.lat; longitude = ICC.lng }); assertNull(Where.city); assertFalse(main().shows("Your phone’s clock isn’t on")); assertTrue(main(MainActivity.APPS, "masjid").shows("Prayer times follow your phone"))
+        Where.follow(Location("test").apply { latitude = ICC.lat; longitude = ICC.lng }); assertNull(Where.city); assertFalse(day().shows("Your phone’s clock isn’t on")); assertTrue(main(MainActivity.APPS, "masjid").shows("Prayer times follow your phone"))
     }
 
     @Test fun aCityAndAMasjid() {

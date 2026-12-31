@@ -33,7 +33,14 @@ object Doors {
         phone("data", "Your data", "data"); phone("setup", "Set up", "setup"); phone("suggest", "Suggestions", "feedback")
         phone("about", "About Zawiya", "about"); phone("level", "Level"); phone("pick-level", "Pick what fits you")
         phone("picked", "That’s it"); phone("more", "More in Zawiya")
+        phone("apps", "Your apps", "tools")
     }
+
+    /**
+     * The doors on the first screen. Someone new to Islam has two, until something of theirs belongs on a day. [simple] is a day
+     * that is only the prayers.
+     */
+    fun shown(level: Int, simple: Boolean): List<Door> = if (level == 1 && simple) listOf(Door.PRAY, Door.PHONE) else Door.entries
 
     private val byId = rooms.associateBy { it.id }
 

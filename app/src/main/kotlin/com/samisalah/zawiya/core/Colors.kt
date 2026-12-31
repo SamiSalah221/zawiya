@@ -3,10 +3,32 @@ package com.samisalah.zawiya.core
 /** One look’s colors as plain numbers, so the rules can measure them without a phone. */
 class Palette(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int, /** For what went wrong, or needs a look. */ val warn: Int)
 
+/** The colors of the courtyard on the first screen. */
+class Yard(val skyTop: Int, val skyLow: Int, val words: Int, val soft: Int, val dome: Int, val domeShade: Int, val wall: Int, val trim: Int,
+    val shade: Int, val floor: Int, val edge: Int, val jamb: Int, val past: Int, val path: Int, val orb: Int, val glow: Int,
+    val dayDoor: Int, val phoneDoor: Int, val hill: Int, val letters: Int)
+
 /** The colors of the pages inside the app, how well they can be read, and when the dark ones are on. */
 object Colors {
     val LIGHT = Palette(0xFFFFF1DF.toInt(), 0xFFFFF9EF.toInt(), 0xFF2A1430.toInt(), 0xFF5C4358.toInt(), 0xFFEAD3BC.toInt(), 0xFF9A7A6C.toInt(), 0xFF24616A.toInt(), 0xFFFFFFFF.toInt(), 0xFF8A2F1D.toInt(), 0xFFB03A20.toInt())
     val DARK = Palette(0xFF211A38.toInt(), 0xFF2F2549.toInt(), 0xFFFFF1DF.toInt(), 0xFFD6C8DC.toInt(), 0xFF43375E.toInt(), 0xFF9C8BB5.toInt(), 0xFFF6D491.toInt(), 0xFF2A1430.toInt(), 0xFFF6D491.toInt(), 0xFFF0705A.toInt())
+
+    // what stands in the courtyard, the same day and night
+    const val TRUNK = 0xFF6B4630.toInt()
+    const val LEAF = 0xFF5E8F5A.toInt()
+    const val LEAF_DARK = 0xFF4B7A4B.toInt()
+    const val HANDSET = 0xFF22315F.toInt()
+    const val HANDSET_DAY = 0xFF8CC4E3.toInt()
+    const val HANDSET_NIGHT = 0xFF46508A.toInt()
+    const val HANDSET_STAND = 0xFFB8664F.toInt()
+    const val MOON_SHADE = 0xFF8D86AE.toInt()
+    const val SUN_HALO = 0x73FFFFFF
+    val YARD_DAY = Yard(0xFFCDE6EE.toInt(), 0xFFFBEFDF.toInt(), 0xFF2A1430.toInt(), 0xFF4A3350.toInt(), 0xFFDDBFB2.toInt(), 0xFFD2AFA1.toInt(), 0xFFE9B69C.toInt(), 0xFFF9E0CB.toInt(), 0xFFD2957B.toInt(), 0xFF24616A.toInt(), 0xFF1C4F57.toInt(), 0xFF94574C.toInt(), 0xFFB5583F.toInt(), 0xFFFFFFFF.toInt(), 0xFFF3BC55.toInt(), 0xFFFFE2A6.toInt(), 0xFFD6EAF0.toInt(), 0xFFF3C985.toInt(), 0xFFA3C08A.toInt(), 0xFF7A2A1C.toInt())
+    val YARD_NIGHT = Yard(0xFF0E1535.toInt(), 0xFF3C356B.toInt(), 0xFFFFFFFF.toInt(), 0xFFD3D4F0.toInt(), 0xFF2B2F5B.toInt(), 0xFF23274F.toInt(), 0xFF4E3F60.toInt(), 0xFF74617F.toInt(), 0xFF3F3250.toInt(), 0xFF143B43.toInt(), 0xFF0F2F36.toInt(), 0xFF2E1D36.toInt(), 0xFFFFD98A.toInt(), 0xFF5D5F94.toInt(), 0xFFFFF3CE.toInt(), 0xFFF6D491.toInt(), 0xFF343E74.toInt(), 0xFFD9A55A.toInt(), 0xFF2F5148.toInt(), 0xFF4A2C10.toInt())
+
+    /** The card in front and the box under it, the same by day and by night, and the words on the floor around them. */
+    const val CARD = 0xFFFFF1DF.toInt(); const val CARD_WORDS = 0xFF2A1430.toInt(); const val CARD_SOFT = 0xFF5A2F3C.toInt()
+    const val CARD_ROSE = 0xFF8A2F1D.toInt(); const val FIND_BOX = 0xFFF9E0CB.toInt(); const val ON_FLOOR = 0xFFFFFFFF.toInt()
 
     private fun part(c: Int): Double { val x = c / 255.0; return if (x <= .04045) x / 12.92 else Math.pow((x + .055) / 1.055, 2.4) }
     private fun light(c: Int) = .2126 * part(c shr 16 and 255) + .7152 * part(c shr 8 and 255) + .0722 * part(c and 255)

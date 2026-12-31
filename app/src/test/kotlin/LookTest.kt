@@ -5,6 +5,7 @@ import android.graphics.drawable.RippleDrawable
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Doors
@@ -38,7 +39,7 @@ class LookTest : Phone() {
 
     /** Someone opens a form, prays Maghrib and comes back to it. Its rows are filled in again with the colors it opened in. */
     @Test fun aSheetLeftOpenOverSunset() {
-        App.prefs.look = "light"; val a = main(); a.press("Add"); settle(); assertEquals(true, a.sheets.showing)
+        App.prefs.look = "light"; val a = day(); a.press("Add"); settle(); assertEquals(true, a.sheets.showing)
         App.prefs.look = "dark"; a.draw(); assertSame("still the light one", Skin.LIGHT, a.ink)
         a.back(); settle(); a.draw(); assertSame("and once it closes, the dark", Skin.DARK, a.ink)
     }
@@ -50,9 +51,10 @@ class LookTest : Phone() {
         val a = main()
         assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink)
 
-        for ((tab, name) in listOf(MainActivity.DAY to "day", MainActivity.ZAWIYA to "zawiya", MainActivity.PHONE to "phone", MainActivity.APPS to "apps")) {
+        for ((tab, name) in listOf(MainActivity.DAY to "home", MainActivity.ZAWIYA to "zawiya", MainActivity.PHONE to "phone", MainActivity.APPS to "apps")) {
             a.go(tab); settle(); page(a, look, name, 2.2f)
         }
+        a.goDoor(Door.DAY); settle(); page(a, look, "my_day", 2.2f)
         val rooms = Doors.rooms.map { it.id } + listOf("adhkar morning", "adhkar after asr", "library The prayers", "guide wudu")
         var opened = 0
         for (room in rooms) {
@@ -64,12 +66,12 @@ class LookTest : Phone() {
         assertTrue("only $opened pages opened", opened >= 25)
 
         // what slides up and pops up
-        a.go(MainActivity.DAY); settle()
+        a.goDoor(Door.DAY); settle()
         a.press("Add"); page(a, look, "sheet_add", 1f); a.back(); settle()
         a.sheets.say("Saved.", "Undo") { }; page(a, look, "message", 1f); a.sheets.hush()
 
         // the day that is only the five prayers
-        for (level in 1..3) { App.prefs.level = level; a.go(MainActivity.DAY); settle(); page(a, look, "day_level_$level", 2f) }
+        for (level in 1..3) { App.prefs.level = level; a.go(MainActivity.DAY); settle(); page(a, look, "home_level_$level", 1f); a.goDoor(Door.DAY); settle(); page(a, look, "day_level_$level", 2f) }
 
         println("$look: $seen lines measured, $drawn on drawn backgrounds and $faded faded ones skipped")
         assertTrue("${wrong.size} hard to read:\n" + wrong.joinToString("\n"), wrong.isEmpty())
