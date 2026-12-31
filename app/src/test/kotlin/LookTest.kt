@@ -16,7 +16,9 @@ import com.samisalah.zawiya.guard.Walk
 import com.samisalah.zawiya.ui.GuideView
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.Skin
+import com.samisalah.zawiya.ui.SetupPage
 import com.samisalah.zawiya.ui.WidgetActivity
+import com.samisalah.zawiya.core.SetupSkies
 import org.robolectric.Robolectric
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -31,14 +33,18 @@ class LookTest : Phone() {
     private var drawn = 0
     private var faded = 0
 
-    @Test fun setupAndTheRestLight() = around("light")
-    @Test fun setupAndTheRestDark() = around("dark")
+    @Test fun setupAndTheRestByDay() = around(false)
+    @Test fun setupAndTheRestByNight() = around(true)
 
-    /** Setup, the guide step by step, and the page of widget colors. */
-    private fun around(look: String) {
-        App.prefs.look = look
+    /** Setup, the guide step by step, and the page of widget colors. Setup wears its step’s sky, and the guide goes by the sun. */
+    private fun around(night: Boolean) {
+        val look = if (night) "night" else "day"
+        if (night) App.fixedNow = Engine.shape(today).slots[3].adhan + 60_000
         App.prefs.lat = ICC.lat; App.prefs.lng = ICC.lng; App.prefs.level = 1; Engine.timesChanged()
-        for (s in Step.entries - Step.DONE) { App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main(); assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink); page(a, look, "setup_${s.id}", 1.4f) }
+        for (s in Step.entries - Step.DONE) {
+            App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main()
+            assertSame(SetupPage.skyInk(SetupSkies.hour(Step.of(App.prefs.setup)!!)), a.ink); page(a, look, "setup_${s.id}", 1.4f)
+        }
         App.prefs.setup = "done"; App.prefs.guideWho = "man"; App.prefs.guideAsked = true
         // opened from inside the app, the guide wears the Fountain’s colors
         val ink = Skin.of(com.samisalah.zawiya.core.Hours.FOUNTAIN)
@@ -49,7 +55,7 @@ class LookTest : Phone() {
             for (step in steps) {
                 val run = Walk.page!!; run.at = run.moves.indexOfFirst { it.step == step }; assertTrue("$room has no $step", run.at >= 0); run.page = 0; run.why = false
                 a.draw(); settle()
-                assertSame("$step in the $look look", ink, (find(a.window.decorView) { it is GuideView } as GuideView).ink)
+                assertSame("$step by $look", ink, (find(a.window.decorView) { it is GuideView } as GuideView).ink)
                 page(a, look, "guide_$step", 1f)
                 run.why = true; a.draw(); settle(); page(a, look, "guide_why_$step", 1f)
             }
@@ -72,7 +78,6 @@ class LookTest : Phone() {
         val sunrise = day.sunrise; val maghrib = day.slots[3].adhan
         assertEquals(false, Skin.dark(maghrib - 60_000)); assertEquals(true, Skin.dark(maghrib + 60_000))
         assertEquals(true, Skin.dark(sunrise - 60_000)); assertEquals(false, Skin.dark(sunrise + 60_000))
-        App.prefs.look = "dark"; assertEquals(true, Skin.dark(sunrise + 60_000))
     }
 
     /** Someone opens a form, the next adhan comes and they go back to it. Its rows are filled in again with the colors it opened in. */

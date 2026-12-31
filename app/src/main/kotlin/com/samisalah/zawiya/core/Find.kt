@@ -94,7 +94,6 @@ object Find {
         hit("extras", "Others that may open", "Apps that open even while the phone is closed", "allow,exception,add,app,whitelist", "extras", "extras")
         hit("try", "Test the adhan and the lock", "Try them before you need them", "trial,check,try,demo,see", "try", "try", says = "test+the+adhan,test+the+lock")
         hit("setup", "Set up", "What Zawiya still needs from your phone", "permissions,finish,install,start,missing", "setup", "setup", says = "set+up")
-        hit("look", "Look", "With the sun, light or dark", "dark,light,night,theme,color,colour,black,white,bright", "reading", "reading", says = "dark+mode")
         hit("more", "More in Zawiya", "What’s out of the way for now", "hidden,missing,other,rest,turn", "more")
     }
 

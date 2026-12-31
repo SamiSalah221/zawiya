@@ -18,4 +18,9 @@ fun taskPicRules() {
     eq(TaskPic.of("Recall the callus"), TaskPic.PLAIN, "whole words only")
     eq(TaskPic.of("Call the bank", "gym"), "gym", "their own pick wins")
     eq(TaskPic.of("Call the bank", ""), "call", "an empty pick is none")
+    // the app’s own are picked by id, and none of them is left without one
+    for (i in com.samisalah.zawiya.core.Library.all) eq(TaskPic.builtIn(i.id) != null, true, "a picture for ${i.id}")
+    for (r in listOf("Up for suhoor", "Suhoor", "Make wudu", "Get up and make wudu", "Eid prayer", "Breakfast", "Lunch", "Dinner", "Iftar and dinner", "Midday rest", "Taraweeh", "Wind down", "Sleep")) eq(TaskPic.builtIn(r) != null, true, "a picture for $r")
+    for (s in listOf("s-fajr2", "s-sit", "s-ghusl", "s-dhuhr", "s-maghrib2", "s-isha2", "s-jumuah", "duha", "qaylulah", "fast", "witr", "night", "taraweeh", "home2")) eq(TaskPic.builtIn(s) != null, true, "a picture for $s")
+    eq(TaskPic.builtIn("Get up and make wudu"), "drop", "water, for wudu")
 }

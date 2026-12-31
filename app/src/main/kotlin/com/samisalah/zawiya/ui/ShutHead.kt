@@ -22,6 +22,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import com.samisalah.zawiya.core.Arch
 import com.samisalah.zawiya.core.Colors
+import com.samisalah.zawiya.core.Hour
+import com.samisalah.zawiya.core.Shut
 
 /** The height of the status bar, for a wall that runs up behind it. */
 internal fun Context.statusTop(): Int = runCatching {
@@ -40,22 +42,30 @@ internal fun Context.toolTile(res: Int, ink: Ink): View = ImageView(this).apply 
 /**
  * The top of a closed phone: a wall with one large arch, open on the floor's color, the prayer's [word] in calligraphy and the quiet [line]
  * under it. When there's no room for the arch, the name and the line stay in one low strip of wall. [bar] is what's under the status bar.
+ *
+ * The closed phone gives it a [sky] in place of the arch: that prayer's sky with the masjid and the calligraphy, and the line under it on the
+ * floor. The sky gets shorter first, and then only a strip of it is left.
  */
 @SuppressLint("ViewConstructor")
-class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp: Int, bar: Int) : View(c) {
+class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp: Int, bar: Int, private val sky: Hour? = null) : View(c) {
     /** Changes every second or so, under the calligraphy. */
     var line: String = ""
         set(v) {
             if (v == field) return
             field = v; contentDescription = v; invalidate()
-            if (width > 0 && (inArch(width) != archFits || (stacked(width)?.height ?: 0) != stackedHeight)) requestLayout()
+            if (width > 0 && (inArch(width) != archFits || (stacked(width)?.height ?: 0) != stackedHeight || under(width) != underHeight)) requestLayout()
         }
     /** How tall it may be, or below zero when nothing limits it. [ShutColumn] sets it. */
     internal var room = -1
     /** What's under the status bar. It moves when the phone says where the bar ends. */
     internal var bar = bar
     private var night = ink === Skin.SHUT_NIGHT
-    private var look = if (night) Colors.SHUT_NIGHT else Colors.SHUT_DAY
+    // under a sky only the wall and the words on it are its own, for the strip
+    private var look = if (sky != null) Shut(sky.skyTop, 0, 0, sky.onSky, ink.bg, ink.panel, ink.text, ink.soft, ink.line, ink.edge, ink.accent, ink.onAccent, ink.warn)
+        else if (night) Colors.SHUT_NIGHT else Colors.SHUT_DAY
+    /** A low sun stands between the masjid and the name, so nothing is written over it. */
+    private val scene = sky?.let { SkyPic(c, it, orbX = if (word != null && it.orbY > .35f) .52f else it.orbX) }
+    private var underHeight = 0
     // the rest is for setup, which stands the same arch over a page of its own
     /** Its own heights in pixels, over [bar]: with the arch, the least the arch gets, and the strip without it. */
     private var own: Triple<Int, Int, Int>? = null
@@ -95,19 +105,31 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
         val strip = bar + (own?.third ?: if (word == null) 8 * d else maxOf(48 * d, text + 14 * d))
         val across = MeasureSpec.getSize(w)
         archFits = inArch(across); val two = stacked(across); stackedHeight = two?.height ?: 0
-        bare = goes(across)
+        bare = goes(across); underHeight = under(across)
+        if (sky != null && !bare) {
+            val full = maxOf(ideal, least)
+            return setMeasuredDimension(across, (if (room < 0) full else (room - underHeight).coerceIn(least, full)) + underHeight)
+        }
         val low = if (two == null) strip else maxOf(strip, bar + two.height + 14 * d)
         setMeasuredDimension(across, if (bare) low else Arch.height(room, ideal, least, low))
     }
 
-    private fun least(): Int = bar + (own?.second ?: if (word == null) 60 * context.dp(1) else 108 * context.dp(1) + lineHeight())
+    private fun least(): Int = bar + (own?.second ?: if (word == null) 60 * context.dp(1) else if (sky != null) 96 * context.dp(1) else 108 * context.dp(1) + lineHeight())
     /** Whether there's only room for the strip on a screen [across] wide. */
-    internal fun goes(across: Int): Boolean = !arched || !inArch(across) || room in 0 until least()
+    internal fun goes(across: Int): Boolean = !arched || !inArch(across) || room in 0 until least() + under(across)
+
+    /** What a sky has under it: the edge of the floor, and the line when there is one, with room for the tails of its letters. */
+    private fun under(across: Int): Int = if (sky == null) 0 else context.dp(8) + if (line.isEmpty()) 0 else context.dp(12) + said(across).height + context.dp(5)
+    private fun said(across: Int): StaticLayout {
+        letters(sp(16f))
+        val q = TextPaint(p).apply { textAlign = Paint.Align.LEFT; color = look.words }
+        return StaticLayout.Builder.obtain(line, 0, line.length, q, maxOf(across - context.dp(32), 1)).setAlignment(Layout.Alignment.ALIGN_CENTER).build()
+    }
 
     /** The line at its smallest. */
     private fun shortest(): Float { letters(sp(13.5f)); return p.measureText(line) }
     /** Whether the line fits inside the widest arch there can be on this screen. */
-    private fun inArch(across: Int): Boolean { val d = context.dp(1); return shortest() <= minOf(across - 40f * d, (across - 16f * d) * 188f / 228f) - 8 * d }
+    private fun inArch(across: Int): Boolean { if (sky != null) return true; val d = context.dp(1); return shortest() <= minOf(across - 40f * d, (across - 16f * d) * 188f / 228f) - 8 * d }
     /** The line on its own, on as many lines as it needs, when it doesn't fit beside the calligraphy. The screen's title says the prayer too. */
     private fun stacked(across: Int): StaticLayout? {
         val d = context.dp(1)
@@ -117,9 +139,10 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     }
 
     // the wall is pale by day, so the small icons over it turn dark. An arch further down a page leaves them alone
-    override fun onAttachedToWindow() { super.onAttachedToWindow(); if (turns && bar > 0) bars(!night) }
+    private val pale: Boolean get() = sky?.let { isLight(it.skyTop) } ?: !night
+    override fun onAttachedToWindow() { super.onAttachedToWindow(); if (turns && bar > 0) bars(pale) }
     // back from under the resting screen, which had turned them light
-    override fun onVisibilityAggregated(seen: Boolean) { super.onVisibilityAggregated(seen); if (turns && seen && bar > 0) bars(!night) }
+    override fun onVisibilityAggregated(seen: Boolean) { super.onVisibilityAggregated(seen); if (turns && seen && bar > 0) bars(pale) }
     override fun onDetachedFromWindow() { if (turns && bar > 0) bars(false); super.onDetachedFromWindow() }
     private fun bars(dark: Boolean) {
         runCatching { windowInsetsController?.setSystemBarsAppearance(if (dark) WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS else 0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) }
@@ -135,7 +158,29 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     override fun onDraw(g: Canvas) {
         val w = width.toFloat(); val h = height.toFloat(); val d = context.dp(1).toFloat()
         g.drawColor(look.wall)
-        if (bare) strip(g, w, h, d) else arch(g, w, h, d)
+        if (bare) strip(g, w, h, d) else if (sky != null) sky(g, sky, w, d) else arch(g, w, h, d)
+    }
+
+    private fun sky(g: Canvas, hour: Hour, w: Float, d: Float) {
+        spills = false
+        val scene = scene ?: return
+        val tall = height - underHeight; val h = tall.toFloat()
+        if (scene.width != width || scene.height != tall) {
+            scene.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(tall, MeasureSpec.EXACTLY)); scene.layout(0, 0, width, tall)
+        }
+        scene.draw(g)
+        p.style = Paint.Style.FILL
+        if (word != null) {
+            // on the side a line ends on, away from the masjid, and as large as the sky lets it be
+            val box = minOf(96 * d, h - bar - 8 * d, maxOf(h * .32f, 56 * d)); val wide = minOf(w * .44f, 180 * d)
+            val cx = if (RTL) 24 * d + wide / 2 else w - 24 * d - wide / 2
+            val cy = maxOf(h - maxOf(8 * d, h * .18f) - box / 2, bar + 4 * d + box / 2)
+            p.color = hour.pen; Khatt.draw(g, word, cx, cy, wide, box, p)
+        }
+        p.color = look.tile; g.drawRect(0f, h, w, h + 8 * d, p)
+        p.color = look.floor; g.drawRect(0f, h + 8 * d, w, height.toFloat(), p)
+        if (line.isEmpty()) return
+        g.save(); g.translate(16 * d, h + 20 * d); said(width).draw(g); g.restore()
     }
 
     private fun strip(g: Canvas, w: Float, h: Float, d: Float) {

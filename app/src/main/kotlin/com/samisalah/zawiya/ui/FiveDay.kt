@@ -1,5 +1,6 @@
 package com.samisalah.zawiya.ui
 
+import android.graphics.Color
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.Gravity
@@ -64,18 +65,35 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
         for (h in Hours.all) {
             val mine = things[h.id].orEmpty()
             if (h.id == open) parts.opened(h, mine, d, live, now, current = h.id == on)
-            else parts.closed(h, mine, d) { picked = Triple(h.id, d, on); a.draw(true) }
+            else parts.closed(h, mine, d) {
+                picked = Triple(h.id, d, on); a.draw(true)
+                // the part that shut may have been above, so the new sky is brought back into sight
+                a.scroll.post { a.nowAt?.let { a.reveal(it, a.scroll.scrollY) } }
+            }
         }
         val wait = waiting(d, live)
         if (closing) night(today, wait) else if (wait.isNotEmpty()) waitStrip(wait, d)
         parts.under(d, live)
+        val more = a.page.childCount
         a.levels.inset { a.levels.moreRow() }
+        if ((a.page.getChildAt(more) as android.view.ViewGroup).childCount == 0) a.page.removeViewAt(more)
+        ground()
         // what changes what's on the page without a tap: the sun coming up, and bedtime
         if (live) {
             // the open part counts down to the next adhan, and draws again then. Another one open does not, so it is watched for here
             val later = listOf(shape.sunrise, shape.bed - 30 * MIN, reads.next().at).filter { it > now }.minOrNull()
             if (later != null) { val was = a.each; a.each = { if (App.now() >= later) a.draw(true) else was() } }
         }
+    }
+
+    /** When the five parts are the last thing on the page they go right down to the bar, with no bare strip under them. */
+    private fun ground() {
+        val last = a.page.getChildAt(a.page.childCount - 1) ?: return
+        val strip = (last.tag as? String)?.let { it == "cream" || it.startsWith("strip-") } == true
+        if (!strip && last.tag != "body") return
+        a.page.pad(0, 0, 0, 0)
+        // the doorway of the bar stands over the middle of the bottom, so a button there keeps out from under it
+        if (!strip) last.pad(0, a.dp(12), 0, a.dp(36))
     }
 
     // ---- the name of the day, and the week ----
@@ -140,9 +158,9 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
     // ---- the strips ----
 
     /** A cream strip with a picture, two short lines, and a button or small pictures. */
-    private fun cream(pic: Pic?, name: CharSequence, sub: CharSequence, act: String?, more: CharSequence?, minis: List<Pic>, tap: () -> Unit): View = with(a) {
+    private fun cream(pic: Pic?, name: CharSequence, sub: CharSequence, act: String?, more: CharSequence?, minis: List<Pic>, others: (() -> Unit)? = null, tap: () -> Unit): View = with(a) {
         row {
-            pad(dp(16), dp(10), dp(14), dp(10)); minimumHeight = dp(62); background = box(Hours.CARD, 0, 0)
+            pad(dp(16), dp(10), dp(14), dp(10)); minimumHeight = dp(62); background = box(Hours.CARD, 0, 0); tag = "cream"
             val under = big > 1.3f
             if (pic != null) put(mini(pic, 48), 0, dp(48), dp(48))
             val button = act?.let {
@@ -154,7 +172,10 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
             put(col {
                 put(label(name, 16.5f, Hours.CARD_WORDS, BOLD))
                 if (sub.isNotEmpty()) put(label(sub, 13.5f, Hours.CARD_SOFT), 1)
-                if (more != null) put(label(more, 13.5f, Hours.CARD_SOFT), 2)
+                if (more != null) put(label(more, 13.5f, Hours.CARD_WORDS, BOLD) {
+                    gravity = Gravity.CENTER; minHeight = dp(48); minWidth = dp(64); background = box(Color.TRANSPARENT, Hours.CARD_SOFT, 24); pad(dp(14), 0, dp(14), 0)
+                    isClickable = true; isFocusable = true; contentDescription = t("{0}. {1}", more, t("What’s waiting")); setOnClickListener { others?.invoke() }
+                }, 6, WRAP)
                 if (under) {
                     if (button != null) put(button, 8, WRAP)
                     if (minis.isNotEmpty()) put(row { minis.forEachIndexed { k, p -> put(mini(p, 36), if (k == 0) 0 else 6, dp(36), dp(36)) } }, 8)
@@ -177,14 +198,22 @@ internal class FiveDay(private val a: MainActivity, private val reads: DayPage) 
 
     /** The one thing that matters most. The next shows once this one is dealt with. */
     fun strip(today: LocalDate) {
-        // an adhan that didn't come goes first, since one look clears it. Then the lock and the permissions, then the rest. Travel lasts and the
-        // nice-to-haves are never done, so they wait behind the others
-        val must = a.todo().any { it.must }
-        val all = reads.warnings(today, false).filter { it.id != "rest" }.sortedBy { when (it.id) { "calls" -> 0; "setup" -> if (must) 1 else 5; "travel" -> 4; else -> 3 } }
+        // a lock that was on and has gone off comes first, then the adhan that didn't come, then the other permissions, then the rest. Travel lasts and the nice-to-haves
+        // are never done, so they wait behind the others
+        val todo = a.todo(); val off = App.prefs.lockWas == true && todo.any { it.id == "lock" && it.must }; val must = todo.any { it.must }
+        val all = reads.warnings(today, false).filter { it.id != "rest" }.sortedBy { when (it.id) { "setup" -> if (off) 0 else if (must) 2 else 5; "calls" -> 1; "travel" -> 4; else -> 3 } }
         val w = all.firstOrNull() ?: return
-        val pic = when (w.id) { "setup" -> Pic.GEAR; "calls" -> Pic.ADHAN; "semester" -> Pic.TERM; "travel" -> Pic.PLANE; "risk" -> Pic.CLOCK; "move" -> Pic.CALENDAR; else -> Pic.BROOM }
         val more = if (all.size > 1) t("1 of {0}", Say.number(all.size)) else null
-        a.page.put(cream(pic, w.title, w.sub, w.act, more, emptyList(), w.tap))
+        a.page.put(cream(picFor(w.id), w.title, w.sub, w.act, more, emptyList(), { waitingFor(all) }, w.tap))
+    }
+
+    private fun picFor(id: String) = when (id) { "setup" -> Pic.GEAR; "calls" -> Pic.ADHAN; "semester" -> Pic.TERM; "travel" -> Pic.PLANE; "risk" -> Pic.CLOCK; "move" -> Pic.CALENDAR; else -> Pic.BROOM }
+
+    /** Everything behind "1 of 3", each with its picture, its words and its button. */
+    private fun waitingFor(all: List<DayPage.Notice>) = s.show {
+        put(a.title("What’s waiting", Night, 22f), 18)
+        all.forEachIndexed { k, w -> put(cream(picFor(w.id), w.title, w.sub, w.act, null, emptyList()) { s.close(); w.tap() }.apply { background = a.box(Hours.CARD, 0, 18); tag = "waiting-${w.id}" }, if (k == 0) 14 else 8) }
+        put(a.button("Close", Night, false) { s.close() }, 16)
     }
 
     /** Everything that didn't fit today. */

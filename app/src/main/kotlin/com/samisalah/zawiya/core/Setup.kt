@@ -24,8 +24,6 @@ object Setup {
     const val INFO = "info"
     const val BATTERY = "battery"
 
-    /** The line from hello to ready, for the little bar at the top. */
-    private val line = listOf(Step.HELLO, Step.LEVEL, Step.PLACE, Step.TIMES, Step.FIRM, Step.WHY, Step.HELD, Step.SWITCHON, Step.ALERTS, Step.AWAKE, Step.TRY, Step.READY)
     private val switch = setOf(Step.WHY, Step.HELD, Step.SWITCHON)
 
     /** Someone who had Zawiya before there were levels and a setup: no level, and they placed themselves, had the lock on, or saved a prayer. */
@@ -90,12 +88,6 @@ object Setup {
         went == INFO && at == Step.HELD -> Step.SWITCHON
         went == BATTERY && at == Step.AWAKE -> next(at, f)
         else -> settle(at, f)
-    }
-
-    /** How full the little bar is. */
-    fun share(at: Step): Float {
-        val on = when (at) { Step.LANGS -> Step.HELLO; Step.CITY -> Step.PLACE; Step.METHOD -> Step.TIMES; Step.NOLOCK, Step.DONE -> Step.READY; else -> at }
-        return (line.indexOf(on) + 1f) / line.size
     }
 
     /** Someone new to Islam starts gentle and without the oath. Going back to another level puts both back. Null leaves things as they are. */

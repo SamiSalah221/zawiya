@@ -27,7 +27,7 @@ class NextWidget : AppWidgetProvider() {
 
         private fun one(c: Context, g: Glance?, plan: String, size: SizeF): RemoteViews {
             if (g == null) return Widgets.ask(c, size)
-            val more = if (g.third) t("The last third of the night") else plan; val f = g.small(Widgets.room(c, g, size), more.isNotEmpty()); val look = Widgets.look()
+            val more = if (g.third) t("The last third of the night") else plan; val f = g.small(Widgets.room(c, g, size), more.isNotEmpty()); val look = Widgets.look(g.at)
             return RemoteViews(c.packageName, if (f.flat) R.layout.next_widget_line else R.layout.next_widget).apply {
                 Widgets.root(this, c, size, look)
                 Widgets.text(this, R.id.w_name, g.line(f.short), f.now, look) { it.text }

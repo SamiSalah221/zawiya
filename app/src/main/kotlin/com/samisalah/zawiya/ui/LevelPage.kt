@@ -82,14 +82,15 @@ internal class LevelPage(private val a: MainActivity) {
     private var choice: Stage? = null
     private var found: Pair<String, Offer?>? = null
 
-    private val about = mapOf(
-        Stage.NEW to "It walks you through wudu and the prayer, a little at a time.",
-        Stage.ON_TIME to "Five prayers and a phone that closes for them. Nothing else.",
-        Stage.SUNNAH to "The extra prayers, and what to say after each one.",
-        Stage.FULL to "Your tasks and classes too, fit around prayer.",
-    )
-
     companion object {
+        /** What each level gives, in a line. */
+        val about = mapOf(
+            Stage.NEW to "It walks you through wudu and the prayer, a little at a time.",
+            Stage.ON_TIME to "Five prayers and a phone that closes for them. Nothing else.",
+            Stage.SUNNAH to "The extra prayers, and what to say after each one.",
+            Stage.FULL to "Your tasks and classes too, fit around prayer.",
+        )
+
         /** What each of the five is, for someone new. */
         val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "Midday, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
             Prayer.MAGHRIB to "At sunset, 3 rakat", Prayer.ISHA to "At night, 4 rakat")
@@ -113,13 +114,13 @@ internal class LevelPage(private val a: MainActivity) {
     fun day(today: LocalDate, shape: DayShape): Unit = with(a) {
         val now = App.now(); val first = p.level == Stage.NEW.n
         masjidPage.onDay(); saveMasjidCard(); dayPage.notices(today)
+        // the five skies run to both edges, and what’s under them keeps the margin
+        dayPage.skies(today, first)
         inset { simpleDay(today, shape, now, first) }
     }
 
     private fun simpleDay(today: LocalDate, shape: DayShape, now: Long, first: Boolean): Unit = with(a) {
         val next = Engine.around(now).first { it.adhan > now }
-        dayPage.skies(today, first)
-        nowAt = null
         // the dua list and Friday's question keep their place, for whoever has them
         if (p.shows("duas")) a.duas.now(page, ink)
         if (p.shows("khutbah")) a.khutbah.now(page, Band.DHUHR, true, ink)
@@ -177,12 +178,15 @@ internal class LevelPage(private val a: MainActivity) {
         // the moving figures themselves, still until the guide is open
         page.put(row {
             isBaselineAligned = false
-            listOf(Triple("guide pray", "Learn to pray", "p-ruku"), Triple("guide wudu", "Make wudu", "face")).forEachIndexed { i, (room, name, step) ->
+            listOf(Triple("guide pray", "Learn to pray", "p-ruku") to Pic.RUG, Triple("guide wudu", "Make wudu", "face") to Pic.DROP).forEachIndexed { i, (what, pic) ->
+                val (room, name, step) = what
                 put(col {
                     background = box(com.samisalah.zawiya.core.Hours.CARD, 0, 20); clipToOutline = true; isClickable = true; isFocusable = true; contentDescription = t(name); foreground = press(com.samisalah.zawiya.core.Hours.INK)
                     setOnClickListener { open(room) }
-                    val figure = GuideFigure(a, step, App.prefs.guideWho == "woman", still = true).apply { held = 0f; importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS }
-                    put(figure, 0, FILL, dp(128))
+                    // the figure stands on the color of its own picture
+                    val on = Skin.SHUT_NIGHT.let { Ink(it.bg, pic.color, it.text, it.soft, it.line, it.edge, it.accent, it.onAccent, it.gold) }
+                    val figure = GuideFigure(a, step, App.prefs.guideWho == "woman", ink = on, still = true).apply { held = 0f; importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS; setBackgroundColor(pic.color) }
+                    put(figure, 0, FILL, dp(172))
                     put(label(name, 16f, com.samisalah.zawiya.core.Hours.CARD_WORDS, BOLD) { gravity = Gravity.CENTER; pad(dp(8), dp(8), dp(8), dp(10)) })
                 }, if (i == 0) 0 else 10, 0, FILL, 1f)
             }

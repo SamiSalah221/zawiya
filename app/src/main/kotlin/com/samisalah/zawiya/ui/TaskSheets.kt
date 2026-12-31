@@ -17,7 +17,6 @@ import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Calendars
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.GuardService
-import java.time.LocalDate
 
 /** Adding, starting, changing and clearing things on the day. */
 internal class TaskSheets(private val a: MainActivity) {
@@ -25,51 +24,16 @@ internal class TaskSheets(private val a: MainActivity) {
     private val ink: Ink get() = Night
     private fun c(i: Int) = POINTS[i].second
 
-    /** The plus at the top of the day. */
-    fun add() = s.list("Add", rows = listOf(
-        Sheets.Row("Something to do", "Goes in the first space that fits", R.drawable.ic_check, c(3)) { edit(null) },
-        Sheets.Row("Somewhere to be", "The gym, a visit. The phone can stay closed until you’re there", R.drawable.ic_maps, c(4)) { a.places.lockIn(null) },
-        Sheets.Row("Work on one thing now", "Closes the phone while you do it", R.drawable.ic_focus, c(5)) { firstFocus { focus() } },
-        Sheets.Row("Quran pages", pages(), R.drawable.ic_quran, c(1)) { a.open("quran") },
-        Sheets.Row("A daily habit", "Small and steady", R.drawable.ic_adhkar, c(0)) { a.open("habits") },
-        Sheets.Row("Someone to make dua for", "They come up between the adhan and the iqamah", R.drawable.ic_heart, c(2)) { a.duas.edit(null) },
-        Sheets.Row("Something from outside", "A calendar, or a list of tasks", R.drawable.ic_calendar, c(6)) { outside() }))
+    /** The plus, and "Add to" on a part of My day, which comes with that part’s sun lit. */
+    fun add(part: String? = null) = PlusSheet(a).show(null, from = part)
 
-    private fun pages() = Engine.pagesToday().let { (n, g) -> if (n >= g) "Today’s are done" else t("{0} left today", Reports.plural(g - n, "page")) }
-
-    private fun outside() = s.list("Bring something in", rows = listOf(
+    fun outside() = s.list("Bring something in", rows = listOf(
         Sheets.Row("A calendar", "Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid", R.drawable.ic_calendar, c(6)) { a.open("calendars") },
         Sheets.Row(if (App.prefs.unloadAt == 0L) "A list of tasks" else "Tasks from Unload", if (App.prefs.unloadAt == 0L) "Paste it, one on each line" else t("Last on {0}", Say.short(Engine.date(App.prefs.unloadAt))), R.drawable.ic_pen, c(5)) { a.fromUnload() }))
 
     // ---- a task ----
 
-    fun edit(t: Task?, first: String = "") {
-        val today = Engine.currentDay()
-        var mins: Int? = t?.minutes ?: if (t == null) 30 else null; var due: LocalDate? = if (t == null) today else t.due; var pr = t?.priority ?: 2
-        val name = a.field(t?.title ?: first, "What is it?")
-        s.show {
-            put(a.title(if (t == null) "Something to do" else "Change it", ink, 22f), 18); put(name, 14)
-            fun part(title: String, w: () -> View) { put(a.label(title, 15f, ink.soft, MEDIUM), 18); val box = a.col(); put(box, 8); fun fill() { box.removeAllViews(); box.put(w()) }; fill(); box.tag = { fill() } }
-            fun again(v: View?) { @Suppress("UNCHECKED_CAST") (v?.tag as? () -> Unit)?.invoke() }
-            var b1: View? = null; var b2: View? = null; var b3: View? = null
-            part("How long?") { a.pills(listOf(15, 30, 45, 60, 90, 120), mins ?: 0, { if (it % 60 == 0) t("{0} h", it / 60) else "$it" }) { mins = it; again(b1) } }; b1 = getChildAt(childCount - 1)
-            part("When?") {
-                val all = listOf("Today" to today, "Tomorrow" to today.plusDays(1), "This week" to today.plusDays(6), "Any time" to null)
-                a.pills(all, all.firstOrNull { it.second == due } ?: ("" to LocalDate.MIN), { it.first }) { due = it.second; again(b2) }
-            }; b2 = getChildAt(childCount - 1)
-            part("How much does it matter?") { a.pills(listOf(1, 2, 3), pr, { when (it) { 1 -> "A lot"; 2 -> "Normal"; else -> "Whenever" } }) { pr = it; again(b3) } }; b3 = getChildAt(childCount - 1)
-            put(a.button(if (t == null) "Put it on my day" else "Save", ink, true) {
-                val n = name.text.toString().trim()
-                if (n.isEmpty()) { name.error = "Say what it is"; return@button }
-                val same = App.store.tasks().firstOrNull { it.id != t?.id && Clear.same(it.title, n) }
-                val x = (t ?: Task("z" + App.now(), n, mins, due, pr, made = App.now())).copy(title = n, minutes = mins, due = due, priority = pr)
-                App.store.putTask(x); s.close(); a.draw(true)
-                val at = Engine.planDay(today).entries.firstOrNull { it.task?.id == x.id }
-                s.say(when { same != null -> t("Added. You already have one called “{0}”.", same.title); at != null -> t("It’s at {0}.", Engine.hm(at.s)); due == today -> "There’s no room left today, so it waits below."; else -> "Saved for later." })
-            }, 24)
-            put(a.button("Cancel", ink, false) { s.close() }, 10)
-        }
-    }
+    fun edit(t: Task?, first: String = "") = PlusSheet(a).show(t, first)
 
     fun open(e: Entry?, t: Task) = s.list(t.title, listOfNotNull(e?.let { t("{0} to {1}.", Engine.hm(it.s), Engine.hm(it.e)) }, e?.why?.ifEmpty { null }, if (t.began > 0) t("Started at {0}.", Engine.hm(t.began)) else null).joinToString(" "), listOfNotNull(
         Sheets.Row("Done", "You finished it", R.drawable.ic_check, c(3)) { tick(t) },

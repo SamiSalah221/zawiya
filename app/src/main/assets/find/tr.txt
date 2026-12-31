@@ -72,7 +72,6 @@ closed kapalı kalanlar engelli
 extras açılabilen diğer uygulamalar
 try dene deneme test
 setup kurulum izinler eksik
-look görünüm karanlık aydınlık koyu gece renk
 more daha fazla gizli
 # whole things people say, with commas between them
 closes.say telefonum açılmıyor, telefon kilitlendi, telefonum neden kilitli, ne zaman kapanır, acil, acil durum, telefonumu açamıyorum, açılsın, telefonum kilitli, beni içeri al, telefona giremiyorum, giremiyorum

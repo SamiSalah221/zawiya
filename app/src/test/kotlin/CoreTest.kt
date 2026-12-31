@@ -396,11 +396,13 @@ END:VCALENDAR""".replace("\n", "\r\n")
     findRules(File(args[0]).absoluteFile.parentFile.parentFile)
     frontRules()
     colorRules()
+    setupSkyRules()
     hourRules()
     taskPicRules()
     motionRules()
     archRules()
     backRules()
+    placeRules(sh)
 
     println("$n checks passed")
 }

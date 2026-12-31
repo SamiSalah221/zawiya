@@ -20,7 +20,7 @@ object Everything {
         Group(Door.APPS, "Around prayer", listOf("stand", "lights", "addons", "wuducheck", "sunnah", "friday", "ramadan")),
         Group(Door.APPS, "Calendars and school", listOf("calendars", "semester")),
         Group(Door.APPS, "Your day and places", listOf("yourday", "sleep", "lockins", "clean", "learned")),
-        Group(Door.APPS, "Reading and language", listOf("language", "reading", "spell", "look", "level")),
+        Group(Door.APPS, "Reading and language", listOf("language", "reading", "spell", "level")),
         Group(Door.APPS, "Looking after Zawiya", listOf("data", "updates", "suggest", "setup", "about", "more")),
     )
 }

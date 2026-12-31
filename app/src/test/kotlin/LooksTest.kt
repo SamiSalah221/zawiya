@@ -10,7 +10,6 @@ import com.samisalah.zawiya.core.Run
 import com.samisalah.zawiya.core.Tone
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Walk
-import com.samisalah.zawiya.ui.ArchHead
 import com.samisalah.zawiya.ui.GuideView
 import com.samisalah.zawiya.ui.KhattView
 import com.samisalah.zawiya.ui.MainActivity
@@ -18,6 +17,8 @@ import com.samisalah.zawiya.ui.Skin
 import com.samisalah.zawiya.ui.WidgetActivity
 import com.samisalah.zawiya.ui.Widgets
 import com.samisalah.zawiya.ui.picker
+import com.samisalah.zawiya.core.Hours
+import com.samisalah.zawiya.core.widgetSky
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -44,64 +45,59 @@ class LooksTest : Phone() {
 
     /** Opening the guide from its page settles its colors again. A redraw doesn’t, and nor does leaving it on the closed phone. */
     @Test fun theGuideOpenedAgain() {
-        p.look = "light"; p.guideWho = "man"; p.guideAsked = true
+        at("2026-12-29T12:45"); p.guideWho = "man"; p.guideAsked = true
         val a = main(); a.open("guide pray"); settle(); assertEquals(false, Walk.page?.night)
-        p.look = "dark"; a.draw(); settle(); assertEquals("in the middle of it", false, Walk.page?.night)
+        at("2026-12-29T21:00"); a.draw(); settle(); assertEquals("in the middle of it", false, Walk.page?.night)
         a.open("guide pray"); settle(); assertEquals(true, Walk.page?.night)
 
         val run = Run("closed", Guide.prayer(Prayer.FAJR, false, false), Prayer.FAJR)
         val host = object : GuideView.Host { override fun leave() = Unit; override val keeps = true }
         GuideView(RuntimeEnvironment.getApplication(), run, null, host).leave()
-        p.look = "light"; assertSame(Skin.SHUT_NIGHT, GuideView(RuntimeEnvironment.getApplication(), run, null, host).ink)
+        at("2026-12-29T12:45"); assertSame(Skin.SHUT_NIGHT, GuideView(RuntimeEnvironment.getApplication(), run, null, host).ink)
     }
 
-    /** Which colors each choice gives, on either side of Maghrib and of sunrise. */
+    /** Which colors each choice gives, at each prayer. */
     @Test fun eachChoiceThroughTheDay() {
         val day = Engine.shape(today); val d = Colors.WIDGET_DARK; val l = Colors.WIDGET_LIGHT
-        for ((moment, dark) in listOf(day.sunrise - 60_000 to true, day.sunrise + 60_000 to false, day.slots[3].adhan - 60_000 to false, day.slots[3].adhan + 60_000 to true)) {
-            App.fixedNow = moment
+        for ((i, slot) in day.slots.withIndex()) {
+            App.fixedNow = slot.adhan + 60_000
             fun look(choice: String): Pair<Tone, Tone> { p.widgetLook = choice; return Widgets.look() }
-            val now = if (dark) d else l
-            p.look = "sun"; assertEquals(now to now, look("sun")); assertEquals(d to d, look("night")); assertEquals(l to d, look("phone")); assertEquals(Colors.WIDGET_CLEAR to Colors.WIDGET_CLEAR, look("clear"))
-            p.look = "light"; assertEquals("like Zawiya", l to l, look("sun"))
-            p.look = "dark"; assertEquals("like Zawiya", d to d, look("sun"))
+            val (sky, other) = look("sun"); assertEquals(sky, other); assertEquals(widgetSky(Hours.all[i]).bg, sky.bg)
+            assertEquals(d to d, look("night")); assertEquals(l to d, look("phone")); assertEquals(Colors.WIDGET_CLEAR to Colors.WIDGET_CLEAR, look("clear"))
         }
     }
 
-    /** The calligraphy is in the arch, or in the page when there’s no room for the arch. It is never gone. */
+    /** The calligraphy is on the first page at every height. It is never gone. */
     @Test fun theFirstPageKeepsItsName() {
         App.app.getSharedPreferences("zawiya", 0).edit().clear().commit(); p.setup = "hello"; Engine.timesChanged()
         val a = main(); val root = a.window.decorView
-        fun arch() = find(root) { it is ArchHead } as ArchHead
         fun name() = find(root) { it is KhattView } as KhattView
-        val seen = HashSet<Boolean>()
         for (tall in listOf(1f, .9f, .8f, .7f, .6f, .5f, .4f, 1f)) {
             save(root, "setup_hello_${(tall * 100).toInt()}", tall)
-            assertEquals("in the page only without an arch, at $tall", arch().bareNow, name().height > 0); seen += arch().bareNow
+            assertTrue("the name is there at $tall", name().height > 0)
         }
-        assertEquals("some tall enough for the arch and some not", setOf(true, false), seen)
     }
 
     /** The guide takes the closed phone’s colors when it opens, and keeps them however the sun moves. */
     @Test fun theGuideByDayAndByNight() {
         for ((look, ink) in listOf("light" to Skin.SHUT_DAY, "dark" to Skin.SHUT_NIGHT)) for (who in listOf("man", "woman")) {
-            p.look = look; p.guideWho = who; p.guideAsked = true
+            at(if (look == "light") "2026-12-29T12:45" else "2026-12-29T21:00"); p.guideWho = who; p.guideAsked = true
             val run = Run("wudu", Guide.prayer(Prayer.FAJR, false, false), Prayer.FAJR)
             val host = object : GuideView.Host { override fun leave() = Unit }
             val v = GuideView(RuntimeEnvironment.getApplication(), run, null, host)
             assertSame(ink, v.ink); save(v.also { it.setBackgroundColor(it.ink.bg) }, "guide_${look}_$who")
-            p.look = if (look == "light") "dark" else "light"
+            at(if (look == "light") "2026-12-29T21:00" else "2026-12-29T12:45")
             assertSame("it never turns in the middle", ink, GuideView(RuntimeEnvironment.getApplication(), run, null, host).ink)
         }
     }
 
-    private fun setupByNight(name: String) {
-        p.look = "dark"
-        for (s in listOf("hello", "times", "why", "held", "ready")) { p.setup = s; shot(main(), "${name}_$s") }
+    /** Setup looks the same whatever the hour is. */
+    @Test fun setupAtNight() {
+        old(); at("2026-12-29T21:00")
+        for (s in listOf("hello", "times", "why", "held", "ready")) { p.setup = s; shot(main(), "setup_night_$s") }
     }
-    @Test fun setupAtNight() { old(); setupByNight("setup_night") }
 
-    /** The date and time pickers match the page under them: dark on the pages inside, and by the Look setting during setup. */
+    /** The date and time pickers match the page under them. */
     @Test fun pickers() {
         val a = main()
         assertEquals(com.samisalah.zawiya.R.style.PickerNight, picker())
@@ -110,12 +106,19 @@ class LooksTest : Phone() {
         }
     }
 
+    /** The page of widget colors, with each one picked, and each widget at every prayer. */
     @Test fun eachWidgetChoice() {
         at("2026-12-29T16:20")
-        for (look in listOf("light", "dark")) for (choice in listOf("sun", "night", "clear", "phone")) {
-            p.look = look; p.widgetLook = choice
+        for (choice in listOf("sun", "night", "clear", "phone")) {
+            p.widgetLook = choice
             val a = Robolectric.buildActivity(WidgetActivity::class.java, Intent(RuntimeEnvironment.getApplication(), WidgetActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 71)).setup().get()
-            shot(a, "widgets_${look}_$choice")
+            shot(a, "widgets_$choice", 1.3f)
+        }
+        p.widgetLook = "sun"
+        for (s in Engine.shape(today).slots) {
+            App.fixedNow = s.adhan + 60_000
+            val a = Robolectric.buildActivity(WidgetActivity::class.java).setup().get()
+            shot(a, "widgets_at_${s.prayer.id}", 1.3f)
         }
     }
 

@@ -4,8 +4,11 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.drawable.RippleDrawable
 import android.location.Location
 import android.net.Uri
 import android.os.PowerManager
@@ -17,6 +20,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -25,19 +29,22 @@ import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Cities
 import com.samisalah.zawiya.core.City
 import com.samisalah.zawiya.core.Closes
+import com.samisalah.zawiya.core.Colors
+import com.samisalah.zawiya.core.Hour
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Method
 import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.Setup
 import com.samisalah.zawiya.core.SetupFacts
+import com.samisalah.zawiya.core.SetupSkies
 import com.samisalah.zawiya.core.Stage
 import com.samisalah.zawiya.core.Step
 import com.samisalah.zawiya.core.Style
 import com.samisalah.zawiya.core.Trying
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
-import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Closing
 import com.samisalah.zawiya.guard.Copy
@@ -49,16 +56,13 @@ import com.samisalah.zawiya.guard.Where
 
 /**
  * The first time setup: one question a screen, with no bar along the bottom. It sits over the rest of the app until it's finished.
- * Buttons that move someone forward are at the bottom of every screen.
+ * A day passes as they go, from Fajr's sky to Isha's. Words stand on the sky, anything to read at length on paper, and the button that
+ * moves someone forward is at the bottom of every screen.
  */
 internal class SetupPage(private val a: MainActivity) {
-    /** The same colors as the pages inside the app, cream by day and dark by night. */
-    private val ink: Ink get() = a.ink
     private val p get() = App.prefs
 
-    private var root: LinearLayout? = null
-    private var wall: ArchHead? = null
-    private var onWall: LinearLayout? = null
+    private var root: SetupRoom? = null
     private var scroller: ScrollView? = null
     private var drawn: Step? = null
     private var top = 0
@@ -75,12 +79,17 @@ internal class SetupPage(private val a: MainActivity) {
     private var itsOn = false
     private var typed = ""
     private var cities: Cities? = null
+    /** The words on this step's sky, and on the ground under it. */
+    private var ink: Ink = skyInk(Hours.FAJR)
+    private var ground: Ink = ink
 
     /** Where the phone is. Tests stand in for it. */
     var finder: ((Location?) -> Unit) -> Unit = { a.here(it) }
 
     val up: Boolean get() = p.setup.isNotEmpty() && p.setup != Step.DONE.id
     private val at: Step get() = Step.of(p.setup) ?: Step.HELLO
+    /** The page's colors: the sky of the step it's on. */
+    fun colors(): Ink = skyInk(SetupSkies.hour(Setup.settle(at, facts())))
     private fun facts() = SetupFacts(Closing.enabled(a), Closing.reminds, p.placed)
     val canGoBack: Boolean get() = Setup.back(at, facts()) != null
     /** Too little height, or letters too big for it, to keep buttons still at the bottom. */
@@ -191,17 +200,12 @@ internal class SetupPage(private val a: MainActivity) {
     // ---- the frame around every screen ----
 
     fun insets(t: Int, b: Int) { top = t; bottom = b; root?.let(::margins) }
-    /** The wall runs up behind the status bar, so only what's on it is moved down. */
-    private fun margins(v: View) {
-        (v.layoutParams as? FrameLayout.LayoutParams)?.apply { bottomMargin = bottom; v.layoutParams = this }
-        onWall?.setPadding(0, top, 0, 0); wall?.let { it.bar = top + headHeight; it.requestLayout() }
-    }
-    /** The progress line and the row with the back button. */
-    private val headHeight: Int get() = a.dp(if (short) 8 + 5 + 50 else 16 + 5 + 58)
+    /** The sky runs up behind the status bar and down to the edge, so only what's on it is moved in. */
+    private fun margins(v: SetupRoom) = v.column.setPadding(0, top, 0, bottom)
 
     private fun remove() {
         val v = root ?: return
-        a.frame.removeView(v); root = null; wall = null; onWall = null; scroller = null; drawn = null
+        a.frame.removeView(v); root = null; scroller = null; drawn = null
         a.scroll.visibility = View.VISIBLE
     }
 
@@ -214,79 +218,91 @@ internal class SetupPage(private val a: MainActivity) {
         val keep = if (drawn == s) scroller?.scrollY ?: 0 else 0
         root?.let(a.frame::removeView)
 
-        val content = a.col { pad(a.dp(24), a.dp(10), a.dp(24), a.dp(16)) }
-        val actions = a.col { if (short) pad(0, a.dp(14), 0, 0) else pad(a.dp(24), a.dp(14), a.dp(24), a.dp(14)) }
+        val hour = SetupSkies.hour(s)
+        ink = skyInk(hour)
+        // on a short screen the buttons are in the page, up on the sky
+        ground = if (short) ink else SetupSkies.foot(hour).let { Ink(it, it, ink.text, ink.text, ink.line, ink.edge, ink.accent, ink.onAccent, ink.gold, ink.warn) }
+        val content = a.col { pad(a.dp(16), a.dp(if (short) 6 else 22), a.dp(16), a.dp(16)) }
+        val actions = a.col { if (short) pad(0, a.dp(14), 0, 0) else pad(a.dp(16), a.dp(10), a.dp(16), a.dp(14)) }
         // the faded edge says there's more below
         val scroll = ScrollView(a).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(a.dp(36)); addView(content) }
-        val look = if (ink === Skin.DARK) Colors.SHUT_NIGHT else Colors.SHUT_DAY
-        val art = art(s); val greets = s == Step.HELLO
-        // a short screen keeps the calligraphy in the page, and only the strip of wall
-        val arched = !short && (art != 0 || greets)
-        val head = ArchHead(a, ink, if (arched && greets) "zawiya" else null, 0, top + headHeight)
-        head.page(ink === Skin.DARK, arched, art, a.dp(if (greets) 200 else 150), a.dp(if (greets) 108 else 84))
-        val over = a.col {
-            setPadding(0, top, 0, 0)
-            put(progress(Setup.share(s), look.onWall), 0).let { (it.layoutParams as LinearLayout.LayoutParams).apply { marginStart = a.dp(24); marginEnd = a.dp(24); topMargin = a.dp(if (short) 8 else 16) } }
-            put(a.row {
-                pad(a.dp(18), a.dp(if (short) 2 else 8), a.dp(18), 0); minimumHeight = a.dp(if (short) 50 else 58)
-                if (s != Step.HELLO) put(a.row {
-                    gravity = Gravity.CENTER; background = a.box(0, look.onWall, 24); isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { goBack() }
-                    put(a.icon(R.drawable.ic_back, look.onWall, 22), 0, a.dp(22), a.dp(22))
-                }, 0, a.dp(48), a.dp(48))
-            })
+        val header = FrameLayout(a).apply {
+            minimumHeight = a.dp(if (short) 50 else 62)
+            addView(DayDots(a, Hours.all.indexOf(hour), short), FrameLayout.LayoutParams(WRAP, WRAP, Gravity.CENTER))
+            if (s != Step.HELLO) addView(a.row {
+                gravity = Gravity.CENTER; background = RippleDrawable(ColorStateList.valueOf(0x33808080), a.box(0, ink.line, 24), a.box(Color.WHITE, 0, 24))
+                isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { goBack() }
+                put(a.icon(R.drawable.ic_back, ink.text, 22), 0, a.dp(22), a.dp(22))
+            }, FrameLayout.LayoutParams(a.dp(48), a.dp(48), Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = a.dp(8) })
         }
-        val all = ShutColumn(a).apply {
-            setBackgroundColor(ink.bg); isClickable = true
-            addView(FrameLayout(a).apply { addView(head, FrameLayout.LayoutParams(FILL, WRAP)); addView(over, FrameLayout.LayoutParams(FILL, WRAP)) }, LinearLayout.LayoutParams(FILL, WRAP))
-            put(scroll, 0, FILL, 0, 1f)
-            if (!short) put(actions)
-        }
-        wall = head; onWall = over
+        val all = SetupRoom(a, hour, short, header, scroll, content, actions)
         a.scroll.visibility = View.GONE
         a.frame.addView(all, a.frame.indexOfChild(a.scroll) + 1, FrameLayout.LayoutParams(FILL, FILL))
         margins(all); root = all; scroller = scroll; drawn = s
 
         screen(s, content, actions)
-        if (short) content.put(actions, 0)
+        if (short) content.put(actions, 0) else if (actions.childCount == 0) actions.visibility = View.GONE
         if (itsOn) { itsOn = false; a.sheets.say("It’s on.") }
         a.each = { if (trying && !Trial.on) { trying = false; if (at == Step.TRY) { if (Trial.seen) next() else { cut = true; a.draw() } } } }
         if (keep > 0) scroll.post { scroll.scrollTo(0, keep) }
         return true
     }
 
-    /** What stands in the arch on each screen that has one. */
-    private fun art(s: Step): Int = when (s) {
-        Step.PLACE -> R.drawable.ic_maps; Step.WHY, Step.TRY -> R.drawable.ic_shut; Step.SWITCHON, Step.READY -> R.drawable.ic_check
-        Step.ALERTS, Step.NOLOCK -> R.drawable.ic_note; Step.AWAKE -> R.drawable.ic_clock
-        else -> 0
-    }
-
-    private fun progress(full: Float, color: Int) = a.row {
-        background = a.box(color and 0x00FFFFFF or 0x40000000, 0, 3); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        put(View(a).apply { background = a.box(color, 0, 3) }, 0, 0, a.dp(5), full)
-        put(View(a), 0, 0, a.dp(5), 1f - full)
-    }
-
     // ---- pieces ----
 
     private fun LinearLayout.heading(s: String) {
-        put(a.title(s, ink, if (short) 24f else 29f), 0)
+        put(a.title(s, ink, if (short) 24f else 31f).centred(), 0)
         named(t(s))
     }
     /** A screen reader says the new screen's name, once, and not again when the same screen is drawn over. */
     private fun named(s: String) { if (fresh) root?.accessibilityPaneTitle = s }
-    private fun LinearLayout.words(s: String, top: Int = 10) = put(a.body(s, ink, if (short) 15f else 17f), top)
-    private fun LinearLayout.note(s: String) = put(a.label(s, 15f, ink.gold, MEDIUM), 16)
-    private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ink, true, null, tap), if (childCount == 0) 0 else 11)
-    private fun LinearLayout.other(s: String, tap: () -> Unit) = put(a.button(s, ink, false, null, tap), if (childCount == 0) 0 else 11)
-    private fun LinearLayout.small(s: String, tap: () -> Unit) = put(a.link(s, ink, tap).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }, 4)
-    private fun LinearLayout.choice(s: String, on: Boolean, top: Int, tap: () -> Unit) = put(a.button(s, ink, false, null, tap).apply {
+    private fun LinearLayout.words(s: String, top: Int = 10) = put(a.label(s, if (short) 15f else 17f, ink.text, MEDIUM).centred(), top)
+    private fun LinearLayout.note(s: String) = put(a.label(s, 16f, ink.text, BOLD).centred(), 16)
+    private fun LinearLayout.gap() = if (childCount == 0) 0 else 11
+    /** The one gold button. */
+    private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ground, true, null, tap).apply {
+        minimumHeight = a.dp(60)
+        // where the gold is nearly the color of what's behind it, an edge in the hour's deep color keeps it a button
+        if (Colors.contrast(Hours.GOLD, ground.bg) < 1.6) foreground = a.box(Color.TRANSPARENT, 0, 30).apply { setStroke(a.dp(2), SetupSkies.hour(at).page) }
+    }, gap())
+    /** The quiet ways out, under it. */
+    private fun LinearLayout.other(s: String, tap: () -> Unit) = put(a.link(s, ground, tap).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }, 2)
+    /** A wide picture card, ringed in gold when it's the one picked. */
+    private fun LinearLayout.pick(s: String, pic: Pic, on: Boolean, top: Int, sub: String? = null, tap: () -> Unit) = put(a.choice(s, ink, true, pic, sub, tap).apply {
         isSelected = on
-        if (on) background = a.box(ink.panel, ink.gold, 30)
+        if (on) foreground = a.box(Color.TRANSPARENT, 0, 24).apply { setStroke(a.dp(4), Hours.GOLD) }
     }, top)
-    private fun LinearLayout.card(f: LinearLayout.() -> Unit) = put(a.card(ink) { pad(a.dp(18), a.dp(4), a.dp(16), a.dp(4)); f() }, 16)
-    private fun LinearLayout.line() = put(a.rule(ink), 0, FILL, a.dp(1))
-    private fun tick(on: Boolean) = a.row { put(TickView(a, ink.gold, ink.edge, on, true).apply { isClickable = false; isFocusable = false }, 0, a.dp(44), a.dp(44)) }
+    private fun LinearLayout.card(f: LinearLayout.() -> Unit) = put(a.card(PAPER) { pad(a.dp(18), a.dp(4), a.dp(16), a.dp(4)); f() }, 16)
+    private fun LinearLayout.line() = put(a.rule(PAPER), 0, FILL, a.dp(1))
+    private fun tick(on: Boolean) = a.row { put(TickView(a, PAPER.gold, PAPER.edge, on, true).apply { isClickable = false; isFocusable = false }, 0, a.dp(44), a.dp(44)) }
+
+    /** The row to look for in the phone's settings, with its switch on. */
+    private fun LinearLayout.settingsRow() {
+        val name = a.getString(R.string.service_name)
+        put(a.col {
+            background = a.box(PAPER.panel, 0, 28); pad(a.dp(12), a.dp(14), a.dp(12), a.dp(12))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES; isFocusable = true; contentDescription = t("{0}. {1}", t("Accessibility"), name)
+            put(a.col {
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+                put(a.label("Accessibility", 15f, PAPER.soft, MEDIUM) { pad(a.dp(6), 0, a.dp(6), 0) })
+                put(a.col {
+                    background = a.box(WHITE, 0, 20).apply { setStroke(a.dp(4), Hours.GOLD) }; pad(a.dp(12), a.dp(14), a.dp(12), a.dp(14))
+                    val pic = ImageView(a).apply { setImageResource(Pic.LOCK.res); background = a.box(Pic.LOCK.color, 0, 14); setPadding(a.dp(5), a.dp(5), a.dp(5), a.dp(5)) }
+                    val words = a.label(name, 17f, PAPER.text, BOLD)
+                    val on = SwitchView(a, true, SWITCHED)
+                    // with large letters the name has a line of its own, so no word of it is broken
+                    val stacked = a.big >= 1.3f || a.resources.configuration.screenWidthDp < 340
+                    put(a.row {
+                        put(pic, 0, a.dp(48), a.dp(48))
+                        if (stacked) put(View(a), 0, 0, 1, 1f) else put(words, 12, 0, WRAP, 1f)
+                        put(on, 12, WRAP, WRAP)
+                    })
+                    if (stacked) put(words, 10)
+                }, 10)
+                put(View(a).apply { background = a.box(0x1F6B4630, 0, 20) }, 10, FILL, a.dp(44))
+            })
+        }, 22)
+    }
 
     // ---- the screens ----
 
@@ -300,25 +316,22 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun hello(c: LinearLayout, b: LinearLayout) {
-        // it's here unless it's up in the arch, and it comes back when there's no room for that
-        val name = KhattView(a, "zawiya", ink.gold, 48, 220)
-        if (!short) wall?.let { name.out = true; it.spare = name }
-        name.above = a.dp(6); name.below = a.dp(if (short) 12 else 8)
-        c.put(name, 0, WRAP)
-        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 29f), if (short) 0 else 4)
+        c.addView(KhattView(a, "zawiya", ink.text, if (short) 40 else 52, 220), LinearLayout.LayoutParams(WRAP, WRAP).apply { gravity = Gravity.CENTER_HORIZONTAL })
+        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 31f).centred(), 8)
         named(t("Welcome to Zawiya"))
         c.words("Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.")
-        val own = App.app.picked
-        c.card { put(a.item("Language", own?.label ?: "The same as your phone", ink, null, a.label(Words.lang.label, 15f, ink.gold, MEDIUM)) { move(Step.LANGS) }) }
+        // by the button, unless it takes too much of the screen there
+        val by = if (short || a.big >= 1.3f) c else b
+        by.pick(Words.lang.label, Pic.LANG, false, if (by === c) 20 else 0, "Tap to change the language") { move(Step.LANGS) }
         b.main("Continue") { next() }
-        b.small("I have a saved copy") { a.file(16, "*/*") }
+        b.other("I have a saved copy") { a.file(16, "*/*") }
     }
 
     private fun langs(c: LinearLayout) {
         c.heading("Language")
         val own = App.app.picked
         c.card {
-            fun one(l: Lang?, name: String, sub: String) = put(a.item(name, sub, ink, null, tick(own == l)) {
+            fun one(l: Lang?, name: String, sub: String) = put(a.item(name, sub, PAPER, null, tick(own == l)) {
                 p.setup = Step.HELLO.id
                 // picking draws everything again in the new language, the way the other way round
                 if (own == l) a.draw() else { App.app.pick(l); a.recreate() }
@@ -337,7 +350,8 @@ internal class SetupPage(private val a: MainActivity) {
     private fun level(c: LinearLayout) {
         c.heading("What fits you today?")
         c.words("You can change this any time. Nothing is lost.")
-        Stage.entries.forEachIndexed { i, x -> c.choice(x.label, p.level == x.n, if (i == 0) 20 else 11) { pickLevel(x.n) } }
+        val pics = mapOf(Stage.NEW to Pic.RUG, Stage.ON_TIME to Pic.ADHAN, Stage.SUNNAH to Pic.BEADS, Stage.FULL to Pic.WORK)
+        Stage.entries.forEachIndexed { i, x -> c.pick(x.label, pics.getValue(x), p.level == x.n, if (i == 0) 20 else 12, LevelPage.about.getValue(x)) { pickLevel(x.n) } }
     }
 
     private fun place(c: LinearLayout, b: LinearLayout) {
@@ -353,23 +367,23 @@ internal class SetupPage(private val a: MainActivity) {
         c.heading("Type your city")
         if (refused) c.note("That’s fine. Type your city instead.")
         c.words("Any town of about 5,000 people or more. The list is inside Zawiya, so nothing is sent anywhere.")
-        val f = a.field(typed, "Type a city", ink); val list = a.col()
+        val f = a.field(typed, "Type a city", PAPER); val list = a.col()
         var found: List<City> = emptyList()
         fun arabic(q: String) = Words.lang.rtl || q.any { it in '\u0600'..'\u06ff' }
         fun look() {
             val q = f.text.toString(); typed = q; list.removeAllViews(); found = emptyList()
             if (Cities.fold(q).length < 2) return
-            val r = cities?.find(q, Words.lang.locale, 12) ?: run { list.put(a.small("Getting the list ready", ink), 10); return }
+            val r = cities?.find(q, Words.lang.locale, 12) ?: run { list.put(a.small("Getting the list ready", PAPER), 10); return }
             found = r
-            if (r.isEmpty()) list.put(a.small("Nothing by that name. Try another spelling, or the closest bigger town.", ink), 10)
+            if (r.isEmpty()) list.put(a.small("Nothing by that name. Try another spelling, or the closest bigger town.", PAPER), 10)
             val same = r.groupingBy { Where.name(it, arabic(q)) to it.cc }.eachCount()
             r.forEachIndexed { i, x ->
                 val n = Where.name(x, arabic(q))
-                if (i > 0) list.put(a.rule(ink), 0, FILL, a.dp(1))
-                list.put(a.item(n, if (same.getValue(n to x.cc) > 1) Where.about(x, true) else Where.about(x), ink) { picked(x) }, if (i == 0) 6 else 0)
+                if (i > 0) list.put(a.rule(PAPER), 0, FILL, a.dp(1))
+                list.put(a.item(n, if (same.getValue(n to x.cc) > 1) Where.about(x, true) else Where.about(x), PAPER) { picked(x) }, if (i == 0) 6 else 0)
             }
         }
-        c.put(f, 16); c.put(list, 4)
+        c.put(a.card(PAPER) { pad(a.dp(12), a.dp(12), a.dp(12), a.dp(8)); put(f); put(list, 4) }, 16)
         f.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(e: Editable) = look()
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -396,8 +410,8 @@ internal class SetupPage(private val a: MainActivity) {
                 }
                 put(a.row {
                     minimumHeight = a.dp(if (short) 40 else 52); pad(0, a.dp(if (short) 2 else 6), 0, a.dp(if (short) 2 else 6))
-                    put(a.col { put(a.label(x.prayer.label, 17f, ink.text, MEDIUM)); if (sub != null) put(a.label(sub, 14f, ink.soft), 1) }, 0, 0, WRAP, 1f)
-                    put(a.label(Engine.hm(x.adhan), 17f, ink.gold, MEDIUM), 12, WRAP)
+                    put(a.col { put(a.label(x.prayer.label, 17f, PAPER.text, MEDIUM)); if (sub != null) put(a.label(sub, 14f, PAPER.soft), 1) }, 0, 0, WRAP, 1f)
+                    put(a.label(Engine.hm(x.adhan), 17f, PAPER.gold, MEDIUM), 12, WRAP)
                 })
             }
         }
@@ -410,15 +424,18 @@ internal class SetupPage(private val a: MainActivity) {
         if (city != null && Where.clockOff()) c.note(t("Your phone’s clock isn’t on {0}’s time, so prayer times will look off until it is.", Where.name(city)))
         todays(c)
         b.main("These look right") { p.method = p.method; next() }
-        b.small("They’re off") { move(Step.METHOD, false) }
+        b.other("They’re off") { move(Step.METHOD, false) }
     }
 
     private fun method(c: LinearLayout, b: LinearLayout) {
         fun again() { Engine.timesChanged(); Beat.schedule(a); GuardService.poke(); a.draw() }
         c.heading("How they’re worked out")
         c.words("If one is off by more than a few minutes, try another way.")
-        Method.entries.chunked(3).forEach { l -> c.put(a.pills(l, p.method, { it.label }, ink) { p.method = it; again() }, 10) }
-        c.put(a.switch("Later Asr", "When a shadow is twice its length, as the Hanafi school holds", p.laterAsr, ink) { p.laterAsr = it; again() }, 10)
+        c.put(a.card(PAPER) {
+            pad(a.dp(12), a.dp(4), a.dp(12), a.dp(4))
+            Method.entries.chunked(3).forEach { l -> put(a.pills(l, p.method, { it.label }, PAPER) { p.method = it; again() }, 10) }
+            put(a.switch("Later Asr", "When a shadow is twice its length, as the Hanafi school holds", p.laterAsr, PAPER) { p.laterAsr = it; again() }, 10)
+        }, 16)
         todays(c)
         b.main("Done") { p.method = p.method; next() }
     }
@@ -428,9 +445,9 @@ internal class SetupPage(private val a: MainActivity) {
         c.words("Calls, maps, your Quran and the clock stay open. There’s always an emergency exit.")
         val on = Closing.style
         val minutes = if (on == Style.GENTLE) Closes.minutes(p.gentleMin) else Closes.USUAL
-        c.choice("Close my phone until I’ve prayed", on == Style.FULL, 20) { choose(Style.FULL) }
-        c.choice(t("Close it, then open by itself after {0}", Reports.plural(minutes, "minute")), on == Style.GENTLE, 11) { choose(Style.GENTLE) }
-        c.choice("Only remind me", on == Style.REMIND, 11) { choose(Style.REMIND) }
+        c.pick("Close my phone until I’ve prayed", Pic.LOCK, on == Style.FULL, 20) { choose(Style.FULL) }
+        c.pick(t("Close it, then open by itself after {0}", Reports.plural(minutes, "minute")), Pic.TIMER, on == Style.GENTLE, 12) { choose(Style.GENTLE) }
+        c.pick("Only remind me", Pic.LOUD, on == Style.REMIND, 12) { choose(Style.REMIND) }
         b.main("Continue") { next() }
     }
 
@@ -438,6 +455,7 @@ internal class SetupPage(private val a: MainActivity) {
         c.heading("One switch lets Zawiya close your phone")
         c.words("Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.")
         c.words("Android will warn you in strong words. That is normal for any app that can do this.")
+        c.settingsRow()
         b.main("Open Accessibility") { access() }
         b.other("Not now") { move(Step.NOLOCK) }
     }
@@ -446,18 +464,19 @@ internal class SetupPage(private val a: MainActivity) {
         c.heading("Android is holding it back")
         c.words("That happens with apps that don’t come from the store. Open Zawiya’s page, tap the three dots at the top, and choose Allow restricted settings.")
         c.put(MenuDotsView(a), 16)
-        c.put(a.small(t("On that page the name is {0}.", a.getString(R.string.app_name)), ink), 10)
+        c.words(t("On that page the name is {0}.", a.getString(R.string.app_name)))
         b.main("Open that page") { info() }
         b.other("I didn’t see a warning") { move(Step.SWITCHON) }
-        b.small("Not now") { move(Step.NOLOCK) }
+        b.other("Not now") { move(Step.NOLOCK) }
     }
 
     private fun switchOn(c: LinearLayout, b: LinearLayout) {
         c.heading("Now switch it on")
         c.words(t("Open Accessibility, tap {0}, switch it on, and choose Allow.", a.getString(R.string.service_name)))
+        c.settingsRow()
         b.main("Open Accessibility") { access() }
         b.other("Show me the three dots again") { move(Step.HELD, false) }
-        b.small("Not now") { move(Step.NOLOCK) }
+        b.other("Not now") { move(Step.NOLOCK) }
     }
 
     private fun alerts(c: LinearLayout, b: LinearLayout) {
@@ -488,7 +507,7 @@ internal class SetupPage(private val a: MainActivity) {
             b.other("Go on") { next() }
         } else b.main(t("Close my phone for {0} seconds", Trying.SECS)) { test() }
         // only when the test can't run, so nobody is stuck here
-        if (stopped) { b.other("Open Accessibility") { access() }; b.small("Not now") { move(Step.NOLOCK) } }
+        if (stopped) { b.other("Open Accessibility") { access() }; b.other("Not now") { move(Step.NOLOCK) } }
     }
 
     private fun ready(c: LinearLayout, b: LinearLayout) {
@@ -515,6 +534,18 @@ internal class SetupPage(private val a: MainActivity) {
         /** The numbers Android's questions come back with. */
         const val PLACE = 21
         const val ALERTS = 22
+
+        /** Cream paper, for anything read at length. */
+        private val PAPER = Ink(Hours.CARD, Hours.CARD, Hours.CARD_WORDS, Hours.CARD_SOFT, 0x262A1430, 0xFF8A6A5A.toInt(), Hours.CARD_WORDS, WHITE, 0xFF7A4A12.toInt(), 0xFF8A2F1D.toInt())
+        /** The switch in the picture of the phone's settings. */
+        private val SWITCHED = Ink(Hours.CARD, Hours.CARD, Hours.CARD_WORDS, Hours.CARD_SOFT, 0, 0, 0xFF2E7D5B.toInt(), WHITE, 0)
+
+        private val skies = HashMap<Hour, Ink>()
+        /** One for each sky, so the page can tell by identity that its colors changed. */
+        fun skyInk(h: Hour): Ink = skies.getOrPut(h) {
+            val soft = h.onSky and 0x00FFFFFF
+            Ink(h.skyTop, h.skyTop, h.onSky, h.onSky, soft or 0x40000000, soft or 0x99000000.toInt(), Hours.GOLD, Hours.INK, h.onSky, h.onSky)
+        }
     }
 }
 

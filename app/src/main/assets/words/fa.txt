@@ -1107,9 +1107,6 @@ What fills your day
 Calendars
 تقویم‌ها
 
-None yet. Classes, work, your masjid
-هنوز هیچ. کلاس، کار، مسجدت
-
 {0} on your day
 {0} در روزت
 
@@ -1122,9 +1119,6 @@ Bring in tasks
 Tasks from Unload
 کارهای Unload
 
-Paste a list from anywhere
-فهرستی از هر جا بچسبان
-
 Last {0}
 آخرین {0}
 
@@ -1133,9 +1127,6 @@ Lock-ins
 
 The gym, or anywhere you promised to be
 باشگاه، یا هر جایی که قول داده‌ای باشی
-
-How it works for you
-چطور برایت کار می‌کند
 
 Masjid and prayer times
 مسجد و وقت نماز
@@ -1182,9 +1173,6 @@ On
 Off
 خاموش
 
-Your things
-چیزهای تو
-
 What it learned
 آنچه یاد گرفته
 
@@ -1206,9 +1194,6 @@ You have {0}
 Add-ons
 افزونه‌ها
 
-Make ups, Friday, wudu, Ramadan, lights
-قضاها، جمعه، وضو، رمضان، چراغ‌ها
-
 Finish setting up
 راه‌اندازی را تمام کن
 
@@ -1217,9 +1202,6 @@ Finish setting up
 
 # of thing
 # مورد
-
-Made with you
-با تو ساخته شده
 
 Suggestions
 پیشنهادها
@@ -2139,15 +2121,6 @@ Now, until {0}
 {0} to {1}
 {0} تا {1}
 
-. You went
-. رفتی
-
-. Skipped
-. رد شد
-
-. Didn’t happen
-. انجام نشد
-
 {0} to {1}. {2}
 {0} تا {1}. {2}
 
@@ -2652,18 +2625,6 @@ Day after
 Nothing yet.
 هنوز چیزی نیست.
 
-{0} on it, {1}.
-{0} با گوشی، {1}.
-
-none of it lost to scrolling
-چیزی از آن به چرخیدن نرفت
-
-{0} lost to scrolling
-{0} به چرخیدن رفت
-
-Coral means more than half was scrolling.
-مرجانی یعنی بیش از نیمش چرخیدن بوده.
-
 Most of the scrolling was {0}.
 بیشتر چرخیدن در {0} بود.
 
@@ -2900,12 +2861,6 @@ Your last {0} days. {1}.
 
 # of full star
 # ستاره‌ی کامل
-
-No time on the phone yet
-هنوز وقتی روی گوشی ثبت نشده
-
-none
-هیچ
 
 Something to do
 کاری برای انجام دادن
@@ -6384,9 +6339,6 @@ Reading size
 How large the Arabic and its meaning are
 متن عربی و معنایش چقدر بزرگ باشد
 
-Sleep, travel, suggestions
-خواب، سفر، پیشنهادها
-
 Adhan and reminders
 اذان و یادآوری‌ها
 
@@ -9630,9 +9582,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 پنج تاست. زاویه یکی‌یکی همراهت می‌آید.
 
-Next, {0}
-بعدی، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 سحری تا {0}. افطار ساعت {1}.
 
@@ -10140,15 +10089,6 @@ Read and look up
 Learn wudu and prayer
 یاد گرفتن وضو و نماز
 
-With the sun
-با خورشید
-
-Light
-روشن
-
-Dark
-تیره
-
 Where each thing is from
 هر چیز از کجاست
 
@@ -10221,9 +10161,6 @@ Try them before you need them
 What Zawiya still needs from your phone
 آنچه زاویه هنوز از گوشی تو لازم دارد
 
-With the sun, light or dark
-همراه خورشید، روشن یا تاریک
-
 Nothing by that name. Try another word.
 چیزی با این نام نیست. واژهٔ دیگری بزن.
 
@@ -10280,12 +10217,6 @@ Habits and looking back
 
 Your day and places
 روز تو و جاهای تو
-
-What looks finished or copied
-آنچه تمام‌شده یا تکراری به نظر می‌رسد
-
-Today’s, and how they’re worked out
-وقت‌های امروز و اینکه چطور حساب می‌شوند
 
 The full Arabic is under Zawiya, and on your day.
 متن کامل عربی در «زاویه» و در روز توست.
@@ -10412,3 +10343,123 @@ Page
 
 Your last two weeks
 دو هفته‌ی اخیر تو
+
+You put it on {0}.
+خودت آن را برای {0} گذاشتی.
+
+Find anything
+هر چیزی را پیدا کن
+
+Open when the phone is closed
+وقتی گوشی قفل است باز می‌ماند
+
+None yet
+هنوز هیچ
+
+Prayer
+نماز
+
+Your phone
+گوشی تو
+
+Zawiya itself
+خود زاویه
+
+Phone time isn’t being counted. It’s counted while the prayer lock is on.
+زمان گوشی الان شمرده نمی‌شود. وقتی قفل نماز روشن باشد شمرده می‌شود.
+
+Scrolling, {0}
+اسکرول، {0}
+
+Everything else, {0}
+بقیه، {0}
+
+Who you texted, and your apps
+به چه کسی پیام دادی و برنامه‌هایت
+
+{0}. {1} on the phone, {2} scrolling
+{0}. {1} روی گوشی، {2} اسکرول
+
+Close Reels
+بستن ریلز
+
+Ask before I scroll
+پیش از اسکرول بپرس
+
+Apps left open
+برنامه‌هایی که باز می‌مانند
+
+# of app
+# برنامه
+
+Task
+کار
+
+Call
+تماس
+
+Study
+درس
+
+Errand
+خرید و کار بیرون
+
+Meal
+غذا
+
+As it is
+همان‌طور که هست
+
+{0} has passed today, so it goes on tomorrow’s.
+{0} امروز گذشته، پس برای فردا گذاشته می‌شود.
+
+It’s on {0} at {1}, though there’s little room.
+برای {0} ساعت {1} گذاشته شد، هرچند جا کم است.
+
+It’s on {0} at {1}.
+برای {0} ساعت {1} گذاشته شد.
+
+It’s on {0}, {1}.
+برای {0} گذاشته شد، {1}.
+
+Put it on {0}
+بگذار برای {0}
+
+Put it on tomorrow’s {0}
+بگذار برای {0} فردا
+
+Put it on {0}, {1}
+بگذار برای {0}، {1}
+
+Keep it for later
+برای بعد نگه دار
+
+Add it, due {0}
+اضافه کن، مهلت {0}
+
+Less
+کمتر
+
+More
+بیشتر
+
+Which day?
+کدام روز؟
+
+Tap to change the language
+برای تغییر زبان بزنید
+
+You went
+رفتی
+
+Skipped
+رد شد
+
+Didn’t happen
+انجام نشد
+
+What’s waiting
+آنچه در انتظار است
+
+Today’s, and how they’re worked out
+وقت‌های امروز و اینکه چطور حساب می‌شوند

@@ -471,8 +471,7 @@ class Prefs(ctx: Context) {
     /** The short words stand in for al-Fatihah until they say they know it. */
     var guideNotYet: Boolean get() = flag("guideNotYet", false); set(v) = set("guideNotYet", v)
 
-    // how the pages inside look. It goes in a copy
-    /** "sun" goes by the sun, dark from Maghrib to sunrise. "light" and "dark" stay as they are. */
+    // the old choice of light or dark. Nothing reads it now, and a copy that has it comes back as it was
     var look: String get() = p.getString("look", "sun") ?: "sun"; set(v) = p.edit().putString("look", v).apply()
 
     // the first screen. It goes in a copy

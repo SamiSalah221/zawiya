@@ -47,10 +47,6 @@ fun setupRules() {
     eq(Setup.settle(Step.FIRM, SetupFacts(placed = false)), Step.PLACE, "no place, so ask again"); eq(Setup.settle(Step.LEVEL, SetupFacts(placed = false)), Step.LEVEL, "before the place nothing is missing")
     eq(Setup.settle(Step.READY, off), Step.NOLOCK, "it doesn't say ready with the lock off"); eq(Setup.settle(Step.READY, on), Step.READY, "and does with it on")
 
-    var last = 0f
-    for (s in listOf(Step.HELLO, Step.LEVEL, Step.PLACE, Step.TIMES, Step.FIRM, Step.WHY, Step.HELD, Step.SWITCHON, Step.ALERTS, Step.AWAKE, Step.TRY, Step.READY)) { val v = Setup.share(s); eq(v > last && v <= 1f, true, "the bar grows at ${s.id}"); last = v }
-    eq(last, 1f, "and ends full")
-
     // levels
     eq(Setup.start(1, 0), Start(Style.GENTLE, 10, false), "new to Islam: gentle at 10, no oath")
     eq(Setup.start(2, 1), Start(Style.FULL, 10, true), "a mistaken tap on level 1 is undone")

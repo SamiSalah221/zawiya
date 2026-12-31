@@ -186,13 +186,10 @@ internal class FindPage(private val a: MainActivity) {
 
     private fun empty(list: LinearLayout) = with(a) {
         list.put(label("Say it your way. Try", 16f, ink.text, MEDIUM), 8)
-        val chips = Flow(this, dp(10))
-        for ((text, id) in Find.chips(Stage.of(App.prefs.level), shown(), words())) chips.addView(label(text, 16f, ink.text, MEDIUM) {
-            tag = "chip:$id"; minHeight = dp(48); gravity = android.view.Gravity.CENTER; pad(dp(20), dp(6), dp(20), dp(6))
-            background = box(ink.panel, 0, 24); isClickable = true; isFocusable = true
-            setOnClickListener { box?.let { it.setText(text); it.setSelection(it.text.length) } }
-        })
-        list.put(chips, 14)
+        val chips = Find.chips(Stage.of(App.prefs.level), shown(), words()).map { (text, id) ->
+            Card(text, picFor(id), tag = "chip:$id") { box?.let { it.setText(text); it.setSelection(it.text.length) } }
+        }
+        list.cards(across(chips, 2, resources.displayMetrics.widthPixels - dp(44)), chips, 14)
         list.put(link("See everything Zawiya does", ink) { open("everything") }, 22, WRAP)
     }
 
@@ -211,7 +208,8 @@ internal class FindPage(private val a: MainActivity) {
             put(col {
                 tag = "find:${h.id}"; isClickable = true; isFocusable = true; background = press(); pad(dp(20), dp(16), dp(20), dp(16))
                 contentDescription = t("{0}. {1}", t(h.name), t("{0}. {1}", t(line(h)), t(name(h.door))))
-                put(label(name(h.door), 14f, ink.gold, MEDIUM))
+                put(mini(picFor(h.id), 64), 0, dp(64), dp(64))
+                put(label(name(h.door), 14f, ink.gold, MEDIUM), 10)
                 put(label(h.name, 24f, ink.text, BOLD), 2)
                 put(label(line(h), 15f, ink.soft), 4)
                 setOnClickListener { go(h) }
@@ -228,6 +226,7 @@ internal class FindPage(private val a: MainActivity) {
 
     private fun result(list: LinearLayout, h: Hit) = with(a) {
         list.put(row {
+            put(mini(picFor(h.id), 48), 0, dp(48), dp(48))
             put(col {
                 tag = "find:${h.id}"; isClickable = true; isFocusable = true; background = press(); minimumHeight = dp(64); pad(0, dp(10), 0, dp(10))
                 contentDescription = t("{0}. {1}", t(h.name), t("{0}. {1}", t(line(h)), t(name(h.door))))
@@ -235,7 +234,7 @@ internal class FindPage(private val a: MainActivity) {
                 put(label(line(h), 14f, ink.soft), 2)
                 put(label(name(h.door), 13.5f, ink.gold, MEDIUM), 3)
                 setOnClickListener { go(h) }
-            }, 0, 0, WRAP, 1f)
+            }, 12, 0, WRAP, 1f)
             setting(h)?.let { put(toggle(h, it), 10, dp(56), dp(48)) }
         })
     }

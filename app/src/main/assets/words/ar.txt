@@ -1105,9 +1105,6 @@ What fills your day
 Calendars
 التقاويم
 
-None yet. Classes, work, your masjid
-لا شيء بعد. أضف الدروس أو العمل أو مسجدك
-
 {0} on your day
 في يومك {0}
 
@@ -1120,9 +1117,6 @@ Bring in tasks
 Tasks from Unload
 مهام من Unload
 
-Paste a list from anywhere
-الصق قائمة من أي مكان
-
 Last {0}
 آخر مرة {0}
 
@@ -1131,9 +1125,6 @@ Lock-ins
 
 The gym, or anywhere you promised to be
 النادي الرياضي، أو أي مكان وعدت نفسك أن تكون فيه
-
-How it works for you
-على طريقتك
 
 Masjid and prayer times
 المسجد وأوقات الصلاة
@@ -1180,9 +1171,6 @@ On
 Off
 متوقف
 
-Your things
-ما يخصك
-
 What it learned
 ما تعلّمته زاوية عنك
 
@@ -1204,9 +1192,6 @@ You have {0}
 Add-ons
 الإضافات
 
-Make ups, Friday, wudu, Ramadan, lights
-القضاء، الجمعة، الوضوء، رمضان، الأضواء
-
 Finish setting up
 أكمل الإعداد
 
@@ -1215,9 +1200,6 @@ Finish setting up
 
 # of thing
 شيء واحد | شيئان | # أشياء | # شيئًا
-
-Made with you
-نبنيها معك
 
 Suggestions
 الاقتراحات
@@ -2137,15 +2119,6 @@ Now, until {0}
 {0} to {1}
 من {0} إلى {1}
 
-. You went
-. ذهبت
-
-. Skipped
-. تخطيته
-
-. Didn’t happen
-. لم يحدث
-
 {0} to {1}. {2}
 من {0} إلى {1}. {2}
 
@@ -2650,18 +2623,6 @@ Day after
 Nothing yet.
 لا شيء بعد.
 
-{0} on it, {1}.
-{0} على الهاتف، {1}.
-
-none of it lost to scrolling
-لم يذهب منها شيء في التصفح
-
-{0} lost to scrolling
-ضاع منها {0} في التصفح
-
-Coral means more than half was scrolling.
-اللون المرجاني يعني أن أكثر من النصف كان تصفحًا بلا هدف.
-
 Most of the scrolling was {0}.
 كان معظم التصفح {0}.
 
@@ -2898,12 +2859,6 @@ Your last {0} days. {1}.
 
 # of full star
 نجمة كاملة واحدة | نجمتان كاملتان | # نجوم كاملة | # نجمة كاملة
-
-No time on the phone yet
-لا وقت على الهاتف بعد
-
-none
-لا شيء
 
 Something to do
 مهمة
@@ -5799,9 +5754,6 @@ Reading size
 How large the Arabic and its meaning are
 للأدعية والأحاديث والآيات
 
-Sleep, travel, suggestions
-النوم والسفر والاقتراحات
-
 Adhan and reminders
 الأذان والتذكيرات
 
@@ -8178,9 +8130,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 هي خمس. زاوية يمشي معك في كل واحدة.
 
-Next, {0}
-التالية، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 ينتهي السحور في {0}. الإفطار في {1}.
 
@@ -9168,15 +9117,6 @@ Read and look up
 Learn wudu and prayer
 تعلّم الوضوء والصلاة
 
-With the sun
-مع الشمس
-
-Light
-فاتح
-
-Dark
-داكن
-
 Where each thing is from
 مصدر كل شيء
 
@@ -9249,9 +9189,6 @@ Try them before you need them
 What Zawiya still needs from your phone
 ما تزال زاوية تحتاجه من هاتفك
 
-With the sun, light or dark
-مع الشمس، أو فاتح أو داكن
-
 Nothing by that name. Try another word.
 لا شيء بهذا الاسم. جرّب كلمة أخرى.
 
@@ -9308,12 +9245,6 @@ Habits and looking back
 
 Your day and places
 يومك وأماكنك
-
-What looks finished or copied
-ما يبدو منتهيًا أو مكررًا
-
-Today’s, and how they’re worked out
-أوقات اليوم، وكيف تُحسب
 
 The full Arabic is under Zawiya, and on your day.
 العربية كاملة في «زاوية»، وفي يومك.
@@ -9440,3 +9371,123 @@ Page
 
 Your last two weeks
 أسبوعاك الأخيران
+
+You put it on {0}.
+وضعتها أنت على {0}.
+
+Find anything
+ابحث عن أي شيء
+
+Open when the phone is closed
+يبقى مفتوحًا والهاتف مقفل
+
+None yet
+لا شيء بعد
+
+Prayer
+الصلاة
+
+Your phone
+هاتفك
+
+Zawiya itself
+زاوية نفسها
+
+Phone time isn’t being counted. It’s counted while the prayer lock is on.
+وقت الهاتف لا يُحسب الآن. يُحسب ما دام قفل الصلاة يعمل.
+
+Scrolling, {0}
+التصفح: {0}
+
+Everything else, {0}
+كل ما عداه: {0}
+
+Who you texted, and your apps
+من راسلت، وتطبيقاتك
+
+{0}. {1} on the phone, {2} scrolling
+{0}. {1} على الهاتف، منها {2} تصفح
+
+Close Reels
+إغلاق الريلز
+
+Ask before I scroll
+اسألني قبل التصفح
+
+Apps left open
+تطبيقات تبقى مفتوحة
+
+# of app
+تطبيق واحد | تطبيقان | # تطبيقات | # تطبيقًا
+
+Task
+مهمة
+
+Call
+مكالمة
+
+Study
+دراسة
+
+Errand
+مشوار
+
+Meal
+وجبة
+
+As it is
+كما هي
+
+{0} has passed today, so it goes on tomorrow’s.
+مضى وقت {0} اليوم، فتوضع في الغد.
+
+It’s on {0} at {1}, though there’s little room.
+وُضعت على {0} الساعة {1}، مع أن الوقت ضيق.
+
+It’s on {0} at {1}.
+وُضعت على {0} الساعة {1}.
+
+It’s on {0}, {1}.
+وُضعت على {0}، {1}.
+
+Put it on {0}
+ضعها على {0}
+
+Put it on tomorrow’s {0}
+ضعها على {0} الغد
+
+Put it on {0}, {1}
+ضعها على {0}، {1}
+
+Keep it for later
+احفظها لوقت لاحق
+
+Add it, due {0}
+أضفها، موعدها {0}
+
+Less
+أقل
+
+More
+المزيد
+
+Which day?
+أي يوم؟
+
+Tap to change the language
+اضغط لتغيير اللغة
+
+You went
+ذهبت
+
+Skipped
+تخطيته
+
+Didn’t happen
+لم يحدث
+
+What’s waiting
+ما ينتظرك
+
+Today’s, and how they’re worked out
+أوقات اليوم، وكيف تُحسب

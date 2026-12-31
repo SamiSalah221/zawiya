@@ -94,7 +94,7 @@ internal class MasjidPage(private val a: MainActivity) {
     // ---- in "Masjid and prayer times" ----
 
     fun links(): Unit = with(a) {
-        page.put(item("At the masjid", if (p.quietOn) "Goes quiet, the duas, a countdown" else "The duas, and a countdown to iqamah", ink, DoorIcon(this, R.drawable.ic_prayers, c(3), INK, 46)) { open("at-masjid") }.apply { tag = "at-masjid" }, 14)
+        page.put(item("At the masjid", if (p.quietOn) "Goes quiet, the duas, a countdown" else "The duas, and a countdown to iqamah", ink, mini(Pic.MASJID, 44)) { open("at-masjid") }.apply { tag = "at-masjid" }, 14)
         section("Where you are"); val x = Where.city
         if (x == null) {
             page.put(small("Prayer times follow your phone. If you’d rather not use location, type your city.", ink), 4)

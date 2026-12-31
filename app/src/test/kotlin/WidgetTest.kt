@@ -7,6 +7,8 @@ import android.graphics.Canvas
 import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
+import android.graphics.RectF
+import android.widget.ImageView
 import android.widget.FrameLayout
 import android.widget.RemoteViews
 import android.widget.ScrollView
@@ -14,7 +16,9 @@ import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Adhkar
+import com.samisalah.zawiya.core.Glance
 import com.samisalah.zawiya.core.Lang
+import com.samisalah.zawiya.core.Prayer
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Rec
 import com.samisalah.zawiya.guard.Engine
@@ -77,6 +81,67 @@ class WidgetTest : Phone() {
         }
         assertTrue("nothing is cut\n${bad.joinToString("\n")}", bad.isEmpty())
     }
+
+    /** Where the arch is drawn, in the widget, which can be narrower than the view that holds it. */
+    private fun drawn(root: View, v: ImageView): RectF {
+        val r = RectF(v.drawable.bounds); v.imageMatrix.mapRect(r); r.offset(v.paddingLeft.toFloat(), v.paddingTop.toFloat()); return r.apply { offset(left(root, v), top(root, v)) }
+    }
+    private fun left(root: View, v: View): Float = if (v === root) 0f else v.left + left(root, v.parent as View)
+    private fun top(root: View, v: View): Float = if (v === root) 0f else v.top + top(root, v.parent as View)
+
+    /** Each arch, its tick and its name on one middle line, the five arches one size on one ground, and the names and times level. */
+    private fun level(v: View, what: String) {
+        val all = v.findViewById<ViewGroup>(R.id.five_all); val columns = (0 until all.childCount).map(all::getChildAt)
+        val arches = columns.map { drawn(v, it.findViewById(R.id.five_sky)) }
+        columns.forEachIndexed { i, c ->
+            val middle = left(v, c) + c.width / 2f; val a = arches[i]
+            for (id in listOf(R.id.five_name, R.id.five_star)) { val x = c.findViewById<View>(id); assertEquals("$what, column $i off center", middle, left(v, x) + x.width / 2f, 1.5f) }
+            assertEquals("$what, arch $i off center", middle, a.centerX(), 1.5f)
+            val holder = c.findViewById<ImageView>(R.id.five_sky).parent as View
+            assertEquals("$what, arch $i off the ground", top(v, holder) + holder.height, a.bottom, 1.5f)
+            assertTrue("$what, arch $i is smaller than its room, $a", a.height() >= holder.height - 2 || a.width() >= c.width - 2)
+            assertEquals("$what, arch $i is another height", arches[0].height(), a.height(), 1.5f)
+            for (id in listOf(R.id.five_name, R.id.five_time)) assertEquals("$what, the words of column $i", top(v, columns[0].findViewById(id)), top(v, c.findViewById(id)), 1.5f)
+        }
+    }
+
+    @Test fun theFiveStandLevel() {
+        val sizes = listOf(276f to 117f, 349f to 220f, 412f to 117f); val plain = HashMap<String, Float>()
+        fun each(name: String, g: () -> Glance, seen: (String, Float) -> Unit) {
+            for ((w, h) in sizes) {
+                val s = SizeF(w, h); val v = place(FiveWidget.view(App.app, listOf(s), g()), s, "90_${name}_${w.toInt()}x${h.toInt()}")
+                level(v, "$name ${w.toInt()}x${h.toInt()}"); assertTrue("$name ${w.toInt()}x${h.toInt()}: ${cut(v)}", cut(v).isEmpty())
+                seen("${w.toInt()}x${h.toInt()}", drawn(v, v.findViewById<ViewGroup>(R.id.five_all).getChildAt(0).findViewById(R.id.five_sky)).height())
+            }
+        }
+        val langs = listOf(Lang.EN, Lang.AR, Lang.UR)
+        for (l in langs) {
+            App.app.speak(l); Engine.timesChanged()
+            at("2026-12-29T16:20"); each("level_${l.id}", { Glances.now()!! }) { size, tall -> plain["${l.id} $size"] = tall }
+            if (l == Lang.EN) assertTrue("the arches on a short wide widget are ${plain["en 412x117"]}", plain.getValue("en 412x117") >= 28 * App.app.resources.displayMetrics.density)
+            // one prayer with no iqamah among four that have one
+            each("no_iqamah_${l.id}", { without(Glances.now()!!, Prayer.MAGHRIB) }) { _, _ -> }
+        }
+        // Friday last, since it starts the day over. Where there's height to spare, its khutbahs don't squash the arches
+        App.prefs.startedAt = t("2027-01-01T00:00")
+        for (l in langs) {
+            App.app.speak(l); Engine.timesChanged()
+            at("2027-01-01T12:45"); each("friday_three_${l.id}", { Glances.now()!! }) { size, tall -> if (size == "349x220") assertTrue("in ${l.id} the arches are $tall", tall >= 40 * App.app.resources.displayMetrics.density) }
+        }
+    }
+
+    /** A short widget has room for one khutbah: the one ahead and how many come after it, and at the end the last. */
+    @Test fun theKhutbahAhead() {
+        App.prefs.startedAt = t("2027-01-01T00:00")
+        fun said(time: String): List<String> { at("2027-01-01T$time"); return words(place(FiveWidget.view(App.app, listOf(SizeF(412f, 117f)), Glances.now()!!), SizeF(412f, 117f), "90_khutbah_${time.replace(":", "")}")) }
+        for ((time, ahead, after) in listOf(Triple("12:00", "12:30", "+2"), Triple("12:30", "1:30", "+1"), Triple("13:45", "2:40", ""), Triple("14:50", "2:40", ""))) {
+            val all = said(time); val it = all.single { s -> ahead in s }
+            if (after.isEmpty()) assertTrue("$time: $all", all.none { s -> "+" in s }) else assertTrue("$time: $all", after in it)
+        }
+    }
+
+    private fun without(g: Glance, p: Prayer) = Glance(g.at, g.zone, g.date, g.hijri,
+        g.lines.map { if (it.slot.prayer == p) Glance.Line(it.slot.copy(iqamahs = emptyList()), it.state, it.prayed, it.with) else it }, g.sunrise, g.next, g.waiting, g.third, g.until)
 
     @Test fun whatTheySay() {
         at("2026-12-29T16:20")
@@ -156,7 +221,7 @@ class BigTextTest : Phone() {
             val tabs = seen(a.window.decorView).filterIsInstance<TextView>().filter { it.text.toString() in setOf("Day", "Zawiya", "Phone", "Apps") }; assertTrue("the bar", tabs.size >= 4 && tabs.none { cut(it).isNotEmpty() }) }
         screen(MainActivity.DAY, null, "today", 2.6f); day().let { shot(it, "big_${n}_my_day", 2.6f); look(it.window.decorView, "my day") }; screen(MainActivity.ZAWIYA, null, "zawiya", 1.8f); screen(MainActivity.PHONE, null, "phone", 1.4f); screen(MainActivity.APPS, null, "apps", 2.8f)
         for ((t, r) in listOf(MainActivity.ZAWIYA to "prayers", MainActivity.ZAWIYA to "quran", MainActivity.ZAWIYA to "hearts", MainActivity.ZAWIYA to "adhkar after", MainActivity.ZAWIYA to "habits", MainActivity.ZAWIYA to "back", MainActivity.APPS to "masjid", MainActivity.APPS to "times", MainActivity.APPS to "day", MainActivity.APPS to "reading")) screen(t, r, r.replace(' ', '_'), if (r == "masjid") 2.8f else 1.7f)
-        val a = day(); a.press("Add"); a.press("Something to do"); shot(a, "big_${n}_task"); look(a.window.decorView, "task")
+        val a = day(); a.press("Add"); shot(a, "big_${n}_task"); look(a.window.decorView, "task")
         at("2026-12-29T15:12"); look(lockShot("big_${n}_lock"), "lock"); App.store.putPrayer("2026-12-29/asr", Rec(Plan.HOME)); at("2026-12-29T15:25"); look(lockShot("big_${n}_oath"), "oath")
         assertTrue("nothing is cut\n$left", left.isEmpty())
     }

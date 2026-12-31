@@ -72,7 +72,6 @@ closed cerrado bloqueado
 extras otras aplicaciones abren
 try probar prueba ensayo
 setup configurar permisos faltan
-look apariencia oscuro claro noche tema colores
 more más oculto
 # whole things people say, with commas between them
 closes.say mi teléfono no se abre, teléfono bloqueado, por qué está bloqueado mi teléfono, abrir mi teléfono, desbloquear mi teléfono, emergencia, abrir, no puedo abrir, déjame entrar, mi teléfono está bloqueado, no me deja entrar, mi celular está bloqueado, celular bloqueado, no puedo entrar

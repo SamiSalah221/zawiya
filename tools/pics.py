@@ -1,6 +1,6 @@
 """Makes the app's pictures: one for each thing a person can tap, and the three places (the library, the tree, the fountain).
 
-    python tools/pics.py          writes res/drawable/pic_*.xml, res/drawable/place_*.xml and ui/Pic.kt
+    python tools/pics.py          writes res/drawable/pic_*.xml, res/drawable/place_*.xml, res/drawable/widget_sky_*.xml and ui/Pic.kt
     python tools/pics.py --look   also writes build/pics.svg, all of them on one sheet
 
 Change a picture here and never in those files. Needs fonttools, for the few letters inside pictures."""
@@ -77,7 +77,7 @@ PIC.update(
  stand=('#A0602C',p_('M20,62H80L70,50H30Z',GO)+p_('M38,8H64L60,52H34Z',DK)+p_('M41,13H59L56,46H38Z','#8CC4E3')),
  lamp=('#B07D12',p_('M50,6A21,21 0 0 1 62,44V50H38V44A21,21 0 0 1 50,6Z',CR)+p_('M40,55H60M43,62H57','none',GO,5)+p_('M44,30L50,36L56,30','none','#B07D12',3)),
  plane=('#2F7FB5',p_('M12,36L88,8L66,62L48,44Z',CR)+p_('M88,8L48,44L46,62L56,51Z','#BFDDED')),
- moon=('#2A2F66',p_('M58,8A28,28 0 1 0 74,50A23,23 0 0 1 58,8Z',GO)+c_(76,18,3,W)+c_(86,34,2.2,W)+c_(26,14,2.2,W)),
+ moon=('#525AA8',p_('M58,8A28,28 0 1 0 74,50A23,23 0 0 1 58,8Z',GO)+c_(76,18,3,W)+c_(86,34,2.2,W)+c_(26,14,2.2,W)),
  morning=('#D0802A',p_('M28,50A22,22 0 0 1 72,50Z',GO)+p_('M50,8V18M22,20L29,27M78,20L71,27M10,44H18M82,44H90','none',CR,4.4)+r_(10,54,80,6,CR,3)),
  evening=('#A8482C',c_(50,34,19,GO)+p_('M14,62C16,42 34,40 50,46C66,52 84,42 86,62Z','#5E1F2C')+p_('M30,18L24,12M70,18L76,12M50,10V4','none',CR,4)),
  waking=('#4C86B8',r_(24,6,52,58,CR,6)+r_(29,11,42,48,'#BFE3F5',2)+c_(50,38,12,GO)+p_('M50,11V59M29,34H71','none',CR,4)),
@@ -93,6 +93,7 @@ PIC.update(
  steps=('#3F8A7A',r_(16,46,20,18,CR,2)+r_(40,32,20,32,CR,2)+r_(64,18,20,46,CR,2)+c_(74,9,6,GO)),
  calendar=('#B05B86',r_(20,10,60,54,CR,7)+r_(20,10,60,14,GO,6)+o(*[r_(27+c*13,31+q*11,8,7,'#D9A6BF' if (c,q)!=(2,1) else '#B05B86',2) for c in range(4) for q in range(3)])),
  timer=('#9A5A28',p_('M32,8H68M32,62H68','none',GO,5.5)+p_('M36,11H64C64,26 54,30 54,35C54,40 64,44 64,59H36C36,44 46,40 46,35C46,30 36,26 36,11Z',CR)+p_('M42,55C44,47 56,47 58,55Z',GO)+p_('M43,20H57C55,26 51,28 50,31C49,28 45,26 43,20Z',GO)),
+ times=('#3F7FA5',p_('M28,52A22,22 0 0 1 72,52Z',GO)+p_('M12,52H88M24,62H76','none',CR,5)+p_('M50,10V20M22,22L30,30M78,22L70,30M12,40H20M80,40H88','none',CR,4)),
  lantern=('#5A2F78',p_('M50,3V10','none',GO,3.4)+p_('M38,20C40,12 60,12 62,20Z',GO)+p_('M36,20H64L70,34L62,54H38L30,34Z',CR)+p_('M50,28C56,36 56,46 50,49C44,46 44,36 50,28Z','#D9652F')+r_(35,55,30,8,GO,2)),
 )
 
@@ -146,10 +147,32 @@ def vector(name,svg,w,h):
     s=f'<!-- Made by tools/pics.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{w}dp" android:height="{h}dp" android:viewportWidth="{w}" android:viewportHeight="{h}">\n{x}\n</vector>\n'
     open(os.path.join(RES,name+'.xml'),'w',encoding='utf8',newline='\n').write(s)
 
+# ---- the five skies on the home screen widget, 58 by 92. The one that's on is taller and edged in gold ----
+# sky at the top and bottom, the ground, the sun or moon and how far down it stands. core/Hours.kt has the same colors
+SKIES=dict(fajr=('#33477F','#E8B3A8','#7D8CC4','#FFD98A',.66),dhuhr=('#6DB9E3','#E4F4FB','#F1D7A8','#FFC94D',.24),asr=('#F3B94E','#FDEBC6','#E2A24C','#FFF6DF',.40),
+ maghrib=('#C9472F','#FFC27A','#C7604A','#FFE3A3',.62),isha=('#0C1130','#363C7C','#444C8C','#FFF3CE',.30))
+def arch(x,t,w,b,up,low): return f'M{x},{t+up}A{up},{up} 0 0 1 {x+up},{t}H{x+w-up}A{up},{up} 0 0 1 {x+w},{t+up}V{b-low}Q{x+w},{b} {x+w-low},{b}H{x+low}Q{x},{b} {x},{b-low}Z'
+def sky(name,on):
+    top,bottom,land,orb,at=SKIES[name]; x,t,w,b=(3,3,52,89) if on else (0,14,58,92); h=b-t; up=w//2; low=8 if on else 10
+    def disc(cx,cy,r,c,a=1): return shape(f'M{f(cx-r)},{f(cy)}a{f(r)},{f(r)} 0 1 0 {f(2*r)},0a{f(r)},{f(r)} 0 1 0 {f(-2*r)},0z',{'fill':c,'opacity':a},'    ')
+    out=[f'    <path android:pathData="{arch(x,t,w,b,up,low)}">\n        <aapt:attr name="android:fillColor">\n            <gradient android:type="linear" android:startX="0" android:startY="{t}" android:endX="0" android:endY="{b}" android:startColor="{argb(top)}" android:endColor="{argb(bottom)}" />\n        </aapt:attr>\n    </path>']
+    cx=x+w*.58; cy=t+h*at
+    if name=='isha':
+        out+=[disc(cx,cy,9,orb),disc(cx+4.5,cy-2.5,7.8,'#161C45')]
+        out+=[disc(x+w*a,t+h*q,1,'#FFFFFF') for a,q in ((.2,.22),(.34,.46),(.78,.5),(.84,.24),(.5,.1))]
+    else: out+=[disc(cx,cy,14,'#FFFFFF',.28),disc(cx,cy,8.5,orb)]
+    g=t+h*.78
+    out.append(shape(f'M{x},{f(g)}C{f(x+w*.3)},{f(g-6)} {f(x+w*.6)},{f(g+4)} {x+w},{f(g-3)}V{b-low}Q{x+w},{b} {x+w-low},{b}H{x+low}Q{x},{b} {x},{b-low}Z',{'fill':land},'    '))
+    if on: out.append(shape(arch(1.5,1.5,55,90.5,27.5,10),{'stroke':'#FFD98A','stroke-width':'3'},'    '))
+    n='widget_sky_'+name+('_on' if on else '')
+    q=f'<!-- Made by tools/pics.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="58dp" android:height="92dp" android:viewportWidth="58" android:viewportHeight="92">\n'+'\n'.join(out)+'\n</vector>\n'
+    open(os.path.join(RES,n+'.xml'),'w',encoding='utf8',newline='\n').write(q)
+
 for n,(c,s) in PIC.items(): vector('pic_'+n,s,100,70)
+for n in SKIES: sky(n,False); sky(n,True)
 for n,(s,c) in PLACES.items(): vector('place_'+n,s,390,764)
 k='package com.samisalah.zawiya.ui\n\nimport com.samisalah.zawiya.R\n\n/** Every picture in the app and the color it stands on. Made by tools/pics.py, so change them there. */\nenum class Pic(val id: String, val res: Int, val color: Int) {\n'
-k+=',\n'.join(f'    {n.upper()}("{n}", R.drawable.pic_{n}, {argb(c).replace("#","0x")}.toInt())' for n,(c,s) in PIC.items())+';\n\n    companion object { fun of(id: String): Pic? = entries.firstOrNull { it.id == id } }\n}\n'
+k+=',\n'.join(f'    {n.upper()}("{n}", R.drawable.pic_{n}, {argb(c).replace("#","0x")}.toInt())' for n,(c,s) in PIC.items())+';\n\n    companion object {\n        /** The words for a kind of task that isn’t also the name of its picture. */\n        private val also = mapOf("study" to "klass", "errand" to "bag", "family" to "people", "travel" to "plane", "clean" to "broom")\n\n        fun of(id: String): Pic? = (also[id] ?: id).let { n -> entries.firstOrNull { it.id == n } }\n    }\n}\n'
 open(os.path.join(ROOT,'app/src/main/kotlin/com/samisalah/zawiya/ui/Pic.kt'),'w',encoding='utf8',newline='\n').write(k)
 spots=', '.join(f'"{n}" to ({x} to {y})' for n,x,y,c in FRUIT)
 open(os.path.join(ROOT,'app/src/main/kotlin/com/samisalah/zawiya/ui/Spots.kt'),'w',encoding='utf8',newline='\n').write('package com.samisalah.zawiya.ui\n\n/** Where each fruit hangs on the tree, in the 390 by 764 it is drawn in. Made by tools/pics.py, so change them there. */\ninternal val FRUIT: Map<String, Pair<Int, Int>> = mapOf('+spots+')\n')
