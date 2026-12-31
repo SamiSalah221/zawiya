@@ -98,7 +98,7 @@ class DuaCard(c: Context, private val ink: Ink, private val span: Span) : Linear
     private fun person(d: Dua): View = context.row {
         val said = d.said >= span.s; val who = if (d.about.isEmpty()) d.name else t("{0}. {1}", d.name, d.about)
         minimumHeight = context.dp(50); isClickable = true; isFocusable = true; background = press(ink.text); contentDescription = if (said) t("{0}. {1}", who, "Said") else who
-        put(TickView(context, ink.text, ink.text, said).apply { isClickable = false; isFocusable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, context.dp(30), context.dp(30))
+        put(TickView(context, ink.text, ink.text, said, mark = ink.bg).apply { isClickable = false; isFocusable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }, 0, context.dp(30), context.dp(30))
         put(context.col { alpha = if (said) .6f else 1f; put(context.label(d.name, 16f, ink.text, MEDIUM)); if (d.about.isNotEmpty()) put(context.label(d.about, 14f, ink.soft), 1) }, 10, 0, WRAP, 1f)
         setOnClickListener { v ->
             performHapticFeedback(HapticFeedbackConstants.CONFIRM); Heart.said(d.id, span)

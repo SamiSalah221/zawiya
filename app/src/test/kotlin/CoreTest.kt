@@ -398,6 +398,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     homeRules()
     colorRules()
     motionRules()
+    archRules()
 
     println("$n checks passed")
 }

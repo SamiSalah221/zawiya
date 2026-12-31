@@ -89,7 +89,7 @@ internal class MyPhoneDoor(private val a: MainActivity) {
             // the same page, named for what it does up here and for what it holds down there
             "closed" -> if (up && !first) go(R.drawable.ic_shut, "Close Reels and Shorts", on(p.reelsOff)) else go(R.drawable.ic_shut, "What stays closed")
             "ask" -> go(R.drawable.ic_phone, "Ask before I scroll", on(p.askOn))
-            "apps" -> go(R.drawable.ic_apps, "Apps that stay open", Reports.plural((Apps.Tool.entries.mapNotNull { Apps.mine(a, it) } + p.extras).distinct().size, "app"))
+            "apps" -> go(R.drawable.ic_apps, "Apps that stay open", (Apps.Tool.entries.mapNotNull { Apps.mine(a, it) } + p.extras).distinct().size.let { if (it == 0) "None" else Reports.plural(it, "app") })
             "closes" -> go(R.drawable.ic_lock, if (first) "How the phone closes" else "How it closes", closes.now())
             "language" -> go(R.drawable.ic_language, "Language", App.app.picked?.label ?: "")
             "reading" -> go(R.drawable.ic_adhkar, "Text size", Sizes.STEPS[p.arabicStep])

@@ -65,18 +65,32 @@ def reads(s):
     return bool(re.search(r"[A-Za-z]{2}", s)) and (' ' in s.strip() or s[:1].isupper())
 
 
+def counted(src, a):
+    """Whether the string at a is the thing counted: the last part of plural(...) or count(...), however long the number before it is."""
+    if not src[:a].rstrip().endswith(','): return False
+    i, d = a - 1, 0
+    while i > max(0, a - 400):
+        d += (src[i] == ')') - (src[i] == '(')
+        if d < 0: return bool(re.search(r'(plural|count)$', src[max(0, i - 10):i]))
+        if src[i] in '\n;' and d == 0: return False
+        i -= 1
+    return False
+
+
 def phrases():
     """Phrase to the files it's in, in the order they come up."""
     out = {}
     for d, _, fs in sorted(os.walk(CODE)):
         for f in sorted(fs):
             name = os.path.relpath(os.path.join(d, f), CODE).replace(os.sep, '/')
-            if name in QUIET: continue
+            if name in QUIET and name != 'core/Words.kt': continue
             src = open(os.path.join(d, f), encoding='utf8').read()
             for a, b, s, filled in strings(src):
                 before = src[max(0, a - 60):a]
                 if filled: continue
-                if re.search(r'(plural|count)\((?:[^()]|\([^()]*\))*,\s*$', before): s = '# of ' + s
+                # in Words.kt only what goes through t() is for reading, like the distances
+                if name in QUIET and not re.search(r'(?<![\w.])t\($', before): continue
+                if counted(src, a): s = '# of ' + s
                 elif re.search(r'(?<![\w.])t\($', before): s = s.strip()
                 elif not reads(s) or re.search(r'(Log\.\w\("Zawiya", |once\(|getString\(|putExtra\(|Regex\(|\@SuppressLint\(|@Suppress\()$', before): continue
                 s = s.strip()

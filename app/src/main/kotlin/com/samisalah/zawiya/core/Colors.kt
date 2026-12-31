@@ -3,6 +3,13 @@ package com.samisalah.zawiya.core
 /** One look’s colors as plain numbers, so the rules can measure them without a phone. */
 class Palette(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int, /** For what went wrong, or needs a look. */ val warn: Int)
 
+/**
+ * The colors of the closed phone: a [wall] with one arch in its [trim] and [jamb], open on the [floor], where the words and buttons are.
+ * [tile] is under a small tool and a card, [warm] fills the main button, and [onWall] is for words on the wall when there's no room for the arch.
+ */
+class Shut(val wall: Int, val trim: Int, val jamb: Int, val onWall: Int, val floor: Int, val tile: Int, val words: Int, val soft: Int, val line: Int, val edge: Int,
+    val warm: Int, val onWarm: Int, val warn: Int)
+
 /** The colors of the courtyard on the first screen. */
 class Yard(val skyTop: Int, val skyLow: Int, val words: Int, val soft: Int, val dome: Int, val domeShade: Int, val wall: Int, val trim: Int,
     val shade: Int, val floor: Int, val edge: Int, val jamb: Int, val past: Int, val path: Int, val orb: Int, val glow: Int,
@@ -12,6 +19,9 @@ class Yard(val skyTop: Int, val skyLow: Int, val words: Int, val soft: Int, val 
 object Colors {
     val LIGHT = Palette(0xFFFFF1DF.toInt(), 0xFFFFF9EF.toInt(), 0xFF2A1430.toInt(), 0xFF5C4358.toInt(), 0xFFEAD3BC.toInt(), 0xFF9A7A6C.toInt(), 0xFF24616A.toInt(), 0xFFFFFFFF.toInt(), 0xFF8A2F1D.toInt(), 0xFFB03A20.toInt())
     val DARK = Palette(0xFF211A38.toInt(), 0xFF2F2549.toInt(), 0xFFFFF1DF.toInt(), 0xFFD6C8DC.toInt(), 0xFF43375E.toInt(), 0xFF9C8BB5.toInt(), 0xFFF6D491.toInt(), 0xFF2A1430.toInt(), 0xFFF6D491.toInt(), 0xFFF0705A.toInt())
+
+    val SHUT_DAY = Shut(0xFFE9B69C.toInt(), 0xFFF9E0CB.toInt(), 0xFF94574C.toInt(), 0xFF2A1430.toInt(), 0xFF24616A.toInt(), 0xFF1C4F57.toInt(), 0xFFFFFFFF.toInt(), 0xFFCBE4E6.toInt(), 0xFF4A7F87.toInt(), 0xFF8FBFC4.toInt(), 0xFFFBE3B4.toInt(), 0xFF2A1430.toInt(), 0xFFFFD0C4.toInt())
+    val SHUT_NIGHT = Shut(0xFF4E3F60.toInt(), 0xFF74617F.toInt(), 0xFF2E1D36.toInt(), 0xFFFFFFFF.toInt(), 0xFF143B43.toInt(), 0xFF0F2F36.toInt(), 0xFFFFFFFF.toInt(), 0xFFCBE4E6.toInt(), 0xFF2E5A62.toInt(), 0xFF6FA3A8.toInt(), 0xFFFBE3B4.toInt(), 0xFF2A1430.toInt(), 0xFFFFD0C4.toInt())
 
     // what stands in the courtyard, the same day and night
     const val TRUNK = 0xFF6B4630.toInt()

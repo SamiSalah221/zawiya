@@ -10359,3 +10359,18 @@ Zawiya’nın yaptığı her şeyi gör
 
 Everything Zawiya does
 Zawiya’nın yaptığı her şey
+
+{0} feet
+{0} fit
+
+{0} miles
+{0} mil
+
+{0} m
+{0} m
+
+{0} km
+{0} km
+
+# of app
+# uygulama | # uygulama

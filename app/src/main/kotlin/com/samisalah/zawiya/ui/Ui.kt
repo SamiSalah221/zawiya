@@ -198,7 +198,7 @@ class SwitchView(c: Context, on: Boolean, private val ink: Ink) : View(c) {
 }
 
 /** Pick one of a few. */
-fun <T> Context.pills(all: List<T>, now: T, name: (T) -> String, ink: Ink = Night, set: (T) -> Unit): View = row {
+fun <T> Context.pills(all: List<T>, now: T, name: (T) -> String, ink: Ink = Night, edge: Int = mix(ink.bg, ink.edge, .6f), set: (T) -> Unit): View = row {
     val measure = Paint().apply { typeface = MEDIUM; textSize = 15f * resources.displayMetrics.scaledDensity }
     all.forEachIndexed { i, v ->
         val t = tr(name(v)).toString()
@@ -206,7 +206,7 @@ fun <T> Context.pills(all: List<T>, now: T, name: (T) -> String, ink: Ink = Nigh
             gravity = Gravity.CENTER; height = dp(maxOf(48f, 36 * big)); isClickable = true; isFocusable = true; isSelected = v == now; pad(dp(5), 0, dp(5), 0)
             val long = t.length > 14; if (long) { maxLines = 2; textSize = 14f; setLineSpacing(0f, .95f) } else maxLines = 1
             setAutoSizeTextTypeUniformWithConfiguration((11 / big).toInt(), if (long) 14 else 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
-            background = box(if (v == now) ink.accent else Color.TRANSPARENT, if (v == now) 0 else mix(ink.bg, ink.edge, .6f), 24)
+            background = box(if (v == now) ink.accent else Color.TRANSPARENT, if (v == now) 0 else edge, 24)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); set(v) }
         }, if (i == 0) 0 else 7, 0, WRAP, (if (t.length > 14) measure.measureText(t) * .56f else measure.measureText(t)) + dp(34))
     }
@@ -235,7 +235,7 @@ fun LinearLayout.saying(s: com.samisalah.zawiya.core.Saying, ink: Ink, size: Flo
 
 /** Press and hold for three seconds. Used for the oath, so it can't happen by accident. */
 @SuppressLint("ViewConstructor")
-class HoldButton(c: Context, private val ink: Ink, what: String, private val done: () -> Unit) : View(c) {
+class HoldButton(c: Context, private val ink: Ink, what: String, /** Drawn as an edge only, for a hold that isn’t the main thing on the screen. */ private val outlined: Boolean = false, private val done: () -> Unit) : View(c) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val words = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = MEDIUM; textSize = c.resources.displayMetrics.scaledDensity * 17f }
     private val text = tr(what).toString()
@@ -268,13 +268,22 @@ class HoldButton(c: Context, private val ink: Ink, what: String, private val don
     override fun onDraw(g: Canvas) {
         val w = width.toFloat(); val h = height.toFloat(); val r = h / 2
         val part = if (from == 0L) 0f else ((android.os.SystemClock.uptimeMillis() - from) / HOLD_MS).coerceIn(0f, 1f)
-        fill.color = ink.accent; g.drawRoundRect(0f, 0f, w, h, r, r, fill)
-        fill.color = mix(ink.accent, ink.bg, .35f); g.save(); if (RTL) g.clipRect(w * (1 - part), 0f, w, h) else g.clipRect(0f, 0f, w * part, h); g.drawRoundRect(0f, 0f, w, h, r, r, fill); g.restore()
-        words.color = ink.onAccent
+        fun held(draw: () -> Unit) { g.save(); if (RTL) g.clipRect(w * (1 - part), 0f, w, h) else g.clipRect(0f, 0f, w * part, h); draw(); g.restore() }
+        if (outlined) {
+            val s = context.dp(1.5f).toFloat()
+            fill.style = Paint.Style.STROKE; fill.strokeWidth = s; fill.color = ink.edge; g.drawRoundRect(s / 2, s / 2, w - s / 2, h - s / 2, r, r, fill); fill.style = Paint.Style.FILL
+        } else {
+            fill.color = ink.accent; g.drawRoundRect(0f, 0f, w, h, r, r, fill)
+            fill.color = mix(ink.accent, ink.bg, .35f); held { g.drawRoundRect(0f, 0f, w, h, r, r, fill) }
+        }
+        words.color = if (outlined) ink.text else ink.onAccent
         var size = context.resources.displayMetrics.scaledDensity * 17f
         words.textSize = size
         while (words.measureText(text) > w - context.dp(28) && size > 20) { size -= 1f; words.textSize = size }
-        g.drawText(text, w / 2, h / 2 - (words.descent() + words.ascent()) / 2, words)
+        val y = h / 2 - (words.descent() + words.ascent()) / 2
+        g.drawText(text, w / 2, y, words)
+        // on an edge only button the part held fills in warm, and the words turn dark on it
+        if (outlined && part > 0f) held { fill.color = ink.accent; g.drawRoundRect(0f, 0f, w, h, r, r, fill); words.color = ink.onAccent; g.drawText(text, w / 2, y, words) }
         if (from != 0L && !fired) {
             if (part >= 1f) { fired = true; performHapticFeedback(HapticFeedbackConstants.CONFIRM); post(done) } else postInvalidateOnAnimation()
         }

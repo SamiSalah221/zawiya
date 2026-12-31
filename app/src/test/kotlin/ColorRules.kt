@@ -25,6 +25,20 @@ fun colorRules() {
     }
     for ((what, c) in listOf("words" to Colors.LIGHT.text, "soft words" to Colors.LIGHT.soft, "gold words" to Colors.LIGHT.gold)) read(c, Colors.FIND_BOX, "light, $what on the folded line")
 
+    // the closed phone, by day and by night: the words on the floor and on a tile, the buttons, and the strip of wall
+    for ((look, s) in listOf("day" to Colors.SHUT_DAY, "night" to Colors.SHUT_NIGHT)) {
+        for ((under, bg) in listOf("floor" to s.floor, "tile" to s.tile)) {
+            for ((what, c) in listOf("words" to s.words, "soft words" to s.soft, "warm words" to s.warm, "warning words" to s.warn)) read(c, bg, "closed by $look, $what on the $under")
+            n++; check(Colors.contrast(s.edge, bg) >= 3.0) { "closed by $look, a button’s edge on the $under: ${"%.2f".format(Colors.contrast(s.edge, bg))} to 1" }
+        }
+        read(s.onWarm, s.warm, "closed by $look, words on the main button")
+        read((s.onWarm and 0x00FFFFFF) or 0xD9000000.toInt(), s.warm, "closed by $look, small words on the main button")
+        // the part of the main button that has been held
+        read(s.onWarm, Colors.over((s.floor and 0x00FFFFFF) or 0x59000000, s.warm), "closed by $look, words on a button half held")
+        n++; check(Colors.contrast(s.warm, s.floor) >= 3.0) { "closed by $look, the main button on the floor" }
+        read(s.onWall, s.wall, "closed by $look, words on the wall")
+    }
+
     eq(Math.round(Colors.contrast(0xFF000000.toInt(), 0xFFFFFFFF.toInt())), 21L, "black on white")
     eq(Math.round(Colors.contrast(0xFFFFFFFF.toInt(), 0xFFFFFFFF.toInt())), 1L, "white on white")
     eq(Colors.over(0x80000000.toInt(), 0xFFFFFFFF.toInt()), 0xFF7F7F7F.toInt(), "half black over white")

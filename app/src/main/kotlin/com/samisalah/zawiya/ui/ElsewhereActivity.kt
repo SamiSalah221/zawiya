@@ -35,7 +35,7 @@ internal fun LinearLayout.elsewhere(s: Slot, ink: Ink, told: Long?, pick: (Long?
     val all = Elsewhere.choices(now, s)
     if (all.isNotEmpty()) {
         put(c.label("It starts at", 16f, ink.text, MEDIUM), 16)
-        all.chunked(3).forEach { row -> put(c.pills(row, told ?: 0L, { Engine.bare(it) }, ink) { pick(if (it == told) null else it) }, 8) }
+        all.chunked(3).forEach { row -> put(c.pills(row, told ?: 0L, { Engine.bare(it) }, ink, ink.edge) { pick(if (it == told) null else it) }, 8) }
     }
     fun take(both: Boolean) { OtherMasjid.take(c, s, told, both); done() }
     put(c.body(if (p.swears) "You’re swearing by Allah, so only hold this once it’s true." else "Only hold this once it’s true.", ink), 18)
@@ -43,7 +43,7 @@ internal fun LinearLayout.elsewhere(s: Slot, ink: Ink, told: Long?, pick: (Long?
     val next = Road.with(s.prayer)
     if (Engine.travelling && next != null && !s.jumuah) {
         put(c.body(t("Praying {0} and {1} together there? Hold this one instead.", s.label, next.label), ink), 16)
-        put(HoldButton(c, ink, if (p.swears) t("Wallahi, I’m at a masjid for {0} and {1}", s.label, next.label) else t("I’m at a masjid for {0} and {1}", s.label, next.label)) { take(true) }, 10)
+        put(HoldButton(c, ink, if (p.swears) t("Wallahi, I’m at a masjid for {0} and {1}", s.label, next.label) else t("I’m at a masjid for {0} and {1}", s.label, next.label), true) { take(true) }, 10)
     }
     put(c.link("Never mind", ink) { never() }, 10)
 }
@@ -60,7 +60,7 @@ class ElsewhereActivity : Activity() {
         super.onCreate(b)
         page = col(); page.pad(dp(24), dp(28), dp(24), dp(24))
         setContentView(ScrollView(this).apply {
-            setBackgroundColor(Skin.OLD.bg); isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR; addView(page)
+            isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR; addView(page)
             setOnApplyWindowInsetsListener { v, i ->
                 val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
                 v.setPadding(s.left, s.top, s.right, s.bottom); i
@@ -73,24 +73,26 @@ class ElsewhereActivity : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); told = null; draw() }
 
     private fun draw() {
+        val ink = Skin.shut()
+        (page.parent as View).setBackgroundColor(ink.bg)
         page.removeAllViews()
         val key = intent.getStringExtra(KEY)
-        if (key == null) return save()
+        if (key == null) return save(ink)
         val s = Engine.around(App.now()).firstOrNull { it.key == key && OtherMasjid.may(it) } ?: return finish()
-        page.put(label(s.label, 16f, Skin.OLD.gold, MEDIUM))
-        page.elsewhere(s, Skin.OLD, told, { told = it; draw() }, ::finish, ::finish)
+        page.put(label(s.label, 16f, ink.gold, MEDIUM))
+        page.elsewhere(s, ink, told, { told = it; draw() }, ::finish, ::finish)
     }
 
-    private fun save() {
+    private fun save(ink: Ink) {
         OtherMasjid.question() ?: return finish()
-        page.put(title("Save this masjid?", Skin.OLD, 30f))
-        page.put(body("Next time your phone can open there by itself. It uses where your phone was when you said you’re there.", Skin.OLD, 17f), 8)
-        if (App.prefs.masajid.isEmpty()) page.put(body("It’s your first one, so prayer times and iqamah will go by it.", Skin.OLD), 10)
-        val field = field("", "Its name", Skin.OLD).apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS }
+        page.put(title("Save this masjid?", ink, 30f))
+        page.put(body("Next time your phone can open there by itself. It uses where your phone was when you said you’re there.", ink, 17f), 8)
+        if (App.prefs.masajid.isEmpty()) page.put(body("It’s your first one, so prayer times and iqamah will go by it.", ink), 10)
+        val field = field("", "Its name", ink).apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS }
         page.put(field, 20)
         fun send() { val n = field.text.toString().trim(); if (n.isEmpty()) { field.error = t("Type a name"); return }; OtherMasjid.save(n); finish() }
-        page.put(button("Save it", Skin.OLD, true) { send() }, 12)
-        page.put(button("No, thanks", Skin.OLD, false, "Zawiya won’t ask about this place again") { OtherMasjid.no(); finish() }, 10)
+        page.put(button("Save it", ink, true) { send() }, 12)
+        page.put(button("No, thanks", ink, false, "Zawiya won’t ask about this place again") { OtherMasjid.no(); finish() }, 10)
     }
 
     companion object { const val KEY = "key" }

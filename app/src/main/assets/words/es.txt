@@ -10362,3 +10362,18 @@ Ver todo lo que hace Zawiya
 
 Everything Zawiya does
 Todo lo que hace Zawiya
+
+{0} feet
+{0} pies
+
+{0} miles
+{0} millas
+
+{0} m
+{0} m
+
+{0} km
+{0} km
+
+# of app
+# app | # apps
