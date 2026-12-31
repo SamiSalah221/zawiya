@@ -20,8 +20,8 @@ import com.samisalah.zawiya.core.t
 /** One picture card: what it’s called, its picture, a quiet line if it has one, and what a tap does. [done] puts a tick on it and [ring] a gold edge. */
 class Card(val name: String, val pic: Pic, val quiet: String = "", val done: Boolean = false, val ring: Boolean = false, val tag: String? = null,
     /** Words from the start side, and not in the middle. */ val start: Boolean = false,
-    /** A round tick of its own, 48dp, that marks it done or not. [done] says which it is. */ val mark: (() -> Unit)? = null, val tap: (() -> Unit)? = null,
-    /** What a screen reader hears in place of the quiet line, when there’s more to say than fits. */ val said: String? = null)
+    /** A round tick of its own, 48dp, that marks it done or not. [done] says which it is. */ val mark: (() -> Unit)? = null,
+    /** What a screen reader hears in place of the quiet line, when there’s more to say than fits. */ val said: String? = null, val tap: (() -> Unit)? = null)
 
 /** The picture on its color, over the name on cream. Names wrap and the card grows, so nothing is ever cut. */
 fun Context.picCard(c: Card): View = col {
