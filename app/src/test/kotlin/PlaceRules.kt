@@ -122,6 +122,60 @@ fun placeRules(sh: DayShape, tt: Timetable) {
     val pray = night.entries.first { it.title == "Taraweeh" }
     night.of("x").let { e -> n++; check(e != null && (e.e <= pray.s || e.s >= pray.e)) { "on Taraweeh: ${e?.let { hm(it.s) }}, ${hm(pray.s)} to ${hm(pray.e)}" } }
 
+    // ---- who gets the day first ----
+    fun dated(id: String, due: LocalDate?, mins: Int = 30, pr: Int = 2) = Task(id, id, mins, due, pr, partDay = d.takeIf { due == null })
+    val ranks = listOf(dated("late", d.minusDays(1)), task("sun", "asr", due = null), dated("next", d.plusDays(1)), dated("week", d.plusDays(5)), dated("loose", null))
+    eq(ranks.sortedBy { it.rank(d) }.map { it.id }, listOf("late", "sun", "next", "week", "loose"), "the order")
+    // room for only one: the deadline gets it, however long the other has been around
+    val gap = sh.part("dhuhr").let { listOf(Event("Busy", t("${d}T05:00"), it.s + 45 * MIN), Event("Busy too", it.s + 2 * HOUR, t("${d}T23:30"))) }
+    // room for one of 45 minutes, after breakfast
+    val hour = listOf(Event("Busy", t("${d}T05:00"), t("${d}T09:00")), Event("Busy too", t("${d}T10:45"), t("${d}T23:30")))
+    plan("05:00", listOf(dated("closet", null, 45, 1), dated("essay", d.plusDays(1), 45)), hour).let { p -> n++; check(p.of("essay") != null && p.of("closet") == null) { "no date pushed tomorrow’s off the day: ${p.of("essay")}, ${p.of("closet")}" } }
+    // a deadline today that can’t fit is still said, and what’s on a sun gives way first
+    plan("05:00", listOf(dated("essay", d, 90), task("shelf", "asr", 90, due = null)), gap).let { p -> eq(p.move.firstOrNull()?.id, "shelf", "moving the sun one makes room") }
+
+    // one gap, wanted by a sun and by a deadline today: the deadline gets it, and the sun one waits
+    plan("05:00", listOf(dated("essay", d, 45), task("shelf", "fajr", 45, due = null)), hour).let { p -> n++; check(p.of("essay") != null && p.of("shelf") == null) { "due today comes first: ${p.of("essay")}, ${p.of("shelf")}" } }
+    // with room for both, the sun keeps its place
+    plan("05:00", listOf(dated("essay", d, 45), task("shelf", "fajr", 45, due = null))).let { p -> n++; check(p.of("essay") != null && p.of("shelf")?.why?.startsWith("You put it") == true) { "both fit" } }
+    // of two copies, the one that isn’t on the day is offered
+    Clear.stale(listOf(Task("a", "Tags", 30, null), Task("b", "Tags", 30, d)), emptyList(), d, setOf("b")).let { eq(it.map { s -> s.task.id }, listOf("a"), "the copy off the day") }
+
+    // ---- moving to tomorrow ----
+    val next = d.plusDays(1)
+    fun moved(x: Task) = x.tomorrow(d).also { m -> plan("09:00", listOf(m)).let { eq(it.of("x"), null, "off today"); eq(it.waiting.size, 0, "and not waiting") } }
+    moved(task("x", "asr")).let { eq(it.part to it.partDay, "asr" to next, "tomorrow’s sun"); eq(it.due, next, "due today goes with it") }
+    moved(task("x", "asr", due = null)).let { eq(it.part to it.due, "asr" to null, "a sun, and still no date") }
+    moved(task("x", null, due = d.plusDays(5))).let { eq(it.due, d.plusDays(5), "a later deadline stays") }
+    moved(Task("x", "x", 30, null, 1)).let { eq(it.due, null, "none is added"); n++; check(it.anyDay(next)) { "from tomorrow on it finds a spot" } }
+
+    // ---- “Any time” ----
+    for (pr in 1..3) plan("09:00", listOf(Task("x", "x", 30, null, pr, part = Task.ANY_TIME))).let { eq(it.of("x"), null, "any time, matters $pr: not today") }
+
+    // ---- taking a sun off ----
+    val friday = d.plusDays(4)
+    eq(Task.sunless(d, friday, false, true), friday, "Friday stays Friday")
+    eq(Task.sunless(d, friday, false, false), friday, "with a deadline too")
+    eq(Task.sunless(d, friday, true, false), null, "a deadline is no day to wait for")
+    eq(Task.sunless(d, null, false, true), d, "no day of its own starts today")
+    eq(Task.sunless(d, d.minusDays(1), false, true), d, "one gone by starts today")
+    plan("09:00", listOf(Task("x", "x", 30, d.plusDays(6), partDay = friday))).let { eq(it.of("x"), null, "kept for Friday, it waits") }
+
+    // ---- the clean out leaves what’s on the day ----
+    val old = Task("x", "x", 30, null, 3, partDay = d.minusDays(30), made = t("${d.minusDays(30)}T09:00"))
+    eq(Clear.stale(listOf(old), emptyList(), d).size, 1, "forgotten, when it isn’t on the day")
+    eq(Clear.stale(listOf(old), emptyList(), d, setOf("x")).size, 0, "never one that is")
+
+    // ---- never past tomorrow’s get up time ----
+    summer("04:30").let { day ->
+        val four = (1..4).map { task("t$it", "isha", 120, due = june, day = june) }
+        val p = Planner.plan(PlanInput(t("${june}T09:00"), day, emptyMap(), four, emptyList(), emptyList(), emptyList(), emptySet(), emptySet(), 0))
+        val on = p.entries.filter { it.task != null }
+        n++; check(on.all { it.e <= day.nextWake }) { "past getting up: ${on.map { hm(it.e) }}" }
+        n++; check(on.size < 4) { "the test needs more than the night holds" }
+        eq((on.map { it.task!!.id } + p.waiting.map { it.id }).sorted(), four.map { it.id }, "the rest waits")
+    }
+
     // ---- the phone ----
     eq(PhoneFive.fold(listOf(1, 2, 3, 4, 5, 6, 7, 8)), listOf(3, 7, 5, 6, 15), "eight into five")
     eq(PhoneFive.PARTS.flatten(), (0..7).toList(), "each of the eight once")

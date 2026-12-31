@@ -176,7 +176,9 @@ def walk(e,a='    '):
     return out
 def vector(name,svg,w,h):
     x='\n'.join(q for e in ET.fromstring(f'<g>{svg}</g>') for q in walk(e))
-    s=f'<!-- Made by tools/pics.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{w}dp" android:height="{h}dp" android:viewportWidth="{w}" android:viewportHeight="{h}">\n{x}\n</vector>\n'
+    # an arrow back points the other way where the reading does
+    turns=' android:autoMirrored="true"' if name=='pic_undo' else ''
+    s=f'<!-- Made by tools/pics.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{w}dp" android:height="{h}dp" android:viewportWidth="{w}" android:viewportHeight="{h}"{turns}>\n{x}\n</vector>\n'
     open(os.path.join(RES,name+'.xml'),'w',encoding='utf8',newline='\n').write(s)
 
 # ---- the five skies on the home screen widget, 58 by 92. The one that's on is taller and edged in gold ----

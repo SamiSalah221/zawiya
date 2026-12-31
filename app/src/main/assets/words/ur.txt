@@ -10443,3 +10443,21 @@ None of these are on today’s plan. Tap one to change it.
 
 It comes off {0}.
 یہ {0} سے ہٹ جائے گا۔
+
+It comes off {0}, and finds a spot today.
+یہ {0} سے ہٹ جائے گا اور آج ہی جگہ ڈھونڈ لے گا۔
+
+It comes off {0}, and waits for tomorrow.
+یہ {0} سے ہٹ جائے گا اور کل کا انتظار کرے گا۔
+
+It comes off {0}, and waits for {1}.
+یہ {0} سے ہٹ جائے گا اور {1} کا انتظار کرے گا۔
+
+It waits for tomorrow.
+یہ کل کا انتظار کرے گا۔
+
+It waits for {0}.
+یہ {0} کا انتظار کرے گا۔
+
+It has no date
+اس کی کوئی تاریخ نہیں

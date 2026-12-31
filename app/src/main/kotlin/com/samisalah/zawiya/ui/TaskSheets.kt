@@ -35,15 +35,15 @@ internal class TaskSheets(private val a: MainActivity) {
 
     fun edit(t: Task?, first: String = "") = PlusSheet(a).show(t, first)
 
-    /** One on a part of today goes to the same part tomorrow, and a deadline further off than that stays where it is. */
+    /** What the clean out offers: never something that’s on today’s plan, as it stands now or as the whole day has it. */
+    fun stale(): List<Clear.Stale> {
+        val d = Engine.currentDay(); val on = (Engine.planDay(d).entries + Engine.planDay(d, 0L).entries).mapNotNull { it.task?.id }.toSet()
+        return Clear.stale(App.store.tasks(), App.store.finishedSince(d.minusDays(30).toString()), d, on)
+    }
+
+    /** Off today: see [Task.tomorrow]. */
     private fun moveOn(t: Task) {
-        val today = Engine.currentDay(); val next = today.plusDays(1)
-        val x = when {
-            t.partOn(today) != null -> t.copy(partDay = next, due = t.due?.let { if (it.isAfter(today)) it else next })
-            // with no date of their own it only starts looking tomorrow, so it never turns overdue
-            t.due == null && t.partDay != null -> t.copy(part = null, partDay = next)
-            else -> t.copy(due = next)
-        }
+        val x = t.tomorrow(Engine.currentDay())
         App.store.putTask(x.copy(doing = false, began = 0)); a.draw(true)
     }
 
@@ -117,7 +117,7 @@ internal class TaskSheets(private val a: MainActivity) {
     /** Everything that looks finished, copied or forgotten, with one tap for each. */
     fun cleanRoom(p: LinearLayout) = with(a) {
         head("Clean out", "Things that look finished, copied or forgotten. Nothing leaves until you tap it.")
-        val all = Engine.stale(); val now = App.now()
+        val all = stale(); val now = App.now()
         if (all.isEmpty()) page.put(body("Nothing looks stale. Your list is clean.", ink), 26)
         for (x in all) page.put(card(ink) {
             put(label(x.task.title, 17f, ink.text, MEDIUM)); put(small(t("{0}.", x.reason), ink), 3)

@@ -106,6 +106,6 @@ private class PicArt(c: Context, private val pic: Pic, /** Dp at the end side th
         val off = context.dp(clear).toFloat(); val room = width - off
         val s = minOf(room * (if (clear > 0) .88f else .76f) / 100f, height * .9f / 70f)
         val x = (if (RTL) off else 0f) + (room - 100 * s) / 2; val y = (height - 70 * s) / 2
-        art.setBounds(x.toInt(), y.toInt(), (x + 100 * s).toInt(), (y + 70 * s).toInt()); art.draw(g)
+        art.layoutDirection = layoutDirection; art.setBounds(x.toInt(), y.toInt(), (x + 100 * s).toInt(), (y + 70 * s).toInt()); art.draw(g)
     }
 }

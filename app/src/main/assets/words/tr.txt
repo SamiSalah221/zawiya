@@ -10440,3 +10440,21 @@ Bunların hiçbiri bugünün planında değil. Değiştirmek için birine dokun.
 
 It comes off {0}.
 {0} vaktinden çıkar.
+
+It comes off {0}, and finds a spot today.
+{0} üzerinden kalkar ve bugün bir yer bulur.
+
+It comes off {0}, and waits for tomorrow.
+{0} üzerinden kalkar ve yarını bekler.
+
+It comes off {0}, and waits for {1}.
+{0} üzerinden kalkar ve {1} gününü bekler.
+
+It waits for tomorrow.
+Yarını bekler.
+
+It waits for {0}.
+{0} gününü bekler.
+
+It has no date
+Tarihi yok

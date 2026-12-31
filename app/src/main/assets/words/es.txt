@@ -10443,3 +10443,21 @@ Nada de esto está en el plan de hoy. Toca algo para cambiarlo.
 
 It comes off {0}.
 Se quita de {0}.
+
+It comes off {0}, and finds a spot today.
+Se quita de {0} y busca un hueco hoy.
+
+It comes off {0}, and waits for tomorrow.
+Se quita de {0} y espera a mañana.
+
+It comes off {0}, and waits for {1}.
+Se quita de {0} y espera al {1}.
+
+It waits for tomorrow.
+Espera a mañana.
+
+It waits for {0}.
+Espera al {0}.
+
+It has no date
+No tiene fecha

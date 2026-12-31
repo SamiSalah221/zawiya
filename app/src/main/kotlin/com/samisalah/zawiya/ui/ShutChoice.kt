@@ -62,6 +62,6 @@ private class ChoiceArt(c: Context, private val color: Int, private val art: Dra
         g.drawColor(color)
         val s = minOf(minOf(width * .7f, context.dp(68).toFloat()) / wide, minOf(height * .72f, context.dp(48).toFloat()) / tall)
         val x = (width - wide * s) / 2; val y = (height - tall * s) / 2
-        art.setBounds(x.toInt(), y.toInt(), (x + wide * s).toInt(), (y + tall * s).toInt()); art.draw(g)
+        art.layoutDirection = layoutDirection; art.setBounds(x.toInt(), y.toInt(), (x + wide * s).toInt(), (y + tall * s).toInt()); art.draw(g)
     }
 }

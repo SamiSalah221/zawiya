@@ -9494,3 +9494,21 @@ None of these are on today’s plan. Tap one to change it.
 
 It comes off {0}.
 تُرفع من {0}.
+
+It comes off {0}, and finds a spot today.
+يُرفع من {0}، ويجد له وقتًا اليوم.
+
+It comes off {0}, and waits for tomorrow.
+يُرفع من {0}، وينتظر إلى الغد.
+
+It comes off {0}, and waits for {1}.
+يُرفع من {0}، وينتظر إلى {1}.
+
+It waits for tomorrow.
+ينتظر إلى الغد.
+
+It waits for {0}.
+ينتظر إلى {0}.
+
+It has no date
+ليس له موعد
