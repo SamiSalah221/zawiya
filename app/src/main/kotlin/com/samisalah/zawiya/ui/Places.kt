@@ -25,7 +25,7 @@ import java.util.Locale
 /** The places he saves, and what he promises to be at. */
 internal class Places(private val a: MainActivity) {
     private val s get() = a.sheets
-    private val ink = Night
+    private val ink: Ink get() = Night
     private fun c(i: Int) = POINTS[i].second
 
     // ---- finding a place ----

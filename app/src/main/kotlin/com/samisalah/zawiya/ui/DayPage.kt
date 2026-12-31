@@ -119,13 +119,15 @@ internal class DayPage(private val a: MainActivity) {
             for (i in 0L..6L) {
                 val x = mon.plusDays(i); val on = x == d; val n = by[x]?.count { it.solid } ?: 0; val due = by[x]?.any { it.due } == true
                 put(col {
-                    gravity = Gravity.CENTER; minimumHeight = dp(62); pad(0, dp(7), 0, dp(7)); if (on) background = box(Night.gold, 0, 16) else if (x == today) background = box(Color.TRANSPARENT, Night.edge, 16)
+                    gravity = Gravity.CENTER; minimumHeight = dp(62); pad(0, dp(7), 0, dp(7)); if (on) background = box(Night.accent, 0, 16) else if (x == today) background = box(Color.TRANSPARENT, Night.edge, 16)
                     isClickable = true; isFocusable = true; isSelected = on
                     contentDescription = Say.long(x) + (if (n > 0) t(", {0}", Reports.plural(n, "event")) else "") + if (due) t(", something due") else ""
                     setOnClickListener { go(x) }
-                    val c = if (on) INK else WHITE
+                    val c = if (on) Night.onAccent else Night.text
+                    // on the picked day, what’s due is in a color that reads on the gold or the teal under it
+                    val dueDot = if (!on) Night.warn else if (Night === Skin.LIGHT) Skin.DARK.accent else 0xFFB5452A.toInt()
                     put(label(Say.weekday(x.dayOfWeek, TextStyle.SHORT), 13f, c) { gravity = Gravity.CENTER; snug() }); put(label("${x.dayOfMonth}", 17f, c, BOLD) { gravity = Gravity.CENTER; snug() })
-                    put(row { gravity = Gravity.CENTER; for (k in 0 until minOf(n, 3)) put(View(a).apply { background = box(if (on) INK else 0xFF7DBDE0.toInt(), 0, 3) }, if (k == 0) 0 else 3, dp(5), dp(5)); if (due) put(View(a).apply { background = box(if (on) 0xFFB5452A.toInt() else CORAL, 0, 3) }, if (n == 0) 0 else 3, dp(5), dp(5)) }, 3, FILL, dp(6))
+                    put(row { gravity = Gravity.CENTER; for (k in 0 until minOf(n, 3)) put(View(a).apply { background = box(if (on) Night.onAccent else if (Night === Skin.LIGHT) Night.accent else 0xFF7DBDE0.toInt(), 0, 3) }, if (k == 0) 0 else 3, dp(5), dp(5)); if (due) put(View(a).apply { background = box(dueDot, 0, 3) }, if (n == 0) 0 else 3, dp(5), dp(5)) }, 3, FILL, dp(6))
                 }, if (i == 0L) 0 else 3, 0, WRAP, 1f)
             }
         })
@@ -135,9 +137,9 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun notice(icon: Int, color: Int, t: String, sub: String, act: String, tap: () -> Unit) = with(a) {
         page.put(row {
-            pad(dp(16), dp(8), dp(14), dp(8)); put(DoorIcon(a, icon, color, INK, 40), 0, WRAP)
-            put(col { put(label(t, 15.5f, WHITE, MEDIUM)); if (sub.isNotEmpty()) put(label(sub, 13.5f, Night.soft), 1) }, 12, 0, WRAP, 1f)
-            put(label(act, 14.5f, INK, MEDIUM) { gravity = Gravity.CENTER; minHeight = dp(44); if (big > 1.2f) maxWidth = resources.displayMetrics.widthPixels * 2 / 5; background = box(Night.gold, 0, 22); pad(dp(16), 0, dp(16), 0); isClickable = true; isFocusable = true; contentDescription = t("{0}: {1}", act, t); setOnClickListener { tap() } }, 10, WRAP)
+            pad(dp(16), dp(8), dp(14), dp(8)); put(DoorIcon(a, icon, color, if (color == Night.accent) Night.onAccent else INK, 40), 0, WRAP)
+            put(col { put(label(t, 15.5f, Night.text, MEDIUM)); if (sub.isNotEmpty()) put(label(sub, 13.5f, Night.soft), 1) }, 12, 0, WRAP, 1f)
+            put(label(act, 14.5f, Night.onAccent, MEDIUM) { gravity = Gravity.CENTER; minHeight = dp(44); if (big > 1.2f) maxWidth = resources.displayMetrics.widthPixels * 2 / 5; background = box(Night.accent, 0, 22); pad(dp(16), 0, dp(16), 0); isClickable = true; isFocusable = true; contentDescription = t("{0}: {1}", act, t); setOnClickListener { tap() } }, 10, WRAP)
         })
     }
 
@@ -145,7 +147,7 @@ internal class DayPage(private val a: MainActivity) {
         var n = 0
         if (Engine.resting) { n++; notice(R.drawable.ic_moon, POINTS[6].second, "Not praying these days", "Nothing closes for prayer, and nothing is owed", "I’m praying again") { Engine.setRest(false); a.draw(true) } }
         val todo = a.todo()
-        if (todo.isNotEmpty()) { n++; notice(R.drawable.ic_gear, Night.gold, if (todo.any { it.must }) "Finish setting up" else "Make it yours", t("{0} left", Reports.plural(todo.size, "thing")), "Open") { a.open("setup") } }
+        if (todo.isNotEmpty()) { n++; notice(R.drawable.ic_gear, Night.accent, if (todo.any { it.must }) "Finish setting up" else "Make it yours", t("{0} left", Reports.plural(todo.size, "thing")), "Open") { a.open("setup") } }
         if (App.prefs.shows("semester") && Semesters.offer(a, today)) { n++; notice(R.drawable.ic_calendar, POINTS[3].second, "A new term is on your calendar", "See where its classes meet the prayers", "Check") { a.open("semester") } }
         if (Engine.travelling) { n++; notice(R.drawable.ic_plane, POINTS[1].second, "You’re travelling", "Four rakat become two, and you can join prayers", "How") { travel() } }
         Engine.risk(d)?.let { r -> n++; notice(R.drawable.ic_clock, POINTS[4].second, r.task.title, r.text, "See") { a.tasks.open(null, r.task) } }
@@ -169,7 +171,7 @@ internal class DayPage(private val a: MainActivity) {
         val own = App.prefs.adhkar == "own"
         page.put(col {
             pad(dp(18), dp(8), dp(18), dp(14))
-            put(label("The day is closing", 20f, WHITE, BOLD)); put(label(t("In bed by {0}, up at {1}. He slept early, for the end of the night.", Engine.hm(shape.bed), Engine.hm(shape.nextWake)), 14.5f, Night.soft), 3)
+            put(label("The day is closing", 20f, Night.text, BOLD)); put(label(t("In bed by {0}, up at {1}. He slept early, for the end of the night.", Engine.hm(shape.bed), Engine.hm(shape.nextWake)), 14.5f, Night.soft), 3)
             put(row {
                 if (App.prefs.adhkar != "none" && App.prefs.shows("adhkar")) put(button("Bedtime adhkar", Night, true) { if (own) com.samisalah.zawiya.guard.Apps.intent(a, com.samisalah.zawiya.guard.Apps.Tool.ADHKAR)?.let(::startActivity) ?: open("adhkar sleep") else open("adhkar sleep") }, 0, 0, WRAP, 1f)
                 put(button("Tomorrow", Night, false) { day = today.plusDays(1); draw() }, if (App.prefs.adhkar != "none" && App.prefs.shows("adhkar")) 10 else 0, 0, WRAP, 1f)
@@ -184,14 +186,14 @@ internal class DayPage(private val a: MainActivity) {
         val lines = ArrayList<Pair<String, Int>>()
         k.hijri?.let(Islamic::special)?.let { lines += it to Night.gold }
         val all = Engine.events(shape)
-        all.filter { it.allDay }.forEach { lines += it.title to WHITE }
+        all.filter { it.allDay }.forEach { lines += it.title to Night.text }
         if (lines.isNotEmpty()) page.put(col { pad(dp(18), dp(4), dp(18), dp(10)); lines.forEachIndexed { i, (t, c) -> put(label(t, 15.5f, c, MEDIUM), if (i == 0) 0 else 4) } })
         val due = all.filter { it.due && Engine.date(it.s) == d }
         if (due.isNotEmpty()) page.put(col {
             pad(dp(18), dp(4), dp(18), dp(12)); put(label("Due today", 14f, Night.soft, MEDIUM))
             due.forEach { e -> put(row {
                 minimumHeight = dp(44); val whole = java.time.Instant.ofEpochMilli(e.s).atZone(Engine.zone).toLocalTime() == java.time.LocalTime.MIDNIGHT
-                put(View(a).apply { background = box(CORAL, 0, 4) }, 0, dp(8), dp(8)); put(label(e.title, 15.5f, WHITE), 12, 0, WRAP, 1f); if (!whole) put(label(Engine.hm(e.s), 14.5f, Night.soft), 10, WRAP)
+                put(View(a).apply { background = box(Night.warn, 0, 4) }, 0, dp(8), dp(8)); put(label(e.title, 15.5f, Night.text), 12, 0, WRAP, 1f); if (!whole) put(label(Engine.hm(e.s), 14.5f, Night.soft), 10, WRAP)
                 isClickable = true; isFocusable = true; background = press(); setOnClickListener { due(e) }
             }) }
         })
@@ -235,7 +237,7 @@ internal class DayPage(private val a: MainActivity) {
 
     /** Friday's two readings, then the day's sunnahs under the name of their time, for the day that starts from the five prayers. */
     fun extras(): List<View> {
-        val l = looks.getValue(Band.ISHA)
+        val l = plain()
         val friday = plan.entries.filter { it.item == "kahf" || it.item == "salawat" }.mapNotNull { entry(it, l) }.map { it() }
         return friday + sunnahRows().groupBy { it.band }.toSortedMap().flatMap { (b, all) ->
             listOf(a.small(b.label, Night).apply { isAccessibilityHeading = true; setPadding(0, a.dp(8), 0, 0) }) + all.map { sunnah(it, l) }
@@ -270,7 +272,7 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun LinearLayout.prayer(x: Slot, l: Look) {
         put(a.row {
-            isClickable = true; isFocusable = true; background = press(); contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), state(x)); setOnClickListener { prayerSheet(x) }
+            isClickable = true; isFocusable = true; background = press(l.fg); contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), state(x)); setOnClickListener { prayerSheet(x) }
             put(a.col { put(a.label(t("{0} {1}", x.label, Engine.bare(x.adhan)), 19f, l.fg, BOLD)); put(a.label(state(x), 14f, l.soft), 1) }, 0, 0, WRAP, 1f)
             put(KhattView(a, if (x.jumuah) "jumuah" else x.prayer.id, l.fg, 52, 96), 8, WRAP)
         })
@@ -295,8 +297,11 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun left(x: Slot) = Say.number(Engine.owed()[x.prayer] ?: 0)
 
-    /** The wudu row, on the night sky, for the day that is only the prayers. */
-    fun wuduRow(): View = wudu(looks.getValue(Band.ISHA))
+    /** For rows that sit on the page itself and not on a band of sky, so they take the page’s colors. */
+    private fun plain() = Look(Night.bg, Night.panel, Night.text, Night.line)
+
+    /** The wudu row, for the day that is only the prayers. */
+    fun wuduRow(): View = wudu(plain())
 
     private fun wudu(l: Look) = tick(App.prefs.wudu, "Wudu", if (App.prefs.wudu) t("Since {0}", Engine.hm(App.prefs.wuduAt)) else "Tap when you have it", l, true) { App.prefs.wudu = !App.prefs.wudu; App.prefs.wuduAt = App.now(); a.draw(true) }
 
@@ -306,7 +311,7 @@ internal class DayPage(private val a: MainActivity) {
     private fun tick(on: Boolean, t: String, sub: String, l: Look, round: Boolean = false, text: (() -> Unit)? = null, set: () -> Unit): View = a.row {
         minimumHeight = a.dp(48)
         put(TickView(a, l.fg, l.fg, on, round).apply { contentDescription = tr(t); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); set() } }, 0, a.dp(48), a.dp(48)); (getChildAt(0).layoutParams as LinearLayout.LayoutParams).marginStart = -a.dp(10)
-        put(a.col { put(a.label(t, 15.5f, l.fg, MEDIUM)); if (sub.isNotEmpty()) put(a.label(sub, 13.5f, l.soft), 1); if (text != null) { isClickable = true; isFocusable = true; background = press(); setOnClickListener { text() } } }, 4, 0, WRAP, 1f)
+        put(a.col { put(a.label(t, 15.5f, l.fg, MEDIUM)); if (sub.isNotEmpty()) put(a.label(sub, 13.5f, l.soft), 1); if (text != null) { isClickable = true; isFocusable = true; background = press(l.fg); setOnClickListener { text() } } }, 4, 0, WRAP, 1f)
     }
 
     private fun keep(id: String, how: String? = "done") { Engine.keep(d, id, if (id in kept) null else how); a.draw(true) }
@@ -334,7 +339,7 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun line(t: String, r: String, l: Look, tap: (() -> Unit)? = null): View = a.row {
         minimumHeight = a.dp(if (tap == null) 30 else 44); put(a.label(t, 15.5f, l.fg), 0, 0, WRAP, 1f); put(a.label(r, 15f, l.soft), 10, WRAP)
-        if (tap != null) { isClickable = true; isFocusable = true; background = press(); setOnClickListener { tap() } }
+        if (tap != null) { isClickable = true; isFocusable = true; background = press(l.fg); setOnClickListener { tap() } }
     }
 
     private fun entry(e: Entry, l: Look): (() -> View)? {
@@ -370,20 +375,20 @@ internal class DayPage(private val a: MainActivity) {
 
     private fun task(t: Task, sub: String, e: Entry?, l: Look?): View = with(a) { row {
         background = box(if (l == null) Night.panel else WHITE, 0, 16); pad(dp(16), dp(8), dp(4), dp(8)); isClickable = true; isFocusable = true; contentDescription = t("{0}. {1}", t.title, sub); setOnClickListener { tasks.open(e, t) }
-        val fg = if (l == null) WHITE else INK
+        val fg = if (l == null) Night.text else INK
         put(col { put(label(t.title, 16f, fg, MEDIUM)); put(label(sub, 14f, if (t.doing) (if (l == null) Night.gold else 0xFFB5452A.toInt()) else if (l == null) Night.soft else 0xFF3D4B5C.toInt(), if (t.doing) MEDIUM else TEXT), 1) }, 0, 0, WRAP, 1f)
         put(TickView(a, if (l == null) Night.gold else INK, if (l == null) Night.edge else 0xFF3D4B5C.toInt(), false, true).apply { contentDescription = t("Done: {0}", t.title); setOnClickListener { performHapticFeedback(android.view.HapticFeedbackConstants.CONFIRM); tasks.tick(t) } }, 4, dp(52), dp(52))
     } }
 
     private fun event(e: Entry, l: Look, gone: Boolean, on: Boolean): View = with(a) { col {
-        val night = l.bg == Night.bg
+        val night = l.bg == Skin.OLD.bg  // the Isha band is as dark as the old night
         background = box(if (night) 0xFF39427C.toInt() else INK, 0, 16); pad(dp(16), dp(11), dp(16), dp(12)); alpha = if (gone) .62f else 1f; isClickable = true; isFocusable = true
         setOnClickListener { if (e.trip != null) trip(e) else tasks.event(e) }
         val went = e.trip?.let { App.store.went(d.toString())[it] }
         put(label(e.title, 16f, WHITE, BOLD))
         val line = (if (on) t("Now, until {0}", Engine.hm(e.e)) else t("{0} to {1}", Engine.bare(e.s), Engine.hm(e.e))) + (if (e.place.isNotEmpty() && e.place != e.title) t(", {0}", e.place) else "") + when { went == "there" -> t(". You went"); went == "skipped" -> t(". Skipped"); e.trip != null && gone -> t(". Didn’t happen"); else -> "" }
         put(label(line, 14f, 0xFFC9D1EE.toInt()), 2); contentDescription = t("{0}. {1}", e.title, line) + if (e.note.isEmpty()) "" else t(". {0}", e.note)
-        if (e.note.isNotEmpty()) put(label(Say.stop(t(e.note)), 14f, Night.gold), 4)
+        if (e.note.isNotEmpty()) put(label(Say.stop(t(e.note)), 14f, Skin.OLD.gold), 4)
     } }
 
     private fun trip(e: Entry) {
@@ -415,14 +420,14 @@ internal class DayPage(private val a: MainActivity) {
         val box = col { pad(dp(20), dp(8), dp(20), dp(8)) }
         val on = plan.entries.mapNotNull { it.task?.id }.toSet()
         val wait = (if (live) plan.waiting else emptyList()).filter { it.id !in on }.distinctBy { it.id }
-        fun h(t: String, sub: String = "") { box.put(label(t, 18f, WHITE, BOLD), 24); if (sub.isNotEmpty()) box.put(label(sub, 14f, Night.soft), 3) }
+        fun h(t: String, sub: String = "") { box.put(label(t, 18f, Night.text, BOLD), 24); if (sub.isNotEmpty()) box.put(label(sub, 14f, Night.soft), 3) }
         if (!live) {
             val due = App.store.tasks().filter { it.due == d && it.id !in on }
             if (due.isNotEmpty()) { h("Due this day"); due.forEach { box.put(task(it, Reports.dur(it.estimate() * 60), null, null), 10) } }
         }
         if (wait.isNotEmpty()) { h("Not on today", "Each one moves up when there’s room."); wait.take(12).forEach { box.put(task(it, Reports.dur(it.estimate() * 60) + due(it), null, null), 10) }; if (wait.size > 12) box.put(label(t("And {0} more", wait.size - 12), 14f, Night.soft), 10) }
         val done = App.store.finished(d.toString()); val cleared = App.store.cleared(d.toString())
-        fun past(id: String, t: String, sub: String) = box.put(row { minimumHeight = dp(48); put(col { put(label(t, 15.5f, WHITE)); if (sub.isNotEmpty()) put(label(sub, 13.5f, Night.soft)) }, 0, 0, WRAP, 1f); put(link("Put back", Night) { App.store.unfinishTask(id); draw(true) }, 12, WRAP) })
+        fun past(id: String, t: String, sub: String) = box.put(row { minimumHeight = dp(48); put(col { put(label(t, 15.5f, Night.text)); if (sub.isNotEmpty()) put(label(sub, 13.5f, Night.soft)) }, 0, 0, WRAP, 1f); put(link("Put back", Night) { App.store.unfinishTask(id); draw(true) }, 12, WRAP) })
         if (done.isNotEmpty()) { h("Done"); done.forEach { (id, t) -> past(id, t, "") } }
         if (cleared.isNotEmpty()) { h("Cleared"); cleared.forEach { (id, t, w) -> past(id, t, when (w) { Why.BEFORE -> "Already done"; Why.UNREAL -> "Not real"; else -> "Not needed" }) } }
         if (live && App.store.tasks().isEmpty() && !Calendars.any(a)) {

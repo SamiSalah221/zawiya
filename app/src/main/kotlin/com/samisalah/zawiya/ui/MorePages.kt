@@ -15,7 +15,7 @@ import com.samisalah.zawiya.core.t
 
 /** The suggestions box, and what Zawiya is. */
 internal class MorePages(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private var kind = Suggest.Kind.IDEA
     // kept while they write, so leaving and coming back loses nothing
@@ -74,7 +74,7 @@ internal class MorePages(private val a: MainActivity) {
             go("Privacy", "Everything it touches, in plain words", R.drawable.ic_shut, 5, "${Update.HOME}/blob/main/PRIVACY.md")
         }, 14)
         section("With thanks to")
-        page.put(small("The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.", ink), 6)
+        page.put(small("The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu and Vazirmatn.", ink), 6)
         page.put(small("The cities you can search come from GeoNames, geonames.org, under CC BY 4.0.", ink), 8)
     }
 

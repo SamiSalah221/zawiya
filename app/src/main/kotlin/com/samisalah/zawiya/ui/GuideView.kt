@@ -46,7 +46,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         fun open(room: String) {}
     }
 
-    private val ink = Night
+    private val ink = Skin.OLD
     private val upper = c.row { minimumHeight = c.dp(52); pad(c.dp(16), c.dp(4), c.dp(16), 0) }
     private val bar = c.row { pad(c.dp(20), 0, c.dp(20), 0) }
     val pager = GuidePager(c)

@@ -27,7 +27,7 @@ class AskActivity : Activity() {
     private lateinit var page: LinearLayout
     private var pkg = ""
     private var mode = OPEN
-    private val ink = Night
+    private val ink = Skin.OLD
     /** A name on its way in. It stays if the page is drawn again. */
     private var typed = ""
     /** They said they're texting someone, so the page with the name is the one to draw again. */
@@ -139,7 +139,7 @@ class AskActivity : Activity() {
     private fun who() {
         naming = true
         head("Who are you texting?", "Saves the name and the minutes. Never the messages.")
-        val field = field(typed, "Name").apply { imeOptions = EditorInfo.IME_ACTION_GO; inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_CAP_WORDS; setSelection(text.length)
+        val field = field(typed, "Name", ink).apply { imeOptions = EditorInfo.IME_ACTION_GO; inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_CAP_WORDS; setSelection(text.length)
             addTextChangedListener(object : TextWatcher { override fun afterTextChanged(e: Editable) { typed = e.toString() }; override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) = Unit; override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) = Unit }) }
         fun send() { val n = field.text.toString().trim(); if (n.isEmpty()) field.error = "Type a name" else go(Kind.TEXT, n) }
         field.setOnEditorActionListener { _, _, _ -> send(); true }

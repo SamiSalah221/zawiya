@@ -19,7 +19,7 @@ import com.samisalah.zawiya.guard.Stickers
 /** Setting up the stand: a switch, the sticker, and trying it. */
 internal class StandPage(private val a: MainActivity) {
     private enum class Doing { NOTHING, WRITE, OVER, LOCK }
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     @Volatile private var doing = Doing.NOTHING

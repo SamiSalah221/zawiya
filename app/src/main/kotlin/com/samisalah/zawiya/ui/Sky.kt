@@ -13,6 +13,7 @@ import android.graphics.drawable.Drawable
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Reports
 import com.samisalah.zawiya.core.t
 import kotlin.math.PI
@@ -222,7 +223,8 @@ class MosaicHead(c: Context, private val sky: Sky, private val word: String?, pr
 
 /** Small star, filled when something is kept. [round] is the plain circle used for tasks. */
 @SuppressLint("ViewConstructor")
-class TickView(c: Context, private val fill: Int, private val edge: Int, private val on: Boolean, private val round: Boolean = false) : View(c) {
+class TickView(c: Context, private val fill: Int, private val edge: Int, private val on: Boolean, private val round: Boolean = false,
+               /** The check itself. The dark look fills with cream and pale gold, where a white one is lost. */ private val mark: Int = if (fill == Skin.DARK.text || fill == Skin.DARK.gold) Skin.DARK.bg else WHITE) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
     init {
         isClickable = true; isFocusable = true; isSelected = on
@@ -237,17 +239,21 @@ class TickView(c: Context, private val fill: Int, private val edge: Int, private
         p.strokeWidth = context.dp(2).toFloat(); p.style = if (on) Paint.Style.FILL else Paint.Style.STROKE; p.color = if (on) fill else edge
         if (round) g.drawCircle(x, y, r - p.strokeWidth / 2, p) else { Star.whole(path, x, y, r); g.drawPath(path, p) }
         if (on && round) {
-            p.style = Paint.Style.STROKE; p.color = WHITE; p.strokeWidth = context.dp(2.4f).toFloat(); p.strokeCap = Paint.Cap.ROUND
+            p.style = Paint.Style.STROKE; p.color = mark; p.strokeWidth = context.dp(2.4f).toFloat(); p.strokeCap = Paint.Cap.ROUND
             g.drawLine(x - r * .4f, y + r * .05f, x - r * .1f, y + r * .35f, p); g.drawLine(x - r * .1f, y + r * .35f, x + r * .45f, y - r * .32f, p)
         }
     }
 }
+
+/** A darker edge for a pale color that would be lost on a light page, or null. */
+fun rim(color: Int, page: Int = Night.bg): Int? = if (page == Skin.LIGHT.bg && Colors.contrast(color, page) < 1.5) mix(color, Color.BLACK, .35f) else null
 
 /** An icon in a small doorway. */
 @SuppressLint("ViewConstructor")
 class DoorIcon(c: Context, icon: Int, private val fill: Int, tint: Int, private val sizeDp: Int) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
     private val d: Drawable? = c.getDrawable(icon)?.mutate()?.apply { setTint(tint) }
+    private val edge = rim(fill)
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
     override fun onMeasure(w: Int, h: Int) = context.dp(sizeDp).let { setMeasuredDimension((it * .86f).toInt(), it) }
     override fun onDraw(g: Canvas) {
@@ -255,6 +261,7 @@ class DoorIcon(c: Context, icon: Int, private val fill: Int, tint: Int, private 
         p.style = Paint.Style.FILL; p.color = mix(fill, Color.BLACK, .38f); Niche.path(path, x, h, w, h); g.drawPath(path, p)
         p.color = mix(fill, WHITE, .3f); Niche.path(path, x - lip * .25f, h, w - lip, h - lip * .7f); g.drawPath(path, p)
         p.color = fill; Niche.path(path, x + lip * .15f, h, w - lip * 2, h - lip * 1.9f); g.drawPath(path, p)
+        edge?.let { p.style = Paint.Style.STROKE; p.strokeWidth = context.dp(1.5f).toFloat(); p.color = it; Niche.path(path, x, h - p.strokeWidth / 2, w - p.strokeWidth, h - p.strokeWidth); g.drawPath(path, p) }
         val k = (h * .215f).toInt(); val y = (h * .63f).toInt(); d?.setBounds(x.toInt() - k, y - k, x.toInt() + k, y + k); d?.draw(g)
     }
 }
@@ -269,8 +276,9 @@ class NightsView(c: Context, private val days: List<Set<Int>?>, private val cols
         val cell = width / cols.toFloat(); edge.strokeWidth = context.dp(if (cols > 7) .7f else 1.2f).toFloat()
         days.forEachIndexed { d, kept -> for (i in 0 until 8) {
             Star.piece(path, ((if (RTL) cols - 1 - d % cols else d % cols) + .5f) * cell, (d / cols + .5f) * cell, cell * .485f, i, .26f)
-            p.color = if (kept == null) 0xFF222852.toInt() else if (i in kept) POINTS[i].second else 0xFF343D74.toInt()
+            p.color = if (kept == null) mix(Night.bg, Night.edge, .18f) else if (i in kept) POINTS[i].second else mix(Night.bg, Night.edge, .38f)
             g.drawPath(path, p); g.drawPath(path, edge)
+            if (kept != null && i in kept) rim(p.color)?.let { p.style = Paint.Style.STROKE; p.strokeWidth = context.dp(1).toFloat(); p.color = it; g.drawPath(path, p); p.style = Paint.Style.FILL }
         } }
     }
 }
@@ -286,8 +294,9 @@ class PhoneStar(c: Context, private val names: List<String>, private val secs: L
         // the names stand around the star, so they can only grow a little
         val sp = resources.displayMetrics.let { minOf(it.scaledDensity, 1.3f * it.density) }
         for (i in 0 until 8) {
-            Star.piece(path, cx, cy, r - context.dp(2), i, .3f); p.color = 0xFF2B3363.toInt(); g.drawPath(path, p)
-            if (secs[i] >= 60) { Star.piece(path, cx, cy, r - context.dp(2), i, .3f, maxOf(.1f, secs[i].toFloat() / top)); p.color = if (i in hot) CORAL else COLORS[i]; g.drawPath(path, p) }
+            Star.piece(path, cx, cy, r - context.dp(2), i, .3f); p.color = mix(Night.bg, Night.edge, .3f); g.drawPath(path, p)
+            if (secs[i] >= 60) { Star.piece(path, cx, cy, r - context.dp(2), i, .3f, maxOf(.1f, secs[i].toFloat() / top)); p.color = if (i in hot) CORAL else COLORS[i]; g.drawPath(path, p)
+                rim(p.color)?.let { p.style = Paint.Style.STROKE; p.strokeWidth = context.dp(1.2f).toFloat(); p.color = it; g.drawPath(path, p); p.style = Paint.Style.FILL } }
         }
         p.style = Paint.Style.STROKE; p.color = Night.bg; p.strokeWidth = context.dp(4).toFloat()
         for (i in 0 until 8) { Star.piece(path, cx, cy, r, i, .3f); g.drawPath(path, p) }
@@ -297,7 +306,7 @@ class PhoneStar(c: Context, private val names: List<String>, private val secs: L
             p.typeface = MEDIUM; val half = maxOf(p.measureText(a), p.measureText(b)) / 2 + context.dp(2)
             val out = r + context.dp(if (i % 4 == 0) 24 else if (i % 4 == 2) 34 else 30)
             val x = Star.at(cx, out, i, true).coerceIn(half, width - half); val y = Star.at(cy, out, i, false)
-            p.typeface = TEXT; p.color = if (on) WHITE else 0xFFA9B4DE.toInt(); g.drawText(a, x, y - context.dp(2), p)
+            p.typeface = TEXT; p.color = if (on) Night.text else Night.soft; g.drawText(a, x, y - context.dp(2), p)
             p.typeface = if (on) MEDIUM else TEXT; g.drawText(b, x, y + 14f * sp, p)
         }
     }
@@ -313,7 +322,7 @@ class DotsView(c: Context, private val days: List<Boolean?>) : View(c) {
     override fun onDraw(g: Canvas) {
         val w = (width - paddingLeft - paddingRight) / days.size.toFloat(); val r = minOf(w * .48f, height / 2f)
         days.forEachIndexed { i, d ->
-            p.color = when (d) { true -> Night.gold; false -> 0xFF4A5594.toInt(); else -> Night.line }
+            p.color = when (d) { true -> Night.gold; false -> mix(Night.bg, Night.edge, .55f); else -> Night.line }
             val k = if (d == true) 1f else .72f; Niche.path(path, paddingLeft + w * ((if (RTL) days.size - 1 - i else i) + .5f), height / 2f + r * k, r * 1.7f * k, r * 2 * k); g.drawPath(path, p)
         }
     }

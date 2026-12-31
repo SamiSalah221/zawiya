@@ -9999,8 +9999,8 @@ A file didn’t match what it should be, so it wasn’t kept.
 It can download the recitation when you ask, and plays sound when you tap Listen.
 وقتی بخواهی می‌تواند تلاوت را بگیرد، و وقتی «گوش کن» را بزنی صدا پخش می‌شود.
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-متن قرآن از پروژه‌ی Tanzil، tanzil.net، بدون تغییر است. سوره‌ها را محمود خلیل الحصری تلاوت کرده است، و وقتی بخواهی از Quran Foundation گرفته می‌شود. حدیث‌ها از مجموعه‌های hadith-api و hadith-json است. وقت نماز با Adhan از Batoul Apps حساب می‌شود. حروف با Alexandria، Amiri، IBM Plex Sans Arabic، Noto Nastaliq Urdu و Vazirmatn نوشته شده.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu and Vazirmatn.
+متن قرآن از پروژه‌ی Tanzil، tanzil.net، بدون تغییر است. سوره‌ها را محمود خلیل الحصری تلاوت کرده است، و وقتی بخواهی از Quran Foundation گرفته می‌شود. حدیث‌ها از مجموعه‌های hadith-api و hadith-json است. وقت نماز با Adhan از Batoul Apps حساب می‌شود. حروف با El Messiri، Cairo، Amiri، Alexandria، Noto Nastaliq Urdu و Vazirmatn نوشته شده.
 
 To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
 برای جست‌وجوی نسخه‌ی تازه در GitHub، خواندن وقت اقامه‌ی مسجدت و پیوندهای تقویمی که اضافه می‌کنی، گرفتن تلاوت از Quran Foundation وقتی بخواهی، و رسیدن به چراغ‌های خودت اگر وصلشان کنی.

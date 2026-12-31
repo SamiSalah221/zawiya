@@ -22,7 +22,7 @@ import com.samisalah.zawiya.guard.Voice
  * to Memorizing, which stay the person's own.
  */
 internal class LearnPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
 
     /** What's on the line screen, so it starts fresh when that changes. */

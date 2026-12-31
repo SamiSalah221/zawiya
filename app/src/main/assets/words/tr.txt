@@ -9976,8 +9976,8 @@ Bir dosya olması gerektiği gibi değildi, o yüzden saklanmadı.
 It can download the recitation when you ask, and plays sound when you tap Listen.
 İstediğinde tilaveti indirebilir, Dinle’ye dokununca da ses çalar.
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Sûreleri Mahmud Halil el-Husari okuyor, istediğinde Quran Foundation’dan indiriliyor. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu ve Vazirmatn.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu and Vazirmatn.
+Kur’an metni Tanzil Project’ten, tanzil.net, değiştirilmeden alındı. Sûreleri Mahmud Halil el-Husari okuyor, istediğinde Quran Foundation’dan indiriliyor. Hadisler hadith-api ve hadith-json derlemelerinden geliyor. Namaz vakitleri Batoul Apps’in Adhan kütüphanesiyle hesaplanıyor. Yazı tipleri El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu ve Vazirmatn.
 
 To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
 GitHub’da yeni sürüm aramak, caminin kamet saatlerini ve eklediğin takvim bağlantılarını okumak, istediğinde tilaveti Quran Foundation’dan indirmek ve bağladıysan kendi ışıklarına ulaşmak için.

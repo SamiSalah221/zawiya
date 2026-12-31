@@ -51,7 +51,7 @@ import com.samisalah.zawiya.guard.Where
  * Buttons that move someone forward are at the bottom of every screen.
  */
 internal class SetupPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink = Skin.OLD
     private val p get() = App.prefs
 
     private var root: LinearLayout? = null
@@ -323,7 +323,7 @@ internal class SetupPage(private val a: MainActivity) {
         c.heading("Type your city")
         if (refused) c.note("That’s fine. Type your city instead.")
         c.words("Any town of about 5,000 people or more. The list is inside Zawiya, so nothing is sent anywhere.")
-        val f = a.field(typed, "Type a city"); val list = a.col()
+        val f = a.field(typed, "Type a city", ink); val list = a.col()
         var found: List<City> = emptyList()
         fun arabic(q: String) = Words.lang.rtl || q.any { it in '\u0600'..'\u06ff' }
         fun look() {

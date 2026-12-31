@@ -9030,8 +9030,8 @@ A file didn’t match what it should be, so it wasn’t kept.
 It can download the recitation when you ask, and plays sound when you tap Listen.
 يمكنه تنزيل التلاوة حين تطلب، ويشغّل الصوت عندما تضغط على استمع.
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-نص القرآن من مشروع تنزيل، tanzil.net، بلا تغيير. وتلاوة السور بصوت الشيخ محمود خليل الحصري، وتُنزَّل من Quran Foundation حين تطلب. والأحاديث من مجموعتي hadith-api وhadith-json. وأوقات الصلاة تُحسب بمكتبة Adhan من Batoul Apps. والخطوط Alexandria وAmiri وIBM Plex Sans Arabic وNoto Nastaliq Urdu وVazirmatn.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu and Vazirmatn.
+نص القرآن من مشروع تنزيل، tanzil.net، بلا تغيير. وتلاوة السور بصوت الشيخ محمود خليل الحصري، وتُنزَّل من Quran Foundation حين تطلب. والأحاديث من مجموعتي hadith-api وhadith-json. وأوقات الصلاة تُحسب بمكتبة Adhan من Batoul Apps. والخطوط El Messiri وCairo وAmiri وAlexandria وNoto Nastaliq Urdu وVazirmatn.
 
 To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
 للبحث عن إصدارات جديدة على GitHub، وقراءة أوقات الإقامة في مسجدك وروابط التقاويم التي تضيفها، وتنزيل التلاوة من Quran Foundation حين تطلب، والوصول إلى أضوائك إن ربطتها.

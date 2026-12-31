@@ -1,0 +1,31 @@
+import com.samisalah.zawiya.core.Colors
+import com.samisalah.zawiya.core.Palette
+
+/** Every pair of words and background, measured. And when the dark look is on. */
+fun colorRules() {
+    fun measure(name: String, p: Palette) {
+        fun atLeast(c: Int, bg: Int, need: Double, what: String) { n++; check(Colors.contrast(c, bg) >= need) { "$name, $what: ${"%.2f".format(Colors.contrast(c, bg))} to 1, and it needs $need" } }
+        for ((under, bg) in listOf("page" to p.bg, "card" to p.panel)) {
+            for ((what, c) in listOf("words" to p.text, "soft words" to p.soft, "gold words" to p.gold, "warning words" to p.warn, "accent words" to p.accent)) atLeast(c, bg, 4.5, "$what on the $under")
+            atLeast(p.edge, bg, 3.0, "a button’s edge on the $under")
+        }
+        atLeast(p.onAccent, p.accent, 4.5, "words on a button")
+        // the second line on a strong button is a little faint
+        atLeast((p.onAccent and 0x00FFFFFF) or 0xD9000000.toInt(), p.accent, 4.5, "small words on a button")
+        // the short message at the bottom turns the page’s two colors around
+        atLeast(p.bg, p.text, 4.5, "words in the message at the bottom")
+    }
+    measure("light", Colors.LIGHT); measure("dark", Colors.DARK)
+
+    eq(Math.round(Colors.contrast(0xFF000000.toInt(), 0xFFFFFFFF.toInt())), 21L, "black on white")
+    eq(Math.round(Colors.contrast(0xFFFFFFFF.toInt(), 0xFFFFFFFF.toInt())), 1L, "white on white")
+    eq(Colors.over(0x80000000.toInt(), 0xFFFFFFFF.toInt()), 0xFF7F7F7F.toInt(), "half black over white")
+
+    // sunrise at 7, Maghrib at 17
+    fun dark(h: Int) = Colors.dark(h.toLong(), 7L, 17L, h)
+    eq(listOf(2, 6, 7, 12, 16, 17, 23).map(::dark), listOf(true, true, false, false, false, true, true), "dark from Maghrib to sunrise")
+    // no times: the clock
+    eq(listOf(5, 6, 17, 18).map { Colors.dark(0L, null, null, it) }, listOf(true, false, false, true), "dark from 18:00 to 6:00 without times")
+    eq(Colors.dark(0L, 10L, 10L, 12), false, "times that make no sense go by the clock")
+    eq(Colors.dark("light") { true }, false, "set to light"); eq(Colors.dark("dark") { false }, true, "set to dark"); eq(Colors.dark("sun") { true }, true, "going by the sun")
+}

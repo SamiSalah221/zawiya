@@ -66,7 +66,9 @@ class MainActivity : Activity() {
     private val rooms = ArrayDeque<String>()
     /** The room on top, or null on one of the four places. */
     internal val top: String? get() = rooms.lastOrNull()
-    internal val ink = Night
+    internal val ink: Ink get() = Night
+    /** The colors of the pages inside, as settled at the start of the last draw. */
+    private var inside = Skin.OLD
     /** The day being looked at. Null means today, whatever today is. */
     internal var day: LocalDate? = null
     /** Runs every second while the screen is open. */
@@ -95,11 +97,12 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         SetupGate.decide()
+        inside = Skin.inside(); Skin.now = inside
         page = col()
         scroll = ScrollView(this).apply { addView(page); isVerticalScrollBarEnabled = false; isFillViewport = true }
         bar = BottomBar(this, listOf(Triple(DAY, "Day", R.drawable.ic_day), Triple(ZAWIYA, "Zawiya", R.drawable.ic_prayers), Triple(PHONE, "Phone", R.drawable.ic_phone), Triple(APPS, "Apps", R.drawable.ic_apps)), ::go) { tasks.add() }
         frame = FrameLayout(this).apply {
-            setBackgroundColor(ink.bg); clipChildren = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            clipChildren = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
             addView(scroll, FrameLayout.LayoutParams(FILL, FILL))
             addView(bar, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
         }
@@ -115,7 +118,7 @@ class MainActivity : Activity() {
             clearTop = s.top; clearBottom = s.bottom; cover?.setPadding(0, clearTop, 0, clearBottom); i
         }
         setContentView(frame)
-        window.insetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS)
+        paint()
         tab = b?.getString("tab") ?: place(intent.getStringExtra("tab"))
         b?.getStringArrayList("rooms")?.let(rooms::addAll)
         if (b == null) { intent.getStringExtra("room")?.let(rooms::addLast); shared(intent); if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) tapped = intent.getStringExtra("prayer") }
@@ -152,12 +155,23 @@ class MainActivity : Activity() {
         open("pick-level")
     }
 
+    // ---- its colors ----
+
+    /** Setup and the guide keep the night until their own turn. Everything else takes the light or the dark, and so do the system’s own icons. */
+    private fun paint() {
+        Skin.now = if (setup.up || cover != null) Skin.OLD else inside
+        frame.setBackgroundColor(ink.bg); bar.paint()
+        val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+        window.insetsController?.setSystemBarsAppearance(if (ink === Skin.LIGHT) both else 0, both)
+    }
+
     // ---- moving around ----
 
     internal fun cover(v: GuideView?) {
         // every redraw comes by here, and with no guide open the bar is setup's and the keyboard's to hide
         if (v == null && cover == null) return
         cover?.let(frame::removeView); cover = v
+        paint()
         val under = if (v == null) View.VISIBLE else View.INVISIBLE
         scroll.visibility = under; bar.visibility = under
         if (v != null) { v.setPadding(0, clearTop, 0, clearBottom); v.setBackgroundColor(ink.bg); v.isClickable = true; frame.addView(v, FrameLayout.LayoutParams(FILL, FILL)) }
@@ -203,11 +217,13 @@ class MainActivity : Activity() {
     internal fun draw(keep: Boolean = false) {
         val y = scroll.scrollY
         cover(null)
+        inside = Skin.inside(); paint()
         val shows = App.prefs::shows
         if (tab == PHONE && !shows("report")) tab = DAY
         bar.only(if (shows("report")) emptySet() else setOf(PHONE), listOf("tasks", "lockins", "focus", "habits", "duas").any(shows))
         page.removeAllViews(); each = {}; nowAt = null; bar.mark(tab); page.pad(0, 0, 0, dp(36))
         if (setup.render()) { catchBack(); return }
+        paint()  // setup may have just ended
         val room = rooms.lastOrNull()
         Voice.stopUnless(room)
         page.keepScreenOn = Voice.playing != null

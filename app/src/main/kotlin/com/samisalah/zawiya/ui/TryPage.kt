@@ -22,7 +22,7 @@ import com.samisalah.zawiya.guard.Notes
 
 /** Hearing the adhan and seeing the phone close before they're needed, what both depend on, and how the last adhans went. */
 internal class TryPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private fun box(f: LinearLayout.() -> Unit) = page.put(a.card(ink) { pad(a.dp(18), a.dp(4), a.dp(14), a.dp(4)); f() }, 12)
@@ -40,7 +40,7 @@ internal class TryPage(private val a: MainActivity) {
         else box { log.forEachIndexed { i, c ->
             if (i > 0) put(rule(ink), 0, FILL, dp(1))
             val how = if (c.sent == null) t("Didn’t come") else if (c.late == 0) t("On time") else t("{0} late", Reports.plural(c.late, "minute"))
-            put(item(c.label, t("{0}, {1}", Say.short(Engine.date(c.at)), Engine.hm(c.at)), ink, null, label(how, 15f, if (c.wrong) CORAL else ink.gold, MEDIUM)).apply { contentDescription = t("{0}, {1}. {2}", c.label, Engine.hm(c.at), how) })
+            put(item(c.label, t("{0}, {1}", Say.short(Engine.date(c.at)), Engine.hm(c.at)), ink, null, label(how, 15f, if (c.wrong) ink.warn else ink.gold, MEDIUM)).apply { contentDescription = t("{0}, {1}. {2}", c.label, Engine.hm(c.at), how) })
         } }
         page.put(small("When the phone is off or fast asleep, an adhan can come late or not at all. Leaving Zawiya out of battery saving helps the most.", ink), 10)
     }
@@ -84,8 +84,8 @@ internal class TryPage(private val a: MainActivity) {
     }
 
     private fun row(n: Need): View = if (n.ok) a.item(n.title, n.sub, ink, null, a.icon(R.drawable.ic_check, ink.gold, 24)).apply { contentDescription = t("{0}. {1}", n.title, n.sub) }
-    else a.item(n.title, n.sub, ink, null, a.label("Fix", 15f, INK, MEDIUM) {
-        gravity = Gravity.CENTER; minHeight = a.dp(48); background = a.box(ink.gold, 0, 24); pad(a.dp(20), 0, a.dp(20), 0); isClickable = true; isFocusable = true
+    else a.item(n.title, n.sub, ink, null, a.label("Fix", 15f, ink.onAccent, MEDIUM) {
+        gravity = Gravity.CENTER; minHeight = a.dp(48); background = a.box(ink.accent, 0, 24); pad(a.dp(20), 0, a.dp(20), 0); isClickable = true; isFocusable = true
         contentDescription = t("{0}: {1}", "Fix", n.title); setOnClickListener { n.fix() }
     })
 

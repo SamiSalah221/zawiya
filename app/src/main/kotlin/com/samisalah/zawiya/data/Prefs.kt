@@ -471,6 +471,10 @@ class Prefs(ctx: Context) {
     /** The short words stand in for al-Fatihah until they say they know it. */
     var guideNotYet: Boolean get() = flag("guideNotYet", false); set(v) = set("guideNotYet", v)
 
+    // how the pages inside look. It goes in a copy
+    /** "sun" goes by the sun, dark from Maghrib to sunrise. "light" and "dark" stay as they are. */
+    var look: String get() = p.getString("look", "sun") ?: "sun"; set(v) = p.edit().putString("look", v).apply()
+
     companion object {
         private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom", "reciteHave", "reciteTried", "recitePlayed", "reciteSaid")
         val FEEDS = setOf(

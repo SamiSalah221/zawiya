@@ -9,7 +9,7 @@ import com.samisalah.zawiya.core.Words
 
 /** How large the Arabic is set, and the meaning under it, with a real dhikr that changes as they're tapped. */
 internal class ReadingPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
 
     fun draw(): Unit = with(a) {

@@ -28,7 +28,7 @@ import java.time.LocalDate
 
 /** The adhkar, each with its own counter, and the whole of where it comes from. */
 internal class AdhkarPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private val today: LocalDate get() = Engine.currentDay()
@@ -122,7 +122,7 @@ internal class AdhkarPage(private val a: MainActivity) {
         put(row {
             put(row {
                 minimumHeight = dp(56); isClickable = true; isFocusable = true; background = press(); contentDescription = t("Where {0} comes from. {1}, {2}", y.name, top, under); setOnClickListener { source(y) }
-                put(col { put(label(top, 14f, if (o.level == Level.DIFFER) CORAL else ink.gold, BOLD)); put(label(under, 14f, ink.soft), 1) }, 0, 0, WRAP, 1f)
+                put(col { put(label(top, 14f, if (o.level == Level.DIFFER) ink.warn else ink.gold, BOLD)); put(label(under, 14f, ink.soft), 1) }, 0, 0, WRAP, 1f)
                 put(icon(R.drawable.ic_next, ink.soft, 18), 6, WRAP)
             }, 0, 0, WRAP, 1f)
             put(ring, 14, dp(64), dp(64))
@@ -149,7 +149,7 @@ internal class AdhkarPage(private val a: MainActivity) {
         if (quran(y)) put(label(t("{0}. The words are the Quran. This is the report about saying them at this time.", Say.cite(y.cite)), 15f, ink.soft), 6)
         y.src.map(HeartTexts::source).forEachIndexed { i, o ->
             if (i > 0) put(rule(ink), 26, FILL, dp(1))
-            put(label(o.level.title, 19f, if (o.level == Level.DIFFER) CORAL else ink.gold, BOLD), if (i == 0) 10 else 22); put(label(o.level.about, 15f, ink.soft), 4)
+            put(label(o.level.title, 19f, if (o.level == Level.DIFFER) ink.warn else ink.gold, BOLD), if (i == 0) 10 else 22); put(label(o.level.about, 15f, ink.soft), 4)
             if (o.promise.isNotEmpty()) part("What it’s worth") { put(label(o.promise, 16f, ink.text, MEDIUM), 5) }
             part("Who told it") { put(label(o.who, 15.5f, ink.text), 5) }
             part("The whole report") { put(arabic(o.ar, ink.text, 22f), 8); if (Say.meaning(o.story)) put(label(o.story, 15.5f, ink.text), 12) }
@@ -174,13 +174,13 @@ class Ring(c: Context) : View(c) {
     override fun onDraw(g: Canvas) {
         val w = minOf(width, height).toFloat(); val x = width / 2f; val y = height / 2f; val line = w * .085f; val r = w / 2 - line
         if (at >= of) {
-            p.style = Paint.Style.FILL; p.color = Night.gold; g.drawCircle(x, y, w / 2 - line / 2, p)
-            p.style = Paint.Style.STROKE; p.strokeWidth = w * .08f; p.color = INK; p.strokeJoin = Paint.Join.ROUND
+            p.style = Paint.Style.FILL; p.color = Night.accent; g.drawCircle(x, y, w / 2 - line / 2, p)
+            p.style = Paint.Style.STROKE; p.strokeWidth = w * .08f; p.color = Night.onAccent; p.strokeJoin = Paint.Join.ROUND
             g.drawPath(Path().apply { moveTo(x - w * .17f, y + w * .01f); lineTo(x - w * .04f, y + w * .14f); lineTo(x + w * .18f, y - w * .12f) }, p); return
         }
         p.style = Paint.Style.STROKE; p.strokeWidth = line; p.color = Night.edge; p.alpha = 110; g.drawCircle(x, y, r, p)
         p.alpha = 255; p.color = Night.gold; if (at > 0) g.drawArc(x - r, y - r, x + r, y + r, -90f, 360f * at / of, false, p)
-        t.color = WHITE; t.textSize = w * .34f; if (of == 1) { t.textSize = w * .3f; g.drawText("1", x, y - (t.ascent() + t.descent()) / 2, t); return }
+        t.color = Night.text; t.textSize = w * .34f; if (of == 1) { t.textSize = w * .3f; g.drawText("1", x, y - (t.ascent() + t.descent()) / 2, t); return }
         g.drawText("$at", x, y + w * .06f, t); t.color = Night.soft; t.textSize = w * .17f; g.drawText(com.samisalah.zawiya.core.t("of {0}", of), x, y + w * .26f, t)
     }
 }

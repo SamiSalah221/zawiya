@@ -20,7 +20,7 @@ import java.time.LocalTime
 
 /** When each prayer starts at the masjid: followed from what the masjid posts, or set by hand. */
 internal class IqamahPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private fun again() { Engine.timesChanged(); Engine.tripsChanged(); Beat.schedule(a); GuardService.poke(); a.draw(true) }

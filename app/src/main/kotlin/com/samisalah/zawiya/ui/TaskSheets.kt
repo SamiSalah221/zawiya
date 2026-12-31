@@ -22,7 +22,7 @@ import java.time.LocalDate
 /** Adding, starting, changing and clearing things on the day. */
 internal class TaskSheets(private val a: MainActivity) {
     private val s get() = a.sheets
-    private val ink = Night
+    private val ink: Ink get() = Night
     private fun c(i: Int) = POINTS[i].second
 
     /** The doorway in the middle of the bar. */

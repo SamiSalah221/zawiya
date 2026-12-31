@@ -16,7 +16,7 @@ import java.time.LocalDate
 
 /** One line from each khutbah. It's asked for once, comes back once, and nothing about it is counted. */
 internal class KhutbahPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private val today: LocalDate get() = Engine.currentDay()

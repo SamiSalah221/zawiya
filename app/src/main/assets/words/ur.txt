@@ -9979,8 +9979,8 @@ A file didn’t match what it should be, so it wasn’t kept.
 It can download the recitation when you ask, and plays sound when you tap Listen.
 آپ کے کہنے پر تلاوت ڈاؤن لوڈ کر سکتا ہے، اور سنیں پر ٹیپ کرنے سے آواز چلتی ہے۔
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ سورتوں کی تلاوت محمود خلیل الحصری کی ہے، جو آپ کے کہنے پر Quran Foundation سے ڈاؤن لوڈ ہوتی ہے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر Alexandria، Amiri، IBM Plex Sans Arabic، Noto Nastaliq Urdu اور Vazirmatn فونٹ میں ہے۔
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu and Vazirmatn.
+قرآن کا متن Tanzil Project، یعنی tanzil.net سے ہے، بغیر کسی تبدیلی کے۔ سورتوں کی تلاوت محمود خلیل الحصری کی ہے، جو آپ کے کہنے پر Quran Foundation سے ڈاؤن لوڈ ہوتی ہے۔ احادیث hadith-api اور hadith-json کے مجموعوں سے ہیں۔ نماز کے اوقات Batoul Apps کے Adhan سے نکلتے ہیں۔ تحریر El Messiri، Cairo، Amiri، Alexandria، Noto Nastaliq Urdu اور Vazirmatn فونٹ میں ہے۔
 
 To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
 تاکہ GitHub پر نئے ورژن دیکھے، آپ کی مسجد کی اقامت کے اوقات اور آپ کے دیے ہوئے کیلنڈر کے لنک پڑھے، آپ کے کہنے پر Quran Foundation سے تلاوت لے، اور اگر آپ بتیاں جوڑیں تو ان تک پہنچے۔

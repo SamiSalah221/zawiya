@@ -36,7 +36,7 @@ import com.samisalah.zawiya.guard.Where
 
 /** What happens at the masjid, which adhan calls, and which city it's all for. */
 internal class MasjidPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private val p get() = App.prefs

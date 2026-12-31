@@ -60,7 +60,7 @@ class ElsewhereActivity : Activity() {
         super.onCreate(b)
         page = col(); page.pad(dp(24), dp(28), dp(24), dp(24))
         setContentView(ScrollView(this).apply {
-            setBackgroundColor(Night.bg); isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR; addView(page)
+            setBackgroundColor(Skin.OLD.bg); isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR; addView(page)
             setOnApplyWindowInsetsListener { v, i ->
                 val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
                 v.setPadding(s.left, s.top, s.right, s.bottom); i
@@ -77,20 +77,20 @@ class ElsewhereActivity : Activity() {
         val key = intent.getStringExtra(KEY)
         if (key == null) return save()
         val s = Engine.around(App.now()).firstOrNull { it.key == key && OtherMasjid.may(it) } ?: return finish()
-        page.put(label(s.label, 16f, Night.gold, MEDIUM))
-        page.elsewhere(s, Night, told, { told = it; draw() }, ::finish, ::finish)
+        page.put(label(s.label, 16f, Skin.OLD.gold, MEDIUM))
+        page.elsewhere(s, Skin.OLD, told, { told = it; draw() }, ::finish, ::finish)
     }
 
     private fun save() {
         OtherMasjid.question() ?: return finish()
-        page.put(title("Save this masjid?", Night, 30f))
-        page.put(body("Next time your phone can open there by itself. It uses where your phone was when you said you’re there.", Night, 17f), 8)
-        if (App.prefs.masajid.isEmpty()) page.put(body("It’s your first one, so prayer times and iqamah will go by it.", Night), 10)
-        val field = field("", "Its name").apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS }
+        page.put(title("Save this masjid?", Skin.OLD, 30f))
+        page.put(body("Next time your phone can open there by itself. It uses where your phone was when you said you’re there.", Skin.OLD, 17f), 8)
+        if (App.prefs.masajid.isEmpty()) page.put(body("It’s your first one, so prayer times and iqamah will go by it.", Skin.OLD), 10)
+        val field = field("", "Its name", Skin.OLD).apply { inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS }
         page.put(field, 20)
         fun send() { val n = field.text.toString().trim(); if (n.isEmpty()) { field.error = t("Type a name"); return }; OtherMasjid.save(n); finish() }
-        page.put(button("Save it", Night, true) { send() }, 12)
-        page.put(button("No, thanks", Night, false, "Zawiya won’t ask about this place again") { OtherMasjid.no(); finish() }, 10)
+        page.put(button("Save it", Skin.OLD, true) { send() }, 12)
+        page.put(button("No, thanks", Skin.OLD, false, "Zawiya won’t ask about this place again") { OtherMasjid.no(); finish() }, 10)
     }
 
     companion object { const val KEY = "key" }

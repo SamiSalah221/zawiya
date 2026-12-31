@@ -31,7 +31,7 @@ const val INK = 0xFF0F1B2D.toInt()
 const val WHITE = Color.WHITE
 
 /** One set of colors for words, lines and buttons on a background. */
-class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int)
+class Ink(val bg: Int, val panel: Int, val text: Int, val soft: Int, val line: Int, val edge: Int, val accent: Int, val onAccent: Int, val gold: Int, /** For what went wrong, or needs a look. */ val warn: Int = CORAL)
 
 /** For dialogs and white cards. */
 val Day = Ink(0xFFE3EDF4.toInt(), WHITE, INK, 0xFF3D4B5C.toInt(), 0x260F1B2D, 0xFF5C6B7E.toInt(), INK, WHITE, 0xFF1F5F8C.toInt())
@@ -42,8 +42,8 @@ fun View.pad(start: Int, top: Int, end: Int, bottom: Int) = if (RTL) setPadding(
 /** The same words in the person’s language, when there’s a translation. */
 fun tr(s: CharSequence): CharSequence = if (s is String) Words.find(s) else s
 
-/** The night sky that everything except the day itself sits on. */
-val Night = Ink(0xFF1B2145.toInt(), 0xFF262D5C.toInt(), WHITE, 0xFFC9D1EE.toInt(), 0xFF353E70.toInt(), 0xFF8E9BE0.toInt(), 0xFFFFD98A.toInt(), INK, 0xFFFFD98A.toInt())
+/** This page’s colors right now, for everything except the day’s own bands. What keeps the night asks for Skin.OLD by name. */
+val Night: Ink get() = Skin.now
 const val CORAL = 0xFFF0705A.toInt()
 
 const val FILL = ViewGroup.LayoutParams.MATCH_PARENT
@@ -52,21 +52,37 @@ const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private fun file(name: String): Typeface = try { Typeface.createFromAsset(App.app.assets, "fonts/$name.ttf") } catch (e: Exception) { Typeface.DEFAULT }
 
 /**
- * Each script in a hand that belongs with the lettering: Amiri for Arabic titles, a clear face for its small text, Nastaliq for Urdu, Vazirmatn for Persian.
+ * Each letter comes from the first of [files] that has it, so what one hand lacks still comes from a face in the app and not the phone’s own.
+ * The last two are always Amiri, for Arabic marks, and the sign for the blessing on the Prophet.
+ */
+private fun chain(weight: Int, vararg files: Pair<String, Int>): Typeface = try {
+    fun family(x: Pair<String, Int>) = FontFamily.Builder(Font.Builder(App.app.assets, "fonts/${x.first}.ttf").setWeight(x.second).build()).build()
+    val all = files.toList() + ("amiri" to 400) + ("honor" to 700)
+    val b = Typeface.CustomFallbackBuilder(family(all[0]))
+    all.drop(1).forEach { b.addCustomFallback(family(it)) }
+    b.setStyle(FontStyle(weight, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build().let { Typeface.create(it, weight, false) }
+} catch (e: Exception) { file(files[0].first) }
+
+/**
+ * Headings in El Messiri and text in Cairo, Latin and Arabic. Quran stays in Amiri, Urdu in Nastaliq, Persian in Vazirmatn.
  * Numbers and Latin letters always come from [latin], so a clock looks the same in every language.
  */
-private fun script(name: String, latin: String, weight: Int): Typeface = try {
-    fun family(n: String, w: Int) = FontFamily.Builder(Font.Builder(App.app.assets, "fonts/$n.ttf").setWeight(w).build()).build()
-    val own = if (name == "ar-title" || name == "fa-title") 700 else 400
-    Typeface.create(Typeface.CustomFallbackBuilder(family(name, own)).addCustomFallback(family(latin, weight)).setStyle(FontStyle(weight, FontStyle.FONT_SLANT_UPRIGHT)).setSystemFallback("sans-serif").build(), weight, false)
-} catch (e: Exception) { file(latin) }
-
+private fun face(latin: String, weight: Int): Typeface = faces.getOrPut("${Words.lang.id} $latin") {
+    // Cairo has what El Messiri lacks, and Alexandria the dotted letters in some place names
+    val rest = arrayOf(latin to weight) + (if (latin == "bold") arrayOf("medium" to 600) else emptyArray()) + ("rest" to 400)
+    val own = when (Words.lang) {
+        Lang.AR -> when (latin) { "text" -> "ar-text" to 400; "medium" -> "ar-medium" to 600; else -> "ar-title" to 700 }
+        Lang.UR -> "ur" to 400
+        Lang.FA -> if (latin == "text") "fa-text" to 400 else "fa-title" to 700
+        else -> null
+    }
+    chain(weight, *(if (own == null) rest else arrayOf(own, *rest)))
+}
 private val faces = HashMap<String, Typeface>()
-private fun face(latin: String, weight: Int): Typeface = faces.getOrPut("${Words.lang.id} $latin") { when (Words.lang) { Lang.AR -> script(if (latin == "text") "ar-text" else "ar-title", latin, weight); Lang.UR -> script("ur", latin, weight); Lang.FA -> script(if (latin == "text") "fa-text" else "fa-title", latin, weight); else -> file(latin) } }
 val TEXT: Typeface get() = face("text", 400)
 val MEDIUM: Typeface get() = face("medium", 600)
 val BOLD: Typeface get() = face("bold", 700)
-val ARABIC: Typeface by lazy { file("amiri") }
+val ARABIC: Typeface by lazy { chain(400, "amiri" to 400) }
 
 fun Context.dp(v: Number): Int = (v.toFloat() * resources.displayMetrics.density + .5f).toInt()
 
@@ -146,10 +162,11 @@ fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Nigh
         put(label(title, 16f, ink.text, MEDIUM)); if (!sub.isNullOrEmpty()) put(label(sub, 14f, ink.soft), 1)
     }, if (icon != null) 14 else 0, 0, WRAP, 1f)
     (end ?: if (tap != null) icon(com.samisalah.zawiya.R.drawable.ic_next, ink.soft, 20) else null)?.let { put(it, 10, WRAP, WRAP) }
-    if (tap != null) { isClickable = true; isFocusable = true; background = press(); contentDescription = if (sub.isNullOrEmpty()) tr(title) else t("{0}. {1}", tr(title), tr(sub)); setOnClickListener { tap() } }
+    if (tap != null) { isClickable = true; isFocusable = true; background = press(ink.text); contentDescription = if (sub.isNullOrEmpty()) tr(title) else t("{0}. {1}", tr(title), tr(sub)); setOnClickListener { tap() } }
 }
 
-fun press() = RippleDrawable(ColorStateList.valueOf(0x22FFFFFF), null, android.graphics.drawable.ColorDrawable(Color.WHITE))
+/** A touch shows as a faint wash of the color of the words. */
+fun press(words: Int = Night.text) = RippleDrawable(ColorStateList.valueOf((words and 0x00FFFFFF) or 0x22000000), null, android.graphics.drawable.ColorDrawable(Color.WHITE))
 
 fun Context.icon(res: Int, tint: Int, size: Int = 24): View = android.widget.ImageView(this).apply {
     setImageResource(res); imageTintList = ColorStateList.valueOf(tint); layoutParams = LinearLayout.LayoutParams(dp(size), dp(size)); minimumWidth = dp(size); minimumHeight = dp(size)
@@ -175,7 +192,7 @@ class SwitchView(c: Context, on: Boolean, private val ink: Ink) : View(c) {
     override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(context.dp(56), context.dp(32))
     override fun onDraw(g: Canvas) {
         val h = height.toFloat(); val r = h / 2
-        p.color = if (on) ink.accent else mix(ink.panel, ink.edge, .45f); g.drawRoundRect(0f, 0f, width.toFloat(), h, r, r, p)
+        p.color = if (on) ink.accent else mix(ink.panel, ink.edge, if (ink === Skin.LIGHT) .8f else .45f); g.drawRoundRect(0f, 0f, width.toFloat(), h, r, r, p)
         p.color = if (on) ink.onAccent else WHITE; g.drawCircle(if (on != RTL) width - r else r, r, r - context.dp(4), p)
     }
 }
@@ -206,7 +223,8 @@ fun Context.stepper(what: String, value: String, ink: Ink, less: (() -> Unit)?, 
 
 fun Context.field(v: String, hint: String, ink: Ink = Night, lines: Int = 1) = android.widget.EditText(this).apply {
     setText(v); setHint(tr(hint)); textSize = 17f; typeface = TEXT; isSingleLine = lines == 1; if (lines > 1) { minLines = lines; gravity = Gravity.TOP }
-    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, .75f)); background = box(ink.panel, ink.edge, 14); pad(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
+    setTextColor(ink.text); setHintTextColor(mix(ink.panel, ink.soft, if (ink === Skin.LIGHT) .85f else .75f)); background = box(ink.panel, ink.edge, 14); pad(dp(16), dp(14), dp(16), dp(14)); minimumHeight = dp(52)
+    textCursorDrawable = textCursorDrawable?.mutate()?.apply { setTint(ink.accent) }
     inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or if (lines > 1) android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
 }
 

@@ -28,7 +28,7 @@ internal fun recitedRow(a: MainActivity, x: Slot): Sheets.Row =
  * It tells and never asks anything of anyone: behind an imam the choice isn't theirs.
  */
 internal class RecitedPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
 
     fun room(what: String): Boolean {

@@ -13,7 +13,7 @@ import java.time.LocalDate
 
 /** Where the phone took his day, in the same eight parts the rest of it is kept in. */
 internal class PhonePage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private var back = 0L
 

@@ -14,7 +14,7 @@ import com.samisalah.zawiya.guard.Heart
 
 /** Dhikr through the day, and where all three of these are turned on. */
 internal class MomentPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
 
     /** The last rows of Worship in Add-ons. */
     fun worship(box: LinearLayout): Unit = with(a) {

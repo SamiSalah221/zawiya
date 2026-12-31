@@ -84,9 +84,12 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
     fun say(text: String, act: String? = null, f: (() -> Unit)? = null) {
         hush()
         val v = a.row {
-            background = a.box(WHITE, 0, 18); pad(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
-            put(a.label(text, 15f, INK, MEDIUM), 0, 0, WRAP, 1f)
-            if (act != null) put(a.label(act, 15f, 0xFF1F5F8C.toInt(), BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
+            // the two colors of the page turned around, so it stands out from either one
+            val old = Night === Skin.OLD; val under = if (old) WHITE else Night.text; val words = if (old) INK else Night.bg
+            val go = if (old) 0xFF1F5F8C.toInt() else if (Night === Skin.LIGHT) Skin.DARK.accent else Skin.LIGHT.accent
+            background = a.box(under, 0, 18); pad(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
+            put(a.label(text, 15f, words, MEDIUM), 0, 0, WRAP, 1f)
+            if (act != null) put(a.label(act, 15f, go, BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         root.addView(v, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM).apply { setMargins(a.dp(14), 0, a.dp(14), bottom + a.dp(100)) }); note = v
@@ -101,6 +104,7 @@ class BottomBar(private val a: Activity, private val places: List<Triple<String,
     private val cells = HashMap<String, Pair<android.widget.ImageView, android.widget.TextView>>()
     private val row = a.row { gravity = Gravity.TOP }
     private val gap = View(a)
+    private val line = View(a)
     private val door: View = PlusDoor(a)
 
     /** A place or the doorway that has nothing behind it for this person steps out of the way. */
@@ -111,7 +115,7 @@ class BottomBar(private val a: Activity, private val places: List<Triple<String,
 
     init {
         clipChildren = false; clipToPadding = false
-        addView(View(a).apply { setBackgroundColor(Night.line) }, LayoutParams(FILL, a.dp(1)).apply { topMargin = a.dp(22) })
+        addView(line, LayoutParams(FILL, a.dp(1)).apply { topMargin = a.dp(22) })
         addView(row.apply { setBackgroundColor(Color.TRANSPARENT) }, LayoutParams(FILL, a.dp(64)).apply { topMargin = a.dp(24) })
         places.forEachIndexed { i, (id, name, icon) ->
             if (i == 2) row.put(gap, 0, 0, FILL, 1f)
@@ -122,6 +126,9 @@ class BottomBar(private val a: Activity, private val places: List<Triple<String,
         }
         addView(door.apply { isClickable = true; isFocusable = true; contentDescription = t("Add"); setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); add() } }, LayoutParams(a.dp(58), a.dp(66), Gravity.CENTER_HORIZONTAL).apply { topMargin = a.dp(4) })
     }
+
+    /** Takes the page’s colors again. */
+    fun paint() { line.setBackgroundColor(Night.line); door.invalidate(); invalidate() }
 
     override fun dispatchDraw(g: Canvas) { p.color = Night.bg; g.drawRect(0f, a.dp(22).toFloat(), width.toFloat(), height.toFloat(), p); super.dispatchDraw(g) }
     private val p = Paint()
@@ -136,8 +143,8 @@ class BottomBar(private val a: Activity, private val places: List<Triple<String,
         private val p = Paint(Paint.ANTI_ALIAS_FLAG); private val path = Path()
         override fun onDraw(g: Canvas) {
             val w = width.toFloat(); val h = height.toFloat()
-            val dp = context.dp(1).toFloat(); Niche.door(g, p, path, w / 2, h, w, h, 6.5f * dp, 9 * dp, 0xFFE9B04A.toInt(), 0xFFB67A22.toInt(), Night.gold, dp)
-            p.style = Paint.Style.STROKE; p.color = INK; p.strokeWidth = context.dp(2.4f).toFloat(); p.strokeCap = Paint.Cap.ROUND; val k = w * .16f; val y = h * .64f
+            val dp = context.dp(1).toFloat(); Niche.door(g, p, path, w / 2, h, w, h, 6.5f * dp, 9 * dp, 0xFFE9B04A.toInt(), 0xFFB67A22.toInt(), Night.accent, dp)
+            p.style = Paint.Style.STROKE; p.color = Night.onAccent; p.strokeWidth = context.dp(2.4f).toFloat(); p.strokeCap = Paint.Cap.ROUND; val k = w * .16f; val y = h * .64f
             g.drawLine(w / 2 - k, y, w / 2 + k, y, p); g.drawLine(w / 2, y - k, w / 2, y + k, p)
         }
     }
@@ -172,7 +179,7 @@ class Arcade(c: Context, private val doors: List<Door>) : ViewGroup(c) {
             val cx = (col(i) + .5f) * cw; val name = t(d.name); val y = (i / cols) * rowH.toFloat(); val base = y + h
             Niche.door(g, p, path, cx, base, w, h - 2 * dp, 9.5f * dp, 13.6f * dp, stripes[0], stripes[1], d.color, dp)
             val s = (15 * dp).toInt(); val iy = (base - 38 * dp).toInt(); icons[i].setBounds(cx.toInt() - s, iy - s, cx.toInt() + s, iy + s); icons[i].draw(g)
-            p.color = WHITE; p.textAlign = Paint.Align.CENTER
+            p.color = Night.text; p.textAlign = Paint.Align.CENTER
             g.drawText(name, cx, base + 21 * large * dp, p)
         }
     }

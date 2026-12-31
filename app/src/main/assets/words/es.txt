@@ -9979,8 +9979,8 @@ Un archivo no era como debía ser, así que no se guardó.
 It can download the recitation when you ask, and plays sound when you tap Listen.
 Puede descargar la recitación cuando se lo pidas, y suena cuando tocas Escuchar.
 
-The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu and Vazirmatn.
-El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Las suras las recita Mahmoud Khalil Al-Hussary, y se descargan de la Quran Foundation cuando tú lo pides. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son Alexandria, Amiri, IBM Plex Sans Arabic, Noto Nastaliq Urdu y Vazirmatn.
+The Quran text is from the Tanzil Project, tanzil.net, unchanged. The surahs are recited by Mahmoud Khalil Al-Hussary, and downloaded from the Quran Foundation when you ask. Hadith come from the hadith-api and hadith-json collections. Prayer times use Adhan by Batoul Apps. Letters are set in El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu and Vazirmatn.
+El texto del Corán es del Tanzil Project, tanzil.net, sin cambios. Las suras las recita Mahmoud Khalil Al-Hussary, y se descargan de la Quran Foundation cuando tú lo pides. Los hadices vienen de las colecciones hadith-api y hadith-json. Los horarios de oración usan Adhan, de Batoul Apps. Las letras son El Messiri, Cairo, Amiri, Alexandria, Noto Nastaliq Urdu y Vazirmatn.
 
 To look for new versions on GitHub, to read your masjid’s iqamah times and the calendar links you add, to get the recitation from the Quran Foundation when you ask, and to reach your own lights if you connect them.
 Para buscar versiones nuevas en GitHub, leer los horarios de iqamah de tu mezquita y los enlaces de calendario que añadas, descargar la recitación de la Quran Foundation cuando la pidas, y llegar a tus propias luces si las conectas.

@@ -74,7 +74,7 @@ internal fun MainActivity.rows(top: Int, vararg all: Pair<String?, LinearLayout.
 
 /** Picking a level, what's out of the way, and the one suggestion on the day. */
 internal class LevelPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private val p get() = App.prefs
@@ -211,7 +211,7 @@ internal class LevelPage(private val a: MainActivity) {
             pad(dp(18), dp(4), dp(12), dp(4))
             Stage.entries.forEachIndexed { i, x ->
                 if (i > 0) put(rule(ink), 0, FILL, dp(1))
-                put(item(x.label, about.getValue(x), ink, null, row { put(TickView(this@with, ink.gold, ink.edge, x == on, true).apply { isClickable = false; isFocusable = false }, 0, dp(44), dp(44)) }) { choice = x; draw(true) }.apply { isSelected = x == on })
+                put(item(x.label, about.getValue(x), ink, null, row { put(TickView(this@with, ink.accent, ink.edge, x == on, true, ink.onAccent).apply { isClickable = false; isFocusable = false }, 0, dp(44), dp(44)) }) { choice = x; draw(true) }.apply { isSelected = x == on })
             }
         }, 18)
         page.put(android.view.View(this), 0, FILL, 0, 1f)

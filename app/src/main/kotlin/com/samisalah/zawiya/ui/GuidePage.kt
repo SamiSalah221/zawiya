@@ -20,7 +20,7 @@ internal fun guideRow(a: MainActivity): View = a.item("Learn to pray", "Wudu and
 
 /** The guide's pages: `guide`, and `guide first`, `guide wudu`, `guide pray` or `guide pray maghrib`. */
 internal class GuidePage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
 
     fun room(what: String): Boolean {
         if (what.isEmpty()) { list(); return true }

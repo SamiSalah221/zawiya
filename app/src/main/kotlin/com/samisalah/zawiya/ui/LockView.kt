@@ -45,7 +45,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         fun openAllowed(which: Apps.Tool, to: Spot? = null)
     }
 
-    private var ink = Night
+    private var ink = Skin.OLD
     private val crown = ctx.col()
     private val content = ctx.col()
     private val dock = ctx.row()
@@ -140,7 +140,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun walk() {
         Walk.up()
-        paint(Night)
+        paint(Skin.OLD)
         crown.put(View(context), 0, FILL, barTop)
         val v = GuideView(context, Walk.closed!!, Walk.slot, object : GuideView.Host {
             override val keeps = true
@@ -165,7 +165,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun build() {
         val l = lock
-        paint(when { l is Lock.Prayer && !choosing && reason == null && picking == null -> sky(name(l.gate)).ink(); l is Trial.Shown -> sky(l.slot.prayer.id).ink(); else -> Night })
+        paint(when { l is Lock.Prayer && !choosing && reason == null && picking == null -> sky(name(l.gate)).ink(); l is Trial.Shown -> sky(l.slot.prayer.id).ink(); else -> Skin.OLD })
         when {
             reason != null -> waiting()
             choosing -> whyLeave()

@@ -36,7 +36,7 @@ import java.util.Locale
 
 /** His apps, his calendars, his masjid: everything about him that Zawiya has to be told. */
 internal class AppsPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private fun c(i: Int) = POINTS[i].second
@@ -90,7 +90,7 @@ internal class AppsPage(private val a: MainActivity) {
             put(item("Your data", "Save a copy, bring one back, send a day out", ink, DoorIcon(this@with, R.drawable.ic_library, c(1), INK, 46)) { open("data") }); line()
             put(item("Updates", Updates.ready(this@with)?.let { t("{0} is ready", it.name) } ?: t("You have {0}", version()), ink, DoorIcon(this@with, R.drawable.ic_update, c(3), INK, 46)) { open("updates") }); line()
             put(item("Add-ons", "Make ups, Friday, wudu, Ramadan, lights", ink, DoorIcon(this@with, R.drawable.ic_add, c(4), INK, 46)) { open("addons") })
-            if (todo().isNotEmpty()) { line(); put(item("Finish setting up", t("{0} left", Reports.plural(todo().size, "thing")), ink, DoorIcon(this@with, R.drawable.ic_gear, ink.gold, INK, 46)) { open("setup") }) }
+            if (todo().isNotEmpty()) { line(); put(item("Finish setting up", t("{0} left", Reports.plural(todo().size, "thing")), ink, DoorIcon(this@with, R.drawable.ic_gear, ink.accent, ink.onAccent, 46)) { open("setup") }) }
         }
         section("Made with you")
         box {

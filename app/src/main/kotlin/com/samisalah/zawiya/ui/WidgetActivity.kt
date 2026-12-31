@@ -16,7 +16,7 @@ import com.samisalah.zawiya.guard.Glances
 
 /** The widgets' colors. The home screen opens this when someone holds a widget and picks its settings. Leaving at any point keeps the widget. */
 class WidgetActivity : Activity() {
-    private val ink = Night
+    private val ink = Skin.OLD
     private lateinit var page: android.widget.LinearLayout
 
     override fun onCreate(b: Bundle?) {
@@ -33,7 +33,7 @@ class WidgetActivity : Activity() {
     private fun draw() {
         page.removeAllViews()
         page.put(title("Widget colors", ink, 27f)); page.put(body("Both of Zawiya’s widgets follow this.", ink), 6)
-        page.put(pills(listOf("night", "clear", "phone"), App.prefs.widgetLook, { when (it) { "night" -> "Night"; "clear" -> "See through"; else -> "Like the phone" } }) { App.prefs.widgetLook = it; Glances.soon(); draw() }, 22)
+        page.put(pills(listOf("night", "clear", "phone"), App.prefs.widgetLook, { when (it) { "night" -> "Night"; "clear" -> "See through"; else -> "Like the phone" } }, ink) { App.prefs.widgetLook = it; Glances.soon(); draw() }, 22)
         page.put(small(when (App.prefs.widgetLook) { "night" -> "Dark blue and gold, all day."; "clear" -> "Your wallpaper shows behind it, dimmed so the times still read."; else -> "Light by day and dark by night, when your phone changes." }, ink), 10)
         // the real thing on a piece of sky, and a touch on it does nothing here
         val w = resources.configuration.screenWidthDp - 84f; val h = 220f; val frame = FrameLayout(this).apply { background = box(0xFF7DBDE0.toInt(), 0, 24); setPadding(dp(20), dp(20), dp(20), dp(20)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS }

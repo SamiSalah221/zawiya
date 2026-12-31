@@ -12,7 +12,7 @@ import com.samisalah.zawiya.guard.GuardService
 
 /** How the phone closes for prayer, and what he says once he's prayed. */
 internal class ClosesPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
 

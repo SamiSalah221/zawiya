@@ -33,7 +33,7 @@ import java.time.format.TextStyle
 
 /** The whole term of classes against every prayer: what needs a plan, when, and an email to ask for ten minutes. */
 internal class SemesterPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private fun c(i: Int) = POINTS[i].second
@@ -53,7 +53,7 @@ internal class SemesterPage(private val a: MainActivity) {
 
     /** A new answer is in. Someone in the middle of writing isn't interrupted. */
     private fun fresh() { if (!a.isDestroyed && (a.sheets.showing || a.currentFocus !is EditText)) a.draw(true) }
-    private fun color(f: Semester.Fit) = when (f) { Semester.Fit.PLAN -> CORAL; Semester.Fit.TIGHT -> ink.gold; else -> c(3) }
+    private fun color(f: Semester.Fit) = when (f) { Semester.Fit.PLAN -> ink.warn; Semester.Fit.TIGHT -> ink.gold; else -> c(3) }
     private fun waiting() = page.put(a.body(if (Semesters.failed) "Zawiya couldn’t read your calendars just now. Try again in a minute." else "Going through every day of it.", ink), 26)
 
     // ---- the answer ----
@@ -146,7 +146,7 @@ internal class SemesterPage(private val a: MainActivity) {
             page.put(card(ink) {
                 pad(dp(14), dp(16), dp(14), dp(14)); put(TermView(this@with, pic))
                 fun key(color: Int, w: String) = put(row { put(View(a).apply { background = box(color, 0, 3) }, 0, dp(12), dp(12)); put(small(w, ink), 9, 0, WRAP, 1f) }, 6)
-                put(View(a), 4, FILL, 1); key(TermView.CLASS, if (j.course.work) "Your shift, week by week" else "Your class, week by week"); if (pic.weeks.any { it.fit != Semester.Fit.PLAN }) key(ink.gold, t("The time for {0}", now.label)); if (pic.weeks.any { it.fit == Semester.Fit.PLAN }) key(CORAL, "Weeks when all of it is covered")
+                put(View(a), 4, FILL, 1); key(TermView.CLASS, if (j.course.work) "Your shift, week by week" else "Your class, week by week"); if (pic.weeks.any { it.fit != Semester.Fit.PLAN }) key(ink.gold, t("The time for {0}", now.label)); if (pic.weeks.any { it.fit == Semester.Fit.PLAN }) key(ink.warn, "Weeks when all of it is covered")
             }, 12)
         }
     }
@@ -266,7 +266,7 @@ internal class TermView(c: Context, private val pic: Semester.Picture) : View(c)
         val gap = 1.5f * dp; val bar = minOf(cw * .56f, 16 * dp); val r = 3 * dp
         p.color = CLASS
         weeks.forEachIndexed { i, w -> if (w.held) g.drawRoundRect(x(i) + gap / 2, y(pic.start), x(i) + cw - gap / 2, y(pic.end), r, r, p) }
-        weeks.forEachIndexed { i, w -> val l = x(i) + (cw - bar) / 2; p.color = if (w.fit == Semester.Fit.PLAN) CORAL else Night.gold; g.drawRoundRect(l, y(w.adhan), l + bar, y(w.ends), r, r, p) }
+        weeks.forEachIndexed { i, w -> val l = x(i) + (cw - bar) / 2; p.color = if (w.fit == Semester.Fit.PLAN) Night.warn else Night.gold; g.drawRoundRect(l, y(w.adhan), l + bar, y(w.ends), r, r, p) }
         p.color = Night.soft; p.textAlign = if (RTL) Paint.Align.RIGHT else Paint.Align.LEFT; val edge = if (RTL) width.toFloat() else 0f; val mid = (p.descent() + p.ascent()) / 2
         g.drawText(a, edge, (y(pic.start) - mid).coerceAtLeast(p.textSize), p); g.drawText(b, edge, (y(pic.end) - mid).coerceAtLeast(y(pic.start) - mid + p.textSize * 1.1f), p)
         // a date now and then, as many as fit
@@ -274,5 +274,5 @@ internal class TermView(c: Context, private val pic: Semester.Picture) : View(c)
         weeks.forEachIndexed { i, w -> if (i % 4 == 0) { val s = Say.short(w.date); val n = p.measureText(s); val from = if (RTL) x(i) + cw else x(i)
             if (if (RTL) from <= free && from - n >= 0 else from >= free && from + n <= width) { g.drawText(s, from, height - 4 * dp, p); free = if (RTL) from - n - 10 * dp else from + n + 10 * dp } } }
     }
-    companion object { val CLASS = mix(Night.panel, 0xFF7DBDE0.toInt(), .42f) }
+    companion object { val CLASS: Int get() = mix(Night.panel, 0xFF7DBDE0.toInt(), .42f) }
 }

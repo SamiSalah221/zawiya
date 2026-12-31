@@ -47,7 +47,7 @@ import kotlin.math.tan
 
 /** The corner itself: what he keeps between him and Allah, one room each. */
 internal class ZawiyaPage(private val a: MainActivity) {
-    private val ink = Night
+    private val ink: Ink get() = Night
     private val page get() = a.page
     private val s get() = a.sheets
     private val today: LocalDate get() = Engine.currentDay()
@@ -71,7 +71,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         step()?.let { (t, sub, icon, go) ->
             page.put(row {
                 background = box(ink.panel, 0, 22); pad(dp(16), dp(14), dp(16), dp(14)); isClickable = true; isFocusable = true; contentDescription = t("Now: {0}. {1}", t, sub); setOnClickListener { go() }
-                put(DoorIcon(this@with, icon, ink.gold, INK, 48), 0, WRAP)
+                put(DoorIcon(this@with, icon, ink.accent, ink.onAccent, 48), 0, WRAP)
                 put(col { put(label("For now", 13.5f, ink.gold, MEDIUM)); put(label(t, 18f, ink.text, BOLD), 1); if (sub.isNotEmpty()) put(label(sub, 14.5f, ink.soft), 1) }, 14, 0, WRAP, 1f)
                 put(icon(R.drawable.ic_next, ink.soft, 20), 8, dp(20), dp(20))
             }, 20)
@@ -470,9 +470,9 @@ class JuzView(c: Context, private val map: String, private val tap: (Int) -> Uni
         val w = width / cols.toFloat(); val dp = context.dp(1).toFloat(); val dw = minOf(w - 8 * dp, 50 * dp); val dh = rowH - 8 * dp
         for (i in 0 until 30) {
             val x = (i % cols + .5f) * w; val base = (i / cols + 1f) * rowH - 3 * dp; val s = map[i]
-            Niche.carve(g, p, path, x, base, dw, dh, if (s == '#') Night.gold else 0xFF39447F.toInt())
+            Niche.carve(g, p, path, x, base, dw, dh, if (s == '#') Night.accent else mix(Night.bg, Night.edge, .35f))
             if (s == '-') { g.save(); g.clipRect(x - dw, base - dh * .45f, x + dw, base); Niche.carve(g, p, path, x, base, dw, dh, 0xFFE2A94C.toInt()); g.restore() }
-            p.style = Paint.Style.FILL; p.color = if (s == '#') INK else WHITE; p.typeface = MEDIUM; p.textAlign = Paint.Align.CENTER; p.textSize = 15f * resources.displayMetrics.scaledDensity
+            p.style = Paint.Style.FILL; p.color = if (s == '#') Night.onAccent else if (s == '-') INK else Night.text; p.typeface = MEDIUM; p.textAlign = Paint.Align.CENTER; p.textSize = 15f * resources.displayMetrics.scaledDensity
             g.drawText("${i + 1}", x + 1.5f * dp, base - dh * .30f, p)
         }
     }
@@ -484,7 +484,7 @@ class Bar(c: Context, part: Float) : View(c) {
     var part = part; set(v) { field = v.coerceIn(0f, 1f); invalidate() }
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
-    override fun onDraw(g: Canvas) { val h = height.toFloat(); p.color = 0xFF3A447F.toInt(); g.drawRoundRect(0f, 0f, width.toFloat(), h, h / 2, h / 2, p); if (part > 0) { p.color = Night.gold; g.drawRoundRect(0f, 0f, maxOf(h, width * part), h, h / 2, h / 2, p) } }
+    override fun onDraw(g: Canvas) { val h = height.toFloat(); p.color = mix(Night.bg, Night.edge, .35f); g.drawRoundRect(0f, 0f, width.toFloat(), h, h / 2, h / 2, p); if (part > 0) { p.color = Night.gold; g.drawRoundRect(0f, 0f, maxOf(h, width * part), h, h / 2, h / 2, p) } }
 }
 
 object Qibla {
@@ -516,12 +516,12 @@ class QiblaView(c: Context, private val bearing: Double, lat: Double, lng: Doubl
         val x = width / 2f; val y = height / 2f; val r = height * .46f; val dp = context.dp(1).toFloat()
         p.style = Paint.Style.FILL; p.color = Night.panel; g.drawCircle(x, y, r, p)
         g.save(); g.rotate(-north, x, y)
-        for (i in 0 until 72) { p.color = if (i % 18 == 0) WHITE else Night.edge; p.strokeWidth = (if (i % 18 == 0) 2.4f else 1.2f) * dp; g.drawLine(x, y - r + 6 * dp, x, y - r + (if (i % 18 == 0) 18 else if (i % 6 == 0) 13 else 10) * dp, p); g.rotate(5f, x, y) }
+        for (i in 0 until 72) { p.color = if (i % 18 == 0) Night.text else Night.edge; p.strokeWidth = (if (i % 18 == 0) 2.4f else 1.2f) * dp; g.drawLine(x, y - r + 6 * dp, x, y - r + (if (i % 18 == 0) 18 else if (i % 6 == 0) 13 else 10) * dp, p); g.rotate(5f, x, y) }
         p.typeface = BOLD; p.textAlign = Paint.Align.CENTER; p.textSize = 17 * dp
-        listOf("N", "E", "S", "W").forEach { p.color = if (it == "N") CORAL else WHITE; g.drawText(it, x, y - r + 38 * dp, p); g.rotate(90f, x, y) }
+        listOf("N", "E", "S", "W").forEach { p.color = if (it == "N") Night.warn else Night.text; g.drawText(it, x, y - r + 38 * dp, p); g.rotate(90f, x, y) }
         g.rotate(bearing.toFloat(), x, y)
-        val base = y - r * .12f; p.color = if (near) Night.gold else 0xFF6C82C4.toInt(); Niche.path(path, x, base, r * .46f, r * .62f, .84f); g.drawPath(path, p)
-        val k = (r * .13f).toInt(); kaaba.setTint(if (near) INK else WHITE); kaaba.setBounds(x.toInt() - k, (base - r * .12f).toInt() - 2 * k, x.toInt() + k, (base - r * .12f).toInt()); kaaba.draw(g); g.restore()
-        p.color = if (near) Night.gold else WHITE; path.reset(); path.moveTo(x, y - r - 1 * dp); path.lineTo(x - 9 * dp, y - r - 15 * dp); path.lineTo(x + 9 * dp, y - r - 15 * dp); path.close(); g.drawPath(path, p)
+        val base = y - r * .12f; p.color = if (near) Night.accent else 0xFF6C82C4.toInt(); Niche.path(path, x, base, r * .46f, r * .62f, .84f); g.drawPath(path, p)
+        val k = (r * .13f).toInt(); kaaba.setTint(if (near) Night.onAccent else WHITE); kaaba.setBounds(x.toInt() - k, (base - r * .12f).toInt() - 2 * k, x.toInt() + k, (base - r * .12f).toInt()); kaaba.draw(g); g.restore()
+        p.color = if (near) Night.gold else Night.text; path.reset(); path.moveTo(x, y - r - 1 * dp); path.lineTo(x - 9 * dp, y - r - 15 * dp); path.lineTo(x + 9 * dp, y - r - 15 * dp); path.close(); g.drawPath(path, p)
     }
 }

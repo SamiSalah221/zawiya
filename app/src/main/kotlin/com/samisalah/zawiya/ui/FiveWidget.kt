@@ -76,9 +76,9 @@ class Tone(val bg: Int, val panel: Int, val text: Int, val soft: Int, /** For wh
 /** What both widgets are made with. They're drawn by the launcher, in the phone's own letters, so everything is measured here first. */
 object Widgets {
     private fun c(x: Long) = x.toInt()
-    private val NIGHT = Tone(Night.bg, Night.panel, WHITE, Night.soft, c(0xFF98A3CF), Night.gold, Night.gold, Night.gold, INK)
+    private val NIGHT = Tone(Skin.OLD.bg, Skin.OLD.panel, WHITE, Skin.OLD.soft, c(0xFF98A3CF), Skin.OLD.gold, Skin.OLD.gold, Skin.OLD.gold, INK)
     /** Dark enough that white still reads over a bright wallpaper. */
-    private val CLEAR = Tone(c(0xA60F1430), c(0x4D8E9BE0), WHITE, c(0xFFDDE3F7), c(0xFFC0C9E8), Night.gold, Night.gold, Night.gold, INK)
+    private val CLEAR = Tone(c(0xA60F1430), c(0x4D8E9BE0), WHITE, c(0xFFDDE3F7), c(0xFFC0C9E8), Skin.OLD.gold, Skin.OLD.gold, Skin.OLD.gold, INK)
     private val DAY = Tone(Day.bg, WHITE, INK, Day.soft, Day.edge, Day.gold, c(0xFFB67A22), c(0xFFF2BC55), INK)
 
     /** The colors by day and by night. They only differ when it follows the phone. */

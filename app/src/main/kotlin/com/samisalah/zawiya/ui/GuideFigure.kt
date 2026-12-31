@@ -45,11 +45,11 @@ internal class GuideFigure(c: Context, val pose: Pose, private val woman: Boolea
     override fun onDraw(g: Canvas) {
         val k = minOf(width / 210f, height / 178f); if (k <= 0f) return
         g.save(); g.translate((width - 200 * k) / 2f, (height - 176 * k) / 2f); g.scale(k, k)
-        val b = body(); val gold = Night.gold
+        val b = body(); val gold = Skin.OLD.gold
         p.style = Paint.Style.FILL; p.color = gold; p.alpha = 90; g.drawOval(18f, 161f, 182f, 175f, p); p.alpha = 255
         lines(g, b.legs, if (woman) 27f else 17f, if (woman) 0xFFE8EDFF.toInt() else 0xFFAEBBE6.toInt())
         lines(g, b.back, 31f, 0xFFE8EDFF.toInt())
-        lines(g, b.arms, 16f, Night.bg); lines(g, b.arms, 11f, WHITE)
+        lines(g, b.arms, 16f, Skin.OLD.bg); lines(g, b.arms, 11f, WHITE)
         val x = b.head[0]; val y = b.head[1]
         p.style = Paint.Style.FILL
         if (woman) {
