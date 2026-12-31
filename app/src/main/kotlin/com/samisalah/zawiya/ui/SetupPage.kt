@@ -376,7 +376,7 @@ internal class SetupPage(private val a: MainActivity) {
             r.forEachIndexed { i, x ->
                 val n = Where.name(x, arabic(q))
                 if (i > 0) list.put(a.rule(PAPER), 0, FILL, a.dp(1))
-                list.put(a.item(n, if (same.getValue(n to x.cc) > 1) Where.about(x, true) else Where.about(x), PAPER) { picked(x) }, if (i == 0) 6 else 0)
+                list.put(a.item(n, if (same.getValue(n to x.cc) > 1) Where.about(x, true) else Where.about(x), PAPER, a.rowTile(Pic.PIN)) { picked(x) }, if (i == 0) 6 else 0)
             }
         }
         c.put(a.card(PAPER) { pad(a.dp(12), a.dp(12), a.dp(12), a.dp(8)); put(f); put(list, 4) }, 16)
@@ -430,7 +430,7 @@ internal class SetupPage(private val a: MainActivity) {
         c.put(a.card(PAPER) {
             pad(a.dp(12), a.dp(4), a.dp(12), a.dp(4))
             Method.entries.chunked(3).forEach { l -> put(a.pills(l, p.method, { it.label }, PAPER) { p.method = it; again() }, 10) }
-            put(a.switch("Later Asr", "When a shadow is twice its length, as the Hanafi school holds", p.laterAsr, PAPER) { p.laterAsr = it; again() }, 10)
+            put(a.switch("Later Asr", "When a shadow is twice its length, as the Hanafi school holds", p.laterAsr, PAPER, a.rowTile(Pic.TIMES)) { p.laterAsr = it; again() }, 10)
         }, 16)
         todays(c)
         b.main("Done") { p.method = p.method; next() }

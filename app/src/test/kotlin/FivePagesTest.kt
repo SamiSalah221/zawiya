@@ -19,6 +19,8 @@ import com.samisalah.zawiya.ui.Pic
 import com.samisalah.zawiya.ui.PlaceTree
 import com.samisalah.zawiya.ui.cards
 import com.samisalah.zawiya.ui.picFor
+import com.samisalah.zawiya.ui.featurePic
+import com.samisalah.zawiya.core.Levels
 import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.core.Everything
 import com.samisalah.zawiya.ui.MainActivity
@@ -199,5 +201,11 @@ class FivePagesTest : Phone() {
             val ids = Everything.groups.filter { it.door == d }.flatMap { it.ids }
             assertEquals("$d: ${ids.groupBy(::picFor).filter { it.value.size > 1 }}", ids.size, ids.map(::picFor).distinct().size)
         }
+    }
+
+    /** Nor do two things in the list of what’s out of the way. */
+    @Test fun whatsOutOfTheWayHasAPictureOfItsOwn() {
+        val ids = Levels.all.filter { !it.always }.map { it.id }
+        assertEquals("${ids.groupBy(::featurePic).filter { it.value.size > 1 }}", ids.size, ids.map(::featurePic).distinct().size)
     }
 }

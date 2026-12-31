@@ -36,7 +36,7 @@ internal class StandPage(private val a: MainActivity) {
             put(button("Use it with this phone", ink, true) { turn("stand", true) { p.stands = p.stands + id; p.standOn = true; Stand.stranger = null; Stand.pause(); draw(true); s.say("Your phone knows this stand now.") } }, 14)
             put(link("Not mine", ink) { Stand.stranger = null; draw(true) }, 4)
         }, 20) }
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Use a stand", "A real one, or any spot where you put your phone down to pray", p.standOn) { on -> turn("stand", on) { p.standOn = on; if (!on) { rest(); Stand.stop(); Quiet.drop() }; draw(true) } }) }, 20)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Use a stand", "A real one, or any spot where you put your phone down to pray", p.standOn, icon = rowTile(Pic.STAND)) { on -> turn("stand", on) { p.standOn = on; if (!on) { rest(); Stand.stop(); Quiet.drop() }; draw(true) } }) }, 20)
         if (p.standOn) {
             page.put(button("Try it now", ink, true, "Tap, then set your phone down") { rest(); Stand.put(this) }, 20)
             page.put(small("When a prayer’s time is in, it’s for that prayer. Any other time it only rests, for reading Quran, dinner or sleep.", ink), 10)
@@ -48,7 +48,7 @@ internal class StandPage(private val a: MainActivity) {
             section("Without a sticker"); page.put(small("Tap “Phone’s down” on the closed screen, or “Try it now” here. The rest is the same.", ink), 6)
         }
         section("Get a stand")
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Print one or get one", "The files are free, on GitHub", ink, mini(Pic.STAND, 44)) { web("${Update.HOME}/tree/main/stand") }) }, 12)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(item("Print one or get one", "The files are free, on GitHub", ink, rowTile(Pic.FILE)) { web("${Update.HOME}/tree/main/stand") }) }, 12)
     }
 
     private fun sticker(nfc: Stickers.Nfc): Unit = with(a) {
@@ -60,7 +60,7 @@ internal class StandPage(private val a: MainActivity) {
                 if (doing != Doing.NOTHING) { waiting(); return@with }
                 if (said.isNotEmpty()) page.put(label(said, 16f, ink.gold, MEDIUM) { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }, 14)
                 page.put(button(if (App.prefs.stands.isEmpty()) "Write the sticker" else "Write another sticker", ink, false) { begin(Doing.WRITE) }, 14)
-                if (App.prefs.stands.isNotEmpty()) page.put(item("Lock the sticker", "So nobody can write over it. This can’t be undone", ink, mini(Pic.LOCK, 44)) {
+                if (App.prefs.stands.isNotEmpty()) page.put(item("Lock the sticker", "So nobody can write over it. This can’t be undone", ink, rowTile(Pic.LOCK)) {
                     s.ask("Lock it for good?", "Nobody can write on this sticker again, not even you. It keeps working as your stand. Most people don’t need this.", "Lock it for good") { begin(Doing.LOCK) }
                 }, 8)
             }

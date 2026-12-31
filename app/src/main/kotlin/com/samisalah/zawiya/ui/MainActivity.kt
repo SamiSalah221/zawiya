@@ -369,20 +369,20 @@ class MainActivity : Activity() {
     internal fun has(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
     private fun serviceOn(): Boolean = (Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "").contains("$packageName/")
 
-    class Todo(val title: String, val sub: String, val must: Boolean, /** For the test room, which looks for some of these. */ val id: String = "", val tap: () -> Unit)
+    class Todo(val title: String, val sub: String, val must: Boolean, val pic: Pic, /** For the test room, which looks for some of these. */ val id: String = "", val tap: () -> Unit)
 
     /** What's still missing, most needed first. */
     internal fun todo(): List<Todo> = buildList {
-        if (!serviceOn()) add(Todo("Turn on the prayer lock", "In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done", !Closing.reminds, "lock") { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
-        if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) add(Todo("Allow precise location", "So the phone opens when you reach the masjid", true, "location") { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) })
-        else if (!has(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) add(Todo("Allow location all the time", "The lock checks from the background, only on the way somewhere and once in a while for prayer times", true, "location") { allow(2, Manifest.permission.ACCESS_BACKGROUND_LOCATION) })
-        if (!has(Manifest.permission.POST_NOTIFICATIONS)) add(Todo("Allow notifications", "For the adhan, leaving for class, and the day’s report", true, "notes") { allow(3, Manifest.permission.POST_NOTIFICATIONS) })
-        if (!Updates.allowed(this@MainActivity)) add(Todo("Let Zawiya update itself", "One switch in the phone’s settings. After that, newer versions go in from the phone alone", false) { letUpdate() })
-        if (!getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) add(Todo("Keep it from being put to sleep", "Some phones stop apps to save battery, and then the adhan and the lock come late or not at all", true, "battery") { @SuppressLint("BatteryLife") val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")); leave(i) })
-        if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", t("Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr", App.prefs.method.label), false) { open("times") })
-        if (App.prefs.masajid.isEmpty()) add(Todo("Add your masjid", "For iqamah times, and for opening the phone when you arrive", false) { places.masjid(null) })
-        if (App.prefs.shows("calendars") && !Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false) { open("calendars") })
-        if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false) { open("apps") })
+        if (!serviceOn()) add(Todo("Turn on the prayer lock", "In Accessibility, open Zawiya prayer lock and switch it on. Nothing locks until this is done", !Closing.reminds, Pic.LOCK, "lock") { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
+        if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) add(Todo("Allow precise location", "So the phone opens when you reach the masjid", true, Pic.PIN, "location") { allow(1, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) })
+        else if (!has(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) add(Todo("Allow location all the time", "The lock checks from the background, only on the way somewhere and once in a while for prayer times", true, Pic.PIN, "location") { allow(2, Manifest.permission.ACCESS_BACKGROUND_LOCATION) })
+        if (!has(Manifest.permission.POST_NOTIFICATIONS)) add(Todo("Allow notifications", "For the adhan, leaving for class, and the day’s report", true, Pic.BELL, "notes") { allow(3, Manifest.permission.POST_NOTIFICATIONS) })
+        if (!Updates.allowed(this@MainActivity)) add(Todo("Let Zawiya update itself", "One switch in the phone’s settings. After that, newer versions go in from the phone alone", false, Pic.UPDATE) { letUpdate() })
+        if (!getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) add(Todo("Keep it from being put to sleep", "Some phones stop apps to save battery, and then the adhan and the lock come late or not at all", true, Pic.BATTERY, "battery") { @SuppressLint("BatteryLife") val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")); leave(i) })
+        if (App.prefs.placed && !App.prefs.picked) add(Todo("Check your prayer times", t("Set to {0} for where you are. Hold them up against your masjid’s, and pick your Asr", App.prefs.method.label), false, Pic.TIMES) { open("times") })
+        if (App.prefs.masajid.isEmpty()) add(Todo("Add your masjid", "For iqamah times, and for opening the phone when you arrive", false, Pic.MASJID) { places.masjid(null) })
+        if (App.prefs.shows("calendars") && !Calendars.any(this@MainActivity)) add(Todo("Bring in your calendars", "Classes, meetings and deadlines, from your phone or any calendar link", false, Pic.CALENDAR) { open("calendars") })
+        if (Apps.dock().any { Apps.mine(this@MainActivity, it) == null && Apps.candidates(this@MainActivity, it).size > 1 }) add(Todo("Say which app is which", "Your Quran, maps and clock, so the right one opens", false, Pic.APPS) { open("apps") })
     }
 
     // ---- bringing things in ----

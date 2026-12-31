@@ -129,7 +129,7 @@ internal class TaskSheets(private val a: MainActivity) {
         val gone = App.store.hidden()
         if (gone.isNotEmpty()) {
             section("Cleared from your calendar")
-            gone.take(20).forEach { (k, t, _) -> page.put(item(t, if (k.startsWith("all|")) "Every one" else "Just one", ink, null, link("Bring back", ink) { App.store.unhide(k); draw(true) }), 4) }
+            gone.take(20).forEach { (k, t, _) -> page.put(item(t, if (k.startsWith("all|")) "Every one" else "Just one", ink, rowTile(Pic.CALENDAR), link("Bring back", ink) { App.store.unhide(k); draw(true) }), 4) }
         }
     }
 }

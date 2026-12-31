@@ -68,7 +68,7 @@ internal class GuidePage(private val a: MainActivity) {
         page.cards(2, Prayer.entries.map { x -> Card(x.label, Pic.RUG, t("{0} rakat", Guide.rakat(x, Engine.travelling))) { open("guide steps ${x.id}") } }, 10)
         section("The person in the pictures")
         page.put(pills(listOf("man", "woman"), p.guideWho.ifEmpty { "man" }, { if (it == "man") "A man" else "A woman" }) { p.guideWho = it; draw(true) }, 10)
-        page.put(switch("Show which rakah it is", null, p.guideRakah) { p.guideRakah = it }, 16)
+        page.put(switch("Show which rakah it is", null, p.guideRakah, icon = a.rowTile(Pic.STEPS)) { p.guideRakah = it }, 16)
         if (p.guideFade.isNotEmpty()) page.put(link("Show everything again", ink) { p.guideFade = ""; draw(true) }, 6)
         Unit
     }

@@ -62,9 +62,9 @@ internal class MasjidPage(private val a: MainActivity) {
             }, 20)
         }
         box {
-            put(switch("Silence my phone", "Do Not Disturb when you arrive, and the sound back when you leave", p.quietOn) { on -> LevelStart.onlyAtMasjid(); turn("atmasjid", on) { quietly(on) } }); line()
-            put(switch("The duas", "For going in and for going out", p.duasOn && p.shows("atmasjid")) { on -> LevelStart.onlyAtMasjid("duas"); turn("atmasjid", on) { p.duasOn = on; Beat.schedule(this@with) } }); line()
-            put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn && p.shows("atmasjid")) { on -> LevelStart.onlyAtMasjid("count"); turn("atmasjid", on) { p.countOn = on; Beat.schedule(this@with) } })
+            put(switch("Silence my phone", "Do Not Disturb when you arrive, and the sound back when you leave", p.quietOn, icon = rowTile(Pic.MOON)) { on -> LevelStart.onlyAtMasjid(); turn("atmasjid", on) { quietly(on) } }); line()
+            put(switch("The duas", "For going in and for going out", p.duasOn && p.shows("atmasjid"), icon = rowTile(Pic.DUAS)) { on -> LevelStart.onlyAtMasjid("duas"); turn("atmasjid", on) { p.duasOn = on; Beat.schedule(this@with) } }); line()
+            put(switch("Countdown to iqamah", "On your day, and in a notification", p.countOn && p.shows("atmasjid"), icon = rowTile(Pic.TIMER)) { on -> LevelStart.onlyAtMasjid("count"); turn("atmasjid", on) { p.countOn = on; Beat.schedule(this@with) } })
         }
         if (p.quietOn && !AtMasjid.allowed(this)) page.put(button("Allow Do Not Disturb", ink, true, "Android hasn’t let Zawiya use it yet") { allowQuiet() }, 14)
         page.put(small("If your phone can’t tell that you left, the sound still comes back by itself, after 90 minutes at the most. It’s two hours for Jumu’ah, and two and a half for Isha in Ramadan.", ink), 14)
@@ -94,7 +94,7 @@ internal class MasjidPage(private val a: MainActivity) {
     // ---- in "Masjid and prayer times" ----
 
     fun links(): Unit = with(a) {
-        page.put(item("At the masjid", if (p.quietOn) "Goes quiet, the duas, a countdown" else "The duas, and a countdown to iqamah", ink, mini(Pic.MASJID, 44)) { open("at-masjid") }.apply { tag = "at-masjid" }, 14)
+        page.put(item("At the masjid", if (p.quietOn) "Goes quiet, the duas, a countdown" else "The duas, and a countdown to iqamah", ink, rowTile(picFor("at-masjid"))) { open("at-masjid") }.apply { tag = "at-masjid" }, 14)
         section("Where you are"); val x = Where.city
         if (x == null) {
             page.put(small("Prayer times follow your phone. If you’d rather not use location, type your city.", ink), 4)
@@ -123,7 +123,7 @@ internal class MasjidPage(private val a: MainActivity) {
             val arabic = Words.lang.rtl || q.any { it in '\u0600'..'\u06ff' }; val same = r.groupingBy { Where.name(it, arabic) to it.cc }.eachCount()
             r.forEachIndexed { i, x -> val n = Where.name(x, arabic)
                 if (i > 0) list.put(a.rule(ink), 0, FILL, a.dp(1))
-                list.put(a.item(n, if (same.getValue(n to x.cc) > 1) Where.about(x, true) else Where.about(x), ink) { s.close(); pick(x, n) }, if (i == 0) 6 else 0) }
+                list.put(a.item(n, if (same.getValue(n to x.cc) > 1) Where.about(x, true) else Where.about(x), ink, a.rowTile(Pic.PIN)) { s.close(); pick(x, n) }, if (i == 0) 6 else 0) }
         }
         s.show {
             put(a.title("Where are you?", ink, 22f), 18); put(a.small("Any town of about 5,000 people or more. The list is inside Zawiya, so nothing is sent anywhere.", ink), 5); put(f, 14); put(list, 4)
@@ -177,7 +177,7 @@ internal class MasjidPage(private val a: MainActivity) {
         if (p.adhkar == "none") { page.put(small("Adhkar are off on the Apps tab, so nothing comes up.", ink), 4); return@with }
         fun set(f: () -> Unit) { f(); Beat.schedule(this); draw(true) }
         box {
-            put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn) { on -> turn("after", on) { set { p.afterOn = on } } })
+            put(switch("Bring up the adhkar", "At home, as soon as you say you’ve prayed. At the masjid, a while after iqamah", p.afterOn, icon = rowTile(Pic.BEADS)) { on -> turn("after", on) { set { p.afterOn = on } } })
         }
         if (!p.afterOn) return@with
         page.put(label("How long after iqamah", 16f, ink.text, MEDIUM), 16)
@@ -188,8 +188,8 @@ internal class MasjidPage(private val a: MainActivity) {
     fun calls(): Unit = with(a) {
         section("Fajr")
         box {
-            put(switch("Its own sound for Fajr", "A different adhan for the early one", p.fajrOwn) { p.fajrOwn = it; if (it) MasjidNotes.fajr(this@with); draw(true) })
-            if (p.fajrOwn) { line(); put(item("Fajr’s sound", "Pick any adhan saved on this phone", ink) { leave(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName).putExtra(Settings.EXTRA_CHANNEL_ID, MasjidNotes.FAJR)) }) }
+            put(switch("Its own sound for Fajr", "A different adhan for the early one", p.fajrOwn, icon = rowTile(Pic.MORNING)) { p.fajrOwn = it; if (it) MasjidNotes.fajr(this@with); draw(true) })
+            if (p.fajrOwn) { line(); put(item("Fajr’s sound", "Pick any adhan saved on this phone", ink, rowTile(Pic.VOICE)) { leave(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName).putExtra(Settings.EXTRA_CHANNEL_ID, MasjidNotes.FAJR)) }) }
         }
         section("Before iqamah")
         if (p.masajid.isEmpty()) { page.put(small("Add your masjid, and Zawiya can tell you before its iqamah.", ink), 4); page.put(link("Add my masjid", ink) { places.masjid(null) }, 0, WRAP); return@with }

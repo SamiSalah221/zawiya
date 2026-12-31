@@ -51,7 +51,7 @@ internal class IqamahPage(private val a: MainActivity) {
                     r.at == null -> t("{0} after the adhan", Reports.plural(r.after, "minute"))
                     iq != null && Engine.date(iq) == today && Instant.ofEpochMilli(iq).atZone(Engine.zone).toLocalTime() != r.at -> t("Posted as {0}, but the adhan has reached it", Say.clock(r.at))
                     else -> t("Set, until they move it")
-                }) + if (mine != null) t(". Set by you") else "", ink, null, row {
+                }) + if (mine != null) t(". Set by you") else "", ink, rowTile(listOf(Pic.WAKING, Pic.MORNING, Pic.TIMES, Pic.EVENING, Pic.MOON)[i]), row {
                     put(label((if (sl.estimated) t("about ") else "") + if (iq == null) "" else Engine.hm(iq), 17f, ink.gold, MEDIUM), 0, WRAP); put(icon(R.drawable.ic_next, ink.soft, 18), 6, WRAP)
                 }) { set(x) })
             }
@@ -65,7 +65,7 @@ internal class IqamahPage(private val a: MainActivity) {
             }
             section("Followed live", t("From the times {0} posts on Masjidal. Zawiya looks twice a day, and keeps the last ones for when there’s no internet. Checked {1}.", p.masajid[0].name, ago()))
             page.put(button("Check now", ink, false) { s.say("Looking"); MasjidTimes.look(true) { m -> if (!isDestroyed) { s.say(m); draw(true) } } }, 12)
-            page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Tell me when one moves", "The evening before, or right away if it’s sudden", p.iqamahNews) { p.iqamahNews = it }) }, 14)
+            page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); put(switch("Tell me when one moves", "The evening before, or right away if it’s sudden", p.iqamahNews, icon = rowTile(Pic.BELL)) { p.iqamahNews = it }) }, 14)
             page.put(link("Stop following it", ink) { s.ask("Stop following your masjid?", "The times it posted go away, and you set each prayer yourself.", "Stop following it") { MasjidTimes.stop(); draw(true) } }, 8, WRAP)
         } else {
             section("Follow your masjid", "If it posts its times on Masjidal or Athan+, Zawiya can keep up with them by itself. Paste its website, or the link to its times.")

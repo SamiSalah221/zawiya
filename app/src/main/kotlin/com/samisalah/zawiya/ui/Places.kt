@@ -63,7 +63,7 @@ internal class Places(private val a: MainActivity) {
                 Geocoder(a, Locale.US).getFromLocationName(t, 5) { r -> a.runOnUiThread {
                     list.removeAllViews()
                     if (r.isEmpty()) list.put(a.small("Nothing found. Add the city, or paste its numbers from your maps app.", ink), 8)
-                    r.forEach { x -> list.put(a.item(x.featureName ?: t, x.getAddressLine(0) ?: "", ink) { ok(x.latitude, x.longitude, x.featureName ?: t) }) }
+                    r.forEach { x -> list.put(a.item(x.featureName ?: t, x.getAddressLine(0) ?: "", ink, a.rowTile(Pic.PIN)) { ok(x.latitude, x.longitude, x.featureName ?: t) }) }
                 } }
             }
             q.imeOptions = EditorInfo.IME_ACTION_SEARCH; q.setOnEditorActionListener { _, _, _ -> search(); true }
@@ -97,15 +97,15 @@ internal class Places(private val a: MainActivity) {
         }, 12)
         page.put(button("Add one", ink, true) { lockIn(null) }, 20)
         val went = App.store.wentSince(Engine.currentDay().minusDays(29).toString())
-        if (went.isNotEmpty()) { section("Last 30 days"); went.groupBy { it.first }.forEach { (t, l) -> page.put(item(t, t("Went {0}, skipped {1}", Reports.plural(l.count { it.second == "there" }, "time"), l.count { it.second == "skipped" }), ink), 2) } }
+        if (went.isNotEmpty()) { section("Last 30 days"); went.groupBy { it.first }.forEach { (t, l) -> page.put(item(t, t("Went {0}, skipped {1}", Reports.plural(l.count { it.second == "there" }, "time"), l.count { it.second == "skipped" }), ink, rowTile(Pic.BACK)), 2) } }
         val tied = App.prefs.eventSpots
         if (tied.isNotEmpty()) {
             section("Classes and meetings", "These close the phone until you arrive too.")
-            tied.forEach { (k, id) -> page.put(item(k.split('|')[1].replaceFirstChar { it.uppercase() }, spots[id]?.name ?: "", ink, null, link("Stop", ink) { App.prefs.eventSpots = App.prefs.eventSpots - k; done() }), 2) }
+            tied.forEach { (k, id) -> page.put(item(k.split('|')[1].replaceFirstChar { it.uppercase() }, spots[id]?.name ?: "", ink, rowTile(Pic.KLASS), link("Stop", ink) { App.prefs.eventSpots = App.prefs.eventSpots - k; done() }), 2) }
         }
         if (spots.isNotEmpty()) {
             section("Your places")
-            spots.values.forEach { p -> page.put(item(p.name, t("Opens the phone within {0}", Say.far(p.radiusM.toFloat())), ink) { place(p) }, 2) }
+            spots.values.forEach { p -> page.put(item(p.name, t("Opens the phone within {0}", Say.far(p.radiusM.toFloat())), ink, rowTile(Pic.PIN)) { place(p) }, 2) }
         }
     }
 
@@ -148,7 +148,7 @@ internal class Places(private val a: MainActivity) {
                 else put(a.row { put(a.body("Prayer moves it if they meet", ink), 0, 0, WRAP, 1f); put(a.stepper("time", clock(w.at!!), ink, { w = w.copy(at = (w.at!! - 15).coerceAtLeast(0)); fill() }) { w = w.copy(at = (w.at!! + 15).coerceAtMost(23 * 60 + 45)); fill() }, 8, WRAP) }, 10)
                 head("How long are you there?"); put(a.pills(listOf(30, 45, 60, 90, 120), w.mins, { if (it % 60 == 0) t("{0} h", it / 60) else "$it" }) { w = w.copy(mins = it); fill() }, 8)
                 head("How long to get there?"); put(a.pills(listOf(5, 10, 15, 20, 30), w.goMin, { "$it" }) { w = w.copy(goMin = it); fill() }, 8)
-                put(a.switch("Close the phone until I’m there", "Emergency exit still works", w.closes) { w = w.copy(closes = it) }, 14)
+                put(a.switch("Close the phone until I’m there", "Emergency exit still works", w.closes, icon = a.rowTile(Pic.LOCK)) { w = w.copy(closes = it) }, 14)
             } }
             fill()
             put(a.button(if (new) "Lock it in" else "Save", ink, true) {

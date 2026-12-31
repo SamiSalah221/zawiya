@@ -144,7 +144,7 @@ internal class LevelPage(private val a: MainActivity) {
         page.put(card(ink) {
             pad(dp(18), dp(6), dp(18), dp(6))
             rows.forEach { put(it, 4) }
-            if (after) put(item("Adhkar after prayer", "Short words to say, with their source", ink) { open("adhkar after") })
+            if (after) put(item("Adhkar after prayer", "Short words to say, with their source", ink, rowTile(picFor("adhkar"))) { open("adhkar after") })
         }, 10)
     }
 
@@ -191,7 +191,7 @@ internal class LevelPage(private val a: MainActivity) {
                 }, if (i == 0) 0 else 10, 0, FILL, 1f)
             }
         }, 10)
-        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); rows.forEachIndexed { i, (room, name, sub) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(name, sub, ink) { open(room) }) } }, 10)
+        page.put(card(ink) { pad(dp(18), dp(4), dp(18), dp(4)); rows.forEachIndexed { i, (room, name, sub) -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(name, sub, ink, rowTile(picFor(room))) { open(room) }) } }, 10)
     }
 
     fun room(name: String): Boolean {
@@ -211,7 +211,7 @@ internal class LevelPage(private val a: MainActivity) {
             pad(dp(18), dp(4), dp(12), dp(4))
             Stage.entries.forEachIndexed { i, x ->
                 if (i > 0) put(rule(ink), 0, FILL, dp(1))
-                put(item(x.label, about.getValue(x), ink, null, row { put(TickView(this@with, ink.accent, ink.edge, x == on, true, ink.onAccent).apply { isClickable = false; isFocusable = false }, 0, dp(44), dp(44)) }) { choice = x; draw(true) }.apply { isSelected = x == on })
+                put(item(x.label, about.getValue(x), ink, rowTile(listOf(Pic.RUG, Pic.ADHAN, Pic.BEADS, Pic.WORK)[x.ordinal]), row { put(TickView(this@with, ink.accent, ink.edge, x == on, true, ink.onAccent).apply { isClickable = false; isFocusable = false }, 0, dp(44), dp(44)) }) { choice = x; draw(true) }.apply { isSelected = x == on })
             }
         }, 18)
         page.put(android.view.View(this), 0, FILL, 0, 1f)
@@ -254,7 +254,7 @@ internal class LevelPage(private val a: MainActivity) {
     /** The quiet row under the day and the two pages, for whatever their level leaves out. */
     fun moreRow(top: Int = 22) {
         if (DayLevels.more(p.level, p.opened, p.unloadAt != 0L).isEmpty()) return
-        page.put(a.item("More in Zawiya", "What’s out of the way for now", ink) { a.open("more") }, top)
+        page.put(a.item("More in Zawiya", "What’s out of the way for now", ink, a.rowTile(picFor("more"))) { a.open("more") }, top)
     }
 
     private fun more(): Unit = with(a) {
@@ -263,7 +263,7 @@ internal class LevelPage(private val a: MainActivity) {
             section(stage.label)
             page.put(card(ink) {
                 pad(dp(18), dp(4), dp(18), dp(4))
-                list.forEachIndexed { i, f -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(f.name, Explains.of(f.id)?.what, ink) { turn(f.id, true) { add(f.id) } }) }
+                list.forEachIndexed { i, f -> if (i > 0) put(rule(ink), 0, FILL, dp(1)); put(item(f.name, Explains.of(f.id)?.what, ink, rowTile(featurePic(f.id))) { turn(f.id, true) { add(f.id) } }) }
             }, 10)
         }
     }

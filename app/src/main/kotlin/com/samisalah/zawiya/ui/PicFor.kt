@@ -80,6 +80,29 @@ fun picFor(id: String): Pic = when (id) {
     else -> Pic.ABOUT
 }
 
+/** The picture of a part of Zawiya in the list of what’s out of the way, where no two share one. */
+fun featurePic(id: String): Pic = when (id) {
+    "spelling" -> Pic.READ
+    "elsewhere" -> Pic.DOORWAY
+    "s-fajr2" -> Pic.MORNING
+    "s-dhuhr" -> Pic.TIMES
+    "s-maghrib2" -> Pic.EVENING
+    "s-isha2" -> Pic.MOON
+    "witr" -> Pic.ONESTAR
+    "duha" -> Pic.SUNHIGH
+    "night" -> Pic.PALM
+    "taraweeh" -> Pic.MATS
+    "fasting" -> Pic.MEAL
+    "nights" -> Pic.STARS
+    "unload" -> Pic.PASTE
+    "open-time" -> Pic.HOURGLASS
+    "nudges" -> Pic.BELL
+    "export" -> Pic.UPDATE
+    "khatmah" -> Pic.CALMOON
+    "widgets" -> Pic.APPS
+    else -> picFor(id)
+}
+
 fun picOf(tool: Apps.Tool): Pic = when (tool) { Apps.Tool.QURAN -> Pic.QURAN; Apps.Tool.MAPS -> Pic.PIN; Apps.Tool.CLOCK -> Pic.CLOCK; Apps.Tool.CALLS -> Pic.CALL; Apps.Tool.ADHKAR -> Pic.BEADS }
 
 /** How many cards go across in [wide] pixels, up to [most], without a word of a name or of the line under it being broken in two. */

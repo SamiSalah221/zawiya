@@ -161,7 +161,8 @@ fun Context.card(ink: Ink, f: LinearLayout.() -> Unit): LinearLayout = col(18) {
 fun Context.rule(ink: Ink): View = View(this).apply { setBackgroundColor(ink.line); layoutParams = LinearLayout.LayoutParams(FILL, dp(1)) }
 
 /** A row that goes somewhere. [end] sits on the right, a chevron when there's nothing else. */
-fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Night, icon: View? = null, end: View? = null, tap: (() -> Unit)? = null): View = row {
+fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Night, /** Its picture. Null only where a row is one of a list that has its picture on the row that opens it. */ icon: View?, end: View? = null, tap: (() -> Unit)? = null): View = ItemRow(this).apply {
+    pictured = icon != null
     minimumHeight = dp(64); pad(0, dp(9), 0, dp(9))
     if (icon != null) put(icon, 0, WRAP)
     put(col {
@@ -169,6 +170,12 @@ fun Context.item(title: CharSequence, sub: CharSequence? = null, ink: Ink = Nigh
     }, if (icon != null) 14 else 0, 0, WRAP, 1f)
     (end ?: if (tap != null) icon(com.samisalah.zawiya.R.drawable.ic_next, ink.soft, 20) else null)?.let { put(it, 10, WRAP, WRAP) }
     if (tap != null) { isClickable = true; isFocusable = true; background = press(ink.text); contentDescription = if (sub.isNullOrEmpty()) tr(title) else t("{0}. {1}", tr(title), tr(sub)); setOnClickListener { tap() } }
+}
+
+/** A row of settings, which says whether it came with a picture. */
+class ItemRow(c: Context) : LinearLayout(c) {
+    var pictured = false
+    init { orientation = HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
 }
 
 /** A touch shows as a faint wash of the color of the words. */
@@ -180,7 +187,7 @@ fun Context.icon(res: Int, tint: Int, size: Int = 24): View = android.widget.Ima
 }
 
 /** A setting that's on or off. */
-fun Context.switch(title: CharSequence, sub: CharSequence?, on: Boolean, ink: Ink = Night, icon: View? = null, set: (Boolean) -> Unit): View {
+fun Context.switch(title: CharSequence, sub: CharSequence?, on: Boolean, ink: Ink = Night, icon: View?, set: (Boolean) -> Unit): View {
     val s = SwitchView(this, on, ink)
     return (item(title, sub, ink, icon, s) { performSwitch(s, set) } as LinearLayout).apply {
         accessibilityDelegate = object : View.AccessibilityDelegate() {

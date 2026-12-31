@@ -28,7 +28,7 @@ internal class ClosesPage(private val a: MainActivity) {
         if (r == Closing.Said.NO) s.say("Turn strict mode off first, then make this easier.") else if (r == Closing.Said.NEXT) s.say("It starts with the next prayer.")
     }
 
-    private fun LinearLayout.pick(title: String, sub: String, on: Boolean, tap: () -> Unit) = put(a.item(title, sub, ink, null, a.row {
+    private fun LinearLayout.pick(pic: Pic, title: String, sub: String, on: Boolean, tap: () -> Unit) = put(a.item(title, sub, ink, a.rowTile(pic), a.row {
         put(TickView(a, ink.gold, ink.edge, on, true).apply { isClickable = false; isFocusable = false }, 0, a.dp(44), a.dp(44))
     }) { if (!on) tap() }.apply { isSelected = on })
 
@@ -39,9 +39,9 @@ internal class ClosesPage(private val a: MainActivity) {
         val p = App.prefs; val on = Closing.style
         head("How the phone closes", "When it’s time to pray. Calls and the emergency exit work in all of them.")
         box {
-            pick("Full", "It stays closed until you’ve prayed", on == Style.FULL) { set(Style.FULL) }; line()
-            pick("Gentle", "It closes when it’s time, and opens by itself after a while", on == Style.GENTLE) { set(Style.GENTLE) }; line()
-            pick("Only remind me", "It never closes for prayer. You get a notification", on == Style.REMIND) { set(Style.REMIND) }
+            pick(Pic.LOCK, "Full", "It stays closed until you’ve prayed", on == Style.FULL) { set(Style.FULL) }; line()
+            pick(Pic.TIMER, "Gentle", "It closes when it’s time, and opens by itself after a while", on == Style.GENTLE) { set(Style.GENTLE) }; line()
+            pick(Pic.ADHAN, "Only remind me", "It never closes for prayer. You get a notification", on == Style.REMIND) { set(Style.REMIND) }
         }
         if (p.strict && on != Style.FULL) page.put(small("Strict mode is on, so this can only get stricter.", ink), 10)
         else if (p.strict) page.put(small("Strict mode is on, so it stays full.", ink), 10)
@@ -56,8 +56,8 @@ internal class ClosesPage(private val a: MainActivity) {
             section("What you say when you’ve prayed", "And when GPS can’t tell that you’re at the masjid. You hold it for three seconds either way.")
             fun say(wallahi: Boolean) { p.wallahi = wallahi; GuardService.poke(); draw(true) }
             box {
-                pick(t("Wallahi, I have prayed {0}", "Asr"), "Swearing by Allah", p.wallahi) { say(true) }; line()
-                pick(t("I have prayed {0}", "Asr"), "Plain words", !p.wallahi) { say(false) }
+                pick(Pic.DUAS, t("Wallahi, I have prayed {0}", "Asr"), "Swearing by Allah", p.wallahi) { say(true) }; line()
+                pick(Pic.TICK, t("I have prayed {0}", "Asr"), "Plain words", !p.wallahi) { say(false) }
             }
             page.put(small("Scholars warn against swearing by Allah often, and the plain words are enough.", ink), 10)
         }

@@ -279,7 +279,7 @@ private class WeekStrip(c: Context, private val turn: (Int) -> Unit) : LinearLay
 
 /** A picture on its color, small. */
 fun Context.mini(pic: Pic, size: Int): View = FrameLayout(this).apply {
-    background = box(pic.color, 0, size * 3 / 10); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    tag = pic; background = box(pic.color, 0, size * 3 / 10); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     val w = dp(size) * 72 / 100
     addView(View(context).apply { background = context.getDrawable(pic.res); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, FrameLayout.LayoutParams(w, w * 7 / 10, Gravity.CENTER))
     minimumWidth = dp(size); minimumHeight = dp(size)

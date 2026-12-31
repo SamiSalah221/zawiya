@@ -54,13 +54,13 @@ internal fun Context.creamLink(s: CharSequence, tap: () -> Unit) = link(s, Night
  * A row that is a cream card: its picture on the start side, its name and how it stands. [end] is a mark or a link of its own.
  * [tag] is the page it opens, which the tests go by.
  */
-internal fun Context.picRow(pic: Pic, name: CharSequence, quiet: CharSequence = "", tag: String? = null, end: View? = null, tap: (() -> Unit)? = null): View = row {
-    this.tag = tag; background = rounded(Hours.CARD); clipToOutline = true; minimumHeight = dp(72); isBaselineAligned = false
+internal fun Context.picRow(pic: Pic, name: CharSequence, quiet: CharSequence = "", tag: String? = null, end: View? = null, /** Gold for the one that matters most. */ gold: Boolean = false, tap: (() -> Unit)? = null): View = row {
+    this.tag = tag; background = rounded(if (gold) Hours.GOLD else Hours.CARD); clipToOutline = true; minimumHeight = dp(72); isBaselineAligned = false
     put(PicTile(this@picRow, pic), 0, dp(if (big > 1.3f) 52 else 72), FILL)
     put(col {
         pad(0, dp(10), 0, dp(10))
         put(onCream(name, 16.5f))
-        if (quiet.isNotEmpty()) put(onCream(quiet, 14f, false), 2)
+        if (quiet.isNotEmpty()) put(onCream(quiet, 14f, false).apply { if (gold) setTextColor(Hours.CARD_WORDS) }, 2)
     }, 12, 0, WRAP, 1f)
     if (end != null) put(end, 8, WRAP, WRAP)
     pad(0, 0, dp(12), 0)
@@ -80,6 +80,16 @@ internal fun Context.backButton(tap: () -> Unit): View = row {
 
 /** The picture on a row of settings, smaller with large letters so the words keep their room. */
 internal fun Context.rowTile(pic: Pic): View = mini(pic, if (big > 1.3f) 32 else 44)
+
+/** An app’s own icon as its row’s picture. */
+internal fun Context.appTile(pack: String): View = runCatching { packageManager.getApplicationIcon(pack) }.getOrNull()?.let { d ->
+    val side = dp(if (big > 1.3f) 32 else 44)
+    // the row lets its picture take whatever size it asks for, so a box holds the icon to the others’ size
+    android.widget.FrameLayout(this).apply {
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        addView(android.widget.ImageView(context).apply { setImageDrawable(d); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }, android.widget.FrameLayout.LayoutParams(side, side))
+    }
+} ?: rowTile(Pic.APPS)
 
 /** The mark on a card for what’s done. */
 internal fun Context.doneBadge(size: Int = 26): View = row {

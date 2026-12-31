@@ -74,11 +74,11 @@ internal class SemesterPage(private val a: MainActivity) {
             if (r.once.isNotEmpty()) { section("Just once"); r.once.forEach(::card) }
             by[Semester.Fit.FINE]?.let { l ->
                 page.put(item(t("{0} with room for every prayer", if (l.all { it.course.work }) Reports.plural(l.size, "shift") else Reports.plural(l.size, "class")), if (unfolded) "Tap to fold them away" else "Tap to see them", ink, mini(Pic.TICK, 44)) { unfolded = !unfolded; draw(true) }, 24)
-                if (unfolded) l.forEach { j -> page.put(item(j.course.title, j.course.line, ink) { open(CLASS + j.course.id) }, 2) }
+                if (unfolded) l.forEach { j -> page.put(item(j.course.title, j.course.line, ink, rowTile(Pic.TERM)) { open(CLASS + j.course.id) }, 2) }
             }
             if (r.fridays && p.semesterJumuah) page.put(item("Add your Jumu’ah times", "Then Fridays are checked too", ink, mini(Pic.MASJID, 44)) { open("masjid") }, 14)
             page.put(button("Type a class in", ink, false, "Good for trying out a schedule before you sign up") { form(null) }, 24)
-            if (p.masajid.isNotEmpty()) page.put(switch("Check Jumu’ah", "Turn it off if you pray Dhuhr on Fridays", p.semesterJumuah) { p.semesterJumuah = it; draw(true) }, 14)
+            if (p.masajid.isNotEmpty()) page.put(switch("Check Jumu’ah", "Turn it off if you pray Dhuhr on Fridays", p.semesterJumuah, icon = rowTile(Pic.MINBAR)) { p.semesterJumuah = it; draw(true) }, 14)
             if (r.left > 0) page.put(link(t("{0} left out. Bring back", Reports.plural(r.left, "thing")), ink) { p.semesterOut = emptySet(); draw(true) }, 10, WRAP)
             if (r.missing > 0) page.put(small(t("There are {0} when the sun doesn’t rise or set where you are. Ask your masjid how they pray on those.", Reports.plural(r.missing, "day")), ink), 16)
             if (p.away) p.masajid.firstOrNull()?.let { page.put(small(t("You’re away from home, so this goes by {0}. If your phone is on another time zone, look again when you’re back.", it.name), ink), 16) }

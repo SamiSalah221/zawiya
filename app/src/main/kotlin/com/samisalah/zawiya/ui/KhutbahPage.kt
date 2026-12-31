@@ -46,7 +46,7 @@ internal class KhutbahPage(private val a: MainActivity) {
         head("What stayed with you", "One line from each khutbah. Midweek it comes back once, in your own words.")
         if (all.none { it.friday == f }) page.put(button(t("Write one for {0}", Say.long(f)), ink, all.isEmpty()) { write(f) }, 22)
         all.forEachIndexed { i, x -> page.put(picRow(Pic.MINBAR, x.text, if (x.friday.year == today.year) Say.long(x.friday) else Say.full(x.friday)) { write(x.friday) }, if (i == 0) 16 else 8) }
-        page.put(switch("Remind me midweek", "One quiet notification on Tuesday evening. Your words aren’t in it", p.khutbahTell) { on -> turn("khutbah", on) { p.khutbahTell = on; if (on) told(); Beat.schedule(this) } }, 20)
+        page.put(switch("Remind me midweek", "One quiet notification on Tuesday evening. Your words aren’t in it", p.khutbahTell, icon = rowTile(Pic.BELL)) { on -> turn("khutbah", on) { p.khutbahTell = on; if (on) told(); Beat.schedule(this) } }, 20)
         page.put(small(if (p.fridayOn) "It asks on your day after Jumu’ah, and never twice in a week." else "It isn’t asking now, because Friday extras are off under Add-ons.", ink), 10)
     }
 

@@ -94,9 +94,9 @@ internal class ZawiyaPage(private val a: MainActivity) {
         section("Everything comes around in"); page.put(pills(listOf(7, 15, 30, 60), every, { Reports.plural(it, "day") }) { p.setQuran("every", "$it"); draw(true) }, 10)
         section("Three kinds of revising", "How hifz schools do it. It’s a method, not a sunnah. The sunnah is to keep refreshing what you know.")
         val new = listOf(p.quran("hifz"), p.quran("amount")).filter { it.isNotEmpty() }.joinToString(t(", ")) { t(it) }
-        page.put(item("New, today", new.ifEmpty { "Set where you are" }, ink) { quran.edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 8)
-        page.put(item("Recent, every day", p.quran("revising").ifEmpty { "The last week of new lines, until they’re firm" }, ink) { quran.edit("Recent", "revising" to "What you repeat every day for now") }, 2)
-        page.put(item("Old, in turn", if (held == 0) "Mark a juz above to start" else Juz.label(rev), ink), 2)
+        page.put(item("New, today", new.ifEmpty { "Set where you are" }, ink, rowTile(Pic.PLUS)) { quran.edit("Memorizing", "hifz" to "Where you are, like 67:1", "amount" to "New each day, like 5 lines") }, 8)
+        page.put(item("Recent, every day", p.quran("revising").ifEmpty { "The last week of new lines, until they’re firm" }, ink, rowTile(Pic.CALENDAR)) { quran.edit("Recent", "revising" to "What you repeat every day for now") }, 2)
+        page.put(item("Old, in turn", if (held == 0) "Mark a juz above to start" else Juz.label(rev), ink, rowTile(Pic.BOOKS)), 2)
         page.put(col { saying(Texts.refresh, ink) }, 24)
     }
 
@@ -162,7 +162,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
             },
             "makeups" gives {
                 put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn(), icon = rowTile(picFor("makeups"))) { on -> flip("makeUps", on) })
-                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", Say.number(Engine.owed().values.sum())), ink, rowTile(picFor("makeups"))) { open("makeups") }.apply { tag = "makeups" })
+                if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", Say.number(Engine.owed().values.sum())), ink, rowTile(Pic.PLUS)) { open("makeups") }.apply { tag = "makeups" })
             },
             (listOf("duas", "khutbah", "dhikr").firstOrNull(p::shows) ?: "dhikr") gives { moments.worship(this) },
         )
