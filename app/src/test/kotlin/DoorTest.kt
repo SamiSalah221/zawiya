@@ -32,9 +32,12 @@ class DoorTest : Phone() {
 
     /** Every door, shut and open, with a picture of each. */
     private fun pictures(name: String, tall: Float = 1.4f) {
-        for (d in Door.entries) {
-            val a = door(d); shot(a, "door_${d.id}_$name", tall)
-            unfold(a, d); shot(a, "door_${d.id}_${name}_open", tall + .8f)
+        for ((app, s) in mapOf("com.instagram.android" to 2460, "com.google.android.youtube" to 1500, "com.whatsapp" to 1500, "com.android.chrome" to 600)) App.store.addUsed(App.now().let(Engine::date).toString(), app, s)
+        locking {
+            for (d in Door.entries) {
+                val a = door(d); shot(a, "door_${d.id}_$name", tall)
+                unfold(a, d); shot(a, "door_${d.id}_${name}_open", tall + .8f)
+            }
         }
     }
 
@@ -88,6 +91,11 @@ class DoorTest : Phone() {
         a.press("Times, adhan and"); a.press("Prayer times"); a.back(); settle(); assertTrue("still open", a.shows("What he recited"))
         a.back(); settle(); assertNull(a.door)
         a.goDoor(Door.PRAY); settle(); assertFalse("shut again from home", a.shows("What he recited"))
+    }
+
+    @Test fun theLineAtTheTopOfMyPhone() {
+        assertTrue("it says so when it can’t close", door(Door.PHONE).shows("The prayer lock is off"))
+        locking { assertTrue("and until when it’s open", door(Door.PHONE).shows("Open until 3:11 PM")) }
     }
 
     @Test fun everyFoldOpensAndShuts() {

@@ -40,7 +40,7 @@ internal class MyPhoneDoor(private val a: MainActivity) {
                 val today = Engine.date().toString(); val used = Reports.build(App.store.used(today), App.store.sessions(today), App.prefs.feeds).totalSecs
                 put(label("So far", 15f, Night.gold, MEDIUM))
                 put(label(if (used < 60) "Nothing yet." else t("{0} today", Reports.dur(used)), 27f, Night.text, BOLD), 1)
-                put(label("on your phone", 15.5f, Night.soft), 1)
+                if (used >= 60) put(label("on your phone", 15.5f, Night.soft), 1)
                 setOnClickListener { open("usage") }
             })
             put(col { rows.filter(::inView).forEach { row(it, first, true) } }, 16)

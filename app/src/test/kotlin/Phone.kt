@@ -32,6 +32,7 @@ import com.samisalah.zawiya.guard.Apps
 import com.samisalah.zawiya.guard.Calendars
 import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.Lock
 import com.samisalah.zawiya.guard.Updates
 import com.samisalah.zawiya.ui.AskActivity
@@ -84,6 +85,13 @@ abstract class Phone {
 
     protected fun at(s: String) { App.fixedNow = t(s); Engine.tripsChanged() }
     protected fun pray(k: String, how: String = "mosque") = App.store.putPrayer(k, Rec(if (how == "mosque") Plan.MASJID else Plan.HOME, doneAt = App.now(), how = how))
+    /** The lock switched on and running, as far as anything asking can tell. */
+    protected fun locking(f: () -> Unit) {
+        val me = GuardService::class.java.getDeclaredField("me").apply { isAccessible = true }
+        me.set(null, Robolectric.buildService(GuardService::class.java).get())
+        try { f() } finally { me.set(null, null) }
+    }
+
     protected fun settle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(450))
 
     protected fun save(v: View, name: String, tall: Float = 1f) {

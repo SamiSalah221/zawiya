@@ -186,7 +186,7 @@ internal class PrayDoor(private val a: MainActivity) {
                     "quran" -> line(x, R.drawable.ic_quran, "Quran", if (read < goal && !Engine.resting) t("{0} today", Reports.plural(goal - read, "page")) else "") { open(x) }
                     "learn" -> line(x, R.drawable.ic_quran, "Al-Fatihah and short surahs") { open(x) }
                     "revise" -> Engine.revise(today).let { r -> line(x, R.drawable.ic_again, "What you carry", if (r.isNotEmpty()) com.samisalah.zawiya.core.Juz.label(r) else "") { open(x) } }
-                    "library" -> line(x, R.drawable.ic_library, "Library") { open(x) }
+                    "library" -> line(x, R.drawable.ic_library, "Where each thing is from") { open(x) }
                     "khutbah" -> line(x, R.drawable.ic_pen, "What stayed with you") { open(x) }
                 }
             }

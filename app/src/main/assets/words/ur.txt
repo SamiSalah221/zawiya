@@ -10260,3 +10260,6 @@ Dark
 
 {0} sunnah
 {0} کی سنتیں
+
+Where each thing is from
+ہر چیز کہاں سے ہے

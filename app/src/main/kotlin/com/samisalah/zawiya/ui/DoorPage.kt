@@ -91,7 +91,12 @@ internal fun MainActivity.fold(door: Door, name: String, rows: LinearLayout.() -
             minimumHeight = dp(56); isClickable = true; isFocusable = true; background = press(); contentDescription = t(name); isSelected = open
             put(label(name, 16.5f, Night.text, MEDIUM), 0, 0, WRAP, 1f)
             put(icon(R.drawable.ic_down, Night.gold, 18).apply { if (open) rotation = 180f }, 10, dp(18), dp(18))
-            setOnClickListener { if (open) foldsOpen.remove(door) else foldsOpen.add(door); draw(true) }
+            setOnClickListener {
+                if (open) foldsOpen.remove(door) else foldsOpen.add(door)
+                draw(true)
+                // it stands at the foot of the screen, so what just opened would be out of sight below it
+                if (!open) scroll.post { page.getChildAt(page.childCount - 1)?.let { scroll.smoothScrollTo(0, it.top) } }
+            }
         })
         if (open) {
             rows()

@@ -5,10 +5,8 @@ import com.samisalah.zawiya.App
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertNotNull
 import com.samisalah.zawiya.core.Prophetic
-import org.robolectric.Robolectric
 import java.time.LocalDate
 import com.samisalah.zawiya.guard.Heart
-import com.samisalah.zawiya.guard.GuardService
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.AtMasjid
 import com.samisalah.zawiya.guard.AfterPrayer
@@ -146,13 +144,6 @@ class DayLevelTest : Phone() {
             val a = day(); shot(a, "level2_day"); assertTrue(a.shows("Your phone closes at")); assertTrue(a.shows("More in Zawiya"))
             assertTrue("the iqamah is on its row", a.shows("Iqamah"))
         }
-    }
-
-    /** The lock switched on and running, as far as anything asking can tell. */
-    private fun locking(f: () -> Unit) {
-        val me = GuardService::class.java.getDeclaredField("me").apply { isAccessible = true }
-        me.set(null, Robolectric.buildService(GuardService::class.java).get())
-        try { f() } finally { me.set(null, null) }
     }
 
     @Test fun theClosingLineOnlyWhenItWill() {

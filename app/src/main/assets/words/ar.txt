@@ -9311,3 +9311,6 @@ Dark
 
 {0} sunnah
 سنة {0}
+
+Where each thing is from
+مصدر كل شيء

@@ -38,7 +38,7 @@ class HeartTest : Phone() {
         a.press("Add to the list"); assertTrue("it needs a name", App.prefs.duas.isEmpty())
         a.fields().let { it[0].setText("Yusuf"); it[1].setText("his exam on Thursday") }; a.press("A week"); assertEquals("changing the day keeps what's written", "Yusuf", a.fields()[0].text.toString()); a.press("Add to the list")
         App.prefs.duas.single().let { assertEquals("Yusuf", it.name); assertEquals("his exam on Thursday", it.about); assertEquals(LocalDate.parse("2027-01-05"), it.until) }
-        assertTrue(a.shows("Yusuf is on your dua list")); a.press("Back"); a.press("Pray"); assertTrue("under the doors", a.shows("The dua list")); shot(a, "heart_doors", 1.4f)
+        assertTrue(a.shows("Yusuf is on your dua list")); a.press("Back"); a.press("Back"); a.press("Pray"); a.press("The tree"); assertTrue("behind Pray", a.shows("The dua list")); shot(a, "heart_doors", 1.4f)
         a.press("The dua list"); assertTrue(a.shows("until Jan 5")); a.press("Yusuf"); a.press("Take off the list"); assertTrue(App.prefs.duas.isEmpty()); a.press("Undo"); assertEquals(1, App.prefs.duas.size)
     }
 

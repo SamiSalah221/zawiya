@@ -10257,3 +10257,6 @@ Koyu
 
 {0} sunnah
 {0} sünneti
+
+Where each thing is from
+Her şeyin kaynağı

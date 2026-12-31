@@ -187,7 +187,8 @@ class MainActivity : Activity() {
 
     /** Behind the first screen the sky runs under the status bar and the floor under the gestures. */
     private fun paintBack() {
-        if (atDoor() && (App.prefs.placed || door == Door.PHONE)) { frame.background = doorBack(clearTop); return }
+        if (atDoor() && (App.prefs.placed || door == Door.PHONE)) { frame.background = doorBack(clearTop); page.setBackgroundColor(ink.bg); return }
+        page.background = null
         if (!atHome()) { frame.setBackgroundColor(ink.bg); return }
         val y = if (ink === Skin.DARK) Colors.YARD_NIGHT else Colors.YARD_DAY
         frame.background = LayerDrawable(arrayOf(ColorDrawable(y.floor), ColorDrawable(y.skyTop))).apply { setLayerGravity(1, Gravity.TOP or Gravity.FILL_HORIZONTAL); setLayerHeight(1, clearTop) }

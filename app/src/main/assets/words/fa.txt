@@ -10283,3 +10283,6 @@ There are five.
 
 {0} sunnah
 سنت {0}
+
+Where each thing is from
+هر چیز از کجاست
