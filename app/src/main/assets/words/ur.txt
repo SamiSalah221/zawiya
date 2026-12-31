@@ -10263,3 +10263,105 @@ Dark
 
 Where each thing is from
 ہر چیز کہاں سے ہے
+
+Dhikr and dua
+ذکر اور دعا
+
+Learning to pray
+نماز سیکھنا
+
+Times and masjid
+اوقات اور مسجد
+
+Your prayers
+آپ کی نمازیں
+
+Around prayer
+نماز کے آس پاس
+
+Your tasks
+آپ کے کام
+
+Calendars and school
+کیلنڈر اور پڑھائی
+
+Habits and places
+عادتیں اور جگہیں
+
+Sleep and looking back
+نیند اور دن پر نظر
+
+Reading and language
+پڑھنا اور زبان
+
+Looking after Zawiya
+زاویہ کی دیکھ بھال
+
+Every set, with where each is from
+ہر مجموعہ، اور ہر ایک کا حوالہ
+
+Closed until you’ve prayed, and how it opens
+نماز پڑھنے تک بند، اور کیسے کھلتا ہے
+
+Quiet while you’re there, and what to count
+وہاں رہنے تک خاموش، اور کیا گننا ہے
+
+The surahs from a prayer at the masjid
+مسجد کی ایک نماز کی سورتیں
+
+Extras you can turn on or leave off
+اضافی چیزیں جو آپ چاہیں تو چلائیں
+
+Library shelves
+کتب خانے کی الماریاں
+
+The Quran, surahs, hadith and what stayed with you
+قرآن، سورتیں، حدیث اور جو یاد رہ گیا
+
+Adhkar, dua and surahs for how you feel
+اذکار، دعا اور دل کے حال کے لیے سورتیں
+
+Everything on today, hour by hour
+آج کا سب کچھ، گھنٹہ بہ گھنٹہ
+
+Travel and sleep settings
+سفر اور نیند کی ترتیب
+
+Clear what looks finished or forgotten
+جو مکمل یا بھولا ہوا لگے اسے ہٹائیں
+
+Apps that open even while the phone is closed
+وہ ایپس جو فون بند ہونے پر بھی کھلتی ہیں
+
+Try them before you need them
+ضرورت سے پہلے آزما لیں
+
+What Zawiya still needs from your phone
+زاویہ کو آپ کے فون سے ابھی کیا چاہیے
+
+With the sun, light or dark
+سورج کے ساتھ، روشن یا اندھیرا
+
+Find or add anything
+کچھ بھی ڈھونڈیں یا شامل کریں
+
+Nothing by that name. Try another word.
+اس نام سے کچھ نہیں۔ کوئی اور لفظ آزمائیں۔
+
+{0} found
+{0} ملے
+
+Say it your way. Try
+اپنے انداز میں کہیں۔ آزمائیں
+
+See everything Zawiya does
+زاویہ کے سب کام دیکھیں
+
+{0} is off.
+{0} بند ہے۔
+
+{0} is on.
+{0} چالو ہے۔
+
+Everything Zawiya does
+زاویہ کے سب کام

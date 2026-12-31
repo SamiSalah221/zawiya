@@ -284,8 +284,11 @@ internal class LevelPage(private val a: MainActivity) {
         }
     }
 
+    /** Puts a part in view the way More in Zawiya does, and then [then] opens what they were after. */
+    fun bring(id: String, then: () -> Unit) = a.turn(id, true) { add(id, then) }
+
     /** Switches on what has a switch, and opens its page when there's more to set up there. */
-    private fun add(id: String): Unit = with(a) {
+    private fun add(id: String, then: (() -> Unit)? = null): Unit = with(a) {
         p.opened = p.opened + DayLevels.opens(id); p.explained = p.explained + id
         fun adhkar() { if (p.adhkar == "none") p.adhkar = "zawiya" }
         when (id) {
@@ -303,6 +306,7 @@ internal class LevelPage(private val a: MainActivity) {
             "dhikr" -> { Heart.moments(true, this); if (!has(Manifest.permission.POST_NOTIFICATIONS)) allow(3, Manifest.permission.POST_NOTIFICATIONS) }
         }
         Engine.timesChanged(); Engine.tripsChanged(); Beat.schedule(this); GuardService.poke()
+        if (then != null) { then(); return@with }
         val room = when (id) {
             "lockins" -> "lock-ins"; "atmasjid" -> "at-masjid"; "lookback" -> "back"; "export" -> "data"; "hifz", "khatmah" -> "quran"; "sleep", "open-time" -> "day"
             "closed", "strict", "stand", "lights", "makeups", "calendars", "semester", "ask", "habits", "quran", "hearts", "library", "khutbah", "adhkar", "dhikr", "duas", "nights", "learned", "qibla" -> id

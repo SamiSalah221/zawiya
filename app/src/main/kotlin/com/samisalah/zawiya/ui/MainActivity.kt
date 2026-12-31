@@ -104,6 +104,7 @@ class MainActivity : Activity() {
     private val dayDoor = DayDoor(this)
     private val phoneDoor = MyPhoneDoor(this)
     internal val levels = LevelPage(this)
+    private val search = FindPage(this)
 
     private val main = Handler(Looper.getMainLooper())
     private val clock = object : Runnable { override fun run() { each(); main.postDelayed(this, 1000L) } }
@@ -264,6 +265,11 @@ class MainActivity : Activity() {
         // a sheet left open over sunset keeps its colors until it closes, since its rows are filled in with whatever the page has
         if (!sheets.showing) inside = Skin.inside()
         paint()
+        // what was typed is forgotten once the search is gone, however it went
+        if ("find" !in rooms) search.forget()
+        // with the search already up only what it found is filled in again, so the box, the cursor and the keyboard stay as they are
+        else if (rooms.lastOrNull() == "find" && !setup.up && search.refresh()) { catchBack(); return }
+        else search.leave()
         page.removeAllViews(); each = {}; nowAt = null; page.pad(0, 0, 0, dp(36))
         if (setup.render()) { catchBack(); return }
         paint()  // setup may have just ended
@@ -274,6 +280,8 @@ class MainActivity : Activity() {
         // the whole day runs to the edges for its colors, and a door’s page has its wall
         if (room != null && room != "whole") page.pad(dp(22), dp(18), dp(22), dp(48))
         when {
+            room == "find" -> search.draw()
+            room == "everything" -> search.everything()
             room != null -> if (!levels.room(room) && !zawiya.room(room) && !apps.room(room) && !prayDoor.room(room) && !dayDoor.room(room) && !phoneDoor.room(room)) { rooms.clear(); draw(); return }
             behind != null -> {
                 page.pad(0, 0, 0, 0)

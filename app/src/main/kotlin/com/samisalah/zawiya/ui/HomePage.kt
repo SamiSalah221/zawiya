@@ -29,7 +29,6 @@ internal class HomePage(private val a: MainActivity) {
     /** When a circle was last tapped. It outlives the redraw the tap brings. */
     private var ticked = -AGAIN
     private val cards = FrontCards(a)
-    private val find = FindPage(a)
 
     /** What’s written on the sky. */
     private class Sky(val head: LinearLayout, val big: TextView, val quiet: TextView)
@@ -216,7 +215,7 @@ internal class HomePage(private val a: MainActivity) {
         background = a.box(Colors.FIND_BOX, 0, 28); minimumHeight = a.dp(56); pad(a.dp(22), a.dp(8), a.dp(22), a.dp(8))
         put(a.icon(R.drawable.ic_search, Colors.CARD_WORDS, 22), 0, a.dp(22), a.dp(22))
         put(a.label("Find or add", 17f, Colors.CARD_WORDS, MEDIUM), 12, 0, WRAP, 1f)
-        isClickable = true; isFocusable = true; contentDescription = t("Find or add"); setOnClickListener { find.open() }
+        isClickable = true; isFocusable = true; contentDescription = t("Find or add"); setOnClickListener { a.open("find") }
     }
 
     private fun order(all: List<View>) = all.zipWithNext().forEach { (before, after) -> after.accessibilityTraversalAfter = before.id; before.accessibilityTraversalBefore = after.id }

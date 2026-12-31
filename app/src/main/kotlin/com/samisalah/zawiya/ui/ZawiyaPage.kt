@@ -308,15 +308,15 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val guide = if (p.level != 1) arrayOf<Pair<String?, LinearLayout.() -> Unit>>("guide" gives { put(guideRow(this@with)) }) else emptyArray()
         if (guide.isNotEmpty() || listOf("sunnah", "friday", "ramadan", "wudu", "makeups", "duas", "khutbah", "dhikr").any(p::shows)) section("Worship")
         rows(14, *guide,
-            "sunnah" gives { put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { on -> turn("sunnah", on) { p.sunnahOn = on } }) },
-            "friday" gives { put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { on -> turn("friday", on) { p.fridayOn = on; draw(true) } }) },
-            "ramadan" gives { put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { on -> turn("ramadan", on) { p.ramadanOn = on; com.samisalah.zawiya.guard.Beat.schedule(this@with) } }) },
+            "sunnah" gives { put(switch("The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", p.sunnahOn) { on -> flip("sunnahOn", on) }) },
+            "friday" gives { put(switch("Friday extras", "Ghusl, al-Kahf and salawat", p.fridayOn) { on -> flip("fridayOn", on) }) },
+            "ramadan" gives { put(switch("Ramadan days", "Suhoor, iftar and Taraweeh, by the Hijri date", p.ramadanOn) { on -> flip("ramadanOn", on) }) },
             "wudu" gives {
-                put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { on -> turn("wudu", on) { p.wuduOn = on; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) } })
+                put(switch("Wudu check", "Asks now and then if you still have it", p.wuduOn) { on -> flip("wuduOn", on) })
                 if (p.wuduOn) put(col { put(small("Ask every", ink)); put(pills(listOf(60, 90, 120), p.wuduEveryMin, { if (it % 60 == 0) t("{0} h", it / 60) else t("{0} min", it) }) { p.wuduEveryMin = it; com.samisalah.zawiya.guard.Beat.schedule(this@with); draw(true) }, 6); pad(0, 0, 0, dp(14)) })
             },
             "makeups" gives {
-                put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { on -> turn("makeups", on) { p.makeUps = on; draw(true) } })
+                put(switch("Make ups", "Count down prayers you missed when you were younger", Engine.makeUpsOn()) { on -> flip("makeUps", on) })
                 if (Engine.makeUpsOn()) put(item("Open make ups", t("{0} left", whole.number(Engine.owed().values.sum())), ink) { open("makeups") })
             },
             (listOf("duas", "khutbah", "dhikr").firstOrNull(p::shows) ?: "dhikr") gives { moments.worship(this) },

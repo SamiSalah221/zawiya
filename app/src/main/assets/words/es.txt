@@ -10263,3 +10263,105 @@ Sunnah de {0}
 
 Where each thing is from
 De dónde viene cada cosa
+
+Dhikr and dua
+Dhikr y dua
+
+Learning to pray
+Aprender a rezar
+
+Times and masjid
+Horas y mezquita
+
+Your prayers
+Tus oraciones
+
+Around prayer
+Alrededor de la oración
+
+Your tasks
+Tus tareas
+
+Calendars and school
+Calendarios y estudios
+
+Habits and places
+Hábitos y lugares
+
+Sleep and looking back
+Sueño y repaso del día
+
+Reading and language
+Lectura e idioma
+
+Looking after Zawiya
+Cuidar Zawiya
+
+Every set, with where each is from
+Cada grupo, con el origen de cada uno
+
+Closed until you’ve prayed, and how it opens
+Cerrado hasta que hayas rezado, y cómo se abre
+
+Quiet while you’re there, and what to count
+En silencio mientras estás allí, y qué contar
+
+The surahs from a prayer at the masjid
+Las suras de una oración en la mezquita
+
+Extras you can turn on or leave off
+Extras que puedes activar o dejar
+
+Library shelves
+Estantes de la biblioteca
+
+The Quran, surahs, hadith and what stayed with you
+El Corán, suras, hadices y lo que se te quedó
+
+Adhkar, dua and surahs for how you feel
+Adhkar, dua y suras según cómo te sientes
+
+Everything on today, hour by hour
+Todo lo de hoy, hora por hora
+
+Travel and sleep settings
+Ajustes de viaje y sueño
+
+Clear what looks finished or forgotten
+Quita lo que parece terminado u olvidado
+
+Apps that open even while the phone is closed
+Apps que se abren aunque el teléfono esté cerrado
+
+Try them before you need them
+Pruébalos antes de necesitarlos
+
+What Zawiya still needs from your phone
+Lo que Zawiya todavía necesita de tu teléfono
+
+With the sun, light or dark
+Según el sol, claro u oscuro
+
+Find or add anything
+Busca o añade lo que sea
+
+Nothing by that name. Try another word.
+No hay nada con ese nombre. Prueba otra palabra.
+
+{0} found
+Resultados: {0}
+
+Say it your way. Try
+Dilo a tu manera. Prueba
+
+See everything Zawiya does
+Ver todo lo que hace Zawiya
+
+{0} is off.
+{0}: desactivado.
+
+{0} is on.
+{0}: activado.
+
+Everything Zawiya does
+Todo lo que hace Zawiya

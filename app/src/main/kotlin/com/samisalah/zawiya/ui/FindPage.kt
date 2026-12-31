@@ -1,10 +1,22 @@
 package com.samisalah.zawiya.ui
 
 import android.text.Editable
+import android.text.InputType
 import android.text.TextWatcher
+import android.view.View
+import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Door
+import com.samisalah.zawiya.core.Everything
 import com.samisalah.zawiya.core.Find
 import com.samisalah.zawiya.core.Hit
 import com.samisalah.zawiya.core.Lang
@@ -13,47 +25,266 @@ import com.samisalah.zawiya.core.Stage
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
 
-/** The box at the bottom of the first screen: type a few words, and tap what you meant. */
+/**
+ * The search, a page of its own, and the page of everything. What was typed lives here and nowhere else: it isn't saved with the
+ * screen, stored or logged, and it's forgotten when the search closes, since someone may type something private.
+ */
 internal class FindPage(private val a: MainActivity) {
-    private val s get() = a.sheets
+    private var typed = ""
+    private var cursor = 0
+    private var built: View? = null
+    private var box: EditText? = null
+    private var said: TextView? = null
+    private var found: LinearLayout? = null
+    /** The colors the page was built with. */
+    private var made: Ink? = null
+    /** What people type in their own language, read once for each time the page is opened. */
+    private var mine: Pair<Lang, Map<String, String>>? = null
 
-    /** What people type in their own language, beside the English. */
-    private fun words(): Map<String, String> = if (Words.lang == Lang.EN) emptyMap() else
-        runCatching { a.assets.open("find/${Words.lang.id}.txt").bufferedReader().use { Find.parse(it.readText()) } }.getOrDefault(emptyMap())
+    private val count = Runnable { tell() }
 
-    fun open() {
-        val mine = words(); val p = App.prefs
-        val shown = Levels.shown(Stage.of(p.level), p.opened)
-        s.show {
-            put(a.title("Find or add", Night, 22f), 18)
-            val field = a.field("", "Find or add"); put(field, 14)
-            val found = a.col(); put(found, 8)
-            fun fill(typed: String) {
-                found.removeAllViews()
-                Find.find(typed, shown, mine).take(8).forEachIndexed { i, hit ->
-                    if (i > 0) found.put(a.rule(Night), 0, FILL, a.dp(1))
-                    found.put(a.item(hit.name, if (hit.hidden) "Not in view at your level" else hit.about, Night) { go(hit) })
-                }
-                // tasks are offered to whoever has them
-                Find.asTask(typed)?.takeIf { p.shows("tasks") }?.let { line -> found.put(a.link(line, Night) { s.close(); a.tasks.edit(null, typed.trim()) }, 8) }
-            }
-            field.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(t: CharSequence?, start: Int, count: Int, after: Int) = Unit
-                override fun onTextChanged(t: CharSequence?, start: Int, before: Int, count: Int) = Unit
-                override fun afterTextChanged(e: Editable?) = fill(e?.toString().orEmpty())
+    private fun words(): Map<String, String> {
+        val l = Words.lang
+        mine?.let { if (it.first == l) return it.second }
+        val all = if (l == Lang.EN) emptyMap() else runCatching { a.assets.open("find/${l.id}.txt").bufferedReader().use { Find.parse(it.readText()) } }.getOrDefault(emptyMap())
+        mine = l to all
+        return all
+    }
+
+    private fun shown(): Set<String> = Levels.shown(Stage.of(App.prefs.level), App.prefs.opened)
+    private fun results(): List<Hit> = Find.find(typed, shown(), words()).take(MOST)
+
+    fun forget() {
+        if (box != null) leave()
+        typed = ""; cursor = 0; mine = null
+    }
+
+    /** Puts the keyboard down, on the way to another page. */
+    fun leave() {
+        val f = box ?: return
+        a.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(f.windowToken, 0)
+        f.removeCallbacks(count); box = null; built = null; found = null; said = null
+    }
+
+    /** Fills in the results again where the page is already up, in the colors it has. False when it has to be built. */
+    fun refresh(): Boolean {
+        if (built?.parent !== a.page || made !== Night) return false
+        fill()
+        return true
+    }
+
+    fun draw(): Unit = with(a) {
+        leave()
+        made = Night
+        val f = EditText(this).apply {
+            // no saved state, no autofill, and the keyboard is asked not to learn from it
+            isSaveEnabled = false; importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            setText(typed); setSelection(cursor.coerceIn(0, typed.length)); hint = tr("Find or add anything")
+            textSize = 17f; typeface = TEXT; isSingleLine = true; background = null; setPadding(0, dp(14), 0, dp(14))
+            setTextColor(ink.text); setHintTextColor(ink.soft); textCursorDrawable = textCursorDrawable?.mutate()?.apply { setTint(ink.accent) }
+            inputType = InputType.TYPE_CLASS_TEXT
+            imeOptions = EditorInfo.IME_ACTION_GO or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+            setOnEditorActionListener { _, _, key -> if (key == null || key.action == android.view.KeyEvent.ACTION_DOWN) enter(); true }
+        }
+        val head = row {
+            put(row {
+                gravity = android.view.Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = t("Back"); background = press(); setOnClickListener { back() }
+                put(icon(R.drawable.ic_back, ink.text, 24), 0, dp(24), dp(24))
+            }, 0, dp(48), dp(48))
+            put(row {
+                background = box(ink.panel, ink.line, 28); minimumHeight = dp(56); pad(dp(18), 0, dp(14), 0)
+                put(icon(R.drawable.ic_search, ink.soft, 20), 0, dp(20), dp(20))
+                put(f, 10, 0, WRAP, 1f)
+            }, 4, 0, WRAP, 1f)
+        }
+        page.put(head)
+        val status = label("", 14.5f, ink.soft, MEDIUM) { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE; visibility = View.GONE }
+        page.put(status, 14)
+        val list = col()
+        page.put(list, 4)
+        built = head; box = f; said = status; found = list
+        f.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(e: Editable?) { typed = e?.toString().orEmpty(); cursor = f.selectionEnd; fill() }
+        })
+        fill()
+        // coming back to what was found, the keyboard stays down so more of it shows
+        if (typed.isEmpty()) { f.requestFocus(); f.postDelayed({ if (box === f) getSystemService(InputMethodManager::class.java)?.showSoftInput(f, 0) }, 220) }
+    }
+
+    /** How many were found, a moment after the typing stops, so it's heard once and not for each letter. */
+    private fun tell() {
+        val line = said ?: return
+        val n = results().size
+        val now = if (typed.isBlank()) "" else if (n == 0) t("Nothing by that name. Try another word.") else t("{0} found", n)
+        line.visibility = if (now.isEmpty()) View.GONE else View.VISIBLE
+        if (line.text.toString() != now) line.text = now
+    }
+
+    private fun fill() {
+        val list = found ?: return
+        cursor = box?.selectionEnd ?: cursor
+        list.removeAllViews()
+        said?.let { it.removeCallbacks(count); it.postDelayed(count, 350L) }
+        if (typed.isBlank()) { said?.apply { text = ""; visibility = View.GONE }; empty(list); return }
+        val hits = results()
+        hits.forEachIndexed { i, h ->
+            if (i > 1) list.put(View(a).apply { setBackgroundColor(Night.line) }, 0, FILL, a.dp(1))
+            if (i == 0) best(list, h) else result(list, h)
+        }
+        // tasks are offered to whoever has them
+        Find.asTask(typed)?.takeIf { App.prefs.shows("tasks") }?.let { line -> list.put(a.link(line, Night) { task() }, 12) }
+    }
+
+    private fun empty(list: LinearLayout) = with(a) {
+        list.put(label("Say it your way. Try", 16f, ink.text, MEDIUM), 8)
+        val chips = Flow(this, dp(10))
+        for ((text, id) in Find.chips(Stage.of(App.prefs.level), shown(), words())) chips.addView(label(text, 16f, ink.text, MEDIUM) {
+            tag = "chip:$id"; minHeight = dp(48); gravity = android.view.Gravity.CENTER; pad(dp(20), dp(6), dp(20), dp(6))
+            background = box(if (ink === Skin.DARK) ink.panel else Colors.FIND_BOX, 0, 24); isClickable = true; isFocusable = true
+            setOnClickListener { box?.let { it.setText(text); it.setSelection(it.text.length) } }
+        })
+        list.put(chips, 14)
+        list.put(link("See everything Zawiya does", ink) { open("everything") }, 22, WRAP)
+    }
+
+    /** The name of a door, as it's written on the first screen. */
+    private fun name(d: Door) = when (d) { Door.PRAY -> "Pray"; Door.DAY -> "My day"; Door.PHONE -> "My phone" }
+
+    private fun line(h: Hit) = if (h.hidden) "Not in view at your level" else h.about
+
+    /** The switch a result carries. What the level leaves out has none: it's opened first, the way More in Zawiya does. */
+    private fun setting(h: Hit): String? = h.setting?.takeIf { !h.hidden && canSwitch(it) }
+
+    /** The best one, large, in the color of the tiles. */
+    private fun best(list: LinearLayout, h: Hit) = with(a) {
+        list.put(col {
+            background = box(yard().floor, 0, 24); clipToOutline = true
+            put(col {
+                tag = "find:${h.id}"; isClickable = true; isFocusable = true; background = press(Colors.ON_FLOOR); pad(dp(20), dp(16), dp(20), dp(16))
+                contentDescription = t("{0}. {1}", t(h.name), t("{0}. {1}", t(line(h)), t(name(h.door))))
+                put(label(name(h.door), 14f, 0xFFFFD98A.toInt(), MEDIUM))
+                put(label(h.name, 24f, Colors.ON_FLOOR, BOLD), 2)
+                put(label(line(h), 15f, Colors.TILE_SOFT), 4)
+                setOnClickListener { go(h) }
             })
-            // asking for focus alone leaves the keyboard down
-            field.requestFocus(); field.postDelayed({ a.getSystemService(InputMethodManager::class.java)?.showSoftInput(field, 0) }, 220)
+            setting(h)?.let { s ->
+                put(row {
+                    setBackgroundColor(ink.panel); pad(dp(20), dp(4), dp(14), dp(4)); minimumHeight = dp(56)
+                    put(label(if (isOn(s)) "On" else "Off", 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f)
+                    put(toggle(h, s), 10, dp(56), dp(48))
+                })
+            }
+        }, 8)
+    }
+
+    private fun result(list: LinearLayout, h: Hit) = with(a) {
+        list.put(row {
+            put(col {
+                tag = "find:${h.id}"; isClickable = true; isFocusable = true; background = press(); minimumHeight = dp(64); pad(0, dp(10), 0, dp(10))
+                contentDescription = t("{0}. {1}", t(h.name), t("{0}. {1}", t(line(h)), t(name(h.door))))
+                put(label(h.name, 17f, ink.text, MEDIUM))
+                put(label(line(h), 14f, ink.soft), 2)
+                put(label(name(h.door), 13.5f, ink.gold, MEDIUM), 3)
+                setOnClickListener { go(h) }
+            }, 0, 0, WRAP, 1f)
+            setting(h)?.let { put(toggle(h, it), 10, dp(56), dp(48)) }
+        })
+    }
+
+    private fun toggle(h: Hit, setting: String): View = FrameLayout(a).apply {
+        val on = isOn(setting); val knob = SwitchView(a, on, Night)
+        tag = "switch:${h.id}"; isClickable = true; isFocusable = true; contentDescription = t(h.name)
+        addView(knob, FrameLayout.LayoutParams(a.dp(56), a.dp(32), android.view.Gravity.CENTER))
+        accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(v: View, i: AccessibilityNodeInfo) { super.onInitializeAccessibilityNodeInfo(v, i); i.className = "android.widget.Switch"; i.isCheckable = true; i.isChecked = on }
+        }
+        setOnClickListener {
+            performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK)
+            a.flip(setting, !on) { more ->
+                a.draw(true)
+                a.sheets.say(more ?: t(if (on) "{0} is off." else "{0} is on.", t(h.name)), "Undo") { a.flip(setting, on) { a.draw(true) } }
+            }
         }
     }
 
-    /** Some things have no page of their own, and are a door instead. */
-    private fun go(hit: Hit) {
-        s.close()
-        when (hit.room) {
-            "today" -> { a.goDoor(Door.DAY); if (hit.id == "add") a.tasks.add() }
-            "phone" -> { a.goDoor(Door.PHONE); if (App.prefs.shows("report")) a.open("usage") }
-            else -> a.open(hit.room)
+    /** Opens what was tapped, so that back comes back here. */
+    private fun go(h: Hit) {
+        val to: () -> Unit = {
+            when (h.id) {
+                // these two are a sheet over the results, and not a page
+                "add" -> { leaveKeyboard(); a.tasks.add() }
+                "focus" -> { leaveKeyboard(); a.tasks.work() }
+                else -> a.open(h.room)
+            }
         }
+        // what the level leaves out is put in view first, exactly as More in Zawiya does it
+        val f = h.feature
+        if (h.hidden && f != null) { leaveKeyboard(); a.levels.bring(f, to) } else to()
+    }
+
+    private fun leaveKeyboard() { box?.let { a.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(it.windowToken, 0) } }
+
+    private fun task() { leaveKeyboard(); a.tasks.edit(null, typed.trim()) }
+
+    /** Enter opens the first one, or the task sheet when there is none. */
+    private fun enter() {
+        if (typed.isBlank()) return
+        val first = results().firstOrNull()
+        if (first != null) go(first) else if (App.prefs.shows("tasks")) task()
+    }
+
+    /** Every page and thing, under the three doors, in short groups. What the level leaves out is at the end. */
+    fun everything(): Unit = with(a) {
+        head("Everything Zawiya does")
+        val all = Find.all.associateBy { it.id }; val shown = shown()
+        fun LinearLayout.entry(h: Hit) {
+            put(col {
+                tag = "all:${h.id}"; isClickable = true; isFocusable = true; background = press(); minimumHeight = dp(56); pad(0, dp(8), 0, dp(8))
+                contentDescription = t("{0}. {1}", t(h.name), t(h.about))
+                put(label(h.name, 18f, ink.text, MEDIUM))
+                put(label(h.about, 14f, ink.soft), 1)
+                setOnClickListener { go(h.copy(hidden = Find.hidden(h, shown))) }
+            })
+        }
+        for (d in Door.entries) {
+            val groups = Everything.groups.filter { it.door == d }.map { g -> g.name to g.ids.map(all::getValue).filter { !Find.hidden(it, shown) } }.filter { it.second.isNotEmpty() }
+            if (groups.isEmpty()) continue
+            page.put(title(name(d), ink, 26f), 30)
+            for ((group, hits) in groups) { section(group, top = 18); page.put(col { hits.forEach { entry(it) } }, 4) }
+        }
+        val rest = Everything.groups.flatMap { g -> g.ids.map(all::getValue) }.filter { Find.hidden(it, shown) }
+        if (rest.isNotEmpty()) {
+            page.put(title("More, when you want it", ink, 22f), 34)
+            page.put(col { rest.forEach { entry(it) } }, 8)
+        }
+    }
+
+    private companion object { const val MOST = 6 }
+}
+
+/** Puts small things side by side, and onto the next line when there's no room, from the side a line starts on. */
+internal class Flow(c: android.content.Context, private val gap: Int) : ViewGroup(c) {
+    private fun place(wide: Int, put: (View, Int, Int) -> Unit): Int {
+        var x = 0; var y = 0; var tall = 0
+        for (i in 0 until childCount) {
+            val v = getChildAt(i)
+            if (x > 0 && x + v.measuredWidth > wide) { x = 0; y += tall + gap; tall = 0 }
+            put(v, x, y)
+            x += v.measuredWidth + gap; tall = maxOf(tall, v.measuredHeight)
+        }
+        return y + tall
+    }
+
+    override fun onMeasure(w: Int, h: Int) {
+        val wide = MeasureSpec.getSize(w)
+        for (i in 0 until childCount) getChildAt(i).measure(MeasureSpec.makeMeasureSpec(wide, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+        setMeasuredDimension(wide, place(wide) { _, _, _ -> })
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val wide = r - l
+        place(wide) { v, x, y -> val left = if (RTL) wide - x - v.measuredWidth else x; v.layout(left, y, left + v.measuredWidth, y + v.measuredHeight) }
     }
 }

@@ -75,6 +75,11 @@ class LookTest : Phone() {
         }
         assertTrue("only $opened pages opened", opened >= 25)
 
+        // the search, empty, with a switch among what it found and with nothing, and the page of everything
+        a.go(MainActivity.ZAWIYA); a.open("find"); settle(); page(a, look, "find", 1.2f)
+        for ((q, name) in listOf("wudu check" to "find_switch", "qqqq" to "find_nothing")) { (find(a.window.decorView) { it is android.widget.EditText } as android.widget.EditText).setText(q); settle(); page(a, look, name, 1.4f) }
+        a.open("everything"); settle(); page(a, look, "everything", 3.6f)
+
         // what slides up and pops up
         a.goDoor(Door.DAY); settle()
         a.press("Add"); page(a, look, "sheet_add", 1f); a.back(); settle()

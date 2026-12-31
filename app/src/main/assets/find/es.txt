@@ -34,15 +34,14 @@ habits hábitos rutina meta diario racha
 sleep dormir sueño alarma despertar noche horas
 lookback diario reflexionar escribir
 nights historial estadísticas progreso dos semanas
-closes bloqueo teléfono cerrar cuándo se cierra
-apps aplicaciones permitidas permitir emergencia mapas llamadas
+closes bloqueo teléfono cerrar cuándo se cierra salida de emergencia desbloquear ayuda atascado
+apps aplicaciones permitidas permitir mapas llamadas
 reels reels shorts instagram tiktok youtube deslizar adicción parar
 sites sitio web bloquear navegador
 gaze bajar la mirada porno adultos filtro
 ask preguntar antes de deslizar instagram whatsapp
 report tiempo de pantalla uso del teléfono horas informe
 strict modo estricto desinstalar desactivar
-exit salida de emergencia desbloquear ayuda atascado
 stand soporte alfombra teléfono nfc
 adhan adán llamada sonido volumen alto fuerte bajo silencio vibrar
 before recordatorio antes de iqama aviso
@@ -58,3 +57,41 @@ updates actualizar actualización versión nueva
 lights luces lámpara casa inteligente
 suggest sugerencia problema error contacto ayuda idea
 about acerca de privacidad quién hizo
+adhkar adhkar súplicas recuerdos
+atmasjid en la mezquita silencio contar llegar
+recited recitó imam recitación sura
+addons complementos extras opciones
+shelves estantes biblioteca libros
+tree árbol adhkar súplicas
+fountain fuente aprender ablución oración
+whole día completo horario
+yourday tu día ajustes viaje sueño
+clean limpiar viejo terminado borrar
+learned aprendió duración estimación
+closed cerrado bloqueado
+extras otras aplicaciones abren
+try probar prueba ensayo
+setup configurar permisos faltan
+look apariencia oscuro claro noche tema colores
+more más oculto
+# whole things people say, with commas between them
+closes.say mi teléfono no se abre, teléfono bloqueado, por qué está bloqueado mi teléfono, abrir mi teléfono, desbloquear mi teléfono, emergencia
+wudu.say ablución
+times.say cuándo es asr, a qué hora
+prayers.say perdí
+rest.say tengo la regla
+travel.say estoy de viaje
+guide.say cómo rezar
+reading.say letra muy pequeña
+language.say cambiar idioma
+reels.say parar instagram
+# what the empty box offers to try
+guide.chip cómo rezar
+wudu.chip wudu
+qibla.chip alquibla
+times.chip horas de oración
+language.chip idioma
+reading.chip letra más grande
+reels.chip dejar de deslizar
+rest.chip regla
+adhan.chip adhan más fuerte

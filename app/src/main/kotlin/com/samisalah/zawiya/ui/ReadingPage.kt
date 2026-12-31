@@ -19,7 +19,7 @@ internal class ReadingPage(private val a: MainActivity) {
         if (Say.meaning(y.en)) { section("Its meaning"); page.put(pills(steps, p.meaningStep, { Sizes.STEPS[it] }) { p.meaningStep = it; draw(true) }, 12) }
         if (Spell.can(Words.lang)) {
             section("How to say it")
-            page.put(switch("Show how to say it", "The Arabic written in your own letters, under it", p.spellOn, ink) { on -> turn("spelling", on) { p.spellOn = on; draw(true) } }, 4)
+            page.put(switch("Show how to say it", "The Arabic written in your own letters, under it", p.spellOn, ink) { on -> flip("spellOn", on) }, 4)
             if (p.spellOn) page.put(small("A doubled vowel, like aa, is held longer. ‘ and ’ are small catches in the throat.", ink), 4)
         }
         page.put(card(ink) {

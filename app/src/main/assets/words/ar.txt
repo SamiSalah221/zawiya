@@ -9314,3 +9314,105 @@ Dark
 
 Where each thing is from
 مصدر كل شيء
+
+Dhikr and dua
+الذكر والدعاء
+
+Learning to pray
+تعلّم الصلاة
+
+Times and masjid
+المواقيت والمسجد
+
+Your prayers
+صلواتك
+
+Around prayer
+حول الصلاة
+
+Your tasks
+مهامك
+
+Calendars and school
+التقويم والدراسة
+
+Habits and places
+العادات والأماكن
+
+Sleep and looking back
+النوم والمراجعة
+
+Reading and language
+القراءة واللغة
+
+Looking after Zawiya
+العناية بزاوية
+
+Every set, with where each is from
+كل مجموعة، ومصدر كل ذكر
+
+Closed until you’ve prayed, and how it opens
+يبقى مقفلاً حتى تصلّي، وكيف يُفتح
+
+Quiet while you’re there, and what to count
+هدوء وأنت هناك، وماذا تعدّ
+
+The surahs from a prayer at the masjid
+السور من صلاة في المسجد
+
+Extras you can turn on or leave off
+إضافات تشغّلها أو تتركها
+
+Library shelves
+رفوف المكتبة
+
+The Quran, surahs, hadith and what stayed with you
+القرآن والسور والحديث وما بقي معك
+
+Adhkar, dua and surahs for how you feel
+الأذكار والدعاء وسور لما تشعر به
+
+Everything on today, hour by hour
+كل ما في يومك، ساعة بساعة
+
+Travel and sleep settings
+إعدادات السفر والنوم
+
+Clear what looks finished or forgotten
+امسح ما انتهى أو نُسي
+
+Apps that open even while the phone is closed
+تطبيقات تفتح حتى والهاتف مقفل
+
+Try them before you need them
+جرّبها قبل أن تحتاجها
+
+What Zawiya still needs from your phone
+ما تزال زاوية تحتاجه من هاتفك
+
+With the sun, light or dark
+مع الشمس، أو فاتح أو داكن
+
+Find or add anything
+ابحث أو أضف أي شيء
+
+Nothing by that name. Try another word.
+لا شيء بهذا الاسم. جرّب كلمة أخرى.
+
+{0} found
+النتائج: {0}
+
+Say it your way. Try
+قلها بطريقتك. جرّب
+
+See everything Zawiya does
+شاهد كل ما تفعله زاوية
+
+{0} is off.
+تم إيقاف {0}.
+
+{0} is on.
+تم تشغيل {0}.
+
+Everything Zawiya does
+كل ما تفعله زاوية

@@ -10286,3 +10286,105 @@ There are five.
 
 Where each thing is from
 هر چیز از کجاست
+
+Dhikr and dua
+ذکر و دعا
+
+Learning to pray
+یادگیری نماز
+
+Times and masjid
+اوقات و مسجد
+
+Your prayers
+نمازهای شما
+
+Around prayer
+پیرامون نماز
+
+Your tasks
+کارهای شما
+
+Calendars and school
+تقویم و درس
+
+Habits and places
+عادت‌ها و جاها
+
+Sleep and looking back
+خواب و مرور روز
+
+Reading and language
+خواندن و زبان
+
+Looking after Zawiya
+رسیدگی به زاویه
+
+Every set, with where each is from
+هر مجموعه، با منبع هر کدام
+
+Closed until you’ve prayed, and how it opens
+تا نماز نخوانی بسته است، و چطور باز می‌شود
+
+Quiet while you’re there, and what to count
+بی‌صدا تا وقتی آنجایی، و چه بشماری
+
+The surahs from a prayer at the masjid
+سوره‌های یک نماز در مسجد
+
+Extras you can turn on or leave off
+افزونه‌هایی که می‌توانی روشن کنی یا نه
+
+Library shelves
+قفسه‌های کتابخانه
+
+The Quran, surahs, hadith and what stayed with you
+قرآن، سوره‌ها، حدیث و آنچه در یادت ماند
+
+Adhkar, dua and surahs for how you feel
+اذکار، دعا و سوره‌هایی برای حال دلت
+
+Everything on today, hour by hour
+همه چیز امروز، ساعت به ساعت
+
+Travel and sleep settings
+تنظیمات سفر و خواب
+
+Clear what looks finished or forgotten
+آنچه تمام یا فراموش شده را پاک کن
+
+Apps that open even while the phone is closed
+برنامه‌هایی که حتی با گوشی بسته باز می‌شوند
+
+Try them before you need them
+پیش از آنکه لازم شود امتحانشان کن
+
+What Zawiya still needs from your phone
+آنچه زاویه هنوز از گوشی تو لازم دارد
+
+With the sun, light or dark
+همراه خورشید، روشن یا تاریک
+
+Find or add anything
+هر چیزی را پیدا یا اضافه کن
+
+Nothing by that name. Try another word.
+چیزی با این نام نیست. واژهٔ دیگری بزن.
+
+{0} found
+{0} نتیجه
+
+Say it your way. Try
+به زبان خودت بگو. امتحان کن
+
+See everything Zawiya does
+همهٔ کارهای زاویه را ببین
+
+{0} is off.
+{0} خاموش است.
+
+{0} is on.
+{0} روشن است.
+
+Everything Zawiya does
+همهٔ کارهای زاویه

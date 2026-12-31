@@ -89,7 +89,7 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun ask(): Unit = with(a) {
         head("Apps it asks about", "Scrolling apps ask what you’re doing there. Texting apps ask who it’s with. Both close with the phone.")
-        page.put(switch("Ask what you’re doing", "When you open one of them", App.prefs.askOn) { App.prefs.askOn = it; GuardService.poke() }, 14)
+        page.put(switch("Ask what you’re doing", "When you open one of them", App.prefs.askOn) { flip("askOn", it) }, 14)
         val pm = Apps.Tool.entries.mapNotNull { Apps.mine(this, it) } + "com.android.settings"
         val all = packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0).map { it.activityInfo.packageName }.distinct().filter { it != packageName && it !in pm }.map { it to appName(this, it) }
         fun kind(x: String) = if (x in App.prefs.feeds) 0 else if (x in App.prefs.chats) 1 else 2
@@ -211,7 +211,7 @@ internal class AppsPage(private val a: MainActivity) {
 
     private fun closed(): Unit = with(a) {
         val p = App.prefs; head("What stays closed", "All day, not only at prayer.")
-        page.put(switch("Reels and Shorts", "Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work", p.reelsOff) { on -> turn("closed", on) { p.reelsOff = on; GuardService.poke() } }, 14)
+        page.put(switch("Reels and Shorts", "Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work", p.reelsOff) { on -> flip("reelsOff", on) }, 14)
         page.put(small("It goes by names inside those apps, so an update of theirs can break it.", ink), 2)
         section("Sites", "Closed in your browser, by the address bar.")
         p.sites.sorted().forEach { x -> page.put(item(x, null, ink, null, link("Remove", ink) { p.sites = p.sites - x; GuardService.poke(); draw(true) })) }

@@ -24,19 +24,15 @@ internal class MomentPage(private val a: MainActivity) {
         if (p.shows("duas")) { line(); box.put(duas.item(44)) }
         if (p.shows("khutbah") && (p.fridayOn || p.khutbahs.isNotEmpty())) { line(); box.put(item("What stayed with you", "One line from each khutbah, back again midweek", ink, DoorIcon(this, R.drawable.ic_pen, POINTS[5].second, INK, 44)) { open("khutbah") }) }
         if (!p.shows("dhikr")) return@with
-        line(); box.put(switch("Dhikr through the day", "One short dhikr at a time, without a sound. Never near a prayer or during a class", p.momentsOn) { on ->
-            turn("dhikr", on) {
-                Heart.moments(on, this); draw(true)
-                if (on && !has(Manifest.permission.POST_NOTIFICATIONS)) allow(3, Manifest.permission.POST_NOTIFICATIONS) else if (on && p.placed) sheets.say(first())
-            }
-        })
+        line(); box.put(switch("Dhikr through the day", "One short dhikr at a time, without a sound. Never near a prayer or during a class", p.momentsOn) { on -> flip("momentsOn", on) })
         if (p.momentsOn) box.put(col {
             put(small("One every", ink)); put(pills(Moments.EVERY, p.momentsEvery, { t("{0} h", it) }) { p.momentsEvery = it; Beat.schedule(this@with); draw(true) }, 6)
             put(link("See which ones", ink) { open("dhikr") }, 4, WRAP); pad(0, 0, 0, dp(8))
         })
     }
 
-    private fun first(): String = try { Heart.moment()?.let { t("The first one comes around {0}.", Engine.hm(it)) } ?: "The first one comes tomorrow." } catch (e: Exception) { "It’s on." }
+    /** What's said when they're turned on. */
+    fun first(): String = try { Heart.moment()?.let { t("The first one comes around {0}.", Engine.hm(it)) } ?: "The first one comes tomorrow." } catch (e: Exception) { "It’s on." }
 
     /** All of them, in the order they come around. */
     fun all(): Unit = with(a) {

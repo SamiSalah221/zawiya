@@ -37,7 +37,8 @@ fun doorsRules(main: File) {
     // whatever opens a page, a button, a notification or the stand, names one that has a door
     val opened = code.walk().filter { it.extension == "kt" }.flatMap { f -> Regex("""(?:\bopen\(|putExtra\("room", )"([a-z][a-z-]*)(?=["\s])""").findAll(f.readText()).map { it.groupValues[1] } }.toSet()
     n++; check(opened.size > 20) { "only found $opened" }
-    eq(opened.filter { Doors.of(it) == null }, emptyList<String>(), "opened from somewhere, behind no door")
+    // the search and its page of everything are behind no door: they lead to all three
+    eq(opened.filter { Doors.of(it) == null }.sorted(), listOf("everything", "find"), "opened from somewhere, behind no door")
 
     eq(listOf("adhkar morning", "guide wudu", "learn go", "dhikr salawat", "library sleep", "semester/class/a b", "semester/letter/x").map { Doors.of(it)?.id }, listOf("adhkar", "guide", "learn", "dhikr", "library", "semester", "semester"), "a room with a part follows its first word")
     eq(Doors.of("nowhere"), null, "no door for a page that isn't there")

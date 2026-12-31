@@ -101,6 +101,9 @@ internal class TaskSheets(private val a: MainActivity) {
 
     // ---- focus ----
 
+    /** Work on one thing, asked for by itself. */
+    fun work() = firstFocus { focus() }
+
     private fun firstFocus(go: () -> Unit) = a.turn("focus", true, App.prefs.focusUntil != 0L, go)
 
     private fun focus() {

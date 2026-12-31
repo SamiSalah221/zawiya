@@ -34,15 +34,14 @@ habits alışkanlık günlük hedef seri
 sleep uyku alarm uyanma gece saat
 lookback günlük muhasebe yazı düşünme
 nights geçmiş istatistik ilerleme iki hafta
-closes telefon kilit kilitleme ne zaman kapanır
-apps açık kalan uygulamalar izin ver acil harita arama
+closes telefon kilit kilitleme ne zaman kapanır acil çıkış kilidi aç yardım takıldım
+apps açık kalan uygulamalar izin ver harita arama
 reels reels shorts instagram tiktok youtube kaydırma bağımlılık durdur
 sites site engelle tarayıcı adres
 gaze gözü haramdan korumak yetişkin porno engel
 ask kaydırmadan önce sor instagram whatsapp
 report ekran süresi telefon kullanımı saat rapor
 strict sıkı mod kaldırma silme kapatma
-exit acil çıkış kilidi aç yardım takıldım
 stand seccade standı telefon tutucu nfc
 adhan ezan ses yüksek sesli kısık sessiz titreşim
 before kamet öncesi hatırlatma uyarı
@@ -58,3 +57,41 @@ updates güncelleme yeni sürüm
 lights ışıklar lamba akıllı ev
 suggest öneri sorun hata iletişim yardım
 about hakkında gizlilik kim yaptı
+adhkar zikirler ezkar tesbih
+atmasjid camide sessiz sayaç varınca
+recited imam ne okudu tilavet sure
+addons eklentiler ekstra özellikler
+shelves kitaplık raflar kitaplar
+tree ağaç zikir dua
+fountain çeşme abdest namaz öğren
+whole bütün gün program
+yourday günün yolculuk uyku ayarları
+clean temizle eski biten sil
+learned öğrendikleri süre tahmin
+closed kapalı kalanlar engelli
+extras açılabilen diğer uygulamalar
+try dene deneme test
+setup kurulum izinler eksik
+look görünüm karanlık aydınlık koyu gece renk
+more daha fazla gizli
+# whole things people say, with commas between them
+closes.say telefonum açılmıyor, telefon kilitlendi, telefonum neden kilitli, ne zaman kapanır, acil, acil durum
+wudu.say abdest
+times.say ne zaman, ikindi ne zaman, saat kaçta
+prayers.say kaçırdım
+rest.say adet oldum, adetliyim
+travel.say yolculuktayım, seferiyim
+guide.say namaz nasıl kılınır
+reading.say yazı çok küçük
+language.say dil değiştir
+reels.say instagramı durdur
+# what the empty box offers to try
+guide.chip namaz nasıl kılınır
+wudu.chip abdest
+qibla.chip kıble
+times.chip namaz vakitleri
+language.chip dil
+reading.chip yazı büyüt
+reels.chip kaydırmayı durdur
+rest.chip adet
+adhan.chip ezan sesi yüksek

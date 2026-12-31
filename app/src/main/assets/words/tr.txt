@@ -10260,3 +10260,105 @@ Koyu
 
 Where each thing is from
 Her şeyin kaynağı
+
+Dhikr and dua
+Zikir ve dua
+
+Learning to pray
+Namazı öğrenmek
+
+Times and masjid
+Vakitler ve cami
+
+Your prayers
+Namazların
+
+Around prayer
+Namazın çevresinde
+
+Your tasks
+Görevlerin
+
+Calendars and school
+Takvimler ve okul
+
+Habits and places
+Alışkanlıklar ve yerler
+
+Sleep and looking back
+Uyku ve geriye bakış
+
+Reading and language
+Okuma ve dil
+
+Looking after Zawiya
+Zawiya’nın bakımı
+
+Every set, with where each is from
+Her bölüm, her birinin kaynağıyla
+
+Closed until you’ve prayed, and how it opens
+Namazı kılana kadar kapalı, ve nasıl açılır
+
+Quiet while you’re there, and what to count
+Sen oradayken sessiz, ve neleri sayacağın
+
+The surahs from a prayer at the masjid
+Camideki bir namazdan sureler
+
+Extras you can turn on or leave off
+Açıp açmamak sana kalmış ekler
+
+Library shelves
+Kütüphane rafları
+
+The Quran, surahs, hadith and what stayed with you
+Kur’an, sureler, hadis ve aklında kalanlar
+
+Adhkar, dua and surahs for how you feel
+Zikirler, dua ve hissettiğine göre sureler
+
+Everything on today, hour by hour
+Bugün olan her şey, saat saat
+
+Travel and sleep settings
+Yolculuk ve uyku ayarları
+
+Clear what looks finished or forgotten
+Bitmiş ya da unutulmuş olanları temizle
+
+Apps that open even while the phone is closed
+Telefon kapalıyken de açılan uygulamalar
+
+Try them before you need them
+İhtiyacın olmadan önce dene
+
+What Zawiya still needs from your phone
+Zawiya’nın telefonundan hâlâ istedikleri
+
+With the sun, light or dark
+Güneşe göre, açık ya da koyu
+
+Find or add anything
+Bul ya da bir şey ekle
+
+Nothing by that name. Try another word.
+Bu adla bir şey yok. Başka bir kelime dene.
+
+{0} found
+{0} sonuç
+
+Say it your way. Try
+Kendi sözlerinle söyle. Dene
+
+See everything Zawiya does
+Zawiya’nın yaptığı her şeyi gör
+
+{0} is off.
+{0} kapalı.
+
+{0} is on.
+{0} açık.
+
+Everything Zawiya does
+Zawiya’nın yaptığı her şey
