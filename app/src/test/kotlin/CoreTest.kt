@@ -396,6 +396,7 @@ END:VCALENDAR""".replace("\n", "\r\n")
     findRules(File(args[0]).absoluteFile.parentFile.parentFile)
     frontRules()
     colorRules()
+    motionRules()
 
     println("$n checks passed")
 }

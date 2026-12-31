@@ -1,84 +1,145 @@
 package com.samisalah.zawiya.ui
 
+import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
+import android.os.SystemClock
+import android.view.Gravity
 import android.view.View
-import com.samisalah.zawiya.core.Pose
+import android.widget.FrameLayout
+import android.widget.ImageView
+import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Blob
+import com.samisalah.zawiya.core.Dot
+import com.samisalah.zawiya.core.Limb
+import com.samisalah.zawiya.core.Motion
+import com.samisalah.zawiya.core.Reel
+import com.samisalah.zawiya.core.Role
+import com.samisalah.zawiya.core.Shape
+import com.samisalah.zawiya.core.Tag
 import com.samisalah.zawiya.core.t
+import kotlin.math.hypot
 
-/** A person with no face, in one of the positions of the prayer. Blue marks what is washed. */
-internal class GuideFigure(c: Context, val pose: Pose, private val woman: Boolean, private val wet: String? = null) : View(c) {
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val path = Path()
+/**
+ * A step of wudu or of the prayer, shown as it's done. It plays twice and then rests on the moment that says the most, so nothing keeps
+ * moving in front of someone who is praying. The small button plays it again, or stops it, and once stopped it stays stopped: [reel] outlives
+ * this view. A phone with its animations off starts at rest.
+ */
+@SuppressLint("ViewConstructor")
+internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting: Boolean = false, private val reel: Reel = Reel()) : FrameLayout(c) {
+    val clip = Motion.of(step, woman, sitting)
+    private val film = Film(c)
+    private val again = c.icon(R.drawable.ic_stop, Skin.OLD.soft, 20) as ImageView
+    var playing = false; private set
+    private val one = clip.secs + PAUSE
+    private val all = one * (if (clip.secs > LONG) 1 else 2)
+    /** One moment to stay on, for a picture of it. */
+    var held: Float? = null; set(x) { field = x; playing = false; film.invalidate() }
 
     init {
-        contentDescription = t(when (pose) {
-            Pose.STILL -> "A person standing"; Pose.OPEN -> "A person raising both hands"; Pose.FOLD -> "A person standing with hands folded"
-            Pose.BOW -> "A person bowing"; Pose.DOWN -> "A person prostrating"; Pose.SIT -> "A person sitting"; Pose.SALAM -> "A person turning their head to give the salam"
-        })
+        contentDescription = t(clip.says)
+        film.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        addView(film, LayoutParams(FILL, FILL))
+        if (clip.moves) {
+            again.pad(c.dp(14), c.dp(14), c.dp(14), c.dp(14)); again.isClickable = true; again.isFocusable = true; again.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+            again.setOnClickListener { if (playing) stop() else play() }
+            addView(again, LayoutParams(c.dp(48), c.dp(48), Gravity.BOTTOM or Gravity.END))
+            face()
+        }
     }
 
-    /** Head, then back, legs and arms as lines of points, in a box 200 wide and 175 tall. */
-    private class Body(val head: FloatArray, val back: List<FloatArray>, val legs: List<FloatArray>, val arms: List<FloatArray>)
+    private fun face() { again.setImageResource(if (playing) R.drawable.ic_stop else R.drawable.ic_again); again.contentDescription = t(if (playing) "Stop the picture" else "Show it again") }
+    fun play() { if (!clip.moves) return; held = null; reel.done = false; reel.since = SystemClock.uptimeMillis(); go() }
+    fun stop() { reel.done = true; rest() }
+    private fun go() { playing = true; face(); film.invalidate() }
+    private fun rest() { playing = false; face(); film.invalidate() }
+    private fun gone() = (SystemClock.uptimeMillis() - reel.since) / 1000f
 
-    private fun l(vararg n: Int) = FloatArray(n.size) { n[it].toFloat() }
-
-    private fun body(): Body = when (pose) {
-        Pose.OPEN -> Body(l(100, 34), listOf(l(100, 60, 100, 112)), listOf(l(93, 112, 91, 160), l(107, 112, 109, 160)), listOf(l(86, 64, 68, 78, 72, 46), l(114, 64, 132, 78, 128, 46)))
-        Pose.FOLD -> Body(l(100, 34), listOf(l(100, 60, 100, 112)), listOf(l(93, 112, 91, 160), l(107, 112, 109, 160)), listOf(l(86, 64, 80, 88, 106, 90), l(114, 64, 120, 88, 94, 84)))
-        Pose.STILL -> Body(l(100, 34), listOf(l(100, 60, 100, 112)), listOf(l(93, 112, 91, 160), l(107, 112, 109, 160)), listOf(l(86, 64, 80, 90, 82, 112), l(114, 64, 120, 90, 118, 112)))
-        Pose.BOW -> Body(l(158, 92), listOf(l(84, 102, 136, 98)), listOf(l(80, 106, 82, 160)), listOf(l(130, 104, 90, 132)))
-        Pose.DOWN -> Body(l(146, 148), listOf(l(68, 122, 126, 140)), listOf(l(66, 124, 90, 157, 44, 158)), listOf(l(122, 142, 112, 152, 128, 161)))
-        Pose.SIT -> Body(l(88, 62), listOf(l(78, 142, 84, 90)), listOf(l(76, 148, 122, 154, 56, 160)), listOf(l(84, 96, 100, 122, 114, 146)))
-        Pose.SALAM -> Body(l(100, 62), listOf(l(100, 90, 100, 138)), listOf(l(72, 154, 128, 154)), listOf(l(86, 94, 78, 122, 88, 144), l(114, 94, 122, 122, 112, 144)))
+    override fun onVisibilityAggregated(visible: Boolean) {
+        super.onVisibilityAggregated(visible)
+        if (!clip.moves || held != null) return
+        when {
+            !visible -> if (playing) rest()
+            playing || reel.done || !ValueAnimator.areAnimatorsEnabled() -> {}
+            reel.since == 0L -> play()
+            gone() < all -> go()
+            else -> reel.done = true
+        }
     }
 
-    private val wetAt: List<FloatArray> get() = when (wet) {
-        "hands" -> listOf(l(82, 112, 11), l(118, 112, 11)); "mouth" -> listOf(l(100, 42, 9)); "face" -> listOf(l(100, 36, 15))
-        "arms" -> listOf(l(80, 90, 12), l(120, 90, 12), l(82, 112, 11), l(118, 112, 11)); "head" -> listOf(l(100, 24, 14)); "feet" -> listOf(l(91, 160, 12), l(109, 160, 12))
-        else -> emptyList()
+    private inner class Film(c: Context) : View(c) {
+        private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val path = Path()
+
+        override fun onDraw(g: Canvas) {
+            val k = minOf(width / Motion.W, height / Motion.H); if (k <= 0f) return
+            var at = held ?: clip.rest; var next = at; var over = 0f
+            if (playing) {
+                // a short stop at the end of each time, then it fades over to the start, or to where it rests, instead of jumping
+                val gone = gone()
+                if (gone >= all) post { if (playing) stop() }
+                else { val u = gone % one; at = minOf(u, clip.secs); over = 1 - (one - u) / FADE; next = if (gone + one >= all) clip.rest else 0f; postInvalidateOnAnimation() }
+            }
+            g.save(); g.translate((width - Motion.W * k) / 2, (height - Motion.H * k) / 2); g.scale(k, k)
+            // it keeps its own dark ground, whatever color the page has
+            path.rewind(); path.addRoundRect(0f, 0f, Motion.W, Motion.H, 16f, 16f, Path.Direction.CW)
+            p.style = Paint.Style.FILL; g.clipPath(path)
+            moment(g, at, k)
+            // the next moment comes up over this one as a whole, ground and all, so no seam shows through
+            if (over > 0f) { g.saveLayerAlpha(0f, 0f, Motion.W, Motion.H, (over.coerceAtMost(1f) * 255).toInt()); moment(g, next, k); g.restore() }
+            g.restore()
+        }
+
+        private fun moment(g: Canvas, at: Float, k: Float) { g.drawColor(GROUND); g.save(); g.translate(0f, -Motion.TOP); for (s in clip.at(at)) paint(g, s, k); g.restore() }
+
+        private fun paint(g: Canvas, s: Shape, k: Float) {
+            p.color = color(s.role); p.alpha = (s.alpha.coerceIn(0f, 1f) * 255).toInt()
+            when (s) {
+                is Dot -> { g.save(); g.translate(s.x, s.y); g.rotate(s.turn); g.drawOval(-s.rx, -s.ry, s.rx, s.ry, p); g.restore() }
+                is Limb -> { limb(s); g.drawPath(path, p) }
+                is Blob -> { blob(s.xy); g.drawPath(path, p) }
+                is Tag -> {
+                    p.typeface = BOLD; p.textAlign = Paint.Align.CENTER; p.textSize = (sp(13.5f) / k).coerceIn(14f, 30f)
+                    val m = p.fontMetrics; val word = t(s.word); val half = p.measureText(word) / 2
+                    // with large letters it moves in from the edge
+                    g.drawText(word, s.x.coerceIn(half + 4, maxOf(half + 4, Motion.W - half - 4)), minOf(s.y - (m.ascent + m.descent) / 2, Motion.H + Motion.TOP - 2 - m.descent), p)
+                }
+            }
+        }
+
+        /** Every piece runs the same way round, so where two of them overlap nothing is left out and nothing gets darker. */
+        private fun limb(s: Limb) {
+            path.rewind()
+            for (i in s.wide.indices) path.addCircle(s.xy[2 * i], s.xy[2 * i + 1], s.wide[i] / 2, Path.Direction.CCW)
+            for (i in 0 until s.wide.size - 1) {
+                val x1 = s.xy[2 * i]; val y1 = s.xy[2 * i + 1]; val x2 = s.xy[2 * i + 2]; val y2 = s.xy[2 * i + 3]; val d = hypot(x2 - x1, y2 - y1); if (d < .01f) continue
+                val nx = -(y2 - y1) / d; val ny = (x2 - x1) / d; val a = s.wide[i] / 2; val b = s.wide[i + 1] / 2
+                path.moveTo(x1 + nx * a, y1 + ny * a); path.lineTo(x2 + nx * b, y2 + ny * b); path.lineTo(x2 - nx * b, y2 - ny * b); path.lineTo(x1 - nx * a, y1 - ny * a); path.close()
+            }
+        }
+
+        private fun blob(q: FloatArray) {
+            val n = q.size / 2; fun x(i: Int) = q[2 * ((i + n) % n)]
+            fun y(i: Int) = q[2 * ((i + n) % n) + 1]
+            path.rewind(); path.moveTo(x(0), y(0))
+            for (i in 0 until n) path.cubicTo(x(i) + (x(i + 1) - x(i - 1)) / 6, y(i) + (y(i + 1) - y(i - 1)) / 6, x(i + 1) - (x(i + 2) - x(i)) / 6, y(i + 1) - (y(i + 2) - y(i)) / 6, x(i + 1), y(i + 1))
+            path.close()
+        }
+
+        private fun sp(v: Float) = v * resources.displayMetrics.scaledDensity
     }
 
-    override fun onDraw(g: Canvas) {
-        val k = minOf(width / 210f, height / 178f); if (k <= 0f) return
-        g.save(); g.translate((width - 200 * k) / 2f, (height - 176 * k) / 2f); g.scale(k, k)
-        val b = body(); val gold = Skin.OLD.gold
-        p.style = Paint.Style.FILL; p.color = gold; p.alpha = 90; g.drawOval(18f, 161f, 182f, 175f, p); p.alpha = 255
-        lines(g, b.legs, if (woman) 27f else 17f, if (woman) 0xFFE8EDFF.toInt() else 0xFFAEBBE6.toInt())
-        lines(g, b.back, 31f, 0xFFE8EDFF.toInt())
-        lines(g, b.arms, 16f, Skin.OLD.bg); lines(g, b.arms, 11f, WHITE)
-        val x = b.head[0]; val y = b.head[1]
-        p.style = Paint.Style.FILL
-        if (woman) {
-            g.save(); g.rotate(when (pose) { Pose.DOWN -> 100f; Pose.BOW -> 60f; else -> 0f }, x, y)
-            path.rewind(); path.moveTo(x - 19, y); path.arcTo(x - 19, y - 19, x + 19, y + 19, 180f, 180f, false)
-            path.rQuadTo(0f, 14f, if (pose == Pose.BOW) -2f else 5f, 26f); path.rQuadTo(-24f, 9f, -48f, 0f); path.rQuadTo(5f, -12f, 5f, -26f); path.close()
-            p.color = gold; g.drawPath(path, p); g.restore()
-            p.color = 0xFFD9A77F.toInt(); g.drawCircle(x, y, 12f, p)
-        } else {
-            p.color = 0xFFD9A77F.toInt(); g.drawCircle(x, y, 15f, p)
-            p.color = gold; g.drawArc(RectF(x - 15, y - 17, x + 15, y + 13), 180f, 180f, true, p)
-        }
-        if (pose == Pose.SALAM) {
-            p.style = Paint.Style.STROKE; p.strokeWidth = 4f; p.color = gold
-            path.rewind(); path.moveTo(124f, 48f); path.rQuadTo(18f, 12f, 8f, 30f); path.rLineTo(-7f, -7f); path.moveTo(132f, 78f); path.rLineTo(9f, -5f)
-            g.drawPath(path, p)
-        }
-        for (w in wetAt) {
-            p.style = Paint.Style.FILL; p.color = 0x997DD3FF.toInt(); g.drawCircle(w[0], w[1], w[2], p)
-            p.style = Paint.Style.STROKE; p.strokeWidth = 2f; p.color = WHITE; g.drawCircle(w[0], w[1], w[2], p)
-        }
-        g.restore()
-    }
-
-    private fun lines(g: Canvas, all: List<FloatArray>, wide: Float, color: Int) {
-        p.style = Paint.Style.STROKE; p.strokeWidth = wide; p.strokeCap = Paint.Cap.ROUND; p.strokeJoin = Paint.Join.ROUND; p.color = color
-        for (q in all) {
-            path.rewind(); path.moveTo(q[0], q[1]); var i = 2; while (i < q.size) { path.lineTo(q[i], q[i + 1]); i += 2 }
-            g.drawPath(path, p)
-        }
+    private companion object {
+        const val PAUSE = .7f; const val FADE = .22f
+        /** Longer than this plays once. */
+        const val LONG = 20f
+        const val GROUND = 0xFF262D5C.toInt()
+        fun color(r: Role): Int = when (r) {
+            Role.SKIN -> 0xFFD9A77F; Role.SKIN2 -> 0xFFC48F68; Role.CLOTH -> 0xFFE8EDFF; Role.CLOTH2 -> 0xFFA9B6E2; Role.COVER -> 0xFFFFD98A; Role.SCARF -> 0xFF6FC2B4; Role.HAIR -> 0xFF4A3428
+            Role.WATER -> 0xFF6CC6F5; Role.WET -> 0xFFB4E5FF; Role.MARK -> 0xFFFFD98A; Role.MAT -> 0xFF5661A8; Role.STONE -> 0xFF8E9BE0
+        }.toInt()
     }
 }
