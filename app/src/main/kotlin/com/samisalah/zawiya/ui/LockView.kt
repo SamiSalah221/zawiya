@@ -18,7 +18,6 @@ import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Say
 import com.samisalah.zawiya.core.Gate
 import com.samisalah.zawiya.core.Hour
-import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Plan
 import com.samisalah.zawiya.core.Reports
