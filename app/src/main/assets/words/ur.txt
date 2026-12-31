@@ -7588,9 +7588,6 @@ See through
 Like the phone
 فون جیسا
 
-Dark blue and gold, all day.
-گہرا نیلا اور سنہرا، سارا دن۔
-
 Your wallpaper shows behind it, dimmed so the times still read.
 پیچھے آپ کا وال پیپر نظر آتا ہے، ذرا مدھم تاکہ اوقات پڑھے جا سکیں۔
 
@@ -10377,3 +10374,22 @@ Everything Zawiya does
 
 # of app
 1 ایپ | # ایپس
+
+Zawiya looks different
+زاویہ کی شکل بدل گئی ہے
+
+Everything you had is still here, behind three doors: Pray, My day and My phone.
+آپ کے پاس جو کچھ تھا وہ سب یہیں ہے، تین دروازوں کے پیچھے: نماز، میرا دن اور میرا فون۔
+
+Looking for something? Type it into Find, the way you would say it.
+کچھ ڈھونڈ رہے ہیں؟ «ڈھونڈیں یا شامل کریں» میں ویسے ہی لکھیں جیسے آپ کہیں گے۔
+
+Got it
+سمجھ گیا
+
+They change with the sun, like Zawiya.
+یہ زاویہ کی طرح سورج کے ساتھ بدلتے ہیں۔
+
+Dark and gold, all day.
+گہرا اور سنہرا، سارا دن۔
+

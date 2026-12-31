@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.SizeF
 import android.widget.RemoteViews
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Glance
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Glances
@@ -30,7 +31,7 @@ class NextWidget : AppWidgetProvider() {
             return RemoteViews(c.packageName, if (f.flat) R.layout.next_widget_line else R.layout.next_widget).apply {
                 Widgets.root(this, c, size, look)
                 Widgets.text(this, R.id.w_name, g.line(f.short), f.now, look) { it.text }
-                setTextViewCompoundDrawablesRelative(R.id.w_name, if (g.now?.prayed == true) R.drawable.widget_star else 0, 0, 0, 0)
+                setTextViewCompoundDrawablesRelative(R.id.w_name, if (g.now?.prayed != true) 0 else if (look.first === Colors.WIDGET_LIGHT) R.drawable.widget_star_mid else R.drawable.widget_star, 0, 0, 0)
                 setContentDescription(R.id.w_name, g.line() + if (g.now?.prayed == true) ". " + t("Prayed") else "")
                 Widgets.count(this, R.id.w_count, g, f.count, if (f.named) g.lead() else null, look)
                 Widgets.text(this, R.id.w_left, g.left(), f.left, look) { it.soft }

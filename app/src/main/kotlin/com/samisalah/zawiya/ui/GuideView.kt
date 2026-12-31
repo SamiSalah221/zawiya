@@ -46,10 +46,11 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         fun open(room: String) {}
     }
 
-    private val ink = Skin.OLD
+    /** The closed phone’s colors, settled when the guide opens, so it never turns in the middle of a prayer. */
+    val ink: Ink = if (run.night ?: runCatching { Skin.dark() }.getOrDefault(false).also { run.night = it }) Skin.SHUT_NIGHT else Skin.SHUT_DAY
     private val upper = c.row { minimumHeight = c.dp(52); pad(c.dp(16), c.dp(4), c.dp(16), 0) }
     private val bar = c.row { pad(c.dp(20), 0, c.dp(20), 0) }
-    val pager = GuidePager(c)
+    val pager = GuidePager(c, ink)
     private val foot = c.col { pad(c.dp(16), c.dp(2), c.dp(16), c.dp(8)) }
     private var memory = Fade.Memory.read(App.prefs.guideFade)
     private val sleep = Runnable { keepScreenOn = false }
@@ -112,7 +113,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         if (!run.who && run.back()) draw() else leave()
     }
 
-    fun leave() { if (!host.keeps) count(); host.leave() }
+    fun leave() { if (!host.keeps) count(); run.night = null; host.leave() }
 
     private fun today() = Engine.date(App.now()).toEpochDay()
 
@@ -249,7 +250,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
 
     private fun art(m: Move): List<Bit> = listOf(Bit.Art {
         val woman = when (m.step) { "clothes-women" -> true; "clothes-men" -> false; else -> App.prefs.guideWho == "woman" }
-        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel())
+        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel(), ink = ink)
     })
 
     private fun saying(s: Said, amount: Int): List<List<Bit>> {

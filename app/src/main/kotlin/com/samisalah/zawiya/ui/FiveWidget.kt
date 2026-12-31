@@ -16,6 +16,8 @@ import android.view.View
 import android.widget.RemoteViews
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.R
+import com.samisalah.zawiya.core.Colors
+import com.samisalah.zawiya.core.Tone
 import com.samisalah.zawiya.core.Glance
 import com.samisalah.zawiya.core.t
 import com.samisalah.zawiya.guard.Engine
@@ -54,7 +56,9 @@ class FiveWidget : AppWidgetProvider() {
 
         /** One prayer. Tapping it opens Zawiya on it, where it can be marked or fixed. */
         private fun prayer(c: Context, g: Glance, l: Glance.Line, i: Int, f: Glance.Five, look: Pair<Tone, Tone>, point: Int) = RemoteViews(c.packageName, if (f.wide) R.layout.five_arch else R.layout.five_line).apply {
-            val on = l.state == Glance.State.NOW; val gone = l.state == Glance.State.PAST; val dp = c.resources.displayMetrics.density
+            // the one to pray is filled: the one on now until it’s prayed, then the next one, as behind Pray
+            val toPray = g.lines.any { it.state == Glance.State.NOW && !it.prayed }
+            val on = if (toPray) l.state == Glance.State.NOW && !l.prayed else l.slot.key == g.next.key; val gone = l.state == Glance.State.PAST; val dp = c.resources.displayMetrics.density
             setInt(R.id.five_one, "setBackgroundResource", if (f.wide && f.arch) R.drawable.widget_arch else if (f.wide || on) R.drawable.widget_tile else 0)
             Widgets.fill(this, R.id.five_one, look) { if (on) it.now else it.panel }
             if (f.wide) setViewPadding(R.id.five_one, (3 * dp).toInt(), if (f.arch) point else (4 * dp).toInt(), (3 * dp).toInt(), (4 * dp).toInt())
@@ -70,19 +74,16 @@ class FiveWidget : AppWidgetProvider() {
     }
 }
 
-/** One set of colors for a widget. */
-class Tone(val bg: Int, val panel: Int, val text: Int, val soft: Int, /** For what has passed. */ val quiet: Int, val gold: Int, val star: Int, val now: Int, val onNow: Int)
-
 /** What both widgets are made with. They're drawn by the launcher, in the phone's own letters, so everything is measured here first. */
 object Widgets {
-    private fun c(x: Long) = x.toInt()
-    private val NIGHT = Tone(Skin.OLD.bg, Skin.OLD.panel, WHITE, Skin.OLD.soft, c(0xFF98A3CF), Skin.OLD.gold, Skin.OLD.gold, Skin.OLD.gold, INK)
-    /** Dark enough that white still reads over a bright wallpaper. */
-    private val CLEAR = Tone(c(0xA60F1430), c(0x4D8E9BE0), WHITE, c(0xFFDDE3F7), c(0xFFC0C9E8), Skin.OLD.gold, Skin.OLD.gold, Skin.OLD.gold, INK)
-    private val DAY = Tone(Day.bg, WHITE, INK, Day.soft, Day.edge, Day.gold, c(0xFFB67A22), c(0xFFF2BC55), INK)
-
-    /** The colors by day and by night. They only differ when it follows the phone. */
-    fun look(): Pair<Tone, Tone> = when (App.prefs.widgetLook) { "clear" -> CLEAR to CLEAR; "phone" -> DAY to NIGHT; else -> NIGHT to NIGHT }
+    /**
+     * The colors by day and by night. They only differ when it follows the phone. With the sun, which it is until someone picks another,
+     * goes by the same rule as the app, and a widget is drawn again at sunrise and at every adhan.
+     */
+    fun look(): Pair<Tone, Tone> = when (App.prefs.widgetLook) {
+        "clear" -> Colors.WIDGET_CLEAR to Colors.WIDGET_CLEAR; "phone" -> Colors.WIDGET_LIGHT to Colors.WIDGET_DARK; "night" -> Colors.WIDGET_DARK to Colors.WIDGET_DARK
+        else -> (if (Skin.dark()) Colors.WIDGET_DARK else Colors.WIDGET_LIGHT).let { it to it }
+    }
 
     /** One view for each size. They're kept under a slightly smaller name, because a launcher can give a little less than it said. */
     fun sized(sizes: List<SizeF>, f: (SizeF) -> RemoteViews): RemoteViews = RemoteViews(sizes.distinct().take(16).associate { SizeF(it.width * .92f, it.height * .92f) to f(it) })

@@ -27,6 +27,26 @@ fun motionRules() {
     // everything in every prayer has a picture of its own, not the plain one kept for what has none
     for (p in Prayer.entries) for (m in Guide.wudu() + Guide.prayer(p)) if (m.step != "bismillah") eq(Motion.of(m.step).says == "A person standing", m.step == "after-wudu", "${m.step} has a picture")
 
+    // the arch behind the person leaves them whole all through the prayer, and leaves every word in on every picture.
+    // The close ups of wudu run out of the frame already, and the arch crops those the same way
+    for (id in steps) for (woman in listOf(false, true)) for (sitting in listOf(false, true)) {
+        val c = Motion.of(id, woman, sitting); val whole = id.startsWith("p-") || id == "after-wudu"; var t = 0f
+        fun out(x: Float, y: Float) = (y - Motion.TOP).let { v -> x in 0f..Motion.W && v in 0f..Motion.H && !Arch.inside(x, v + 1) }
+        while (t <= c.secs) {
+            for (s in c.at(t)) if (s.alpha > .05f) {
+                val cut = when (s) {
+                    is Limb -> whole && s.wide.indices.any { i -> val h = s.wide[i] / 2; val x = s.xy[2 * i]; val y = s.xy[2 * i + 1]; out(x - h, y) || out(x + h, y) || out(x, y - h) }
+                    is Blob -> whole && (0 until s.xy.size / 2).any { i -> out(s.xy[2 * i], s.xy[2 * i + 1]) }
+                    is Dot -> whole && (out(s.x - s.rx, s.y) || out(s.x + s.rx, s.y) || out(s.x, s.y - s.ry))
+                    // about the width of the two words at their usual size
+                    is Tag -> s.x.coerceIn(24f, Motion.W - 24).let { x -> out(x - 20, s.y - 7) || out(x + 20, s.y - 7) }
+                }
+                n++; if (cut) error("$id at $t goes outside the arch: ${s.role}")
+            }
+            t += 1f / 20
+        }
+    }
+
     // raising: "to shoulder height", which is at 48
     for (y in listOf(Motion.RAISED.ry, Motion.RAISED.ly)) eq(abs(y - 48f) < 14f, true, "the hands are level with the shoulders")
     // folding: "your right hand over your left hand or forearm". The right arm is painted last, so it lies on top

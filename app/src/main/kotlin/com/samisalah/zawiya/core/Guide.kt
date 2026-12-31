@@ -110,6 +110,8 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
     var ask: String? = null
     /** It has been written down how this go went, so it isn't counted twice. */
     var counted = false
+    /** The colors it opened in, so a redraw in the middle of a prayer doesn’t turn them. Null until it opens. */
+    var night: Boolean? = null
     val seen = LinkedHashSet<String>()
     val helped = LinkedHashSet<String>()
     private val opened = HashSet<Int>()

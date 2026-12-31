@@ -7005,9 +7005,6 @@ See through
 Like the phone
 مثل الهاتف
 
-Dark blue and gold, all day.
-أزرق داكن وذهبي، طوال اليوم.
-
 Your wallpaper shows behind it, dimmed so the times still read.
 تظهر خلفية شاشتك من ورائه، مخففة لتبقى الأوقات مقروءة.
 
@@ -9428,3 +9425,22 @@ Everything Zawiya does
 
 # of app
 تطبيق واحد | تطبيقان | # تطبيقات | # تطبيقًا
+
+Zawiya looks different
+شكل زاوية تغيّر
+
+Everything you had is still here, behind three doors: Pray, My day and My phone.
+كل ما كان عندك ما زال هنا، خلف ثلاثة أبواب: الصلاة، ويومي، وهاتفي.
+
+Looking for something? Type it into Find, the way you would say it.
+تبحث عن شيء؟ اكتبه في «ابحث أو أضف» كما تقوله.
+
+Got it
+فهمت
+
+They change with the sun, like Zawiya.
+يتغيران مع الشمس، مثل زاوية.
+
+Dark and gold, all day.
+داكن وذهبي، طوال اليوم.
+

@@ -10,6 +10,9 @@ class Palette(val bg: Int, val panel: Int, val text: Int, val soft: Int, val lin
 class Shut(val wall: Int, val trim: Int, val jamb: Int, val onWall: Int, val floor: Int, val tile: Int, val words: Int, val soft: Int, val line: Int, val edge: Int,
     val warm: Int, val onWarm: Int, val warn: Int)
 
+/** One set of colors for a widget. [now] fills the prayer to look at, with [onNow] on it. */
+class Tone(val bg: Int, val panel: Int, val text: Int, val soft: Int, /** For what has passed. */ val quiet: Int, val gold: Int, val star: Int, val now: Int, val onNow: Int)
+
 /** The colors of the courtyard on the first screen. */
 class Yard(val skyTop: Int, val skyLow: Int, val words: Int, val soft: Int, val dome: Int, val domeShade: Int, val wall: Int, val trim: Int,
     val shade: Int, val floor: Int, val edge: Int, val jamb: Int, val past: Int, val path: Int, val orb: Int, val glow: Int,
@@ -39,6 +42,21 @@ object Colors {
     /** The card in front and the box under it, the same by day and by night, and the words on the floor around them. */
     const val CARD = 0xFFFFF1DF.toInt(); const val CARD_WORDS = 0xFF2A1430.toInt(); const val CARD_SOFT = 0xFF5A2F3C.toInt()
     const val CARD_ROSE = 0xFF8A2F1D.toInt(); const val FIND_BOX = 0xFFF9E0CB.toInt(); const val ON_FLOOR = 0xFFFFFFFF.toInt()
+
+    // the widgets: the cream page by day, the dark one by night, and see through over the wallpaper
+    val WIDGET_LIGHT = Tone(LIGHT.bg, LIGHT.panel, LIGHT.text, LIGHT.soft, 0xFF75606F.toInt(), LIGHT.gold, LIGHT.gold, 0xFFF3C985.toInt(), LIGHT.text)
+    val WIDGET_DARK = Tone(DARK.bg, DARK.panel, DARK.text, DARK.soft, 0xFFAD9FBA.toInt(), DARK.gold, DARK.gold, DARK.accent, DARK.onAccent)
+    /** Dark enough that the words still read over a white wallpaper. */
+    val WIDGET_CLEAR = Tone(0xCC211A38.toInt(), 0x1F9C8BB5, DARK.text, 0xFFEBE0EE.toInt(), 0xFFD6C8DC.toInt(), DARK.gold, DARK.gold, DARK.accent, DARK.onAccent)
+
+    // the person in the guide’s pictures. The ground behind them is the tile color of the closed phone
+    /** Hair stays dark against the face and the rug under the feet, so both get a light edge to stand out from the ground. */
+    fun figureEdge(r: Role): Int? = if (r == Role.HAIR || r == Role.MAT) 0xFFD9A77F.toInt() else null
+    fun figure(r: Role): Int = when (r) {
+        Role.SKIN -> 0xFFD9A77F; Role.SKIN2 -> 0xFFC48F68; Role.CLOTH -> 0xFFE8EDFF; Role.CLOTH2 -> 0xFFA9B6E2; Role.COVER -> 0xFFFFD98A; Role.SCARF -> 0xFF6FC2B4; Role.HAIR -> 0xFF4A3428
+        // the rug is dark, so feet and hands stand out on it, and it gets the same edge as hair
+        Role.WATER -> 0xFF6CC6F5; Role.WET -> 0xFFB4E5FF; Role.MARK -> 0xFFFFD98A; Role.MAT -> 0xFF3B2440; Role.STONE -> 0xFF8E9BE0
+    }.toInt()
 
     /** The second line on a tile behind a door. The tiles are the floor’s color. */
     const val TILE_SOFT = 0xFFD7EEF0.toInt()

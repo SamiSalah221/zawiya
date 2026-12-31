@@ -195,7 +195,7 @@ internal class SemesterPage(private val a: MainActivity) {
 
     // ---- typing one in, and picking dates ----
 
-    private fun day(d: LocalDate, set: (LocalDate) -> Unit) = DatePickerDialog(a, { _, y, m, n -> set(LocalDate.of(y, m + 1, n)) }, d.year, d.monthValue - 1, d.dayOfMonth).show()
+    private fun day(d: LocalDate, set: (LocalDate) -> Unit) = DatePickerDialog(a, picker(), { _, y, m, n -> set(LocalDate.of(y, m + 1, n)) }, d.year, d.monthValue - 1, d.dayOfMonth).show()
     private fun LinearLayout.pair(l: View, r: View) = put(a.row { put(l, 0, 0, WRAP, 1f); put(r, 10, 0, WRAP, 1f) }, 8)
 
     private fun form(old: Semester.Typed?) {
@@ -211,7 +211,7 @@ internal class SemesterPage(private val a: MainActivity) {
                     gravity = Gravity.CENTER; minHeight = a.dp(48); isClickable = true; isFocusable = true; isSelected = d in x.days; contentDescription = Say.weekday(DayOfWeek.of(d))
                     background = a.box(if (d in x.days) ink.accent else 0, if (d in x.days) 0 else mix(ink.bg, ink.edge, .6f), 24); setOnClickListener { x = x.copy(days = if (d in x.days) x.days - d else x.days + d); fill() }
                 }, if (d == 1) 0 else 6, 0, WRAP, 1f) }, 14)
-                fun time(m: Int, sub: String, set: (Int) -> Unit) = a.button(Say.clock(Semester.minute(m)), ink, false, sub) { TimePickerDialog(a, { _, h, n -> set(h * 60 + n); fill() }, m / 60, m % 60, Words.h24 ?: Words.lang.h24).show() }
+                fun time(m: Int, sub: String, set: (Int) -> Unit) = a.button(Say.clock(Semester.minute(m)), ink, false, sub) { TimePickerDialog(a, picker(), { _, h, n -> set(h * 60 + n); fill() }, m / 60, m % 60, Words.h24 ?: Words.lang.h24).show() }
                 // moving the start keeps the length
                 pair(time(x.start, "Starts") { m -> x = x.copy(start = m, end = Math.floorMod(m + Math.floorMod(x.end - x.start, 1440), 1440)) }, time(x.end, "Ends") { x = x.copy(end = it) })
                 if (x.end <= x.start) put(a.small("It ends the next day.", ink), 6)

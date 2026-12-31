@@ -85,8 +85,8 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
         hush()
         val v = a.row {
             // the two colors of the page turned around, so it stands out from either one
-            val old = Night === Skin.OLD; val under = if (old) WHITE else Night.text; val words = if (old) INK else Night.bg
-            val go = if (old) 0xFF1F5F8C.toInt() else if (Night === Skin.LIGHT) Skin.DARK.accent else Skin.LIGHT.accent
+            val under = Night.text; val words = Night.bg
+            val go = if (Night === Skin.LIGHT) Skin.DARK.accent else Skin.LIGHT.accent
             background = a.box(under, 0, 18); pad(a.dp(18), a.dp(10), a.dp(10), a.dp(10)); minimumHeight = a.dp(54); elevation = a.dp(6).toFloat()
             put(a.label(text, 15f, words, MEDIUM), 0, 0, WRAP, 1f)
             if (act != null) put(a.label(act, 15f, go, BOLD) { gravity = Gravity.CENTER; minHeight = a.dp(48); pad(a.dp(12), 0, a.dp(10), 0); isClickable = true; isFocusable = true; setOnClickListener { hush(); f?.invoke() } }, 6, WRAP)

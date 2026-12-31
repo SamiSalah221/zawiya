@@ -2,7 +2,7 @@
 <!-- What the widget picker shows on Android 13 and 14. Newer ones get a real one, see Glances. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@drawable/widget_bg" android:backgroundTint="#1B2145" android:gravity="center_vertical" android:orientation="vertical" android:paddingStart="12dp" android:paddingEnd="12dp">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="Asr, until 5:58 PM" android:textColor="#FFFFFF" android:textSize="16dp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="Maghrib in 1:43:00" android:textColor="#FFD98A" android:textSize="20dp" android:textStyle="bold" />
+    android:background="@drawable/widget_bg" android:backgroundTint="#FFF1DF" android:gravity="center_vertical" android:orientation="vertical" android:paddingStart="12dp" android:paddingEnd="12dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="Asr, until 5:58 PM" android:textColor="#2A1430" android:textSize="16dp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="Maghrib in 1:43:00" android:textColor="#8A2F1D" android:textSize="20dp" android:textStyle="bold" />
 </LinearLayout>

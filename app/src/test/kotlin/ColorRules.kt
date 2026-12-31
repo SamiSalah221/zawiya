@@ -1,5 +1,6 @@
 import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Palette
+import com.samisalah.zawiya.core.Role
 
 /** Every pair of words and background, measured. And when the dark look is on. */
 fun colorRules() {
@@ -37,6 +38,21 @@ fun colorRules() {
         read(s.onWarm, Colors.over((s.floor and 0x00FFFFFF) or 0x59000000, s.warm), "closed by $look, words on a button half held")
         n++; check(Colors.contrast(s.warm, s.floor) >= 3.0) { "closed by $look, the main button on the floor" }
         read(s.onWall, s.wall, "closed by $look, words on the wall")
+    }
+
+    // the widgets. See through is read over a white wallpaper too, which is the hardest one
+    for ((look, w) in listOf("light" to Colors.WIDGET_LIGHT, "dark" to Colors.WIDGET_DARK, "see through on white" to Colors.WIDGET_CLEAR, "see through on black" to Colors.WIDGET_CLEAR)) {
+        val wall = if (look.endsWith("black")) 0xFF000000.toInt() else 0xFFFFFFFF.toInt()
+        val bg = Colors.over(w.bg, wall); val panel = Colors.over(w.panel, bg)
+        for ((under, b) in listOf("widget" to bg, "tile" to panel)) for ((what, c) in listOf("words" to w.text, "soft words" to w.soft, "what has passed" to w.quiet, "gold words" to w.gold)) read(c, b, "$look, $what on the $under")
+        read(w.onNow, w.now, "$look, words on the filled prayer")
+        n++; check(Colors.contrast(w.star, bg) >= 3.0) { "$look, the star" }
+    }
+
+    // the person in the guide: every part three to one against the ground behind them, itself or by its edge
+    for (ground in listOf(Colors.SHUT_DAY.tile, Colors.SHUT_NIGHT.tile)) for (r in Role.entries) {
+        val c = Colors.figureEdge(r) ?: Colors.figure(r)
+        n++; check(Colors.contrast(c, ground) >= 3.0) { "the figure’s $r: ${"%.2f".format(Colors.contrast(c, ground))} to 1" }
     }
 
     eq(Math.round(Colors.contrast(0xFF000000.toInt(), 0xFFFFFFFF.toInt())), 21L, "black on white")

@@ -304,8 +304,8 @@ class Prefs(ctx: Context) {
     var lockGone: Int get() = p.getInt("lockGone", 0); set(v) = p.edit().putInt("lockGone", v).apply()
 
     // widgets and reading size
-    /** "night" is solid, "clear" lets the wallpaper through, and "phone" is light by day and dark by night. */
-    var widgetLook: String get() = p.getString("widgetLook", "night") ?: "night"; set(v) = p.edit().putString("widgetLook", v).apply()
+    /** "sun" goes by the sun like the app, "night" is always dark, "clear" lets the wallpaper through, and "phone" goes with the phone’s own light and dark. */
+    var widgetLook: String get() = p.getString("widgetLook", "sun") ?: "sun"; set(v) = p.edit().putString("widgetLook", v).apply()
     /** Which version and language the picture in the widget picker was made for. */
     var widgetShown: String get() = p.getString("widgetShown", "") ?: ""; set(v) = p.edit().putString("widgetShown", v).apply()
     /** Steps from Sizes, for the Arabic and for the meaning under it. */
@@ -479,8 +479,12 @@ class Prefs(ctx: Context) {
     /** They’ve opened the travel note on this trip. Cleared once they’re home. */
     var travelSeen: Boolean get() = flag("travelSeen", false); set(v) = set("travelSeen", v)
 
+    // the card about the new look. It stays on this phone, so a saved copy put back never brings it again
+    /** "due" until it’s been on the screen, then "shown". "no" for whoever set up with this look already there. */
+    var newLook: String get() = p.getString("newLook", "") ?: ""; set(v) = p.edit().putString("newLook", v).apply()
+
     companion object {
-        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom", "reciteHave", "reciteTried", "recitePlayed", "reciteSaid")
+        private val PRIVATE = setOf("elsewhere", "elsewhereNo", "afterShown", "afterRead", "homeUrl", "exitUntil", "scrollUntil", "focusUntil", "strict", "releaseAt", "gazeEnds", "said", "updateNews", "updateAt", "updateSaid", "updateTried", "since", "shut", "calls", "callsFrom", "callsBy", "callsSaid", "lockWas", "lockGone", "widgetShown", "liveAt", "liveTried", "standNow", "quietFor", "quietRule", "visit", "atIn", "quiet", "skipAdhan", "setup", "setupEnded", "setupWent", "setupWait", "setupAt", "setupTold", "closedBefore", "closeFrom", "reciteHave", "reciteTried", "recitePlayed", "reciteSaid", "newLook")
         val FEEDS = setOf(
             "com.instagram.android", "com.google.android.youtube", "com.zhiliaoapp.musically", "com.twitter.android",
             "com.facebook.katana", "com.reddit.frontpage", "com.snapchat.android", "com.instagram.barcelona",

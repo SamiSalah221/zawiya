@@ -3,16 +3,20 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.view.View
+import android.os.SystemClock
 import android.view.ViewGroup
 import android.widget.TextView
 import com.samisalah.zawiya.core.Door
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Doors
+import com.samisalah.zawiya.core.Step
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.Skin
+import com.samisalah.zawiya.ui.WidgetActivity
+import org.robolectric.Robolectric
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -25,6 +29,23 @@ class LookTest : Phone() {
     /** Words on something that draws itself, and words faded on purpose. Neither can be measured here. */
     private var drawn = 0
     private var faded = 0
+
+    @Test fun setupAndTheRestLight() = around("light")
+    @Test fun setupAndTheRestDark() = around("dark")
+
+    /** Setup, the guide step by step, and the page of widget colors. */
+    private fun around(look: String) {
+        App.prefs.look = look
+        App.prefs.lat = ICC.lat; App.prefs.lng = ICC.lng; App.prefs.level = 1; Engine.timesChanged()
+        for (s in Step.entries - Step.DONE) { App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main(); page(a, look, "setup_${s.id}", 1.4f) }
+        App.prefs.setup = "done"; App.prefs.guideWho = "man"; App.prefs.guideAsked = true
+        val a = main(); a.open("guide pray"); settle()
+        for (i in 1..6) { page(a, look, "guide_$i", 1f); a.press("Why"); page(a, look, "guide_why_$i", 1f); a.press("Back to the step"); SystemClock.sleep(600); a.press("Next") }
+        val w = Robolectric.buildActivity(WidgetActivity::class.java).setup().get()
+        // the preview on it is drawn by the launcher’s own parts, and its colors are measured by the rules
+        shot(w, "look_${look}_widgets"); read((w.window.decorView.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup).getChildAt(0).let { page -> (page as ViewGroup).also { it.removeViewAt(it.childCount - 2) } }, "$look widgets")
+        assertTrue("${wrong.size} hard to read:\n" + wrong.joinToString("\n"), wrong.isEmpty())
+    }
 
     @Test fun light() = walk("light")
     @Test fun dark() = walk("dark")

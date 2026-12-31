@@ -45,7 +45,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         fun openAllowed(which: Apps.Tool, to: Spot? = null)
     }
 
-    private var ink = Skin.OLD
+    private var ink = Skin.shut()
     private val crown = ctx.col()
     private val content = ctx.col()
     private val dock = ctx.row()
@@ -140,14 +140,15 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun walk() {
         Walk.up()
-        paint(Skin.OLD)
-        crown.put(View(context), 0, FILL, barTop)
         val v = GuideView(context, Walk.closed!!, Walk.slot, object : GuideView.Host {
             override val keeps = true
             override fun leave() { Walk.leave(); redraw(); host.changed() }
             override fun prayed() { Walk.end(); redraw(); host.changed() }
             override fun touched() = Walk.touch()
         })
+        // the guide settled its colors as it was made
+        paint(v.ink)
+        crown.put(View(context), 0, FILL, barTop)
         guide = v; scroll.visibility = GONE
         whole.addView(v, whole.indexOfChild(scroll), LinearLayout.LayoutParams(FILL, 0, 1f))
     }
@@ -188,7 +189,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
 
     private fun paint(i: Ink) {
         ink = i; setBackgroundColor(i.bg)
-        (findViewWithTag<TextView>("exit"))?.apply { setTextColor(if (i === Skin.OLD) i.soft else i.gold); visibility = if (choosing || reason != null) INVISIBLE else VISIBLE }
+        (findViewWithTag<TextView>("exit"))?.apply { setTextColor(i.gold); visibility = if (choosing || reason != null) INVISIBLE else VISIBLE }
         dock.visibility = if (choosing || reason != null || picking != null) GONE else VISIBLE
     }
 
@@ -198,8 +199,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val all = Apps.dock().map { t -> Triple(t.label, t.icon) { tool(t) } }
         for ((n, i, f) in all) dock.put(context.col {
             gravity = Gravity.CENTER; isClickable = true; isFocusable = true; contentDescription = n; minimumHeight = context.dp(72)
-            // the guide keeps the night, and its small doorways
-            if (ink === Skin.OLD) put(DoorIcon(context, i, mix(ink.bg, ink.edge, .45f), WHITE, 50), 0, WRAP) else put(context.toolTile(i, ink), 0, context.dp(48), context.dp(44))
+            put(context.toolTile(i, ink), 0, context.dp(48), context.dp(44))
             put(context.label(n, 13.5f, ink.text) { gravity = Gravity.CENTER; snug() }, 3)
             setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); f() }
         }, 0, 0, WRAP, 1f)

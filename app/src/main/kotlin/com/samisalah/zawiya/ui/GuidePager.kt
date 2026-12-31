@@ -23,7 +23,7 @@ internal sealed class Bit {
  * Things in one group stay on one screen when they fit on one.
  */
 @SuppressLint("ViewConstructor")
-internal class GuidePager(c: Context) : ViewGroup(c) {
+internal class GuidePager(c: Context, private val ink: Ink) : ViewGroup(c) {
     private var groups: List<List<Bit>> = emptyList()
     private var made = 0 to 0
     var pages: List<List<View>> = emptyList(); private set
@@ -126,7 +126,7 @@ internal class GuidePager(c: Context) : ViewGroup(c) {
         if (pages.size < 2) return
         val gap = context.dp(12).toFloat(); val start = width / 2f - gap * (pages.size - 1) / 2; val y = height - foot / 2f
         for (i in pages.indices) {
-            dot.color = if (i == page) Skin.OLD.gold else Skin.OLD.edge
+            dot.color = if (i == page) ink.gold else ink.edge
             g.drawCircle(start + gap * if (RTL) pages.size - 1 - i else i, y, context.dp(if (i == page) 4 else 3).toFloat(), dot)
         }
     }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="navy">#1B2145</color>
+    <!-- The floor of the courtyard, the first thing seen on opening, the same by day and by night. -->
+    <color name="floor">#24616A</color>
     <color name="gold">#FFD98A</color>
 </resources>

@@ -81,7 +81,7 @@ class MainActivity : Activity() {
     internal val top: String? get() = rooms.lastOrNull()
     internal val ink: Ink get() = Night
     /** The colors of the pages inside, as settled at the start of the last draw. */
-    private var inside = Skin.OLD
+    private var inside = Skin.LIGHT
     /** The day being looked at. Null means today, whatever today is. */
     internal var day: LocalDate? = null
     /** Runs every second while the screen is open. */
@@ -114,6 +114,7 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         SetupGate.decide()
+        NewLook.decide(!setup.up)
         inside = Skin.inside(); Skin.now = inside
         page = col()
         scroll = object : ScrollView(this) {
@@ -146,7 +147,7 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { enter(it, i.getStringExtra("room")) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putString("before", before?.id); o.putStringArrayList("folds", ArrayList(foldsOpen.map { it.id })); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post(::askLevel); main.removeCallbacks(clock); main.post(clock) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post { askLevel(); if (atHome()) NewLook.show(this) }; main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
@@ -178,9 +179,9 @@ class MainActivity : Activity() {
     /** The first screen itself, with the courtyard on it. */
     private fun atHome() = door == null && rooms.isEmpty() && cover == null && !setup.up && App.prefs.placed
 
-    /** Setup and the guide keep the night until their own turn. Everything else takes the light or the dark, and so do the system’s own icons. */
+    /** The guide wears the closed phone’s colors. Everything else takes the light or the dark, and so do the system’s own icons. */
     private fun paint() {
-        Skin.now = if (setup.up || cover != null) Skin.OLD else inside
+        Skin.now = cover?.ink ?: inside
         paintBack()
         icons()
     }

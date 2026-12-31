@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.text.Layout
 import android.text.StaticLayout
@@ -41,7 +42,7 @@ internal fun Context.toolTile(res: Int, ink: Ink): View = ImageView(this).apply 
  * under it. When there's no room for the arch, the name and the line stay in one low strip of wall. [bar] is what's under the status bar.
  */
 @SuppressLint("ViewConstructor")
-class ArchHead(c: Context, private val ink: Ink, private val word: String?, private val hDp: Int, private val bar: Int) : View(c) {
+class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp: Int, bar: Int) : View(c) {
     /** Changes every second or so, under the calligraphy. */
     var line: String = ""
         set(v) {
@@ -51,8 +52,22 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
         }
     /** How tall it may be, or below zero when nothing limits it. [ShutColumn] sets it. */
     internal var room = -1
-    private val night = ink === Skin.SHUT_NIGHT
-    private val look = if (night) Colors.SHUT_NIGHT else Colors.SHUT_DAY
+    /** What's under the status bar. It moves when the phone says where the bar ends. */
+    internal var bar = bar
+    private var night = ink === Skin.SHUT_NIGHT
+    private var look = if (night) Colors.SHUT_NIGHT else Colors.SHUT_DAY
+    // the rest is for setup, which stands the same arch over a page of its own
+    /** Its own heights in pixels, over [bar]: with the arch, the least the arch gets, and the strip without it. */
+    private var own: Triple<Int, Int, Int>? = null
+    private var icon: Drawable? = null
+    private var arched = true
+    /** A wall with [art] in its arch, or with [arch] false only a strip of wall. The system's icons are left to the page. */
+    internal fun page(dark: Boolean, arch: Boolean, art: Int, ideal: Int, least: Int) {
+        night = dark; look = if (dark) Colors.SHUT_NIGHT else Colors.SHUT_DAY; arched = arch; own = Triple(ideal, least, 0); turns = false
+        icon = if (art == 0) null else context.getDrawable(art)?.mutate()?.apply { setTint(look.warm) }
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+    }
+    private var turns = true
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path(); private val m = Matrix()
     private var bare = false
@@ -71,12 +86,12 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
 
     override fun onMeasure(w: Int, h: Int) {
         val d = context.dp(1); val text = lineHeight()
-        val ideal = context.dp(hDp)
-        val least = bar + if (word == null) 60 * d else 108 * d + text
-        val strip = bar + if (word == null) 8 * d else maxOf(48 * d, text + 14 * d)
+        val ideal = own?.let { bar + it.first } ?: context.dp(hDp)
+        val least = bar + (own?.second ?: if (word == null) 60 * d else 108 * d + text)
+        val strip = bar + (own?.third ?: if (word == null) 8 * d else maxOf(48 * d, text + 14 * d))
         val across = MeasureSpec.getSize(w)
         archFits = inArch(across); val two = stacked(across); stackedHeight = two?.height ?: 0
-        bare = !archFits || room in 0 until least
+        bare = !arched || !archFits || room in 0 until least
         val low = if (two == null) strip else maxOf(strip, bar + two.height + 14 * d)
         setMeasuredDimension(across, if (bare) low else Arch.height(room, ideal, least, low))
     }
@@ -94,10 +109,10 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
     }
 
     // the wall is pale by day, so the small icons over it turn dark. An arch further down a page leaves them alone
-    override fun onAttachedToWindow() { super.onAttachedToWindow(); if (bar > 0) bars(!night) }
+    override fun onAttachedToWindow() { super.onAttachedToWindow(); if (turns && bar > 0) bars(!night) }
     // back from under the resting screen, which had turned them light
-    override fun onVisibilityAggregated(seen: Boolean) { super.onVisibilityAggregated(seen); if (seen && bar > 0) bars(!night) }
-    override fun onDetachedFromWindow() { if (bar > 0) bars(false); super.onDetachedFromWindow() }
+    override fun onVisibilityAggregated(seen: Boolean) { super.onVisibilityAggregated(seen); if (turns && seen && bar > 0) bars(!night) }
+    override fun onDetachedFromWindow() { if (turns && bar > 0) bars(false); super.onDetachedFromWindow() }
     private fun bars(dark: Boolean) {
         runCatching { windowInsetsController?.setSystemBarsAppearance(if (dark) WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS else 0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) }
     }
@@ -121,6 +136,8 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
             spills = two.height > height - bar
             g.save(); g.translate(16 * d, mid - two.height / 2f); two.draw(g); g.restore(); return
         }
+        // a setup page's strip is all taken by its own back button and progress
+        if (own != null) return
         val name = if (word == null) 0f else 92 * d
         p.style = Paint.Style.FILL; p.color = look.onWall
         if (word != null) Khatt.draw(g, word, if (line.isEmpty()) w / 2 else if (RTL) w - 16 * d - name / 2 else 16 * d + name / 2, mid, name, minOf(40 * d, h - bar - 6 * d), p)
@@ -146,6 +163,11 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
         fit(inner - 8 * d, look.words)
         val under = h - minOf(18 * d, tall * .07f)
         if (line.isNotEmpty()) g.drawText(line, mid, under - p.descent(), p)
+        icon?.let { art ->
+            // in the middle of the opening, under where it comes to its point
+            val size = minOf(60 * d, tall * .36f).toInt(); val x = (mid - size / 2).toInt(); val y = (start + tall * .62f - size / 2).toInt()
+            art.setBounds(x, y, x + size, y + size); art.draw(g)
+        }
         if (word == null) return
         val foot = under - lineHeight() - 6 * d
         val box = minOf(76 * d, foot - start - tall * .2f)

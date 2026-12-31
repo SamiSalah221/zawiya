@@ -37,6 +37,7 @@ import com.samisalah.zawiya.core.Style
 import com.samisalah.zawiya.core.Trying
 import com.samisalah.zawiya.core.Words
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Closing
 import com.samisalah.zawiya.guard.Copy
@@ -51,10 +52,13 @@ import com.samisalah.zawiya.guard.Where
  * Buttons that move someone forward are at the bottom of every screen.
  */
 internal class SetupPage(private val a: MainActivity) {
-    private val ink = Skin.OLD
+    /** The same colors as the pages inside the app, cream by day and dark by night. */
+    private val ink: Ink get() = a.ink
     private val p get() = App.prefs
 
     private var root: LinearLayout? = null
+    private var wall: ArchHead? = null
+    private var onWall: LinearLayout? = null
     private var scroller: ScrollView? = null
     private var drawn: Step? = null
     private var top = 0
@@ -187,11 +191,17 @@ internal class SetupPage(private val a: MainActivity) {
     // ---- the frame around every screen ----
 
     fun insets(t: Int, b: Int) { top = t; bottom = b; root?.let(::margins) }
-    private fun margins(v: View) { (v.layoutParams as? FrameLayout.LayoutParams)?.apply { topMargin = top; bottomMargin = bottom; v.layoutParams = this } }
+    /** The wall runs up behind the status bar, so only what's on it is moved down. */
+    private fun margins(v: View) {
+        (v.layoutParams as? FrameLayout.LayoutParams)?.apply { bottomMargin = bottom; v.layoutParams = this }
+        onWall?.setPadding(0, top, 0, 0); wall?.let { it.bar = top + headHeight; it.requestLayout() }
+    }
+    /** The progress line and the row with the back button. */
+    private val headHeight: Int get() = a.dp(if (short) 8 + 5 + 50 else 16 + 5 + 58)
 
     private fun remove() {
         val v = root ?: return
-        a.frame.removeView(v); root = null; scroller = null; drawn = null
+        a.frame.removeView(v); root = null; wall = null; onWall = null; scroller = null; drawn = null
         a.scroll.visibility = View.VISIBLE
     }
 
@@ -208,19 +218,30 @@ internal class SetupPage(private val a: MainActivity) {
         val actions = a.col { if (short) pad(0, a.dp(14), 0, 0) else pad(a.dp(24), a.dp(14), a.dp(24), a.dp(14)) }
         // the faded edge says there's more below
         val scroll = ScrollView(a).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(a.dp(36)); addView(content) }
-        val all = a.col {
-            setBackgroundColor(ink.bg); isClickable = true
-            put(progress(Setup.share(s)), 0).let { (it.layoutParams as LinearLayout.LayoutParams).apply { marginStart = a.dp(24); marginEnd = a.dp(24); topMargin = a.dp(if (short) 8 else 16) } }
+        val look = if (ink === Skin.DARK) Colors.SHUT_NIGHT else Colors.SHUT_DAY
+        val art = art(s); val greets = s == Step.HELLO
+        // a short screen keeps the calligraphy in the page, and only the strip of wall
+        val arched = !short && (art != 0 || greets)
+        val head = ArchHead(a, ink, if (arched && greets) "zawiya" else null, 0, top + headHeight)
+        head.page(ink === Skin.DARK, arched, art, a.dp(if (greets) 200 else 150), a.dp(if (greets) 108 else 84))
+        val over = a.col {
+            setPadding(0, top, 0, 0)
+            put(progress(Setup.share(s), look.onWall), 0).let { (it.layoutParams as LinearLayout.LayoutParams).apply { marginStart = a.dp(24); marginEnd = a.dp(24); topMargin = a.dp(if (short) 8 else 16) } }
             put(a.row {
                 pad(a.dp(18), a.dp(if (short) 2 else 8), a.dp(18), 0); minimumHeight = a.dp(if (short) 50 else 58)
                 if (s != Step.HELLO) put(a.row {
-                    gravity = Gravity.CENTER; background = a.box(0, ink.edge, 24); isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { goBack() }
-                    put(a.icon(R.drawable.ic_back, ink.text, 22), 0, a.dp(22), a.dp(22))
+                    gravity = Gravity.CENTER; background = a.box(0, look.onWall, 24); isClickable = true; isFocusable = true; contentDescription = t("Back"); setOnClickListener { goBack() }
+                    put(a.icon(R.drawable.ic_back, look.onWall, 22), 0, a.dp(22), a.dp(22))
                 }, 0, a.dp(48), a.dp(48))
             })
+        }
+        val all = ShutColumn(a).apply {
+            setBackgroundColor(ink.bg); isClickable = true
+            addView(FrameLayout(a).apply { addView(head, FrameLayout.LayoutParams(FILL, WRAP)); addView(over, FrameLayout.LayoutParams(FILL, WRAP)) }, LinearLayout.LayoutParams(FILL, WRAP))
             put(scroll, 0, FILL, 0, 1f)
             if (!short) put(actions)
         }
+        wall = head; onWall = over
         a.scroll.visibility = View.GONE
         a.frame.addView(all, a.frame.indexOfChild(a.scroll) + 1, FrameLayout.LayoutParams(FILL, FILL))
         margins(all); root = all; scroller = scroll; drawn = s
@@ -233,18 +254,23 @@ internal class SetupPage(private val a: MainActivity) {
         return true
     }
 
-    private fun progress(full: Float) = a.row {
-        background = a.box(ink.line, 0, 3); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        put(View(a).apply { background = a.box(ink.gold, 0, 3) }, 0, 0, a.dp(5), full)
+    /** What stands in the arch on each screen that has one. */
+    private fun art(s: Step): Int = when (s) {
+        Step.PLACE -> R.drawable.ic_maps; Step.WHY, Step.TRY -> R.drawable.ic_shut; Step.SWITCHON, Step.READY -> R.drawable.ic_check
+        Step.ALERTS, Step.NOLOCK -> R.drawable.ic_note; Step.AWAKE -> R.drawable.ic_clock
+        else -> 0
+    }
+
+    private fun progress(full: Float, color: Int) = a.row {
+        background = a.box(color and 0x00FFFFFF or 0x40000000, 0, 3); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        put(View(a).apply { background = a.box(color, 0, 3) }, 0, 0, a.dp(5), full)
         put(View(a), 0, 0, a.dp(5), 1f - full)
     }
 
     // ---- pieces ----
 
-    private fun LinearLayout.heading(s: String, art: Int = 0) {
-        val arch = art != 0 && !short
-        if (arch) put(DoorIcon(a, art, ink.panel, ink.gold, 92), 8, WRAP, WRAP)
-        put(a.title(s, ink, if (short) 24f else 29f), if (arch) 22 else 0)
+    private fun LinearLayout.heading(s: String) {
+        put(a.title(s, ink, if (short) 24f else 29f), 0)
         named(t(s))
     }
     /** A screen reader says the new screen's name, once, and not again when the same screen is drawn over. */
@@ -274,8 +300,9 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun hello(c: LinearLayout, b: LinearLayout) {
-        c.put(KhattView(a, "zawiya", ink.gold, if (short) 48 else 84, 220), 6, WRAP)
-        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 29f), if (short) 12 else 22)
+        // otherwise it's up in the arch
+        if (short) c.put(KhattView(a, "zawiya", ink.gold, 48, 220), 6, WRAP)
+        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 29f), if (short) 12 else 4)
         named(t("Welcome to Zawiya"))
         c.words("Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.")
         val own = App.app.picked
@@ -311,7 +338,7 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun place(c: LinearLayout, b: LinearLayout) {
-        c.heading("Where are you?", R.drawable.ic_maps)
+        c.heading("Where are you?")
         c.words("Prayer times depend on where you are. This stays on your phone.")
         if (finding) c.note("Finding you")
         if (notFound) c.note("Couldn’t find you. Try by a window, or type your city.")
@@ -405,7 +432,7 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun why(c: LinearLayout, b: LinearLayout) {
-        c.heading("One switch lets Zawiya close your phone", R.drawable.ic_shut)
+        c.heading("One switch lets Zawiya close your phone")
         c.words("Android calls it Accessibility. Zawiya uses it to see which app is open, so it can close it at prayer time. It never reads your messages.")
         c.words("Android will warn you in strong words. That is normal for any app that can do this.")
         b.main("Open Accessibility") { access() }
@@ -423,7 +450,7 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun switchOn(c: LinearLayout, b: LinearLayout) {
-        c.heading("Now switch it on", R.drawable.ic_check)
+        c.heading("Now switch it on")
         c.words(t("Open Accessibility, tap {0}, switch it on, and choose Allow.", a.getString(R.string.service_name)))
         b.main("Open Accessibility") { access() }
         b.other("Show me the three dots again") { move(Step.HELD, false) }
@@ -431,7 +458,7 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun alerts(c: LinearLayout, b: LinearLayout) {
-        c.heading("Hear when it’s time", R.drawable.ic_note)
+        c.heading("Hear when it’s time")
         c.words("Zawiya can tell you when each prayer starts.")
         b.main("Allow alerts") { if (a.has(Manifest.permission.POST_NOTIFICATIONS)) next() else a.allow(ALERTS, Manifest.permission.POST_NOTIFICATIONS) }
         b.other("Skip") { next() }
@@ -439,7 +466,7 @@ internal class SetupPage(private val a: MainActivity) {
 
     @SuppressLint("BatteryLife")
     private fun awake(c: LinearLayout, b: LinearLayout) {
-        c.heading("Keep Zawiya on time", R.drawable.ic_clock)
+        c.heading("Keep Zawiya on time")
         c.words("Some phones put apps to sleep to save battery, and then the lock comes late.")
         b.main("Allow") {
             if (a.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(a.packageName)) next()
@@ -449,7 +476,7 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun tryIt(c: LinearLayout, b: LinearLayout) {
-        c.heading("See what closing looks like", R.drawable.ic_shut)
+        c.heading("See what closing looks like")
         c.words("This takes ten seconds. It opens by itself, and nothing counts.")
         if (stopped) c.note("The switch is on but not running. Turn it off and on again.")
         if (cut) {
@@ -462,7 +489,7 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun ready(c: LinearLayout, b: LinearLayout) {
-        c.heading("You’re ready", R.drawable.ic_check)
+        c.heading("You’re ready")
         val now = App.now()
         val r = Setup.ready(now, Engine.around(now), App.store.prayers(Engine.date(now).minusDays(2).toString()), p.rules, Closing.style, p.countFrom)
         if (r != null) {
@@ -474,7 +501,7 @@ internal class SetupPage(private val a: MainActivity) {
 
     private fun noLock(c: LinearLayout, b: LinearLayout) {
         val told = a.has(Manifest.permission.POST_NOTIFICATIONS)
-        c.heading(if (told) "Zawiya will only remind you" else "Your phone won’t close", R.drawable.ic_note)
+        c.heading(if (told) "Zawiya will only remind you" else "Your phone won’t close")
         c.words(if (told) "Your phone won’t close. You can turn that on any time behind My phone." else "You’ll see prayer times when you open Zawiya. You can turn closing on any time behind My phone.")
         b.main("Turn it on") { turnOn() }
         if (!told) b.other("Allow alerts") { a.leave(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) }

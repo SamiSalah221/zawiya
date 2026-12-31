@@ -4,7 +4,7 @@
     android:id="@+id/five_one" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
     android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp">
     <ImageView android:id="@+id/five_star" android:layout_width="13dp" android:layout_height="13dp" android:layout_marginEnd="7dp" android:importantForAccessibility="no" android:src="@drawable/widget_star" />
-    <TextView android:id="@+id/five_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="start|center_vertical" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="15sp" />
-    <TextView android:id="@+id/five_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textColor="#C9D1EE" android:textSize="12sp" />
-    <TextView android:id="@+id/five_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+    <TextView android:id="@+id/five_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="start|center_vertical" android:maxLines="1" android:textColor="#2A1430" android:textSize="15sp" />
+    <TextView android:id="@+id/five_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textColor="#5C4358" android:textSize="12sp" />
+    <TextView android:id="@+id/five_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:maxLines="1" android:textColor="#2A1430" android:textSize="16sp" android:textStyle="bold" />
 </LinearLayout>
