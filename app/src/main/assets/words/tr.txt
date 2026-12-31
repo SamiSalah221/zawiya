@@ -2119,15 +2119,6 @@ Now, until {0}
 {0} to {1}
 {0} ile {1} arası
 
-. You went
-. Gittin
-
-. Skipped
-. Atladın
-
-. Didn’t happen
-. Olmadı
-
 {0} to {1}. {2}
 {0} ile {1} arası. {2}
 
@@ -8992,9 +8983,6 @@ Bugünkü namazların
 There are five. Zawiya walks you through each one.
 Beş tanedir. Zawiya her birini sana adım adım gösterir.
 
-Next, {0}
-Sıradaki, {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 Sahur {0} saatinde biter. İftar {1} saatinde.
 
@@ -10081,15 +10069,6 @@ Oku ve bak
 Learn wudu and prayer
 Abdest ve namazı öğren
 
-With the sun
-Güneşe göre
-
-Light
-Açık
-
-Dark
-Koyu
-
 Where each thing is from
 Her şeyin kaynağı
 
@@ -10161,9 +10140,6 @@ Try them before you need them
 
 What Zawiya still needs from your phone
 Zawiya’nın telefonundan hâlâ istedikleri
-
-With the sun, light or dark
-Güneşe göre, açık ya da koyu
 
 Nothing by that name. Try another word.
 Bu adla bir şey yok. Başka bir kelime dene.
@@ -10374,3 +10350,18 @@ Daha fazla
 
 Which day?
 Hangi gün?
+
+Tap to change the language
+Dili değiştirmek için dokun
+
+You went
+Gittin
+
+Skipped
+Atladın
+
+Didn’t happen
+Olmadı
+
+What’s waiting
+Bekleyenler

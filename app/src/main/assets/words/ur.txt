@@ -2119,15 +2119,6 @@ Now, until {0}
 {0} to {1}
 {0} تا {1}
 
-. You went
-۔ جانا ہو گیا
-
-. Skipped
-۔ رہنے دیا
-
-. Didn’t happen
-۔ نہیں ہوا
-
 {0} to {1}. {2}
 {0} تا {1}۔ {2}
 
@@ -8995,9 +8986,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 یہ پانچ ہیں۔ زاویہ ہر ایک میں آپ کے ساتھ چلتا ہے۔
 
-Next, {0}
-اگلی، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 سحری {0} پر ختم ہوتی ہے۔ افطار {1} پر ہے۔
 
@@ -10084,15 +10072,6 @@ Read and look up
 Learn wudu and prayer
 وضو اور نماز سیکھیں
 
-With the sun
-سورج کے ساتھ
-
-Light
-روشن
-
-Dark
-گہرا
-
 Where each thing is from
 ہر چیز کہاں سے ہے
 
@@ -10164,9 +10143,6 @@ Try them before you need them
 
 What Zawiya still needs from your phone
 زاویہ کو آپ کے فون سے ابھی کیا چاہیے
-
-With the sun, light or dark
-سورج کے ساتھ، روشن یا اندھیرا
 
 Nothing by that name. Try another word.
 اس نام سے کچھ نہیں۔ کوئی اور لفظ آزمائیں۔
@@ -10377,3 +10353,18 @@ More
 
 Which day?
 کس دن؟
+
+Tap to change the language
+زبان بدلنے کے لیے دبائیں
+
+You went
+جانا ہو گیا
+
+Skipped
+رہنے دیا
+
+Didn’t happen
+نہیں ہوا
+
+What’s waiting
+جو باقی ہے

@@ -96,7 +96,7 @@ internal class PlusSheet(private val a: MainActivity) {
                     whenBox.put(row {
                         isBaselineAligned = false; gravity = Gravity.TOP
                         some.forEachIndexed { k, c -> put(c, if (k == 0) 0 else 7, 0, WRAP, 1f) }
-                        repeat(n - some.size) { put(View(a), 7, 0, 1, 1f) }
+                        repeat(n - some.size) { put(android.widget.Space(a), 7, 0, FILL, 1f) }
                     }, if (i == 0) 0 else 10)
                 }
                 val p = part

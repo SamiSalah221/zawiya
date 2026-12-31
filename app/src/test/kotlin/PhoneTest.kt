@@ -370,7 +370,7 @@ class PhoneTest : Phone() {
         at("2026-12-29T15:11"); com.samisalah.zawiya.guard.Beat.run(App.app); assertTrue("and the adhan itself", said().any { it == "Asr" })
         at("2026-12-29T14:00"); Engine.fromUnload(unload); com.samisalah.zawiya.guard.Beat.run(App.app); val n = nm.allNotifications.first { it.extras.getString("android.title") == "Send the flag design proof" }; assertEquals("Start, close the phone", n.actions.single().title)
         com.samisalah.zawiya.guard.BeatReceiver().onReceive(App.app, Intent(com.samisalah.zawiya.guard.BeatReceiver.FOCUS + "t1")); assertTrue("and it does", Engine.lock() is Lock.Focus); Engine.stopFocus()
-        App.prefs.backHome = "2026-12-29"; at("2026-12-29T09:00"); assertTrue(day().shows("Two rakat at the masjid")); assertTrue("sunrise window is on the day", day().shows("No voluntary prayer until 7:46"))
+        App.prefs.backHome = "2026-12-29"; at("2026-12-29T09:00"); assertTrue(day().shows("Two rakat at the masjid")); day().let { it.sheet("fajr"); assertTrue("sunrise window is on the day, behind a tap on the morning’s sky", it.shows("No voluntary prayer until 7:46")) }
     }
 
     @Test fun fixingAPrayer() {

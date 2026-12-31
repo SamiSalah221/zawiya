@@ -80,7 +80,4 @@ object Colors {
     /** Dark from Maghrib to sunrise. Without them, or when they make no sense, from 18:00 to 6:00 by the [hour]. */
     fun dark(now: Long, sunrise: Long?, maghrib: Long?, hour: Int): Boolean =
         if (sunrise != null && maghrib != null && maghrib > sunrise) now < sunrise || now >= maghrib else hour >= 18 || hour < 6
-
-    /** [look] is "sun", "light" or "dark". */
-    fun dark(look: String, sun: () -> Boolean): Boolean = when (look) { "light" -> false; "dark" -> true; else -> sun() }
 }

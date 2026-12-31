@@ -37,6 +37,26 @@ object TaskPic {
         return kinds.firstOrNull { (_, set) -> said.any { it in set } }?.first
     }
 
+    /**
+     * The app’s own entries, by their id: what the library, the day’s sunnahs and the planner’s routines are known by. Their
+     * pictures are chosen here one by one, and never guessed from words.
+     */
+    private val own = mapOf(
+        // the library
+        "adhkar-am" to "beads", "adhkar-pm" to "beads", "tilawah" to "quran", "hifz" to "quran", "murajaah" to "quran", "kahf" to "quran",
+        "duha" to "morning", "qaylulah" to "sleep", "dua-asr" to "duas", "family" to "people", "salawat" to "salawat",
+        // the sunnahs of the day
+        "s-fajr2" to "rug", "s-dhuhr" to "rug", "s-maghrib2" to "rug", "s-isha2" to "rug", "s-jumuah" to "masjid", "s-ghusl" to "drop",
+        "s-sit" to "waking", "fast" to "calmoon", "witr" to "moon", "night" to "lamp", "taraweeh" to "lantern", "home2" to "home",
+        // the routines the planner lays down, which go by their English names
+        "Up for suhoor" to "waking", "Suhoor" to "meal", "Make wudu" to "drop", "Get up and make wudu" to "drop", "Morning adhkar" to "beads",
+        "Quran reading" to "quran", "Eid prayer" to "masjid", "Breakfast" to "meal", "Lunch" to "meal", "Dinner" to "meal",
+        "Iftar and dinner" to "meal", "Midday rest" to "sleep", "Taraweeh" to "lantern", "Wind down" to "moon", "Sleep" to "sleep",
+    )
+
+    /** The picture of one of the app’s own, or null when the id isn’t one. */
+    fun builtIn(id: String): String? = own[id]
+
     /** The picture for a task: their own pick, else what the words say, else pen and paper. */
     fun of(title: String, picked: String? = null): String = picked?.takeIf { it.isNotBlank() } ?: guess(title) ?: PLAIN
 }

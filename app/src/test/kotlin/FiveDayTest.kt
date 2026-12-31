@@ -8,10 +8,14 @@ import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.guard.Beat
 import com.samisalah.zawiya.guard.Copy
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.ui.Card
 import com.samisalah.zawiya.ui.MainActivity
-import com.samisalah.zawiya.ui.OldDayPage
+import com.samisalah.zawiya.ui.Pic
+import com.samisalah.zawiya.ui.cards
+import com.samisalah.zawiya.ui.dp
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,6 +47,22 @@ class FiveDayTest : Phone() {
     @Test @Config(fontScale = 2f) fun withTheLargestText() = pictures("big")
     @Test @Config(qualifiers = "w320dp-h640dp-notlong-320dpi", fontScale = 2f) fun onASmallPhoneWithTheLargestText() = pictures("small_big")
     @Test @Config(qualifiers = "w320dp-h640dp-notlong-320dpi") fun onASmallPhone() = pictures("small")
+
+    /** A row that isn't full once came out one pixel tall, and the cards in it were gone. */
+    @Test fun noCardIsEverSquashed() {
+        val a = day()
+        for (across in 1..3) for (n in 1..7) {
+            val box = android.widget.LinearLayout(a).apply { orientation = android.widget.LinearLayout.VERTICAL }
+            box.cards(across, List(n) { Card("Card $it", Pic.WORK) }); box.measure(View.MeasureSpec.makeMeasureSpec(1000, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)); box.layout(0, 0, 1000, box.measuredHeight)
+            for (r in 0 until box.childCount) { val row = box.getChildAt(r) as ViewGroup; for (k in 0 until row.childCount) row.getChildAt(k).let { c -> if (c !is android.widget.Space) assertTrue("$n cards, $across across, card $k of row $r is ${c.height} tall", c.height >= a.dp(80)) } }
+        }
+        // and on the page, with one to six things in the open part
+        for (n in 0..5) {
+            tasks(n); val b = day(); shot(b, "five_few_$n")
+            fun look(v: View) { if (v.isClickable && v.width > 0 && v.visibility == View.VISIBLE) assertTrue("$n tasks: ${v.contentDescription} is ${v.height} tall", v.height >= a.dp(30)); if (v is ViewGroup) for (i in 0 until v.childCount) look(v.getChildAt(i)) }
+            look(b.window.decorView)
+        }
+    }
 
     @Test fun onePartIsOpenAndATapOpensAnother() {
         val a = day(); assertNotNull(find(a.window.decorView) { it.tag == "sky-dhuhr" }); assertNull(find(a.window.decorView) { it.tag == "strip-dhuhr" })
@@ -107,6 +127,68 @@ class FiveDayTest : Phone() {
         assertFalse("no week until something of theirs belongs on the day", a.shows("Week after"))
     }
 
+    // ---- what a second look asked for ----
+
+    private fun said(a: MainActivity, tag: String) = find(a.window.decorView) { it.tag == tag }!!.contentDescription.toString()
+    private fun inSight(a: MainActivity, tag: String) {
+        settle(); val v = find(a.window.decorView) { it.tag == tag }!!
+        assertTrue("$tag runs from ${v.top} to ${v.bottom}, the page shows ${a.scroll.scrollY} to ${a.scroll.scrollY + a.scroll.height}", v.top >= a.scroll.scrollY && (v.bottom <= a.scroll.scrollY + a.scroll.height || v.height > a.scroll.height))
+    }
+
+    @Test fun afterIshaNewToIslamCountsToFajr() {
+        App.prefs.level = com.samisalah.zawiya.core.Stage.NEW.n; at("2026-12-29T20:30"); Engine.timesChanged()
+        for (p in listOf("asr", "maghrib", "isha")) pray("2026-12-29/$p")
+        val a = day(); shot(a, "five_new_night", 2.4f)
+        assertTrue(a.shows("Fajr in "))
+        assertNotNull("heard as part of the sky", find(a.window.decorView) { val d = it.contentDescription?.toString().orEmpty(); d.startsWith("Fajr,") && "Fajr in " in d })
+    }
+
+    @Test @Config(qualifiers = "w320dp-h640dp-notlong-320dpi", fontScale = 2f) fun newToIslamAtNightWithTheLargestText() {
+        App.prefs.level = com.samisalah.zawiya.core.Stage.NEW.n; at("2026-12-29T20:30"); Engine.timesChanged()
+        for (p in listOf("asr", "maghrib", "isha")) pray("2026-12-29/$p")
+        shot(day(), "five_new_night_small_big", 3.4f)
+    }
+
+    @Test fun theCountdownIsHeardWithTheSky() {
+        val a = day(); assertTrue(said(a, "sky-dhuhr"), " in " in said(a, "sky-dhuhr"))
+    }
+
+    @Test fun oneOfThreeOpensEverything() {
+        App.prefs.travel = "on"; Engine.timesChanged()
+        val a = day(); val all = a.dayPage.warnings(today, false).filter { it.id != "rest" }
+        assertTrue(all.size > 1)
+        a.press(t("1 of {0}", all.size.toString()))
+        for (w in all) assertNotNull(w.id, find(a.window.decorView) { it.tag == "waiting-${w.id}" })
+        shot(a, "five_waiting")
+    }
+
+    @Test fun theAdhanThatDidNotComeLeadsUnlessTheLockWentOff() {
+        Beat.run(App.app); at("2026-12-29T17:45"); Beat.run(App.app)
+        assertTrue("never switched on", day().shows("didn’t come"))
+        App.prefs.lockWas = true
+        val a = day(); assertTrue("it was on and is off now", a.shows("Finish setting up")); assertFalse(a.shows("didn’t come"))
+        a.press(t("1 of {0}", a.dayPage.warnings(today, false).filter { it.id != "rest" }.size.toString()))
+        assertNotNull(find(a.window.decorView) { it.tag == "waiting-calls" }); assertTrue(a.shows("didn’t come"))
+        lockOn(); assertTrue("back on, so the adhan leads again", day().shows("didn’t come"))
+    }
+
+    private fun lockOn() {
+        android.provider.Settings.Secure.putString(App.app.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, "${App.app.packageName}/.guard.GuardService")
+    }
+
+    @Test @Config(qualifiers = "w320dp-h480dp-notlong-320dpi") fun theOpenSkyIsInSight() {
+        at("2026-12-29T19:30"); Engine.timesChanged(); tasks(); val a = day()
+        inSight(a, "sky-isha")
+        a.scroll.scrollTo(0, 0); a.go(MainActivity.DAY); inSight(a, "sky-isha")
+        a.unfold("asr"); inSight(a, "sky-asr")
+        a.unfold("isha"); inSight(a, "sky-isha")
+    }
+
+    @Test fun someoneWhoStartedAfterFajrIsNotToldItIsUnmarked() {
+        at("2026-12-29T09:00"); App.prefs.startedAt = App.now(); at("2026-12-29T09:30"); Engine.timesChanged(); App.store.putPrayer("2026-12-29/fajr", com.samisalah.zawiya.core.Rec())
+        val a = day(); assertTrue(a.shows("Before you started here")); assertFalse(a.shows("Fajr isn’t marked yet"))
+    }
+
     // ---- what the store keeps ----
 
     /** A database as version 0.6 made it, with one task in it. */
@@ -148,16 +230,20 @@ class FiveDayTest : Phone() {
         Copy.bring(older.toString()); assertEquals("Call the bank", App.store.tasks().single().title); assertNull(App.store.tasks().single().pic)
     }
 
-    // ---- no slower than the page before it ----
+    // ---- quick to draw ----
 
-    @Test fun fortyTasksDrawNoSlowerThanBefore() {
-        tasks(40); val a = main(); val before = OldDayPage(a)
-        fun time(f: () -> Unit): Long {
-            val took = (0 until 40).map { a.page.removeAllViews(); val from = System.nanoTime(); f(); a.page.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED); System.nanoTime() - from }
-            return took.drop(10).sorted()[15] / 1_000_000
-        }
-        time { before.draw() }; val new = time { a.dayPage.draw() }; val old = time { before.draw() }
-        println("My day with 40 tasks: $new ms, and the page before it $old ms")
-        assertTrue("$new ms against $old ms", new <= old + old / 5 + 3)
+    /** The page before this one took 140 ms with 40 tasks on the test computer, and this one 70. The limit leaves room for a slow one. */
+    @Test fun fortyTasksDrawQuickly() {
+        tasks(40); val a = main()
+        val took = (0 until 40).map { a.page.removeAllViews(); val from = System.nanoTime(); a.dayPage.draw(); a.page.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED); System.nanoTime() - from }
+        val ms = took.drop(10).sorted()[15] / 1_000_000
+        println("My day with 40 tasks: $ms ms")
+        assertTrue("$ms ms", ms < 300)
+    }
+
+    @Test fun theFivePartsFillATallWindow() {
+        tasks(1); val a = day(); shot(a, "five_tall", 1.7f)
+        val last = a.page.getChildAt(a.page.childCount - 1); val window = a.page.parent as View
+        assertTrue("nothing bare under them: ${last.bottom} of ${window.height}", last.bottom >= window.height)
     }
 }

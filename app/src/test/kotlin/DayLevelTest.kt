@@ -133,7 +133,7 @@ class DayLevelTest : Phone() {
         for (l in listOf(Lang.EN, Lang.AR)) {
             App.app.speak(l)
             for (n in 1..3) { p.level = n; check("level $n in $l", com.samisalah.zawiya.core.t("More in Zawiya")) }
-            p.level = 1; check("level 1 in $l", com.samisalah.zawiya.core.t("Your prayers today"))
+            p.level = 1; check("level 1 in $l", com.samisalah.zawiya.core.t("{0} {1}", "Fajr", Engine.bare(Engine.shape(today).slots[0].adhan)))
         }
     }
 

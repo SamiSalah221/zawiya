@@ -2,11 +2,13 @@ package com.samisalah.zawiya.ui
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Outline
 import android.graphics.Rect
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.view.ViewOutlineProvider
 import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.widget.FrameLayout
@@ -107,15 +109,15 @@ class AskActivity : Activity() {
             else -> head("What are you doing?", null)
         }
         if (mode == AGAIN && l != null)
-            page.put(button(t("Yes, {0}", Reports.plural(maxOf(l.kind.budgetMin / 2, 1), "more minute")), ink, true) {
+            page.put(choice(t("Yes, {0}", Reports.plural(maxOf(l.kind.budgetMin / 2, 1), "more minute")), ink, true, Pic.TIMER) {
                 l.budgetSecs = l.secs + maxOf(l.kind.budgetMin / 2, 1) * 60; back()
             }, 24)
         val lock = Reports.plural(Engine.scrollLockMin(), "minute")
-        page.put(button("Doom scrolling", ink, false, t("Closes the phone for {0}", lock)) { Engine.start(Kind.SCROLL, null, pkg); home() }, if (mode == AGAIN) 10 else 24)
-        if (mode == AGAIN) { page.put(button("I’m done", ink, false) { leave() }, 10); return }
-        page.put(button("Texting someone", ink, false) { who() }, 10)
+        page.put(choice("Doom scrolling", ink, false, Pic.REELS, t("Closes the phone for {0}", lock)) { Engine.start(Kind.SCROLL, null, pkg); home() }, if (mode == AGAIN) 10 else 24)
+        if (mode == AGAIN) { page.put(choice("I’m done", ink, false, Pic.TICK) { leave() }, 10); return }
+        page.put(choice("Texting someone", ink, false, Pic.PEOPLE) { who() }, 10)
         for (k in listOf(Kind.WORK, Kind.POST, Kind.LOOKUP))
-            page.put(button(k.label, ink, false, Reports.plural(k.budgetMin, "minute")) { go(k, null) }, 10)
+            page.put(choice(k.label, ink, false, when (k) { Kind.WORK -> Pic.WORK; Kind.POST -> Pic.VOICE; else -> Pic.ASK }, Reports.plural(k.budgetMin, "minute")) { go(k, null) }, 10)
         page.put(link("Never mind", ink) { leave() }, 12)
     }
 
@@ -123,14 +125,18 @@ class AskActivity : Activity() {
     private fun pause() {
         page.removeAllViews()
         // on a short screen or with large words the arch would push the buttons down, so it isn’t there
-        if (resources.configuration.screenHeightDp >= 700 && big <= 1.2f) page.put(ArchHead(this, ink, null, 150, 0))
+        if (resources.configuration.screenHeightDp >= 700 && big <= 1.2f) page.put(ArchHead(this, ink, null, 150, 0, Skin.hour()).apply { clipToOutline = true; outlineProvider = rounded(20) })
         page.put(title(if (mode == SITE) "You wanted this one closed" else "A pause", ink, 32f), 20)
         page.put(body(if (mode == SITE) "It’s on the list you made." else "Breathe once. This isn’t saved anywhere.", ink), 8)
         if (mode == PAUSE) page.put(col { saying(Texts.glance, ink) }, 22)
         val t = try { Engine.planDay(Engine.currentDay()).entries.firstOrNull { it.kind == com.samisalah.zawiya.core.Block.TASK } } catch (e: Exception) { null }
-        Apps.intent(this, Apps.Tool.QURAN)?.let { i -> page.put(button("Open the Quran", ink, true) { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish() }, 26) }
-        if (t != null) page.put(button(t.title, ink, false, "From your day") { startActivity(Intent(this, MainActivity::class.java)); finish() }, 10)
-        page.put(button("Go home", ink, false) { home() }, 10)
+        Apps.intent(this, Apps.Tool.QURAN)?.let { i -> page.put(choice("Open the Quran", ink, true, Pic.QURAN) { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish() }, 26) }
+        if (t != null) page.put(choice(t.title, ink, false, Pic.CALENDAR, "From your day") { startActivity(Intent(this, MainActivity::class.java)); finish() }, 10)
+        page.put(choice("Go home", ink, false, Pic.HOME) { home() }, 10)
+    }
+
+    private fun rounded(r: Int) = object : ViewOutlineProvider() {
+        override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(r).toFloat())
     }
 
     private fun doing(k: Kind?, who: String?): String = when {

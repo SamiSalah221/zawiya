@@ -2119,15 +2119,6 @@ Now, until {0}
 {0} to {1}
 من {0} إلى {1}
 
-. You went
-. ذهبت
-
-. Skipped
-. تخطيته
-
-. Didn’t happen
-. لم يحدث
-
 {0} to {1}. {2}
 من {0} إلى {1}. {2}
 
@@ -8145,9 +8136,6 @@ Your prayers today
 There are five. Zawiya walks you through each one.
 هي خمس. زاوية يمشي معك في كل واحدة.
 
-Next, {0}
-التالية، {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 ينتهي السحور في {0}. الإفطار في {1}.
 
@@ -9135,15 +9123,6 @@ Read and look up
 Learn wudu and prayer
 تعلّم الوضوء والصلاة
 
-With the sun
-مع الشمس
-
-Light
-فاتح
-
-Dark
-داكن
-
 Where each thing is from
 مصدر كل شيء
 
@@ -9215,9 +9194,6 @@ Try them before you need them
 
 What Zawiya still needs from your phone
 ما تزال زاوية تحتاجه من هاتفك
-
-With the sun, light or dark
-مع الشمس، أو فاتح أو داكن
 
 Nothing by that name. Try another word.
 لا شيء بهذا الاسم. جرّب كلمة أخرى.
@@ -9428,3 +9404,18 @@ More
 
 Which day?
 أي يوم؟
+
+Tap to change the language
+اضغط لتغيير اللغة
+
+You went
+ذهبت
+
+Skipped
+تخطيته
+
+Didn’t happen
+لم يحدث
+
+What’s waiting
+ما ينتظرك

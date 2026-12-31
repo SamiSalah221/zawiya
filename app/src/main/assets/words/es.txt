@@ -2119,15 +2119,6 @@ Ahora, hasta las {0}
 {0} to {1}
 {0} a {1}
 
-. You went
-. Fuiste
-
-. Skipped
-. Lo saltaste
-
-. Didn’t happen
-. No se hizo
-
 {0} to {1}. {2}
 De {0} a {1}. {2}
 
@@ -8995,9 +8986,6 @@ Tus oraciones de hoy
 There are five. Zawiya walks you through each one.
 Son cinco. Zawiya te guía por cada una.
 
-Next, {0}
-Siguiente, {0}
-
 Suhoor ends at {0}. Iftar is at {1}.
 El suhur termina a las {0}. El iftar es a las {1}.
 
@@ -10084,15 +10072,6 @@ Leer y consultar
 Learn wudu and prayer
 Aprende el wudu y la oración
 
-With the sun
-Según el sol
-
-Light
-Claro
-
-Dark
-Oscuro
-
 Where each thing is from
 De dónde viene cada cosa
 
@@ -10164,9 +10143,6 @@ Pruébalos antes de necesitarlos
 
 What Zawiya still needs from your phone
 Lo que Zawiya todavía necesita de tu teléfono
-
-With the sun, light or dark
-Según el sol, claro u oscuro
 
 Nothing by that name. Try another word.
 No hay nada con ese nombre. Prueba otra palabra.
@@ -10377,3 +10353,18 @@ Más
 
 Which day?
 ¿Qué día?
+
+Tap to change the language
+Toca para cambiar el idioma
+
+You went
+Fuiste
+
+Skipped
+Lo saltaste
+
+Didn’t happen
+No se hizo
+
+What’s waiting
+Lo que está pendiente

@@ -28,6 +28,7 @@ import com.samisalah.zawiya.guard.SetupGate
 import com.samisalah.zawiya.guard.Trial
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.SetupPage
+import com.samisalah.zawiya.ui.SetupRoom
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -276,6 +277,21 @@ class SetupTest : Phone() {
         whole(held, find(held.window.decorView) { it.contentDescription == "The three dots are at the top of the page." }!!)
     }
 
+    /** The sun and the masjid stand in the room that's left, and give way when there isn't any. */
+    @Test fun theSkyGivesWayFirst() {
+        fresh(); p.lat = ICC.lat; p.lng = ICC.lng; Engine.timesChanged()
+        fun room(s: Step): SetupRoom { p.setup = s.id; p.setupEnded = false; val a = main(); settle(); return find(a.window.decorView) { it is SetupRoom } as SetupRoom }
+        assertTrue("on the welcome", room(Step.HELLO).scene)
+        p.level = 1; assertFalse("not behind a page full of words", room(Step.METHOD).scene)
+    }
+
+    /** A copy made when there was a choice of light or dark still comes back. */
+    @Test fun aCopyWithTheOldLookComesBack() {
+        p.look = "dark"; val kept = Copy.save()
+        fresh(); val a = main(); a.setup.brought(kept); settle()
+        assertFalse(a.shows("That isn’t a Zawiya copy.")); assertEquals("dark", p.look)
+    }
+
     private fun tour(name: String, tall: Float = 1f) {
         fresh(); allowLocation(); p.lat = ICC.lat; p.lng = ICC.lng; p.level = 1; Engine.timesChanged()
         for (s in Step.entries - Step.DONE) {
@@ -286,6 +302,11 @@ class SetupTest : Phone() {
 
     @Test fun screens() = tour("setup")
     @Test fun screensInArabic() { App.app.speak(Lang.AR); tour("setup_ar") }
+    @Test fun screensInUrdu() { App.app.speak(Lang.UR); tour("setup_ur") }
+    @Test fun screensInTurkish() { App.app.speak(Lang.TR); tour("setup_tr") }
+    @Test fun screensInSpanish() { App.app.speak(Lang.ES); tour("setup_es") }
+    @Test @Config(qualifiers = "w320dp-h640dp-notlong-320dpi", fontScale = 2f) fun screensAtTheNarrowest() = tour("setup_320")
+    @Test @Config(qualifiers = "w411dp-h914dp-420dpi") fun screensOnATallPhone() = tour("setup_411")
     @Test fun screensInFarsi() { App.app.speak(Lang.FA); tour("setup_fa") }
     @Test @Config(fontScale = 2f) fun screensWithLargeText() = tour("setup_big")
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 1.3f) fun screensOnASmallPhone() = tour("setup_small")

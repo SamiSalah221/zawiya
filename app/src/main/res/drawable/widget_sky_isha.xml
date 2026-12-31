@@ -1,0 +1,16 @@
+<!-- Made by tools/pics.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="58dp" android:height="92dp" android:viewportWidth="58" android:viewportHeight="92">
+    <path android:pathData="M0,43A29,29 0 0 1 29,14H29A29,29 0 0 1 58,43V82Q58,92 48,92H10Q0,92 0,82Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="14" android:endX="0" android:endY="92" android:startColor="#FF0C1130" android:endColor="#FF363C7C" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M24.64,37.4a9,9 0 1 0 18,0a9,9 0 1 0 -18,0z" android:fillColor="#FFFFF3CE"/>
+    <path android:pathData="M30.34,34.9a7.8,7.8 0 1 0 15.6,0a7.8,7.8 0 1 0 -15.6,0z" android:fillColor="#FF161C45"/>
+    <path android:pathData="M10.6,31.16a1,1 0 1 0 2,0a1,1 0 1 0 -2,0z" android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M18.72,49.88a1,1 0 1 0 2,0a1,1 0 1 0 -2,0z" android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M44.24,53a1,1 0 1 0 2,0a1,1 0 1 0 -2,0z" android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M47.72,32.72a1,1 0 1 0 2,0a1,1 0 1 0 -2,0z" android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M28,21.8a1,1 0 1 0 2,0a1,1 0 1 0 -2,0z" android:fillColor="#FFFFFFFF"/>
+    <path android:pathData="M0,74.84C17.4,68.84 34.8,78.84 58,71.84V82Q58,92 48,92H10Q0,92 0,82Z" android:fillColor="#FF444C8C"/>
+</vector>

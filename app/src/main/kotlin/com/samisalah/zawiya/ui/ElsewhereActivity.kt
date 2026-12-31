@@ -11,6 +11,7 @@ import android.widget.ScrollView
 import android.window.OnBackInvokedDispatcher
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Elsewhere
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Road
 import com.samisalah.zawiya.core.Slot
 import com.samisalah.zawiya.core.t
@@ -54,18 +55,22 @@ internal fun LinearLayout.elsewhere(s: Slot, ink: Ink, told: Long?, pick: (Long?
  */
 class ElsewhereActivity : Activity() {
     private lateinit var page: LinearLayout
+    private lateinit var all: ShutColumn
     private var told: Long? = null
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         page = col(); page.pad(dp(24), dp(28), dp(24), dp(24))
-        setContentView(ScrollView(this).apply {
-            isFillViewport = true; clipToPadding = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR; addView(page)
+        all = ShutColumn(this).apply { layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR }
+        all.put(ScrollView(this).apply {
+            isFillViewport = true; clipToPadding = false; addView(page)
             setOnApplyWindowInsetsListener { v, i ->
                 val s = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
-                v.setPadding(s.left, s.top, s.right, s.bottom); i
+                // under a sky the top is already taken
+                v.setPadding(s.left, if (all.childCount > 1) 0 else s.top, s.right, s.bottom); i
             }
-        })
+        }, 0, FILL, 0, 1f)
+        setContentView(all)
         onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { finish() }
         draw()
     }
@@ -73,12 +78,18 @@ class ElsewhereActivity : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); told = null; draw() }
 
     private fun draw() {
-        val ink = Skin.shut()
-        (page.parent as View).setBackgroundColor(ink.bg)
-        page.removeAllViews()
         val key = intent.getStringExtra(KEY)
+        val s = key?.let { k -> Engine.around(App.now()).firstOrNull { it.key == k && OtherMasjid.may(it) } }
+        val hour = s?.let { Hours.of(if (it.jumuah) "jumuah" else it.prayer.id) }
+        val ink = hour?.let { Skin.of(it.inside) } ?: Skin.shut()
+        all.setBackgroundColor(ink.bg)
+        page.removeAllViews()
+        // the sky stands over the question about a prayer, and nowhere else
+        if (all.childCount > 1) all.removeViewAt(0)
+        if (s != null) all.addView(ArchHead(this, ink, if (s.jumuah) "jumuah" else s.prayer.id, minOf(240, resources.configuration.screenHeightDp / 4), statusTop(), hour), 0)
+        all.getChildAt(all.childCount - 1).requestApplyInsets()
         if (key == null) return save(ink)
-        val s = Engine.around(App.now()).firstOrNull { it.key == key && OtherMasjid.may(it) } ?: return finish()
+        if (s == null) return finish()
         page.put(label(s.label, 16f, ink.gold, MEDIUM))
         page.elsewhere(s, ink, told, { told = it; draw() }, ::finish, ::finish)
     }
