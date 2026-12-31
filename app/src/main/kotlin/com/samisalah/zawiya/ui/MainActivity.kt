@@ -107,6 +107,8 @@ class MainActivity : Activity() {
         inside = colors(); Skin.now = inside
         page = col()
         scroll = ScrollView(this).apply { addView(page); isVerticalScrollBarEnabled = false; isFillViewport = true }
+        // the frame lets the plus rise over the bar, so the page has to be held under the clock by itself
+        scroll.addOnLayoutChangeListener { v, l, t, r, b, _, _, _, _ -> v.clipBounds = android.graphics.Rect(0, 0, r - l, b - t) }
         bar = BottomBar(this, listOf(Triple(DAY, "Day", Pic.WORK), Triple(ZAWIYA, "Zawiya", Pic.MASJID), Triple(PHONE, "Phone", Pic.CALL), Triple(APPS, "Apps", Pic.APPS)), ::go) { tasks.add() }
         // the scroll stops where the bar starts, however tall its names make it
         bar.addOnLayoutChangeListener { v, _, t, _, b, _, ot, _, ob -> if (b - t != ob - ot) v.post(::fit) }

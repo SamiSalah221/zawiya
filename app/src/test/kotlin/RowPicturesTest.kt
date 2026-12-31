@@ -134,6 +134,22 @@ class RowPicturesTest : Phone() {
         assertTrue("moved when laid out again: $moved", moved.isEmpty())
     }
 
+    /** What scrolls up stops under the clock, and never runs behind it. */
+    @Test fun nothingRunsBehindTheClock() {
+        ready(); val high = 120
+        for ((tab, room) in listOf(MainActivity.DAY to null, MainActivity.ZAWIYA to null, MainActivity.PHONE to null, MainActivity.APPS to null, MainActivity.APPS to "try", MainActivity.APPS to "adhan")) {
+            val a = main(tab); if (room != null) a.into(room)
+            val top = a.window.decorView; val scroll = all(top).first { it is android.widget.ScrollView && it.isShown }
+            (scroll.parent as View).dispatchApplyWindowInsets(android.view.WindowInsets.Builder().setInsets(android.view.WindowInsets.Type.statusBars(), android.graphics.Insets.of(0, high, 0, 0)).build())
+            settle(); scroll.scrollTo(0, 500); settle()
+            assertTrue("${room ?: tab} doesn’t scroll", scroll.scrollY > 0)
+            val b = android.graphics.Bitmap.createBitmap(top.width, high, android.graphics.Bitmap.Config.ARGB_8888); top.draw(android.graphics.Canvas(b))
+            val seen = HashSet<Int>(); for (y in 0 until high step 3) for (x in 0 until b.width step 3) seen.add(b.getPixel(x, y))
+            assertTrue("${room ?: tab}: ${seen.size} colors behind the clock", seen.size == 1)
+            a.finish()
+        }
+    }
+
     @Test fun laidOutRightTheFirstTime() = settled()
     @Test @Config(qualifiers = SMALL, fontScale = 1.3f) fun laidOutRightOnASmallPhone() = settled()
     @Test fun laidOutRightInArabic() { App.app.speak(Lang.AR); settled() }
