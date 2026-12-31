@@ -40,13 +40,20 @@ class FiveWidget : AppWidgetProvider() {
         private val SKIES = listOf(R.drawable.widget_sky_fajr to R.drawable.widget_sky_fajr_on, R.drawable.widget_sky_dhuhr to R.drawable.widget_sky_dhuhr_on,
             R.drawable.widget_sky_asr to R.drawable.widget_sky_asr_on, R.drawable.widget_sky_maghrib to R.drawable.widget_sky_maghrib_on, R.drawable.widget_sky_isha to R.drawable.widget_sky_isha_on)
 
+        /** Under this, in dp, an arch is small enough to be worth moving the words for. */
+        private const val ARCH_SMALL = 40f
+        /** Between a time and the iqamah beside it, in dp. It's the margin in five_sky_row. */
+        private const val BESIDE = 3
+
         fun view(c: Context, sizes: List<SizeF> = emptyList(), g: Glance? = Glances.now()): RemoteViews = Widgets.sized(sizes.ifEmpty { SIZES }) { one(c, g, it) }
 
         private fun one(c: Context, g: Glance?, size: SizeF): RemoteViews {
             if (g == null) return Widgets.ask(c, size)
-            val f = g.five(Widgets.room(c, g, size)); val look = Widgets.look(g.at); val px = c.resources.displayMetrics.density
+            val r = Widgets.room(c, g, size); val f = g.five(r); val look = Widgets.look(g.at); val px = c.resources.displayMetrics.density
             // five skies side by side, unless they picked one of the other looks
             val skies = f.wide && Widgets.skies
+            // every column gets the same room for what's under its time, so the arches are one height and the words one line
+            val under = if (skies) under(c, g, r, f) else null
             return RemoteViews(c.packageName, if (skies) R.layout.five_sky else if (f.wide) R.layout.five_wide else R.layout.five_tall).apply {
                 Widgets.root(this, c, size, look)
                 setViewVisibility(R.id.five_head, if (f.day > 0) View.VISIBLE else View.GONE)
@@ -55,7 +62,7 @@ class FiveWidget : AppWidgetProvider() {
                 Widgets.count(this, R.id.five_beside, g, if (f.one) f.count else 0f, g.lead(), look); Widgets.count(this, R.id.five_under, g, if (f.one) 0f else f.count, g.lead(), look)
                 removeAllViews(R.id.five_all)
                 g.lines.forEachIndexed { i, l ->
-                    addView(R.id.five_all, prayer(c, g, l, i, f, skies, look, if (!f.arch) 0 else (px * .17f * (size.height - 2 * Glance.edge(size.height) - (if (f.one) f.count * 1.2f + 7 else (f.day + f.count) * 1.2f + 11))).toInt()))
+                    addView(R.id.five_all, prayer(c, g, l, i, f, under, look, if (!f.arch) 0 else (px * .17f * (size.height - 2 * Glance.edge(size.height) - (if (f.one) f.count * 1.2f + 7 else (f.day + f.count) * 1.2f + 11))).toInt()))
                     if (i == 0 && f.sun > 0) addView(R.id.five_all, RemoteViews(c.packageName, R.layout.five_sun).apply {
                         setViewLayoutWidth(R.id.five_star, f.star, TypedValue.COMPLEX_UNIT_DIP)
                         val tone: (Tone) -> Int = { if (g.at >= g.sunrise) it.quiet else it.soft }; Widgets.text(this, R.id.five_name, t("Sunrise"), f.sun, look, tone); Widgets.text(this, R.id.five_time, Engine.bare(g.sunrise), f.sun, look, tone)
@@ -64,12 +71,55 @@ class FiveWidget : AppWidgetProvider() {
             }
         }
 
+        /** What stands under each time, and how tall the tallest of them is, in pixels. */
+        private class Under(val words: List<String>, val high: Int, /** About how tall the arches come out, in dp. */ val arch: Float, /** The iqamah stands beside the time. */ val beside: Boolean)
+
+        private fun under(c: Context, g: Glance, r: Glance.Room, f: Glance.Five): Under {
+            val dp = c.resources.displayMetrics.density
+            val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply { textSize = f.more * dp }
+            fun high(s: String) = if (s.isEmpty() || f.more <= 0) 0 else StaticLayout.Builder.obtain(s, 0, s.length, paint, 100_000).setIncludePad(true).setUseLineSpacingFromFallbacks(true).build().height
+            val words = g.lines.map { g.iqamah(it, if (it.slot.jumuah) f.khutbah else f.iqamah, "\n") }.toMutableList()
+            val top = if (f.day <= 0) r.line * f.count + 6 else if (f.one) r.line * f.count + 7 else r.line * (f.day + f.count) + 11
+            fun arch(under: Int) = r.h - 2 * Glance.edge(r.h) - top - r.line * f.name - 1.2f * f.time - 3 - under / dp
+            val column = (r.w - 2 * Glance.PAD) / 5 - Glance.GAP
+            // several khutbahs can make every arch smaller. Then the first one stands there, with how many more there are
+            val i = g.lines.indexOfFirst { it.slot.jumuah && it.with == null && it.slot.iqamahs.size > 1 }
+            if (i >= 0 && words[i].isNotEmpty()) {
+                val l = g.lines[i]
+                val first = g.iqamah(Glance.Line(l.slot.copy(iqamahs = l.slot.iqamahs.take(1)), l.state, l.prayed, l.with), if (f.khutbah == 2) 1 else f.khutbah, "\n")
+                // the arch is as tall as its room, unless its column is too narrow for that
+                fun drawn(high: Int) = minOf(arch(high), column * 92 / 58)
+                val others = words.indices.filter { it != i }.maxOf { high(words[it]) }
+                if (f.khutbah == 2 || drawn(maxOf(others, high(words[i]))) < drawn(maxOf(others, high(first))) - 1) {
+                    val more = "+${l.slot.iqamahs.size - 1}"
+                    words[i] = listOf("$first $more", "$first$more").firstOrNull { s -> s.split('\n').all { paint.measureText(it) <= column * dp } } ?: "$first\n$more"
+                }
+            }
+            val high = words.maxOf(::high)
+            // a short widget with wide columns has room beside each time, and the arches take the line that saves
+            if (f.iqamah in 1..2 && high > 0 && arch(high) < ARCH_SMALL) {
+                val bold = TextPaint(paint).apply { textSize = f.time * dp; typeface = Typeface.DEFAULT_BOLD }
+                val beside = words.mapIndexed { n, s ->
+                    val l = g.lines[n]; val room = column * dp - bold.measureText(Engine.bare(l.slot.adhan)) - BESIDE * dp
+                    val ways = if (l.slot.jumuah && l.with == null && l.slot.iqamahs.size > 1) listOf(s.replace('\n', ' '), s.replace(' ', '\n')) else listOf(s)
+                    ways.firstOrNull { w -> w.split('\n').all { paint.measureText(it) <= room } }
+                }
+                if (beside.all { it != null }) {
+                    val fit = beside.filterNotNull(); val tall = fit.maxOf(::high)
+                    return Under(fit, tall, arch(0) - maxOf(0f, tall / dp - 1.2f * f.time), true)
+                }
+            }
+            return Under(words, high, arch(high), false)
+        }
+
         /** One prayer. Tapping it opens Zawiya on it, where it can be marked or fixed. */
-        private fun prayer(c: Context, g: Glance, l: Glance.Line, i: Int, f: Glance.Five, skies: Boolean, look: Pair<Tone, Tone>, point: Int) = RemoteViews(c.packageName, if (skies) R.layout.five_sky_arch else if (f.wide) R.layout.five_arch else R.layout.five_line).apply {
+        private fun prayer(c: Context, g: Glance, l: Glance.Line, i: Int, f: Glance.Five, under: Under?, look: Pair<Tone, Tone>, point: Int) = RemoteViews(c.packageName, if (under?.beside == true) R.layout.five_sky_row else if (under != null) R.layout.five_sky_arch else if (f.wide) R.layout.five_arch else R.layout.five_line).apply {
+            val skies = under != null
             val on = g.filled(l); val gone = l.state == Glance.State.PAST; val dp = c.resources.displayMetrics.density
             // under a sky nothing is filled in: the one that's on is taller, edged in gold and its name is bold
             val filled = on && !skies; val past = gone && !skies
-            val star = if (skies) (f.star * 1.4f).coerceAtMost(20f) else f.star
+            // on a small arch the tick is small too, so it doesn't hide the sky it stands on
+            val star = if (under != null) minOf(f.star * 1.4f, 20f, maxOf(under.arch * .45f, 10f)) else f.star
             if (skies) setImageViewResource(R.id.five_sky, SKIES[l.slot.prayer.ordinal].let { if (on) it.second else it.first })
             else {
                 setInt(R.id.five_one, "setBackgroundResource", if (f.wide && f.arch) R.drawable.widget_arch else if (f.wide || on) R.drawable.widget_tile else 0)
@@ -82,7 +132,13 @@ class FiveWidget : AppWidgetProvider() {
             Widgets.text(this, R.id.five_name, l.slot.label, f.name, look) { if (filled) it.onNow else if (past) it.quiet else it.text }
             if (skies && on) setTextViewText(R.id.five_name, SpannableString(t(l.slot.label)).apply { setSpan(StyleSpan(Typeface.BOLD), 0, length, 0) })
             Widgets.text(this, R.id.five_time, Engine.bare(l.slot.adhan), f.time, look) { if (filled) it.onNow else if (past) it.quiet else it.text }
-            Widgets.text(this, R.id.five_more, g.iqamah(l, if (l.slot.jumuah) f.khutbah else f.iqamah, if (f.wide) "\n" else ", "), f.more, look) { if (filled) it.onNow else if (past) it.quiet else it.soft }
+            val more = under?.words?.get(i) ?: g.iqamah(l, if (l.slot.jumuah) f.khutbah else f.iqamah, if (f.wide) "\n" else ", ")
+            Widgets.text(this, R.id.five_more, more, f.more, look) { if (filled) it.onNow else if (past) it.quiet else it.soft }
+            if (under != null && under.high > 0) {
+                // an empty one still holds its room
+                if (more.isEmpty()) { setViewVisibility(R.id.five_more, View.VISIBLE); setTextViewText(R.id.five_more, "") }
+                setViewLayoutHeight(R.id.five_more, under.high.toFloat(), TypedValue.COMPLEX_UNIT_PX)
+            }
             setContentDescription(R.id.five_one, g.said(l))
             setOnClickPendingIntent(R.id.five_one, Widgets.open(c, i + 1, l.slot.key))
         }

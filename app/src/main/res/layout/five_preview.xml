@@ -10,7 +10,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="6dp" android:layout_weight="1" android:baselineAligned="false" android:orientation="horizontal">
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_fajr" /><ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp" android:importantForAccessibility="no" android:src="@drawable/widget_done" />
+                <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="bottom|center_horizontal" android:adjustViewBounds="true" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_fajr" /><ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp" android:importantForAccessibility="no" android:src="@drawable/widget_done" />
             </FrameLayout>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Fajr" android:textColor="#FFFFFF" android:textSize="11dp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="5:12" android:textColor="#FFFFFF" android:textSize="15dp" android:textStyle="bold" />
@@ -18,7 +18,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_dhuhr" /><ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp" android:importantForAccessibility="no" android:src="@drawable/widget_done" />
+                <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="bottom|center_horizontal" android:adjustViewBounds="true" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_dhuhr" /><ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp" android:importantForAccessibility="no" android:src="@drawable/widget_done" />
             </FrameLayout>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Dhuhr" android:textColor="#FFFFFF" android:textSize="11dp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="12:20" android:textColor="#FFFFFF" android:textSize="15dp" android:textStyle="bold" />
@@ -26,7 +26,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_asr_on" />
+                <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="bottom|center_horizontal" android:adjustViewBounds="true" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_asr_on" />
             </FrameLayout>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Asr" android:textColor="#FFFFFF" android:textSize="11dp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="3:35" android:textColor="#FFFFFF" android:textSize="15dp" android:textStyle="bold" />
@@ -34,7 +34,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_maghrib" />
+                <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="bottom|center_horizontal" android:adjustViewBounds="true" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_maghrib" />
             </FrameLayout>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Maghrib" android:textColor="#FFFFFF" android:textSize="11dp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="5:58" android:textColor="#FFFFFF" android:textSize="15dp" android:textStyle="bold" />
@@ -42,7 +42,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
             <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_isha" />
+                <ImageView android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="bottom|center_horizontal" android:adjustViewBounds="true" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/widget_sky_isha" />
             </FrameLayout>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:text="Isha" android:textColor="#FFFFFF" android:textSize="11dp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="7:20" android:textColor="#FFFFFF" android:textSize="15dp" android:textStyle="bold" />

@@ -29,6 +29,7 @@ import com.samisalah.zawiya.R
 import com.samisalah.zawiya.core.Cities
 import com.samisalah.zawiya.core.City
 import com.samisalah.zawiya.core.Closes
+import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Hour
 import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Lang
@@ -259,7 +260,11 @@ internal class SetupPage(private val a: MainActivity) {
     private fun LinearLayout.note(s: String) = put(a.label(s, 16f, ink.text, BOLD).centred(), 16)
     private fun LinearLayout.gap() = if (childCount == 0) 0 else 11
     /** The one gold button. */
-    private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ground, true, null, tap).apply { minimumHeight = a.dp(60) }, gap())
+    private fun LinearLayout.main(s: String, tap: () -> Unit) = put(a.button(s, ground, true, null, tap).apply {
+        minimumHeight = a.dp(60)
+        // where the gold is nearly the color of what's behind it, an edge in the hour's deep color keeps it a button
+        if (Colors.contrast(Hours.GOLD, ground.bg) < 1.6) foreground = a.box(Color.TRANSPARENT, 0, 30).apply { setStroke(a.dp(2), SetupSkies.hour(at).page) }
+    }, gap())
     /** The quiet ways out, under it. */
     private fun LinearLayout.other(s: String, tap: () -> Unit) = put(a.link(s, ground, tap).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }, 2)
     /** A wide picture card, ringed in gold when it's the one picked. */

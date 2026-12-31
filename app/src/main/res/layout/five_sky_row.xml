@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One prayer under its own small sky, the iqamah beside the time: for a short widget with wide columns. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/five_one" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1"
+    android:gravity="center_horizontal" android:orientation="vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/five_sky" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="bottom|center_horizontal" android:adjustViewBounds="true" android:importantForAccessibility="no" android:scaleType="fitEnd" />
+        <ImageView android:id="@+id/five_star" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp" android:importantForAccessibility="no" android:src="@drawable/widget_done" />
+    </FrameLayout>
+    <TextView android:id="@+id/five_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="13sp" />
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:id="@+id/five_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/five_more" android:layout_marginStart="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:maxLines="5" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

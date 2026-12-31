@@ -38,6 +38,8 @@ internal class GuidePage(private val a: MainActivity) {
             "pray" -> Run(what, Guide.prayer(p!!, Engine.travelling, App.prefs.guideNotYet), p)
             else -> return false
         }
+        // a page drawn again can move on to another prayer. It keeps the colors it opened with
+        Walk.page?.takeIf { it !== run && it.name == what }?.let { run.night = it.night }
         Walk.page = run
         if (part[0] == "first") App.prefs.guideFirst = true
         // only the prayer whose time it is can be asked about, and never on days without prayer
