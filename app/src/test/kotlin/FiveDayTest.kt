@@ -1,10 +1,13 @@
 import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.view.View
 import android.view.ViewGroup
 import android.widget.HorizontalScrollView
 import android.widget.TextView
 import com.samisalah.zawiya.App
+import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.core.t
@@ -14,6 +17,7 @@ import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.ui.Card
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.Pic
+import com.samisalah.zawiya.ui.SkyArt
 import com.samisalah.zawiya.ui.cards
 import com.samisalah.zawiya.ui.dp
 import org.json.JSONObject
@@ -36,10 +40,46 @@ class FiveDayTest : Phone() {
     private fun pictures(tag: String) {
         tasks()
         for ((part, time) in listOf("fajr" to "05:45", "morning" to "09:00", "dhuhr" to "12:45", "asr" to "15:20", "maghrib" to "17:35", "isha" to "19:30")) {
-            at("2026-12-29T$time"); Engine.timesChanged(); val a = day(); shot(a, "five_${tag}_$part", 1.7f)
+            at("2026-12-29T$time"); Engine.timesChanged(); val a = day(); shot(a, "five_${tag}_$part", 1.7f); skiesRead(a, "$tag $part")
         }
         at("2026-12-29T14:00")
     }
+
+    /** Every line on every open sky, against the sky that is really behind it from its first letter to its last. */
+    private fun skiesRead(a: MainActivity, where: String) {
+        var skies = 0
+        fun look(v: View) {
+            (v.background as? SkyArt)?.let { art ->
+                skies++
+                val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); art.setBounds(0, 0, v.width, v.height); art.draw(Canvas(b))
+                fun words(w: View, left: Int, top: Int) {
+                    if (w.visibility != View.VISIBLE) return
+                    if (w is TextView && w.text.isNotEmpty()) w.layout?.let { l ->
+                        for (i in 0 until l.lineCount) {
+                            val from = left + w.totalPaddingLeft + l.getLineLeft(i).toInt(); val to = left + w.totalPaddingLeft + l.getLineRight(i).toInt(); val y = top + w.totalPaddingTop + l.getLineBaseline(i) - a.dp(5)
+                            for (k in 0..20) {
+                                val x = from + (to - from) * k / 20; if (x !in 0 until b.width || y !in 0 until b.height) continue
+                                val r = Colors.contrast(w.currentTextColor, b.getPixel(x, y))
+                                assertTrue("$where: “${w.text}” is ${"%.2f".format(r)} to 1, $k twentieths along", r >= 4.45)
+                            }
+                        }
+                    }
+                    if (w is ViewGroup) for (i in 0 until w.childCount) w.getChildAt(i).let { words(it, left + it.left, top + it.top) }
+                }
+                if (v is ViewGroup) for (i in 0 until v.childCount) v.getChildAt(i).let { words(it, it.left, it.top) }
+            }
+            if (v is ViewGroup) for (i in 0 until v.childCount) look(v.getChildAt(i))
+        }
+        look(a.window.decorView)
+        assertTrue("$where: a sky is open", skies > 0)
+    }
+
+    /** With nothing in them they say what they're free for, the longest line there is. */
+    @Test fun emptySkiesRead() {
+        for (l in Lang.entries) { App.app.speak(l); for ((part, time) in listOf("fajr" to "05:45", "maghrib" to "17:35", "isha" to "19:30")) { at("2026-12-29T$time"); Engine.timesChanged(); val a = day(); if (l == Lang.EN || l == Lang.AR) shot(a, "five_empty_${l.name.lowercase()}_$part"); skiesRead(a, "${l.name} $part") } }
+        at("2026-12-29T14:00")
+    }
+    @Test @Config(fontScale = 2f) fun emptySkiesReadWithTheLargestText() = emptySkiesRead()
 
     @Test fun everyPrayer() = pictures("en")
     @Test fun inArabic() { App.app.speak(Lang.AR); pictures("ar") }
