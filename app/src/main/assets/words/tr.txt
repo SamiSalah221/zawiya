@@ -2155,9 +2155,6 @@ Bu tarihte bitmesi gerekenler
 Not on today
 Bugüne sığmayanlar
 
-Each one moves up when there’s room.
-Yer açıldıkça sırayla öne gelirler.
-
 And {0} more
 Ve {0} tane daha
 
@@ -10437,3 +10434,9 @@ Bekleyenler
 
 Today’s, and how they’re worked out
 Bugünün vakitleri ve nasıl hesaplandıkları
+
+None of these are on today’s plan. Tap one to change it.
+Bunların hiçbiri bugünün planında değil. Değiştirmek için birine dokun.
+
+It comes off {0}.
+{0} vaktinden çıkar.

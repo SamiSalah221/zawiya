@@ -94,6 +94,9 @@ internal class FindPage(private val a: MainActivity) {
         return true
     }
 
+    /** Puts words in the box, as if they’d been typed. */
+    fun look(words: String) { box?.let { it.setText(words); it.setSelection(it.text.length) } }
+
     fun draw(): Unit = with(a) {
         leave()
         // what's typed here is nobody else's, so the list of recent apps keeps no picture of it

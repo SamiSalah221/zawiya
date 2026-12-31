@@ -59,9 +59,9 @@ internal class DuaPage(private val a: MainActivity) {
     }
 
     /** Adding someone, or changing them. */
-    fun edit(x: Dua?) {
+    fun edit(x: Dua?, first: String = "") {
         val now = today; val old = x != null && Duas.past(listOf(x), now).isNotEmpty(); var until = if (old) null else x?.until
-        val name = a.field(x?.name ?: "", "Their name"); val about = a.field(x?.about ?: "", "What for? You can leave this empty")
+        val name = a.field(x?.name ?: first, "Their name"); val about = a.field(x?.about ?: "", "What for? You can leave this empty")
         s.show {
             put(a.title(if (x == null) "Someone to make dua for" else if (old) "Bring back" else "Change it", ink, 22f), 18); put(name, 14); put(about, 10)
             put(a.label("Until when?", 15f, ink.soft, MEDIUM), 18); val box = a.col(); put(box, 8)

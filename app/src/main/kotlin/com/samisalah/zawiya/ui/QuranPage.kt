@@ -115,7 +115,7 @@ internal class QuranPage(private val a: MainActivity) {
 
     fun edit(t: String, vararg fields: Pair<String, String>) = s.show {
         put(a.title(t, ink, 22f), 18)
-        val v = fields.map { (k, hint) -> put(a.label(hint, 15f, ink.soft, MEDIUM), 16); k to a.field(App.prefs.quran(k), "").apply { contentDescription = t(hint); if (k == "page") inputType = InputType.TYPE_CLASS_NUMBER }.also { put(it, 6) } }
+        val v = fields.map { (k, hint) -> val over = a.label(hint, 15f, ink.soft, MEDIUM); put(over, 16); k to a.field(App.prefs.quran(k), "").apply { id = android.view.View.generateViewId(); over.labelFor = id; if (k == "page") inputType = InputType.TYPE_CLASS_NUMBER }.also { put(it, 6) } }
         put(a.button("Save", ink, true) { v.forEach { (k, f) -> val x = f.text.toString().trim(); App.prefs.setQuran(k, if (k == "page") x.toIntOrNull()?.coerceIn(1, Khatmah.PAGES)?.toString() ?: "" else x) }; s.hush(); s.close(); a.draw(true) }, 22)
         put(a.button("Cancel", ink, false) { s.close() }, 10)
     }
@@ -125,9 +125,9 @@ internal class QuranPage(private val a: MainActivity) {
         val h = Hijri.of(d, App.prefs.hijriShift); val end = (0L..400L).map { d.plusDays(it) }.first { x -> Hijri.of(x, App.prefs.hijriShift).let { it.m == 10 && it.d == 1 } }.minusDays(1)
         val at = App.prefs.quran("page").toIntOrNull() ?: 1; fun pace(x: LocalDate) = Khatmah.perDay(at, d, x)?.let { t("{0} pages a day", String.format(Locale.US, "%.1f", it)) } ?: ""
         s.list("Finish by when?", rows = listOf(
-            Sheets.Row(if (h.ramadan) "The end of this Ramadan" else "The end of next Ramadan", pace(end), R.drawable.ic_moon, c(7)) { set(end) }, Sheets.Row("In 30 days", pace(d.plusDays(30)), R.drawable.ic_calendar, c(1)) { set(d.plusDays(30)) }, Sheets.Row("In 3 months", pace(d.plusMonths(3)), R.drawable.ic_calendar, c(3)) { set(d.plusMonths(3)) },
-            Sheets.Row("Another date", "", R.drawable.ic_calendar, c(4)) { val x = d.plusDays(60); DatePickerDialog(a, picker(), { _, y, m, n -> set(LocalDate.of(y, m + 1, n)) }, x.year, x.monthValue - 1, x.dayOfMonth).show() },
-            Sheets.Row("No date, just steady", "Choose how many pages a day", R.drawable.ic_check, c(0)) { var n = (App.prefs.quran("goal").toIntOrNull() ?: 2)
+            Sheets.Row(if (h.ramadan) "The end of this Ramadan" else "The end of next Ramadan", pace(end), R.drawable.ic_moon, c(7), Pic.LANTERN) { set(end) }, Sheets.Row("In 30 days", pace(d.plusDays(30)), R.drawable.ic_calendar, c(1)) { set(d.plusDays(30)) }, Sheets.Row("In 3 months", pace(d.plusMonths(3)), R.drawable.ic_calendar, c(3), Pic.TERM) { set(d.plusMonths(3)) },
+            Sheets.Row("Another date", "", R.drawable.ic_calendar, c(4), Pic.CALMOON) { val x = d.plusDays(60); DatePickerDialog(a, picker(), { _, y, m, n -> set(LocalDate.of(y, m + 1, n)) }, x.year, x.monthValue - 1, x.dayOfMonth).show() },
+            Sheets.Row("No date, just steady", "Choose how many pages a day", R.drawable.ic_check, c(0), Pic.STEPS) { var n = (App.prefs.quran("goal").toIntOrNull() ?: 2)
                 s.show { put(a.title("Pages a day", ink, 22f), 18); val b = a.col(); put(b, 14); fun fill() { b.removeAllViews(); b.put(a.stepper("pages a day", "$n", ink, if (n > 1) ({ n--; fill() }) else null) { n++; fill() }) }; fill(); put(a.button("Save", ink, true) { App.prefs.setQuran("goal", "$n"); s.close(); set(null) }, 20) } }))
     }
 }

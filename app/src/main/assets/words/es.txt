@@ -2155,9 +2155,6 @@ Para este día
 Not on today
 En espera
 
-Each one moves up when there’s room.
-Cada una sube cuando hay espacio.
-
 And {0} more
 Y {0} más
 
@@ -10440,3 +10437,9 @@ Lo que está pendiente
 
 Today’s, and how they’re worked out
 Los de hoy y cómo se calculan
+
+None of these are on today’s plan. Tap one to change it.
+Nada de esto está en el plan de hoy. Toca algo para cambiarlo.
+
+It comes off {0}.
+Se quita de {0}.

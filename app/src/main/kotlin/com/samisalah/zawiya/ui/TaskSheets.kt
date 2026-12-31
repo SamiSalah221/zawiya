@@ -29,11 +29,23 @@ internal class TaskSheets(private val a: MainActivity) {
 
     fun outside() = s.list("Bring something in", rows = listOf(
         Sheets.Row("A calendar", "Pick one on your phone, or paste a link from Canvas, Google, Outlook or your masjid", R.drawable.ic_calendar, c(6)) { a.open("calendars") },
-        Sheets.Row(if (App.prefs.unloadAt == 0L) "A list of tasks" else "Tasks from Unload", if (App.prefs.unloadAt == 0L) "Paste it, one on each line" else t("Last on {0}", Say.short(Engine.date(App.prefs.unloadAt))), R.drawable.ic_pen, c(5)) { a.fromUnload() }))
+        Sheets.Row(if (App.prefs.unloadAt == 0L) "A list of tasks" else "Tasks from Unload", if (App.prefs.unloadAt == 0L) "Paste it, one on each line" else t("Last on {0}", Say.short(Engine.date(App.prefs.unloadAt))), R.drawable.ic_pen, c(5), Pic.WORK) { a.fromUnload() }))
 
     // ---- a task ----
 
     fun edit(t: Task?, first: String = "") = PlusSheet(a).show(t, first)
+
+    /** One on a part of today goes to the same part tomorrow, and a deadline further off than that stays where it is. */
+    private fun moveOn(t: Task) {
+        val today = Engine.currentDay(); val next = today.plusDays(1)
+        val x = when {
+            t.partOn(today) != null -> t.copy(partDay = next, due = t.due?.let { if (it.isAfter(today)) it else next })
+            // with no date of their own it only starts looking tomorrow, so it never turns overdue
+            t.due == null && t.partDay != null -> t.copy(part = null, partDay = next)
+            else -> t.copy(due = next)
+        }
+        App.store.putTask(x.copy(doing = false, began = 0)); a.draw(true)
+    }
 
     fun open(e: Entry?, t: Task) = s.list(t.title, listOfNotNull(e?.let { t("{0} to {1}.", Engine.hm(it.s), Engine.hm(it.e)) }, e?.why?.ifEmpty { null }, if (t.began > 0) t("Started at {0}.", Engine.hm(t.began)) else null).joinToString(" "), listOfNotNull(
         Sheets.Row("Done", "You finished it", R.drawable.ic_check, c(3)) { tick(t) },
@@ -42,7 +54,7 @@ internal class TaskSheets(private val a: MainActivity) {
         else Sheets.Row("Stop for now", "Keeps it on your day", R.drawable.ic_clock, c(4)) { App.store.putTask(t.copy(doing = false, began = 0)); if (App.prefs.focusTask == t.id) Engine.stopFocus(); a.draw(true) },
         Sheets.Row("Clear it", "Already done, not real, or not needed. Something else takes its place", R.drawable.ic_broom, c(6)) { clear(t) },
         Sheets.Row("Change it", "Name, length, day", R.drawable.ic_pen, c(0)) { edit(t) },
-        Sheets.Row("Tomorrow", "Moves it off today", R.drawable.ic_calendar, c(7)) { App.store.putTask(t.copy(due = Engine.currentDay().plusDays(1), doing = false, began = 0)); a.draw(true) }))
+        Sheets.Row("Tomorrow", "Moves it off today", R.drawable.ic_calendar, c(7), Pic.MORNING) { moveOn(t) }))
 
     /** The circle on the card. The timing decides what the tick means, and he can correct it. */
     fun tick(t: Task) {
@@ -58,7 +70,7 @@ internal class TaskSheets(private val a: MainActivity) {
     fun clear(t: Task) {
         val g = Engine.stale().firstOrNull { it.task.id == t.id }
         val all = listOf(Why.BEFORE, Why.UNREAL, Why.DROPPED).sortedBy { if (it == g?.guess) 0 else 1 }
-        s.list(t("Clear “{0}”", t.title), (g?.let { t("{0}. ", it.reason) } ?: "") + t("It won’t count as work you did today."), all.map { w -> Sheets.Row(w.label, w.about, R.drawable.ic_broom, c(if (w == Why.BEFORE) 3 else if (w == Why.UNREAL) 6 else 5)) { leave(t, w) } })
+        s.list(t("Clear “{0}”", t.title), (g?.let { t("{0}. ", it.reason) } ?: "") + t("It won’t count as work you did today."), all.map { w -> Sheets.Row(w.label, w.about, R.drawable.ic_broom, c(if (w == Why.BEFORE) 3 else if (w == Why.UNREAL) 6 else 5), if (w == Why.BEFORE) Pic.TICK else if (w == Why.UNREAL) Pic.ASK else Pic.BROOM) { leave(t, w) } })
     }
 
     fun leave(t: Task, w: Why) { val said = Engine.leave(t, w); a.draw(true); s.say(said, "Undo") { App.store.unfinishTask(t.id); a.draw(true) } }
@@ -66,12 +78,12 @@ internal class TaskSheets(private val a: MainActivity) {
     // ---- focus ----
 
     /** Work on one thing, asked for by itself. */
-    fun work() = firstFocus { focus() }
+    fun work(first: String = "") = firstFocus { focus(first) }
 
     private fun firstFocus(go: () -> Unit) = a.turn("focus", true, App.prefs.focusUntil != 0L, go)
 
-    private fun focus() {
-        var mins = 25; val name = a.field("", "What are you working on?")
+    private fun focus(first: String) {
+        var mins = 25; val name = a.field(first, "What are you working on?")
         s.show {
             put(a.title("Work on one thing", ink, 22f), 18); put(a.small("The phone closes until you’re done. Calls, your Quran and maps still open, and prayer still comes first.", ink), 5); put(name, 14)
             val box = a.col(); put(box, 16); fun fill() { box.removeAllViews(); box.put(a.pills(listOf(15, 25, 45, 60, 90), mins, { t("{0} min", it) }) { mins = it; fill() }) }; fill()
@@ -94,7 +106,7 @@ internal class TaskSheets(private val a: MainActivity) {
                 }
             } else null,
             if (ev != null) Sheets.Row("Clear just this one", "Stays in your calendar, and leaves your day", R.drawable.ic_broom, c(6)) { hide(Calendars.one(ev), ev.title) } else null,
-            if (ev != null) Sheets.Row("Clear every one", "For a class that ended, or one that isn’t yours", R.drawable.ic_broom, c(6)) { hide(Calendars.every(ev), ev.title) } else null))
+            if (ev != null) Sheets.Row("Clear every one", "For a class that ended, or one that isn’t yours", R.drawable.ic_broom, c(6), Pic.CALENDAR) { hide(Calendars.every(ev), ev.title) } else null))
     }
 
     private fun tie(key: String, spot: String) { App.prefs.eventSpots = App.prefs.eventSpots + (key to spot); Engine.tripsChanged(); GuardService.poke(); a.draw(true); s.say("The phone will close when it’s time to leave.") }

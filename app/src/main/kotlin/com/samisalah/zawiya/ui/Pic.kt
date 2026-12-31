@@ -73,7 +73,13 @@ enum class Pic(val id: String, val res: Int, val color: Int) {
     WALL("wall", R.drawable.pic_wall, 0xFF6F7A3A.toInt()),
     WILTED("wilted", R.drawable.pic_wilted, 0xFF5A4A6E.toInt()),
     STORM("storm", R.drawable.pic_storm, 0xFF2B2F57.toInt()),
-    BLOOM("bloom", R.drawable.pic_bloom, 0xFFC97A2B.toInt());
+    BLOOM("bloom", R.drawable.pic_bloom, 0xFFC97A2B.toInt()),
+    EDIT("edit", R.drawable.pic_edit, 0xFF2F6FA8.toInt()),
+    PLUS("plus", R.drawable.pic_plus, 0xFF3C8D5A.toInt()),
+    UNDO("undo", R.drawable.pic_undo, 0xFF7D4B8E.toInt()),
+    FILE("file", R.drawable.pic_file, 0xFF4C7A8F.toInt()),
+    PASTE("paste", R.drawable.pic_paste, 0xFFA0602C.toInt()),
+    WIDER("wider", R.drawable.pic_wider, 0xFF6B57B0.toInt());
 
     companion object {
         /** The words for a kind of task that isn’t also the name of its picture. */

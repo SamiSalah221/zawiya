@@ -108,10 +108,10 @@ internal class HabitsPage(private val a: MainActivity) {
 
     fun add(i: Item) { App.prefs.minimums = App.prefs.minimums + i; if (App.prefs.minimumsFrom.isEmpty()) App.prefs.minimumsFrom = Engine.currentDay().toString(); a.draw(true); s.say(t("{0} is on your day now.", i.title)) }
 
-    private fun pick() { val mine = App.prefs.minimums.map { it.id }; s.list("From his day", "All optional.", Library.all.filter { it.id !in mine && it.id !in Engine.off() }.map { i -> Sheets.Row(i.title, t("{0}, {1} min. {2}", if (i.friday) "Fridays" else i.seg?.label ?: "Any time", i.minutes, i.about), R.drawable.ic_add, c(3)) { add(i) } }) }
+    private fun pick() { val mine = App.prefs.minimums.map { it.id }; s.list("From his day", "All optional.", Library.all.filter { it.id !in mine && it.id !in Engine.off() }.map { i -> Sheets.Row(i.title, t("{0}, {1} min. {2}", if (i.friday) "Fridays" else i.seg?.label ?: "Any time", i.minutes, i.about), R.drawable.ic_add, c(3), habitPic(i.id)) { add(i) } }) }
 
-    private fun own() {
-        val name = a.field("", "Like witr before sleep"); var seg: Seg? = null; var mins = 10
+    fun own(first: String = "") {
+        val name = a.field(first, "Like witr before sleep"); var seg: Seg? = null; var mins = 10
         s.show {
             put(a.title("Your own habit", ink, 22f), 18); put(name, 14); val b = a.col(); put(b)
             fun fill() { b.removeAllViews(); with(b) {

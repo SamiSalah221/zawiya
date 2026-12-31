@@ -110,7 +110,7 @@ internal class DayPage(private val a: MainActivity) {
     }
 
     fun due(e: Event) = s.list(e.title, t("Due {0}.", Say.long(d)), listOf(
-        Sheets.Row("Make it a task", "So the day finds time for it", R.drawable.ic_check, POINTS[3].second) { a.tasks.edit(null, e.title) },
+        Sheets.Row("Make it a task", "So the day finds time for it", R.drawable.ic_check, POINTS[3].second, Pic.WORK) { a.tasks.edit(null, e.title) },
         Sheets.Row("Clear it", "Already handed in, or not yours", R.drawable.ic_broom, POINTS[6].second) { val k = Calendars.one(e); App.store.hide(k, e.title, d.toString()); a.draw(true); s.say("Cleared.", "Undo") { App.store.unhide(k); a.draw(true) } }))
 
     /** The colors of a row that sits on the page itself. */
@@ -176,15 +176,15 @@ internal class DayPage(private val a: MainActivity) {
         fun set(how: String?, said: String) { val was = rec(x); Engine.fix(x, how); a.draw(true); s.say(said, "Undo") { App.store.putPrayer(x.key, was); GuardService.poke(); a.draw(true) } }
         s.list(t("{0}, {1}", name, Say.short(x.date)), if (begun) Say.stop(state(x)) else t("Adhan at {0}. {1}.", Engine.hm(x.adhan), state(x)), listOfNotNull(
             if (begun && r.how != "mosque") Sheets.Row("I prayed it at the masjid", "", R.drawable.ic_prayers, POINTS[2].second) { set("mosque", t("{0} at the masjid.", name)) } else null,
-            if (begun && r.how != "home") Sheets.Row("I prayed it at home", "You’re saying this before Allah", R.drawable.ic_check, POINTS[3].second) { set("home", t("{0}, prayed.", name)) } else null,
-            if (begun && r.how != "missed" && App.now() > x.ends) Sheets.Row("I missed it", "No shame in writing it down", R.drawable.ic_pen, POINTS[5].second) { set("missed", "Written down. Make it up when you can.") } else null,
-            if (r.doneAt != null) Sheets.Row("I haven’t prayed it yet", "Takes the log off", R.drawable.ic_broom, POINTS[6].second) { set(null, "Taken off.") } else null,
+            if (begun && r.how != "home") Sheets.Row("I prayed it at home", "You’re saying this before Allah", R.drawable.ic_check, POINTS[3].second, Pic.HOME) { set("home", t("{0}, prayed.", name)) } else null,
+            if (begun && r.how != "missed" && App.now() > x.ends) Sheets.Row("I missed it", "No shame in writing it down", R.drawable.ic_pen, POINTS[5].second, Pic.CLOCK) { set("missed", "Written down. Make it up when you can.") } else null,
+            if (r.doneAt != null) Sheets.Row("I haven’t prayed it yet", "Takes the log off", R.drawable.ic_broom, POINTS[6].second, Pic.UNDO) { set(null, "Taken off.") } else null,
             a.masjidPage.skipRow(x),
-            if (OtherMasjid.may(x)) Sheets.Row("I’m already at a masjid", "One you haven’t saved", R.drawable.ic_prayers, POINTS[2].second) { a.startActivity(android.content.Intent(a, ElsewhereActivity::class.java).putExtra(ElsewhereActivity.KEY, x.key)) } else null,
+            if (OtherMasjid.may(x)) Sheets.Row("I’m already at a masjid", "One you haven’t saved", R.drawable.ic_prayers, POINTS[2].second, Pic.PIN) { a.startActivity(android.content.Intent(a, ElsewhereActivity::class.java).putExtra(ElsewhereActivity.KEY, x.key)) } else null,
             if (OtherMasjid.taken(x)) Sheets.Row("I’m not there after all", "Takes back that you’re at a masjid", R.drawable.ic_broom, POINTS[6].second) { OtherMasjid.undo(); a.draw(true) } else null,
             recitedRow(a, x),
             if (App.prefs.adhkar == "zawiya" && App.prefs.shows("adhkar")) Sheets.Row("Adhkar after it", if (x.prayer.id == "fajr" || x.prayer.id == "maghrib") "Longer after this one" else "About 5 minutes", R.drawable.ic_adhkar, POINTS[0].second) { a.open("adhkar after ${x.prayer.id}") } else null,
-            if (Engine.makeUpsOn()) Sheets.Row(t("I prayed one make up {0} too", name), t("{0} left", left(x)), R.drawable.ic_add, POINTS[7].second) { Engine.madeUp(x.prayer); a.draw(true); s.say(t("One less. {0} left.", left(x)), "Undo") { Engine.giveBack(x.prayer); a.draw(true) } } else null)) {
+            if (Engine.makeUpsOn()) Sheets.Row(t("I prayed one make up {0} too", name), t("{0} left", left(x)), R.drawable.ic_add, POINTS[7].second, Pic.MAKEUP) { Engine.madeUp(x.prayer); a.draw(true); s.say(t("One less. {0} left.", left(x)), "Undo") { Engine.giveBack(x.prayer); a.draw(true) } } else null)) {
             about.forEach { put(a.small(it, Night), 8) }
         }
     }

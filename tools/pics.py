@@ -111,6 +111,16 @@ PIC.update(
  bloom=('#C97A2B','<g transform="translate(50,33) rotate(0)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(45)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(90)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(135)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(180)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(225)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(270)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><g transform="translate(50,33) rotate(315)"><ellipse cx="0" cy="-17" rx="8" ry="12" fill="#FFF6E6"/></g><circle cx="50" cy="33" r="10" fill="#FFD27A"/><path d="M50,58V70" fill="none" stroke="#5E8F4E" stroke-width="4"/>'),
 )
 
+# what a row of an action sheet does
+PIC.update(
+ edit=('#2F6FA8',p_('M28,60L33,43L66,10L80,24L47,57Z',GO)+p_('M66,10L73,3L87,17L80,24Z','#E79AA6')+p_('M28,60L33,43L47,57Z',CR)+p_('M28,60L30.5,51.5L36.5,57.5Z',DK)),
+ plus=('#3C8D5A',c_(50,35,28,CR)+p_('M50,20V50M35,35H65','none','#3C8D5A',7)),
+ undo=('#7D4B8E',p_('M34,24H58A15,15 0 0 1 58,54H36','none',CR,7)+p_('M44,10L30,24L44,38','none',GO,7)),
+ file=('#4C7A8F',p_('M28,4H60L74,18V66H28Z',CR)+p_('M60,4V18H74Z','#B8CBD6')+p_('M38,30H64M38,41H64M38,52H54','none','#9DB9CC',4)),
+ paste=('#A0602C',r_(28,10,44,56,GO,5)+r_(33,17,34,44,CR,2)+r_(40,4,20,12,DK,4)+p_('M39,29H61M39,39H61M39,49H52','none','#C9B79A',3.6)),
+ wider=('#6B57B0',c_(50,35,30,'#8C7BC8')+c_(50,35,18,'#B3A6E0')+p_('M50,48C43,39 38,34 38,27A12,12 0 0 1 62,27C62,34 57,39 50,48Z',CR)+c_(50,27,4.6,'#6B57B0')),
+)
+
 # ---- the three places, 390 wide. The names go on in the app, so they can be read in any language ----
 def S_(n,x,y,w): return f'<g transform="translate({x},{y}) scale({w/100})">{PIC[n][1]}</g>'
 bk=lambda x,b,hs,cs,w=17: o(*[r_(x+i*(w+2),b-h,w,h,c,2)+r_(x+i*(w+2)+4,b-h+12,w-8,4,GO) for i,(h,c) in enumerate(zip(hs,cs))])

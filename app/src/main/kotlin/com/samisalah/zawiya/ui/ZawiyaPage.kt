@@ -230,7 +230,7 @@ internal class ZawiyaPage(private val a: MainActivity) {
         val now = Engine.owed()
         s.show {
             put(a.title("How many are left?", ink, 22f), 18)
-            val v = Prayer.entries.map { p -> val f = a.field("${now[p] ?: 0}", p.label).apply { inputType = InputType.TYPE_CLASS_NUMBER; contentDescription = t(p.label) }; put(a.row { put(a.label(p.label, 16f, ink.text, MEDIUM), 0, 0, WRAP, 1f); put(f, 12, a.dp(140)) }, 10); p to f }
+            val v = Prayer.entries.map { p -> val f = a.field("${now[p] ?: 0}", p.label).apply { inputType = InputType.TYPE_CLASS_NUMBER; id = android.view.View.generateViewId() }; put(a.row { put(a.label(p.label, 16f, ink.text, MEDIUM).apply { labelFor = f.id }, 0, 0, WRAP, 1f); put(f, 12, a.dp(140)) }, 10); p to f }
             put(a.button("Save", ink, true) { v.forEach { (p, f) -> f.text.toString().trim().toIntOrNull()?.let { Engine.setLeft(p, it.coerceIn(0, 99_999)) } }; App.prefs.makeUps = true; s.close(); a.draw(true) }, 20); put(a.button("Cancel", ink, false) { s.close() }, 10)
         }
     }
