@@ -10341,3 +10341,6 @@ Skipped
 Didn’t happen
 انجام نشد
 
+What’s waiting
+آنچه در انتظار است
+

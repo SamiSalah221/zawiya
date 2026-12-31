@@ -1,5 +1,6 @@
 package com.samisalah.zawiya.ui
 
+import android.widget.TextView
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -168,6 +169,7 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val morning = live && h === Hours.FAJR && now >= shape.sunrise && now < shape.slots[1].adhan
         val ink = Ink(h.band, h.band, h.onBand, h.softBand, h.softBand, h.onBand, h.onBand, h.band, h.onBand)
         a.page.put(sky(h, x, morning, current, empty = cards.isEmpty() && pills.isEmpty()))
+        a.nowAt = a.page.getChildAt(a.page.childCount - 1)
         share(a.page.getChildAt(a.page.childCount - 1))
         a.page.put(col {
             setBackgroundColor(h.band); pad(0, dp(12), 0, dp(14)); tag = "body"
@@ -196,13 +198,16 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
         val logged = App.store.prayers(x.date.toString())[x.key]?.how != null
         // after sunrise nothing here may read as if Fajr can still be prayed on time
         val line = if (morning) t("Sunrise {0}", Engine.hm(reads.shape.sunrise)) else reads.state(x)
-        val fajr = if (!morning) "" else if (logged) t("Fajr, {0}", reads.state(x)) else if (Engine.resting) "" else t("Fajr isn’t marked yet")
+        val fajr = if (!morning) "" else if (!logged && x.adhan < App.prefs.startedAt) t("Before you started here") else if (logged) t("Fajr, {0}", reads.state(x)) else if (Engine.resting) "" else t("Fajr isn’t marked yet")
         val free = if (empty) freeFor(h) else ""
         FrameLayout(a).apply {
             tag = "sky-${h.id}"; background = SkyArt(a, h, .8f, true, 26, words = true); minimumHeight = dp(if (empty) 176 else 136)
             isClickable = true; isFocusable = true; foreground = press(h.onSky); isAccessibilityHeading = true
             contentDescription = listOf(t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), line), fajr, free).filter { it.isNotEmpty() }.joinToString(" ")
             setOnClickListener { reads.prayerSheet(x) }
+            val sky = this; val said = contentDescription
+            // large text takes the whole width, so the calligraphy gets a line of its own under the words
+            val khatt = if (morning) null else KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 48, 92)
             addView(col {
                 pad(dp(18), dp(12), dp(if (big > 1.3f) 18 else 110), dp(18))
                 put(row {
@@ -211,11 +216,19 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
                 })
                 put(label(line, 15f, h.onSky), 2)
                 if (fajr.isNotEmpty()) put(label(fajr, 15f, h.onSky), 2)
-                if (current && !Engine.resting) { val c = label("", 17f, h.onSky, BOLD); put(c, 4); reads.count(c) }
+                if (current && !Engine.resting) { val c = label("", 17f, h.onSky, BOLD); put(c, 4); count(sky, said, c) }
                 if (free.isNotEmpty()) put(label(free, 15f, h.onSky, MEDIUM), 8)
+                if (khatt != null && big > 1.3f) put(khatt, 4, WRAP).let { (khatt.layoutParams as LinearLayout.LayoutParams).gravity = Gravity.END }
             }, FrameLayout.LayoutParams(FILL, WRAP))
-            if (!morning) addView(KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 48, 92), FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply { setMargins(dp(14), 0, dp(14), dp(12)); marginEnd = dp(14) })
+            if (khatt != null && big <= 1.3f) addView(khatt, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply { setMargins(dp(14), 0, dp(14), dp(12)); marginEnd = dp(14) })
         }
+    }
+
+    /** The countdown is drawn on the sky, so the screen reader hears it as part of the sky. It is not a live region, or it would speak every minute. */
+    private fun count(sky: View, said: CharSequence, line: TextView) {
+        reads.count(line)
+        val tick = a.each
+        a.each = { tick(); sky.contentDescription = if (line.text.isEmpty()) said else t("{0}. {1}", said.toString().trimEnd('.'), line.text.toString()) }
     }
 
     /** What an empty part is free for, from what the day already says about this time. */
@@ -320,7 +333,8 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
     fun skies(today: LocalDate, first: Boolean): Unit = with(a) {
         val now = App.now(); val mine = reads.shape.slots
         val recs = App.store.prayers(today.toString())
-        val present = mine.lastOrNull { it.adhan <= now && now < it.ends && recs[it.key]?.doneAt == null } ?: mine.firstOrNull { it.adhan > now }
+        // after Isha nothing is left today, so Fajr's sky counts to the next one
+        val present = mine.lastOrNull { it.adhan <= now && now < it.ends && recs[it.key]?.doneAt == null } ?: mine.firstOrNull { it.adhan > now } ?: mine.first()
         // the heading is for a screen reader: the skies say it by themselves to everyone else
         a.page.put(View(a).apply {
             contentDescription = t("Your prayers today") + if (first) ". " + t("There are five. Zawiya walks you through each one.") else ""
@@ -339,13 +353,17 @@ internal class FiveParts(private val a: MainActivity, private val reads: DayPage
                 background = SkyArt(a, h, .8f, true, if (here) 26 else 20, words = true)
                 minimumHeight = dp(if (here) 136 else 100); isClickable = true; isFocusable = true; foreground = press(h.onSky)
                 contentDescription = t("{0}, {1}. {2}", x.label, Engine.hm(x.adhan), sub); setOnClickListener { reads.prayerSheet(x) }
+                if (here) a.nowAt = this
+                val sky = this; val said = contentDescription
+                val khatt = KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 44, 88)
                 addView(col {
                     pad(dp(18), dp(12), dp(if (big > 1.3f) 18 else 110), dp(14))
                     put(row { put(label(t("{0} {1}", x.label, Engine.bare(x.adhan)), if (here) 29f else 24f, h.onSky, BOLD), 0, WRAP); if (done) put(badge(22), 8, dp(22), dp(22)) })
                     if (sub.isNotEmpty()) put(label(sub, 14.5f, h.onSky), 1)
-                    if (here) { val c = label("", 17f, h.onSky, BOLD); put(c, 4); reads.count(c) }
+                    if (here) { val c = label("", 17f, h.onSky, BOLD); put(c, 4); count(sky, said, c) }
+                    if (big > 1.3f) put(khatt, 4, WRAP).let { (khatt.layoutParams as LinearLayout.LayoutParams).gravity = Gravity.END }
                 }, FrameLayout.LayoutParams(FILL, WRAP))
-                addView(KhattView(a, if (x.jumuah) "jumuah" else h.id, h.pen, 44, 88), FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply { setMargins(dp(14), 0, dp(14), dp(10)); marginEnd = dp(14) })
+                if (big <= 1.3f) addView(khatt, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply { setMargins(dp(14), 0, dp(14), dp(10)); marginEnd = dp(14) })
             })
         }
     }

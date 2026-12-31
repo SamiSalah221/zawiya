@@ -10318,3 +10318,6 @@ Lo saltaste
 Didn’t happen
 No se hizo
 
+What’s waiting
+Lo que está pendiente
+

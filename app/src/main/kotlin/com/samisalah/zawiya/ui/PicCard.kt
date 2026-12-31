@@ -74,7 +74,8 @@ fun LinearLayout.cards(across: Int, list: List<Card>, top: Int = 0) {
         put(context.row {
             isBaselineAligned = false
             some.forEachIndexed { k, x -> put(context.picCard(x), if (k == 0) 0 else context.dp(10), 0, FILL, 1f) }
-            repeat(n - some.size) { put(View(context), context.dp(10), 0, 1, 1f) }
+            // as tall as the row and never the one that decides it: a spacer with a height of its own squashes the cards beside it
+            repeat(n - some.size) { put(android.widget.Space(context), context.dp(10), 0, FILL, 1f) }
         }, if (i == 0) top else 10)
     }
 }

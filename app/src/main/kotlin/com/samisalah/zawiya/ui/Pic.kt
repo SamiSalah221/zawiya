@@ -46,7 +46,7 @@ enum class Pic(val id: String, val res: Int, val color: Int) {
     STAND("stand", R.drawable.pic_stand, 0xFFA0602C.toInt()),
     LAMP("lamp", R.drawable.pic_lamp, 0xFFB07D12.toInt()),
     PLANE("plane", R.drawable.pic_plane, 0xFF2F7FB5.toInt()),
-    MOON("moon", R.drawable.pic_moon, 0xFF2A2F66.toInt()),
+    MOON("moon", R.drawable.pic_moon, 0xFF525AA8.toInt()),
     MORNING("morning", R.drawable.pic_morning, 0xFFD0802A.toInt()),
     EVENING("evening", R.drawable.pic_evening, 0xFFA8482C.toInt()),
     WAKING("waking", R.drawable.pic_waking, 0xFF4C86B8.toInt()),

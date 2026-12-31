@@ -15,12 +15,16 @@ internal class Slides(c: Context, private val step: Int) : HorizontalScrollView(
         val to = ((from + step / 2) / step * step).coerceIn(0, far())
         smoothScrollTo(if (RTL) far() - to else to, 0)
     }
-    override fun fling(velocity: Int) = rest(scrollX + velocity / 6)
+    private var flung = false
+    override fun fling(velocity: Int) { flung = true; rest(scrollX + velocity / 6) }
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(e: MotionEvent): Boolean {
         val up = e.actionMasked == MotionEvent.ACTION_UP
+        // cleared here and not on the way down, which a card takes for itself before the row starts to slide
+        if (up) flung = false
         val took = super.onTouchEvent(e)
-        if (up) post { rest(scrollX) }
+        // a fling is already on its way to a card, and a second scroll here would stop it where it started
+        if (up && !flung) post { rest(scrollX) }
         return took
     }
 }

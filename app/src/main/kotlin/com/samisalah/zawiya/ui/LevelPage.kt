@@ -114,7 +114,7 @@ internal class LevelPage(private val a: MainActivity) {
         val now = App.now(); val first = p.level == Stage.NEW.n
         masjidPage.onDay(); saveMasjidCard(); dayPage.notices(today)
         // the five skies run to both edges, and what’s under them keeps the margin
-        dayPage.skies(today, first); nowAt = null
+        dayPage.skies(today, first)
         inset { simpleDay(today, shape, now, first) }
     }
 
