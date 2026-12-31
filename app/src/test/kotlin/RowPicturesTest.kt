@@ -140,8 +140,8 @@ class RowPicturesTest : Phone() {
         for ((tab, room) in listOf(MainActivity.DAY to null, MainActivity.ZAWIYA to null, MainActivity.PHONE to null, MainActivity.APPS to null, MainActivity.APPS to "try", MainActivity.APPS to "adhan")) {
             val a = main(tab); if (room != null) a.into(room)
             val top = a.window.decorView; val scroll = all(top).first { it is android.widget.ScrollView && it.isShown }
-            (scroll.parent as View).dispatchApplyWindowInsets(android.view.WindowInsets.Builder().setInsets(android.view.WindowInsets.Type.statusBars(), android.graphics.Insets.of(0, high, 0, 0)).build())
-            settle(); assertTrue("${room ?: tab} starts at ${scroll.top}, not under the clock", scroll.top == high)
+            (scroll.parent.parent as View).dispatchApplyWindowInsets(android.view.WindowInsets.Builder().setInsets(android.view.WindowInsets.Type.statusBars(), android.graphics.Insets.of(0, high, 0, 0)).build())
+            settle(); assertTrue("${room ?: tab} starts at ${(scroll.parent as View).top}, not under the clock", (scroll.parent as View).top == high)
             scroll.scrollTo(0, 500); settle()
             assertTrue("${room ?: tab} doesn’t scroll", scroll.scrollY > 0)
             val b = android.graphics.Bitmap.createBitmap(top.width, high, android.graphics.Bitmap.Config.ARGB_8888); top.draw(android.graphics.Canvas(b))

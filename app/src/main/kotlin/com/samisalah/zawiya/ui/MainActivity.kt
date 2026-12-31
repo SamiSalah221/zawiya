@@ -107,14 +107,14 @@ class MainActivity : Activity() {
         inside = colors(); Skin.now = inside
         page = col()
         scroll = ScrollView(this).apply { addView(page); isVerticalScrollBarEnabled = false; isFillViewport = true }
-        // the frame lets the plus rise over the bar, so the page has to be held under the clock by itself
-        scroll.addOnLayoutChangeListener { v, l, t, r, b, _, _, _, _ -> v.clipBounds = android.graphics.Rect(0, 0, r - l, b - t) }
+        // the frame lets the plus rise over the bar, so what scrolls is held under the clock by a frame of its own
+        val under = FrameLayout(this).apply { addView(scroll, FrameLayout.LayoutParams(FILL, FILL)) }
         bar = BottomBar(this, listOf(Triple(DAY, "Day", Pic.WORK), Triple(ZAWIYA, "Zawiya", Pic.MASJID), Triple(PHONE, "Phone", Pic.CALL), Triple(APPS, "Apps", Pic.APPS)), ::go) { tasks.add() }
         // the scroll stops where the bar starts, however tall its names make it
         bar.addOnLayoutChangeListener { v, _, t, _, b, _, ot, _, ob -> if (b - t != ob - ot) v.post(::fit) }
         frame = FrameLayout(this).apply {
             clipChildren = false; layoutDirection = if (RTL) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
-            addView(scroll, FrameLayout.LayoutParams(FILL, FILL))
+            addView(under, FrameLayout.LayoutParams(FILL, FILL))
             addView(bar, FrameLayout.LayoutParams(FILL, WRAP, Gravity.BOTTOM))
         }
         sheets = Sheets(this, frame).apply { onChange = { catchBack(); icons(); search.focusBack() } }
@@ -130,7 +130,7 @@ class MainActivity : Activity() {
                 // the page moved up by the picture, so bring the field being typed in back into sight once it’s laid out
                 if (k > 0) scroll.post { currentFocus?.let { f -> f.requestRectangleOnScreen(android.graphics.Rect(0, 0, f.width, f.height), true) } }
             }
-            scroll.layoutParams = (scroll.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top }
+            under.layoutParams = (under.layoutParams as FrameLayout.LayoutParams).apply { topMargin = s.top }
             bar.setPadding(0, 0, 0, s.bottom); bars()
             cover?.setPadding(0, clearTop, 0, clearBottom); paint(); i
         }
