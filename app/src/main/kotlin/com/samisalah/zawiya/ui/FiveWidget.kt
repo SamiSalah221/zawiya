@@ -56,9 +56,7 @@ class FiveWidget : AppWidgetProvider() {
 
         /** One prayer. Tapping it opens Zawiya on it, where it can be marked or fixed. */
         private fun prayer(c: Context, g: Glance, l: Glance.Line, i: Int, f: Glance.Five, look: Pair<Tone, Tone>, point: Int) = RemoteViews(c.packageName, if (f.wide) R.layout.five_arch else R.layout.five_line).apply {
-            // the one to pray is filled: the one on now until it’s prayed, then the next one, as behind Pray
-            val toPray = g.lines.any { it.state == Glance.State.NOW && !it.prayed }
-            val on = if (toPray) l.state == Glance.State.NOW && !l.prayed else l.slot.key == g.next.key; val gone = l.state == Glance.State.PAST; val dp = c.resources.displayMetrics.density
+            val on = g.filled(l); val gone = l.state == Glance.State.PAST; val dp = c.resources.displayMetrics.density
             setInt(R.id.five_one, "setBackgroundResource", if (f.wide && f.arch) R.drawable.widget_arch else if (f.wide || on) R.drawable.widget_tile else 0)
             Widgets.fill(this, R.id.five_one, look) { if (on) it.now else it.panel }
             if (f.wide) setViewPadding(R.id.five_one, (3 * dp).toInt(), if (f.arch) point else (4 * dp).toInt(), (3 * dp).toInt(), (4 * dp).toInt())
@@ -77,7 +75,7 @@ class FiveWidget : AppWidgetProvider() {
 /** What both widgets are made with. They're drawn by the launcher, in the phone's own letters, so everything is measured here first. */
 object Widgets {
     /**
-     * The colors by day and by night. They only differ when it follows the phone. With the sun, which it is until someone picks another,
+     * The colors by day and by night. They only differ when it follows the phone. Like Zawiya, which it is until someone picks another,
      * goes by the same rule as the app, and a widget is drawn again at sunrise and at every adhan.
      */
     fun look(): Pair<Tone, Tone> = when (App.prefs.widgetLook) {

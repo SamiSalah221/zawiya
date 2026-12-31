@@ -300,9 +300,12 @@ internal class SetupPage(private val a: MainActivity) {
     }
 
     private fun hello(c: LinearLayout, b: LinearLayout) {
-        // otherwise it's up in the arch
-        if (short) c.put(KhattView(a, "zawiya", ink.gold, 48, 220), 6, WRAP)
-        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 29f), if (short) 12 else 4)
+        // it's here unless it's up in the arch, and it comes back when there's no room for that
+        val name = KhattView(a, "zawiya", ink.gold, 48, 220)
+        if (!short) wall?.let { name.out = true; it.spare = name }
+        name.above = a.dp(6); name.below = a.dp(if (short) 12 else 8)
+        c.put(name, 0, WRAP)
+        c.put(a.title("Welcome to Zawiya", ink, if (short) 24f else 29f), if (short) 0 else 4)
         named(t("Welcome to Zawiya"))
         c.words("Zawiya helps you pray on time. At prayer time it can close your phone until you’ve prayed.")
         val own = App.app.picked

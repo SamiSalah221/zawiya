@@ -59,6 +59,8 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     // the rest is for setup, which stands the same arch over a page of its own
     /** Its own heights in pixels, over [bar]: with the arch, the least the arch gets, and the strip without it. */
     private var own: Triple<Int, Int, Int>? = null
+    /** What stands in the page in the arch's place when there's no room for it. */
+    internal var spare: KhattView? = null
     private var icon: Drawable? = null
     private var arched = true
     /** A wall with [art] in its arch, or with [arch] false only a strip of wall. The system's icons are left to the page. */
@@ -71,6 +73,8 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path(); private val m = Matrix()
     private var bare = false
+    /** Only the strip is up. The tests look at this. */
+    internal val bareNow: Boolean get() = bare
     private var archFits = true
     private var stackedHeight = 0
     /** The line was drawn past its place. The tests look at this. */
@@ -87,14 +91,18 @@ class ArchHead(c: Context, ink: Ink, private val word: String?, private val hDp:
     override fun onMeasure(w: Int, h: Int) {
         val d = context.dp(1); val text = lineHeight()
         val ideal = own?.let { bar + it.first } ?: context.dp(hDp)
-        val least = bar + (own?.second ?: if (word == null) 60 * d else 108 * d + text)
+        val least = least()
         val strip = bar + (own?.third ?: if (word == null) 8 * d else maxOf(48 * d, text + 14 * d))
         val across = MeasureSpec.getSize(w)
         archFits = inArch(across); val two = stacked(across); stackedHeight = two?.height ?: 0
-        bare = !arched || !archFits || room in 0 until least
+        bare = goes(across)
         val low = if (two == null) strip else maxOf(strip, bar + two.height + 14 * d)
         setMeasuredDimension(across, if (bare) low else Arch.height(room, ideal, least, low))
     }
+
+    private fun least(): Int = bar + (own?.second ?: if (word == null) 60 * context.dp(1) else 108 * context.dp(1) + lineHeight())
+    /** Whether there's only room for the strip on a screen [across] wide. */
+    internal fun goes(across: Int): Boolean = !arched || !inArch(across) || room in 0 until least()
 
     /** The line at its smallest. */
     private fun shortest(): Float { letters(sp(13.5f)); return p.measureText(line) }
@@ -195,6 +203,10 @@ class ShutColumn(c: Context) : LinearLayout(c) {
         val top = (0 until childCount).map { getChildAt(it) }.firstOrNull { head(it) != null }
         if (top != null) {
             val free = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+            // what stands in for the arch is left out while the room is counted
+            val head = head(top)!!
+            fun stand(out: Boolean) { head.spare?.let { s -> s.out = out; var v: View? = s; while (v != null && v !== this) { v.forceLayout(); v = v.parent as? View } } }
+            stand(true)
             var taken = paddingTop + paddingBottom
             for (i in 0 until childCount) {
                 val v = getChildAt(i)
@@ -207,9 +219,9 @@ class ShutColumn(c: Context) : LinearLayout(c) {
                 inner.measure(getChildMeasureSpec(w, side, inner.layoutParams?.width ?: FILL), free)
                 taken += inner.measuredHeight + at.topMargin + at.bottomMargin + (scrolls?.let { it.paddingTop + it.paddingBottom } ?: 0)
             }
-            val head = head(top)!!
             head.room = if (MeasureSpec.getMode(h) == MeasureSpec.UNSPECIFIED) -1 else maxOf(0, MeasureSpec.getSize(h) - taken)
             head.forceLayout(); top.forceLayout()
+            stand(!head.goes(MeasureSpec.getSize(w)))
         }
         super.onMeasure(w, h)
     }

@@ -77,6 +77,7 @@ abstract class Phone {
         App.prefs.startedAt = t("2026-12-29T00:00"); App.prefs.masajid = listOf(ICC); App.prefs.method = Method.MASJID
         App.prefs.hadBefore = false   // nobody here is asked to pick a level, unless a test says they are
         App.prefs.newLook = "no"   // nobody is told about the new look either
+        org.robolectric.Shadows.shadowOf(App.app.packageManager).setCanRequestPackageInstalls(false)   // it outlives the test that sets it
         Engine.timesChanged(); Engine.tripsChanged(); Calendars.forget()
         at("2026-12-29T14:00")
         for (p in listOf("fajr", "dhuhr")) pray("2026-12-29/$p")

@@ -39,11 +39,11 @@ class WidgetActivity : Activity() {
         page.removeAllViews()
         page.put(title("Widget colors", ink, 27f)); page.put(body("Both of Zawiya’s widgets follow this.", ink), 6)
         // two rows of two, so every name has room
-        fun name(x: String) = when (x) { "sun" -> "With the sun"; "night" -> "Night"; "clear" -> "See through"; else -> "Like the phone" }
+        fun name(x: String) = when (x) { "sun" -> "Like Zawiya"; "night" -> "Night"; "clear" -> "See through"; else -> "Like the phone" }
         listOf(listOf("sun", "night"), listOf("clear", "phone")).forEachIndexed { i, two ->
             page.put(pills(two, App.prefs.widgetLook, ::name, ink) { App.prefs.widgetLook = it; Glances.soon(); draw() }, if (i == 0) 22 else 7)
         }
-        page.put(small(when (App.prefs.widgetLook) { "night" -> "Dark and gold, all day."; "clear" -> "Your wallpaper shows behind it, dimmed so the times still read."; "phone" -> "Light by day and dark by night, when your phone changes."; else -> "They change with the sun, like Zawiya." }, ink), 10)
+        page.put(small(when (App.prefs.widgetLook) { "night" -> "Dark and gold, all day."; "clear" -> "Your wallpaper shows behind it, dimmed so the times still read."; "phone" -> "Light by day and dark by night, when your phone changes."; else -> "They look the way Zawiya does." }, ink), 10)
         // the real thing on a piece of sky, and a touch on it does nothing here
         val w = resources.configuration.screenWidthDp - 84f; val h = 220f; val frame = FrameLayout(this).apply { background = box(0xFF7DBDE0.toInt(), 0, 24); setPadding(dp(20), dp(20), dp(20), dp(20)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS }
         val g = Glances.now() ?: Glance.sample(Engine.zone, Engine.date(), App.prefs.hijriShift)

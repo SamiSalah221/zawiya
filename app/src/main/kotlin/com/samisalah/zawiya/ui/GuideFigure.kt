@@ -19,6 +19,7 @@ import com.samisalah.zawiya.core.Dot
 import com.samisalah.zawiya.core.Limb
 import com.samisalah.zawiya.core.Motion
 import com.samisalah.zawiya.core.Reel
+import com.samisalah.zawiya.core.Role
 import com.samisalah.zawiya.core.Shape
 import com.samisalah.zawiya.core.Tag
 import com.samisalah.zawiya.core.t
@@ -102,7 +103,9 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
         private fun paint(g: Canvas, s: Shape, k: Float) {
             val alpha = (s.alpha.coerceIn(0f, 1f) * 255).toInt()
             // the dark parts get a light edge first, so they stand out from the ground
-            Colors.figureEdge(s.role)?.let { p.style = Paint.Style.STROKE; p.strokeWidth = EDGE; p.strokeJoin = Paint.Join.ROUND; p.color = it; p.alpha = alpha; shape(g, s) }
+            // the round close up is ringed in gold already, and an edge would cover the ring
+            val ringed = s is Dot && s.role == Role.MAT && s.rx == s.ry
+            Colors.figureEdge(s.role)?.takeIf { !ringed }?.let { p.style = Paint.Style.STROKE; p.strokeWidth = EDGE; p.strokeJoin = Paint.Join.ROUND; p.color = it; p.alpha = alpha; shape(g, s) }
             p.style = Paint.Style.FILL; p.color = Colors.figure(s.role); p.alpha = alpha
             when (s) {
                 is Dot, is Limb, is Blob -> shape(g, s)

@@ -113,7 +113,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
         if (!run.who && run.back()) draw() else leave()
     }
 
-    fun leave() { if (!host.keeps) count(); run.night = null; host.leave() }
+    fun leave() { if (!host.keeps) count(); host.leave() }
 
     private fun today() = Engine.date(App.now()).toEpochDay()
 

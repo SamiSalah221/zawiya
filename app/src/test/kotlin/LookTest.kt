@@ -3,7 +3,6 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.view.View
-import android.os.SystemClock
 import android.view.ViewGroup
 import android.widget.TextView
 import com.samisalah.zawiya.core.Door
@@ -13,6 +12,8 @@ import com.samisalah.zawiya.core.Doors
 import com.samisalah.zawiya.core.Step
 import com.samisalah.zawiya.core.Task
 import com.samisalah.zawiya.guard.Engine
+import com.samisalah.zawiya.guard.Walk
+import com.samisalah.zawiya.ui.GuideView
 import com.samisalah.zawiya.ui.MainActivity
 import com.samisalah.zawiya.ui.Skin
 import com.samisalah.zawiya.ui.WidgetActivity
@@ -37,10 +38,22 @@ class LookTest : Phone() {
     private fun around(look: String) {
         App.prefs.look = look
         App.prefs.lat = ICC.lat; App.prefs.lng = ICC.lng; App.prefs.level = 1; Engine.timesChanged()
-        for (s in Step.entries - Step.DONE) { App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main(); page(a, look, "setup_${s.id}", 1.4f) }
+        for (s in Step.entries - Step.DONE) { App.prefs.setup = s.id; App.prefs.setupEnded = false; val a = main(); assertSame(if (look == "light") Skin.LIGHT else Skin.DARK, a.ink); page(a, look, "setup_${s.id}", 1.4f) }
         App.prefs.setup = "done"; App.prefs.guideWho = "man"; App.prefs.guideAsked = true
-        val a = main(); a.open("guide pray"); settle()
-        for (i in 1..6) { page(a, look, "guide_$i", 1f); a.press("Why"); page(a, look, "guide_why_$i", 1f); a.press("Back to the step"); SystemClock.sleep(600); a.press("Next") }
+        val ink = if (look == "light") Skin.SHUT_DAY else Skin.SHUT_NIGHT
+        // standing, bowing, prostrating and sitting, then two of wudu. A run left over from another test would keep its own look
+        for ((room, steps) in listOf("guide pray" to listOf("p-fatihah", "p-ruku", "p-sujud", "p-tashahhud"), "guide wudu" to listOf("hands", "face"))) {
+            Walk.page = null
+            val a = main(); a.open(room); settle()
+            for (step in steps) {
+                val run = Walk.page!!; run.at = run.moves.indexOfFirst { it.step == step }; assertTrue("$room has no $step", run.at >= 0); run.page = 0; run.why = false
+                a.draw(); settle()
+                assertSame("$step in the $look look", ink, (find(a.window.decorView) { it is GuideView } as GuideView).ink)
+                page(a, look, "guide_$step", 1f)
+                run.why = true; a.draw(); settle(); page(a, look, "guide_why_$step", 1f)
+            }
+        }
+        Walk.page = null
         val w = Robolectric.buildActivity(WidgetActivity::class.java).setup().get()
         // the preview on it is drawn by the launcher’s own parts, and its colors are measured by the rules
         shot(w, "look_${look}_widgets"); read((w.window.decorView.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ViewGroup).getChildAt(0).let { page -> (page as ViewGroup).also { it.removeViewAt(it.childCount - 2) } }, "$look widgets")

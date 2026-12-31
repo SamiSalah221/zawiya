@@ -107,6 +107,7 @@ class MainActivity : Activity() {
     private val search = FindPage(this)
 
     private val main = Handler(Looper.getMainLooper())
+    private val newLook = Runnable { if (atHome()) NewLook.show(this) }
     private val clock = object : Runnable { override fun run() { each(); main.postDelayed(this, 1000L) } }
     private val onBack = OnBackInvokedCallback { back() }
     private var catching = false
@@ -143,11 +144,11 @@ class MainActivity : Activity() {
     }
 
     /** In from outside, by the names widgets, notifications and the stand use. */
-    private fun enter(tab: String?, room: String?) { val way = Home.lead(tab, room); door = way.door; foldsOpen.clear(); day = null; rooms.clear(); rooms.addAll(way.rooms) }
+    private fun enter(tab: String?, room: String?) { if (room?.startsWith("guide") == true) Walk.page?.night = null; val way = Home.lead(tab, room); door = way.door; foldsOpen.clear(); day = null; rooms.clear(); rooms.addAll(way.rooms) }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra("tab")?.let { enter(it, i.getStringExtra("room")) }; tapped = i.getStringExtra("prayer"); shared(i) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("door", door?.id); o.putString("before", before?.id); o.putStringArrayList("folds", ArrayList(foldsOpen.map { it.id })); o.putStringArrayList("rooms", ArrayList(rooms)); o.putBoolean("list", home.open) }
-    override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; draw(); jump(); tapped(); if (!asked) main.post { askLevel(); if (atHome()) NewLook.show(this) }; main.removeCallbacks(clock); main.post(clock) }
+    override fun onResume() { super.onResume(); Updates.looking = true; day = null; LevelStart.settle(this); setup.resumed(); Calendars.refresh { if (page.childCount > 0 && !sheets.showing && currentFocus !is android.widget.EditText) draw(true) }; val asked = tapped != null; if (!asked) main.post(::askLevel); draw(); jump(); tapped(); main.removeCallbacks(clock); main.post(clock) }
     override fun onPause() { super.onPause(); Voice.stop(); Updates.looking = false; main.removeCallbacks(clock); Glances.soon() }
 
     /** A prayer tapped on a widget. The page opens on it, and marking it is still up to him. */
@@ -230,7 +231,7 @@ class MainActivity : Activity() {
     /** The whole day, which is one tap behind My day. Anything from the first screen that needs it comes here. */
     internal fun whole() { goDoor(Door.DAY); open("whole") }
 
-    internal fun open(room: String) { sheets.hush(); if (room == "whole") day = null; rooms.addLast(room); draw(); scroll.scrollTo(0, 0); jump(); page.translationX = dp(if (RTL) -28 else 28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
+    internal fun open(room: String) { sheets.hush(); if (room.startsWith("guide")) Walk.page?.night = null; if (room == "whole") day = null; rooms.addLast(room); draw(); scroll.scrollTo(0, 0); jump(); page.translationX = dp(if (RTL) -28 else 28).toFloat(); page.alpha = .4f; page.animate().translationX(0f).alpha(1f).setDuration(170).start() }
 
     internal fun back() {
         when {
@@ -290,7 +291,7 @@ class MainActivity : Activity() {
                 if (!App.prefs.placed && behind != Door.PHONE) { page.pad(dp(22), dp(18), dp(22), dp(48)); wayOut(); dayPage.welcome() }
                 else when (behind) { Door.PRAY -> prayDoor.draw(); Door.DAY -> dayDoor.draw(); Door.PHONE -> phoneDoor.draw() }
             }
-            else -> { page.pad(0, 0, 0, 0); home.draw() }
+            else -> { page.pad(0, 0, 0, 0); home.draw(); main.removeCallbacks(newLook); main.post(newLook) }
         }
         each(); catchBack()
         if (keep) scroll.post { scroll.scrollTo(0, y) }

@@ -127,12 +127,17 @@ object Khatt {
 class KhattView(c: Context, private val name: String, color: Int, private val hDp: Int, private val maxWDp: Int = 160, /** Keeps the full width, so names line up in a list. */ private val even: Boolean = false) : View(c) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    /** It's up in an arch instead, so here it takes no room. */
+    internal var out = false
+    /** Room of its own above and under it, which goes when it does. */
+    internal var above = 0; internal var below = 0
     override fun onMeasure(w: Int, h: Int) {
+        if (out) return setMeasuredDimension(0, 0)
         val word = Khatt[name]; val hh = context.dp(hDp)
         val ww = if (word == null) hh * 1.5f else hh * word.w / word.h
-        setMeasuredDimension(if (even) context.dp(maxWDp) else minOf(ww.roundToInt(), context.dp(maxWDp)), hh)
+        setMeasuredDimension(if (even) context.dp(maxWDp) else minOf(ww.roundToInt(), context.dp(maxWDp)), hh + above + below)
     }
-    override fun onDraw(g: Canvas) = Khatt.draw(g, name, width / 2f, height / 2f, width.toFloat(), height.toFloat(), p)
+    override fun onDraw(g: Canvas) { val h = height - above - below; Khatt.draw(g, name, width / 2f, above + h / 2f, width.toFloat(), h.toFloat(), p) }
 }
 
 /** A flat band of sky with two columns of tiles down its left side, laid as that part of the day passes. */

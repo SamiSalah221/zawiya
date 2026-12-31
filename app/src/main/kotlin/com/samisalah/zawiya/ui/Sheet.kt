@@ -24,14 +24,18 @@ import com.samisalah.zawiya.R
 class Sheets(private val a: Activity, private val root: FrameLayout) {
     private var open: View? = null
     private var note: View? = null
+    /** What to do when they close the sheet that’s up. Another sheet taking its place isn’t closing it. */
+    private var closing: (() -> Unit)? = null
+    /** A short message is on the screen, maybe with something to tap. */
+    val saying: Boolean get() = note != null
     private val main = Handler(Looper.getMainLooper())
     /** Room for the gesture bar. */
     var bottom = 0
     var onChange: () -> Unit = {}
     val showing: Boolean get() = open != null
 
-    fun show(build: LinearLayout.() -> Unit) {
-        close(false); hush()
+    fun show(closed: (() -> Unit)? = null, build: LinearLayout.() -> Unit) {
+        close(false); hush(); closing = closed
         val box = a.col {
             background = GradientDrawable().apply { setColor(Night.bg); val r = a.dp(28).toFloat(); cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }
             pad(a.dp(22), a.dp(10), a.dp(22), bottom + a.dp(18)); isClickable = true
@@ -55,9 +59,10 @@ class Sheets(private val a: Activity, private val root: FrameLayout) {
     fun close(tell: Boolean = true) {
         val v = open ?: return
         open = null
+        val done = closing; closing = null
         (a.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).hideSoftInputFromWindow(v.windowToken, 0)
         v.isClickable = false; v.animate().alpha(0f).setDuration(120).withEndAction { root.removeView(v) }.start()
-        if (tell) onChange()
+        if (tell) { onChange(); done?.invoke() }
     }
 
     /** A yes or no question. */

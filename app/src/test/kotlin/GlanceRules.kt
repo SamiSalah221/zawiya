@@ -48,6 +48,18 @@ fun glanceRules(timetable: File) {
     at("${d}T16:20", done("$d/fajr") + later, rest = true).let { eq(it.marks(), ".....", "nothing is marked"); eq(it.states(), "--N++", "the times stay"); eq(it.iqamah(it.lines[1], 0), "Iqamah 1:00", "and nothing is waiting") }
     at("${d}T16:20", mapOf("$d/fajr" to Rec(doneAt = 1, how = "missed"), "$d/dhuhr" to Rec(doneAt = 1, how = "excused"), "$d/asr" to Rec(Plan.HOME))).let { eq(it.marks(), ".....", "missed, excused or only planned isn't a star") }
 
+    // the one a widget fills is the one to pray
+    fun Glance.lit() = lines.filter(::filled).joinToString { it.slot.prayer.id }
+    eq(at("${d}T09:00", done("$d/fajr")).lit(), "dhuhr", "before Dhuhr, the next one")
+    eq(at("${d}T13:00", done("$d/fajr")).lit(), "dhuhr", "the one that’s on"); eq(at("${d}T13:00", done("$d/dhuhr")).lit(), "asr", "once it’s prayed, the next")
+    eq(at("${d}T23:00").lit(), "isha", "Isha until it’s prayed"); eq(at("${d}T23:00", done("$d/isha")).lit(), "", "then tomorrow’s Fajr is next, which isn’t on it")
+    eq(at("2026-12-30T00:40").lit(), "isha", "still last night’s after midnight"); eq(at("2026-12-30T00:40", done("$d/isha")).lit(), "", "and nothing once it’s prayed")
+    eq(at("${d}T13:00", later, false).lit(), "dhuhr", "kept for later, it’s still the one"); eq(at("${d}T15:40", later, false).lit(), "dhuhr, asr", "joined, both")
+    eq(at("${d}T15:40", done("$d/dhuhr", "$d/asr"), false).lit(), "maghrib", "both prayed")
+    for (x in listOf("09:00", "13:00", "16:20", "23:00")) eq(at("${d}T$x", rest = true).lit(), "", "nothing on a day without prayer, at $x")
+    eq(at("2027-01-01T12:45").lit(), "dhuhr", "Jumu’ah on a Friday"); eq(at("2027-01-01T11:00").lit(), "dhuhr", "and ahead of it")
+    eq(hm(at("${d}T06:30").until), "07:31", "a widget is drawn again at sunrise")
+
     // how often it changes: every adhan, sunrise, midnight and the last third, and no more
     fun turns(day: String, near: Boolean = true): List<String> { val out = ArrayList<String>(); var x = t("${day}T04:00"); val end = x + 24 * HOUR; while (true) { x = at(java.time.Instant.ofEpochMilli(x).atZone(Z).toLocalDateTime().toString(), near = near).until; if (x >= end) return out; out += hm(x) } }
     eq(turns(d), listOf("06:02", "07:31", "12:30", "15:11", "17:29", "18:43", "00:00", "01:51"), "eight times a day"); eq(turns("2027-01-01").size, 11, "and when each khutbah starts on a Friday")
