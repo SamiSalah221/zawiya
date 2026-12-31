@@ -10132,15 +10132,6 @@ Leer y consultar
 Learn wudu and prayer
 Aprende el wudu y la oración
 
-With the sun
-Según el sol
-
-Light
-Claro
-
-Dark
-Oscuro
-
 Where each thing is from
 De dónde viene cada cosa
 
@@ -10212,9 +10203,6 @@ Pruébalos antes de necesitarlos
 
 What Zawiya still needs from your phone
 Lo que Zawiya todavía necesita de tu teléfono
-
-With the sun, light or dark
-Según el sol, claro u oscuro
 
 Nothing by that name. Try another word.
 No hay nada con ese nombre. Prueba otra palabra.
@@ -10297,3 +10285,5 @@ Tu teléfono no se cerrará. Puedes activarlo cuando quieras en la pestaña «Ap
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 Verás los horarios de oración cuando abras Zawiya. Puedes activar el cierre cuando quieras en la pestaña «Apps».
 
+Tap to change the language
+Toca para cambiar el idioma

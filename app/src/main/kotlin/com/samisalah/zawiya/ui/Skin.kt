@@ -19,7 +19,7 @@ object Skin {
 
     /**
      * The closed phone’s colors at [at]: those of the prayer whose time is in. A screen about one prayer takes that prayer’s instead.
-     * The guide and setup still go by the Look setting, with [SHUT_DAY] and [SHUT_NIGHT].
+     * The guide goes by the sun instead, with [SHUT_DAY] and [SHUT_NIGHT].
      */
     fun shut(at: Long = App.now()): Ink = of((runCatching { hour(at) }.getOrNull() ?: Hours.ISHA).inside)
 
@@ -43,13 +43,10 @@ object Skin {
     /** The colors for a page inside the app: the place’s own where [room] has one, and else those of the prayer whose time is in. */
     fun inside(room: String?, at: Long = App.now()): Ink = of(Hours.place(room) ?: hour(at).inside)
 
-    /** True from Maghrib to sunrise by the app’s own times, unless they picked one look. */
-    fun dark(at: Long = App.now()): Boolean = Colors.dark(App.prefs.look) {
+    /** True from Maghrib to sunrise by the app’s own times. The guide goes by it. */
+    fun dark(at: Long = App.now()): Boolean {
         // before the app knows where it is, or when the times can’t be worked out, the clock decides
         val day = if (App.prefs.placed) runCatching { Engine.shape(Engine.date(at)) }.getOrNull() else null
-        Colors.dark(at, day?.sunrise, day?.slots?.getOrNull(3)?.adhan, Instant.ofEpochMilli(at).atZone(Engine.zone).hour)
+        return Colors.dark(at, day?.sunrise, day?.slots?.getOrNull(3)?.adhan, Instant.ofEpochMilli(at).atZone(Engine.zone).hour)
     }
-
-    /** Light or dark by the Look setting, for setup and the widget colors page. */
-    fun plain(): Ink = if (dark()) DARK else LIGHT
 }

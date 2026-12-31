@@ -10155,15 +10155,6 @@ Read and look up
 Learn wudu and prayer
 یاد گرفتن وضو و نماز
 
-With the sun
-با خورشید
-
-Light
-روشن
-
-Dark
-تیره
-
 Where each thing is from
 هر چیز از کجاست
 
@@ -10235,9 +10226,6 @@ Try them before you need them
 
 What Zawiya still needs from your phone
 آنچه زاویه هنوز از گوشی تو لازم دارد
-
-With the sun, light or dark
-همراه خورشید، روشن یا تاریک
 
 Nothing by that name. Try another word.
 چیزی با این نام نیست. واژهٔ دیگری بزن.
@@ -10320,3 +10308,5 @@ Your phone won’t close. You can turn that on any time on the Apps tab.
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 وقت‌های نماز را وقتی زاویه را باز کنی می‌بینی. قفل شدن را هر وقت خواستی در برگه‌ی «برنامه‌ها» روشن کن.
 
+Tap to change the language
+برای تغییر زبان بزنید

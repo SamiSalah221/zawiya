@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tick on a prayed prayer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp" android:height="22dp" android:viewportWidth="22" android:viewportHeight="22">
+    <path android:fillColor="#FFFFFF" android:pathData="M0,11a11,11 0 1 0 22,0a11,11 0 1 0 -22,0z" />
+    <path android:pathData="M6,11.5L9.5,15L16,8" android:strokeColor="#1E7A4C" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

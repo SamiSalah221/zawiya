@@ -170,9 +170,9 @@ class MainActivity : Activity() {
 
     /**
      * Every page wears the colors of the prayer whose time it is, and a place with its own keeps them. The Phone tab is one of those
-     * places. Setup keeps the light or the dark, which the arch at its top is drawn in.
+     * places. Setup wears the sky of the step it’s on.
      */
-    private fun colors(): Ink = if (setup.up) Skin.plain() else Skin.inside(top ?: if (tab == PHONE) "usage" else null)
+    private fun colors(): Ink = if (setup.up) setup.colors() else Skin.inside(top ?: if (tab == PHONE) "usage" else null)
 
     /** The next adhan came while a page was open. It waits while they’re typing, or a sheet or the guide is up. */
     private fun turned() {

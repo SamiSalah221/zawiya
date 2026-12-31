@@ -1,6 +1,6 @@
 """Makes the app's pictures: one for each thing a person can tap, and the three places (the library, the tree, the fountain).
 
-    python tools/pics.py          writes res/drawable/pic_*.xml, res/drawable/place_*.xml and ui/Pic.kt
+    python tools/pics.py          writes res/drawable/pic_*.xml, res/drawable/place_*.xml, res/drawable/widget_sky_*.xml and ui/Pic.kt
     python tools/pics.py --look   also writes build/pics.svg, all of them on one sheet
 
 Change a picture here and never in those files. Needs fonttools, for the few letters inside pictures."""
@@ -146,7 +146,29 @@ def vector(name,svg,w,h):
     s=f'<!-- Made by tools/pics.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{w}dp" android:height="{h}dp" android:viewportWidth="{w}" android:viewportHeight="{h}">\n{x}\n</vector>\n'
     open(os.path.join(RES,name+'.xml'),'w',encoding='utf8',newline='\n').write(s)
 
+# ---- the five skies on the home screen widget, 58 by 92. The one that's on is taller and edged in gold ----
+# sky at the top and bottom, the ground, the sun or moon and how far down it stands. core/Hours.kt has the same colors
+SKIES=dict(fajr=('#33477F','#E8B3A8','#7D8CC4','#FFD98A',.66),dhuhr=('#6DB9E3','#E4F4FB','#F1D7A8','#FFC94D',.24),asr=('#F3B94E','#FDEBC6','#E2A24C','#FFF6DF',.40),
+ maghrib=('#C9472F','#FFC27A','#C7604A','#FFE3A3',.62),isha=('#0C1130','#363C7C','#444C8C','#FFF3CE',.30))
+def arch(x,t,w,b,up,low): return f'M{x},{t+up}A{up},{up} 0 0 1 {x+up},{t}H{x+w-up}A{up},{up} 0 0 1 {x+w},{t+up}V{b-low}Q{x+w},{b} {x+w-low},{b}H{x+low}Q{x},{b} {x},{b-low}Z'
+def sky(name,on):
+    top,bottom,land,orb,at=SKIES[name]; x,t,w,b=(3,3,52,89) if on else (0,14,58,92); h=b-t; up=w//2; low=8 if on else 10
+    def disc(cx,cy,r,c,a=1): return shape(f'M{f(cx-r)},{f(cy)}a{f(r)},{f(r)} 0 1 0 {f(2*r)},0a{f(r)},{f(r)} 0 1 0 {f(-2*r)},0z',{'fill':c,'opacity':a},'    ')
+    out=[f'    <path android:pathData="{arch(x,t,w,b,up,low)}">\n        <aapt:attr name="android:fillColor">\n            <gradient android:type="linear" android:startX="0" android:startY="{t}" android:endX="0" android:endY="{b}" android:startColor="{argb(top)}" android:endColor="{argb(bottom)}" />\n        </aapt:attr>\n    </path>']
+    cx=x+w*.58; cy=t+h*at
+    if name=='isha':
+        out+=[disc(cx,cy,9,orb),disc(cx+4.5,cy-2.5,7.8,'#161C45')]
+        out+=[disc(x+w*a,t+h*q,1,'#FFFFFF') for a,q in ((.2,.22),(.34,.46),(.78,.5),(.84,.24),(.5,.1))]
+    else: out+=[disc(cx,cy,14,'#FFFFFF',.28),disc(cx,cy,8.5,orb)]
+    g=t+h*.78
+    out.append(shape(f'M{x},{f(g)}C{f(x+w*.3)},{f(g-6)} {f(x+w*.6)},{f(g+4)} {x+w},{f(g-3)}V{b-low}Q{x+w},{b} {x+w-low},{b}H{x+low}Q{x},{b} {x},{b-low}Z',{'fill':land},'    '))
+    if on: out.append(shape(arch(1.5,1.5,55,90.5,27.5,10),{'stroke':'#FFD98A','stroke-width':'3'},'    '))
+    n='widget_sky_'+name+('_on' if on else '')
+    q=f'<!-- Made by tools/pics.py -->\n<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="58dp" android:height="92dp" android:viewportWidth="58" android:viewportHeight="92">\n'+'\n'.join(out)+'\n</vector>\n'
+    open(os.path.join(RES,n+'.xml'),'w',encoding='utf8',newline='\n').write(q)
+
 for n,(c,s) in PIC.items(): vector('pic_'+n,s,100,70)
+for n in SKIES: sky(n,False); sky(n,True)
 for n,(s,c) in PLACES.items(): vector('place_'+n,s,390,764)
 k='package com.samisalah.zawiya.ui\n\nimport com.samisalah.zawiya.R\n\n/** Every picture in the app and the color it stands on. Made by tools/pics.py, so change them there. */\nenum class Pic(val id: String, val res: Int, val color: Int) {\n'
 k+=',\n'.join(f'    {n.upper()}("{n}", R.drawable.pic_{n}, {argb(c).replace("#","0x")}.toInt())' for n,(c,s) in PIC.items())+';\n\n    companion object { fun of(id: String): Pic? = entries.firstOrNull { it.id == id } }\n}\n'

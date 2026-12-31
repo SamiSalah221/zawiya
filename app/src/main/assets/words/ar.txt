@@ -9183,15 +9183,6 @@ Read and look up
 Learn wudu and prayer
 تعلّم الوضوء والصلاة
 
-With the sun
-مع الشمس
-
-Light
-فاتح
-
-Dark
-داكن
-
 Where each thing is from
 مصدر كل شيء
 
@@ -9263,9 +9254,6 @@ Try them before you need them
 
 What Zawiya still needs from your phone
 ما تزال زاوية تحتاجه من هاتفك
-
-With the sun, light or dark
-مع الشمس، أو فاتح أو داكن
 
 Nothing by that name. Try another word.
 لا شيء بهذا الاسم. جرّب كلمة أخرى.
@@ -9348,3 +9336,5 @@ Your phone won’t close. You can turn that on any time on the Apps tab.
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 سترى أوقات الصلاة حين تفتح زاوية. ويمكنك تشغيل القفل في أي وقت من تبويب «التطبيقات».
 
+Tap to change the language
+اضغط لتغيير اللغة

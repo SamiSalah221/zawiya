@@ -3,6 +3,7 @@ package com.samisalah.zawiya.ui
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.util.SizeF
 import android.view.View
@@ -12,18 +13,19 @@ import android.widget.FrameLayout
 import android.widget.ScrollView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Glance
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Glances
 
 /** The widgets' colors. The home screen opens this when someone holds a widget and picks its settings. Leaving at any point keeps the widget. */
 class WidgetActivity : Activity() {
-    /** The page's own colors, like the pages inside the app. */
+    /** The page's own colors, those of the prayer whose time it is. */
     private lateinit var ink: Ink
     private lateinit var page: android.widget.LinearLayout
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        ink = Skin.plain()
+        ink = Skin.inside(null)
         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)))
         page = col().apply { pad(dp(22), dp(26), dp(22), dp(26)) }
         setContentView(ScrollView(this).apply {
@@ -38,10 +40,14 @@ class WidgetActivity : Activity() {
     private fun draw() {
         page.removeAllViews()
         page.put(title("Widget colors", ink, 27f)); page.put(body("Both of Zawiya’s widgets follow this.", ink), 6)
-        // two rows of two, so every name has room
-        fun name(x: String) = when (x) { "sun" -> "Like Zawiya"; "night" -> "Night"; "clear" -> "See through"; else -> "Like the phone" }
-        listOf(listOf("sun", "night"), listOf("clear", "phone")).forEachIndexed { i, two ->
-            page.put(pills(two, App.prefs.widgetLook, ::name, ink) { App.prefs.widgetLook = it; Glances.soon(); draw() }, if (i == 0) 22 else 7)
+        val looks = listOf(Triple("sun", "Like Zawiya", Pic.LANTERN), Triple("night", "Night", Pic.MOON), Triple("clear", "See through", Pic.HOME), Triple("phone", "Like the phone", Pic.CALL))
+        looks.forEachIndexed { i, (id, name, pic) ->
+            // anything else that was stored looks like Zawiya, so that one is marked
+            val on = App.prefs.widgetLook.let { now -> if (now == id) true else id == "sun" && looks.none { it.first == now } }
+            page.put(choice(name, ink, true, pic) { App.prefs.widgetLook = id; Glances.soon(); draw() }.apply {
+                isSelected = on
+                if (on) foreground = box(Color.TRANSPARENT, 0, 24).apply { setStroke(dp(4), Hours.GOLD) }
+            }, if (i == 0) 22 else 10)
         }
         page.put(small(when (App.prefs.widgetLook) { "night" -> "Dark and gold, all day."; "clear" -> "Your wallpaper shows behind it, dimmed so the times still read."; "phone" -> "Light by day and dark by night, when your phone changes."; else -> "They look the way Zawiya does." }, ink), 10)
         // the real thing on a piece of sky, and a touch on it does nothing here

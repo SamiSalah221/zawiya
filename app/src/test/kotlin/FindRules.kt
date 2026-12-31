@@ -14,7 +14,7 @@ private val SAID: Map<Lang, List<Pair<String, String>>> = mapOf(
         "esha" to "times", "jummah" to "friday", "jumuah" to "friday", "juma" to "friday", "which way is mecca" to "qibla", "how to make wudu" to "wudu",
         "make it louder" to "adhan", "stop scrolling" to "reels", "bigger text" to "reading", "period" to "rest", "set up" to "setup",
         "at the masjid" to "atmasjid", "what he recited" to "recited", "clean out" to "clean", "what it learned" to "learned", "add-ons" to "addons",
-        "test the lock" to "try", "test the adhan" to "try", "dark mode" to "look", "phone today" to "report", "see the whole day" to "whole",
+        "test the lock" to "try", "test the adhan" to "try", "phone today" to "report", "see the whole day" to "whole",
         "the tree" to "tree", "fountain" to "fountain", "others that may open" to "extras", "i forgot to log a prayer" to "prayers",
         "find my mosque" to "masjid", "block websites" to "sites", "delete zawiya" to "strict", "new phone" to "data", "ramadan" to "ramadan"),
     Lang.AR to listOf("كيف أصلي" to "guide", "متى العصر" to "times", "هاتفي لا يفتح" to "closes", "طوارئ" to "closes", "فاتتني الفجر" to "prayers",
@@ -314,7 +314,7 @@ fun findRules(assets: File) {
     answerRules(assets)
     val everything = Levels.shown(null)
     val ids = Find.all.map { it.id }
-    eq(ids.size, 75, "the drawing’s lines, and every page since"); eq(ids.size, ids.distinct().size, "each with its own id")
+    eq(ids.size, 74, "the drawing’s lines, and every page since"); eq(ids.size, ids.distinct().size, "each with its own id")
     val prefs = assets.resolveSibling("kotlin/com/samisalah/zawiya/data/Prefs.kt").readText()
     for (h in Find.all) {
         n++; check(h.name.isNotBlank() && h.about.isNotBlank() && h.words.isNotBlank()) { "${h.id}: something is empty" }

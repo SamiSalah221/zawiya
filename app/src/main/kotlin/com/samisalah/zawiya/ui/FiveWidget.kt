@@ -6,10 +6,13 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.SystemClock
+import android.text.SpannableString
 import android.text.StaticLayout
 import android.text.TextPaint
+import android.text.style.StyleSpan
 import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
@@ -20,6 +23,7 @@ import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Tone
 import com.samisalah.zawiya.core.Glance
 import com.samisalah.zawiya.core.t
+import com.samisalah.zawiya.core.widgetSky
 import com.samisalah.zawiya.guard.Engine
 import com.samisalah.zawiya.guard.Glances
 
@@ -32,12 +36,18 @@ class FiveWidget : AppWidgetProvider() {
     companion object {
         private val SIZES = listOf(203f to 220f, 276f to 220f, 349f to 220f, 203f to 337f, 276f to 337f, 349f to 337f, 349f to 455f, 412f to 117f, 554f to 117f, 697f to 117f, 554f to 184f, 697f to 250f).map { (w, h) -> SizeF(w, h) }
 
+        /** Each prayer's sky, and the same one when it's on. */
+        private val SKIES = listOf(R.drawable.widget_sky_fajr to R.drawable.widget_sky_fajr_on, R.drawable.widget_sky_dhuhr to R.drawable.widget_sky_dhuhr_on,
+            R.drawable.widget_sky_asr to R.drawable.widget_sky_asr_on, R.drawable.widget_sky_maghrib to R.drawable.widget_sky_maghrib_on, R.drawable.widget_sky_isha to R.drawable.widget_sky_isha_on)
+
         fun view(c: Context, sizes: List<SizeF> = emptyList(), g: Glance? = Glances.now()): RemoteViews = Widgets.sized(sizes.ifEmpty { SIZES }) { one(c, g, it) }
 
         private fun one(c: Context, g: Glance?, size: SizeF): RemoteViews {
             if (g == null) return Widgets.ask(c, size)
-            val f = g.five(Widgets.room(c, g, size)); val look = Widgets.look(); val px = c.resources.displayMetrics.density
-            return RemoteViews(c.packageName, if (f.wide) R.layout.five_wide else R.layout.five_tall).apply {
+            val f = g.five(Widgets.room(c, g, size)); val look = Widgets.look(g.at); val px = c.resources.displayMetrics.density
+            // five skies side by side, unless they picked one of the other looks
+            val skies = f.wide && Widgets.skies
+            return RemoteViews(c.packageName, if (skies) R.layout.five_sky else if (f.wide) R.layout.five_wide else R.layout.five_tall).apply {
                 Widgets.root(this, c, size, look)
                 setViewVisibility(R.id.five_head, if (f.day > 0) View.VISIBLE else View.GONE)
                 Widgets.text(this, R.id.five_day, g.day(f.short), f.day, look) { it.soft }
@@ -45,7 +55,7 @@ class FiveWidget : AppWidgetProvider() {
                 Widgets.count(this, R.id.five_beside, g, if (f.one) f.count else 0f, g.lead(), look); Widgets.count(this, R.id.five_under, g, if (f.one) 0f else f.count, g.lead(), look)
                 removeAllViews(R.id.five_all)
                 g.lines.forEachIndexed { i, l ->
-                    addView(R.id.five_all, prayer(c, g, l, i, f, look, if (!f.arch) 0 else (px * .17f * (size.height - 2 * Glance.edge(size.height) - (if (f.one) f.count * 1.2f + 7 else (f.day + f.count) * 1.2f + 11))).toInt()))
+                    addView(R.id.five_all, prayer(c, g, l, i, f, skies, look, if (!f.arch) 0 else (px * .17f * (size.height - 2 * Glance.edge(size.height) - (if (f.one) f.count * 1.2f + 7 else (f.day + f.count) * 1.2f + 11))).toInt()))
                     if (i == 0 && f.sun > 0) addView(R.id.five_all, RemoteViews(c.packageName, R.layout.five_sun).apply {
                         setViewLayoutWidth(R.id.five_star, f.star, TypedValue.COMPLEX_UNIT_DIP)
                         val tone: (Tone) -> Int = { if (g.at >= g.sunrise) it.quiet else it.soft }; Widgets.text(this, R.id.five_name, t("Sunrise"), f.sun, look, tone); Widgets.text(this, R.id.five_time, Engine.bare(g.sunrise), f.sun, look, tone)
@@ -55,17 +65,24 @@ class FiveWidget : AppWidgetProvider() {
         }
 
         /** One prayer. Tapping it opens Zawiya on it, where it can be marked or fixed. */
-        private fun prayer(c: Context, g: Glance, l: Glance.Line, i: Int, f: Glance.Five, look: Pair<Tone, Tone>, point: Int) = RemoteViews(c.packageName, if (f.wide) R.layout.five_arch else R.layout.five_line).apply {
+        private fun prayer(c: Context, g: Glance, l: Glance.Line, i: Int, f: Glance.Five, skies: Boolean, look: Pair<Tone, Tone>, point: Int) = RemoteViews(c.packageName, if (skies) R.layout.five_sky_arch else if (f.wide) R.layout.five_arch else R.layout.five_line).apply {
             val on = g.filled(l); val gone = l.state == Glance.State.PAST; val dp = c.resources.displayMetrics.density
-            setInt(R.id.five_one, "setBackgroundResource", if (f.wide && f.arch) R.drawable.widget_arch else if (f.wide || on) R.drawable.widget_tile else 0)
-            Widgets.fill(this, R.id.five_one, look) { if (on) it.now else it.panel }
-            if (f.wide) setViewPadding(R.id.five_one, (3 * dp).toInt(), if (f.arch) point else (4 * dp).toInt(), (3 * dp).toInt(), (4 * dp).toInt())
-            setViewLayoutWidth(R.id.five_star, f.star, TypedValue.COMPLEX_UNIT_DIP); setViewLayoutHeight(R.id.five_star, f.star, TypedValue.COMPLEX_UNIT_DIP)
+            // under a sky nothing is filled in: the one that's on is taller, edged in gold and its name is bold
+            val filled = on && !skies; val past = gone && !skies
+            val star = if (skies) (f.star * 1.4f).coerceAtMost(20f) else f.star
+            if (skies) setImageViewResource(R.id.five_sky, SKIES[l.slot.prayer.ordinal].let { if (on) it.second else it.first })
+            else {
+                setInt(R.id.five_one, "setBackgroundResource", if (f.wide && f.arch) R.drawable.widget_arch else if (f.wide || on) R.drawable.widget_tile else 0)
+                Widgets.fill(this, R.id.five_one, look) { if (on) it.now else it.panel }
+                if (f.wide) setViewPadding(R.id.five_one, (3 * dp).toInt(), if (f.arch) point else (4 * dp).toInt(), (3 * dp).toInt(), (4 * dp).toInt())
+                setColorStateList(R.id.five_star, "setImageTintList", ColorStateList.valueOf(look.first.let { if (on) it.onNow else it.star }), ColorStateList.valueOf(look.second.let { if (on) it.onNow else it.star }))
+            }
+            setViewLayoutWidth(R.id.five_star, star, TypedValue.COMPLEX_UNIT_DIP); setViewLayoutHeight(R.id.five_star, star, TypedValue.COMPLEX_UNIT_DIP)
             setViewVisibility(R.id.five_star, if (l.prayed) View.VISIBLE else View.INVISIBLE)
-            setColorStateList(R.id.five_star, "setImageTintList", ColorStateList.valueOf(look.first.let { if (on) it.onNow else it.star }), ColorStateList.valueOf(look.second.let { if (on) it.onNow else it.star }))
-            Widgets.text(this, R.id.five_name, l.slot.label, f.name, look) { if (on) it.onNow else if (gone) it.quiet else it.text }
-            Widgets.text(this, R.id.five_time, Engine.bare(l.slot.adhan), f.time, look) { if (on) it.onNow else if (gone) it.quiet else it.text }
-            Widgets.text(this, R.id.five_more, g.iqamah(l, if (l.slot.jumuah) f.khutbah else f.iqamah, if (f.wide) "\n" else ", "), f.more, look) { if (on) it.onNow else if (gone) it.quiet else it.soft }
+            Widgets.text(this, R.id.five_name, l.slot.label, f.name, look) { if (filled) it.onNow else if (past) it.quiet else it.text }
+            if (skies && on) setTextViewText(R.id.five_name, SpannableString(t(l.slot.label)).apply { setSpan(StyleSpan(Typeface.BOLD), 0, length, 0) })
+            Widgets.text(this, R.id.five_time, Engine.bare(l.slot.adhan), f.time, look) { if (filled) it.onNow else if (past) it.quiet else it.text }
+            Widgets.text(this, R.id.five_more, g.iqamah(l, if (l.slot.jumuah) f.khutbah else f.iqamah, if (f.wide) "\n" else ", "), f.more, look) { if (filled) it.onNow else if (past) it.quiet else it.soft }
             setContentDescription(R.id.five_one, g.said(l))
             setOnClickPendingIntent(R.id.five_one, Widgets.open(c, i + 1, l.slot.key))
         }
@@ -74,13 +91,13 @@ class FiveWidget : AppWidgetProvider() {
 
 /** What both widgets are made with. They're drawn by the launcher, in the phone's own letters, so everything is measured here first. */
 object Widgets {
-    /**
-     * The colors by day and by night. They only differ when it follows the phone. Like Zawiya, which it is until someone picks another,
-     * goes by the same rule as the app, and a widget is drawn again at sunrise and at every adhan.
-     */
-    fun look(): Pair<Tone, Tone> = when (App.prefs.widgetLook) {
+    /** The look they have unless another was picked: the colors of the prayer whose time it is, with its five skies. */
+    val skies: Boolean get() = App.prefs.widgetLook !in listOf("clear", "phone", "night")
+
+    /** The colors by day and by night. They only differ when it follows the phone. A widget is drawn again at every adhan. */
+    fun look(at: Long = App.now()): Pair<Tone, Tone> = when (App.prefs.widgetLook) {
         "clear" -> Colors.WIDGET_CLEAR to Colors.WIDGET_CLEAR; "phone" -> Colors.WIDGET_LIGHT to Colors.WIDGET_DARK; "night" -> Colors.WIDGET_DARK to Colors.WIDGET_DARK
-        else -> (if (Skin.dark()) Colors.WIDGET_DARK else Colors.WIDGET_LIGHT).let { it to it }
+        else -> widgetSky(Skin.hour(at)).let { it to it }
     }
 
     /** One view for each size. They're kept under a slightly smaller name, because a launcher can give a little less than it said. */

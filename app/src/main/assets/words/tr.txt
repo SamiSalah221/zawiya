@@ -10129,15 +10129,6 @@ Oku ve bak
 Learn wudu and prayer
 Abdest ve namazı öğren
 
-With the sun
-Güneşe göre
-
-Light
-Açık
-
-Dark
-Koyu
-
 Where each thing is from
 Her şeyin kaynağı
 
@@ -10209,9 +10200,6 @@ Try them before you need them
 
 What Zawiya still needs from your phone
 Zawiya’nın telefonundan hâlâ istedikleri
-
-With the sun, light or dark
-Güneşe göre, açık ya da koyu
 
 Nothing by that name. Try another word.
 Bu adla bir şey yok. Başka bir kelime dene.
@@ -10294,3 +10282,5 @@ Telefonun kilitlenmeyecek. Bunu istediğin zaman “Uygulamalar” sekmesinden a
 You’ll see prayer times when you open Zawiya. You can turn closing on any time on the Apps tab.
 Namaz vakitlerini Zawiya’yı açınca görürsün. Kilidi istediğin zaman “Uygulamalar” sekmesinden açabilirsin.
 
+Tap to change the language
+Dili değiştirmek için dokun

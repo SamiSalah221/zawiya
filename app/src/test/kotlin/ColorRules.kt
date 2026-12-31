@@ -65,5 +65,4 @@ fun colorRules() {
     // no times: the clock
     eq(listOf(5, 6, 17, 18).map { Colors.dark(0L, null, null, it) }, listOf(true, false, false, true), "dark from 18:00 to 6:00 without times")
     eq(Colors.dark(0L, 10L, 10L, 12), false, "times that make no sense go by the clock")
-    eq(Colors.dark("light") { true }, false, "set to light"); eq(Colors.dark("dark") { false }, true, "set to dark"); eq(Colors.dark("sun") { true }, true, "going by the sun")
 }

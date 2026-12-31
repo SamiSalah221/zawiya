@@ -82,14 +82,15 @@ internal class LevelPage(private val a: MainActivity) {
     private var choice: Stage? = null
     private var found: Pair<String, Offer?>? = null
 
-    private val about = mapOf(
-        Stage.NEW to "It walks you through wudu and the prayer, a little at a time.",
-        Stage.ON_TIME to "Five prayers and a phone that closes for them. Nothing else.",
-        Stage.SUNNAH to "The extra prayers, and what to say after each one.",
-        Stage.FULL to "Your tasks and classes too, fit around prayer.",
-    )
-
     companion object {
+        /** What each level gives, in a line. */
+        val about = mapOf(
+            Stage.NEW to "It walks you through wudu and the prayer, a little at a time.",
+            Stage.ON_TIME to "Five prayers and a phone that closes for them. Nothing else.",
+            Stage.SUNNAH to "The extra prayers, and what to say after each one.",
+            Stage.FULL to "Your tasks and classes too, fit around prayer.",
+        )
+
         /** What each of the five is, for someone new. */
         val rakats = mapOf(Prayer.FAJR to "Before sunrise, 2 rakat", Prayer.DHUHR to "Midday, 4 rakat", Prayer.ASR to "Afternoon, 4 rakat",
             Prayer.MAGHRIB to "At sunset, 3 rakat", Prayer.ISHA to "At night, 4 rakat")
