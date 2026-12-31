@@ -69,7 +69,7 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
         slots.forEachIndexed { i, x -> part(x, parts[i], i == 0) }
         if (anyTime.isNotEmpty()) page.put(cream { pad(dp(14), dp(10), dp(14), dp(12)); put(onCream("At no set time", 15.5f)); rows(anyTime, Hours.CARD_WORDS) }, 8)
         page.cards(2, listOfNotNull(
-            Card("The day’s prayers", Pic.RUG, if (!here) t("Before you started here") else if (excused) t("Not these days") else t("{0} of 5{1}", done.size, ""), tag = "prayers", start = true) { prayersOn(d.takeIf { it != today }); open("prayers") },
+            Card("The day’s prayers", Pic.RUG, if (!here) t("Before you started here") else if (excused) t("Not these days") else t("{0} of {1}", done.size, asked(d, done.keys)), tag = "prayers", start = true) { prayersOn(d.takeIf { it != today }); open("prayers") },
             if (inView("nights")) Card("Your nights", Pic.MOON, "A star for each day", tag = "nights", start = true) { open("nights") } else null,
         ), 14)
         words(d)
@@ -129,6 +129,9 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
         if (old.isNotEmpty()) { section("Before"); old.forEach { (x, w) -> page.put(label(Say.long(LocalDate.parse(x)), 14f, ink.gold, MEDIUM), 16); page.put(label(w, 16f, ink.text), 3) } }
     }
 
+    /** How many of the day's five were theirs to pray: on the day they started, the ones before that don't count. */
+    private fun asked(d: LocalDate, done: Set<String>): Int = Engine.slots(d).count { it.adhan >= App.prefs.startedAt || it.key in done }
+
     private fun counted(d: LocalDate, done: Map<String, *>, excused: Boolean) = with(a) {
         val day = d.toString(); val kept = App.store.kept(day).filterValues { it != "let go" }
         val from = App.prefs.minimumsFrom
@@ -139,7 +142,7 @@ internal class BackPage(private val a: MainActivity, private val prayersOn: (Loc
         page.put(card(ink) {
             pad(dp(18), dp(6), dp(18), dp(6))
             fun n(t: String, v: String, first: Boolean = false) { if (!first) put(rule(ink), 0, FILL, dp(1)); put(row { minimumHeight = dp(50); pad(0, dp(6), 0, dp(6)); put(label(t, 16f, ink.text), 0, 0, WRAP, 1f); put(label(v, 16f, ink.gold, MEDIUM) { gravity = Gravity.END; maxWidth = resources.displayMetrics.widthPixels / 2 }, 12, WRAP) }) }
-            if (excused) n("Prayers", "Not these days", true) else n("Prayers", t("{0} of 5{1}", done.size, if (mosque > 0) t(", {0} at the masjid", mosque) else ""), true)
+            if (excused) n("Prayers", "Not these days", true) else if (asked(d, done.keys) < 5) n("Prayers", t("{0} of {1}", done.size, asked(d, done.keys)), true) else n("Prayers", t("{0} of 5{1}", done.size, if (mosque > 0) t(", {0} at the masjid", mosque) else ""), true)
             if (mins.isNotEmpty()) n("Habits", t("{0} of {1}", mins.count { it.id in kept }, mins.size))
             if (d == Engine.currentDay() || Engine.pagesToday(d).first > 0) n("Quran", Engine.pagesToday(d).let { t("{0} of {1}", it.first, Reports.plural(it.second, "page")) }); n("Things done", "${App.store.finished(day).size}"); n("Lost to scrolling", if (r.lostSecs < 60) "None" else Reports.dur(r.lostSecs))
             if (exits > 0) n("Emergency exit", if (exits == 1) "Once" else Reports.plural(exits, "time"))

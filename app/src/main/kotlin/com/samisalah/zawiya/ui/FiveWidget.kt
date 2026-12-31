@@ -81,7 +81,7 @@ class FiveWidget : AppWidgetProvider() {
             val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply { textSize = f.more * dp }
             // newer phones give Arabic taller lines, and which way the launcher draws it can't be known, so there's room for both
             val tall = TextPaint(paint).apply { isElegantTextHeight = true }
-            fun high(s: String) = if (s.isEmpty() || f.more <= 0) 0 else listOf(paint, tall).maxOf { StaticLayout.Builder.obtain(s, 0, s.length, it, 100_000).setIncludePad(true).setUseLineSpacingFromFallbacks(true).build().height }
+            fun high(s: String) = if (s.isEmpty() || f.more <= 0) 0 else (if (s.any { it in '\u0600'..'\u06FF' }) listOf(paint, tall) else listOf(paint)).maxOf { StaticLayout.Builder.obtain(s, 0, s.length, it, 100_000).setIncludePad(true).setUseLineSpacingFromFallbacks(true).build().height }
             val words = g.lines.map { g.iqamah(it, if (it.slot.jumuah) f.khutbah else f.iqamah, "\n") }.toMutableList()
             val top = if (f.day <= 0) r.line * f.count + 6 else if (f.one) r.line * f.count + 7 else r.line * (f.day + f.count) + 11
             fun arch(under: Int) = r.h - 2 * Glance.edge(r.h) - top - r.line * f.name - 1.2f * f.time - 3 - under / dp

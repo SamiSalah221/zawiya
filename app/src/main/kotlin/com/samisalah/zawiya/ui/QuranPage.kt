@@ -48,7 +48,7 @@ internal class QuranPage(private val a: MainActivity) {
                 listOf(-1, 2, 5, 10).forEachIndexed { i, n -> put(label(if (n < 0) "\u22121" else "+$n", 16f, ink.text, MEDIUM) {
                     gravity = Gravity.CENTER; minHeight = dp(48); isClickable = true; isFocusable = true; background = box(0, ink.edge, 24)
                     contentDescription = if (n < 0) t("One page back") else t("Read {0}", Reports.plural(n, "page"))
-                    setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); if (Engine.readPages(n)) s.say("You finished the Quran. Alhamdulillah. Back to page 1.") else if (n > 0 && read < goal && read + n >= goal) s.say("That’s today’s pages."); draw(true) }
+                    setOnClickListener { performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); s.hush(); /* its Undo would take these back too */ if (Engine.readPages(n)) s.say("You finished the Quran. Alhamdulillah. Back to page 1.") else if (n > 0 && read < goal && read + n >= goal) s.say("That’s today’s pages."); draw(true) }
                 }, if (i == 0) 0 else 8, 0, WRAP, 1f) }
             }, 10)
             val by = runCatching { LocalDate.parse(p.quran("by")) }.getOrNull(); val per = by?.let { Khatmah.perDay(at, d, it) }
@@ -116,7 +116,7 @@ internal class QuranPage(private val a: MainActivity) {
     fun edit(t: String, vararg fields: Pair<String, String>) = s.show {
         put(a.title(t, ink, 22f), 18)
         val v = fields.map { (k, hint) -> put(a.label(hint, 15f, ink.soft, MEDIUM), 16); k to a.field(App.prefs.quran(k), "").apply { contentDescription = t(hint); if (k == "page") inputType = InputType.TYPE_CLASS_NUMBER }.also { put(it, 6) } }
-        put(a.button("Save", ink, true) { v.forEach { (k, f) -> val x = f.text.toString().trim(); App.prefs.setQuran(k, if (k == "page") x.toIntOrNull()?.coerceIn(1, Khatmah.PAGES)?.toString() ?: "" else x) }; s.close(); a.draw(true) }, 22)
+        put(a.button("Save", ink, true) { v.forEach { (k, f) -> val x = f.text.toString().trim(); App.prefs.setQuran(k, if (k == "page") x.toIntOrNull()?.coerceIn(1, Khatmah.PAGES)?.toString() ?: "" else x) }; s.hush(); s.close(); a.draw(true) }, 22)
         put(a.button("Cancel", ink, false) { s.close() }, 10)
     }
 

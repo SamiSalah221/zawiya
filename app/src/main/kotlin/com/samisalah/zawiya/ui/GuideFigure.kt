@@ -34,7 +34,7 @@ import kotlin.math.hypot
 internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting: Boolean = false, private val reel: Reel = Reel(), private val ink: Ink = Skin.SHUT_NIGHT, /** A picture only, with no button to play it. */ still: Boolean = false) : FrameLayout(c) {
     val clip = Motion.of(step, woman, sitting)
     private val film = Film(c)
-    private val again = c.icon(R.drawable.ic_stop, ink.soft, 20) as ImageView
+    private val again = c.icon(R.drawable.ic_pause, ink.text, 22) as ImageView
     var playing = false; private set
     /** Its ground takes all the height it’s given, with the person standing at the bottom of it. */
     var fills = false
@@ -42,6 +42,7 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
     var bare = false
     private val one = clip.secs + PAUSE
     private val all = one * (if (clip.secs > LONG) 1 else 2)
+    private var lift = 0f
     /** One moment to stay on, for a picture of it. */
     var held: Float? = null; set(x) { field = x; playing = false; film.invalidate() }
 
@@ -51,13 +52,14 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
         addView(film, LayoutParams(FILL, FILL))
         if (clip.moves && !still) {
             again.pad(c.dp(14), c.dp(14), c.dp(14), c.dp(14)); again.isClickable = true; again.isFocusable = true; again.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+            again.background = android.graphics.drawable.InsetDrawable(c.box(ink.bg, ink.edge, 24), c.dp(4))
             again.setOnClickListener { if (playing) stop() else play() }
             addView(again, LayoutParams(c.dp(48), c.dp(48), Gravity.BOTTOM or Gravity.END))
             face()
         }
     }
 
-    private fun face() { again.setImageResource(if (playing) R.drawable.ic_stop else R.drawable.ic_again); again.contentDescription = t(if (playing) "Stop the picture" else "Show it again") }
+    private fun face() { again.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_again); again.contentDescription = t(if (playing) "Stop the picture" else "Show it again") }
     fun play() { if (!clip.moves) return; held = null; reel.done = false; reel.since = SystemClock.uptimeMillis(); go() }
     fun stop() { reel.done = true; rest() }
     private fun go() { playing = true; face(); film.invalidate() }
@@ -104,6 +106,8 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
             val spare = if (fills) height / k - Motion.H else 0f
             g.save(); g.translate((width - Motion.W * k) / 2, if (spare > 0) height - Motion.H * k else (height - Motion.H * k) / 2); g.scale(k, k)
             g.clipPath(if (spare > 0) tall(spare) else arch)
+            // hands under a tap have nothing to stand on, so they go nearer the middle
+            lift = if (clip.id == "hands" || clip.id == "arms") spare * .4f else 0f
             moment(g, at, k)
             // the next moment comes up over this one as a whole, ground and all, so no seam shows through
             if (over > 0f) { g.saveLayerAlpha(0f, 0f, Motion.W, Motion.H, (over.coerceAtMost(1f) * 255).toInt()); moment(g, next, k); g.restore() }
@@ -112,7 +116,7 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
 
         private fun moment(g: Canvas, at: Float, k: Float) {
             if (!bare) g.drawColor(ink.panel)
-            g.save(); g.translate(0f, -Motion.TOP); for (s in clip.at(at)) if (!(bare && s is Dot && s.role == Role.MARK)) paint(g, s, k); g.restore()
+            g.save(); g.translate(0f, -Motion.TOP - lift); for (s in clip.at(at)) if (!(bare && s is Dot && s.role == Role.MARK)) paint(g, s, k); g.restore()
         }
 
         private fun paint(g: Canvas, s: Shape, k: Float) {
