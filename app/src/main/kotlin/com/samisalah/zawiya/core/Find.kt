@@ -66,7 +66,7 @@ object Find {
         phone("gaze", "Lowering the gaze", "Closes adult sites. Turning it off takes a while", "porn,adult,haram,block,filter", "closed", "closed", says = "stop+porn,watching+porn,block+porn,porn+addiction,addicted+to+porn")
         phone("ask", "Apps it asks about", "Scrolling apps ask what you’re doing there. Texting apps ask who it’s with. Both close with the phone.", "ask,before,i,scroll,instagram,tiktok,twitter,scrolling,texting,whatsapp", "ask", "ask", "askOn")
         phone("report", "Phone today", "Where today went", "time,on,my,screen,usage,scrolling,hours,report", "usage", "report")
-        phone("strict", "Strict mode", "Keeps you from switching Zawiya off", "uninstall,force,disable,cheat", "strict", "strict", says = "delete+zawiya,delete+the+app,uninstall")
+        phone("strict", "Strict mode", "Keeps you from switching Zawiya off", "uninstall,force,disable,cheat", "strict", "strict", says = "delete+zawiya,delete+the+app,uninstall,uninstall+zawiya")
         pray("stand", "Prayer stand", "A real one, or any spot where you put your phone down to pray", "nfc,tag,holder,3d,print", "stand", "stand")
         pray("adhan", "Adhan and reminders", "Its sound, and a word before iqamah", "sound,volume,azan,athan,loud,louder,quiet,silent,vibrate,voice", "adhan", "adhan", says = "sound+at+night,off+the+sound")
         pray("before", "Before iqamah", "A quiet word before you need to leave", "reminder,remind,notification,alert,early", "adhan", "adhan")
@@ -126,8 +126,9 @@ object Find {
         "not+worth+living,nobody+would+miss+me,no+one+would+miss+me,tired+of+living,tired+of+being+alive,=overdose,took+an+overdose," +
         "going+to+overdose,want+to+overdose,took+too+many+pills,took+all+my+pills," +
         "hang+myself,shoot+myself,drown+myself,jump+off+a+bridge,slit+my+wrists,dont+want+to+wake+up,nothing+to+live+for," +
-        "want+to+sleep+forever,better+without+me,hate+being+alive"
-    private const val SAD = "crying,cry,stressed,sad,lonely,depressed,hopeless,hate+myself"
+        "want+to+sleep+forever,better+without+me,hate+being+alive,wanting+to+die,end+my+own+life,=i+will+jump,=im+going+to+jump," +
+        "ready+to+die,dont+want+to+exist,do+not+want+to+exist"
+    private const val SAD = "crying,cry,stressed,sad,lonely,depressed,hopeless,hate+myself,hate+my+life,my+life+is+over,am+not+ok,im+not+ok,am+not+okay,im+not+okay"
     private const val NEWCOMER = "shahada,shahadah,become+muslim,become+a+muslim,became+muslim,became+a+muslim,be+muslim,be+a+muslim,convert," +
         "converted,converting,revert,reverted,what+is+islam,new+muslim,new+to+islam,accept+islam,embrace+islam,join+islam,joined+islam," +
         "enter+islam,entered+islam"
@@ -238,7 +239,11 @@ object Find {
     /** About dying, suicide, hurting oneself or disappearing. Nothing about it is kept, counted or logged. */
     fun hard(typed: String, heard: Heard = Heard()): Boolean = hears(typed, heard.hard)
 
-    private fun sad(typed: String, heard: Heard): Boolean = hears(typed, heard.sad)
+    private fun sad(typed: String, heard: Heard): Boolean = hears(typed, heard.sad) &&
+        !surahSad(typed)
+    /** The surah's name in our letters is the same three. */
+    private fun surahSad(typed: String) = split(typed).zipWithNext().any { (a, b) -> a in SURAH && b == "sad" }
+    private val SURAH = setOf("surah", "surat", "sura", "soorah", "surahs", "sure")
 
     /** One way of writing everything: no capitals, no marks, and the letters that different keyboards give for the same one. */
     fun plain(s: String): String {
@@ -320,7 +325,8 @@ object Find {
             when {
                 p.isEmpty() -> 0
                 p.size == 1 -> if (asked.size == 1 && one(asked[0]) == p[0]) 1 else 0
-                " ${p.joinToString(" ")} " in joined || p.joinToString("") == typed.joinToString("") -> p.size
+                // marked with a dot, it only counts at the end
+                (if (phrase.trim().endsWith('.')) joined.endsWith(" ${p.joinToString(" ")} ") else " ${p.joinToString(" ")} " in joined) || p.joinToString("") == typed.joinToString("") -> p.size
                 else -> 0
             }
         }
@@ -361,6 +367,7 @@ object Find {
         // one thing alone, unless it's plainly a task or the start of a page's name, and then what else fits comes under it
         fun first(h: Hit) = if (errand || (named(typed) - h.id).isNotEmpty()) listOf(h) + ordinary(typed, shown, words, heard).filter { it.id != h.id } else listOf(h)
         if (sad(typed, heard)) return first(of("hearts", shown))
+        if (surahSad(typed)) return ordinary(split(typed).filter { it != "sad" }.joinToString(" "), shown, words, heard)
         // the page with Your first day on it
         if (hears(typed, list(NEWCOMER, listOf(words), "newmuslim", alone = true))) return first(of("guide", shown).copy(name = "The prayer guide", about = "Wudu and the prayer, step by step", room = "guide"))
         if (hears(typed, list(NONE, listOf(words), "none", alone = true))) return emptyList()
@@ -424,17 +431,25 @@ object Find {
     const val MOST = 6
 
     /** What the search page shows for what was typed: the card or not, what was found, and the line that offers it as a task. */
-    class Answer(val card: Boolean, val hits: List<Hit>, val task: String?) {
+    class Answer(val card: Boolean, val hits: List<Hit>, val task: String?,
+        /** A quiet way to For how you feel under it all, in case the words were ones we missed. */ val door: Boolean = false) {
         /** What Enter opens. With nothing found, or with the card up, it only puts the keyboard down. It never makes a task. */
         val enter: Hit? get() = if (card) null else hits.firstOrNull()
-        /** Nothing was found, so there's a quiet way to For how you feel, in case the words were ones we missed. */
-        val door: Boolean get() = !card && hits.isEmpty()
     }
 
     fun answer(typed: String, shown: Set<String>, words: Map<String, String> = emptyMap(), heard: Heard = Heard(listOf(words))): Answer {
         val found = find(typed, shown, words, heard)
         val named = named(typed)
-        return Answer(hard(typed, heard), found.take(MOST) + found.drop(MOST).filter { it.id in named }, asTask(typed, words, heard))
+        val hits = found.take(MOST) + found.drop(MOST).filter { it.id in named }; val card = hard(typed, heard)
+        // with nothing found, and under a sentence that only happened to share a word with some page
+        val door = !card && (hits.isEmpty() || (split(typed).size >= 3 && named.isEmpty() && hits.none { it.id == "hearts" } && !known(typed, words)))
+        return Answer(card, hits, asTask(typed, words, heard), door)
+    }
+
+    /** One of our own phrases and nothing else, like "how to pray", so it's plain what was meant. */
+    private fun known(typed: String, words: Map<String, String>): Boolean {
+        val whole = split(typed)
+        return all.any { h -> (h.says.replace('+', ' ').split(',') + CHIPS[h.id].orEmpty().replace('+', ' ') + words["${h.id}.say"].orEmpty().split(',', '،') + words["${h.id}.chip"].orEmpty()).any { split(it) == whole } }
     }
 
     /** What the empty box offers to try: the thing each leads to, and the English. Other languages have theirs in assets/find. */
@@ -465,9 +480,11 @@ object Find {
             val theirs = BooleanArray(said.size)
             for (p in lists) {
                 if (p.alone) { if (p.within(said, asked)) theirs.fill(true) }
-                else for (j in 0..said.size - p.words.size) if (p.within(said.subList(j, j + p.words.size), asked)) theirs.fill(true, j, j + p.words.size)
+                else for (j in 0..said.size - p.words.size) if ((!p.end || j + p.words.size == said.size) && p.within(said.subList(j, j + p.words.size), asked)) theirs.fill(true, j, j + p.words.size)
             }
-            said.forEachIndexed { i, w -> if (nearlyRest.any { near(w, it) && w.first() == it.first() }) theirs[i] = true }
+            // a word that only counts alone isn't let in again as a slip: "periodo"
+            val single = lists.filter { it.alone }.flatMap { it.words }.toSet()
+            said.forEachIndexed { i, w -> if (w !in single && nearlyRest.any { near(w, it) && w.first() == it.first() }) theirs[i] = true }
             theirs.any { it } && (said.indices.all { theirs[it] || said[it] in FILLER || said[it] in feeling } || said.any(::ofSelf))
         }
     }

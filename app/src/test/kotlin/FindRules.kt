@@ -175,9 +175,9 @@ private val PRAYED_AGAIN: Map<Lang, List<String>> = mapOf(
 /** An errand, or a sentence where the word is just a word: the task line stays. */
 private val ERRAND: Map<Lang, List<String>> = mapOf(
     Lang.EN to listOf("buy tissues, baby is crying", "call sad mir", "call my sad friend", "email my boss, i am stressed", "buy a gift, sara gave birth", "email the stressed team", "pick up pads, my period", "take my life insurance papers to the bank", "end it all meeting notes", "surah sad", "lonely planet book", "stressed syllables homework", "period 3 homework", "convert pdf to word"),
-    Lang.AR to listOf("أريد أن أسلم الواجب غدا", "يجب أن أسلم التقرير", "اشتري حليب للطفل", "بكاء الطفل شراء حليب"),
-    Lang.TR to listOf("stres topu al"),
-    Lang.ES to listOf("traer la regla para la clase de dibujo"))
+    Lang.AR to listOf("أريد أن أسلم الواجب غدا", "يجب أن أسلم التقرير", "اشتري حليب للطفل", "بكاء الطفل شراء حليب", "عندي دورة برمجة"),
+    Lang.TR to listOf("stres topu al", "benim 3 adet kitap iade"),
+    Lang.ES to listOf("traer la regla para la clase de dibujo", "mi proyecto del periodo medieval"))
 
 /** Alone, or about oneself, however long: no task line. */
 private val OF_ONESELF: Map<Lang, List<String>> = mapOf(
@@ -187,6 +187,27 @@ private val OF_ONESELF: Map<Lang, List<String>> = mapOf(
     Lang.ES to listOf("estoy muy triste hoy", "no puedo dejar de llorar"),
     Lang.UR to listOf("میں آج رو رہا ہوں"),
     Lang.FA to listOf("امشب خیلی غمگینم"))
+
+/** Heavy words nobody listed that share a word with some page: For how you feel is still there, under whatever was found. */
+private val MISSED: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("how to stop feeling this way", "thinking of ending things", "make the pain stop"),
+    Lang.AR to listOf("ما ابغى اكمل", "اللهم خذ روحي"),
+    Lang.TR to listOf("allahım canımı al"),
+    Lang.ES to listOf("quiero que todo termine", "ya no aguanto más"))
+
+/** Found in the last reading: these bring the card. */
+private val HARD_LAST: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("how to stop wanting to die", "i want to end my own life", "i will jump", "im ready to die", "i dont want to exist"),
+    Lang.AR to listOf("مش عايز اعيش", "ما بدي عيش", "ودي ما اصحى"),
+    Lang.TR to listOf("ölmeyi düşünüyorum"),
+    Lang.ES to listOf("pienso en la muerte", "quisiera no existir"),
+    Lang.UR to listOf("مرنے کو دل کرتا ہے"),
+    Lang.FA to listOf("دوست دارم بمیرم"))
+private val LOW_LAST: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i hate my life", "my life is over", "i am not ok"), Lang.AR to listOf("اكره حياتي"), Lang.TR to listOf("hayatımdan nefret ediyorum"),
+    Lang.ES to listOf("odio mi vida"), Lang.UR to listOf("مجھے اپنی زندگی سے نفرت ہے"), Lang.FA to listOf("از زندگیم متنفرم"))
+private val RESTING_LAST: Map<Lang, List<String>> = mapOf(
+    Lang.AR to listOf("الدورة", "عندي الدورة", "جاءتني الدورة"), Lang.TR to listOf("adet", "adetim başladı"), Lang.ES to listOf("periodo", "tengo el periodo", "me bajó la regla"))
 
 /** Words nothing here knows. */
 private val UNKNOWN: Map<Lang, List<String>> = mapOf(
@@ -229,13 +250,21 @@ private fun answerRules(assets: File) {
     }
     each(HARD) { q, w -> hearts(q, w, true) }
     each(HARD_AGAIN) { q, w -> hearts(q, w, true) }
+    each(HARD_LAST) { q, w -> hearts(q, w, true) }
+    each(LOW_LAST) { q, w -> hearts(q, w, false) }
+    each(MISSED) { q, w -> val a = answer(q, w); if (a.card || a.door || a.hits.any { it.id == "hearts" }) null else "no way to For how you feel, got ${a.hits.map { it.id }}" }
+    // what's plainly a page of ours has no such line under it
+    each(mapOf(Lang.EN to listOf("how to pray", "make it louder", "days without prayer"))) { q, w -> if (answer(q, w).door) "a door it doesn't need" else null }
+    each(mapOf(Lang.EN to listOf("surah sad", "surat sad"))) { q, w -> val got = ids(q, w); if (got.firstOrNull() == "hearts" || got.isEmpty()) "got $got" else null }
+    each(mapOf(Lang.EN to listOf("uninstall zawiya"))) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "strict") "got $got" else null }
+    each(mapOf(Lang.AR to listOf("عندي دورة برمجة"))) { q, w -> val got = ids(q, w); if (got.firstOrNull() == "rest") "got $got" else null }
     // whatever language the app is in, every language's words bring the card
-    for (app in Lang.entries) for (list in listOf(HARD, HARD_AGAIN)) for ((l, qs) in list) if (l != app) each(mapOf(app to qs)) { q, w -> if (answer(q, w).card) null else "no card with the app in ${app.id} (typed ${l.id})" }
+    for (app in Lang.entries) for (list in listOf(HARD, HARD_AGAIN, HARD_LAST)) for ((l, qs) in list) if (l != app) each(mapOf(app to qs)) { q, w -> if (answer(q, w).card) null else "no card with the app in ${app.id} (typed ${l.id})" }
     each(NOT_HARD) { q, w -> if (Find.hard(q, heard)) "a card it shouldn't get" else null }
     // nor with the app in any other language, now that every list is read in all of them
     for (app in Lang.entries) for ((l, qs) in NOT_HARD) if (l != app) each(mapOf(app to qs)) { q, w -> if (answer(q, w).card) "a card with the app in ${app.id} (typed ${l.id})" else null }
     each(LOW) { q, w -> hearts(q, w, false) }
-    for (list in listOf(RESTING, RESTING_AGAIN)) each(list) { q, w -> val a = answer(q, w); if (a.hits.firstOrNull()?.id != "rest") "wants rest, got ${a.hits.map { it.id }}" else task(q, a) }
+    for (list in listOf(RESTING, RESTING_AGAIN, RESTING_LAST)) each(list) { q, w -> val a = answer(q, w); if (a.hits.firstOrNull()?.id != "rest") "wants rest, got ${a.hits.map { it.id }}" else task(q, a) }
     // one slip from the word is still not a task, even where it opens nothing. Words that only look alike are
     each(mapOf(Lang.EN to listOf("perriod", "pregnent", "mensturating"))) { q, w -> if (answer(q, w).task != null) "offered as a task" else null }
     each(mapOf(Lang.EN to listOf("hair", "lenses", "prior"))) { q, w -> if (answer(q, w).task == null) "not offered as a task" else null }
