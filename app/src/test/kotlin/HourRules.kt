@@ -19,6 +19,8 @@ fun hourRules() {
         read(h.onBand, h.band, 4.5, "${h.id}, its name on its part"); read(h.softBand, h.band, 4.5, "${h.id}, the quiet line on its part")
         read(h.onSky, h.skyTop, 4.5, "${h.id}, words at the top of its sky")
     }
+    // the prayer's name is written low in its sky and over the ground
+    for (h in Hours.all) { read(h.pen, h.skyLow, 4.0, "${h.id}, its name low in the sky"); read(h.pen, h.land, 4.0, "${h.id}, its name over the ground") }
     page("phone", Hours.PHONE); page("library", Hours.LIBRARY); page("tree", Hours.TREE); page("fountain", Hours.FOUNTAIN); page("quran", Hours.QURAN); page("look back", Hours.BACK)
     fun eq(want: Any?, got: Any?, what: String) { n++; check(want == got) { "$what: wanted $want, got $got" } }
     eq(5, Hours.all.map { it.page }.toSet().size, "no two prayers share a color")

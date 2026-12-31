@@ -13,9 +13,9 @@ import android.widget.TextView
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Adhkar
 import com.samisalah.zawiya.core.Arrive
-import com.samisalah.zawiya.core.Colors
 import com.samisalah.zawiya.core.Dua
 import com.samisalah.zawiya.core.HeartTexts
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.Kind
 import com.samisalah.zawiya.core.Lang
 import com.samisalah.zawiya.core.Plan
@@ -379,15 +379,15 @@ class ShutLookTest : Phone() {
     @Test fun inFarsi() { App.app.speak(Lang.FA); walk("light", "fa", false) }
     @Test @Config(qualifiers = "w360dp-h640dp-notlong-320dpi", fontScale = 2f) fun inUrduOnASmallPhone() { App.app.speak(Lang.UR); walk("dark", "ur_small", false) }
 
-    /** Maghrib comes while the phone is closed. Nothing held is lost, and the next redraw is in the night’s colors. */
+    /** A prayer’s screen keeps that prayer’s colors through a redraw, whatever the Look setting says, and nothing held is lost. */
     @Test fun itTurnsWithTheNextRedraw() {
         App.prefs.look = "light"; fresh(); App.store.putPrayer(asrKey, Rec(Plan.HOME))
         val v = closed(); fun floor() = (v.background as ColorDrawable).color
         val hold = find(v) { it is HoldButton }!!
-        assertEquals(Colors.SHUT_DAY.floor, floor())
+        assertEquals(Hours.ASR.page, floor())
         App.prefs.look = "dark"; v.update(Engine.lock()!!, null, App.now())
-        assertSame("what’s being held stays", hold, find(v) { it is HoldButton }); assertEquals(Colors.SHUT_DAY.floor, floor())
+        assertSame("what’s being held stays", hold, find(v) { it is HoldButton }); assertEquals(Hours.ASR.page, floor())
         press(v, "I have it")
-        assertEquals(Colors.SHUT_NIGHT.floor, floor())
+        assertEquals(Hours.ASR.page, floor())
     }
 }

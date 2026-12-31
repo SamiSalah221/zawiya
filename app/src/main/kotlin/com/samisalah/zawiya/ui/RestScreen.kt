@@ -20,6 +20,7 @@ import android.widget.ScrollView
 import android.window.OnBackInvokedDispatcher
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.core.Drift
+import com.samisalah.zawiya.core.Hours
 import com.samisalah.zawiya.core.MIN
 import com.samisalah.zawiya.core.Rest
 import com.samisalah.zawiya.core.Road
@@ -75,9 +76,10 @@ class RestView(c: Context, private val changed: () -> Unit) : FrameLayout(c) {
 
     /** Everything that isn't dark, under the same wall and arch as the closed phone. */
     private fun lit(r: Rest, f: android.widget.LinearLayout.(Ink) -> Unit) {
-        val ink = Skin.shut(); setBackgroundColor(ink.bg); contentDescription = null
+        val hour = r.prayer?.let { Hours.of(name(r)) } ?: Skin.hour()
+        val ink = Skin.of(hour.inside); setBackgroundColor(ink.bg); contentDescription = null
         addView(ShutColumn(context).apply {
-            put(ArchHead(context, ink, name(r), minOf(300, resources.configuration.screenHeightDp * 3 / 8), context.statusTop()))
+            put(ArchHead(context, ink, name(r), minOf(300, resources.configuration.screenHeightDp * 3 / 8), context.statusTop(), hour))
             addView(ScrollView(context).apply { isFillViewport = true; isVerticalScrollBarEnabled = false; addView(context.col {
                 gravity = Gravity.CENTER_VERTICAL; pad(context.dp(28), 0, context.dp(28), context.dp(40))
                 f(ink)
@@ -130,7 +132,7 @@ internal fun FrameLayout.rests(changed: () -> Unit): Boolean {
 
 /** "Phone's down", for a phone that doesn't read stickers or a person who doesn't have one. Null while the stand is off. */
 internal fun Context.phoneDown(ink: Ink, changed: () -> Unit): View? =
-    if (!App.prefs.standOn) null else button("Phone’s down", ink, false, "Goes quiet until you pick it up") { Stand.put(this); changed() }
+    if (!App.prefs.standOn) null else choice("Phone’s down", ink, false, Pic.STAND, "Goes quiet until you pick it up") { Stand.put(this); changed() }
 
 /** The resting screen when the phone isn't closed, and what's under it when it is. Only Zawiya can open it. */
 class RestActivity : Activity() {
