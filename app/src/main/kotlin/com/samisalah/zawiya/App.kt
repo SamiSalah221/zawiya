@@ -1,8 +1,10 @@
 package com.samisalah.zawiya
 
+import android.app.Activity
 import android.app.Application
 import android.app.LocaleManager
 import android.content.res.Configuration
+import android.os.Bundle
 import android.os.LocaleList
 import android.provider.Settings
 import android.os.SystemClock
@@ -25,6 +27,7 @@ class App : Application() {
         app = this
         prefs = Prefs(this)
         store = Store(this)
+        registerActivityLifecycleCallbacks(edges)
         speak()
         prefs.settle { Engine.shipped.firstOrNull()?.first }
         LevelStart.settle(this)
@@ -36,6 +39,18 @@ class App : Application() {
 
     override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); speak(); NextWidget.update(this); if (Words.lang != named) { named = Words.lang; Notes.channels(this) } }
     private var named = Lang.EN
+
+    /** Android 15 draws every screen behind the clock and the buttons by itself. This is so 13 and 14 do too, since every screen here leaves room for them. */
+    private val edges = object : ActivityLifecycleCallbacks {
+        override fun onActivityPreCreated(a: Activity, b: Bundle?) { a.window.setDecorFitsSystemWindows(false) }
+        override fun onActivityCreated(a: Activity, b: Bundle?) {}
+        override fun onActivityStarted(a: Activity) {}
+        override fun onActivityResumed(a: Activity) {}
+        override fun onActivityPaused(a: Activity) {}
+        override fun onActivityStopped(a: Activity) {}
+        override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
+        override fun onActivityDestroyed(a: Activity) {}
+    }
 
     /** The language picked for Zawiya, or the first one of the phone's that it speaks. Android remembers the pick, so it also shows in the phone's own language settings. */
     val picked: Lang? get() = getSystemService(LocaleManager::class.java)?.applicationLocales?.takeIf { !it.isEmpty }?.let { Lang.of(it[0].language) }

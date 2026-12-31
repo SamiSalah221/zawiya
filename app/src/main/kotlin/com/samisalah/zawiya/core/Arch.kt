@@ -7,7 +7,7 @@ object Arch {
      * The arch is [ideal] tall when there's room, gets smaller down to [least], and under that it goes and only a [bare] strip is left.
      */
     fun height(room: Int, ideal: Int, least: Int, bare: Int): Int = when {
-        room < 0 || room >= ideal -> maxOf(ideal, least)
+        room < 0 || room >= maxOf(ideal, least) -> maxOf(ideal, least)
         room >= least -> room
         else -> bare
     }

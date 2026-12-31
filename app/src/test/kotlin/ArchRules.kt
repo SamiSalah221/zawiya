@@ -12,5 +12,7 @@ fun archRules() {
     // a short screen, where the ideal is under what an arch needs
     eq(Arch.height(400, 150, 170, 60), 170, "an arch is never drawn too small to hold its name")
     eq(Arch.height(100, 150, 170, 60), 60, "short and full")
+    eq(Arch.height(160, 150, 170, 60), 60, "never taller than the room there is")
+    check((0..600).all { r -> listOf(120, 150, 300).all { Arch.height(r, it, 170, 60) <= maxOf(r, 60) } }) { "never taller than the room there is" }; n++
     check((0..600).map { Arch.height(it, 300, 170, 60) }.zipWithNext().all { (a, b) -> b >= a }) { "more room never makes it smaller" }; n++
 }

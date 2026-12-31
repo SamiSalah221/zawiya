@@ -53,6 +53,7 @@ import com.samisalah.zawiya.ui.breakAtHyphens
 import com.samisalah.zawiya.ui.recited
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -104,6 +105,7 @@ class ShutLookTest : Phone() {
                 assertTrue("$where: “${v.text}” is cut short", l.getLineEnd(l.lineCount - 1) >= v.text.length && (0 until l.lineCount).all { l.getEllipsisCount(it) == 0 })
             }
             if (v.isClickable && v !is ScrollView && v !is LockView && v !is RestView) assertTrue("$where: ${said(v)} is too small to tap, ${v.width} by ${v.height}", v.height >= tap && v.width >= tap)
+            if (v is ArchHead) assertFalse("$where: “${v.line}” runs out of its place", v.spills)
             if (v.tag == "exit") assertTrue("$where: the exit is off the screen", bottom(v, root) <= root.height)
             if (v is ScrollView) {
                 assertTrue("$where: no room left for the words", v.height >= tap)
@@ -130,7 +132,7 @@ class ShutLookTest : Phone() {
     private val swear = "You’re swearing by Allah, so only hold this once it’s true."
 
     private fun fresh(time: String = "2026-12-29T15:20") {
-        Stand.forget(); Walk.end(); Apps.forget()
+        Stand.stop(); Stand.forget(); Walk.end(); Apps.forget()
         with(App.prefs) { level = 0; closing = "full"; travel = "auto"; standOn = false; duas = emptyList(); wudu = false; wallahi = true; visit = ""; atIn = false; shut = emptyMap(); quietFor = emptySet(); startedAt = t("2026-12-29T00:00") }
         App.store.putPrayer(asrKey, Rec()); App.store.putPrayer("2026-12-29/maghrib", Rec())
         at(time)
@@ -346,6 +348,9 @@ class ShutLookTest : Phone() {
         "pick" to ::picking, "at_masjid" to ::atMasjid, "resting" to ::resting, "rest_asks" to ::restAsks, "rest_early" to ::restEarly, "after" to ::after,
         "elsewhere" to ::elsewhere, "what" to ::asking, "who" to ::texting, "pause" to ::pause)
 
+    /** Resting covers the closed phone, and these two are already on the way out. */
+    private val noExit = setOf("resting", "rest_asks", "rest_early", "why", "wait")
+
     /** [words] is off for the other languages, where the lists are the same screens in other words. */
     private fun walk(look: String, variant: String, words: Boolean = true) {
         App.prefs.look = look
@@ -356,6 +361,7 @@ class ShutLookTest : Phone() {
                 val x = make(); val shot = "shut_${name}_$variant"
                 save(x.root, shot)
                 fits(x.root, shot)
+                if (x.root is LockView && name !in noExit) assertEquals("$shot: the way out", 1, all(x.root).count { it.tag == "exit" })
                 if (words) x.words?.let { assertEquals(shot, it.map(::plain).joinToString("\n"), said(x.root).map(::plain).joinToString("\n")) }
             } catch (e: Throwable) { wrong += "$name: ${e.message}" }
         }

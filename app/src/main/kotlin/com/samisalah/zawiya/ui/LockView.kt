@@ -239,7 +239,7 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val h = head(s, "")
         content.put(context.title("Masjid or home?", ink, 30f))
         if (s.jumuah) {
-            h.line = "Jumu’ah"
+            h.line = t("Jumu’ah")
             content.put(context.body("Which khutbah are you going to?", ink, 17f), 6)
             s.iqamahs.filter { it > now - 30 * MIN }.forEachIndexed { i, t ->
                 act(context.button(t("Khutbah at {0}", Engine.hm(t)), ink, i == 0, closes(t - lead)) { Engine.plan(s, Plan.MASJID, t); host.changed() }, if (i == 0) 20 else 10)
@@ -275,8 +275,8 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val where = context.label("", 20f, ink.text, BOLD); content.put(where, 12)
         live = {
             val left = g.iqamah - App.now()
-            h.line = if (left > 0) t("{0} left", Reports.dur((left / 1000).toInt())) else "It has started"
-            where.text = metres.let { if (it == null) "Finding you" else away(it) }
+            h.line = if (left > 0) t("{0} left", Reports.dur((left / 1000).toInt())) else t("It has started")
+            where.text = metres.let { if (it == null) t("Finding you") else away(it) }
         }
         act(context.button("Directions", ink, !stuck()) { tool(Apps.Tool.MAPS) }, 16)
         if (stuck()) {
@@ -368,15 +368,15 @@ class LockView(ctx: Context, private val host: Host) : FrameLayout(ctx) {
         val at = if (App.now() < d.s) t("It starts at {0}.", Engine.hm(d.s)) else t("It started at {0}.", Engine.hm(d.s))
         content.put(context.body(t("{0} Your phone opens when you get to {1}, or at {2}.", at, d.spot.name, Engine.hm(d.e)), ink, 17f), 6)
         val where = context.label("", 20f, ink.text, BOLD); content.put(where, 12)
-        live = { where.text = metres.let { if (it == null) "Finding you" else away(it) } }
+        live = { where.text = metres.let { if (it == null) t("Finding you") else away(it) } }
         act(context.button("Directions", ink, !stuck()) { tool(Apps.Tool.MAPS) }, 16)
         if (stuck()) {
             content.put(context.body("GPS can’t confirm you’re there. If you are, hold this.", ink), 18)
             act(HoldButton(context, ink, t("I’m at {0}", d.spot.name)) { Engine.went(d, "there"); host.changed() }, 10)
         }
         if (!d.key.startsWith("one|")) act(context.button("Later today", ink, false, "Moves it to the next open time, clear of every prayer") {
-            val t = Engine.tripLater(d.key)
-            if (t == null) { live = {}; where.text = "There’s no open time left today." } else host.changed()
+            val at = Engine.tripLater(d.key)
+            if (at == null) { live = {}; where.text = t("There’s no open time left today.") } else host.changed()
         }, 10)
         content.put(context.body("Not going today? Hold this.", ink), 18)
         act(HoldButton(context, ink, "Skip it today", true) { Engine.went(d, "skipped"); host.changed() }, 10)

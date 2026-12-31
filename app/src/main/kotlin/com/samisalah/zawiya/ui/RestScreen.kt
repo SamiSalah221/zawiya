@@ -56,6 +56,8 @@ class RestView(c: Context, private val changed: () -> Unit) : FrameLayout(c) {
         val k = "${if (dark) "dark" else if (r.asks) "asks" else "early"} ${r.prayer}"
         if (k != key) { key = k; removeAllViews(); face = null; hint = null; if (dark) dark(r) else if (r.asks) asks(r) else early(r); if (isAttachedToWindow) { alpha = .3f; animate().alpha(1f).setDuration(350).start() } }
         if (dark) {
+            // the closed phone's wall is pale by day and had turned the clock's letters dark
+            runCatching { windowInsetsController?.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) }
             val (x, y) = Drift.at((App.now() - r.from) / 4_000 * 4_000); face?.translationX = context.dp(x).toFloat(); face?.translationY = context.dp(y).toFloat()
             hint?.let { h -> if (r.phase == Rest.Phase.RESTING && h.alpha == 1f) h.animate().alpha(0f).setDuration(1500).start() else if (r.phase == Rest.Phase.PLACED) h.alpha = 1f }
         }

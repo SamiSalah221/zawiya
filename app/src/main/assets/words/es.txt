@@ -10263,3 +10263,18 @@ Sunnah de {0}
 
 Where each thing is from
 De dónde viene cada cosa
+
+{0} feet
+{0} pies
+
+{0} miles
+{0} millas
+
+{0} m
+{0} m
+
+{0} km
+{0} km
+
+# of app
+# app | # apps

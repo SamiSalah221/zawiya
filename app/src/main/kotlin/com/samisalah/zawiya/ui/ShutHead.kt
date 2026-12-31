@@ -8,6 +8,9 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.drawable.GradientDrawable
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
@@ -41,7 +44,11 @@ internal fun Context.toolTile(res: Int, ink: Ink): View = ImageView(this).apply 
 class ArchHead(c: Context, private val ink: Ink, private val word: String?, private val hDp: Int, private val bar: Int) : View(c) {
     /** Changes every second or so, under the calligraphy. */
     var line: String = ""
-        set(v) { if (v != field) { field = v; contentDescription = v; invalidate() } }
+        set(v) {
+            if (v == field) return
+            field = v; contentDescription = v; invalidate()
+            if (width > 0 && (inArch(width) != archFits || (stacked(width)?.height ?: 0) != stackedHeight)) requestLayout()
+        }
     /** How tall it may be, or below zero when nothing limits it. [ShutColumn] sets it. */
     internal var room = -1
     private val night = ink === Skin.SHUT_NIGHT
@@ -49,6 +56,11 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val path = Path(); private val m = Matrix()
     private var bare = false
+    private var archFits = true
+    private var stackedHeight = 0
+    /** The line was drawn past its place. The tests look at this. */
+    internal var spills = false
+        private set
 
     init { if (word == null) importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
 
@@ -62,13 +74,29 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
         val ideal = context.dp(hDp)
         val least = bar + if (word == null) 60 * d else 108 * d + text
         val strip = bar + if (word == null) 8 * d else maxOf(48 * d, text + 14 * d)
-        val got = Arch.height(room, ideal, least, strip)
-        bare = room >= 0 && room < least
-        setMeasuredDimension(MeasureSpec.getSize(w), got)
+        val across = MeasureSpec.getSize(w)
+        archFits = inArch(across); val two = stacked(across); stackedHeight = two?.height ?: 0
+        bare = !archFits || room in 0 until least
+        val low = if (two == null) strip else maxOf(strip, bar + two.height + 14 * d)
+        setMeasuredDimension(across, if (bare) low else Arch.height(room, ideal, least, low))
+    }
+
+    /** The line at its smallest. */
+    private fun shortest(): Float { letters(sp(13.5f)); return p.measureText(line) }
+    /** Whether the line fits inside the widest arch there can be on this screen. */
+    private fun inArch(across: Int): Boolean { val d = context.dp(1); return shortest() <= minOf(across - 40f * d, (across - 16f * d) * 188f / 228f) - 8 * d }
+    /** The line on its own, on as many lines as it needs, when it doesn't fit beside the calligraphy. The screen's title says the prayer too. */
+    private fun stacked(across: Int): StaticLayout? {
+        val d = context.dp(1)
+        if (shortest() <= across - (if (word == null) 40f else 132f) * d) return null
+        val q = TextPaint(p).apply { textAlign = Paint.Align.LEFT; color = look.onWall }
+        return StaticLayout.Builder.obtain(line, 0, line.length, q, maxOf(across - 32 * d, 1)).setAlignment(Layout.Alignment.ALIGN_CENTER).build()
     }
 
     // the wall is pale by day, so the small icons over it turn dark. An arch further down a page leaves them alone
     override fun onAttachedToWindow() { super.onAttachedToWindow(); if (bar > 0) bars(!night) }
+    // back from under the resting screen, which had turned them light
+    override fun onVisibilityAggregated(seen: Boolean) { super.onVisibilityAggregated(seen); if (seen && bar > 0) bars(!night) }
     override fun onDetachedFromWindow() { if (bar > 0) bars(false); super.onDetachedFromWindow() }
     private fun bars(dark: Boolean) {
         runCatching { windowInsetsController?.setSystemBarsAppearance(if (dark) WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS else 0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) }
@@ -77,7 +105,8 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
     /** The line, made to fit [width] and never under 13.5. */
     private fun fit(width: Float, color: Int) {
         letters(sp(16f)); p.color = color
-        while (p.measureText(line) > width && p.textSize > sp(13.5f)) p.textSize -= 1f
+        while (p.measureText(line) > width && p.textSize > sp(13.5f)) p.textSize = maxOf(p.textSize - 1f, sp(13.5f))
+        spills = p.measureText(line) > width + 1
     }
 
     override fun onDraw(g: Canvas) {
@@ -88,6 +117,10 @@ class ArchHead(c: Context, private val ink: Ink, private val word: String?, priv
 
     private fun strip(g: Canvas, w: Float, h: Float, d: Float) {
         val mid = (bar + h) / 2
+        stacked(width)?.let { two ->
+            spills = two.height > height - bar
+            g.save(); g.translate(16 * d, mid - two.height / 2f); two.draw(g); g.restore(); return
+        }
         val name = if (word == null) 0f else 92 * d
         p.style = Paint.Style.FILL; p.color = look.onWall
         if (word != null) Khatt.draw(g, word, if (line.isEmpty()) w / 2 else if (RTL) w - 16 * d - name / 2 else 16 * d + name / 2, mid, name, minOf(40 * d, h - bar - 6 * d), p)
