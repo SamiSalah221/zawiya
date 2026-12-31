@@ -44,6 +44,8 @@ internal class FindPage(private val a: MainActivity) {
     private var made: Ink? = null
     /** What people type in their own language, read once for each time the page is opened. */
     private var mine: Pair<Lang, Map<String, String>>? = null
+    /** Every language's lists for someone's state, read once for each time the page is opened and not for each letter. */
+    private var every: Find.Heard? = null
 
     private val count = Runnable { tell() }
     /** The card was already read out for what's in the box. */
@@ -59,13 +61,16 @@ internal class FindPage(private val a: MainActivity) {
         return all
     }
 
+    private fun heard(): Find.Heard = every ?: Find.Heard(Lang.entries.filter { it != Lang.EN }.mapNotNull { l ->
+        runCatching { a.assets.open("find/${l.id}.txt").bufferedReader().use { Find.parse(it.readText()) } }.getOrNull()
+    }).also { every = it }
+
     private fun shown(): Set<String> = Levels.shown(Stage.of(App.prefs.level), App.prefs.opened)
-    private fun results(): List<Hit> = Find.find(typed, shown(), words()).take(MOST)
-    private fun hard() = Find.hard(typed, words())
+    private fun answer(): Find.Answer = Find.answer(typed, shown(), words(), heard())
 
     fun forget() {
         if (box != null) leave()
-        typed = ""; cursor = 0; mine = null; flipped = null
+        typed = ""; cursor = 0; mine = null; every = null; flipped = null
     }
 
     /** Zawiya went out of sight: nothing typed is left to be seen on the way back. */
@@ -135,13 +140,14 @@ internal class FindPage(private val a: MainActivity) {
     /** How many were found, a moment after the typing stops, so it's heard once and not for each letter. */
     private fun tell() {
         val line = said ?: return
-        if (hard()) {
+        val answer = answer()
+        if (answer.card) {
             line.visibility = View.GONE; line.text = ""
             if (!told) { told = true; box?.announceForAccessibility(t("{0}. {1}", t(Find.CARD_TITLE), t(Find.CARD_TEXT))) }
             return
         }
         told = false
-        val n = results().size
+        val n = answer.hits.size
         val now = if (typed.isBlank()) "" else if (n == 0) t("Nothing by that name. Try another word.") else t("{0} found", Say.number(n))
         line.visibility = if (now.isEmpty()) View.GONE else View.VISIBLE
         if (line.text.toString() != now) line.text = now
@@ -153,15 +159,17 @@ internal class FindPage(private val a: MainActivity) {
         list.removeAllViews()
         said?.let { it.removeCallbacks(count); it.postDelayed(count, 350L) }
         if (typed.isBlank()) { said?.apply { text = ""; visibility = View.GONE }; empty(list); return }
-        val hits = results()
+        val answer = answer()
         // and no count from before is left standing over the card
-        if (hard()) { said?.visibility = View.GONE; card(list) }
-        hits.forEachIndexed { i, h ->
+        if (answer.card) { said?.visibility = View.GONE; card(list) }
+        answer.hits.forEachIndexed { i, h ->
             if (i > 1) list.put(View(a).apply { setBackgroundColor(Night.line) }, 0, FILL, a.dp(1))
             if (i == 0) best(list, h) else result(list, h)
         }
+        // words that were missed still have somewhere to go
+        if (answer.door) list.put(a.link("For how you feel", Night) { go(Find.all.first { it.id == "hearts" }) }.apply { tag = "door" }, 6)
         // tasks are offered to whoever has them
-        Find.asTask(typed, words())?.takeIf { App.prefs.shows("tasks") }?.let { line -> list.put(a.link(line, Night) { task() }, 12) }
+        answer.task?.takeIf { App.prefs.shows("tasks") }?.let { line -> list.put(a.link(line, Night) { task() }, 12) }
     }
 
     /** What comes first for someone who might not be safe: calm, and a way to reach a person. Nothing about it is kept. */
@@ -290,12 +298,10 @@ internal class FindPage(private val a: MainActivity) {
 
     private fun task() { leaveKeyboard(); a.tasks.edit(null, typed.trim()) }
 
-    /** Enter opens the first one, or the task sheet when there is none. With the card up it only puts the keyboard down. */
+    /** Enter opens the first one. With nothing found, or with the card up, it only puts the keyboard down. */
     private fun enter() {
         if (typed.isBlank()) return
-        if (hard()) return leaveKeyboard()
-        val first = results().firstOrNull()
-        if (first != null) go(first) else if (Find.asTask(typed, words()) != null && App.prefs.shows("tasks")) task()
+        answer().enter?.let(::go) ?: leaveKeyboard()
     }
 
     /** Every page and thing, under the three doors, in short groups. What the level leaves out is at the end. */
@@ -323,8 +329,6 @@ internal class FindPage(private val a: MainActivity) {
             page.put(col { rest.forEach { entry(it) } }, 8)
         }
     }
-
-    private companion object { const val MOST = 6 }
 }
 
 /** Puts small things side by side, and onto the next line when there's no room, from the side a line starts on. */

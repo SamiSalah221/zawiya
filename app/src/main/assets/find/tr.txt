@@ -75,20 +75,20 @@ setup kurulum izinler eksik
 look görünüm karanlık aydınlık koyu gece renk
 more daha fazla gizli
 # whole things people say, with commas between them
-closes.say telefonum açılmıyor, telefon kilitlendi, telefonum neden kilitli, ne zaman kapanır, acil, acil durum, telefonumu açamıyorum, açılsın, telefonum kilitli, beni içeri al
+closes.say telefonum açılmıyor, telefon kilitlendi, telefonum neden kilitli, ne zaman kapanır, acil, acil durum, telefonumu açamıyorum, açılsın, telefonum kilitli, beni içeri al, telefona giremiyorum, giremiyorum
 wudu.say abdest, gusül, boy abdesti
 times.say ne zaman, ikindi ne zaman, saat kaçta
 prayers.say kaçırdım
-rest.say adet oldum, adetliyim, namaz kılmıyorum, namaz kılamıyorum, hamile, hamileyim, kanamam var, kanama, düşük yaptım, doğum yaptım, adet
+rest.say adet oldum, adetliyim, namaz kılmıyorum, namaz kılamıyorum, hamile, hamileyim, kanamam var, kanama, düşük yaptım, doğum yaptım, adet, regl, regl oldum, adetim, adet gördüm
 travel.say yolculuktayım, seferiyim
 guide.say namaz nasıl kılınır
 reading.say yazı çok küçük
 language.say dil değiştir
 reels.say instagramı durdur
-hard.say ölmek istiyorum, intihar, kendimi öldürmek, kendimi öldüreceğim, yaşamak istemiyorum, kendime zarar, kendimi kesiyorum, yok olmak istiyorum, ortadan kaybolmak istiyorum, hayatıma son, keşke ölsem
+hard.say ölmek istiyorum, intihar, kendimi öldürmek, kendimi öldüreceğim, yaşamak istemiyorum, kendime zarar, kendimi kesiyorum, yok olmak istiyorum, ortadan kaybolmak istiyorum, hayatıma son, keşke ölsem, ölmek isti*, intihar*, canıma kıy*, kendimi asac*, kendimi asmak, kendimi atmak, kendimi vur*, bileklerimi kes*, yaşamak istemiyo*, artık dayanamıyorum, ölsem daha iyi, keşke hiç doğmasaydım, keşke uyanmasam, ölesim geliyor, kimse beni özlemez
 sad.say ağlıyorum, ağlamayı, stresliyim, stres, üzgün, üzgünüm, yalnızım, yalnız hissediyorum, bunalımdayım, kendimden nefret
-newmuslim.say şehadet, kelime i şehadet, müslüman olmak, müslüman olmak istiyorum, din değiştirmek, islam nedir, yeni müslüman
-prayed.say zaten kıldım, namazımı kıldım
+newmuslim.say şehadet, kelime i şehadet, müslüman olmak, müslüman olmak istiyorum, din değiştirmek, islam nedir, yeni müslüman, müslüman olunur, nasıl müslüman olunur, müslüman oldum, islama girmek
+prayed.say zaten kıldım, namazımı kıldım, az önce kıldım, namaz kıldım
 none.say teyemmüm, gusül nasıl alınır, gusül nasıl, gusül abdesti nasıl, nazar
 # what the empty box offers to try
 guide.chip namaz nasıl kılınır

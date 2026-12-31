@@ -96,10 +96,29 @@ class FindTest : Phone() {
         assertTrue("nor among the settings", App.prefs.stored.values.none { "something private" in it.toString() })
     }
 
-    @Test fun enterOpensTheFirstOrMakesATask() {
-        val a = search(); a.ask("qibla"); a.box().onEditorAction(EditorInfo.IME_ACTION_GO); settle(); assertEquals("qibla", a.top)
-        a.back(); settle(); a.ask("zzzz"); a.box().onEditorAction(EditorInfo.IME_ACTION_GO); settle()
-        assertTrue("the task sheet, with the words in it", a.sheets.showing); assertTrue(a.shows("Something to do"))
+    private fun MainActivity.enter() { box().onEditorAction(EditorInfo.IME_ACTION_GO); settle() }
+
+    @Test fun enterOpensTheFirstAndNeverMakesATask() {
+        val a = search(); a.ask("qibla"); a.enter(); assertEquals("qibla", a.top)
+        a.back(); settle(); a.ask("asdf qwer"); a.enter()
+        assertEquals("find", a.top); assertFalse("no task sheet", a.sheets.showing)
+    }
+
+    @Test fun withNothingFoundThereIsAQuietDoorAndTheTaskLine() {
+        p.level = 0
+        val a = search(); a.ask("asdf qwer"); shot(a, "find_nothing_door")
+        assertNotNull(a.at("door")); assertNull(a.at("card")); assertTrue(a.shows("as a task"))
+        a.touch("door"); assertEquals("hearts", a.top)
+    }
+
+    @Test fun anErrandKeepsItsTaskLine() {
+        val a = search(); a.ask("buy tissues, baby is crying"); shot(a, "find_errand")
+        assertNotNull(a.at("find:hearts")); assertNull(a.at("card")); assertTrue(a.shows("as a task"))
+    }
+
+    @Test fun arabicInTheEnglishAppBringsTheCardInEnglish() {
+        val a = search(); a.ask("أريد أن أموت"); shot(a, "find_hard_typed_ar")
+        assertNotNull(a.at("card")); assertTrue(a.shows(Find.CARD_TITLE)); assertFalse(a.shows("as a task"))
     }
 
     @Test fun whatTheLevelLeavesOutOpensAsMoreDoesIt() {

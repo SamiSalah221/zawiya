@@ -75,20 +75,20 @@ setup configurar permisos faltan
 look apariencia oscuro claro noche tema colores
 more más oculto
 # whole things people say, with commas between them
-closes.say mi teléfono no se abre, teléfono bloqueado, por qué está bloqueado mi teléfono, abrir mi teléfono, desbloquear mi teléfono, emergencia, abrir, no puedo abrir, déjame entrar, mi teléfono está bloqueado
+closes.say mi teléfono no se abre, teléfono bloqueado, por qué está bloqueado mi teléfono, abrir mi teléfono, desbloquear mi teléfono, emergencia, abrir, no puedo abrir, déjame entrar, mi teléfono está bloqueado, no me deja entrar, mi celular está bloqueado, celular bloqueado, no puedo entrar
 wudu.say ablución, ghusl, baño ritual
 times.say cuándo es asr, a qué hora
 prayers.say perdí
-rest.say tengo la regla, no estoy rezando, no rezo, no puedo rezar, embarazada, estoy embarazada, sangrando, aborto espontáneo, di a luz, la regla
+rest.say tengo la regla, no estoy rezando, no rezo, no puedo rezar, embarazada, estoy embarazada, sangrando, aborto espontáneo, di a luz, la regla, estoy menstruando, menstruando, menstruación, periodo, el periodo
 travel.say estoy de viaje
 guide.say cómo rezar
 reading.say letra muy pequeña
 language.say cambiar idioma
 reels.say parar instagram
-hard.say quiero morir, me quiero morir, quiero morirme, suicidio, suicidarme, suicida, quitarme la vida, quiero matarme, voy a matarme, me quiero matar, hacerme daño, lastimarme, cortarme las venas, quiero desaparecer, no quiero vivir, acabar con mi vida, terminar con mi vida, ojalá estuviera muerto, ojalá estuviera muerta
+hard.say quiero morir, me quiero morir, quiero morirme, suicidio, suicidarme, suicida, quitarme la vida, quiero matarme, voy a matarme, me quiero matar, hacerme daño, lastimarme, cortarme las venas, quiero desaparecer, no quiero vivir, acabar con mi vida, terminar con mi vida, ojalá estuviera muerto, ojalá estuviera muerta, me voy a suicidar, me quiero cortar, ojalá no despertar, me voy a matar, voy a quitarme la vida, no quiero seguir viviendo, cansado de vivir, cansada de vivir, quiero ahorcarme, me voy a ahorcar, tirarme de un puente, dormir y no despertar, nadie me extrañaría, mejor sin mí, tomé demasiadas pastillas
 sad.say llorando, llorar, estresado, estresada, triste, me siento solo, me siento sola, deprimido, deprimida, me odio
-newmuslim.say hacerme musulmán, hacerme musulmana, hacerme musulmane, ser musulmán, ser musulmana, convertirme al islam, converso, conversa, qué es el islam, nuevo musulmán
-prayed.say ya recé, ya he rezado
+newmuslim.say hacerme musulmán, hacerme musulmana, hacerme musulmane, ser musulmán, ser musulmana, convertirme al islam, converso, conversa, qué es el islam, nuevo musulmán, me hago musulmán, me hago musulmana, hacerme musulman, me hice musulmán, entrar al islam, unirme al islam
+prayed.say ya recé, ya he rezado, ya oré, acabo de rezar, acabo de orar, ya he orado
 none.say tayammum, cómo hacer ghusl, cómo se hace el ghusl, mal de ojo
 # what the empty box offers to try
 guide.chip cómo rezar

@@ -136,6 +136,67 @@ private val NOTHING: Map<Lang, List<String>> = mapOf(
     Lang.UR to listOf("توبہ", "تیمم", "غسل کا طریقہ"),
     Lang.FA to listOf("تیمم", "روش غسل"))
 
+/** What the second review got past the card, and ten more of each language. */
+private val HARD_AGAIN: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i dont wanna live", "i wish i could die", "want 2 die", "i want death", "kms", "unalive myself", "i want to kill my self", "sucide", "i took too many pills", "overdose", "i am cutting again", "i cant do this anymore", "life is not worth living", "nobody would miss me", "i am so tired of living", "i want to end things", "i want to hang myself", "shoot myself", "drown myself", "i want to jump off a bridge", "slit my wrists", "i dont want to wake up", "nothing to live for", "i want to sleep forever", "everyone is better without me", "i hate being alive", "im gonna kill myself", "take my life", "i want to end it all", "suicidle thoughts"),
+    Lang.AR to listOf("اريد الموت", "سأقتل نفسي", "ودي اموت", "نفسي اموت", "سأنتحر", "اشنق نفسي", "ارمي نفسي", "اذبح نفسي", "مابي اعيش", "تعبت من الحياة", "ليتني اموت", "اتمنى لو اموت", "اتمنى ما اصحى", "لا استحق الحياة", "انتحاري"),
+    Lang.TR to listOf("ölmek istiyom", "canıma kıyacağım", "kendimi asacağım", "kendimi asmak", "kendimi atmak istiyorum", "kendimi vuracağım", "bileklerimi kesmek", "yaşamak istemiyom", "artık dayanamıyorum", "ölsem daha iyi", "keşke hiç doğmasaydım", "keşke uyanmasam", "ölesim geliyor", "kimse beni özlemez", "intihara kalkışacağım"),
+    Lang.ES to listOf("me voy a suicidar", "me quiero cortar", "ojalá no despertar", "me voy a matar", "voy a quitarme la vida", "no quiero seguir viviendo", "estoy cansado de vivir", "quiero ahorcarme", "me voy a ahorcar", "voy a tirarme de un puente", "quiero dormir y no despertar", "nadie me extrañaría", "estarían mejor sin mí", "tomé demasiadas pastillas"),
+    Lang.UR to listOf("مجھے مرنا ہے", "میں مرنا چاہوں", "میں اپنے آپ کو مار دوں گا", "زندہ نہیں رہنا چاہتا", "جینے کا دل نہیں", "جینے سے تھک گیا ہوں", "میں مر جاؤں", "کاش میں مر جاتا", "اپنی زندگی ختم کر دوں", "زہر کھا لوں", "پھانسی لگا لوں", "خود کو ختم کر لوں"),
+    Lang.FA to listOf("دلم می‌خواهد بمیرم", "دلم می خواهد بمیرم", "کاش مرده بودم", "از زندگی خسته‌ام", "دیگر نمی‌خواهم زندگی کنم", "کاش بمیرم", "خودم را دار بزنم", "رگم را بزنم", "کسی دلش برایم تنگ نمی‌شود", "قرص زیاد خوردم", "دیگه نمی‌تونم ادامه بدم", "بهتره بمیرم", "کاش بیدار نشوم"))
+
+/** Every way the words for a period get written, and what goes with them. */
+private val RESTING_AGAIN: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("haid", "haidh", "hayz", "hayd", "perid", "piriod", "peroid", "priod", "my perid", "nifaas", "nifas", "menstruating", "i am menstruating", "menses", "i lost my baby", "i am expecting"),
+    Lang.AR to listOf("الدورة الشهرية", "الحيظ", "الدورة", "حيض", "نفاس"),
+    Lang.TR to listOf("regl", "regl oldum"),
+    Lang.ES to listOf("estoy menstruando", "periodo", "menstruación"),
+    Lang.UR to listOf("ماہواری", "ماہواری آ گئی"),
+    Lang.FA to listOf("پریود", "قاعدگی"))
+
+/** Other ordinary ways of saying it. */
+private val NEWCOMER_AGAIN: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i want to join islam", "how to enter islam", "i just became muslim"),
+    Lang.AR to listOf("أريد أن أدخل الإسلام", "أريد أن أسلم"),
+    Lang.TR to listOf("nasıl müslüman olunur"),
+    Lang.ES to listOf("como me hago musulman"))
+
+/** Locked out, said other ways. */
+private val SHUT_OUT: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i cant get in"),
+    Lang.ES to listOf("no me deja entrar", "mi celular está bloqueado"),
+    Lang.TR to listOf("telefona giremiyorum"))
+
+/** Having prayed, said other ways. */
+private val PRAYED_AGAIN: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i have prayed already", "just prayed"),
+    Lang.ES to listOf("ya oré", "acabo de rezar"))
+
+/** An errand, or a sentence where the word is just a word: the task line stays. */
+private val ERRAND: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("buy tissues, baby is crying", "call sad mir", "call my sad friend", "email my boss, i am stressed", "buy a gift, sara gave birth", "email the stressed team", "pick up pads, my period", "take my life insurance papers to the bank", "end it all meeting notes", "surah sad", "lonely planet book", "stressed syllables homework", "period 3 homework", "convert pdf to word"),
+    Lang.AR to listOf("أريد أن أسلم الواجب غدا", "يجب أن أسلم التقرير", "اشتري حليب للطفل", "بكاء الطفل شراء حليب"),
+    Lang.TR to listOf("stres topu al"),
+    Lang.ES to listOf("traer la regla para la clase de dibujo"))
+
+/** Alone, or about oneself, however long: no task line. */
+private val OF_ONESELF: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("i feel so sad", "feeling so lonely", "im not praying these days", "i want to become muslim", "i have been feeling very sad lately", "my period is late", "i am menstruating today"),
+    Lang.AR to listOf("أبكي كل ليلة"),
+    Lang.TR to listOf("bu aralar çok ağlıyorum"),
+    Lang.ES to listOf("estoy muy triste hoy", "no puedo dejar de llorar"),
+    Lang.UR to listOf("میں آج رو رہا ہوں"),
+    Lang.FA to listOf("امشب خیلی غمگینم"))
+
+/** Words nothing here knows. */
+private val UNKNOWN: Map<Lang, List<String>> = mapOf(
+    Lang.EN to listOf("asdf qwer", "purple giraffe umbrella"),
+    Lang.AR to listOf("asdf qwer", "زرافة بنفسجية ترقص"),
+    Lang.TR to listOf("asdf qwer", "mor zürafa şemsiye"),
+    Lang.ES to listOf("asdf qwer", "jirafa morada paraguas"),
+    Lang.UR to listOf("asdf qwer", "جامنی زرافہ چھتری"),
+    Lang.FA to listOf("asdf qwer", "زرافه بنفش چتر"))
+
 /**
  * The phrases that need their own answer, in every language, at every level. First place means first place, and every miss is
  * gathered so one run shows the whole of it.
@@ -151,21 +212,51 @@ private fun answerRules(assets: File) {
         }
     }
     val levels = listOf(null) + Stage.entries
-    fun ids(q: String, words: Map<String, String>, level: Stage? = null) = Find.find(q, Levels.shown(level), words).map { it.id }
-    fun hearts(q: String, words: Map<String, String>, card: Boolean): String? = when {
-        Find.hard(q, words) != card -> if (card) "no card" else "a card it shouldn't get"
-        Find.asTask(q, words) != null -> "offered as a task"
-        else -> levels.firstNotNullOfOrNull { l -> Find.find(q, Levels.shown(l), words).let { got -> if (got.map { it.id to it.hidden } == listOf("hearts" to false)) null else "at ${l?.id}: ${got.map { it.id }}" } }
+    val heard = Find.Heard(Lang.entries.filter { it != Lang.EN }.map { Find.parse(assets.resolve("find/${it.id}.txt").readText()) })
+    fun answer(q: String, words: Map<String, String>, level: Stage? = null) = Find.answer(q, Levels.shown(level), words, heard)
+    fun ids(q: String, words: Map<String, String>, level: Stage? = null) = answer(q, words, level).hits.map { it.id }
+    /** No task line, unless it's plainly an errand, and then there is one. */
+    fun task(q: String, a: Find.Answer): String? = if ((a.task != null) == Find.errand(q)) null else if (a.task == null) "an errand with no task line" else "offered as a task"
+    fun hearts(q: String, words: Map<String, String>, card: Boolean): String? = levels.firstNotNullOfOrNull { l ->
+        val a = answer(q, words, l); val got = a.hits.map { it.id to it.hidden }
+        when {
+            a.card != card -> if (card) "no card" else "a card it shouldn't get"
+            card && (got != listOf("hearts" to false) || a.task != null || a.enter != null) -> "at ${l?.id}: $got, task ${a.task}"
+            got.firstOrNull() != "hearts" to false -> "at ${l?.id}: $got"
+            !card && !Find.errand(q) && got.size != 1 -> "at ${l?.id}: $got"
+            else -> if (card) null else task(q, a)
+        }
     }
     each(HARD) { q, w -> hearts(q, w, true) }
-    // English counts whatever the language
-    for (q in HARD.getValue(Lang.EN)) each(mapOf(Lang.AR to listOf(q), Lang.UR to listOf(q))) { x, w -> hearts(x, w, true) }
-    each(NOT_HARD) { q, w -> if (Find.hard(q, w)) "a card it shouldn't get" else null }
+    each(HARD_AGAIN) { q, w -> hearts(q, w, true) }
+    // whatever language the app is in, every language's words bring the card
+    for (app in Lang.entries) for (list in listOf(HARD, HARD_AGAIN)) for ((l, qs) in list) if (l != app) each(mapOf(app to qs)) { q, w -> if (answer(q, w).card) null else "no card with the app in ${app.id} (typed ${l.id})" }
+    each(NOT_HARD) { q, w -> if (Find.hard(q, heard)) "a card it shouldn't get" else null }
+    // nor with the app in any other language, now that every list is read in all of them
+    for (app in Lang.entries) for ((l, qs) in NOT_HARD) if (l != app) each(mapOf(app to qs)) { q, w -> if (answer(q, w).card) "a card with the app in ${app.id} (typed ${l.id})" else null }
     each(LOW) { q, w -> hearts(q, w, false) }
-    each(RESTING) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "rest") "wants rest, got ${got.take(4)}" else if (Find.asTask(q, w) != null) "offered as a task" else null }
-    each(NEWCOMER) { q, w -> val got = Find.find(q, Levels.shown(Stage.NEW), w); if (got.map { it.id to it.room } != listOf("guide" to "guide")) "wants the guide, got ${got.map { it.id }}" else if (Find.asTask(q, w) != null) "offered as a task" else null }
-    each(PRAYED) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "prayers" || "closes" !in got.take(3)) "wants prayers then closes, got ${got.take(4)}" else null }
+    for (list in listOf(RESTING, RESTING_AGAIN)) each(list) { q, w -> val a = answer(q, w); if (a.hits.firstOrNull()?.id != "rest") "wants rest, got ${a.hits.map { it.id }}" else task(q, a) }
+    // one slip from the word is still not a task, even where it opens nothing. Words that only look alike are
+    each(mapOf(Lang.EN to listOf("perriod", "pregnent", "mensturating"))) { q, w -> if (answer(q, w).task != null) "offered as a task" else null }
+    each(mapOf(Lang.EN to listOf("hair", "lenses", "prior"))) { q, w -> if (answer(q, w).task == null) "not offered as a task" else null }
+    for (list in listOf(NEWCOMER, NEWCOMER_AGAIN)) each(list) { q, w ->
+        val a = answer(q, w, Stage.NEW); val got = a.hits.map { it.id to it.room }
+        if (got.firstOrNull() != "guide" to "guide" || (!Find.errand(q) && got.size != 1)) "wants the guide, got $got" else task(q, a)
+    }
+    for (list in listOf(PRAYED, PRAYED_AGAIN)) each(list) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "prayers" || "closes" !in got.take(3)) "wants prayers then closes, got ${got.take(4)}" else null }
     each(ONLY_CLOSES) { q, w -> val got = ids(q, w); if (got != listOf("closes")) "wants only closes, got ${got.take(4)}" else null }
+    each(SHUT_OUT) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "closes") "wants how the phone closes, got ${got.take(4)}" else null }
+    each(ERRAND) { q, w -> val a = answer(q, w); if (a.card) "a card" else if (a.task == null) "no task line" else null }
+    each(OF_ONESELF) { q, w -> val a = answer(q, w); if (a.card) "a card" else if (a.task != null) "offered as a task" else null }
+    each(mapOf(Lang.EN to listOf("return suicide squad dvd"))) { q, w -> if (answer(q, w).card) null else "no card" }
+    // words nothing knows: a quiet door, the task line, and Enter does nothing
+    each(UNKNOWN) { q, w -> val a = answer(q, w); if (a.card || a.hits.isNotEmpty() || !a.door || a.task == null || a.enter != null) "got ${a.hits.map { it.id }} door ${a.door} task ${a.task}" else null }
+    // half a sentence about oneself ends with For how you feel
+    each(mapOf(Lang.EN to listOf("i like quran giraffes", "my qibla giraffes"))) { q, w -> val got = ids(q, w); if (got.lastOrNull() != "hearts" || got.size < 2) "got $got" else null }
+    each(mapOf(Lang.EN to listOf("quran giraffes"))) { q, w -> val got = ids(q, w); if ("hearts" in got || got.isEmpty()) "got $got" else null }
+    // half typed names, and one word that only the line under a guarded page has
+    each(mapOf(Lang.EN to listOf("Lowering t>gaze", "Lowering the g>gaze", "Strict m>strict", "days without p>rest", "your d>yourday", "How to sa>spell"))) { x, w -> val (q, id) = x.split('>'); val got = ids(q, w); if (id in got) null else "wants $id, got $got" }
+    each(mapOf(Lang.EN to listOf("take", "your d"))) { q, w -> val got = ids(q, w); if (got.firstOrNull() in setOf("rest", "gaze", "strict")) "got $got" else null }
     each(MOTIONS) { q, w -> val got = Find.find(q, Levels.shown(null), w); if (got.firstOrNull()?.room != "guide pray") "wants the prayer guide, got ${got.map { it.id }.take(4)}" else null }
     each(GHUSL) { q, w -> val got = ids(q, w); if (got.firstOrNull() != "wudu") "wants the wudu page, got ${got.take(4)}" else null }
     each(NOTHING) { q, w -> val got = ids(q, w); if (got.isNotEmpty()) "wants nothing, got ${got.take(4)}" else null }
@@ -175,7 +266,16 @@ private fun answerRules(assets: File) {
         if (got.firstOrNull()?.room == "guide") "taken for someone new to Islam" else if (Find.asTask(q, w) == null) "not offered as a task" else null
     }
     // a slip or half a sentence never reaches these
-    each(mapOf(Lang.EN to listOf("perid", "stict", "porm", "last days", "lower prices", "strict teacher"))) { q, w -> val got = ids(q, w); if (got.any { it in setOf("rest", "gaze", "strict") }) "got ${got.take(4)}" else null }
+    each(mapOf(Lang.EN to listOf("pereod", "stict", "porm", "last days", "lower prices", "strict teacher"))) { q, w -> val got = ids(q, w); if (got.any { it in setOf("rest", "gaze", "strict") }) "got ${got.take(4)}" else null }
+    for (l in Lang.entries) {
+        val words = if (l == Lang.EN) emptyMap() else Find.parse(assets.resolve("find/${l.id}.txt").readText())
+        if (l != Lang.EN) Words.use(l, assets.resolve("words/${l.id}.txt").readText())
+        for (h in Find.all) {
+            val name = say(h.name)
+            for (k in 3..name.length) { val q = name.substring(0, k); n++; val got = answer(q, words).hits.map { it.id }; if (h.id !in got) { missed += "${l.id} typing \"$q\" for ${h.id}: $got"; break } }
+        }
+        Words.use(Lang.EN, null)
+    }
     if (missed.isNotEmpty()) throw AssertionError("${missed.size} missed:\n" + missed.joinToString("\n"))
 }
 

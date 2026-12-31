@@ -32,7 +32,7 @@ object Find {
         pray("sunnah", "The sunnahs on your day", "The twelve rakat, Duha, witr and the last third", "extra,prayers,sunnah,nafl,rakat,voluntary,duha,witr", "addons", "sunnah", "sunnahOn")
         pray("prayers", "Prayers", "Fix how one was logged", "late,or,missed,forgot,wrong,log,fix,fajr,dhuhr,asr,maghrib,isha", "prayers", "log", says = "i+missed")
         pray("makeups", "Make ups", "Count down prayers you missed when you were younger", "qada,missed,late,years,owed,makeup,prayers,to,make,up", "makeups", "makeups", "makeUps")
-        pray("rest", "Days without prayer", "For a period, or after birth", "period,menstruation,women,cycle,birth,nifas,hayd", "rest", "rest", says = "period,my+period,period+started,not+praying,dont+pray,cant+pray,pregnant,am+pregnant,im+pregnant,bleeding,im+bleeding,am+bleeding,miscarriage,had+a+miscarriage,gave+birth")
+        pray("rest", "Days without prayer", "For a period, or after birth", "period,menstruation,women,cycle,birth,nifas,nifaas,hayd,haid,haidh,hayz,menses,menstruating,perid,peroid,priod,piriod", "rest", "rest", says = "period,my+period,period+started,not+praying,dont+pray,cant+pray,pregnant,am+pregnant,im+pregnant,bleeding,im+bleeding,am+bleeding,miscarriage,had+a+miscarriage,gave+birth,lost+my+baby,am+expecting,im+expecting,menstruating,menstruation,menses,haid,haidh,hayz,hayd,nifas,nifaas,perid,peroid,priod,piriod")
         pray("travel", "Travel", "Shorter prayers when you’re far from home", "qasr,trip,journey,shorten,join,combine,travelling", "day", "travel", says = "travelling,im+travelling")
         pray("friday", "Friday extras", "Ghusl, al-Kahf and salawat", "jumuah,jummah,kahf,khutbah,salawat", "addons", "friday", "fridayOn", says = "jumuah")
         pray("adhkar", "Adhkar", "Every set, with where each is from", "dhikr,remembrance,dua,all", "adhkar", "adhkar", says = "adhkar")
@@ -59,7 +59,7 @@ object Find {
         day("lookback", "Look back", "A line or two is plenty", "journal,diary,reflect,write,on,the,day", "back", "lookback")
         day("nights", "Last two weeks", "What you kept, day by day", "history,stats,progress,nights,report", "nights", "nights", also = listOf("Nights"))
 
-        phone("closes", "How the phone closes", "Closed until you’ve prayed, and how it opens", "when,lock,locked,block,close,open,unlock,gentle,stuck,urgent,emergency,exit", "closes", "lock", also = listOf("Emergency exit"), says = "locked+out,wont+open,cant+open,phone+locked,phone+is+locked,why+is+my+phone+locked,my+phone+is+stuck,emergency,emergency+exit,unlock,unlock+my+phone,unlock+the+phone,open+my+phone,phone+will+not+open,cant+unlock,wont+unlock,my+phone+back,let+me+in,into+my+phone,turn+off+the+lock", alone = true)
+        phone("closes", "How the phone closes", "Closed until you’ve prayed, and how it opens", "when,lock,locked,block,close,open,unlock,gentle,stuck,urgent,emergency,exit", "closes", "lock", also = listOf("Emergency exit"), says = "locked+out,wont+open,cant+open,phone+locked,phone+is+locked,why+is+my+phone+locked,my+phone+is+stuck,emergency,emergency+exit,unlock,unlock+my+phone,unlock+the+phone,open+my+phone,phone+will+not+open,cant+unlock,wont+unlock,my+phone+back,let+me+in,into+my+phone,turn+off+the+lock,cant+get+in,cannot+get+in,wont+let+me+in,locked+out+of+my+phone", alone = true)
         phone("apps", "Your apps", "Say which app is which, and those stay open when the phone is closed.", "stay,open,allow,uber,ride,medical,exception,which", "apps", "tools")
         phone("reels", "Reels and Shorts", "Closes them inside Instagram, YouTube, Facebook and TikTok’s site. The rest of those apps still work", "close,stop,instagram,tiktok,youtube,scrolling,facebook,addicted", "closed", "closed", "reelsOff", says = "stop+instagram")
         phone("sites", "Sites", "Closed in your browser, by the address bar.", "close,a,website,block,site,web,url", "closed", "closed")
@@ -114,42 +114,131 @@ object Find {
         "چطور,چگونه,را,از,به,در,کنم,تو,او,ما,شما,است,هستم,بود,شدم,شد,می\u200Cخواهم,میخوام,این,آن").split(',').map(::plain).toSet()
 
     // What needs an answer of its own. The English is here and counts in every language; each other language has its own in
-    // assets/find, as hard.say, sad.say, newmuslim.say, prayed.say and none.say. A phrase counts wherever it is in what was typed.
-    /** Dying, suicide, hurting oneself or disappearing. A single word is here only where it can mean nothing else. */
-    private const val HARD = "want+to+die,wanna+die,want+to+be+dead,kill+myself,killing+myself,end+my+life,ending+my+life,take+my+life,take+my+own+life," +
-        "suicide,suicidal,hurt+myself,hurting+myself,harm+myself,harming+myself,self+harm,selfharm,cutting+myself,want+to+disappear,wanna+disappear," +
-        "wish+i+was+dead,wish+i+were+dead,wish+i+was+never+born,better+off+dead,better+off+without+me,dont+want+to+live,do+not+want+to+live," +
-        "dont+want+to+be+alive,dont+want+to+be+here+anymore,no+reason+to+live,end+it+all,took+an+overdose,cant+go+on+anymore"
+    // assets/find, as hard.say, sad.say, rest.say, newmuslim.say, prayed.say and none.say. A phrase counts wherever it is in what was
+    // typed, unless it's marked: "=" only when it's all that was typed, "." at its end only at the end, "*" a word that starts so.
+    /** Dying, suicide, hurting oneself or disappearing. */
+    private const val HARD = "want+to+die,want+to+be+dead,want+death,wish+i+could+die,wish+i+would+die,wish+i+was+dead,wish+i+were+dead," +
+        "wish+i+was+never+born,kill+myself,killing+myself,unalive*,=kms,want+to+kms,going+to+kms,end+my+life,ending+my+life,take+my+life.," +
+        "take+my+own+life,end+it+all.,want+to+end+things.,suicid*,sucide,sucidal,suiside,suicde,siucide,suidice,sewerslide,hurt+myself," +
+        "hurting+myself,harm+myself,harming+myself,self+harm,selfharm,cutting+myself,am+cutting+again,im+cutting+again,started+cutting+again," +
+        "want+to+disappear,better+off+dead,better+off+without+me,dont+want+to+live,do+not+want+to+live,dont+want+to+be+alive," +
+        "dont+want+to+be+here+anymore,no+reason+to+live,cant+go+on+anymore,cant+do+this+anymore,cant+take+it+anymore,cant+take+this+anymore," +
+        "not+worth+living,nobody+would+miss+me,no+one+would+miss+me,tired+of+living,tired+of+being+alive,=overdose,took+an+overdose," +
+        "going+to+overdose,want+to+overdose,took+too+many+pills,took+all+my+pills," +
+        "hang+myself,shoot+myself,drown+myself,jump+off+a+bridge,slit+my+wrists,dont+want+to+wake+up,nothing+to+live+for," +
+        "want+to+sleep+forever,better+without+me,hate+being+alive"
     private const val SAD = "crying,cry,stressed,sad,lonely,depressed,hopeless,hate+myself"
-    private const val NEWCOMER = "shahada,shahadah,become+muslim,become+a+muslim,be+muslim,be+a+muslim,convert,converted,converting,revert,reverted," +
-        "what+is+islam,new+muslim,new+to+islam,accept+islam,embrace+islam"
-    private const val PRAYED = "already+prayed,i+prayed"
+    private const val NEWCOMER = "shahada,shahadah,become+muslim,become+a+muslim,became+muslim,became+a+muslim,be+muslim,be+a+muslim,convert," +
+        "converted,converting,revert,reverted,what+is+islam,new+muslim,new+to+islam,accept+islam,embrace+islam,join+islam,joined+islam," +
+        "enter+islam,entered+islam"
+    private const val PRAYED = "already+prayed,i+prayed,prayed+already,just+prayed,have+prayed"
     /** No page covers these, so nothing is better than whatever shares a word with them. */
     private const val NONE = "dead,tayammum,how+to+ghusl,how+to+do+ghusl,how+to+make+ghusl,how+to+perform+ghusl,how+do+i+do+ghusl,how+do+i+make+ghusl,ghusl+steps,evil+eye,die+hard"
+    /** What a task starts with. */
+    private const val ERRANDS = "buy,call,return,email,send,pick+up,submit,اشتري,اشتر,شراء,اتصل,ارجع,ارجاع,ارسل,ابعث,سلم,تسليم,استلم," +
+        "comprar,compra,llamar,llama,devolver,devuelve,enviar,envía,mandar,manda,recoger,recoge,entregar,entrega,satın+al,ara,iade+et,gönder," +
+        "teslim+et,خریدیں,خریدنا,کال,بھیجیں,بھیجنا,خرید,بخر,زنگ,تماس,بفرست,ارسال,تحویل,ایمیل"
+    /** A word this close to one of these is about days without prayer too, so it isn't offered as a task. Only long words, since short ones are one letter from too much. */
+    private const val NEARLY_REST = "period,menstruation,menstruating,miscarriage,pregnant,bleeding,menstruando,menstruacion,embarazada,ماہواری,پریود"
+    private const val SELF = "i,im,ive,my,me,انا,اني,عندي,نفسي,ben,benim,bana,beni,yo,mi,mis,میں,میرا,میری,میرے,مجھے,من,خودم"
+    /** Words for feeling something, which leave what was typed just as alone as it was. */
+    private const val FEELING = "feel,feeling,feels,being,getting,so,اشعر,hissediyorum,çok,siento,sintiendo,tan,محسوس,ہو,بہت,کر,احساس,خیلی,دارم,میکنم"
+    /** Verbs that say "I" by their own form. Turkish does it with an ending, and Farsi mostly does too. */
+    private const val SAYS_I = "estoy,tengo,soy,puedo,quiero,siento,necesito,voy,lloro,rezo,perdí," +
+        "انا,اني,ابكي,اشعر,اكره,اريد,ابغى,اصلي,استطيع,اقدر,صرت,كنت,ولدت,انجبت,اجهضت,اسلمت,فقدت," +
+        "ہوں,دارم,هستم,شدم,کردم,ندارم,غمگینم,باردارم,متنفرم,مسلمانم"
+    private const val TURKISH_I = "yorum,yom,yim,yum,dum,dim,tim,tum,acagim,ecegim,izim,unum,mam"
+
+    internal class Phrase(val words: List<String>, val alone: Boolean, val end: Boolean, val begins: Boolean) {
+        fun within(said: List<String>, asked: List<String>): Boolean {
+            if (alone) return said == words || asked == words
+            val n = words.size
+            return (0..said.size - n).any { j -> (!end || j == said.size - n) && (0 until n).all { i -> if (begins && i == n - 1) said[j + i].startsWith(words[i]) else said[j + i] == words[i] } }
+        }
+    }
+
+    /** The ways people shorten and split words, so that one spelling in a list is enough. */
+    private fun spoken(w: List<String>): List<String> {
+        val out = ArrayList<String>(w.size); var i = 0
+        while (i < w.size) {
+            val x = w[i]; val next = w.getOrNull(i + 1)
+            when {
+                x == "wanna" || x == "wana" || x == "wanta" -> { out += "want"; out += "to" }
+                x == "gonna" || x == "gunna" -> { out += "going"; out += "to" }
+                x == "2" -> out += "to"
+                x == "dnt" -> out += "dont"
+                x == "myslef" || x == "mysef" -> out += "myself"
+                x == "my" && next == "self" -> { out += "myself"; i++ }
+                // Farsi writes these joined, apart, or with the joiner that can't be seen
+                (x == MI || x == NEMI) && next != null -> { out += x + next; i++ }
+                else -> out += x
+            }
+            i++
+        }
+        return out
+    }
+    private val MI = "\u0645\u064A"
+    private val NEMI = "\u0646\u0645\u064A"
+
+    private fun phrases(list: List<String>, alone: Boolean = false): List<Phrase> = list.mapNotNull { raw ->
+        val s = raw.trim()
+        val words = spoken(split(s.removePrefix("=").removeSuffix("*").removeSuffix(".")))
+        if (words.isEmpty()) null else Phrase(words, s.startsWith("=") || (alone && words.size == 1), s.endsWith("."), s.endsWith("*"))
+    }
+
+    private fun list(english: String, files: Collection<Map<String, String>>, key: String, alone: Boolean = false) =
+        phrases(english.replace('+', ' ').split(',') + files.flatMap { it["$key.say"].orEmpty().split(',', '،') }, alone)
+
+    private fun hears(typed: String, list: List<Phrase>): Boolean {
+        // typed with the joiner that can't be seen, it's tried both ways
+        return listOf(typed, typed.replace('\u200C', ' ')).any { way ->
+            val said = spoken(split(way)); val asked = asked(said)
+            said.isNotEmpty() && list.any { it.within(said, asked) }
+        }
+    }
+
+    /**
+     * The lists that are read whatever language the app is in, since people type their own into an English phone: dying and harm, a
+     * heavy heart, and days without prayer. [files] is every language's, from parse(). Made once, when the search opens.
+     */
+    class Heard(files: Collection<Map<String, String>> = emptyList()) {
+        internal val hard: List<Phrase> = list(HARD, files, "hard")
+        internal val sad: List<Phrase> = list(SAD, files, "sad")
+        internal val rest: String = files.mapNotNull { it["rest.say"] }.joinToString(", ")
+        /** The same words, to be heard anywhere in a sentence. */
+        internal val resting: List<Phrase> = list(all.first { it.id == "rest" }.says, files, "rest")
+    }
+
+    private val errands by lazy { phrases(ERRANDS.replace('+', ' ').split(',')) }
+    private val nearlyRest by lazy { NEARLY_REST.split(',').map(::plain) }
+    private val feeling by lazy { FEELING.split(',').map(::plain).toSet() }
+    private val saysI by lazy { SAYS_I.split(',').map(::plain).toSet() }
+    private val turkishI by lazy { TURKISH_I.split(',') }
+    private val self by lazy { SELF.split(',').map(::plain).toSet() }
+
+    /** Plainly a task: it starts the way one does. */
+    fun errand(typed: String): Boolean {
+        val every = split(typed)
+        return errands.any { p -> every.size >= p.words.size && every.subList(0, p.words.size) == p.words }
+    }
+
+    /** Whether the words are about the person typing: I, my and me, or a verb that says so by its form. */
+    private fun ofSelf(w: String) = (w in self && w != "من") || w in saysI || (w.length > 4 && turkishI.any(w::endsWith)) ||
+        // Farsi: "I don't" and "I am doing" carry it in the last letter
+        ((w.startsWith(MI) || w.startsWith(NEMI)) && w.endsWith('م'))
 
     /** The card for someone who might not be safe. Sami's words to approve, kept here and nowhere else. */
     const val CARD_TITLE = "You don’t have to carry this alone"
     const val CARD_TEXT = "If you might hurt yourself, call your local emergency number now, or go to someone near you and stay with them."
-    const val CARD_BUTTON = "Open the phone"
+    const val CARD_BUTTON = "Call someone"
 
     /** These say something about someone's state or a promise, so only a whole phrase or a whole match reaches them. */
     private val GUARDED = setOf("rest", "gaze", "strict")
 
-    /**
-     * Whether one of the phrases is in what was typed, as whole words. With [alone], a phrase of one word counts only when it's
-     * all that was asked, since it has other meanings inside a sentence.
-     */
-    private fun heard(typed: String, english: String, words: Map<String, String>, key: String, alone: Boolean = false): Boolean {
-        // typed with the joiner that can't be seen, it's tried both ways
-        val ways = listOf(typed, typed.replace('\u200C', ' ')).map { w -> " ${split(w).joinToString(" ")} " }
-        return (english.replace('+', ' ').split(',') + words["$key.say"].orEmpty().split(',', '،')).any { phrase ->
-            val p = split(phrase)
-            if (alone && p.size == 1) asked(split(typed)) == p else p.isNotEmpty() && p.joinToString(" ").let { s -> ways.any { " $s " in it } }
-        }
-    }
-
     /** About dying, suicide, hurting oneself or disappearing. Nothing about it is kept, counted or logged. */
-    fun hard(typed: String, words: Map<String, String> = emptyMap()): Boolean = heard(typed, HARD, words, "hard")
+    fun hard(typed: String, heard: Heard = Heard()): Boolean = hears(typed, heard.hard)
+
+    private fun sad(typed: String, heard: Heard): Boolean = hears(typed, heard.sad)
 
     /** One way of writing everything: no capitals, no marks, and the letters that different keyboards give for the same one. */
     fun plain(s: String): String {
@@ -161,7 +250,7 @@ object Find {
             // the zero width space, the non joiner and the marks of direction can't be seen, so they don't count
             Character.getType(ch) == Character.FORMAT.toInt() -> Unit
             ch == 'ٱ' -> b.append('ا')
-            ch == 'ة' || ch == 'ہ' || ch == 'ۃ' -> b.append('ه')
+            ch == 'ة' || ch == 'ہ' || ch == 'ۃ' || ch == 'ھ' -> b.append('ه')
             ch == 'ى' || ch == 'ی' || ch == 'ے' -> b.append('ي')
             ch == 'ک' -> b.append('ك')
             ch == 'ı' -> b.append('i')
@@ -206,12 +295,15 @@ object Find {
     private class Entry(val name: List<String>, val words: List<String>, val about: List<String>)
 
     /** How well one typed word fits: the name first, then the other words, then the plain ones. A whole word beats part of one. */
-    private fun score(w: String, e: Entry, slip: Boolean): Int = when {
+    private fun score(w: String, e: Entry, slip: Boolean, guarded: Boolean): Int = when {
         e.name.any { same(it, w) } -> 90
         e.words.any { same(it, w) } -> 80
+        guarded && w.length < 3 -> 0
         e.name.firstOrNull()?.startsWith(w) == true -> 70
         w.length > 1 && e.name.any { it.startsWith(w) } -> 60
         w.length > 2 && e.words.any { it.startsWith(w) } -> 50
+        // and never by a slip, or by the line under its name
+        guarded -> 0
         slip && e.name.any { slipped(w, it) } -> 45
         slip && e.words.any { slipped(w, it) } -> 40
         e.about.any { same(it, w) } -> 30
@@ -220,9 +312,9 @@ object Find {
     }
 
     /** How many words the longest of its whole phrases has that was typed, or 0. A phrase of one word counts only by itself. */
-    private fun said(h: Hit, words: Map<String, String>, every: List<String>, asked: List<String>): Int {
+    private fun said(h: Hit, theirs: String, every: List<String>, asked: List<String>): Int {
         val typed = every.map(::one); val joined = " ${typed.joinToString(" ")} "
-        val phrases = h.says.replace('+', ' ').split(',') + words["${h.id}.say"].orEmpty().split(',', '،')
+        val phrases = h.says.replace('+', ' ').split(',') + theirs.split(',', '،')
         return phrases.maxOf { phrase ->
             val p = split(phrase).map(::one)
             when {
@@ -242,21 +334,44 @@ object Find {
 
     private fun asked(every: List<String>) = every.filter { it !in FILLER }.ifEmpty { every }
 
+    /** The pages whose own name starts the way the typing does, from the third letter, even in the middle of a word. */
+    private fun named(typed: String): Set<String> {
+        if (typed.trim().length < 3) return emptySet()
+        val line = plain(typed).split(' ').filter { it.isNotEmpty() }.joinToString(" ")
+        val bare = split(typed).joinToString(" ")
+        if (line.isEmpty()) return emptySet()
+        return all.filter { h ->
+            (listOf(h.name) + h.also).flatMap { listOf(it, t(it)) }.any { n ->
+                plain(n).split(' ').filter { it.isNotEmpty() }.joinToString(" ").startsWith(line) || split(n).joinToString(" ").startsWith(bare)
+            }
+        }.map { it.id }.toSet()
+    }
+
+    private fun of(id: String, shown: Set<String>) = all.first { it.id == id }.let { it.copy(hidden = hidden(it, shown)) }
+
     /**
      * What fits what was typed, best first. [shown] is Levels.shown for this person. [words] is the file for their language,
      * from parse(), and empty in English. What their level hides is still found, and says so.
      */
-    fun find(typed: String, shown: Set<String>, words: Map<String, String> = emptyMap()): List<Hit> {
-        val every = split(typed)
-        if (every.isEmpty()) return emptyList()
-        fun of(id: String) = all.first { it.id == id }.let { it.copy(hidden = hidden(it, shown)) }
-        // a heavy heart gets one thing, and nothing beside it
-        if (hard(typed, words) || heard(typed, SAD, words, "sad")) return listOf(of("hearts"))
+    fun find(typed: String, shown: Set<String>, words: Map<String, String> = emptyMap(), heard: Heard = Heard(listOf(words))): List<Hit> {
+        if (split(typed).isEmpty()) return emptyList()
+        // someone who might not be safe gets one thing, and nothing beside it
+        if (hard(typed, heard)) return listOf(of("hearts", shown))
+        val errand = errand(typed)
+        // one thing alone, unless it's plainly a task or the start of a page's name, and then what else fits comes under it
+        fun first(h: Hit) = if (errand || (named(typed) - h.id).isNotEmpty()) listOf(h) + ordinary(typed, shown, words, heard).filter { it.id != h.id } else listOf(h)
+        if (sad(typed, heard)) return first(of("hearts", shown))
         // the page with Your first day on it
-        if (heard(typed, NEWCOMER, words, "newmuslim", alone = true)) return listOf(of("guide").copy(name = "The prayer guide", about = "Wudu and the prayer, step by step", room = "guide"))
-        if (heard(typed, NONE, words, "none", alone = true)) return emptyList()
+        if (hears(typed, list(NEWCOMER, listOf(words), "newmuslim", alone = true))) return first(of("guide", shown).copy(name = "The prayer guide", about = "Wudu and the prayer, step by step", room = "guide"))
+        if (hears(typed, list(NONE, listOf(words), "none", alone = true))) return emptyList()
+        return ordinary(typed, shown, words, heard)
+    }
+
+    private fun ordinary(typed: String, shown: Set<String>, words: Map<String, String>, heard: Heard): List<Hit> {
+        val every = split(typed)
         val asked = asked(every)
         val whole = every.joinToString(" ", transform = ::one)
+        val named = named(typed)
         val entries = all.map { h ->
             val name = split(h.name); val mine = split(t(h.name))
             val kept = both(h.words.replace(',', ' ')) + both(words[h.id].orEmpty()) + h.also.flatMap { both(it) + both(t(it)) }
@@ -269,29 +384,57 @@ object Find {
         val scored = entries.map { (h, e) ->
             val name = split(h.name)
             val others = (listOf(h.name) + h.also).flatMap { listOf(it, t(it)) }
+            val guarded = h.id in GUARDED
             var found = 0; var sum = 0; var sure = false
             for (w in asked) {
                 // the first word of either name is a start
-                val v = maxOf(score(w, e, w in one && h.id !in GUARDED), if (name.firstOrNull()?.startsWith(w) == true) 70 else 0)
+                val v = maxOf(score(w, e, w in one, guarded), if ((!guarded || w.length > 2) && name.firstOrNull()?.startsWith(w) == true) 70 else 0)
                 if (v > 0) found++; sum += v; if (v >= 80) sure = true
             }
             // typed from the start of one of its names, as whole words, and better still all of it
             val names = others.map { split(it).joinToString(" ", transform = ::one) }
             if (names.any { "$it ".startsWith("$whole ") }) sum += 100
             if (whole in names) sum += 50
-            Scored(h, found, said(h, words, every, asked), sum, sure)
+            val theirs = if (h.id == "rest") heard.rest else words["${h.id}.say"].orEmpty()
+            Scored(h, found, said(h, theirs, every, asked), sum, sure)
         }
         // something that must not be mistaken for anything else
         val only = scored.filter { it.hit.alone && it.said > 0 }
-        val full = only.ifEmpty { scored.filter { it.found == asked.size || it.said > 0 } }
+        // Beside it only a page being typed in its own letters: "acil" isn't the start of "Açıl"
+        val start = typed.trim().lowercase(Words.lang.locale)
+        fun spelled(h: Hit) = (listOf(h.name) + h.also).flatMap { listOf(it, t(it)) }.any { it.lowercase(Words.lang.locale).startsWith(start) }
+        val full = if (only.isNotEmpty()) only + scored.filter { it.hit.id in named && spelled(it.hit) && it !in only } else scored.filter { it.found == asked.size || it.said > 0 || it.hit.id in named }
+        // still in the middle of a word, a page being typed by name goes first. A whole word is ranked as ever
+        val half = entries.none { (_, e) -> (e.name + e.words).any { same(it, asked.last()) } }
         // when only part of it fits, one word has to be a whole name or search word
-        val best = full.ifEmpty { scored.filter { it.whole && it.hit.id !in GUARDED } }.sortedWith(compareByDescending<Scored> { it.said }.thenByDescending { it.sum })
+        val part = full.isEmpty()
+        var best = (if (part) scored.filter { it.whole && it.hit.id !in GUARDED } else full)
+            .sortedWith(compareByDescending<Scored> { it.said }.thenByDescending { half && it.hit.id in named }.thenByDescending { it.sum })
             .map { it.hit.copy(hidden = hidden(it.hit, shown)) }
             // the best one stays first whatever it is, and after it comes what they already have
             .let { l -> l.take(1) + l.drop(1).sortedBy { it.hidden } }
+        // half a sentence about oneself, and there's a door for how they feel at the end of it
+        if (part && best.isNotEmpty() && every.any { it in self }) best = best.filter { it.id != "hearts" }.take(MOST - 1) + of("hearts", shown)
         // having prayed: where it's logged first, and right under it how the phone opens
-        if (only.isEmpty() && heard(typed, PRAYED, words, "prayed")) return listOf(of("prayers"), of("closes")) + best.filter { it.id != "prayers" && it.id != "closes" }
+        if (only.isEmpty() && hears(typed, list(PRAYED, listOf(words), "prayed"))) return listOf(of("prayers", shown), of("closes", shown)) + best.filter { it.id != "prayers" && it.id != "closes" }
         return best
+    }
+
+    /** How many results are shown, not counting a page that's being typed by name. */
+    const val MOST = 6
+
+    /** What the search page shows for what was typed: the card or not, what was found, and the line that offers it as a task. */
+    class Answer(val card: Boolean, val hits: List<Hit>, val task: String?) {
+        /** What Enter opens. With nothing found, or with the card up, it only puts the keyboard down. It never makes a task. */
+        val enter: Hit? get() = if (card) null else hits.firstOrNull()
+        /** Nothing was found, so there's a quiet way to For how you feel, in case the words were ones we missed. */
+        val door: Boolean get() = !card && hits.isEmpty()
+    }
+
+    fun answer(typed: String, shown: Set<String>, words: Map<String, String> = emptyMap(), heard: Heard = Heard(listOf(words))): Answer {
+        val found = find(typed, shown, words, heard)
+        val named = named(typed)
+        return Answer(hard(typed, heard), found.take(MOST) + found.drop(MOST).filter { it.id in named }, asTask(typed, words, heard))
     }
 
     /** What the empty box offers to try: the thing each leads to, and the English. Other languages have theirs in assets/find. */
@@ -308,14 +451,28 @@ object Find {
             .mapNotNull { id -> (if (words.isEmpty()) CHIPS.getValue(id).replace('+', ' ') else words["$id.chip"])?.let { it to id } }
     }
 
-    /** What is never offered as a task: a heavy heart, someone new to Islam, and the days without prayer. */
-    fun quiet(typed: String, words: Map<String, String> = emptyMap()): Boolean {
-        if (hard(typed, words) || heard(typed, SAD, words, "sad") || heard(typed, NEWCOMER, words, "newmuslim", alone = true)) return true
-        val every = split(typed)
-        return every.isNotEmpty() && said(all.first { it.id == "rest" }, words, every, asked(every)) > 0
+    /**
+     * A heavy heart, someone new to Islam and the days without prayer aren't offered as a task, when that's all that was typed or
+     * the person is speaking of themselves. In any other sentence the word is just a word: "lonely planet book".
+     */
+    private fun quiet(typed: String, words: Map<String, String>, heard: Heard): Boolean {
+        val lists = heard.sad + heard.resting + list(NEWCOMER, listOf(words), "newmuslim", alone = true)
+        return listOf(typed, typed.replace('\u200C', ' ')).any { way ->
+            val said = spoken(split(way))
+            if (said.isEmpty()) return@any false
+            val asked = asked(said)
+            // which of the words those account for
+            val theirs = BooleanArray(said.size)
+            for (p in lists) {
+                if (p.alone) { if (p.within(said, asked)) theirs.fill(true) }
+                else for (j in 0..said.size - p.words.size) if (p.within(said.subList(j, j + p.words.size), asked)) theirs.fill(true, j, j + p.words.size)
+            }
+            said.forEachIndexed { i, w -> if (nearlyRest.any { near(w, it) && w.first() == it.first() }) theirs[i] = true }
+            theirs.any { it } && (said.indices.all { theirs[it] || said[it] in FILLER || said[it] in feeling } || said.any(::ofSelf))
+        }
     }
 
-    /** The line that offers what was typed as a task, or nothing for an empty box and for what shouldn't become one. */
-    fun asTask(typed: String, words: Map<String, String> = emptyMap()): String? =
-        typed.trim().takeIf { it.isNotEmpty() && !quiet(it, words) }?.let { t("Add “{0}” as a task").replace("{0}", it) }
+    /** The line that offers what was typed as a task. Never with the card, and not for what shouldn't become one. */
+    fun asTask(typed: String, words: Map<String, String> = emptyMap(), heard: Heard = Heard(listOf(words))): String? =
+        typed.trim().takeIf { it.isNotEmpty() && !hard(it, heard) && (errand(it) || !quiet(it, words, heard)) }?.let { t("Add “{0}” as a task").replace("{0}", it) }
 }
