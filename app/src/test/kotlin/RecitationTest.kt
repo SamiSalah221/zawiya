@@ -76,7 +76,8 @@ class RecitationTest : Phone() {
             a.press(say("Get the recitation")); a.press(say("Download"))
             gate.release(12); wait { (Recitation.progress?.first ?: 0) == 12 }
             assertTrue(a.shows(say("Getting the recitation, {0} of {1}", 12, 53)) && a.shows(say("Stop"))); shot(a, "recite_progress_${l.id}", 1.8f)
-            gate.release(100); wait()
+            // the last file is in a moment before the page is drawn with it
+            gate.release(100); wait { !Recitation.busy && a.shows(say("Listen to the whole surah")) }
             assertEquals(53, asked.get()); assertTrue(App.prefs.reciteHave)
             assertTrue(a.shows(say("Listen to the whole surah")) && !a.shows(say("Get the recitation"))); shot(a, "recite_after_${l.id}", 2.2f)
         }
