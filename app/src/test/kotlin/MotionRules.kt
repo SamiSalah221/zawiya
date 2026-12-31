@@ -14,11 +14,11 @@ fun motionRules() {
         while (t <= c.secs) {
             val now = c.at(t)
             eq(now.all { s -> points(s).all { it.isFinite() } && s.alpha.isFinite() && s.alpha in -.001f..1.001f }, true, "$id at $t is whole")
-            // the same piece of the same person never leaps
+            // the same piece of the same person never leaps. Looked at this closely, quick is still small and only a leap is far
             val was = before
             if (was != null && was.size == now.size && id != Guide.WHOLE_WUDU) for (i in now.indices) { val a = points(was[i]); val b = points(now[i])
-                if (now[i].role in body && was[i].role == now[i].role && a.size == b.size && c.moves) for (j in a.indices step 2) if (hypot(a[j] - b[j], a[j + 1] - b[j + 1]) > 14f && (id != "arms" && id != "feet" || abs(t - c.secs / 2) > .05f)) error("$id leaps at $t, from ${a[j]},${a[j + 1]} to ${b[j]},${b[j + 1]}") }
-            before = now; t += 1f / 30
+                if (now[i].role in body && was[i].role == now[i].role && a.size == b.size && c.moves) for (j in a.indices step 2) if (hypot(a[j] - b[j], a[j + 1] - b[j + 1]) > 4f && (id != "arms" && id != "feet" || abs(t - c.secs / 2) > .05f)) error("$id leaps at $t, from ${a[j]},${a[j + 1]} to ${b[j]},${b[j + 1]}") }
+            before = now; t += 1f / 120
         }
         if (id.startsWith("p-") || id == "after-wudu") eq(c.at(0f).none { it.role == Role.HAIR } && (!woman || c.at(0f).any { it.role == Role.SCARF }), true, "$id: her hair is covered in the prayer")
     }
@@ -50,6 +50,6 @@ fun motionRules() {
     fun top(c: Clip) = c.at(0f).filter { it.role == Role.COVER }.minOf { s -> points(s).filterIndexed { i, _ -> i % 2 == 1 }.min() }
     eq(top(Motion.of("p-second", sitting = true)) < top(Motion.of("p-second")) - 40, true, "up from the first tashahhud")
     // the hands wash three times, and the whole of wudu goes through all six in order
-    eq(Motion.of("hands").at(7f).count { it is Dot && it.role == Role.MARK && it.alpha > .9f }, 3, "three times")
+    eq(Motion.of("hands").still().count { it is Dot && it.role == Role.MARK && it.alpha > .9f }, 3, "three times")
     eq(Motion.of(Guide.WHOLE_WUDU).secs, listOf("hands", "mouth", "face", "arms", "head", "feet").map { Motion.of(it).secs }.sum(), "the whole of wudu")
 }

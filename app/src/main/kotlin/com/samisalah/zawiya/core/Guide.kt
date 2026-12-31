@@ -94,6 +94,9 @@ object Guide {
 /** The screens after the last step. */
 enum class End { /** Show less of one part? */ ASK, /** Did you pray? */ PRAYED, DONE }
 
+/** How far the picture of one step has played. A redraw, or a look at the next screen and back, carries on from here and never starts it over. */
+class Reel(val at: Int = -1, val step: String = "") { /** When it began, 0 before that. */ var since = 0L; /** Stopped, or played to its end. */ var done = false }
+
 /** Where someone is in the guide. It lives outside the screen, so a call or a redraw doesn't lose their place. */
 class Run(val name: String, moves: List<Move>, /** The prayer it walks through, if it does. */ val prayer: Prayer? = null) {
     var moves: List<Move> = moves; private set
@@ -112,6 +115,10 @@ class Run(val name: String, moves: List<Move>, /** The prayer it walks through, 
     private val opened = HashSet<Int>()
 
     val move: Move get() = moves[at]
+
+    private var reel = Reel()
+    /** The one of this step. Coming back to a step later plays it again. */
+    fun reel(): Reel { if (reel.at != at || reel.step != move.step) reel = Reel(at, move.step); return reel }
 
     /** What is learned on this screen. */
     fun parts(m: Move = move): List<String> = if (m.wudu) listOf(Guide.WHOLE_WUDU) else listOf(m.part) + m.said.map { it.id }

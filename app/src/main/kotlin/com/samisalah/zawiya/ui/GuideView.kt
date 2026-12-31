@@ -249,7 +249,7 @@ internal class GuideView(c: Context, val run: Run, private val slot: Slot?, priv
 
     private fun art(m: Move): List<Bit> = listOf(Bit.Art {
         val woman = when (m.step) { "clothes-women" -> true; "clothes-men" -> false; else -> App.prefs.guideWho == "woman" }
-        GuideFigure(context, m.step, woman, sitting = m.rakah == 3)
+        GuideFigure(context, m.step, woman, sitting = m.rakah == 3, reel = run.reel())
     })
 
     private fun saying(s: Said, amount: Int): List<List<Bit>> {

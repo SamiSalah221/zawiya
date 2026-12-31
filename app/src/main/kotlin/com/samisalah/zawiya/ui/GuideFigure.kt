@@ -16,6 +16,7 @@ import com.samisalah.zawiya.core.Blob
 import com.samisalah.zawiya.core.Dot
 import com.samisalah.zawiya.core.Limb
 import com.samisalah.zawiya.core.Motion
+import com.samisalah.zawiya.core.Reel
 import com.samisalah.zawiya.core.Role
 import com.samisalah.zawiya.core.Shape
 import com.samisalah.zawiya.core.Tag
@@ -24,15 +25,17 @@ import kotlin.math.hypot
 
 /**
  * A step of wudu or of the prayer, shown as it's done. It plays twice and then rests on the moment that says the most, so nothing keeps
- * moving in front of someone who is praying. The small button plays it again, or stops it. A phone with its animations off starts at rest.
+ * moving in front of someone who is praying. The small button plays it again, or stops it, and once stopped it stays stopped: [reel] outlives
+ * this view. A phone with its animations off starts at rest.
  */
 @SuppressLint("ViewConstructor")
-internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting: Boolean = false) : FrameLayout(c) {
+internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting: Boolean = false, private val reel: Reel = Reel()) : FrameLayout(c) {
     val clip = Motion.of(step, woman, sitting)
     private val film = Film(c)
     private val again = c.icon(R.drawable.ic_stop, Night.soft, 20) as ImageView
     var playing = false; private set
-    private var begun = 0L
+    private val one = clip.secs + PAUSE
+    private val all = one * (if (clip.secs > LONG) 1 else 2)
     /** One moment to stay on, for a picture of it. */
     var held: Float? = null; set(x) { field = x; playing = false; film.invalidate() }
 
@@ -42,20 +45,29 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
         addView(film, LayoutParams(FILL, FILL))
         if (clip.moves) {
             again.pad(c.dp(14), c.dp(14), c.dp(14), c.dp(14)); again.isClickable = true; again.isFocusable = true; again.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
-            again.setOnClickListener { if (playing) rest() else play() }
+            again.setOnClickListener { if (playing) stop() else play() }
             addView(again, LayoutParams(c.dp(48), c.dp(48), Gravity.BOTTOM or Gravity.END))
             face()
         }
     }
 
     private fun face() { again.setImageResource(if (playing) R.drawable.ic_stop else R.drawable.ic_again); again.contentDescription = t(if (playing) "Stop the picture" else "Show it again") }
-    fun play() { if (!clip.moves) return; held = null; playing = true; begun = SystemClock.uptimeMillis(); face(); film.invalidate() }
-    fun rest() { playing = false; face(); film.invalidate() }
+    fun play() { if (!clip.moves) return; held = null; reel.done = false; reel.since = SystemClock.uptimeMillis(); go() }
+    fun stop() { reel.done = true; rest() }
+    private fun go() { playing = true; face(); film.invalidate() }
+    private fun rest() { playing = false; face(); film.invalidate() }
+    private fun gone() = (SystemClock.uptimeMillis() - reel.since) / 1000f
 
     override fun onVisibilityAggregated(visible: Boolean) {
         super.onVisibilityAggregated(visible)
         if (!clip.moves || held != null) return
-        if (visible && ValueAnimator.areAnimatorsEnabled()) play() else if (playing) rest()
+        when {
+            !visible -> if (playing) rest()
+            playing || reel.done || !ValueAnimator.areAnimatorsEnabled() -> {}
+            reel.since == 0L -> play()
+            gone() < all -> go()
+            else -> reel.done = true
+        }
     }
 
     private inner class Film(c: Context) : View(c) {
@@ -64,30 +76,33 @@ internal class GuideFigure(c: Context, val step: String, woman: Boolean, sitting
 
         override fun onDraw(g: Canvas) {
             val k = minOf(width / Motion.W, height / Motion.H); if (k <= 0f) return
-            var at = held ?: clip.rest; var seen = 1f
+            var at = held ?: clip.rest; var next = at; var over = 0f
             if (playing) {
-                // a short stop at the end of each time, and it fades over to the start instead of jumping
-                val one = clip.secs + PAUSE; val gone = (SystemClock.uptimeMillis() - begun) / 1000f
-                if (gone >= one * (if (clip.secs > LONG) 1 else 2)) post { if (playing) rest() }
-                else { val u = gone % one; at = minOf(u, clip.secs); seen = minOf(1f, u / FADE, (one - u) / FADE).coerceAtLeast(0f); postInvalidateOnAnimation() }
+                // a short stop at the end of each time, then it fades over to the start, or to where it rests, instead of jumping
+                val gone = gone()
+                if (gone >= all) post { if (playing) stop() }
+                else { val u = gone % one; at = minOf(u, clip.secs); over = 1 - (one - u) / FADE; next = if (gone + one >= all) clip.rest else 0f; postInvalidateOnAnimation() }
             }
             g.save(); g.translate((width - Motion.W * k) / 2, (height - Motion.H * k) / 2); g.scale(k, k)
             // it keeps its own dark ground, whatever color the page has
             path.rewind(); path.addRoundRect(0f, 0f, Motion.W, Motion.H, 16f, 16f, Path.Direction.CW)
-            p.style = Paint.Style.FILL; p.color = GROUND; g.drawPath(path, p); g.clipPath(path)
-            g.translate(0f, -Motion.TOP)
-            for (s in clip.at(at)) paint(g, s, seen, k)
+            p.style = Paint.Style.FILL; g.clipPath(path)
+            moment(g, at, k)
+            // the next moment comes up over this one as a whole, ground and all, so no seam shows through
+            if (over > 0f) { g.saveLayerAlpha(0f, 0f, Motion.W, Motion.H, (over.coerceAtMost(1f) * 255).toInt()); moment(g, next, k); g.restore() }
             g.restore()
         }
 
-        private fun paint(g: Canvas, s: Shape, seen: Float, k: Float) {
-            p.color = color(s.role); p.alpha = (s.alpha.coerceIn(0f, 1f) * seen * 255).toInt()
+        private fun moment(g: Canvas, at: Float, k: Float) { g.drawColor(GROUND); g.save(); g.translate(0f, -Motion.TOP); for (s in clip.at(at)) paint(g, s, k); g.restore() }
+
+        private fun paint(g: Canvas, s: Shape, k: Float) {
+            p.color = color(s.role); p.alpha = (s.alpha.coerceIn(0f, 1f) * 255).toInt()
             when (s) {
                 is Dot -> { g.save(); g.translate(s.x, s.y); g.rotate(s.turn); g.drawOval(-s.rx, -s.ry, s.rx, s.ry, p); g.restore() }
                 is Limb -> { limb(s); g.drawPath(path, p) }
                 is Blob -> { blob(s.xy); g.drawPath(path, p) }
                 is Tag -> {
-                    p.typeface = BOLD; p.textAlign = Paint.Align.CENTER; p.textSize = maxOf(14f, sp(13.5f) / k)
+                    p.typeface = BOLD; p.textAlign = Paint.Align.CENTER; p.textSize = (sp(13.5f) / k).coerceIn(14f, 30f)
                     val m = p.fontMetrics; val word = t(s.word); val half = p.measureText(word) / 2
                     // with large letters it moves in from the edge
                     g.drawText(word, s.x.coerceIn(half + 4, maxOf(half + 4, Motion.W - half - 4)), minOf(s.y - (m.ascent + m.descent) / 2, Motion.H + Motion.TOP - 2 - m.descent), p)

@@ -96,7 +96,7 @@ object Motion {
         val sh = s.shoulder; val hd = s.head; val k = s.knee; val e = s.elbow; val toe = s.toe
         val leg = if (woman) Role.CLOTH else Role.CLOTH2
         // the far leg and foot, a little behind
-        val fx = s.ax + 5; val fy = s.ay + if (s.far > 90f) 9 else 0
+        val fx = s.ax + 5; val fy = s.ay + 9 * part(s.far, 90f, 180f)
         add(Limb(Role.SKIN2, f(fx, fy, fx + FOOT * cos(rad(s.far)), minOf(fy + FOOT * sin(rad(s.far)), FLOOR)), f(8, 6)))
         add(Limb(Role.CLOTH2, f(s.hx + 3, s.hy, k[0] + 5, k[1] - 1, s.ax + 5, s.ay - 3), f(18, 15, 11), .75f))
         add(Limb(Role.SKIN, f(s.ax, s.ay, toe[0], toe[1]), f(9, 7)))
@@ -142,7 +142,7 @@ object Motion {
 
     private fun blend(a: Front, b: Front, t: Float) = Front(mix(a.rx, b.rx, t), mix(a.ry, b.ry, t), mix(a.lx, b.lx, t), mix(a.ly, b.ly, t), mix(a.open, b.open, t), mix(a.turn, b.turn, t), mix(a.bend, b.bend, t))
 
-    val SIDES = Front(-29f, 107f, 29f, 107f)
+    val SIDES = Front(-29f, 111.4f, 29f, 111.4f)
     val RAISED = Front(-41f, 58f, 41f, 58f, 1f, bend = -1f)
     val FOLDED = Front(9f, 81f, -11f, 90f)
     private val LAP = Front(-27f, 146f, 27f, 146f)
@@ -220,7 +220,7 @@ object Motion {
     /** The three times, filling one by one. */
     private fun times(t: Float, each: Float, n: Int = 3): List<Shape> = (0 until n).map { Dot(Role.MARK, W / 2 + (it - (n - 1) / 2f) * 14, 192f, 3.6f, 3.6f, 0f, if (t >= (it + .75f) * each) 1f else .28f) }
 
-    private fun hands(): Clip = Clip("hands", 7.2f, 1.3f, "Two hands under running water, rubbing palm on palm, then between the fingers") { t ->
+    private fun hands(): Clip = Clip("hands", 7.2f, 6.65f, "Two hands under running water, rubbing palm on palm, then between the fingers") { t ->
         val x = W / 2; val mid = part(t, 3.0f, 3.6f) - part(t, 6.7f, 7.2f)
         buildList {
             addAll(tap(x, 26f)); addAll(stream(x, 38f, 92f, t))
@@ -357,7 +357,7 @@ object Motion {
 
     /** Each washing after the other, for someone who knows wudu and only wants the order. */
     private fun whole(woman: Boolean): Clip { val all = listOf("hands", "mouth", "face", "arms", "head", "feet").map { of(it, woman) }
-        return Clip(Guide.WHOLE_WUDU, all.sumOf { it.secs.toDouble() }.toFloat(), 1.3f, "The whole of wudu, one washing after the other") { t -> var left = t; var i = 0; while (i < all.lastIndex && left > all[i].secs) { left -= all[i].secs; i++ }; all[i].at(left) } }
+        return Clip(Guide.WHOLE_WUDU, all.sumOf { it.secs.toDouble() }.toFloat(), all[0].rest, "The whole of wudu, one washing after the other") { t -> var left = t; var i = 0; while (i < all.lastIndex && left > all[i].secs) { left -= all[i].secs; i++ }; all[i].at(left) } }
 
     /** The first of the times is held, and then the person moves. Times are in seconds. [sitting] is for standing up after the first tashahhud. */
     fun of(step: String, woman: Boolean = false, sitting: Boolean = false): Clip = when (step) {
@@ -378,7 +378,7 @@ object Motion {
                 val r = part(t, .9f, 1.3f) - part(t, 2.7f, 3.0f); val f = part(t, 3.6f, 3.9f) - part(t, 5.3f, 5.6f)
                 listOfNotNull(if (r > .02f) Tag("Right", W / 2 - 49, 60f, r) else null, if (f > .02f) Tag("Left", W / 2 + 49, 60f, f) else null) }.shifted(-60f, -14f, 1.5f) }
         "after-wudu", "bismillah" -> front(step, "A person standing", woman, false, 0f, 0f to SIDES)
-        "intention", "p-intend" -> front(step, "A person standing still", woman, false, 1.2f, 0f to SIDES, 2.4f to SIDES) { t -> ring(W / 2 + 8, 66f, .55f + .45f * sin(t / 2.4f * 2 * PI).toFloat(), 12f).take(1) }
+        "intention", "p-intend" -> front(step, "A person standing still", woman, false, 1.2f, 0f to SIDES, 2.4f to SIDES) { t -> (.5f + .5f * sin(t / 2.4f * 2 * PI).toFloat()).let { listOf(Dot(Role.MARK, W / 2 + 8, 66f, 7f + 4 * it, 7f + 4 * it, 0f, .3f), Dot(Role.MARK, W / 2 + 8, 66f, 5f, 5f, 0f, .95f)) } }
         else -> front(step, "A person standing", woman, false, 0f, 0f to SIDES)
     }
 

@@ -6,6 +6,8 @@ import android.widget.ImageView
 import com.samisalah.zawiya.core.Guide
 import com.samisalah.zawiya.core.GuideText
 import com.samisalah.zawiya.core.Lang
+import com.samisalah.zawiya.core.Prayer
+import com.samisalah.zawiya.core.Run
 import com.samisalah.zawiya.App
 import com.samisalah.zawiya.ui.GuideFigure
 import org.junit.Assert.assertEquals
@@ -47,6 +49,21 @@ class MotionTest : Phone() {
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(9)); v.draw(g); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
         assertEquals("it rests after two times", false, v.playing); assertEquals("Show it again", button(v).contentDescription)
         button(v).performClick(); assertTrue("and plays again", v.playing); button(v).performClick(); assertEquals("or stops", false, v.playing)
+    }
+
+    /** Someone who stopped it isn't shown it moving again by a redraw, a call, or a look at the next screen. */
+    @Test fun onceStoppedItStaysStopped() {
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get(); val box = FrameLayout(a); a.setContentView(box)
+        fun idle(s: Long = 0) = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(s))
+        val run = Run("x", Guide.prayer(Prayer.FAJR)); while (run.move.step != "p-ruku") run.next()
+        fun fresh() = GuideFigure(a, run.move.step, false, reel = run.reel()).also { box.removeAllViews(); box.addView(it, W, H); idle() }
+        idle(1); val first = fresh(); assertTrue("it plays by itself the first time", first.playing)
+        idle(3); val redrawn = fresh(); assertTrue("a redraw carries on", redrawn.playing); assertEquals(false, first.playing)
+        redrawn.visibility = View.INVISIBLE; assertEquals("hidden", false, redrawn.playing); redrawn.visibility = View.VISIBLE; assertTrue("and back", redrawn.playing)
+        button(redrawn).performClick(); redrawn.visibility = View.INVISIBLE; redrawn.visibility = View.VISIBLE; assertEquals("stopped stays stopped", false, redrawn.playing)
+        assertEquals("after a redraw too", false, fresh().playing)
+        run.next(); run.back(); val again = fresh(); assertTrue("coming back to the step plays it", again.playing)
+        idle(60); assertEquals("and after its end it isn't started over", false, fresh().playing)
     }
 
     @Test fun whatDoesNotMoveHasNoButton() { val v = GuideFigure(App.app, "p-fatihah", false); assertEquals(1, v.childCount) }
