@@ -224,7 +224,7 @@ internal class Courtyard(c: Context, private val yard: Yard, private val night: 
 
         val pray = ways.firstOrNull { it.door == Door.PRAY } ?: return
         p.style = Paint.Style.FILL; p.color = yard.letters
-        Khatt.draw(g, word, side + (pray.x + pray.w / 2) * s, base - 54 * k * s, 96 * s, 54 * k * s, p)
+        Khatt.draw(g, word, side + (pray.x + pray.w / 2) * s, base - 57 * k * s, 96 * s, 70 * k * s, p)
     }
 
     private fun dome(s: Float, b: Float) {
